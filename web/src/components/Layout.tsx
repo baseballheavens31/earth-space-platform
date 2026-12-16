@@ -11,6 +11,7 @@ const NAV = [
   { to: '/place', label: 'Your place' },
   { to: '/earthquakes', label: 'Earthquakes' },
   { to: '/events', label: 'Natural events' },
+  { to: '/climate', label: 'Climate' },
 ];
 
 export function Layout() {
@@ -166,6 +167,9 @@ export function Layout() {
                 <Link to="/events">Natural events</Link>
               </li>
               <li>
+                <Link to="/climate">Carbon dioxide and temperature</Link>
+              </li>
+              <li>
                 <Link to="/place">Your place, now</Link>
               </li>
               <li>
@@ -196,6 +200,14 @@ export function Layout() {
               . Asteroid data from{' '}
               <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noreferrer">
                 NASA/JPL CNEOS
+              </a>
+              . Climate records from{' '}
+              <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noreferrer">
+                NOAA GML
+              </a>{' '}
+              and{' '}
+              <a href="https://www.ncei.noaa.gov/" target="_blank" rel="noreferrer">
+                NOAA NCEI
               </a>
               . Natural events from{' '}
               <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noreferrer">

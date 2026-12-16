@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_USGS_BASE?: string;
   readonly VITE_SWPC_BASE?: string;
   readonly VITE_SUPABASE_URL?: string;
+  readonly VITE_CLIMATE_BASE?: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
   /** MapLibre style URL for the basemap. */
   readonly VITE_BASEMAP_STYLE?: string;

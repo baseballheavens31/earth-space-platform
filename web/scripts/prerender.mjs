@@ -8,7 +8,7 @@
  * dist/robots.txt, and dist/sitemap.xml when a site URL is known
  * (SITE_URL, or Vercel's VERCEL_PROJECT_PRODUCTION_URL).
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -17,13 +17,30 @@ const dist = resolve(here, '../dist');
 const ssrDir = resolve(here, '../dist-ssr');
 const { render, STATIC_ROUTES, SITE_NAME } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
-const rawSite = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+const rawSite =
+  process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
 const site = rawSite.replace(/\/$/, '');
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Untouched shell for every other URL (event pages, unknown paths): the host rewrites to it, so those
 // pages never inherit the home page's text or canonical link.
-writeFileSync(resolve(dist, 'app-shell.html'), template);
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+// Link-preview images: web/public/share/<slug>.png, made by tools/gen-share-cards.mjs. Crawlers need
+// absolute URLs, so the image tags are only written when the site URL is known.
+const slugFor = (path) => (path === '/' ? 'home' : path.slice(1).replace(/\//g, '-'));
+const imageTags = (path, alt) =>
+  site && existsSync(resolve(dist, 'share', `${slugFor(path)}.png`))
+    ? [
+        `<meta property="og:image" content="${site}/share/${slugFor(path)}.png" />`,
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        `<meta property="og:image:alt" content="${esc(alt)}" />`,
+        '<meta name="twitter:card" content="summary_large_image" />',
+      ]
+    : ['<meta name="twitter:card" content="summary" />'];
+writeFileSync(
+  resolve(dist, 'app-shell.html'),
+  template.replace('</head>', `    ${imageTags('/', `${SITE_NAME}: a seismograph trace on chart paper`).join('\n    ')}\n  </head>`),
+);
 
 for (const r of STATIC_ROUTES) {
   const body = render(r.path);
@@ -37,6 +54,9 @@ for (const r of STATIC_ROUTES) {
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
     site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
+    ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
+    `<meta name="twitter:title" content="${esc(r.title)}" />`,
+    `<meta name="twitter:description" content="${esc(r.description)}" />`,
   ]
     .filter(Boolean)
     .join('\n    ');
@@ -54,7 +74,10 @@ for (const r of STATIC_ROUTES) {
 writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
 if (site) {
   const urls = STATIC_ROUTES.map((r) => `  <url><loc>${site}${r.path}</loc></url>`).join('\n');
-  writeFileSync(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  writeFileSync(
+    resolve(dist, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
   console.log(`sitemap.xml written for ${site}`);
 } else {
   console.log('No SITE_URL or VERCEL_PROJECT_PRODUCTION_URL: skipped sitemap.xml and canonical links.');

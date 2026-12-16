@@ -16,7 +16,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/earthquakes',
     title: 'Live earthquake monitor',
-    description: 'Earthquakes reported worldwide by the U.S. Geological Survey, with a map, a timeline, filters and plain-language explanations.',
+    description:
+      'Earthquakes reported worldwide by the U.S. Geological Survey, with a map, a timeline, filters and plain-language explanations.',
   },
   {
     path: '/space-weather',
@@ -31,17 +32,23 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/place',
     title: 'Your place, now',
-    description: 'Aurora chances, tonight\'s sky, the next visible space station pass, and earthquakes and natural events near any place.',
+    description: "Aurora chances, tonight's sky, the next visible space station pass, and earthquakes and natural events near any place.",
+  },
+  {
+    path: '/climate',
+    title: 'Carbon dioxide and a warming planet',
+    description: "NOAA's Mauna Loa carbon dioxide record since 1958 and global temperature since 1850, explained in plain language.",
   },
   {
     path: '/events',
     title: 'Natural events',
-    description: 'Wildfires, erupting volcanoes, tropical storms and large icebergs active now, from NASA\'s Natural Event Tracker.',
+    description: "Wildfires, erupting volcanoes, tropical storms and large icebergs active now, from NASA's Natural Event Tracker.",
   },
   {
     path: '/asteroids',
     title: 'Asteroids passing Earth',
-    description: 'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',
+    description:
+      'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',
   },
   {
     path: '/satellites',
@@ -51,7 +58,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/learn/magnitude',
     title: 'What is earthquake magnitude?',
-    description: 'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, with a calculator and the terms you will meet.',
+    description:
+      'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, with a calculator and the terms you will meet.',
   },
   {
     path: '/coverage',

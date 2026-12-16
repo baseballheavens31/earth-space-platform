@@ -107,3 +107,13 @@ Still unverified: the web app reading Supabase from a real browser (works agains
 | Privacy wording | Corrected: the location is sent to USGS and to our data service for lookups on some pages; this site does not store it |
 | Checks | 100 tests (core 66, web 24, ingest 10); axe 0 violations on 12 routes in both themes; click-through 15 of 15 steps, no console errors; initial JS 412 kB (129 kB gzip) |
 | Live pipeline | 111 scheduled runs, 0 failures, 0 false deletions, first real USGS revision recorded; database 25 MB |
+
+## Round 4 (16 December 2026)
+
+**Climate page (`/climate`).** NOAA's Mauna Loa carbon dioxide record (monthly since March 1958, with the seasonal cycle removed as a second line) and NOAA NCEI's global land-and-ocean temperature (yearly since 1850, against the 1901–2000 average), drawn on the site's chart paper with a plain-language summary sentence above each chart, full data tables under a disclosure, and a "how to read this" section. Both files were checked live from the database server first: each sends `Access-Control-Allow-Origin: *`, so the browser reads them directly from NOAA and no cache is needed. Parsers in `@esi/core` (`providers/climate.ts`) validate the CSV header and units and reject implausible values; 6 tests against trimmed recorded files. The Climate division is now "partial" on the coverage board. Climate is in the main navigation and footer credits.
+
+**Link previews.** Every prerendered page now has a 1200×630 preview image (`web/public/share/`, made by `node tools/gen-share-cards.mjs`) with the page title over a seismograph trace, plus `og:image` (with size and alt text) and Twitter card tags. The image tags need an absolute address, so they are written only when `SITE_URL` or Vercel's production URL is set, which Vercel does automatically. A test fails if a route has no image.
+
+**Checks:** typecheck clean; 107 tests (core 72, web 25, ingest 10); axe 0 violations on 14 routes at two widths in dark and 13 routes in light (`tools/a11y-scan.mjs`, `tools/a11y-light.mjs`; both need `puppeteer-core` and `axe-core` on NODE_PATH); browser click-through 16 of 16 steps with no console errors; initial JS 421 kB (131 kB gzip), the climate page loads 13 kB on demand.
+
+**Not verified:** the climate page reading real NOAA files from a browser (verified headers and formats from the server; the browser run used the mock).

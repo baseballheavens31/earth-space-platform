@@ -5,11 +5,32 @@ import puppeteer from 'puppeteer-core';
 import { readFileSync } from 'node:fs';
 const axeSrc = readFileSync('./node_modules/axe-core/axe.min.js', 'utf8');
 const B = 'http://localhost:4173';
-const pages = ['/', '/earthquakes?period=week', '/earthquakes/test0001', '/learn/magnitude?a=7&b=5', '/coverage', '/methodology', '/space-weather', '/sky?place=sydney', '/asteroids', '/satellites?place=london', '/events', '/place?place=tromso', '/does-not-exist'];
-const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new',
-  args: ['--no-sandbox', '--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const pages = [
+  '/',
+  '/earthquakes?period=week',
+  '/earthquakes/test0001',
+  '/learn/magnitude?a=7&b=5',
+  '/coverage',
+  '/methodology',
+  '/space-weather',
+  '/sky?place=sydney',
+  '/asteroids',
+  '/satellites?place=london',
+  '/events',
+  '/climate',
+  '/place?place=tromso',
+  '/does-not-exist',
+];
+const browser = await puppeteer.launch({
+  executablePath: '/usr/bin/google-chrome',
+  headless: 'new',
+  args: ['--no-sandbox', '--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+});
 let total = 0;
-for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+for (const vp of [
+  { width: 1280, height: 900 },
+  { width: 390, height: 844 },
+]) {
   for (const p of pages) {
     const page = await browser.newPage();
     await page.setViewport(vp);
@@ -17,8 +38,15 @@ for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     await new Promise((r) => setTimeout(r, 2500));
     await page.evaluate(axeSrc);
     const res = await page.evaluate(async () => {
-      const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } });
-      return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) }));
+      const r = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] },
+      });
+      return r.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        help: v.help,
+        nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')),
+      }));
     });
     total += res.length;
     console.log(`${vp.width}px ${p}: ${res.length} violation type(s)`);

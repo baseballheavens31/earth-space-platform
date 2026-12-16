@@ -11,3 +11,4 @@ export * from './providers/swpc';
 // use them do not download them: '@esi/core/sky', '@esi/core/passes', '@esi/core/jpl'.
 export * from './providers/eonet';
 export * from './providers/aurora';
+export * from './providers/climate';

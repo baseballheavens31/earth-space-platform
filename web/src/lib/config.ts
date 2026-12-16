@@ -1,4 +1,4 @@
-import { SWPC_DEFAULT_BASE, USGS_DEFAULT_BASE } from '@esi/core';
+import { CO2_URL, NCEI_GLOBAL_ANNUAL_URL, SWPC_DEFAULT_BASE, USGS_DEFAULT_BASE } from '@esi/core';
 
 /** Real USGS by default. The mock server is only ever used by pointing this at it for local verification. */
 export const USGS_BASE: string = import.meta.env.VITE_USGS_BASE ?? USGS_DEFAULT_BASE;
@@ -21,10 +21,17 @@ export const SWPC_BASE: string = import.meta.env.VITE_SWPC_BASE ?? SWPC_DEFAULT_
  */
 export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
-export const SUPABASE_PUBLISHABLE_KEY: string = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+export const SUPABASE_PUBLISHABLE_KEY: string =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
+/** NOAA climate files; VITE_CLIMATE_BASE points both at the mock server for tests. */
+const CLIMATE_BASE = import.meta.env.VITE_CLIMATE_BASE;
+export const CLIMATE_CO2_URL: string = CLIMATE_BASE ? `${CLIMATE_BASE}/climate/co2_mm_mlo.csv` : CO2_URL;
+export const CLIMATE_TEMP_URL: string = CLIMATE_BASE ? `${CLIMATE_BASE}/climate/global-annual.json` : NCEI_GLOBAL_ANNUAL_URL;
 
 /** True when the app is pointed at anything other than the real providers. */
-export const IS_NON_PRODUCTION_SOURCE = USGS_BASE !== USGS_DEFAULT_BASE || SWPC_BASE !== SWPC_DEFAULT_BASE || SUPABASE_URL !== SUPABASE_DEFAULT_URL;
+export const IS_NON_PRODUCTION_SOURCE =
+  USGS_BASE !== USGS_DEFAULT_BASE || SWPC_BASE !== SWPC_DEFAULT_BASE || SUPABASE_URL !== SUPABASE_DEFAULT_URL || Boolean(CLIMATE_BASE);
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;

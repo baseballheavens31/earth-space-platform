@@ -228,6 +228,23 @@ const server = http.createServer((req, res) => {
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 
+  if (url.pathname === '/climate/co2_mm_mlo.csv') {
+    // SYNTHETIC: a smooth rise with a seasonal cycle, shaped like the real record but not real values.
+    const rows = ['# SYNTHETIC TEST DATA (mock server)', 'year,month,decimal date,average,deseasonalized,ndays,sdev,unc'];
+    for (let y = 1958; y <= 2026; y += 1) for (let m = 1; m <= 12; m += 1) {
+      if ((y === 1958 && m < 3) || (y === 2026 && m > 10)) continue;
+      const t = y + (m - 0.5) / 12;
+      const trend = 315 + 0.8 * (t - 1958) + 0.0125 * (t - 1958) ** 2;
+      rows.push(`${y},${m},${t.toFixed(4)},${(trend + 3 * Math.sin(((m - 2) / 12) * 2 * Math.PI)).toFixed(2)},${trend.toFixed(2)},20,0.5,0.2`);
+    }
+    res.writeHead(200, { 'content-type': 'text/csv', 'access-control-allow-origin': '*' });
+    return res.end(rows.join('\n'));
+  }
+  if (url.pathname === '/climate/global-annual.json') {
+    const data = {};
+    for (let y = 1850; y <= 2025; y += 1) data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
+    return send(res, 200, { description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' }, data });
+  }
   if (url.pathname === '/rest/v1/rpc/aurora_at') {
     let raw = '';
     req.on('data', (c) => (raw += c));

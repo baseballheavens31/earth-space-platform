@@ -138,6 +138,16 @@ await step('space menu opens, lists four sections and closes with Escape', async
   expect(open === 'false', 'menu did not close');
 });
 
+await step('climate: CO2 and temperature charts with summaries', async () => {
+  await go('/climate');
+  await page.waitForFunction(
+    () =>
+      /ppm of carbon dioxide/.test(document.querySelector('main')?.textContent ?? '') &&
+      /warmest year/.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
+});
+
 await step('theme switch toggles and persists', async () => {
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('header button[aria-label^="Use "]');
