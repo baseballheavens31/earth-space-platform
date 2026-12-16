@@ -101,6 +101,7 @@ export const DIVISIONS: Division[] = [
       'Sunrise, sunset and twilight for a chosen place',
       'Planets visible tonight',
       'Solar and lunar eclipses, worldwide and from a chosen place',
+      'Meteor shower peaks with moonlight and radiant height for a chosen place',
     ],
     href: '/sky',
     targetPhase: 4,

@@ -136,9 +136,15 @@ await step('your place: shows aurora, sky, station pass, quakes and events for T
 
 await step('your place: New York shows tides from the nearest station; Tromsø shows no tide card', async () => {
   await go('/place?place=new-york');
-  await page.waitForFunction(() => /The tide is (rising|falling)/.test(document.querySelector('section[aria-label="Tides"]')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(
+    () => /The tide is (rising|falling)/.test(document.querySelector('section[aria-label="Tides"]')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
   const t = await text('section[aria-label="Tides"]');
-  expect(/Test Harbor \(synthetic\), NY/.test(t) && /mean lower low water/.test(t) && /ft \(/.test(t), 'tide card incomplete: ' + t.slice(0, 200));
+  expect(
+    /Test Harbor \(synthetic\), NY/.test(t) && /mean lower low water/.test(t) && /ft \(/.test(t),
+    'tide card incomplete: ' + t.slice(0, 200),
+  );
   await go('/place?place=tromso');
   await page.waitForFunction(() => /Tromsø: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 1500));

@@ -8,6 +8,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { formatClock, formatDayTime, startOfLocalDay } from '../lib/places';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { Eclipses } from '../components/Eclipses';
+import { MeteorShowers } from '../components/MeteorShowers';
 
 const QUARTER_LABEL = {
   new: 'New Moon',
@@ -159,6 +160,13 @@ export default function SkyPage() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section aria-labelledby="meteors-heading" className="mt-16">
+            <h2 id="meteors-heading" className="text-3xl">
+              Meteor showers
+            </h2>
+            <MeteorShowers place={place} now={now} />
           </section>
 
           <section aria-labelledby="eclipses-heading" className="mt-16">

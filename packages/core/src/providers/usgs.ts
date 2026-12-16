@@ -17,7 +17,7 @@
  * It has NOT yet been verified against the live service from this build
  * environment (outbound access to USGS was blocked). See docs/STATUS.md.
  */
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import type {
   EarthquakeEvent,
   EarthquakeExt,
@@ -40,55 +40,54 @@ export type UsgsPeriod = 'hour' | 'day' | 'week' | 'month';
 export const USGS_MAG_FEEDS: UsgsMagFeed[] = ['significant', '4.5', '2.5', '1.0', 'all'];
 export const USGS_PERIODS: UsgsPeriod[] = ['hour', 'day', 'week', 'month'];
 
-const nn = z.number().nullable().optional();
-const ns = z.string().nullable().optional();
+// zod/mini: the same checks as classic zod with a much smaller footprint, because this parser runs on
+// the home page and ships in the main script.
+const nn = z.optional(z.nullable(z.number()));
+const ns = z.optional(z.nullable(z.string()));
 
-const propertiesSchema = z
-  .object({
-    mag: z.number().nullable(),
-    place: ns,
-    time: z.number(),
-    updated: nn,
-    url: ns,
-    detail: ns,
-    felt: nn,
-    cdi: nn,
-    mmi: nn,
-    alert: ns,
-    status: ns,
-    tsunami: nn,
-    sig: nn,
-    net: ns,
-    magType: ns,
-    type: ns,
-    title: ns,
-    nst: nn,
-    dmin: nn,
-    rms: nn,
-    gap: nn,
-  })
-  .passthrough();
+const propertiesSchema = z.looseObject({
+  mag: z.nullable(z.number()),
+  place: ns,
+  time: z.number(),
+  updated: nn,
+  url: ns,
+  detail: ns,
+  felt: nn,
+  cdi: nn,
+  mmi: nn,
+  alert: ns,
+  status: ns,
+  tsunami: nn,
+  sig: nn,
+  net: ns,
+  magType: ns,
+  type: ns,
+  title: ns,
+  nst: nn,
+  dmin: nn,
+  rms: nn,
+  gap: nn,
+});
 
 const featureSchema = z.object({
   type: z.literal('Feature'),
-  id: z.string().min(1),
+  id: z.string().check(z.minLength(1)),
   properties: propertiesSchema,
   geometry: z.object({
     type: z.literal('Point'),
-    coordinates: z.array(z.number().nullable()).min(2),
+    coordinates: z.array(z.nullable(z.number())).check(z.minLength(2)),
   }),
 });
 
 const collectionSchema = z.object({
   type: z.literal('FeatureCollection'),
-  metadata: z
-    .object({
-      generated: z.number().nullable().optional(),
+  metadata: z.optional(
+    z.looseObject({
+      generated: z.optional(z.nullable(z.number())),
       title: ns,
       count: nn,
-    })
-    .passthrough()
-    .optional(),
+    }),
+  ),
   features: z.array(z.unknown()),
 });
 

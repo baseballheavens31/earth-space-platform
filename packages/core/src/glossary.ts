@@ -134,6 +134,16 @@ export const GLOSSARY: GlossaryEntry[] = [
     href: '/sky',
   },
   {
+    slug: 'meteor-shower',
+    term: 'Meteor shower and ZHR',
+    quick:
+      'Many meteors over a few nights, all appearing to come from one point in the sky (the radiant), as Earth crosses a stream of comet or asteroid debris.',
+    detail:
+      'The zenithal hourly rate (ZHR) is how many meteors one observer would see in an hour under a perfectly dark sky with the radiant straight overhead. Real counts are lower: a radiant 30° up roughly halves the rate, and moonlight or city lights hide the fainter meteors.',
+    related: ['eclipse'],
+    href: '/sky',
+  },
+  {
     slug: 'solar-flare',
     term: 'Solar flare',
     quick: 'A sudden burst of X-rays and other light from an active region on the Sun, lasting minutes to hours.',

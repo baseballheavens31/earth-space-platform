@@ -153,3 +153,11 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Checks:** typecheck clean; 135 tests (core 100, web 25, ingest 10); axe 0 violations at two widths in dark and in light, now including New York's place page with the tide card; browser click-through 19 of 19 steps.
 
 **Not verified:** tide and eclipse sections in a browser against real NOAA responses (the browser run used the mock; NOAA responses and the station lookup were checked live from the database).
+
+## Round 8 (16 December 2026)
+
+**Meteor showers** (sky page): the ten major annual showers, soonest first, each with its peak date, the best time on the peak night from the chosen place (radiant highest while the Sun is 12° or more down), the radiant's height then, a dark-sky upper bound on the hourly rate (ZHR × sin of radiant altitude), the Moon's phase at peak and whether it is up at the best time, the activity period, speed and parent body. Showers whose radiant never rises at the place, or whose peak night never gets dark, say so. Shower facts (solar longitude of maximum, radiant, speed, ZHR, activity period) are copied from the IMO 2027 Meteor Shower Calendar, Table 5, and credited on the page; everything else is calculated (`@esi/core/meteors`). Checks: all ten 2027 peaks fall on IMO's maximum dates (UTC); Moon phase matches the AMS figures (Lyrids 2027 about 95%, Eta Aquariids 2026 about 84%); Geminids from London peak around 2 a.m. with the radiant above 65°; Perseids never rise from Sydney and never get a dark sky from Svalbard in August. Glossary: "Meteor shower and ZHR".
+
+**Smaller main script:** the USGS earthquake parser and the NOAA temperature parser (both on the main-script path) now use `zod/mini` instead of classic zod, with identical checks. Main script 365 kB → 329 kB (117 → 107 kB gzip). Code-split pages that still use classic zod share it in a separate chunk. Also marked `@esi/core` as side-effect free.
+
+**Checks:** typecheck clean; 141 tests (core 106, web 25, ingest 10); axe 0 violations at two widths in dark and in light; browser click-through 19 of 19 steps (the sky step now also checks the meteor section).

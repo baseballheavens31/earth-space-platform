@@ -27,7 +27,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/sky',
     title: 'Sun, Moon and planets',
-    description: "Today's Moon phase, sunrise, sunset and twilight for your place, the planets you can see tonight, and the next eclipses visible from where you are.",
+    description: "Today's Moon phase, sunrise, sunset and twilight for your place, the planets you can see tonight, meteor shower peaks, and the next eclipses visible from where you are.",
   },
   {
     path: '/place',

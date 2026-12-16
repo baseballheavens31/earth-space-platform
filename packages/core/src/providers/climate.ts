@@ -3,7 +3,7 @@
  *  - NOAA GML Mauna Loa monthly CO2, CSV with '#' comment lines; -1 / -9.99 / -0.99 mark missing statistics.
  *  - NOAA NCEI Climate at a Glance, global land and ocean annual temperature departures (JSON, base 1901-2000).
  */
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { ProviderError, type RejectedRecord } from '../types';
 
 export const CO2_URL = 'https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv';
@@ -56,11 +56,8 @@ export function co2YearOnYear(months: Co2Month[]): { latest: Co2Month; yearEarli
 }
 
 const Ncei = z.object({
-  description: z.object({ title: z.string(), units: z.string(), base_period: z.string() }).passthrough(),
-  data: z.record(
-    z.string(),
-    z.object({ departure: z.number().nullable().optional(), anomaly: z.number().nullable().optional() }).passthrough(),
-  ),
+  description: z.looseObject({ title: z.string(), units: z.string(), base_period: z.string() }),
+  data: z.record(z.string(), z.looseObject({ departure: z.optional(z.nullable(z.number())), anomaly: z.optional(z.nullable(z.number())) })),
 });
 
 export interface YearAnomaly {
