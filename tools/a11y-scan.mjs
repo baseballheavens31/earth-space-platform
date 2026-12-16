@@ -18,7 +18,7 @@ const pages = [
   '/satellites?place=london',
   '/events',
   '/climate', '/volcanoes',
-  '/place?place=tromso',
+  '/place?place=tromso', '/place?place=new-york',
   '/does-not-exist',
 ];
 const browser = await puppeteer.launch({

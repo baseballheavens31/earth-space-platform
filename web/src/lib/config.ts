@@ -1,4 +1,4 @@
-import { CO2_URL, HANS_DEFAULT_BASE, NCEI_GLOBAL_ANNUAL_URL, SWPC_DEFAULT_BASE, USGS_DEFAULT_BASE } from '@esi/core';
+import { CO2_URL, COOPS_DEFAULT_BASE, HANS_DEFAULT_BASE, NCEI_GLOBAL_ANNUAL_URL, SWPC_DEFAULT_BASE, USGS_DEFAULT_BASE } from '@esi/core';
 
 /** Real USGS by default. The mock server is only ever used by pointing this at it for local verification. */
 export const USGS_BASE: string = import.meta.env.VITE_USGS_BASE ?? USGS_DEFAULT_BASE;
@@ -23,6 +23,9 @@ export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
 export const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
+/** NOAA tide predictions. */
+export const COOPS_BASE: string = import.meta.env.VITE_COOPS_BASE ?? COOPS_DEFAULT_BASE;
 
 /** USGS volcano notification service (HANS). */
 export const HANS_BASE: string = import.meta.env.VITE_HANS_BASE ?? HANS_DEFAULT_BASE;

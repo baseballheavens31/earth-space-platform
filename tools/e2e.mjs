@@ -97,6 +97,12 @@ await step('sky: choosing Tokyo updates the place and shows the Moon phase', asy
   await page.waitForFunction(() => location.search.includes('place=tokyo'), { timeout: 5000 });
   expect((await text('#place-heading')) === 'Tokyo', 'place heading did not change');
   expect(/% lit/.test(await text('#moon-heading')), 'moon heading missing');
+  await page.waitForSelector('#eclipses-heading', { timeout: 10000 });
+  const ecl = await page.evaluate(() => document.querySelector('#eclipses-heading')?.closest('section')?.textContent ?? '');
+  expect(
+    /Solar eclipses you can see from Tokyo/.test(ecl) && /ISO 12312-2/.test(ecl) && /2 August 2027/.test(ecl),
+    'eclipse section incomplete',
+  );
 });
 
 await step('asteroids table lists approaches', async () => {
@@ -126,6 +132,17 @@ await step('your place: shows aurora, sky, station pass, quakes and events for T
   await page.waitForFunction(() => /Tromsø: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
   const labels = await page.$$eval('main section[aria-label]', (els) => els.map((e) => e.getAttribute('aria-label')));
   expect(labels.length === 4, `sections: ${labels.join(', ')}`);
+});
+
+await step('your place: New York shows tides from the nearest station; Tromsø shows no tide card', async () => {
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => /The tide is (rising|falling)/.test(document.querySelector('section[aria-label="Tides"]')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('section[aria-label="Tides"]');
+  expect(/Test Harbor \(synthetic\), NY/.test(t) && /mean lower low water/.test(t) && /ft \(/.test(t), 'tide card incomplete: ' + t.slice(0, 200));
+  await go('/place?place=tromso');
+  await page.waitForFunction(() => /Tromsø: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  await new Promise((r) => setTimeout(r, 1500));
+  expect(!(await page.$('section[aria-label="Tides"]')), 'Tromsø should have no tide card');
 });
 
 await step('space menu opens, lists four sections and closes with Escape', async () => {

@@ -117,11 +117,21 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     slug: 'volcano-alert-level',
     term: 'Volcano alert level',
-    quick: 'The USGS rating of a US volcano: Normal, Advisory, Watch or Warning on the ground, with a Green to Red colour code for aviation.',
+    quick:
+      'The USGS rating of a US volcano: Normal, Advisory, Watch or Warning on the ground, with a Green to Red colour code for aviation.',
     detail:
       'Each US volcano observatory sets the levels for the volcanoes it monitors and announces every change in a public notice. The ground alert level describes hazards to people nearby; the aviation colour code describes the risk of ash to aircraft. Volcanoes without enough monitoring instruments may have no level assigned.',
     related: ['magnitude'],
     href: '/volcanoes',
+  },
+  {
+    slug: 'eclipse',
+    term: 'Eclipse (solar and lunar)',
+    quick: "A solar eclipse is the Moon passing in front of the Sun; a lunar eclipse is the Moon passing through Earth's shadow.",
+    detail:
+      'Solar eclipses are total, annular (a ring of Sun left around the Moon) or partial, and each is seen only along a narrow path or a wider region. Lunar eclipses are total, partial or penumbral (a faint dimming), and can be seen from anywhere the Moon is above the horizon. Never look at the Sun without proper eclipse glasses except during totality.',
+    related: [],
+    href: '/sky',
   },
   {
     slug: 'solar-flare',

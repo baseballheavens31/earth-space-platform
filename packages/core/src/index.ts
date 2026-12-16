@@ -13,3 +13,4 @@ export * from './providers/eonet';
 export * from './providers/aurora';
 export * from './providers/climate';
 export * from './providers/volcanoes';
+export * from './providers/tides';

@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { fetchUsgsNearby, haversineKm, parseEonet, type EarthquakeEvent } from '@esi/core';
 import { moonState, sunDay, compassPoint } from '@esi/core/sky';
 import { parseGp, predictPasses } from '@esi/core/passes';
+import { localSolarEclipses, lunarEclipseView, upcomingLunarEclipses } from '@esi/core/eclipses';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { AuroraCard } from '../components/AuroraCard';
+import { TidesCard } from '../components/TidesCard';
 import { MagnitudeBadge } from '../components/MagnitudeBadge';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -30,6 +32,9 @@ function Card({ title, to, linkLabel, children }: { title: string; to: string; l
     </section>
   );
 }
+
+const formatEclipseDate = (d: Date, tz: string | null) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, month: 'long', day: 'numeric', year: 'numeric' }).format(d);
 
 export default function PlacePage() {
   const { place, setPlace } = usePlace();
@@ -68,7 +73,12 @@ export default function PlacePage() {
   const sky = useMemo(() => {
     if (!mounted) return null;
     const dayStart = startOfLocalDay(now, tz);
-    return { moon: moonState(now), sun: sunDay(place.lat, place.lon, dayStart) };
+    const lunar =
+      upcomingLunarEclipses(now, 8).find(
+        (e) => e.kind !== 'penumbral' && lunarEclipseView(e, place.lat, place.lon).visibility !== 'none',
+      ) ?? null;
+    const solar = localSolarEclipses(now, place.lat, place.lon, 1)[0] ?? null;
+    return { moon: moonState(now), sun: sunDay(place.lat, place.lon, dayStart), lunar, solar };
     // Recompute each hour, not every minute.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, place.lat, place.lon, tz, Math.floor(nowMs / 3_600_000)]);
@@ -133,7 +143,25 @@ export default function PlacePage() {
               )}
             </p>
           )}
+          {sky && (sky.lunar || sky.solar) && (
+            <p className="mt-2 text-muted">
+              {sky.lunar && (
+                <>
+                  Next lunar eclipse you can see here: {sky.lunar.kind}, {formatEclipseDate(sky.lunar.peak, tz)}.{' '}
+                </>
+              )}
+              {sky.solar && (
+                <>
+                  Next solar eclipse:{' '}
+                  {sky.solar.kind === 'partial' ? `partial (${Math.round(sky.solar.obscuration * 100)}% covered)` : sky.solar.kind},{' '}
+                  {formatEclipseDate(sky.solar.peak.time, tz)}.
+                </>
+              )}
+            </p>
+          )}
         </Card>
+
+        {mounted && <TidesCard place={place} nowMs={nowMs} />}
 
         <Card title="Next space station pass" to={`/satellites?${q}`} linkLabel="All passes for both stations">
           {!gp.data ? (

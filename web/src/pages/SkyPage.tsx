@@ -7,6 +7,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { formatClock, formatDayTime, startOfLocalDay } from '../lib/places';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { Eclipses } from '../components/Eclipses';
 
 const QUARTER_LABEL = {
   new: 'New Moon',
@@ -158,6 +159,13 @@ export default function SkyPage() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section aria-labelledby="eclipses-heading" className="mt-16">
+            <h2 id="eclipses-heading" className="text-3xl">
+              Eclipses
+            </h2>
+            <Eclipses place={place} now={now} />
           </section>
         </>
       )}

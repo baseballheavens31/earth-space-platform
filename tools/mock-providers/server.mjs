@@ -265,6 +265,28 @@ const server = http.createServer((req, res) => {
     for (let y = 1850; y <= 2025; y += 1) data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
     return send(res, 200, { description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' }, data });
   }
+  if (url.pathname === '/rest/v1/rpc/tide_stations_near') {
+    // A station only near New York, so inland and foreign places get none (as in production).
+    let raw = '';
+    req.on('data', (c) => (raw += c));
+    req.on('end', () => {
+      let b = {};
+      try { b = JSON.parse(raw); } catch {}
+      const nearNy = Math.abs((b.p_lat ?? 0) - 40.7) < 0.5 && Math.abs((b.p_lon ?? 0) + 74.0) < 0.5;
+      send(res, 200, nearNy ? [{ id: '9900001', name: 'TEST HARBOR (synthetic)', state: 'NY', lat: 40.70, lon: -74.01, reference: true, distance_km: 1.5 }] : []);
+    });
+    return;
+  }
+  if (url.pathname === '/coops/datagetter') {
+    // SYNTHETIC semidiurnal tide: highs and lows every ~6h12m around the current time.
+    const preds = [];
+    const start = NOW - 12 * 3_600_000;
+    for (let i = 0; i < 12; i += 1) {
+      const t = new Date(start + i * 372 * 60_000 + 37 * 60_000);
+      preds.push({ t: t.toISOString().slice(0, 16).replace('T', ' '), v: (i % 2 ? 0.25 : 1.4).toFixed(3), type: i % 2 ? 'L' : 'H' });
+    }
+    return send(res, 200, { predictions: preds });
+  }
   if (url.pathname === '/rest/v1/rpc/aurora_at') {
     let raw = '';
     req.on('data', (c) => (raw += c));

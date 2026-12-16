@@ -16,7 +16,7 @@ const pages = [
   ['sat', '/satellites?place=london'],
   ['events', '/events'],
   ['climate', '/climate'], ['volcanoes', '/volcanoes'],
-  ['place', '/place?place=tromso'],
+  ['place', '/place?place=tromso'], ['place-ny', '/place?place=new-york'],
 ];
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/google-chrome',

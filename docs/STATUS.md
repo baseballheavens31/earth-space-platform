@@ -139,3 +139,17 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Checks:** typecheck clean; 121 tests (core 86, web 25, ingest 10); axe 0 violations at two widths in dark and in light (one found and fixed: the levels table scrolls sideways on phones and was not keyboard-reachable); browser click-through 18 of 18 steps.
 
 **Not verified:** the volcano page against real HANS data in a browser (the browser run used the mock; the real responses were checked from the database server).
+
+## Round 7 (16 December 2026)
+
+**Eclipses** (on the sky page, and the next one on Your place): solar eclipses that can be seen from the chosen place (with how much of the Sun is covered, or how long totality or the ring lasts, and local start, peak and end times with the Sun's height), the next six lunar eclipses with whether each is visible from the place (all, part or none, from the Moon's altitude through the eclipse), and the next six solar eclipses worldwide with the point of greatest eclipse. A safety line about eclipse glasses (ISO 12312-2) sits under the solar list. Calculated in the browser with astronomy-engine (new subpath export `@esi/core/eclipses`), checked against NASA's eclipse catalogue (Espenak): all 8 solar and 8 lunar eclipses from 2026 to 2029 match in type, greatest eclipse within 2 minutes after Delta T, greatest-eclipse positions within 1°, the 3 March 2026 lunar phase durations, Luxor's 6+ minutes of totality on 2 August 2027, about 90% coverage in New York on 8 April 2024, and which cities saw the 7 September 2025 lunar eclipse.
+
+**Tides** (Your place, US coasts): whether the tide is rising or falling, the next high or low, and the next four highs and lows with heights in feet and metres, from the nearest NOAA station within 40 km. The card does not appear inland or outside the US. NOAA's station list (3,502 stations) is copied weekly into `public.tide_stations` (migrations `…001000`, `…001100`) and searched with `public.tide_stations_near(lat, lon)`; predictions come from NOAA straight to the browser (CORS `*`) with the `application` parameter NOAA asks for. Notes: heights are above mean lower low water, weather changes real water levels, not for navigation. The Oceans division is now "partial".
+
+**Security advisor:** `public.aurora_at` no longer runs with elevated rights (`…000900`); the tables it reads were already public. The remaining notices are two internal tables with RLS and no policies, which is intended (no public access).
+
+**Live database:** all scheduled jobs succeeded in the last 24 hours (USGS 354 runs, aurora 27, events 6, stations 4, asteroids 2, sea ice 1), no failures.
+
+**Checks:** typecheck clean; 135 tests (core 100, web 25, ingest 10); axe 0 violations at two widths in dark and in light, now including New York's place page with the tide card; browser click-through 19 of 19 steps.
+
+**Not verified:** tide and eclipse sections in a browser against real NOAA responses (the browser run used the mock; NOAA responses and the station lookup were checked live from the database).

@@ -22,7 +22,8 @@ export async function fetchCached(datasetId: string, signal?: AbortSignal): Prom
     throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
   }
   if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
-  const rows = (await res.json().catch(() => null)) as { dataset_id: string; source_url: string; fetched_at: string; body: unknown }[] | null;
+  const rows = (await res.json().catch(() => null)) as
+    { dataset_id: string; source_url: string; fetched_at: string; body: unknown }[] | null;
   const row = Array.isArray(rows) ? rows[0] : undefined;
   if (!row) throw new ProviderError('not-found', 'This dataset has not been loaded yet.');
   return { datasetId: row.dataset_id, sourceUrl: row.source_url, fetchedAt: row.fetched_at, body: row.body };
@@ -37,6 +38,24 @@ export async function fetchAuroraAt(lat: number, lon: number, signal?: AbortSign
       signal,
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ p_lat: lat, p_lon: lon }),
+    });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
+  return res.json();
+}
+
+/** Nearest NOAA tide stations to a point (public.tide_stations_near); empty away from US coasts. */
+export async function fetchTideStationsNear(lat: number, lon: number, signal?: AbortSignal): Promise<unknown> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/tide_stations_near`, {
+      method: 'POST',
+      signal,
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ p_lat: lat, p_lon: lon, p_max_km: 40 }),
     });
   } catch (err) {
     if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');

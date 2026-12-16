@@ -14,3 +14,8 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 - `usgs-hans-monitored.json`: `https://volcanoes.usgs.gov/hans-public/api/volcano/getMonitoredVolcanoes` (45 kB, 69 entries: 66 green, 2 yellow, 1 orange; CORS `*`). First three entries (one is the "Alaskan Volcanoes" group notice with `vnum: null`) and every entry above green.
 - `usgs-hans-notices.json`: `https://volcanoes.usgs.gov/hans-public/api/notice/getNewestOrRecent` (85 kB, 76 notices; CORS `*`). First three notices.
 - `getElevatedVolcanoes` (2 kB, CORS `*`) matched the three non-green entries above; the site uses the monitored list, which includes them.
+
+## Round 7 (fetched 16 December 2026, ~21:05 UTC, from the database server)
+
+- `noaa-tides-8518750-hilo.json`: `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&product=predictions&datum=MLLW&time_zone=gmt&interval=hilo&units=metric&format=json&begin_date=20261216&range=48&application=earth-space-intelligence` (The Battery, New York; complete response, CORS `*`).
+- The station list (`mdapi/prod/webapi/stations.json?type=tidepredictions`, 3,502 stations, ~119 kB compressed, CORS `*`) is copied weekly into `public.tide_stations` by `ops.refresh_tide_stations()` and queried with `public.tide_stations_near(lat, lon)`. Live check: New York → Brooklyn Bridge (1.4 km) and The Battery (1.5 km); Honolulu → HONOLULU (0.8 km); Chicago → none, as expected for the Great Lakes.
