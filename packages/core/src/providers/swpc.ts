@@ -19,6 +19,8 @@ export const swpcUrls = (base: string = SWPC_DEFAULT_BASE) => ({
   kp: `${base}/products/noaa-planetary-k-index.json`,
   kpForecast: `${base}/products/noaa-planetary-k-index-forecast.json`,
   solarWind: `${base}/json/rtsw/rtsw_wind_1m.json`,
+  xrays: `${base}/json/goes/primary/xrays-1-day.json`,
+  flares: `${base}/json/goes/primary/xray-flares-7-day.json`,
 });
 
 type Row = Record<string, unknown>;
@@ -37,7 +39,8 @@ export function swpcRows(json: unknown, product: string): Row[] {
       return out;
     });
   }
-  if (first !== null && typeof first === 'object') return json.filter((r): r is Row => r !== null && typeof r === 'object' && !Array.isArray(r));
+  if (first !== null && typeof first === 'object')
+    return json.filter((r): r is Row => r !== null && typeof r === 'object' && !Array.isArray(r));
   throw new ProviderError('schema', `${product}: rows were neither header-style arrays nor objects.`);
 }
 
@@ -92,7 +95,12 @@ function kindOf(v: unknown, fallback: KpKind): KpKind {
   return fallback;
 }
 
-function parseKpRows(json: unknown, product: string, fallback: KpKind, ctx: { fetchedAt: string; sourceUrl: string }): SeriesResult<KpPoint> {
+function parseKpRows(
+  json: unknown,
+  product: string,
+  fallback: KpKind,
+  ctx: { fetchedAt: string; sourceUrl: string },
+): SeriesResult<KpPoint> {
   const rows = swpcRows(json, product);
   const points: KpPoint[] = [];
   const rejected: RejectedRecord[] = [];
@@ -100,7 +108,10 @@ function parseKpRows(json: unknown, product: string, fallback: KpKind, ctx: { fe
     const time = parseSwpcTime(field(row, 'time_tag'));
     const kp = num(field(row, 'kp', 'kp_index', 'estimated_kp'));
     if (!time || kp === null || kp < 0 || kp > 9) {
-      rejected.push({ providerEventId: `${product}#${i}`, reason: !time ? 'Missing or unreadable time_tag.' : 'Kp missing or outside 0 to 9.' });
+      rejected.push({
+        providerEventId: `${product}#${i}`,
+        reason: !time ? 'Missing or unreadable time_tag.' : 'Kp missing or outside 0 to 9.',
+      });
       return;
     }
     const scale = field(row, 'noaa_scale');
@@ -196,4 +207,121 @@ export async function fetchKpForecast(opts: FetchOptions = {}) {
 export async function fetchSolarWind(opts: FetchOptions = {}) {
   const sourceUrl = swpcUrls(opts.baseUrl).solarWind;
   return parseSolarWind(await getSwpcJson(sourceUrl, opts), { fetchedAt: (opts.now?.() ?? new Date()).toISOString(), sourceUrl });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Solar X-rays and flares (GOES primary satellite). Flare classes come from the 0.1-0.8 nm flux:
+// A < 1e-7 W/m², B < 1e-6, C < 1e-5, M < 1e-4, X above; the number is the multiple of the class floor.
+
+export interface XrayPoint {
+  time: string;
+  /** 0.1-0.8 nm ("long") flux in W/m², the band flare classes are defined on. */
+  fluxWm2: number;
+}
+
+const CLASS_FLOORS: [string, number][] = [
+  ['X', 1e-4],
+  ['M', 1e-5],
+  ['C', 1e-6],
+  ['B', 1e-7],
+  ['A', 1e-8],
+];
+
+/** "C9.7" style class for a 0.1-0.8 nm flux, or null below the A floor or for bad input. */
+export function flareClass(fluxWm2: number): string | null {
+  if (!Number.isFinite(fluxWm2) || fluxWm2 <= 0) return null;
+  for (const [letter, floor] of CLASS_FLOORS) {
+    if (fluxWm2 >= floor) {
+      const mult = Math.floor((fluxWm2 / floor) * 10) / 10;
+      return `${letter}${letter === 'X' ? mult.toFixed(1).replace(/\.0$/, '') : mult.toFixed(1)}`;
+    }
+  }
+  return null;
+}
+
+/** Flux in W/m² for a class string such as "M2.5" or "X10"; null if unreadable. */
+export function classToFlux(cls: unknown): number | null {
+  if (typeof cls !== 'string') return null;
+  const m = /^([ABCMX])(\d+(?:\.\d+)?)$/.exec(cls.trim().toUpperCase());
+  if (!m) return null;
+  const floor = CLASS_FLOORS.find(([l]) => l === m[1])![1];
+  return floor * Number(m[2]);
+}
+
+/** NOAA radio blackout scale for a peak 0.1-0.8 nm flux (R1 at M1, R2 at M5, R3 at X1, R4 at X10, R5 at X20). */
+export function rScale(fluxWm2: number): { level: 0 | 1 | 2 | 3 | 4 | 5; label: string } {
+  if (fluxWm2 >= 2e-3) return { level: 5, label: 'R5 extreme radio blackout' };
+  if (fluxWm2 >= 1e-3) return { level: 4, label: 'R4 severe radio blackout' };
+  if (fluxWm2 >= 1e-4) return { level: 3, label: 'R3 strong radio blackout' };
+  if (fluxWm2 >= 5e-5) return { level: 2, label: 'R2 moderate radio blackout' };
+  if (fluxWm2 >= 1e-5) return { level: 1, label: 'R1 minor radio blackout' };
+  return { level: 0, label: 'No radio blackout' };
+}
+
+export function parseXrays(json: unknown, ctx: { fetchedAt: string; sourceUrl: string }): SeriesResult<XrayPoint> {
+  const rows = swpcRows(json, 'xrays-1-day');
+  const points: XrayPoint[] = [];
+  const rejected: RejectedRecord[] = [];
+  rows.forEach((row, i) => {
+    if (field(row, 'energy') !== '0.1-0.8nm') return; // the short band is not used for classes
+    const time = parseSwpcTime(field(row, 'time_tag'));
+    const flux = num(field(row, 'flux'));
+    if (!time || flux === null || flux <= 0 || flux > 1) {
+      rejected.push({
+        providerEventId: `xrays#${i}`,
+        reason: !time ? 'Missing or unreadable time_tag.' : 'Flux missing or outside the physical range.',
+      });
+      return;
+    }
+    points.push({ time, fluxWm2: flux });
+  });
+  points.sort((a, b) => a.time.localeCompare(b.time));
+  return { points, rejected, ...ctx };
+}
+
+export interface Flare {
+  begin: string;
+  peak: string | null;
+  end: string | null;
+  /** Peak class as NOAA reports it ("C9.7"); null while a flare is still rising. */
+  peakClass: string | null;
+  peakFluxWm2: number | null;
+  /** True when NOAA has not yet reported an end time. */
+  ongoing: boolean;
+}
+
+export function parseFlares(json: unknown, ctx: { fetchedAt: string; sourceUrl: string }): SeriesResult<Flare> {
+  const rows = swpcRows(json, 'xray-flares-7-day');
+  const points: Flare[] = [];
+  const rejected: RejectedRecord[] = [];
+  rows.forEach((row, i) => {
+    const begin = parseSwpcTime(field(row, 'begin_time'));
+    if (!begin) {
+      rejected.push({ providerEventId: `flares#${i}`, reason: 'Missing or unreadable begin_time.' });
+      return;
+    }
+    const cls = field(row, 'max_class');
+    const peakClass = typeof cls === 'string' && classToFlux(cls) !== null ? cls.trim().toUpperCase() : null;
+    const flux = num(field(row, 'max_xrlong'));
+    const end = parseSwpcTime(field(row, 'end_time'));
+    points.push({
+      begin,
+      peak: parseSwpcTime(field(row, 'max_time')),
+      end,
+      peakClass,
+      peakFluxWm2: flux !== null && flux > 0 ? flux : peakClass ? classToFlux(peakClass) : null,
+      ongoing: !end,
+    });
+  });
+  points.sort((a, b) => a.begin.localeCompare(b.begin));
+  return { points, rejected, ...ctx };
+}
+
+export async function fetchXrays(opts: FetchOptions = {}) {
+  const sourceUrl = swpcUrls(opts.baseUrl).xrays;
+  return parseXrays(await getSwpcJson(sourceUrl, opts), { fetchedAt: (opts.now?.() ?? new Date()).toISOString(), sourceUrl });
+}
+export async function fetchFlares(opts: FetchOptions = {}) {
+  const sourceUrl = swpcUrls(opts.baseUrl).flares;
+  return parseFlares(await getSwpcJson(sourceUrl, opts), { fetchedAt: (opts.now?.() ?? new Date()).toISOString(), sourceUrl });
 }

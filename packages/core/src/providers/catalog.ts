@@ -37,7 +37,8 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
     licenseSummary: 'U.S. Government work, generally public domain. Credit USGS. Third-party content on USGS pages may differ.',
     attributionText: 'Earthquake data: U.S. Geological Survey, Earthquake Hazards Program.',
     commercialUse: 'unverified',
-    rateLimitNote: 'No key. Summary feeds regenerate about every minute; automated apps are told to prefer the GeoJSON feeds over the search API.',
+    rateLimitNote:
+      'No key. Summary feeds regenerate about every minute; automated apps are told to prefer the GeoJSON feeds over the search API.',
     integrationNotes: [
       'Use summary GeoJSON feeds for live data and /fdsnws/event/1/query for history.',
       'Events are revised and sometimes deleted: store revisions, never assume immutability.',
@@ -72,7 +73,8 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
     licenseSummary: 'U.S. Government data. Historical archive at NOAA NCEI.',
     attributionText: 'Space weather data: NOAA Space Weather Prediction Center.',
     commercialUse: 'unverified',
-    rateLimitNote: 'Static JSON/text/image files on a fixed cadence (1 minute to daily). No published limit; cache and respect refresh intervals.',
+    rateLimitNote:
+      'Static JSON/text/image files on a fixed cadence (1 minute to daily). No published limit; cache and respect refresh intervals.',
     integrationNotes: [
       'JSON structures change: SWPC announced reformatting of several products (Service Change Notice 26-21). Validate every payload and alert on schema drift.',
       'Use NCEI for long-term history.',
@@ -116,7 +118,10 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
       "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS), part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE).",
     commercialUse: 'unverified',
     rateLimitNote: 'Free MAP_KEY: 5,000 transactions per 10-minute interval; large requests can count as several.',
-    integrationNotes: ['Each day of range counts as a transaction.', 'Prefer area queries and cache results; 504s have been reported under load.'],
+    integrationNotes: [
+      'Each day of range counts as a transaction.',
+      'Prefer area queries and cache results; 504s have been reported under load.',
+    ],
     verifiedAt: null,
     phase: 2,
   },
@@ -125,7 +130,8 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
     name: 'CelesTrak (orbital elements)',
     homepageUrl: 'https://celestrak.org/',
     requiresKey: false,
-    licenseSummary: 'Free public use under a usage policy. Space-Track has a separate data-use agreement limiting redistribution of the raw catalogue.',
+    licenseSummary:
+      'Free public use under a usage policy. Space-Track has a separate data-use agreement limiting redistribution of the raw catalogue.',
     attributionText: 'Orbital data: CelesTrak.',
     commercialUse: 'unverified',
     rateLimitNote: 'Fair use: about one download per update cycle (roughly every 2 hours). Limits are being enforced for large sets.',

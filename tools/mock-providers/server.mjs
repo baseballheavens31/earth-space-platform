@@ -182,7 +182,27 @@ const EONET = { title: 'SYNTHETIC TEST DATA (mock server)', events: [
   { id: 'TEST_3', title: 'TEST Tropical Cyclone', description: null, closed: null, categories: [{ id: 'severeStorms', title: 'Severe Storms' }], sources: [{ id: 'JTWC', url: 'https://example.invalid' }], geometry: [0, 1, 2, 3].map((i) => ({ date: new Date(NOW - (3 - i) * 21_600_000).toISOString(), type: 'Point', coordinates: [-160 - i * 1.5, -10 - i * 0.8], magnitudeUnit: 'kts', magnitudeValue: 50 + i * 5 })) },
   { id: 'TEST_4', title: 'TEST Iceberg A1', description: null, closed: null, categories: [{ id: 'seaLakeIce', title: 'Sea and Lake Ice' }], sources: [{ id: 'NATICE', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 40 * 86_400_000).toISOString(), type: 'Point', coordinates: [-40, -65], magnitudeUnit: 'NM^2', magnitudeValue: 70 }, { date: new Date(NOW - 3 * 86_400_000).toISOString(), type: 'Point', coordinates: [-38, -64], magnitudeUnit: 'NM^2', magnitudeValue: 68 }] },
 ] };
+// SYNTHETIC sea ice summary in the shape ops.refresh_sea_ice() stores: a seasonal cycle below an average.
+function seaIce(peakDoy, max, min, shift) {
+  const days = [];
+  const md = (d) => d.toISOString().slice(5, 10);
+  const lastDay = new Date(Date.UTC(new Date(NOW).getUTCFullYear(), new Date(NOW).getUTCMonth(), new Date(NOW).getUTCDate() - 1));
+  const val = (d) => {
+    const doy = (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000;
+    return Number(((max + min) / 2 + ((max - min) / 2) * Math.cos(((doy - peakDoy) / 365) * 2 * Math.PI)).toFixed(3));
+  };
+  for (let t = Date.UTC(lastDay.getUTCFullYear() - 1, 0, 1); t <= lastDay.getTime(); t += 86_400_000) {
+    const d = new Date(t);
+    days.push([d.toISOString().slice(0, 10), Number((val(d) - shift).toFixed(3))]);
+  }
+  const clim = [];
+  for (let t = Date.UTC(2000, 0, 1); t < Date.UTC(2001, 0, 1); t += 86_400_000) clim.push([md(new Date(t)), val(new Date(t))]);
+  const mins = [];
+  for (let y = 1979; y < lastDay.getUTCFullYear(); y += 1) mins.push([y, `${y}-0${peakDoy > 180 ? 3 : 9}-15`, Number((min - (y - 1979) * 0.03).toFixed(3))]);
+  return { lastDate: lastDay.toISOString().slice(0, 10), recent: days, climatology: clim, yearlyMinimum: mins };
+}
 const CACHE = {
+  'nsidc-sea-ice': { dataset_id: 'nsidc-sea-ice', source_url: 'mock', fetched_at: new Date(NOW - 3 * 3_600_000).toISOString(), body: { note: 'SYNTHETIC TEST DATA (mock server)', north: seaIce(65, 15, 6, 1.2), south: seaIce(258, 18, 3, 0.8) } },
   'eonet-open-30d': { dataset_id: 'eonet-open-30d', source_url: 'mock', fetched_at: new Date(NOW - 20 * 60_000).toISOString(), body: EONET },
   'jpl-cad-60d': { dataset_id: 'jpl-cad-60d', source_url: 'mock', fetched_at: new Date(NOW - 40 * 60_000).toISOString(), body: CAD },
   'celestrak-stations': { dataset_id: 'celestrak-stations', source_url: 'mock', fetched_at: new Date(NOW - 50 * 60_000).toISOString(), body: GP },
@@ -263,6 +283,24 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
   if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);
   if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
+  if (url.pathname === '/json/goes/primary/xrays-1-day.json') {
+    // SYNTHETIC: a quiet B-class background with one M1.8 flare four hours ago.
+    const rows = [];
+    for (let i = 1440; i >= 1; i -= 1) {
+      const t = new Date(NOW - i * 60_000).toISOString().slice(0, 17) + '00Z';
+      const dt = (i - 240) / 12;
+      const flux = 4e-7 * (1 + 0.1 * Math.sin(i / 37)) + 1.8e-5 * Math.exp(-dt * dt);
+      rows.push({ time_tag: t, satellite: 99, flux: flux / 20, energy: '0.05-0.4nm' }, { time_tag: t, satellite: 99, flux, energy: '0.1-0.8nm' });
+    }
+    return send(res, 200, rows);
+  }
+  if (url.pathname === '/json/goes/primary/xray-flares-7-day.json') {
+    const at = (min) => new Date(NOW - min * 60_000).toISOString().slice(0, 17) + '00Z';
+    return send(res, 200, [
+      { begin_time: at(3 * 1440), max_time: at(3 * 1440 - 9), end_time: at(3 * 1440 - 20), max_class: 'C3.1', max_xrlong: 3.1e-6, satellite: 99 },
+      { begin_time: at(252), max_time: at(240), end_time: at(225), max_class: 'M1.8', max_xrlong: 1.8e-5, satellite: 99 },
+    ]);
+  }
 
   send(res, 404, { error: 'not found', path: url.pathname });
 });

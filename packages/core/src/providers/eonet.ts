@@ -98,6 +98,6 @@ export function parseEonet(json: unknown): { events: NaturalEvent[]; rejected: R
 /** Readable size: "908 acres", "55 knots", "70 square nautical miles". */
 export function describeMagnitude(p: TrackPoint): string | null {
   if (p.magnitude === null) return null;
-  const unit = p.magnitudeUnit === 'kts' ? 'knots' : p.magnitudeUnit === 'NM^2' ? 'square nautical miles' : p.magnitudeUnit ?? '';
+  const unit = p.magnitudeUnit === 'kts' ? 'knots' : p.magnitudeUnit === 'NM^2' ? 'square nautical miles' : (p.magnitudeUnit ?? '');
   return `${p.magnitude.toLocaleString('en-US')} ${unit}`.trim();
 }

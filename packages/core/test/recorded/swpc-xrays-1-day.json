@@ -1,0 +1,198 @@
+[
+{
+"time_tag": "2026-12-15T16:58:00Z",
+"satellite": 18,
+"flux": 2.127898524051375e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-15T16:58:00Z",
+"satellite": 18,
+"flux": 3.3911058494595636e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-15T18:58:00Z",
+"satellite": 18,
+"flux": 1.2167648000271925e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-15T18:58:00Z",
+"satellite": 18,
+"flux": 3.9247305494427565e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-15T20:58:00Z",
+"satellite": 18,
+"flux": 9.999999717180685e-10,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-15T20:58:00Z",
+"satellite": 18,
+"flux": 3.388929883385572e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-15T22:58:00Z",
+"satellite": 18,
+"flux": 9.999999717180685e-10,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-15T22:58:00Z",
+"satellite": 18,
+"flux": 3.1284415058507875e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T00:58:00Z",
+"satellite": 18,
+"flux": 9.999999717180685e-10,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T00:58:00Z",
+"satellite": 18,
+"flux": 3.003796678058279e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T02:58:00Z",
+"satellite": 18,
+"flux": 2.4028696810063366e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T02:58:00Z",
+"satellite": 18,
+"flux": 2.6681453846322256e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T04:58:00Z",
+"satellite": 18,
+"flux": 1.1266919841546041e-08,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T04:58:00Z",
+"satellite": 18,
+"flux": 3.3639142316133075e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T06:58:00Z",
+"satellite": 18,
+"flux": 5.657557089477905e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T06:58:00Z",
+"satellite": 18,
+"flux": 2.5221797272934054e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T08:58:00Z",
+"satellite": 18,
+"flux": 3.039718476927078e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T08:58:00Z",
+"satellite": 18,
+"flux": 2.3256724546172336e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T10:58:00Z",
+"satellite": 18,
+"flux": 9.999999717180685e-10,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T10:58:00Z",
+"satellite": 18,
+"flux": 2.4767567197159224e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T12:58:00Z",
+"satellite": 18,
+"flux": 7.484539210622643e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T12:58:00Z",
+"satellite": 18,
+"flux": 2.5636617806412687e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T14:58:00Z",
+"satellite": 18,
+"flux": 6.586369671879311e-09,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T14:58:00Z",
+"satellite": 18,
+"flux": 2.6351074211561354e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T16:54:00Z",
+"satellite": 18,
+"flux": 1.3159701772735843e-08,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T16:54:00Z",
+"satellite": 18,
+"flux": 5.220764478508499e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+},
+{
+"time_tag": "2026-12-16T16:55:00Z",
+"satellite": 18,
+"flux": 1.1385642650907357e-08,
+"electron_contaminaton": true,
+"energy": "0.05-0.4nm"
+},
+{
+"time_tag": "2026-12-16T16:55:00Z",
+"satellite": 18,
+"flux": 5.228525310485566e-07,
+"electron_contaminaton": false,
+"energy": "0.1-0.8nm"
+}
+]

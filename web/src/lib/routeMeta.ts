@@ -37,7 +37,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/climate',
     title: 'Carbon dioxide and a warming planet',
-    description: "NOAA's Mauna Loa carbon dioxide record since 1958 and global temperature since 1850, explained in plain language.",
+    description: 'Carbon dioxide at Mauna Loa since 1958, global temperature since 1850 and Arctic and Antarctic sea ice since 1978, from NOAA and NSIDC.',
   },
   {
     path: '/events',

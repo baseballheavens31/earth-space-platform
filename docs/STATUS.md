@@ -117,3 +117,13 @@ Still unverified: the web app reading Supabase from a real browser (works agains
 **Checks:** typecheck clean; 107 tests (core 72, web 25, ingest 10); axe 0 violations on 14 routes at two widths in dark and 13 routes in light (`tools/a11y-scan.mjs`, `tools/a11y-light.mjs`; both need `puppeteer-core` and `axe-core` on NODE_PATH); browser click-through 16 of 16 steps with no console errors; initial JS 421 kB (131 kB gzip), the climate page loads 13 kB on demand.
 
 **Not verified:** the climate page reading real NOAA files from a browser (verified headers and formats from the server; the browser run used the mock).
+
+## Round 5 (16 December 2026)
+
+**Solar flares** on the space weather page: the current solar X-ray level as a flare class (from GOES, 0.1-0.8 nm band), a 24-hour chart on a logarithmic A-to-X scale with C-class and larger flares labelled at their peak, the day's highest level with NOAA's radio blackout rating (R1-R5), and the flares of the past 7 days (largest highlighted, full list in a table). Both SWPC files send CORS `*` and are read in the browser. Classes are computed from flux and checked both ways in tests; R-scale thresholds follow NOAA's published scale. Glossary: "Solar flare" and "Radio blackout scale".
+
+**Sea ice** on the climate page: Arctic and Antarctic extent for this year, last year and the 1981-2010 average through the calendar year, today's value against the average for that date, this year's (or last year's) minimum ranked among all completed years, and a table of every yearly minimum. NSIDC's daily CSVs (~2 MB each) send no CORS header, so a new database function `ops.refresh_sea_ice()` (migration `20261216000800_sea_ice.sql`, cron daily at 15:41 UTC) fetches both and stores a 50 kB summary in `provider_cache` (`nsidc-sea-ice`). It keeps the previous copy if the format changes. Checked against the full live file: Arctic record low 3.340 million km² on 16 September 2012 (daily value), which matches NSIDC. Provider NSIDC added with commercial use "unverified" (NSIDC asks for citation; no restriction stated).
+
+**Checks:** typecheck clean; 116 tests (core 81, web 25, ingest 10); axe 0 violations at two widths in dark and in light; browser click-through 17 of 17 steps with no console errors; anonymous read of the sea ice cache confirmed on the live database; anonymous users cannot run the refresh.
+
+**Not verified:** the flare and sea ice sections against real data in a browser (the browser runs used the mock; the real files were checked from the database server).

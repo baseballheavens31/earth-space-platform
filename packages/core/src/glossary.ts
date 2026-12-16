@@ -115,9 +115,30 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ['magnitude', 'intensity'],
   },
   {
+    slug: 'solar-flare',
+    term: 'Solar flare',
+    quick: 'A sudden burst of X-rays and other light from an active region on the Sun, lasting minutes to hours.',
+    detail:
+      'Flares are graded A, B, C, M or X by the peak X-ray brightness that the GOES satellites measure in the 0.1 to 0.8 nm band. Each letter is ten times brighter than the one before, and the number after it is a multiplier: M5 is five times M1, and an X10 is ten times X1. Strong flares are sometimes, but not always, accompanied by a coronal mass ejection, which is what drives geomagnetic storms.',
+    related: ['r-scale', 'kp-index'],
+    href: '/space-weather',
+    topic: 'space-weather',
+  },
+  {
+    slug: 'r-scale',
+    term: 'Radio blackout scale (R1 to R5)',
+    quick: "NOAA's scale for how much a flare disrupts high-frequency radio on the sunlit side of Earth, from R1 (minor) to R5 (extreme).",
+    detail:
+      'R1 starts at an M1 flare, R2 at M5, R3 at X1, R4 at X10 and R5 at X20. The effect lasts about as long as the flare and is felt mainly by aviation, maritime and amateur HF radio users, and by some navigation signals.',
+    related: ['solar-flare'],
+    href: '/space-weather',
+    topic: 'space-weather',
+  },
+  {
     slug: 'kp-index',
     term: 'Kp index',
-    quick: 'A 0 to 9 measure of how disturbed Earth\'s magnetic field is worldwide, given for each 3-hour period. 5 or more is a geomagnetic storm.',
+    quick:
+      "A 0 to 9 measure of how disturbed Earth's magnetic field is worldwide, given for each 3-hour period. 5 or more is a geomagnetic storm.",
     detail:
       'Kp combines readings from ground magnetometers around the world. It is quasi-logarithmic, and values are often written in thirds: 5- (4.67), 5o (5.00), 5+ (5.33). NOAA publishes an estimated Kp in near real time; the definitive Kp is produced later from more stations.',
     related: ['g-scale', 'solar-wind'],
@@ -127,7 +148,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     slug: 'g-scale',
     term: 'NOAA G scale',
-    quick: 'NOAA\'s five-step scale for geomagnetic storms, from G1 (minor, Kp 5) to G5 (extreme, Kp 9).',
+    quick: "NOAA's five-step scale for geomagnetic storms, from G1 (minor, Kp 5) to G5 (extreme, Kp 9).",
     detail:
       'G1 storms are common and can make aurora visible farther from the poles than usual. Strong storms (G3 and above) can affect power grids, satellite operations, radio communication and GPS accuracy. NOAA SWPC issues the official watches, warnings and alerts.',
     related: ['kp-index'],
@@ -137,7 +158,8 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     slug: 'solar-wind',
     term: 'Solar wind',
-    quick: 'A continuous stream of charged particles from the Sun. Its speed and density are measured by spacecraft between Earth and the Sun.',
+    quick:
+      'A continuous stream of charged particles from the Sun. Its speed and density are measured by spacecraft between Earth and the Sun.',
     detail:
       'Spacecraft at the L1 point, about 1.5 million km sunward of Earth, give roughly an hour of advance notice of changes. Faster and denser wind, especially with a southward magnetic field, is more likely to drive geomagnetic activity.',
     related: ['kp-index'],
@@ -147,7 +169,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   {
     slug: 'aurora',
     term: 'Aurora',
-    quick: 'Light emitted high in the atmosphere when charged particles guided by Earth\'s magnetic field strike air molecules.',
+    quick: "Light emitted high in the atmosphere when charged particles guided by Earth's magnetic field strike air molecules.",
     detail:
       'Aurora is usually seen near the poles. During geomagnetic storms the auroral zone expands, so it can be seen farther from the poles. Clouds, moonlight and light pollution matter as much as the Kp value. NOAA SWPC publishes a short-term aurora forecast.',
     related: ['kp-index', 'g-scale'],

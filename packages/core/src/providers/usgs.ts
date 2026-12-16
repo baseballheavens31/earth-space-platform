@@ -203,8 +203,7 @@ function mapFeature(feature: Feature, ctx: ParseContext): Mapped {
     detailUrl: p.detail ?? null,
   };
 
-  const title =
-    p.title ?? (magnitude !== null ? `M ${magnitude.toFixed(1)} - ${place ?? 'Unknown location'}` : place ?? 'Earthquake');
+  const title = p.title ?? (magnitude !== null ? `M ${magnitude.toFixed(1)} - ${place ?? 'Unknown location'}` : (place ?? 'Earthquake'));
 
   return {
     ok: true,
@@ -226,10 +225,7 @@ function mapFeature(feature: Feature, ctx: ParseContext): Mapped {
   };
 }
 
-export function parseUsgsFeed(
-  json: unknown,
-  opts: { fetchedAt: string; sourceUrl: string },
-): FeedResult<EarthquakeEvent> {
+export function parseUsgsFeed(json: unknown, opts: { fetchedAt: string; sourceUrl: string }): FeedResult<EarthquakeEvent> {
   const top = collectionSchema.safeParse(json);
   if (!top.success) {
     throw new ProviderError('schema', 'The earthquake service returned data in an unexpected format.');
@@ -292,11 +288,7 @@ async function getJson(url: string, opts: FetchOptions): Promise<unknown> {
   }
 }
 
-export async function fetchUsgsFeed(
-  mag: UsgsMagFeed,
-  period: UsgsPeriod,
-  opts: FetchOptions = {},
-): Promise<FeedResult<EarthquakeEvent>> {
+export async function fetchUsgsFeed(mag: UsgsMagFeed, period: UsgsPeriod, opts: FetchOptions = {}): Promise<FeedResult<EarthquakeEvent>> {
   const url = usgsFeedUrl(mag, period, opts.baseUrl);
   const fetchedAt = (opts.now?.() ?? new Date()).toISOString();
   const json = await getJson(url, opts);

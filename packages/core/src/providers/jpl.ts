@@ -38,7 +38,20 @@ export interface CloseApproach {
   timeUncertainty: string | null;
 }
 
-const MONTHS: Record<string, string> = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+const MONTHS: Record<string, string> = {
+  Jan: '01',
+  Feb: '02',
+  Mar: '03',
+  Apr: '04',
+  May: '05',
+  Jun: '06',
+  Jul: '07',
+  Aug: '08',
+  Sep: '09',
+  Oct: '10',
+  Nov: '11',
+  Dec: '12',
+};
 
 /** "2026-Dec-16 05:17" -> ISO. */
 export function parseCadDate(s: string): string | null {
@@ -83,7 +96,9 @@ export function parseCad(json: unknown): { approaches: CloseApproach[]; rejected
     const h = num(get('h'));
     const diameter = num(get('diameter'));
     // JPL wraps provisional designations in parentheses: "(2026 XY)". Show them bare.
-    const fullname = String(get('fullname') ?? '').trim().replace(/^\(([^()]+)\)$/, '$1');
+    const fullname = String(get('fullname') ?? '')
+      .trim()
+      .replace(/^\(([^()]+)\)$/, '$1');
     approaches.push({
       designation: des,
       name: fullname || des,

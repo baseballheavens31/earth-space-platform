@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { co2YearOnYear, decadeMean, fetchCo2, fetchGlobalTemperature, warmestYears, type Co2Month, type YearAnomaly } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { SeaIce } from '../components/SeaIce';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
@@ -161,7 +162,7 @@ export default function ClimatePage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate' }]}
         title="Carbon dioxide and a warming planet"
-        lede="Two of the longest and most trusted measurements of the climate: carbon dioxide in the air above Hawaii since 1958, and Earth's average temperature since 1850."
+        lede="Long, trusted measurements of the climate: carbon dioxide in the air above Hawaii since 1958, Earth's average temperature since 1850, and polar sea ice since 1978."
       />
 
       <section aria-labelledby="co2-heading">
@@ -295,6 +296,17 @@ export default function ClimatePage() {
         )}
       </section>
 
+      <section aria-labelledby="ice-heading" className="mt-16">
+        <h2 id="ice-heading" className="text-3xl">
+          Sea ice
+        </h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          Satellites have measured the area of ocean covered by sea ice at both poles every day since late 1978. Arctic ice is smallest in
+          September and Antarctic ice in February.
+        </p>
+        <SeaIce />
+      </section>
+
       <section aria-labelledby="read-heading" className="mt-16">
         <h2 id="read-heading" className="text-3xl">
           How to read this
@@ -323,6 +335,13 @@ export default function ClimatePage() {
             </dd>
           </div>
           <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">What sea ice "extent" means</dt>
+            <dd className="mt-1 text-muted">
+              The total area of ocean where at least 15% of the surface is covered by ice. It says nothing about how thick the ice is.
+              Arctic ice has shrunk clearly since 1979; Antarctic ice changed little until 2016 and has been mostly low since.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
             <dt className="font-display text-xl">Why single years vary</dt>
             <dd className="mt-1 text-muted">
               Natural swings such as El Niño and La Niña and large volcanic eruptions push individual years up or down. The long-term rise
@@ -348,7 +367,13 @@ export default function ClimatePage() {
           NOAA NCEI Climate at a Glance <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
-        . Read directly from NOAA in your browser; recent months are provisional and can be revised.
+        , and the{' '}
+        <a href="https://nsidc.org/data/g02135" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
+          NSIDC Sea Ice Index, version 4 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>{' '}
+        (Fetterer and others, National Snow and Ice Data Center). NOAA files are read directly in your browser; sea ice is copied once a day
+        by our server because NSIDC's files cannot be read from a browser. Recent values are provisional and can be revised.
       </p>
     </div>
   );

@@ -2,3 +2,9 @@ Trimmed copies of REAL provider responses, fetched 2026-12-16 ~14:55 UTC from th
 database server (the build sandbox cannot reach providers directly). Kept so the parsers are
 tested against what the services actually return, not only against hand-built fixtures.
 USGS and NOAA data are U.S. Government works. Do not edit values by hand.
+
+## Round 5 (fetched 16 December 2026, ~16:58 UTC, from the database server)
+
+- `swpc-xrays-1-day.json`: `https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json` (656 kB, gzip, CORS `*`). Trimmed to one pair of rows (both bands) every 2 hours plus the last two minutes; values unchanged.
+- `swpc-xray-flares-7-day.json`: `https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json` (13 kB, 35 flares, largest C9.7, CORS `*`). First three and last two flares.
+- `nsidc-sea-ice-summary.json`: the summary that `ops.refresh_sea_ice()` stores in `provider_cache` (dataset `nsidc-sea-ice`), built from NSIDC Sea Ice Index v4.0 daily CSVs (`noaadata.apps.nsidc.org/NOAA/G02135/{north,south}/daily/data/?_seaice_extent_daily_v4.0.csv`, ~2 MB each, no CORS header). Trimmed: every 60th day plus the last 20 days, every 30th climatology day plus the last 20, and the first 3 and last 6 yearly minimums. Cross-check: the full summary gives the Arctic record low as 3.340 million km² on 16 September 2012, which matches NSIDC's daily value.

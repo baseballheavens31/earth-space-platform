@@ -143,7 +143,19 @@ await step('climate: CO2 and temperature charts with summaries', async () => {
   await page.waitForFunction(
     () =>
       /ppm of carbon dioxide/.test(document.querySelector('main')?.textContent ?? '') &&
-      /warmest year/.test(document.querySelector('main')?.textContent ?? ''),
+      /warmest year/.test(document.querySelector('main')?.textContent ?? '') &&
+      /sea ice covered/.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
+});
+
+await step('space weather: X-ray level, flare label and R1 summary', async () => {
+  await go('/space-weather');
+  await page.waitForFunction(
+    () =>
+      /X-ray level is/.test(document.querySelector('main')?.textContent ?? '') &&
+      /largest was M1\.8/.test(document.querySelector('main')?.textContent ?? '') &&
+      /R1 minor radio blackout/.test(document.querySelector('main')?.textContent ?? ''),
     { timeout: 15000 },
   );
 });

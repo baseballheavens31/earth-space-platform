@@ -120,3 +120,81 @@ export async function fetchGlobalTemperature(signal?: AbortSignal, url = NCEI_GL
   }
   return parseNceiAnnual(json);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Sea ice: the compact summary our database builds daily from the NSIDC Sea Ice Index v4.0 CSVs
+// (see supabase/migrations/20261216000800_sea_ice.sql). Extents are in million km².
+
+export interface SeaIceDay {
+  date: string;
+  extent: number;
+}
+export interface SeaIceYearMin {
+  year: number;
+  date: string;
+  extent: number;
+}
+export interface SeaIceHemisphere {
+  lastDate: string;
+  recent: SeaIceDay[];
+  /** 1981-2010 average extent for each calendar day, keyed "MM-DD". */
+  climatology: Map<string, number>;
+  yearlyMinimum: SeaIceYearMin[];
+}
+export interface SeaIceSummary {
+  north: SeaIceHemisphere;
+  south: SeaIceHemisphere;
+}
+
+const isoDate = (v: unknown): string | null => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+const extentOk = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 25;
+
+function parseHemisphere(raw: unknown, name: string): SeaIceHemisphere {
+  const h = (raw ?? {}) as Record<string, unknown>;
+  const lastDate = isoDate(h.lastDate);
+  if (!lastDate || !Array.isArray(h.recent) || !Array.isArray(h.climatology) || !Array.isArray(h.yearlyMinimum)) {
+    throw new ProviderError('schema', `Sea ice summary for the ${name} is missing or in an unexpected format.`);
+  }
+  const recent = (h.recent as unknown[][])
+    .filter((r) => Array.isArray(r) && isoDate(r[0]) && extentOk(r[1]))
+    .map((r) => ({ date: r[0] as string, extent: r[1] as number }));
+  const climatology = new Map<string, number>();
+  for (const r of h.climatology as unknown[][]) {
+    if (Array.isArray(r) && typeof r[0] === 'string' && /^\d{2}-\d{2}$/.test(r[0]) && extentOk(r[1])) climatology.set(r[0], r[1]);
+  }
+  const yearlyMinimum = (h.yearlyMinimum as unknown[][])
+    .filter((r) => Array.isArray(r) && Number.isInteger(r[0]) && isoDate(r[1]) && extentOk(r[2]))
+    .map((r) => ({ year: r[0] as number, date: r[1] as string, extent: r[2] as number }));
+  if (!recent.length) throw new ProviderError('schema', `Sea ice summary for the ${name} has no daily values.`);
+  return { lastDate, recent, climatology, yearlyMinimum };
+}
+
+export function parseSeaIce(body: unknown): SeaIceSummary {
+  const b = (body ?? {}) as Record<string, unknown>;
+  return { north: parseHemisphere(b.north, 'Arctic'), south: parseHemisphere(b.south, 'Antarctic') };
+}
+
+/** Latest day compared with the 1981-2010 average for the same calendar day. */
+export function seaIceVsAverage(h: SeaIceHemisphere): { date: string; extent: number; average: number | null; difference: number | null } {
+  const last = h.recent[h.recent.length - 1]!;
+  const average = h.climatology.get(last.date.slice(5)) ?? null;
+  return { ...last, average, difference: average === null ? null : last.extent - average };
+}
+
+/**
+ * Yearly minimums from completed seasons only. The Arctic minimum falls in September and the
+ * Antarctic in February or early March, so a year counts once its minimum season is over.
+ */
+export function completedMinimums(h: SeaIceHemisphere, hemisphere: 'north' | 'south'): SeaIceYearMin[] {
+  const lastYear = Number(h.lastDate.slice(0, 4));
+  const lastMonth = Number(h.lastDate.slice(5, 7));
+  const seasonOver = hemisphere === 'north' ? lastMonth >= 10 : lastMonth >= 4;
+  return h.yearlyMinimum.filter((y) => y.year < lastYear || (y.year === lastYear && seasonOver));
+}
+
+/** 1-based rank of a year's minimum among completed years, lowest first. */
+export function minimumRank(mins: SeaIceYearMin[], year: number): number | null {
+  const sorted = [...mins].sort((a, b) => a.extent - b.extent);
+  const i = sorted.findIndex((y) => y.year === year);
+  return i < 0 ? null : i + 1;
+}
