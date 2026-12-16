@@ -34,7 +34,14 @@ export function ThemeChoice() {
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {OPTIONS.map((o) => (
           <label key={o.value} className="inline-flex cursor-pointer items-center gap-2">
-            <input type="radio" name="theme" value={o.value} checked={pref === o.value} onChange={() => setPref(o.value)} className="accent-[var(--color-accent)]" />
+            <input
+              type="radio"
+              name="theme"
+              value={o.value}
+              checked={pref === o.value}
+              onChange={() => setPref(o.value)}
+              className="accent-[var(--color-accent)]"
+            />
             {o.label}
           </label>
         ))}

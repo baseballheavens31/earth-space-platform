@@ -29,6 +29,16 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Today's Moon phase, sunrise, sunset and twilight for your place, and which planets you can see tonight.",
   },
   {
+    path: '/place',
+    title: 'Your place, now',
+    description: 'Aurora chances, tonight\'s sky, the next visible space station pass, and earthquakes and natural events near any place.',
+  },
+  {
+    path: '/events',
+    title: 'Natural events',
+    description: 'Wildfires, erupting volcanoes, tropical storms and large icebergs active now, from NASA\'s Natural Event Tracker.',
+  },
+  {
     path: '/asteroids',
     title: 'Asteroids passing Earth',
     description: 'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',

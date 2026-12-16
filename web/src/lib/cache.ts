@@ -27,3 +27,21 @@ export async function fetchCached(datasetId: string, signal?: AbortSignal): Prom
   if (!row) throw new ProviderError('not-found', 'This dataset has not been loaded yet.');
   return { datasetId: row.dataset_id, sourceUrl: row.source_url, fetchedAt: row.fetched_at, body: row.body };
 }
+
+/** Chance of visible aurora at a place, from public.aurora_at (NOAA OVATION grid refreshed every 10 minutes). */
+export async function fetchAuroraAt(lat: number, lon: number, signal?: AbortSignal): Promise<unknown> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/aurora_at`, {
+      method: 'POST',
+      signal,
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ p_lat: lat, p_lon: lon }),
+    });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
+  return res.json();
+}

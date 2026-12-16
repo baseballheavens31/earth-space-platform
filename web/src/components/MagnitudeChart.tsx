@@ -81,7 +81,8 @@ export default function MagnitudeChart({ events, periodLabel }: { events: Earthq
       <div ref={ref} role="img" aria-label={summary} className="h-64 w-full" />
       {unreported > 0 && (
         <p className="mt-1 text-xs text-muted">
-          {unreported} event{unreported === 1 ? '' : 's'} with no reported magnitude {unreported === 1 ? 'is' : 'are'} not included in the chart.
+          {unreported} event{unreported === 1 ? '' : 's'} with no reported magnitude {unreported === 1 ? 'is' : 'are'} not included in the
+          chart.
         </p>
       )}
       <details className="mt-2 text-sm">

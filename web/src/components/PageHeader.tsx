@@ -2,7 +2,17 @@ import type { ReactNode } from 'react';
 import { Breadcrumbs, type Crumb } from './Breadcrumbs';
 
 /** One header for every inner page: breadcrumbs, a display-face title and a short lede. */
-export function PageHeader({ crumbs, title, lede, children }: { crumbs: Crumb[]; title: ReactNode; lede?: ReactNode; children?: ReactNode }) {
+export function PageHeader({
+  crumbs,
+  title,
+  lede,
+  children,
+}: {
+  crumbs: Crumb[];
+  title: ReactNode;
+  lede?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <header className="pb-8 pt-2">
       <Breadcrumbs items={crumbs} />

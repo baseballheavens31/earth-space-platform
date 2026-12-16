@@ -1,15 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Check, Share2 } from 'lucide-react';
-import {
-  compareMagnitudes,
-  energyJoules,
-  energyTonsTnt,
-  formatEnergyJoules,
-  formatRatio,
-  formatTntTons,
-  magnitudeClass,
-} from '@esi/core';
+import { compareMagnitudes, energyJoules, energyTonsTnt, formatEnergyJoules, formatRatio, formatTntTons, magnitudeClass } from '@esi/core';
 
 interface Parsed {
   value: number | null;
@@ -23,7 +15,8 @@ export function parseMagnitudeInput(raw: string): Parsed {
   const n = Number(s);
   if (!Number.isFinite(n)) return { value: null, error: 'Enter a number, for example 6.5.', warning: null };
   if (n < 0) return { value: null, error: 'Use a magnitude of 0 or higher in this calculator.', warning: null };
-  if (n > 10) return { value: null, error: 'Enter a magnitude of 10 or less. Larger values are not meaningful on this scale.', warning: null };
+  if (n > 10)
+    return { value: null, error: 'Enter a magnitude of 10 or less. Larger values are not meaningful on this scale.', warning: null };
   return {
     value: n,
     error: null,
@@ -162,15 +155,17 @@ export function MagnitudeCalculator() {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>Ground-motion amplitude ratio = 10 raised to the magnitude difference.</li>
           <li>
-            Radiated energy uses the Gutenberg-Richter relation log10(E) = 1.5 × M + 4.8, with E in joules, so the energy
-            ratio is 10 raised to 1.5 times the difference.
+            Radiated energy uses the Gutenberg-Richter relation log10(E) = 1.5 × M + 4.8, with E in joules, so the energy ratio is 10 raised
+            to 1.5 times the difference.
           </li>
           <li>One ton of TNT is taken as 4.184 × 10^9 joules. The TNT figure is only a way to picture the scale.</li>
           <li>
-            This compares sources, not damage. Shaking at a place depends on depth, distance, local geology and how buildings
-            are built. A deep magnitude 7 can shake less than a shallow magnitude 6.
+            This compares sources, not damage. Shaking at a place depends on depth, distance, local geology and how buildings are built. A
+            deep magnitude 7 can shake less than a shallow magnitude 6.
           </li>
-          <li>Energy is an approximation and applies best to moment magnitude. Other magnitude types can differ for the same earthquake.</li>
+          <li>
+            Energy is an approximation and applies best to moment magnitude. Other magnitude types can differ for the same earthquake.
+          </li>
         </ul>
       </details>
     </div>

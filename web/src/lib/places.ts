@@ -68,3 +68,15 @@ export function zoneLabel(tz: string | null, at: Date): string {
     .find((p) => p.type === 'timeZoneName')?.value;
   return name ?? 'local time';
 }
+
+/** Query string that selects this place on any page (?place=id, or ?lat=&lon=&name=). */
+export function placeQuery(p: Place): string {
+  const q = new URLSearchParams();
+  if (p.id !== 'custom') q.set('place', p.id);
+  else {
+    q.set('lat', String(p.lat));
+    q.set('lon', String(p.lon));
+    if (p.name) q.set('name', p.name);
+  }
+  return q.toString();
+}

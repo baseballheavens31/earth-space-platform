@@ -1,0 +1,80 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
+
+export const SPACE_LINKS = [
+  { to: '/space-weather', label: 'Space weather', hint: 'Geomagnetic storms, aurora, solar wind' },
+  { to: '/sky', label: 'Sun, Moon and planets', hint: 'Moon phase, sunrise, planets tonight' },
+  { to: '/satellites', label: 'Space stations', hint: 'When to see the ISS and Tiangong' },
+  { to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
+];
+
+/**
+ * Disclosure menu (a button that shows a list of links), not an ARIA menu: links stay links,
+ * Tab moves through them, Escape closes and returns focus to the button.
+ */
+export function SpaceMenu({ linkClass }: { linkClass: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const wrap = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+  const active = SPACE_LINKS.some((l) => pathname.startsWith(l.to));
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrap}
+      className="relative"
+      onBlur={(e) => {
+        if (!wrap.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className={`${linkClass} inline-flex items-center gap-1 ${active ? 'text-text' : 'text-muted hover:text-text'}`}
+        aria-current={active ? 'true' : undefined}
+      >
+        Space <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul id={id} className="absolute left-0 top-full z-50 mt-2 w-80 rounded-md border border-border bg-surface p-2 shadow-lg">
+          {SPACE_LINKS.map((l) => (
+            <li key={l.to}>
+              <NavLink
+                to={l.to}
+                className={({ isActive }) => `block rounded-md px-3 py-2 no-underline hover:bg-surface-2 ${isActive ? 'bg-surface-2' : ''}`}
+              >
+                <span className="block font-medium text-text">{l.label}</span>
+                <span className="block text-sm text-muted">{l.hint}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

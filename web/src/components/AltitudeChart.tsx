@@ -20,7 +20,8 @@ export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Tr
   const H = 300;
   const x = (t: number) => ((t - t0) / (t1 - t0)) * W;
   const y = (a: number) => H - ((Math.min(MAX, Math.max(MIN, a)) - MIN) / (MAX - MIN)) * H;
-  const path = (tr: Track[]) => tr.map((p, i) => `${i ? 'L' : 'M'}${x(p.time.getTime()).toFixed(1)},${y(p.altitudeDeg).toFixed(1)}`).join('');
+  const path = (tr: Track[]) =>
+    tr.map((p, i) => `${i ? 'L' : 'M'}${x(p.time.getTime()).toFixed(1)},${y(p.altitudeDeg).toFixed(1)}`).join('');
   const night: [number, number][] = [];
   let start: number | null = null;
   for (const p of sun) {
@@ -53,7 +54,18 @@ export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Tr
             <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="#0a1020" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             <path d={path(moon)} fill="none" stroke="#2d3f57" strokeWidth="2.5" strokeDasharray="7 5" vectorEffect="non-scaling-stroke" />
             <path d={path(sun)} fill="none" stroke="var(--color-trace)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-            {nowX !== null && <line x1={nowX} x2={nowX} y1="0" y2={H} stroke="#0a1020" strokeWidth="1.5" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
+            {nowX !== null && (
+              <line
+                x1={nowX}
+                x2={nowX}
+                y1="0"
+                y2={H}
+                stroke="#0a1020"
+                strokeWidth="1.5"
+                strokeDasharray="3 3"
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
           </svg>
           <span className="absolute left-2 text-xs font-bold text-[#0a1020]" style={{ top: `calc(${(y(0) / H) * 100}% + 2px)` }}>
             horizon
@@ -62,7 +74,11 @@ export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Tr
       </div>
       <div className="relative ml-10 mt-2 h-5 text-xs text-muted" aria-hidden="true">
         {ticks.map((t, i) => (
-          <span key={t} className={`absolute whitespace-nowrap ${i === 0 ? '' : i === ticks.length - 1 ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${(x(t) / W) * 100}%` }}>
+          <span
+            key={t}
+            className={`absolute whitespace-nowrap ${i === 0 ? '' : i === ticks.length - 1 ? '-translate-x-full' : '-translate-x-1/2'}`}
+            style={{ left: `${(x(t) / W) * 100}%` }}
+          >
             {formatClock(new Date(t), tz)}
           </span>
         ))}

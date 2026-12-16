@@ -31,12 +31,20 @@ export function KpChart({ points, nowMs }: { points: KpPoint[]; nowMs: number })
             </span>
           ))}
         </div>
-        <div className="paper relative h-64 flex-1 overflow-hidden sm:h-72" role="img" aria-label="Bar chart of the planetary K index. A table with the same values follows.">
+        <div
+          className="paper relative h-64 flex-1 overflow-hidden sm:h-72"
+          role="img"
+          aria-label="Bar chart of the planetary K index. A table with the same values follows."
+        >
           {days.map((d) => (
             <div key={d} className="absolute inset-y-0 w-px bg-[#0a1020]/40" style={{ left: `${pct(d)}%` }} aria-hidden="true" />
           ))}
           <div className="absolute inset-x-0 h-0.5 bg-trace" style={{ top: `${100 - (5 / 9) * 100}%` }} aria-hidden="true" />
-          <span className="absolute right-2 -translate-y-full text-xs font-bold text-trace" style={{ top: `${100 - (5 / 9) * 100}%` }} aria-hidden="true">
+          <span
+            className="absolute right-2 -translate-y-full text-xs font-bold text-trace"
+            style={{ top: `${100 - (5 / 9) * 100}%` }}
+            aria-hidden="true"
+          >
             G1 storm level
           </span>
           {nowPct > 0 && nowPct < 100 && (
@@ -58,9 +66,7 @@ export function KpChart({ points, nowMs }: { points: KpPoint[]; nowMs: number })
                   left: `calc(${pct(t)}% + 1px)`,
                   width: `calc(${(STEP_MS / span) * 100}% - 2px)`,
                   height: `${Math.max(1.5, (p.kp / 9) * 100)}%`,
-                  background: predicted
-                    ? `repeating-linear-gradient(135deg, transparent 0 4px, ${colour} 4px 5.5px)`
-                    : colour,
+                  background: predicted ? `repeating-linear-gradient(135deg, transparent 0 4px, ${colour} 4px 5.5px)` : colour,
                   boxShadow: predicted ? `inset 0 0 0 1.5px ${colour}` : undefined,
                 }}
                 aria-hidden="true"
@@ -72,7 +78,11 @@ export function KpChart({ points, nowMs }: { points: KpPoint[]; nowMs: number })
       <div className="relative ml-8 mt-2 h-5 text-xs text-muted" aria-hidden="true">
         {days.map((d, i) =>
           pct(d) < 92 ? (
-            <span key={d} className={`absolute whitespace-nowrap ${i === 0 && pct(d) < 4 ? '' : '-translate-x-1/2'}`} style={{ left: `${pct(d) + (STEP_MS * 4) / span * 100}%` }}>
+            <span
+              key={d}
+              className={`absolute whitespace-nowrap ${i === 0 && pct(d) < 4 ? '' : '-translate-x-1/2'}`}
+              style={{ left: `${pct(d) + ((STEP_MS * 4) / span) * 100}%` }}
+            >
               {dayLabel(d)}
             </span>
           ) : null,

@@ -64,6 +64,25 @@ describe('satellite passes (recorded live CelesTrak elements)', () => {
       }
     }
   });
+  it('agrees with Heavens-Above for London, 17 to 19 Dec 2026 (same elements): start within 1 minute, peak within 3 degrees', () => {
+    // Heavens-Above PassSummary, ISS, London, times GMT: [visible start, max altitude].
+    const reference: [string, number][] = [
+      ['2026-12-17T04:53:24Z', 18],
+      ['2026-12-17T06:26:21Z', 66],
+      ['2026-12-18T05:40:19Z', 51],
+      ['2026-12-18T07:13:58Z', 86],
+      ['2026-12-19T04:54:09Z', 21],
+      ['2026-12-19T06:27:04Z', 89],
+    ];
+    const ours = predictPasses(iss!, 51.5074, -0.1278, new Date('2026-12-16T15:00:00Z'), 72).filter((p) => p.visible);
+    expect(ours).toHaveLength(reference.length);
+    reference.forEach(([start, maxAlt], i) => {
+      const p = ours[i]!;
+      expect(Math.abs(p.visibleFrom!.time.getTime() - Date.parse(start)) / 60_000).toBeLessThan(1);
+      expect(Math.abs(p.visiblePeak!.altitudeDeg - maxAlt)).toBeLessThan(3);
+    });
+  });
+
   it('the Tiangong station (41.5 degree orbit) never passes over Tromsø at 69.6 degrees north', () => {
     expect(predictPasses(css!, 69.65, 18.96, new Date('2026-12-16T12:00:00Z'), 48)).toEqual([]);
   });

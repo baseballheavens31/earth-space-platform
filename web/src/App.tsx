@@ -15,6 +15,8 @@ import NotFound from './pages/NotFound';
 const SkyPage = lazy(() => import('./pages/SkyPage'));
 const AsteroidsPage = lazy(() => import('./pages/AsteroidsPage'));
 const SatellitesPage = lazy(() => import('./pages/SatellitesPage'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const PlacePage = lazy(() => import('./pages/PlacePage'));
 
 export default function App() {
   return (
@@ -25,6 +27,22 @@ export default function App() {
         <Route path="earthquakes/:id" element={<EarthquakeEventPage />} />
         <Route path="learn/magnitude" element={<MagnitudeLearnPage />} />
         <Route path="space-weather" element={<SpaceWeatherPage />} />
+        <Route
+          path="events"
+          element={
+            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
+              <EventsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="place"
+          element={
+            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
+              <PlacePage />
+            </Suspense>
+          }
+        />
         <Route
           path="asteroids"
           element={

@@ -144,7 +144,9 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
         </p>
       )}
       {place.id === 'custom' && (
-        <p className="mt-2 text-sm text-muted">Your location is used only in this page to do the calculation. It is not sent anywhere.</p>
+        <p className="mt-2 text-sm text-muted">
+          Your location is used to calculate and look up what this page shows. This site does not store it.
+        </p>
       )}
     </section>
   );

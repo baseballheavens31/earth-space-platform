@@ -8,7 +8,11 @@ import { activityWord, forecastPeak, kpThirds, latestKp } from '../lib/spaceWeat
 
 /** One sentence of live space weather for the home page. Says nothing when data is missing. */
 export function SpaceWeatherTeaser() {
-  const fc = usePolled(useCallback((signal: AbortSignal) => fetchKpForecast({ baseUrl: SWPC_BASE, signal }), []), SWPC_REFRESH_MS, 'the Kp forecast');
+  const fc = usePolled(
+    useCallback((signal: AbortSignal) => fetchKpForecast({ baseUrl: SWPC_BASE, signal }), []),
+    SWPC_REFRESH_MS,
+    'the Kp forecast',
+  );
   const nowMs = useNow(60_000);
   const pts = fc.data?.points ?? [];
   const now = latestKp(pts, nowMs);

@@ -1,7 +1,9 @@
 /**
  * Satellite pass prediction from CelesTrak GP elements (OMM JSON), using satellite.js (SGP4, MIT).
  * A pass is "visible" when the satellite is above 10 degrees, the observer's sky is dark enough
- * (Sun at least 6 degrees below the horizon) and the satellite itself is in sunlight.
+ * (Sun at least 4 degrees below the horizon; space stations are bright enough to see in civil twilight)
+ * and the satellite itself is in sunlight. Checked against Heavens-Above for London, 17 to 19 Dec 2026
+ * (test/near-earth.test.ts): start times within a minute, peak altitudes within 3 degrees.
  * Earth's shadow is modelled as a cylinder, which is accurate to well under a minute for low orbits.
  */
 import * as S from 'satellite.js';
@@ -63,6 +65,9 @@ export interface Pass {
   endReason: 'sets' | 'shadow' | 'daylight' | null;
 }
 
+/** Sun altitude at or below which the sky is dark enough to see a bright satellite. */
+export const SKY_DARK_SUN_ALT_DEG = -4;
+
 /** Visible stretches shorter than this are too brief to be useful and are not counted as visible. */
 export const MIN_VISIBLE_SECONDS = 60;
 
@@ -108,7 +113,7 @@ export function predictPasses(omm: OmmRecord, lat: number, lon: number, start: D
       const eq = A.Equator(A.Body.Sun, t, obs, true, true);
       const sunAlt = A.Horizon(t, obs, eq.ra, eq.dec, 'normal').altitude;
       const lit = isSunlit(pv.position, sunUnitVector(t));
-      const dark = sunAlt <= -6;
+      const dark = sunAlt <= SKY_DARK_SUN_ALT_DEG;
       if (dark && lit) {
         cur.visFrom ??= pt;
         if (!cur.visPeak || pt.altitudeDeg > cur.visPeak.altitudeDeg) cur.visPeak = pt;

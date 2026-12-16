@@ -176,7 +176,14 @@ const GP = [
   { OBJECT_NAME: 'TEST STATION A', OBJECT_ID: '1998-067A', EPOCH: epoch, MEAN_MOTION: 15.49891222, ECCENTRICITY: 0.0007036, INCLINATION: 51.6313, RA_OF_ASC_NODE: 119.1403, ARG_OF_PERICENTER: 134.057, MEAN_ANOMALY: 226.0999, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 25544, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 59997, BSTAR: 0.000096173365, MEAN_MOTION_DOT: 0.00005017, MEAN_MOTION_DDOT: 0 },
   { OBJECT_NAME: 'TEST STATION B', OBJECT_ID: '2021-035A', EPOCH: epoch, MEAN_MOTION: 15.59261725, ECCENTRICITY: 0.00057488, INCLINATION: 41.4701, RA_OF_ASC_NODE: 295.5139, ARG_OF_PERICENTER: 46.0115, MEAN_ANOMALY: 314.1197, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 48274, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 32160, BSTAR: 0.00018063198, MEAN_MOTION_DOT: 0.00014306, MEAN_MOTION_DDOT: 0 },
 ];
+const EONET = { title: 'SYNTHETIC TEST DATA (mock server)', events: [
+  { id: 'TEST_1', title: 'TEST Wildfire near Mockton', description: '12 miles from Mockton', link: 'https://example.invalid', closed: null, categories: [{ id: 'wildfires', title: 'Wildfires' }], sources: [{ id: 'IRWIN', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 2 * 86_400_000).toISOString(), type: 'Point', coordinates: [-73.2, 41.1], magnitudeUnit: 'acres', magnitudeValue: 640 }] },
+  { id: 'TEST_2', title: 'TEST Volcano, Testland', description: null, closed: null, categories: [{ id: 'volcanoes', title: 'Volcanoes' }], sources: [{ id: 'SIVolcano', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 5 * 86_400_000).toISOString(), type: 'Point', coordinates: [125.4, 2.8], magnitudeUnit: null, magnitudeValue: null }] },
+  { id: 'TEST_3', title: 'TEST Tropical Cyclone', description: null, closed: null, categories: [{ id: 'severeStorms', title: 'Severe Storms' }], sources: [{ id: 'JTWC', url: 'https://example.invalid' }], geometry: [0, 1, 2, 3].map((i) => ({ date: new Date(NOW - (3 - i) * 21_600_000).toISOString(), type: 'Point', coordinates: [-160 - i * 1.5, -10 - i * 0.8], magnitudeUnit: 'kts', magnitudeValue: 50 + i * 5 })) },
+  { id: 'TEST_4', title: 'TEST Iceberg A1', description: null, closed: null, categories: [{ id: 'seaLakeIce', title: 'Sea and Lake Ice' }], sources: [{ id: 'NATICE', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 40 * 86_400_000).toISOString(), type: 'Point', coordinates: [-40, -65], magnitudeUnit: 'NM^2', magnitudeValue: 70 }, { date: new Date(NOW - 3 * 86_400_000).toISOString(), type: 'Point', coordinates: [-38, -64], magnitudeUnit: 'NM^2', magnitudeValue: 68 }] },
+] };
 const CACHE = {
+  'eonet-open-30d': { dataset_id: 'eonet-open-30d', source_url: 'mock', fetched_at: new Date(NOW - 20 * 60_000).toISOString(), body: EONET },
   'jpl-cad-60d': { dataset_id: 'jpl-cad-60d', source_url: 'mock', fetched_at: new Date(NOW - 40 * 60_000).toISOString(), body: CAD },
   'celestrak-stations': { dataset_id: 'celestrak-stations', source_url: 'mock', fetched_at: new Date(NOW - 50 * 60_000).toISOString(), body: GP },
 };
@@ -221,6 +228,17 @@ const server = http.createServer((req, res) => {
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 
+  if (url.pathname === '/rest/v1/rpc/aurora_at') {
+    let raw = '';
+    req.on('data', (c) => (raw += c));
+    req.on('end', () => {
+      let lat = 0;
+      try { lat = Number(JSON.parse(raw).p_lat) || 0; } catch {}
+      const chance = Math.max(0, Math.min(60, Math.round((Math.abs(lat) - 55) * 3)));
+      send(res, 200, { chance, polewardMax: Math.min(70, chance + 12), observationTime: new Date(NOW - 8 * 60_000).toISOString(), forecastTime: new Date(NOW + 60 * 60_000).toISOString(), fetchedAt: new Date(NOW - 5 * 60_000).toISOString() });
+    });
+    return;
+  }
   if (url.pathname === '/rest/v1/provider_cache') {
     const id = (url.searchParams.get('dataset_id') ?? '').replace(/^eq\./, '');
     return send(res, 200, CACHE[id] ? [CACHE[id]] : []);

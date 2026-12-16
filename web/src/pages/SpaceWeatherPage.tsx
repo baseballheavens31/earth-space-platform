@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { GLOSSARY, fetchKp, fetchKpForecast, fetchSolarWind, gScale } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { AuroraCard } from '../components/AuroraCard';
+import { usePlace } from '../components/PlacePicker';
 import { DataFreshness } from '../components/DataFreshness';
 import { KpChart } from '../components/KpChart';
 import { SolarWindChart } from '../components/SolarWindChart';
@@ -19,6 +21,7 @@ const SOURCE = 'NOAA Space Weather Prediction Center';
 export default function SpaceWeatherPage() {
   usePageTitle('Space weather now');
   const nowMs = useNow(60_000);
+  const { place } = usePlace();
   const kp = usePolled(useCallback((signal: AbortSignal) => fetchKp({ baseUrl: SWPC_BASE, signal }), []), SWPC_REFRESH_MS, 'the Kp index');
   const fc = usePolled(
     useCallback((signal: AbortSignal) => fetchKpForecast({ baseUrl: SWPC_BASE, signal }), []),
@@ -142,6 +145,16 @@ export default function SpaceWeatherPage() {
             </details>
           </div>
         )}
+      </section>
+
+      <section aria-labelledby="aurora-heading" className="mt-16">
+        <h2 id="aurora-heading" className="text-3xl">
+          Aurora where you are
+        </h2>
+        <p className="mb-5 mt-2 max-w-3xl text-muted">
+          NOAA's OVATION model turns the solar wind measured upstream of Earth into the chance of seeing aurora in the next hour or so.
+        </p>
+        <AuroraCard place={place} showChangeLink />
       </section>
 
       <section aria-labelledby="wind-heading" className="mt-16">

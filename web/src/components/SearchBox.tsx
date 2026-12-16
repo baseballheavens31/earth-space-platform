@@ -199,8 +199,8 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
             <div role="status" className="p-4 text-sm text-muted">
               <p className="font-medium text-text">No match for “{trimmed}”.</p>
               <p className="mt-1">
-                Right now the platform covers live earthquakes and earthquake science. Try “earthquake”, “magnitude 6” or a
-                place name from the current list, or{' '}
+                Right now the platform covers live earthquakes and earthquake science. Try “earthquake”, “magnitude 6” or a place name from
+                the current list, or{' '}
                 <a
                   href="/coverage"
                   onMouseDown={(e) => e.preventDefault()}

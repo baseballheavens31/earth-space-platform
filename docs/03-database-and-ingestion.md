@@ -48,6 +48,9 @@ Tested properties (8 tests, in-memory store): first sight, idempotent replay, re
 - `prune-raw-payloads` deletes raw payloads older than 14 days, daily at 03:17 UTC.
 - `public.provider_cache` with `ops.refresh_cache(dataset, url)`: JPL close approaches every 6 hours, CelesTrak stations every 2 hours.
 
+- `public.aurora_grid` and `public.aurora_meta` (NOAA OVATION), refreshed every 10 minutes by `ops.refresh_aurora()`; `public.aurora_at(lat, lon)` is the public lookup.
+- `provider_cache` row `eonet-open-30d`, refreshed hourly.
+
 ## Running it by hand
 
 ```

@@ -20,7 +20,7 @@ Covers assignment items 7 and 8. Source of truth in code: `packages/core/src/pro
 
 ## Live checks (16 Dec 2026)
 
-USGS and SWPC send `Access-Control-Allow-Origin: *`, so browsers can read them directly. JPL SSD/CNEOS and CelesTrak send no CORS header, so the site reads copies cached in our database. CelesTrak's fair-use guidance (about one download per update cycle) is met by a 2-hourly refresh shared by all visitors. Response formats for all four matched the adapters (see STATUS).
+USGS, SWPC (including the OVATION aurora file) and NASA EONET send `Access-Control-Allow-Origin: *`, so browsers can read them directly. JPL SSD/CNEOS and CelesTrak send no CORS header, so the site reads copies cached in our database. CelesTrak's fair-use guidance (about one download per update cycle) is met by a 2-hourly refresh shared by all visitors. Response formats for all four matched the adapters (see STATUS).
 
 ## The conflict that needs your decision
 

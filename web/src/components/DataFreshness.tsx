@@ -17,15 +17,7 @@ interface Props {
  * when the provider says the data was generated. Staleness is spelled out in
  * words, never colour alone.
  */
-export function DataFreshness({
-  fetchedAt,
-  generatedAt,
-  sourceName,
-  feedTitle,
-  refreshing,
-  onRefresh,
-  staleAfterMinutes = 15,
-}: Props) {
+export function DataFreshness({ fetchedAt, generatedAt, sourceName, feedTitle, refreshing, onRefresh, staleAfterMinutes = 15 }: Props) {
   const now = useNow();
   const sourceAge = generatedAt ? minutesBetween(generatedAt, now) : null;
   const stale = sourceAge !== null && sourceAge > staleAfterMinutes;
@@ -36,14 +28,10 @@ export function DataFreshness({
         <Clock className="h-4 w-4" aria-hidden="true" />
         Updated {formatRelative(fetchedAt, now)}
       </span>
-      {generatedAt && (
-        <span title="When the data provider generated this feed">Source feed generated {formatUtcTime(generatedAt)}</span>
-      )}
+      {generatedAt && <span title="When the data provider generated this feed">Source feed generated {formatUtcTime(generatedAt)}</span>}
       <span>Source: {sourceName}</span>
       {stale && (
-        <span className="rounded-md border border-warn px-2 py-0.5 text-warn">
-          Source feed is {sourceAge} min old and may be behind
-        </span>
+        <span className="rounded-md border border-warn px-2 py-0.5 text-warn">Source feed is {sourceAge} min old and may be behind</span>
       )}
       {feedTitle && <span className="font-mono text-xs">Feed: {feedTitle}</span>}
       {onRefresh && (

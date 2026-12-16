@@ -9,3 +9,5 @@ export * from './providers/catalog';
 export * from './providers/swpc';
 // Heavy modules (astronomy-engine, satellite.js) are separate entry points so pages that do not
 // use them do not download them: '@esi/core/sky', '@esi/core/passes', '@esi/core/jpl'.
+export * from './providers/eonet';
+export * from './providers/aurora';

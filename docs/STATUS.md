@@ -94,3 +94,16 @@ Newly unverified: live SWPC field names after the 2026 format change (the notice
 **Accuracy checks:** Moon quarters match U.S. Naval Observatory times within 1 minute; New York sunrise and sunset within 2 minutes of published tables; ISS propagates to 420 km. Satellite pass times have NOT been compared with an independent predictor (for example NASA Spot the Station or Heavens-Above); do that before promoting the feature.
 
 Still unverified: the web app reading Supabase from a real browser (works against the mock; Supabase REST sends CORS headers by design), Safari and real phones, the Vercel deployment.
+
+## Round 3 (2026-12-16, midday)
+
+| Item | State |
+| --- | --- |
+| Station passes checked independently | ISS passes for London 17 to 19 Dec match Heavens-Above (same elements): start within 1 minute, peak within 3 degrees, all six passes. The visibility rule was relaxed from Sun at -6 to -4 degrees after the comparison showed a bright pass being cut short. Kept as a regression test |
+| Aurora | NOAA OVATION grid (verified live, CORS `*`, about 900 kB) refreshed every 10 minutes into `public.aurora_grid` (non-zero cells only); browsers call `public.aurora_at(lat, lon)` for a tiny answer. Shown on Space weather and Your place |
+| Natural events | NASA EONET (verified live, CORS `*`) cached hourly; new Natural events page with filters, map (tracks for storms and ice) and source links. Hazards division now partial |
+| Your place | New page combining aurora chance, tonight's sky, next visible ISS pass, earthquakes within 500 km (USGS search) and natural events within 1,000 km |
+| Navigation | Your place, Earthquakes, Natural events, Space (menu: space weather, sky, stations, asteroids), Coverage. Disclosure pattern, Escape closes |
+| Privacy wording | Corrected: the location is sent to USGS and to our data service for lookups on some pages; this site does not store it |
+| Checks | 100 tests (core 66, web 24, ingest 10); axe 0 violations on 12 routes in both themes; click-through 15 of 15 steps, no console errors; initial JS 412 kB (129 kB gzip) |
+| Live pipeline | 111 scheduled runs, 0 failures, 0 false deletions, first real USGS revision recorded; database 25 MB |

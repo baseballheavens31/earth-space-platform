@@ -41,12 +41,20 @@ export function SolarWindChart({ points, value, min, max, unit, label }: Props) 
       <div className="flex gap-2">
         <div className="relative w-10 shrink-0 text-right text-xs text-muted" aria-hidden="true">
           {[max, mid, min].map((v, i) => (
-            <span key={v} className={`absolute right-0 ${i === 0 ? '' : i === 2 ? '-translate-y-full' : '-translate-y-1/2'}`} style={{ top: `${(i / 2) * 100}%` }}>
+            <span
+              key={v}
+              className={`absolute right-0 ${i === 0 ? '' : i === 2 ? '-translate-y-full' : '-translate-y-1/2'}`}
+              style={{ top: `${(i / 2) * 100}%` }}
+            >
               {v}
             </span>
           ))}
         </div>
-        <div className="paper relative h-36 flex-1 overflow-hidden" role="img" aria-label={`${label} over the period shown, in ${unit}. A summary follows.`}>
+        <div
+          className="paper relative h-36 flex-1 overflow-hidden"
+          role="img"
+          aria-label={`${label} over the period shown, in ${unit}. A summary follows.`}
+        >
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {segs.map((d, i) => (
               <path key={i} d={d} fill="none" stroke="var(--color-trace)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />

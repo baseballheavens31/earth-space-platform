@@ -32,26 +32,40 @@ const RADIUS = [
   'interpolate',
   ['linear'],
   ['coalesce', ['get', 'mag'], 0],
-  0, 3,
-  2, 4,
-  4, 7,
-  5, 10,
-  6, 15,
-  7, 22,
-  8, 30,
+  0,
+  3,
+  2,
+  4,
+  4,
+  7,
+  5,
+  10,
+  6,
+  15,
+  7,
+  22,
+  8,
+  30,
 ] as unknown as maplibregl.ExpressionSpecification;
 
 const RADIUS_SELECTED = [
   'interpolate',
   ['linear'],
   ['coalesce', ['get', 'mag'], 0],
-  0, 9,
-  2, 10,
-  4, 13,
-  5, 16,
-  6, 21,
-  7, 28,
-  8, 36,
+  0,
+  9,
+  2,
+  10,
+  4,
+  13,
+  5,
+  16,
+  6,
+  21,
+  7,
+  28,
+  8,
+  36,
 ] as unknown as maplibregl.ExpressionSpecification;
 
 /** Colour encodes depth (see legend); size encodes magnitude. The table is the non-visual alternative. */
@@ -171,7 +185,10 @@ export default function EarthquakeMap({ events, selectedId, onSelect, initialVie
       const div = document.createElement('div');
       const mag = typeof f.properties?.mag === 'number' ? f.properties.mag : null;
       div.textContent = `M${formatMag(mag)} · ${String(f.properties?.place ?? '')}`;
-      popup.setLngLat(f.geometry.coordinates as [number, number]).setDOMContent(div).addTo(map);
+      popup
+        .setLngLat(f.geometry.coordinates as [number, number])
+        .setDOMContent(div)
+        .addTo(map);
     });
     map.on('mouseleave', 'events-circles', () => {
       map.getCanvas().style.cursor = '';

@@ -2,7 +2,17 @@
  * The Moon's lit portion drawn from the illuminated fraction. Lit on the right while waxing, as seen
  * from the Northern Hemisphere; `southern` mirrors it, as the Moon looks from south of the equator.
  */
-export function MoonDisc({ fraction, waxing, southern = false, size = 160 }: { fraction: number; waxing: boolean; southern?: boolean; size?: number }) {
+export function MoonDisc({
+  fraction,
+  waxing,
+  southern = false,
+  size = 160,
+}: {
+  fraction: number;
+  waxing: boolean;
+  southern?: boolean;
+  size?: number;
+}) {
   const r = 48;
   const k = Math.min(1, Math.max(0, fraction));
   const litRight = waxing !== southern;

@@ -15,7 +15,6 @@ interface Props {
   maxLinks?: number;
 }
 
-
 function tickLabel(hoursAgo: number, windowHours: number): string {
   if (hoursAgo === 0) return 'now';
   if (windowHours <= 1) return `${Math.round(hoursAgo * 60)} min ago`;
@@ -78,12 +77,7 @@ export function Seismogram({ events, nowMs, windowHours = 24, floorMag = 4.5, cl
           const label = mag >= labelFloor ? `M${formatMag(mag)}` : '';
           if (!focusable) {
             return (
-              <span
-                key={e.id}
-                {...common}
-                aria-hidden="true"
-                onClick={() => navigate(`/earthquakes/${e.providerEventId}`)}
-              >
+              <span key={e.id} {...common} aria-hidden="true" onClick={() => navigate(`/earthquakes/${e.providerEventId}`)}>
                 <span className="burst-label">{label}</span>
               </span>
             );

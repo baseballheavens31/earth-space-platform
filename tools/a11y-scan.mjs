@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer-core';
 import { readFileSync } from 'node:fs';
 const axeSrc = readFileSync('./node_modules/axe-core/axe.min.js', 'utf8');
 const B = 'http://localhost:4173';
-const pages = ['/', '/earthquakes?period=week', '/earthquakes/test0001', '/learn/magnitude?a=7&b=5', '/coverage', '/methodology', '/space-weather', '/sky?place=sydney', '/asteroids', '/satellites?place=london', '/does-not-exist'];
+const pages = ['/', '/earthquakes?period=week', '/earthquakes/test0001', '/learn/magnitude?a=7&b=5', '/coverage', '/methodology', '/space-weather', '/sky?place=sydney', '/asteroids', '/satellites?place=london', '/events', '/place?place=tromso', '/does-not-exist'];
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new',
   args: ['--no-sandbox', '--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let total = 0;

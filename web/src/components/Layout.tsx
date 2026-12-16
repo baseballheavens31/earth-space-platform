@@ -3,16 +3,14 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
 import { ThemeChoice, ThemeToggle } from './ThemeControls';
+import { SPACE_LINKS, SpaceMenu } from './SpaceMenu';
 import { SearchBox } from './SearchBox';
 import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
 
 const NAV = [
+  { to: '/place', label: 'Your place' },
   { to: '/earthquakes', label: 'Earthquakes' },
-  { to: '/space-weather', label: 'Space weather' },
-  { to: '/sky', label: 'Sky' },
-  { to: '/asteroids', label: 'Asteroids' },
-  { to: '/satellites', label: 'Stations' },
-  { to: '/coverage', label: 'Coverage' },
+  { to: '/events', label: 'Natural events' },
 ];
 
 export function Layout() {
@@ -94,6 +92,10 @@ export function Layout() {
                 {n.label}
               </NavLink>
             ))}
+            <SpaceMenu linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
+            <NavLink to="/coverage" className={navLinkClass}>
+              Coverage
+            </NavLink>
           </nav>
 
           <div className="ml-auto flex min-w-0 items-center justify-end gap-2 xl:flex-1">
@@ -115,7 +117,7 @@ export function Layout() {
         {menuOpen && (
           <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
             <ul className="flex flex-col py-2">
-              {NAV.map((n) => (
+              {[...NAV, ...SPACE_LINKS, { to: '/coverage', label: 'Coverage' }].map((n) => (
                 <li key={n.to}>
                   <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
                     {n.label}
@@ -161,6 +163,12 @@ export function Layout() {
                 <Link to="/asteroids">Asteroids passing Earth</Link>
               </li>
               <li>
+                <Link to="/events">Natural events</Link>
+              </li>
+              <li>
+                <Link to="/place">Your place, now</Link>
+              </li>
+              <li>
                 <Link to="/satellites">See the space stations</Link>
               </li>
               <li>
@@ -188,6 +196,10 @@ export function Layout() {
               . Asteroid data from{' '}
               <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noreferrer">
                 NASA/JPL CNEOS
+              </a>
+              . Natural events from{' '}
+              <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noreferrer">
+                NASA EONET
               </a>
               . Orbital elements from{' '}
               <a href="https://celestrak.org/" target="_blank" rel="noreferrer">

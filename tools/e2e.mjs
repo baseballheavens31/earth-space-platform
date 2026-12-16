@@ -111,6 +111,33 @@ await step('stations page lists both stations', async () => {
   expect(h.includes('International Space Station') && h.includes('Tiangong space station'), `headings: ${h.join(', ')}`);
 });
 
+await step('natural events: filter by kind', async () => {
+  await go('/events');
+  await page.waitForSelector('button[aria-pressed]', { timeout: 10000 });
+  const fire = await page.$$eval('button[aria-pressed]', (bs) => bs.findIndex((b) => b.textContent?.startsWith('Wildfires')));
+  expect(fire >= 0, 'no wildfire filter');
+  await (await page.$$('button[aria-pressed]'))[fire].click();
+  const headings = await page.$$eval('main section h2', (els) => els.map((e) => e.textContent));
+  expect(headings.length === 1 && headings[0] === 'Wildfires', `headings after filter: ${headings.join(', ')}`);
+});
+
+await step('your place: shows aurora, sky, station pass, quakes and events for Tromsø', async () => {
+  await go('/place?place=tromso');
+  await page.waitForFunction(() => /Tromsø: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const labels = await page.$$eval('main section[aria-label]', (els) => els.map((e) => e.getAttribute('aria-label')));
+  expect(labels.length === 4, `sections: ${labels.join(', ')}`);
+});
+
+await step('space menu opens, lists four sections and closes with Escape', async () => {
+  await go('/coverage');
+  await page.click('nav[aria-label="Primary"] button[aria-expanded]');
+  const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
+  expect(n === 4, `menu links: ${n}`);
+  await page.keyboard.press('Escape');
+  const open = await page.$eval('nav[aria-label="Primary"] button[aria-expanded]', (b) => b.getAttribute('aria-expanded'));
+  expect(open === 'false', 'menu did not close');
+});
+
 await step('theme switch toggles and persists', async () => {
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('header button[aria-label^="Use "]');
