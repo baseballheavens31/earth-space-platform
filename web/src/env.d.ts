@@ -1,0 +1,13 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  /** Base URL of the USGS earthquake service. Defaults to the real service. Override only for testing. */
+  readonly VITE_USGS_BASE?: string;
+  readonly VITE_SWPC_BASE?: string;
+  /** MapLibre style URL for the basemap. */
+  readonly VITE_BASEMAP_STYLE?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

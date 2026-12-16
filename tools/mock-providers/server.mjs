@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/**
+ * MOCK PROVIDER SERVER. TEST USE ONLY.
+ *
+ * Imitates the documented shape of the USGS GeoJSON endpoints and three NOAA SWPC products so the web app and
+ * the ingestion code can be exercised where the real service is unreachable.
+ *
+ *  - Every record is synthetic. Place names say "TEST", ids start with "test",
+ *    and the feed title says SYNTHETIC. It must never be deployed or pointed at
+ *    by a production build; the web app shows a red test-mode banner whenever
+ *    VITE_USGS_BASE is not the real USGS host.
+ *  - It reproduces documented behaviour only. It does not prove that the real
+ *    service behaves the same way (see docs/STATUS.md, "Unverified").
+ *
+ * Usage: node tools/mock-providers/server.mjs [port]
+ */
+import http from 'node:http';
+
+const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4010);
+const NOW = Date.now();
+
+// Deterministic PRNG so screenshots and tests are repeatable.
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rnd = mulberry32(20261216);
+
+const HOTSPOTS = [
+  { name: 'Testville-North', lat: 36.2, lon: -118.0, spread: 1.6 },
+  { name: 'Fixtureburg', lat: 38.3, lon: 142.4, spread: 2.5 },
+  { name: 'Mockton', lat: -33.0, lon: -71.8, spread: 2.0 },
+  { name: 'Samplehaven', lat: 64.0, lon: -21.5, spread: 1.0 },
+  { name: 'Dummyton', lat: -6.0, lon: 130.0, spread: 3.0 },
+  { name: 'Placeholder Bay', lat: 40.0, lon: 28.5, spread: 1.2 },
+  { name: 'Faketown', lat: 28.0, lon: 85.0, spread: 1.5 },
+];
+const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+function makeFeature(i) {
+  const h = HOTSPOTS[Math.floor(rnd() * HOTSPOTS.length)];
+  const lat = Math.max(-89, Math.min(89, h.lat + (rnd() - 0.5) * 2 * h.spread));
+  const lon = h.lon + (rnd() - 0.5) * 2 * h.spread;
+  // Gutenberg-Richter-like sizes, b = 1, floor M1.0
+  let mag = 1 + -Math.log10(1 - rnd() * 0.9995);
+  mag = Math.round(mag * 10) / 10;
+  const ageMs = Math.pow(rnd(), 1.6) * 30 * 86400000;
+  const time = Math.round(NOW - ageMs);
+  const depthPick = rnd();
+  const depth = depthPick < 0.7 ? 2 + rnd() * 25 : depthPick < 0.93 ? 70 + rnd() * 200 : 300 + rnd() * 300;
+  const id = `test${String(i + 1).padStart(4, '0')}`;
+  const km = Math.round(2 + rnd() * 40);
+  const place = `TEST ${km} km ${DIRS[Math.floor(rnd() * 8)]} of ${h.name}, Testland`;
+  const reviewed = ageMs > 3 * 3600000 ? rnd() < 0.9 : rnd() < 0.2;
+  return {
+    type: 'Feature',
+    id,
+    properties: {
+      mag: mag,
+      place,
+      time,
+      updated: time + Math.round(rnd() * 3600000),
+      url: `https://example.invalid/mock/${id}`,
+      detail: `http://localhost:${PORT}/earthquakes/feed/v1.0/detail/${id}.geojson`,
+      felt: mag >= 3.5 ? Math.round(rnd() * mag * 40) : null,
+      cdi: mag >= 3.5 ? Math.round((2 + rnd() * 4) * 10) / 10 : null,
+      mmi: mag >= 4.5 ? Math.round((3 + rnd() * 3) * 10) / 10 : null,
+      alert: mag >= 6 ? (mag >= 7 ? 'orange' : 'yellow') : mag >= 5 ? 'green' : null,
+      status: reviewed ? 'reviewed' : 'automatic',
+      tsunami: mag >= 6.5 && depth < 70 && lon > 100 ? 1 : 0,
+      sig: Math.round(mag * mag * 20),
+      net: 'mock',
+      magType: mag >= 4.5 ? 'mww' : 'ml',
+      type: 'earthquake',
+      title: `M ${mag.toFixed(1)} - ${place}`,
+      nst: 8 + Math.round(rnd() * 80),
+      dmin: Math.round(rnd() * 100) / 100,
+      rms: Math.round(rnd() * 100) / 100,
+      gap: 30 + Math.round(rnd() * 200),
+    },
+    geometry: { type: 'Point', coordinates: [Math.round(lon * 1e4) / 1e4, Math.round(lat * 1e4) / 1e4, Math.round(depth * 100) / 100] },
+  };
+}
+
+const ALL = Array.from({ length: 900 }, (_, i) => makeFeature(i));
+// Guarantee a few notable, recent events so every UI state is reachable.
+ALL[0].properties = { ...ALL[0].properties, mag: 6.4, time: NOW - 42 * 60000, updated: NOW - 30 * 60000, magType: 'mww', title: `M 6.4 - ${ALL[0].properties.place}`, status: 'automatic', alert: 'yellow', tsunami: 1 };
+ALL[1].properties = { ...ALL[1].properties, mag: 5.2, time: NOW - 3 * 3600000, updated: NOW - 2 * 3600000, magType: 'mww', title: `M 5.2 - ${ALL[1].properties.place}`, status: 'reviewed' };
+ALL[2].properties = { ...ALL[2].properties, mag: null, title: ALL[2].properties.place };
+// One deliberately broken record to exercise data-quality handling.
+const BROKEN = { type: 'Feature', id: 'test-broken', properties: { mag: 3.3, place: 'TEST broken coordinates', time: NOW - 60000 }, geometry: { type: 'Point', coordinates: [200, 95, 1] } };
+
+const PERIOD_MS = { hour: 3600e3, day: 86400e3, week: 7 * 86400e3, month: 30 * 86400e3 };
+
+function collection(features, title) {
+  return {
+    type: 'FeatureCollection',
+    metadata: { generated: Date.now() - 20000, url: 'mock', title, status: 200, api: 'mock-1.0', count: features.length },
+    features,
+  };
+}
+
+function floorFor(name) {
+  if (name === 'all') return -Infinity;
+  if (name === 'significant') return -Infinity;
+  return Number(name);
+}
+
+function send(res, status, body, type = 'application/json') {
+  res.writeHead(status, {
+    'content-type': type,
+    'access-control-allow-origin': '*',
+    'cache-control': 'no-store',
+  });
+  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const r = (d) => (d * Math.PI) / 180;
+  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.sqrt(a));
+}
+
+// ---- Synthetic SWPC products (shapes per SCN 26-21; values invented, deterministic).
+const swpcRand = mulberry32(2026);
+const iso = (ms) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ') + '.000';
+const HOUR = 3_600_000;
+const kpBase = Math.floor(NOW / (3 * HOUR)) * 3 * HOUR;
+const third = (v) => Math.round(v * 3) / 3;
+const KP_OBS = Array.from({ length: 56 }, (_, i) => {
+  const t = kpBase - (55 - i) * 3 * HOUR;
+  // a synthetic storm about two days ago, otherwise quiet
+  const storm = Math.max(0, 5.4 - Math.abs(i - 38) * 0.9);
+  return { time_tag: iso(t).slice(0, 19), Kp: Number(third(Math.min(9, 1 + swpcRand() * 1.6 + storm)).toFixed(2)), a_running: 7, station_count: 8 };
+});
+// Forecast uses the older header-row format on purpose, so both parsers stay exercised.
+const KP_FC = [['time_tag', 'kp', 'observed', 'noaa_scale']].concat(
+  Array.from({ length: 32 }, (_, i) => {
+    const t = kpBase - 7 * 3 * HOUR + i * 3 * HOUR;
+    const kind = i < 6 ? 'observed' : i < 8 ? 'estimated' : 'predicted';
+    const v = third(1.3 + swpcRand() * 2.2 + (i > 14 && i < 20 ? 2.3 : 0));
+    return [iso(t), v.toFixed(2), kind, v >= 4.67 ? 'G1' : null];
+  }),
+);
+const WIND = [];
+for (let i = 0; i < 24 * 60; i += 1) {
+  const t = NOW - (24 * 60 - i) * 60_000;
+  const speed = 380 + 160 / (1 + Math.exp(-(i - 900) / 60)) + (swpcRand() - 0.5) * 25;
+  const density = 4 + 9 * Math.exp(-(((i - 880) / 70) ** 2)) + swpcRand() * 1.5;
+  WIND.push({ time_tag: new Date(t).toISOString().slice(0, 19), active: true, source: 'TEST-SAT', proton_speed: Number(speed.toFixed(1)), proton_density: Number(density.toFixed(2)), proton_temperature: 90000 });
+  WIND.push({ time_tag: new Date(t).toISOString().slice(0, 19), active: false, source: 'TEST-BACKUP', proton_speed: 999, proton_density: 99, proton_temperature: 1 });
+}
+WIND.reverse();
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
+  if (req.method === 'OPTIONS') return send(res, 204, '');
+
+  if (url.pathname === '/style.json') {
+    return send(res, 200, { version: 8, name: 'mock-plain', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0f1b36' } }] });
+  }
+
+  let m = url.pathname.match(/^\/earthquakes\/feed\/v1\.0\/summary\/([^_]+)_(hour|day|week|month)\.geojson$/);
+  if (m) {
+    const [, mag, period] = m;
+    const since = NOW - PERIOD_MS[period];
+    let list = ALL.filter((f) => f.properties.time >= since && (f.properties.mag ?? -9) >= floorFor(mag));
+    if (mag === 'significant') list = list.filter((f) => (f.properties.mag ?? 0) >= 6);
+    if (url.searchParams.has('broken') || process.env.INCLUDE_BROKEN === '1') list = [...list, BROKEN];
+    return send(res, 200, collection(list, 'SYNTHETIC TEST DATA (mock server), not real earthquakes'));
+  }
+
+  m = url.pathname.match(/^\/earthquakes\/feed\/v1\.0\/detail\/([A-Za-z0-9_-]+)\.geojson$/);
+  if (m) {
+    const f = ALL.find((x) => x.id === m[1]);
+    return f ? send(res, 200, f) : send(res, 404, { error: 'not found' });
+  }
+
+  if (url.pathname === '/fdsnws/event/1/query') {
+    const q = url.searchParams;
+    const lat = Number(q.get('latitude'));
+    const lon = Number(q.get('longitude'));
+    const radius = Number(q.get('maxradiuskm') ?? 20001);
+    const minMag = Number(q.get('minmagnitude') ?? -9);
+    const start = q.get('starttime') ? Date.parse(q.get('starttime') + (q.get('starttime').endsWith('Z') ? '' : 'Z')) : 0;
+    const limit = Number(q.get('limit') ?? 20000);
+    let list = ALL.filter((f) => f.properties.time >= start && (f.properties.mag ?? -9) >= minMag);
+    if (Number.isFinite(lat) && Number.isFinite(lon) && q.has('latitude')) {
+      list = list.filter((f) => haversine(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) <= radius);
+    }
+    list.sort((a, b) => b.properties.time - a.properties.time);
+    return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
+  }
+
+  if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
+  if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);
+  if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
+
+  send(res, 404, { error: 'not found', path: url.pathname });
+});
+
+server.listen(PORT, () => {
+  console.log(`MOCK provider server (synthetic data) listening on http://localhost:${PORT}`);
+});

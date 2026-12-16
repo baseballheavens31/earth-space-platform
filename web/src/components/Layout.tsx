@@ -1,0 +1,181 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { LogoMark } from './LogoMark';
+import { SearchBox } from './SearchBox';
+import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
+
+const NAV = [
+  { to: '/earthquakes', label: 'Earthquakes' },
+  { to: '/space-weather', label: 'Space weather' },
+  { to: '/learn/magnitude', label: 'Learn' },
+  { to: '/coverage', label: 'Coverage' },
+  { to: '/methodology', label: 'Sources' },
+];
+
+export function Layout() {
+  const { pathname, hash } = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isHome = pathname === '/';
+
+  // Route changes: reset scroll, move focus to the page (keyboard and screen-reader users), honour #anchors.
+  useEffect(() => {
+    setMenuOpen(false);
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    mainRef.current?.focus({ preventScroll: true });
+  }, [pathname, hash]);
+
+  // "/" focuses search, as on most documentation and map sites.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement | null;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
+        // Header search is rendered twice (desktop and mobile); focus whichever one is visible.
+        const input = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-global-search]')).find(
+          (i) => i.offsetParent !== null,
+        );
+        if (input) {
+          e.preventDefault();
+          input.focus();
+        }
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `nav-link px-3 py-2 text-[0.95rem] no-underline ${isActive ? 'text-text' : 'text-muted hover:text-text'}`;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
+        Skip to main content
+      </a>
+
+      {IS_NON_PRODUCTION_SOURCE && (
+        <div role="alert" className="border-b border-warn bg-[#3a2a08] px-4 py-2 text-center text-sm text-warn">
+          Test mode: this build reads synthetic data from a local test server, not from USGS or NOAA. Do not treat anything shown as real.
+        </div>
+      )}
+
+      <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+          <Link to="/" className="flex shrink-0 items-center gap-2 text-text no-underline hover:text-text">
+            <LogoMark className="h-8 w-8" />
+            <span className="font-display text-lg leading-tight" style={{ fontVariationSettings: "'opsz' 36", fontWeight: 600 }}>
+              Earth &amp; Space
+              <span className="hidden sm:inline"> Intelligence</span>
+            </span>
+          </Link>
+
+          <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 md:flex">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} className={navLinkClass}>
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="ml-auto hidden w-full max-w-md md:block">{!isHome && <SearchBox />}</div>
+
+          <button
+            type="button"
+            className="ml-auto inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            Menu
+          </button>
+        </div>
+
+        {menuOpen && (
+          <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 md:hidden">
+            <ul className="flex flex-col py-2">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                    {n.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {!isHome && (
+          <div className="px-4 pb-3 md:hidden">
+            <SearchBox />
+          </div>
+        )}
+      </header>
+
+      <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-border bg-surface">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-sm text-muted md:grid-cols-3">
+          <div>
+            <p className="flex items-center gap-2 font-display text-lg text-text">
+              <LogoMark className="h-6 w-6" /> Earth &amp; Space Intelligence
+            </p>
+            <p className="mt-1">Working title. Not an official warning system. In an emergency, follow your local authorities.</p>
+          </div>
+          <nav aria-label="Footer">
+            <p className="font-semibold text-text">Explore</p>
+            <ul className="mt-1 space-y-1">
+              <li>
+                <Link to="/earthquakes">Earthquake monitor</Link>
+              </li>
+              <li>
+                <Link to="/space-weather">Space weather now</Link>
+              </li>
+              <li>
+                <Link to="/learn/magnitude">Magnitude explainer and calculator</Link>
+              </li>
+              <li>
+                <Link to="/coverage">What is covered today</Link>
+              </li>
+              <li>
+                <Link to="/methodology">Sources and methodology</Link>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <p className="font-semibold text-text">Data credit</p>
+            <p className="mt-1">
+              Earthquake data from the{' '}
+              <a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">
+                U.S. Geological Survey
+              </a>
+              . Space weather data from the{' '}
+              <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noreferrer">
+                NOAA Space Weather Prediction Center
+              </a>
+              . Map data from OpenStreetMap contributors via the basemap provider shown on the map.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

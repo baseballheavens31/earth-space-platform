@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/* Design tokens (docs/06). Contrast checked: text/bg > 14:1, muted/bg > 8:1, accent/bg > 9:1. */
+@theme {
+  --color-bg: #0a1020;
+  --color-surface: #101a30;
+  --color-surface-2: #16223d;
+  --color-border: #2a3a5e;
+  --color-text: #e8eef9;
+  --color-muted: #a3b2cc;
+  --color-accent: #5ad1e6;
+  --color-accent-strong: #8be3f3;
+  --color-on-accent: #04121a;
+  --color-warn: #f5b74e;
+  --color-danger: #ff8a7a;
+  --color-ok: #6fdc9a;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --color-paper: #e6ecf0;
+  --color-paper-grid: #c3cfd9;
+  --color-trace: #c2331c;
+  --color-trace-soft: #ff8466;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* In the base layer so utility classes can override link colour where needed. */
+@layer base {
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-accent-strong);
+  }
+}
+
+/* Links in running text must be distinguishable without relying on colour (WCAG 1.4.1).
+   In the base layer so utilities such as `no-underline` still win; table cells stay plain. */
+@layer base {
+  main a,
+  footer a {
+    text-decoration-line: underline;
+  }
+  main :is(td, th) a {
+    text-decoration-line: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Minimum comfortable touch target for controls. */
+button,
+select,
+input {
+  min-height: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-popup-content {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--color-surface-2);
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--color-surface-2);
+}
+
+/* Display type: headings carry the personality. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.015em;
+  font-weight: 560;
+}
+
+/* Seismograph chart paper: the one memorable element on the home page. */
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-paper-grid) 1px, transparent 1px),
+    linear-gradient(rgba(195, 207, 217, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(195, 207, 217, 0.45) 1px, transparent 1px);
+  background-size: 100% 25%, 12.5% 100%, 100% 5%, 2.5% 100%;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(10, 16, 32, 0.25);
+}
+.paper-baseline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: #0a1020;
+  opacity: 0.85;
+}
+.burst {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  margin-left: -11px;
+  transform: translateY(-50%);
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  /* a decaying wiggle drawn as a repeating gradient mask keeps the mark light and crisp */
+  background:
+    linear-gradient(var(--color-trace), var(--color-trace)) center / 3px 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 3px, var(--color-trace) 3px 5px, transparent 5px 8px) center / 100% 60% no-repeat;
+  transform-origin: center;
+  animation: burst-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.burst[data-big='true'] {
+  background:
+    linear-gradient(var(--color-trace), var(--color-trace)) center / 4px 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--color-trace) 2px 5px, transparent 5px 7px) center / 100% 75% no-repeat;
+}
+.burst:hover,
+.burst:focus-visible {
+  filter: drop-shadow(0 0 0 #0a1020) brightness(0.8);
+  outline: 2px solid #0a1020;
+  outline-offset: 2px;
+  z-index: 2;
+}
+.burst-label {
+  position: absolute;
+  left: 50%;
+  top: -1.4rem;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0a1020;
+  white-space: nowrap;
+}
+@keyframes burst-in {
+  from {
+    transform: translateY(-50%) scaleY(0);
+  }
+  to {
+    transform: translateY(-50%) scaleY(1);
+  }
+}
+
+/* Primary nav: the active page is marked by a short red trace under the label, not a pill. */
+.nav-link {
+  position: relative;
+}
+.nav-link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.1rem;
+  height: 2px;
+  background: var(--color-trace-soft);
+}
+
+/* Large magnitude numeral on event pages. */
+.mag-numeral {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 0;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 0.85;
+}
+
+.burst[data-edge='end'] .burst-label {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.burst[data-edge='start'] .burst-label {
+  left: 0;
+  transform: none;
+}

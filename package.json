@@ -1,0 +1,25 @@
+{
+  "name": "earth-space-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Earth & Space Intelligence platform (working title). Monorepo: shared core, web app, ingestion service.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "web",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "mock": "node tools/mock-providers/server.mjs",
+    "gen:seed": "tsx tools/gen-seed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
