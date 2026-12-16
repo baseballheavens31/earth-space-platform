@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { parseUsgsFeed, type EarthquakeEvent } from '@esi/core';
 import {
   diffSnapshots,
@@ -12,6 +11,12 @@ import {
 
 export const USGS_DATASET_ID = 'usgs-earthquakes-summary';
 const CHUNK = 200;
+
+/** Web Crypto and TextEncoder work in Node 22 and in Deno (Supabase Edge Functions). */
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 function chunks<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
@@ -65,12 +70,12 @@ export async function ingestUsgsFeed(store: Store, input: IngestInput): Promise<
     accepted = feed.events.length;
     rejected = feed.rejected.length;
 
-    const sha256 = createHash('sha256').update(input.rawText).digest('hex');
+    const sha256 = await sha256Hex(input.rawText);
     const isNew = await store.saveRawPayload({
       runId,
       datasetId,
       sha256,
-      byteSize: Buffer.byteLength(input.rawText, 'utf8'),
+      byteSize: new TextEncoder().encode(input.rawText).length,
       rawText: input.rawText,
     });
 

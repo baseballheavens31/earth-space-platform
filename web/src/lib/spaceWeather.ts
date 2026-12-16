@@ -12,14 +12,23 @@ export function mergeKp(observed: KpPoint[] | null, forecast: KpPoint[] | null):
   return [...hist, ...later];
 }
 
-/** Latest value that is not a prediction. */
-export function latestKp(points: KpPoint[]): KpPoint | null {
-  for (let i = points.length - 1; i >= 0; i -= 1) if (points[i]!.kind !== 'predicted') return points[i]!;
+/**
+ * True when a value is a look ahead rather than a measurement: NOAA "predicted" values, and any
+ * period that has not started yet. (Live data showed NOAA labelling the next few 3-hour periods
+ * "estimated" even though they lie in the future.)
+ */
+export function isForecast(p: KpPoint, nowMs: number): boolean {
+  return p.kind === 'predicted' || Date.parse(p.time) > nowMs;
+}
+
+/** Latest value for a period that has already started and is not a prediction. */
+export function latestKp(points: KpPoint[], nowMs: number): KpPoint | null {
+  for (let i = points.length - 1; i >= 0; i -= 1) if (!isForecast(points[i]!, nowMs)) return points[i]!;
   return null;
 }
 
-export function forecastPeak(points: KpPoint[]): KpPoint | null {
-  return points.filter((p) => p.kind === 'predicted').reduce<KpPoint | null>((a, p) => (!a || p.kp > a.kp ? p : a), null);
+export function forecastPeak(points: KpPoint[], nowMs: number): KpPoint | null {
+  return points.filter((p) => isForecast(p, nowMs)).reduce<KpPoint | null>((a, p) => (!a || p.kp > a.kp ? p : a), null);
 }
 
 export function activityWord(kp: number): string {

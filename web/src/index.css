@@ -23,6 +23,28 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* `light:` utilities apply only in the light theme. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Light theme: same structure, cool paper-grey ground. Measured contrast on the lowest-contrast
+   surface (--color-surface-2): text 15.2, muted 6.9, accent 5.5, warn 5.5, danger 5.6, ok 5.3,
+   trace-soft 5.2 (all WCAG AA for body text). */
+:root[data-theme='light'] {
+  --color-bg: #f3f6f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #e6ecf1;
+  --color-border: #c3ced8;
+  --color-text: #0d1626;
+  --color-muted: #435064;
+  --color-accent: #0a6680;
+  --color-accent-strong: #074d61;
+  --color-on-accent: #ffffff;
+  --color-warn: #8a5000;
+  --color-danger: #b0281c;
+  --color-ok: #1b6e3c;
+  --color-trace-soft: #b52f19;
+}
+
 html {
   color-scheme: dark;
   background: var(--color-bg);

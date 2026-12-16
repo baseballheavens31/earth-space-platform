@@ -1,0 +1,29 @@
+import { ProviderError } from '@esi/core';
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from './config';
+
+export interface CachedDataset {
+  datasetId: string;
+  sourceUrl: string;
+  fetchedAt: string;
+  body: unknown;
+}
+
+/**
+ * Read one provider file that our database refreshes on a schedule (public.provider_cache).
+ * Used for providers browsers cannot call directly (JPL, CelesTrak).
+ */
+export async function fetchCached(datasetId: string, signal?: AbortSignal): Promise<CachedDataset> {
+  const url = `${SUPABASE_URL}/rest/v1/provider_cache?dataset_id=eq.${encodeURIComponent(datasetId)}&select=dataset_id,source_url,fetched_at,body`;
+  let res: Response;
+  try {
+    res = await fetch(url, { signal, headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: 'application/json' } });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
+  const rows = (await res.json().catch(() => null)) as { dataset_id: string; source_url: string; fetched_at: string; body: unknown }[] | null;
+  const row = Array.isArray(rows) ? rows[0] : undefined;
+  if (!row) throw new ProviderError('not-found', 'This dataset has not been loaded yet.');
+  return { datasetId: row.dataset_id, sourceUrl: row.source_url, fetchedAt: row.fetched_at, body: row.body };
+}

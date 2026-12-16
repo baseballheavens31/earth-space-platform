@@ -32,8 +32,8 @@ export default function SpaceWeatherPage() {
   );
 
   const series = useMemo(() => mergeKp(kp.data?.points ?? null, fc.data?.points ?? null).slice(-80), [kp.data, fc.data]);
-  const now = latestKp(series);
-  const peak = forecastPeak(series);
+  const now = latestKp(series, nowMs);
+  const peak = forecastPeak(series, nowMs);
   const windNow = wind.data ? latestWind(wind.data.points) : null;
   const windHour = wind.data ? meanSpeed(wind.data.points, 60, Date.parse(wind.data.points.at(-1)?.time ?? '') || nowMs) : null;
   const terms = GLOSSARY.filter((g) => g.topic === 'space-weather');
@@ -132,7 +132,7 @@ export default function SpaceWeatherPage() {
                         <td className="px-3 py-1.5 tabular-nums">
                           {kpThirds(p.kp)} <span className="text-muted">({p.kp.toFixed(2)})</span>
                         </td>
-                        <td className="px-3 py-1.5">{p.kind === 'predicted' ? 'Forecast' : p.kind === 'observed' ? 'Observed' : 'Estimate'}</td>
+                        <td className="px-3 py-1.5">{p.kind === 'predicted' ? 'Forecast' : p.kind === 'observed' ? 'Observed' : Date.parse(p.time) > nowMs ? 'Estimate for a period not yet started' : 'Estimate'}</td>
                         <td className="px-3 py-1.5">{gScale(p.kp).level >= 1 ? `G${gScale(p.kp).level}` : 'Below storm level'}</td>
                       </tr>
                     ))}

@@ -15,8 +15,16 @@ export const REFRESH_MS = 120_000;
 /** Real NOAA SWPC by default; overridden only for local verification against the mock server. */
 export const SWPC_BASE: string = import.meta.env.VITE_SWPC_BASE ?? SWPC_DEFAULT_BASE;
 
+/**
+ * Our Supabase project: public, read-only data (row-level security allows reads only). The publishable
+ * key is designed to be shipped to browsers; it grants nothing beyond what RLS allows anonymous users.
+ */
+export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
+export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
+export const SUPABASE_PUBLISHABLE_KEY: string = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
 /** True when the app is pointed at anything other than the real providers. */
-export const IS_NON_PRODUCTION_SOURCE = USGS_BASE !== USGS_DEFAULT_BASE || SWPC_BASE !== SWPC_DEFAULT_BASE;
+export const IS_NON_PRODUCTION_SOURCE = USGS_BASE !== USGS_DEFAULT_BASE || SWPC_BASE !== SWPC_DEFAULT_BASE || SUPABASE_URL !== SUPABASE_DEFAULT_URL;
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;

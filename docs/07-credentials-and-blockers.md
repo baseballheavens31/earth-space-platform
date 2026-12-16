@@ -4,7 +4,7 @@ Covers assignment item 12. Never paste secrets into chat or commit them. Use `.e
 
 | Need | Why | Who acts | Status |
 | --- | --- | --- | --- |
-| Allow provider hosts for the build sandbox (claude.ai Settings, Capabilities): earthquake.usgs.gov, services.swpc.noaa.gov, eonet.gsfc.nasa.gov, api.weather.gov, ssd-api.jpl.nasa.gov, celestrak.org, api.nasa.gov, firms.modaps.eosdis.nasa.gov, tiles.openfreemap.org | Verify adapters against live services (the biggest unverified item) | You | Blocking live verification |
+| Allow provider hosts for the build sandbox | No longer blocking: providers are now checked from the database server. Still useful for faster development | You | Optional |
 | Supabase project | Created `earth-space-intelligence` (us-east-1) in your org with your approval; may add to the bill | Done | Check billing |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Ingest service (server only). Copy from the project dashboard; I never handled the service key | You, into the worker's environment | Needed to run ingestion |
 | NASA API key (free, api.nasa.gov) | DONKI, NeoWs; `DEMO_KEY` is too limited | You | Needed for space weather |

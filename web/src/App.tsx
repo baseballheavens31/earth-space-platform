@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { LoadingBlock } from './components/States';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
 import EarthquakesPage from './pages/EarthquakesPage';
@@ -9,6 +11,11 @@ import MethodologyPage from './pages/MethodologyPage';
 import SpaceWeatherPage from './pages/SpaceWeatherPage';
 import NotFound from './pages/NotFound';
 
+// Astronomy maths is large; only the Sky page pays for it.
+const SkyPage = lazy(() => import('./pages/SkyPage'));
+const AsteroidsPage = lazy(() => import('./pages/AsteroidsPage'));
+const SatellitesPage = lazy(() => import('./pages/SatellitesPage'));
+
 export default function App() {
   return (
     <Routes>
@@ -18,6 +25,30 @@ export default function App() {
         <Route path="earthquakes/:id" element={<EarthquakeEventPage />} />
         <Route path="learn/magnitude" element={<MagnitudeLearnPage />} />
         <Route path="space-weather" element={<SpaceWeatherPage />} />
+        <Route
+          path="asteroids"
+          element={
+            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
+              <AsteroidsPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="satellites"
+          element={
+            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading the pass calculator…" />}>
+              <SatellitesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="sky"
+          element={
+            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading the sky calculator…" />}>
+              <SkyPage />
+            </Suspense>
+          }
+        />
         <Route path="coverage" element={<CoveragePage />} />
         <Route path="methodology" element={<MethodologyPage />} />
         <Route path="*" element={<NotFound />} />

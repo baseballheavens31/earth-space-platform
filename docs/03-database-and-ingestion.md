@@ -40,7 +40,15 @@ Deliberately not in this migration: saved locations, watchlists, alert rules, su
 
 Tested properties (8 tests, in-memory store): first sight, idempotent replay, revision with from/to, irrelevant-field changes ignored, bad records logged and good ones kept, duplicate ids collapsed, failure recorded and rethrown, non-USGS JSON rejected.
 
-## Running it (when a database exists)
+## Scheduled ingestion (running)
+
+- `ingest-usgs` Edge Function, every 2 minutes (pg_cron job `ingest-usgs`, pg_net POST with header `x-cron-secret`). The secret is generated in the database (`ops.settings`) and checked by `public.ops_check_cron_secret`, callable only by the service role.
+- Feeds: `all_hour` and `2.5_day`, then deletion reconciliation.
+- Rebuild and redeploy after changing `services/ingest` or `packages/core`: `node tools/build-edge.mjs`, then deploy `supabase/functions/ingest-usgs`.
+- `prune-raw-payloads` deletes raw payloads older than 14 days, daily at 03:17 UTC.
+- `public.provider_cache` with `ops.refresh_cache(dataset, url)`: JPL close approaches every 6 hours, CelesTrak stations every 2 hours.
+
+## Running it by hand
 
 ```
 SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run run:usgs -w @esi/ingest -- 2.5_day all_hour

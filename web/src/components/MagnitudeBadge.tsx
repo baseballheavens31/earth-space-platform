@@ -4,11 +4,11 @@ import { formatMag } from '../lib/format';
 const STYLE: Record<string, string> = {
   micro: 'bg-surface-2 border-border',
   minor: 'bg-surface-2 border-border',
-  light: 'bg-[#12385a] border-[#3f86c4]',
-  moderate: 'bg-[#4a3a0e] border-[#d9a53a]',
-  strong: 'bg-[#5a1f17] border-[#e8806f]',
-  major: 'bg-[#6b1d14] border-[#ff9a8a] font-extrabold',
-  great: 'bg-[#6b1d14] border-[#ff9a8a] font-extrabold',
+  light: 'bg-[#12385a] border-[#3f86c4] light:bg-[#dcebf8] light:border-[#2f6fa8]',
+  moderate: 'bg-[#4a3a0e] border-[#d9a53a] light:bg-[#fbecc4] light:border-[#a87412]',
+  strong: 'bg-[#5a1f17] border-[#e8806f] light:bg-[#fbdcd5] light:border-[#c2331c]',
+  major: 'bg-[#6b1d14] border-[#ff9a8a] font-extrabold light:bg-[#f7c6bb] light:border-[#9e2410]',
+  great: 'bg-[#6b1d14] border-[#ff9a8a] font-extrabold light:bg-[#f7c6bb] light:border-[#9e2410]',
 };
 
 /**

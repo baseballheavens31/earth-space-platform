@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useNow } from '../hooks/useNow';
 import { Link } from 'react-router-dom';
 import { fetchKpForecast } from '@esi/core';
 import { usePolled } from '../hooks/usePolled';
@@ -8,9 +9,10 @@ import { activityWord, forecastPeak, kpThirds, latestKp } from '../lib/spaceWeat
 /** One sentence of live space weather for the home page. Says nothing when data is missing. */
 export function SpaceWeatherTeaser() {
   const fc = usePolled(useCallback((signal: AbortSignal) => fetchKpForecast({ baseUrl: SWPC_BASE, signal }), []), SWPC_REFRESH_MS, 'the Kp forecast');
+  const nowMs = useNow(60_000);
   const pts = fc.data?.points ?? [];
-  const now = latestKp(pts);
-  const peak = forecastPeak(pts);
+  const now = latestKp(pts, nowMs);
+  const peak = forecastPeak(pts, nowMs);
   return (
     <section aria-labelledby="sw-heading" className="mt-14 border-t border-border pt-8">
       <h2 id="sw-heading" className="text-2xl sm:text-3xl">

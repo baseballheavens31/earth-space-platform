@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calculator, Globe2, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, Globe2, MoonStar, Orbit, Satellite, Sun } from 'lucide-react';
 import { DIVISIONS } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
 import { EventTable } from '../components/EventTable';
@@ -130,19 +130,37 @@ export default function Home() {
             to="/earthquakes"
             icon={<Globe2 className="h-5 w-5" aria-hidden="true" />}
             title="Watch earthquakes live"
-            body="Filter by time and magnitude, see them on a map and open any earthquake for a plain-language reading."
+            body="Filter by time and size, see them on a map and open any earthquake for a plain-language reading."
+          />
+          <StartCard
+            to="/sky"
+            icon={<MoonStar className="h-5 w-5" aria-hidden="true" />}
+            title="Tonight's sky"
+            body="Moon phase, sunrise and sunset for your place, and which planets you can see tonight."
+          />
+          <StartCard
+            to="/satellites"
+            icon={<Satellite className="h-5 w-5" aria-hidden="true" />}
+            title="Spot the space station"
+            body="When the ISS and Tiangong cross your sky in the next three days, and which passes you can see."
+          />
+          <StartCard
+            to="/asteroids"
+            icon={<Orbit className="h-5 w-5" aria-hidden="true" />}
+            title="Asteroids passing Earth"
+            body="Every close approach NASA expects in the next 60 days, with distances compared to the Moon."
+          />
+          <StartCard
+            to="/space-weather"
+            icon={<Sun className="h-5 w-5" aria-hidden="true" />}
+            title="Space weather now"
+            body="How disturbed Earth's magnetic field is, NOAA's three-day forecast and the solar wind."
           />
           <StartCard
             to="/learn/magnitude"
             icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
             title="Understand magnitude"
-            body="What the number means, why 7 is so much bigger than 6, and the other terms you will see."
-          />
-          <StartCard
-            to="/learn/magnitude#calculator"
-            icon={<Calculator className="h-5 w-5" aria-hidden="true" />}
-            title="Compare two earthquakes"
-            body="A calculator for energy and ground motion, with the assumptions and limits spelled out."
+            body="Why a 7 is so much bigger than a 6, with a calculator to compare any two earthquakes."
           />
         </div>
       </section>
@@ -171,7 +189,7 @@ function StartCard({ to, icon, title, body }: { to: string; icon: React.ReactNod
   return (
     <Link
       to={to}
-      className="group block border-b border-border py-5 text-text no-underline hover:text-text md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0"
+      className="group block border-b border-border py-5 text-text no-underline hover:text-text md:border-b-0 md:border-l md:px-6 md:[&:nth-child(3n+1)]:border-l-0 md:[&:nth-child(3n+1)]:pl-0 md:[&:nth-child(n+4)]:mt-6"
     >
       <span className="mb-2 inline-flex text-trace-soft">{icon}</span>
       <span className="block font-display text-2xl group-hover:underline">{title}</span>

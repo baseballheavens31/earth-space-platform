@@ -5,6 +5,12 @@ import { GridComponent, TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { EarthquakeEvent } from '@esi/core';
 import { magnitudeBuckets } from '../lib/stats';
+import { useTheme } from '../hooks/useTheme';
+
+const PALETTE = {
+  dark: { tipBg: '#16223d', tipBorder: '#2a3a5e', text: '#e8eef9', muted: '#a3b2cc', axis: '#2a3a5e', grid: '#1d2b4a', bar: '#5ad1e6' },
+  light: { tipBg: '#ffffff', tipBorder: '#c3ced8', text: '#0d1626', muted: '#435064', axis: '#c3ced8', grid: '#e1e7ed', bar: '#0a6680' },
+} as const;
 
 echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
@@ -12,21 +18,23 @@ export default function MagnitudeChart({ events, periodLabel }: { events: Earthq
   const ref = useRef<HTMLDivElement>(null);
   const { buckets, unreported } = useMemo(() => magnitudeBuckets(events), [events]);
   const total = buckets.reduce((n, b) => n + b.count, 0);
+  const theme = useTheme();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const chart = echarts.init(el, undefined, { renderer: 'canvas' });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const c = PALETTE[theme];
     chart.setOption({
       animation: !reduce,
       grid: { left: 52, right: 12, top: 16, bottom: 52 },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
-        backgroundColor: '#16223d',
-        borderColor: '#2a3a5e',
-        textStyle: { color: '#e8eef9' },
+        backgroundColor: c.tipBg,
+        borderColor: c.tipBorder,
+        textStyle: { color: c.text },
         valueFormatter: (v: unknown) => `${String(v)} earthquakes`,
       },
       xAxis: {
@@ -35,24 +43,24 @@ export default function MagnitudeChart({ events, periodLabel }: { events: Earthq
         name: 'Magnitude',
         nameLocation: 'middle',
         nameGap: 32,
-        nameTextStyle: { color: '#a3b2cc' },
-        axisLabel: { color: '#a3b2cc', interval: 0, fontSize: 11 },
-        axisLine: { lineStyle: { color: '#2a3a5e' } },
+        nameTextStyle: { color: c.muted },
+        axisLabel: { color: c.muted, interval: 0, fontSize: 11 },
+        axisLine: { lineStyle: { color: c.axis } },
       },
       yAxis: {
         type: 'value',
         name: 'Earthquakes',
-        nameTextStyle: { color: '#a3b2cc', align: 'left' },
+        nameTextStyle: { color: c.muted, align: 'left' },
         minInterval: 1,
-        axisLabel: { color: '#a3b2cc' },
-        splitLine: { lineStyle: { color: '#1d2b4a' } },
+        axisLabel: { color: c.muted },
+        splitLine: { lineStyle: { color: c.grid } },
       },
       series: [
         {
           type: 'bar',
           data: buckets.map((b) => b.count),
-          itemStyle: { color: '#5ad1e6', borderRadius: [4, 4, 0, 0] },
-          label: { show: true, position: 'top', color: '#e8eef9', fontSize: 11 },
+          itemStyle: { color: c.bar, borderRadius: [4, 4, 0, 0] },
+          label: { show: true, position: 'top', color: c.text, fontSize: 11 },
         },
       ],
     });
@@ -62,7 +70,7 @@ export default function MagnitudeChart({ events, periodLabel }: { events: Earthq
       ro.disconnect();
       chart.dispose();
     };
-  }, [buckets]);
+  }, [buckets, theme]);
 
   const summary = `Bar chart of ${total} earthquakes in ${periodLabel} grouped by magnitude. ${buckets
     .map((b) => `${b.count} with magnitude ${b.label}`)

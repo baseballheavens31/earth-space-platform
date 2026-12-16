@@ -24,6 +24,21 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "The planetary K index, NOAA's 3-day geomagnetic forecast and real-time solar wind, explained in plain language.",
   },
   {
+    path: '/sky',
+    title: 'Sun, Moon and planets',
+    description: "Today's Moon phase, sunrise, sunset and twilight for your place, and which planets you can see tonight.",
+  },
+  {
+    path: '/asteroids',
+    title: 'Asteroids passing Earth',
+    description: 'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',
+  },
+  {
+    path: '/satellites',
+    title: 'See the space stations',
+    description: 'When the International Space Station and Tiangong cross your sky in the next three days, and which passes you can see.',
+  },
+  {
     path: '/learn/magnitude',
     title: 'What is earthquake magnitude?',
     description: 'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, with a calculator and the terms you will meet.',

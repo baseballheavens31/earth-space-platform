@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
+import { ThemeChoice, ThemeToggle } from './ThemeControls';
 import { SearchBox } from './SearchBox';
 import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
 
 const NAV = [
   { to: '/earthquakes', label: 'Earthquakes' },
   { to: '/space-weather', label: 'Space weather' },
-  { to: '/learn/magnitude', label: 'Learn' },
+  { to: '/sky', label: 'Sky' },
+  { to: '/asteroids', label: 'Asteroids' },
+  { to: '/satellites', label: 'Stations' },
   { to: '/coverage', label: 'Coverage' },
-  { to: '/methodology', label: 'Sources' },
 ];
 
 export function Layout() {
@@ -59,7 +61,7 @@ export function Layout() {
   }, []);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `nav-link px-3 py-2 text-[0.95rem] no-underline ${isActive ? 'text-text' : 'text-muted hover:text-text'}`;
+    `nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem] no-underline ${isActive ? 'text-text' : 'text-muted hover:text-text'}`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -71,7 +73,7 @@ export function Layout() {
       </a>
 
       {IS_NON_PRODUCTION_SOURCE && (
-        <div role="alert" className="border-b border-warn bg-[#3a2a08] px-4 py-2 text-center text-sm text-warn">
+        <div role="alert" className="border-b border-warn bg-[#3a2a08] light:bg-[#fff3d6] px-4 py-2 text-center text-sm text-warn">
           Test mode: this build reads synthetic data from a local test server, not from USGS or NOAA. Do not treat anything shown as real.
         </div>
       )}
@@ -86,7 +88,7 @@ export function Layout() {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={navLinkClass}>
                 {n.label}
@@ -94,22 +96,24 @@ export function Layout() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden w-full max-w-md md:block">{!isHome && <SearchBox />}</div>
-
-          <button
-            type="button"
-            className="ml-auto inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-            Menu
-          </button>
+          <div className="ml-auto flex min-w-0 items-center justify-end gap-2 xl:flex-1">
+            <div className="hidden w-full max-w-xs xl:block">{!isHome && <SearchBox />}</div>
+            <ThemeToggle />
+            <button
+              type="button"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              Menu
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
-          <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 md:hidden">
+          <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
             <ul className="flex flex-col py-2">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -122,7 +126,7 @@ export function Layout() {
           </nav>
         )}
         {!isHome && (
-          <div className="px-4 pb-3 md:hidden">
+          <div className="px-4 pb-3 xl:hidden">
             <SearchBox />
           </div>
         )}
@@ -139,6 +143,7 @@ export function Layout() {
               <LogoMark className="h-6 w-6" /> Earth &amp; Space Intelligence
             </p>
             <p className="mt-1">Working title. Not an official warning system. In an emergency, follow your local authorities.</p>
+            <ThemeChoice />
           </div>
           <nav aria-label="Footer">
             <p className="font-semibold text-text">Explore</p>
@@ -148,6 +153,15 @@ export function Layout() {
               </li>
               <li>
                 <Link to="/space-weather">Space weather now</Link>
+              </li>
+              <li>
+                <Link to="/sky">Sun, Moon and planets</Link>
+              </li>
+              <li>
+                <Link to="/asteroids">Asteroids passing Earth</Link>
+              </li>
+              <li>
+                <Link to="/satellites">See the space stations</Link>
               </li>
               <li>
                 <Link to="/learn/magnitude">Magnitude explainer and calculator</Link>
@@ -170,6 +184,14 @@ export function Layout() {
               . Space weather data from the{' '}
               <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noreferrer">
                 NOAA Space Weather Prediction Center
+              </a>
+              . Asteroid data from{' '}
+              <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noreferrer">
+                NASA/JPL CNEOS
+              </a>
+              . Orbital elements from{' '}
+              <a href="https://celestrak.org/" target="_blank" rel="noreferrer">
+                CelesTrak
               </a>
               . Map data from OpenStreetMap contributors via the basemap provider shown on the map.
             </p>

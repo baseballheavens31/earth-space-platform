@@ -1,5 +1,5 @@
 import { gScale, type KpPoint } from '@esi/core';
-import { kpThirds } from '../lib/spaceWeather';
+import { isForecast, kpThirds } from '../lib/spaceWeather';
 
 const STEP_MS = 3 * 3_600_000;
 
@@ -47,7 +47,7 @@ export function KpChart({ points, nowMs }: { points: KpPoint[]; nowMs: number })
           {points.map((p) => {
             const t = Date.parse(p.time);
             const storm = gScale(p.kp).level >= 1;
-            const predicted = p.kind === 'predicted';
+            const predicted = isForecast(p, nowMs);
             const colour = storm ? 'var(--color-trace)' : '#2d3f57';
             return (
               <div

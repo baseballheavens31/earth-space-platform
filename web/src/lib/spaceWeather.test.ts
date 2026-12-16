@@ -15,8 +15,16 @@ describe('space weather helpers', () => {
   });
   it('finds the latest non-predicted value and the forecast peak', () => {
     const m = mergeKp(obs, fc);
-    expect(latestKp(m)?.kp).toBe(3.67);
-    expect(forecastPeak(m)?.kp).toBe(5.33);
+    const late = Date.parse('2026-12-16T05:00:00Z');
+    expect(latestKp(m, late)?.kp).toBe(3.67);
+    expect(forecastPeak(m, late)?.kp).toBe(5.33);
+  });
+  it('treats an "estimated" period that has not started yet as a forecast (seen in live NOAA data)', () => {
+    const m = mergeKp(obs, fc);
+    const early = Date.parse('2026-12-15T22:00:00Z');
+    expect(latestKp(m, early)?.time).toBe('2026-12-15T21:00:00.000Z');
+    expect(forecastPeak(m, early)?.kp).toBe(5.33);
+    expect(forecastPeak([p('2026-12-16T00:00:00.000Z', 4, 'estimated')], early)?.kp).toBe(4);
   });
   it('writes Kp in thirds and describes activity', () => {
     expect(kpThirds(4.67)).toBe('5-');

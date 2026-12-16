@@ -69,3 +69,28 @@ Every page now shares one visual system: Fraunces display headings, Atkinson Hyp
 | Checks | Typecheck clean; 76 tests pass (core 45, web 21, ingest 10); `npm audit` 0; axe 0 violations on 8 routes at two widths |
 
 Newly unverified: live SWPC field names after the 2026 format change (the notice names only `time_tag`), CORS from SWPC to browsers, the size and time span of `rtsw_wind_1m.json`, Vercel's handling of `cleanUrls` with the app-shell rewrite, and the reconciliation path against real Supabase.
+
+## Live verification and new sections (2026-12-16, afternoon)
+
+**Providers checked live.** The build sandbox still cannot reach providers, so the database server fetched them (the `http` extension, results in `ops.provider_probes`). Trimmed real responses are kept as test fixtures in `packages/core/test/recorded/`.
+
+| Provider endpoint | Result |
+| --- | --- |
+| USGS summary feed, event detail, FDSN nearby search, missing-event 404 | All match the adapter. All send `Access-Control-Allow-Origin: *`, so the browser path works |
+| SWPC Kp, Kp forecast, `rtsw_wind_1m` | Formats match (post-2026 object format; keys `Kp`, `kp`, `observed`, `noaa_scale`; solar wind has three spacecraft, one marked active). CORS `*`. **Bug found and fixed:** NOAA labels upcoming 3-hour periods "estimated", so a future value was being shown as "latest" |
+| JPL close-approach API | Matches the new parser. **No CORS header**, so browsers cannot call it |
+| CelesTrak GP (OMM JSON) | Matches. **No CORS header**, and fair use allows about one download per 2-hour update |
+
+**Scheduled ingestion is running.** Edge Function `ingest-usgs` (bundled from `services/ingest` by `tools/build-edge.mjs`) runs every 2 minutes via pg_cron and pg_net, authenticated by a database-held shared secret (requests without it get 401). First hour: 26 runs, all succeeded, 51 real earthquakes stored, no false deletions. Raw payloads are pruned after 14 days.
+
+**Provider cache (first piece of the API layer).** `public.provider_cache`, refreshed by pg_cron with `ops.refresh_cache` (JPL every 6 hours, CelesTrak every 2 hours), public read through Supabase's REST API with the publishable key. The old copy is kept if a refresh fails.
+
+**New sections:** Sky (Moon phase, Sun times and twilight, planets; computed locally), Asteroids (JPL close approaches), Stations (ISS and Tiangong visible passes, SGP4). Space weather, Sky, Asteroids and Satellites divisions are now "partial".
+
+**Light theme** following the device by default, with a header switch and a footer choice (Match device, Light, Dark). Contrast measured for every token pair: all at least 4.5:1.
+
+**Checks:** typecheck clean; 96 tests (core 62, web 24, ingest 10); axe 0 violations on 10 routes at two widths in dark, and on 10 routes in light; browser click-through test (`tools/e2e.mjs`) 12 of 12 steps with no console errors; initial JS 396 kB (123 kB gzip), astronomy and SGP4 code load only on their pages.
+
+**Accuracy checks:** Moon quarters match U.S. Naval Observatory times within 1 minute; New York sunrise and sunset within 2 minutes of published tables; ISS propagates to 420 km. Satellite pass times have NOT been compared with an independent predictor (for example NASA Spot the Station or Heavens-Above); do that before promoting the feature.
+
+Still unverified: the web app reading Supabase from a real browser (works against the mock; Supabase REST sends CORS headers by design), Safari and real phones, the Vercel deployment.

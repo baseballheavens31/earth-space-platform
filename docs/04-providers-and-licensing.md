@@ -18,6 +18,10 @@ Covers assignment items 7 and 8. Source of truth in code: `packages/core/src/pro
 | NASA/JPL SSD and CNEOS APIs | No | Asteroids, close approaches, impact risk | NASA/JPL public data | Limits not verified | 4 |
 | Open-Meteo | No (free) | Weather model data | CC BY 4.0, attribution required | **Free API is non-commercial only; ad-supported or subscription sites count as commercial**; paid plan required | 4 |
 
+## Live checks (16 Dec 2026)
+
+USGS and SWPC send `Access-Control-Allow-Origin: *`, so browsers can read them directly. JPL SSD/CNEOS and CelesTrak send no CORS header, so the site reads copies cached in our database. CelesTrak's fair-use guidance (about one download per update cycle) is met by a 2-hourly refresh shared by all visitors. Response formats for all four matched the adapters (see STATUS).
+
 ## The conflict that needs your decision
 
 Open-Meteo's free tier does not cover a product with advertising or paid tiers, which is the brief's monetization model. Options:

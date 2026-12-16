@@ -116,6 +116,7 @@ function send(res, status, body, type = 'application/json') {
   res.writeHead(status, {
     'content-type': type,
     'access-control-allow-origin': '*',
+    'access-control-allow-headers': 'apikey, accept, content-type, authorization',
     'cache-control': 'no-store',
   });
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
@@ -158,6 +159,28 @@ for (let i = 0; i < 24 * 60; i += 1) {
 }
 WIND.reverse();
 
+// ---- Synthetic provider_cache rows (Supabase REST shape) for the asteroid and station pages.
+const CAD_FIELDS = ['des', 'orbit_id', 'jd', 'cd', 'dist', 'dist_min', 'dist_max', 'v_rel', 'v_inf', 't_sigma_f', 'h', 'diameter', 'diameter_sigma', 'fullname'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const cadDate = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}-${MON[d.getUTCMonth()]}-${String(d.getUTCDate()).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const cadRand = mulberry32(77);
+const CAD = { signature: { source: 'SYNTHETIC TEST DATA (mock server)', version: '1.5' }, fields: CAD_FIELDS, data: Array.from({ length: 22 }, (_, i) => {
+  const t = NOW - 86_400_000 + cadRand() * 60 * 86_400_000;
+  const au = 0.0008 + cadRand() * 0.049;
+  const h = 18 + cadRand() * 12;
+  return [`TEST ${i + 1}A`, '1', '0', cadDate(t), String(au), String(au * 0.99), String(au * 1.01), String(4 + cadRand() * 20), '0', '< 00:01', h.toFixed(2), i === 3 ? '0.42' : null, null, `(TEST ${i + 1}A)`];
+}) };
+CAD.count = CAD.data.length;
+const epoch = new Date(NOW - 3 * 3_600_000).toISOString().replace('Z', '');
+const GP = [
+  { OBJECT_NAME: 'TEST STATION A', OBJECT_ID: '1998-067A', EPOCH: epoch, MEAN_MOTION: 15.49891222, ECCENTRICITY: 0.0007036, INCLINATION: 51.6313, RA_OF_ASC_NODE: 119.1403, ARG_OF_PERICENTER: 134.057, MEAN_ANOMALY: 226.0999, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 25544, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 59997, BSTAR: 0.000096173365, MEAN_MOTION_DOT: 0.00005017, MEAN_MOTION_DDOT: 0 },
+  { OBJECT_NAME: 'TEST STATION B', OBJECT_ID: '2021-035A', EPOCH: epoch, MEAN_MOTION: 15.59261725, ECCENTRICITY: 0.00057488, INCLINATION: 41.4701, RA_OF_ASC_NODE: 295.5139, ARG_OF_PERICENTER: 46.0115, MEAN_ANOMALY: 314.1197, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 48274, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 32160, BSTAR: 0.00018063198, MEAN_MOTION_DOT: 0.00014306, MEAN_MOTION_DDOT: 0 },
+];
+const CACHE = {
+  'jpl-cad-60d': { dataset_id: 'jpl-cad-60d', source_url: 'mock', fetched_at: new Date(NOW - 40 * 60_000).toISOString(), body: CAD },
+  'celestrak-stations': { dataset_id: 'celestrak-stations', source_url: 'mock', fetched_at: new Date(NOW - 50 * 60_000).toISOString(), body: GP },
+};
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
@@ -198,6 +221,10 @@ const server = http.createServer((req, res) => {
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 
+  if (url.pathname === '/rest/v1/provider_cache') {
+    const id = (url.searchParams.get('dataset_id') ?? '').replace(/^eq\./, '');
+    return send(res, 200, CACHE[id] ? [CACHE[id]] : []);
+  }
   if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
   if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);
   if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
