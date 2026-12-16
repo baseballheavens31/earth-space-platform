@@ -265,6 +265,22 @@ const server = http.createServer((req, res) => {
     for (let y = 1850; y <= 2025; y += 1) data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
     return send(res, 200, { description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' }, data });
   }
+  if (url.pathname.startsWith('/nws/points/')) {
+    // Only near New York is "inside the US" here, as tides are; elsewhere NWS answers 404.
+    const [lat, lon] = url.pathname.slice('/nws/points/'.length).split(',').map(Number);
+    if (!(Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5)) return send(res, 404, { title: 'Data Unavailable For Requested Point' });
+    return send(res, 200, { properties: { forecast: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast`, gridId: 'TST', timeZone: 'America/New_York', relativeLocation: { properties: { city: 'Testville', state: 'NY' } } } });
+  }
+  if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
+    const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];
+    const periods = names.map((name, i) => ({ name, startTime: new Date(NOW + i * 12 * 3_600_000).toISOString(), endTime: new Date(NOW + (i + 1) * 12 * 3_600_000).toISOString(), isDaytime: i === 1, temperature: [31, 44, 29][i], temperatureUnit: 'F', windSpeed: '5 to 10 mph', windDirection: 'NW', shortForecast: ['SYNTHETIC Clear', 'SYNTHETIC Sunny', 'SYNTHETIC Partly Cloudy'][i], detailedForecast: 'SYNTHETIC test forecast.', probabilityOfPrecipitation: { value: [0, 10, 20][i] } }));
+    return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
+  }
+  if (url.pathname === '/nws/alerts/active') {
+    const [lat, lon] = (url.searchParams.get('point') ?? '0,0').split(',').map(Number);
+    const ny = Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5;
+    return send(res, 200, { type: 'FeatureCollection', features: ny ? [{ properties: { id: 'TEST-ALERT-1', event: 'Wind Advisory', status: 'Actual', severity: 'Moderate', senderName: 'NWS Test Office', sent: new Date(NOW - 3_600_000).toISOString(), ends: new Date(NOW + 6 * 3_600_000).toISOString(), areaDesc: 'Test County', description: 'SYNTHETIC: west winds 25 to 35 mph with gusts up to 50 mph.', instruction: 'SYNTHETIC: secure outdoor objects.' } }] : [] });
+  }
   if (url.pathname === '/rest/v1/rpc/tide_stations_near') {
     // A station only near New York, so inland and foreign places get none (as in production).
     let raw = '';

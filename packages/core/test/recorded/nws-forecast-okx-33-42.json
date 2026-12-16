@@ -1,0 +1,63 @@
+{
+ "properties": {
+  "units": "us",
+  "periods": [
+   {
+    "name": "This Afternoon",
+    "number": 1,
+    "endTime": "2026-12-16T18:00:00-05:00",
+    "isDaytime": true,
+    "startTime": "2026-12-16T14:00:00-05:00",
+    "windSpeed": "26 mph",
+    "temperature": 49,
+    "shortForecast": "Mostly Cloudy",
+    "windDirection": "W",
+    "temperatureUnit": "F",
+    "detailedForecast": "Mostly cloudy. High near 49, with temperatures falling to around 42 in the afternoon. West wind around 26 mph, with gusts as high as 39 mph.",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "value": 8,
+     "unitCode": "wmoUnit:percent"
+    }
+   },
+   {
+    "name": "Tonight",
+    "number": 2,
+    "endTime": "2026-12-17T06:00:00-05:00",
+    "isDaytime": false,
+    "startTime": "2026-12-16T18:00:00-05:00",
+    "windSpeed": "9 to 25 mph",
+    "temperature": 36,
+    "shortForecast": "Mostly Clear",
+    "windDirection": "W",
+    "temperatureUnit": "F",
+    "detailedForecast": "Mostly clear. Low around 36, with temperatures rising to around 42 overnight. West wind 9 to 25 mph, with gusts as high as 37 mph.",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "value": 2,
+     "unitCode": "wmoUnit:percent"
+    }
+   },
+   {
+    "name": "Thursday",
+    "number": 3,
+    "endTime": "2026-12-17T18:00:00-05:00",
+    "isDaytime": true,
+    "startTime": "2026-12-17T06:00:00-05:00",
+    "windSpeed": "3 to 8 mph",
+    "temperature": 45,
+    "shortForecast": "Sunny",
+    "windDirection": "SW",
+    "temperatureUnit": "F",
+    "detailedForecast": "Sunny, with a high near 45. Southwest wind 3 to 8 mph.",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "value": 0,
+     "unitCode": "wmoUnit:percent"
+    }
+   }
+  ],
+  "updateTime": "2026-12-16T18:38:46+00:00",
+  "generatedAt": "2026-12-16T19:31:05+00:00"
+ }
+}

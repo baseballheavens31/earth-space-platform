@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "properties": {
+    "id": "urn:oid:2.49.0.1.840.0.2de0b04fb3a871c88bfc7efd9e66765e299ee754.001.1",
+    "ends": null,
+    "sent": "2026-12-16T12:32:00-09:00",
+    "event": "Special Weather Statement",
+    "onset": "2026-12-16T12:32:00-09:00",
+    "status": "Actual",
+    "expires": "2026-12-16T20:45:00-09:00",
+    "urgency": "Expected",
+    "areaDesc": "Dalton Highway Summits; White Mountains and High Terrain South of the Yukon River; Tanana Flats; Goldstream Valley and Nenana Hills; Chatanika River Valley; Fairbanks Metro Area; Nenana; Central Interior",
+    "headline": "Special Weather Statement issued December 16 at 12:32PM AKST by NWS Fairbanks AK",
+    "response": "Execute",
+    "severity": "Moderate",
+    "certainty": "Observed",
+    "effective": "2026-12-16T12:32:00-09:00",
+    "senderName": "NWS Fairbanks AK",
+    "description": "A band of snow will develop across the Interior on Thursday, and\nlast through Friday. 2 to 4 inches are expected for most of the\nCentral Interior from the Nenana Hills to Tanana, but some areas\nmay get up to 6 inches. The heaviest snow is e",
+    "instruction": null,
+    "messageType": "Alert"
+   }
+  },
+  {
+   "properties": {
+    "id": "urn:oid:2.49.0.1.840.0.d08d4b82eb39035f2a4ab9f795453660e6b9f599.001.1",
+    "ends": "2026-12-17T12:00:00-09:00",
+    "sent": "2026-12-16T12:29:00-09:00",
+    "event": "Winter Weather Advisory",
+    "onset": "2026-12-16T12:29:00-09:00",
+    "status": "Actual",
+    "expires": "2026-12-17T06:15:00-09:00",
+    "urgency": "Expected",
+    "areaDesc": "Southern Kenai Mtns",
+    "headline": "Winter Weather Advisory issued December 16 at 12:29PM AKST until December 17 at 12:00PM AKST by NWS Anchorage AK",
+    "response": "Execute",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "effective": "2026-12-16T12:29:00-09:00",
+    "senderName": "NWS Anchorage AK",
+    "description": "* WHAT...Snow and blowing snow. Visibilities as low as one half mile\nat times. North winds gusting as high as 30 mph. Total snow\naccumulations between 3 and 7 inches, highest toward the Seward\nHighway Divide.\n\n* WHERE...Seward north to the ",
+    "instruction": "Slow down and use caution while traveling. For the latest road\nconditions call 5 1 1 or visit 511.alaska.gov.",
+    "messageType": "Update"
+   }
+  }
+ ]
+}

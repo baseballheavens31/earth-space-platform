@@ -4,14 +4,14 @@ Not deployed yet. Hosting chosen: Vercel. The app is a static single-page build.
 
 - Build: `npm run build` (output `web/dist`). Publish directory: `web/dist`. Build command from the repo root: `npm install && npm run build`.
 - Client-side routes need a fallback to `index.html`. `web/public/_redirects` covers Netlify and Cloudflare Pages; `web/vercel.json` covers Vercel. Neither has been tested on a real host.
-- Set `VITE_BASEMAP_STYLE` to a licensed basemap provider before launch. Do not set `VITE_USGS_BASE` in production.
+- The basemap defaults to OpenFreeMap (terms checked; no key). Set `VITE_BASEMAP_STYLE` only to use a different provider. Do not set `VITE_USGS_BASE` (or any other `VITE_*_BASE` test override) in production.
 - Known limits until Phase 2: browser calls USGS directly (CORS unverified) and search engines see an empty shell (no prerendering yet).
 
 ## Vercel steps (you do these; I cannot reach Vercel from here)
 
 1. Push the project to a GitHub repo (new, private).
 2. In Vercel: Add New Project, import the repo, leave Root Directory as the repo root. The root `vercel.json` sets install, build, output (`web/dist`) and the single-page fallback.
-3. Add environment variable `VITE_BASEMAP_STYLE` (production basemap style URL). Do not add `VITE_USGS_BASE`.
+3. No environment variables are required. Optionally set `VITE_BASEMAP_STYLE` for a different basemap. Do not add any `VITE_*_BASE` variables: they point the site at test servers.
 4. Deploy, then open the preview URL and check /earthquakes loads real data. If the browser console shows CORS errors from USGS, that confirms the Phase 2 API layer is required.
 
 ## Prerendering (added Phase 2)

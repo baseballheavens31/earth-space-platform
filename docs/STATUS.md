@@ -172,3 +172,15 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 - Not yet seen in a real browser against real data: every browser run here used the mock server; real responses were checked from the database server.
 
 **Needs the owner:** Vercel import (deploy), private GitHub repository name, NASA API key, FIRMS MAP_KEY, NWS contact email, basemap provider, domain approval.
+
+## Round 10 (16 December 2026): weather, and two owner items cleared
+
+**Weather** (Your place, US only): official National Weather Service watches, warnings and advisories for the place (most severe first, with who issued it, when it ends, and the full text and instructions behind a "Read the alert" disclosure), then the next three forecast periods (temperature, conditions, chance of precipitation, wind). Read in the browser from api.weather.gov (CORS `*`, checked live); a note says the page can lag official warnings and links to weather.gov. Places outside rough NWS coverage boxes are not looked up, so the card simply does not appear (and no failed requests are made); forecast links are followed only on the NWS host; coordinates are rounded to four decimals as NWS requires. `@esi/core` `providers/nws.ts`, 6 tests on recorded responses. The Weather division is now "partial" (11 of 20 partly live).
+
+**Owner items cleared:**
+- Basemap: OpenFreeMap checked and adopted (free, commercial use allowed, no key or registration, no limits on the public instance; MapLibre shows the required OpenMapTiles/OpenStreetMap credit from the tile metadata, confirmed).
+- NWS contact email: not needed for what is built, because browsers call NWS directly. Still needed if we later cache NWS data on the server.
+
+**Checks:** typecheck clean; 147 tests (core 112, web 25, ingest 10); axe 0 violations in both themes; click-through 20 of 20 with no console errors.
+
+**Still needs the owner:** Vercel (import the project, or connect the Vercel connector; note its tools here read projects and deployments but do not deploy), GitHub (only the unrelated fantasysports365 repository is reachable from here, and I do not create repositories or touch that one), NASA API key and FIRMS MAP_KEY (each is a free sign-up in the owner's name), domain approval.

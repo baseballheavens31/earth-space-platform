@@ -151,6 +151,19 @@ await step('your place: New York shows tides from the nearest station; Tromsø s
   await page.waitForFunction(() => /Tromsø: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 1500));
   expect(!(await page.$('section[aria-label="Tides"]')), 'Tromsø should have no tide card');
+  expect(!(await page.$('section[aria-label="Weather"]')), 'Tromsø should have no NWS weather card');
+});
+
+await step('your place: New York shows the NWS alert first, then a three-period forecast', async () => {
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => /Wind Advisory/.test(document.querySelector('section[aria-label="Weather"]')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  const w = await text('section[aria-label="Weather"]');
+  expect(
+    /Moderate severity/.test(w) && /SYNTHETIC Clear/.test(w) && /31°F/.test(w) && /weather\.gov/.test(w),
+    'weather card incomplete: ' + w.slice(0, 240),
+  );
 });
 
 await step('Earth and Space menus open, list four sections each and close with Escape', async () => {

@@ -8,6 +8,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { AuroraCard } from '../components/AuroraCard';
 import { TidesCard } from '../components/TidesCard';
+import { WeatherCard } from '../components/WeatherCard';
 import { MagnitudeBadge } from '../components/MagnitudeBadge';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -125,6 +126,8 @@ export default function PlacePage() {
       </div>
 
       <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+        {mounted && <WeatherCard place={place} />}
+
         <Card title="Tonight's sky" to={`/sky?${q}`} linkLabel="Moon, Sun and planets in detail">
           {!sky ? (
             <p className="text-muted">Calculating…</p>

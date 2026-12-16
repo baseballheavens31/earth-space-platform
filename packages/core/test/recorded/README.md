@@ -19,3 +19,9 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 
 - `noaa-tides-8518750-hilo.json`: `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&product=predictions&datum=MLLW&time_zone=gmt&interval=hilo&units=metric&format=json&begin_date=20261216&range=48&application=earth-space-intelligence` (The Battery, New York; complete response, CORS `*`).
 - The station list (`mdapi/prod/webapi/stations.json?type=tidepredictions`, 3,502 stations, ~119 kB compressed, CORS `*`) is copied weekly into `public.tide_stations` by `ops.refresh_tide_stations()` and queried with `public.tide_stations_near(lat, lon)`. Live check: New York → Brooklyn Bridge (1.4 km) and The Battery (1.5 km); Honolulu → HONOLULU (0.8 km); Chicago → none, as expected for the Great Lakes.
+
+## Round 10 (fetched 16 December 2026, ~22:35 UTC, from the database server; CORS `*` on all)
+
+- `nws-points-nyc.json`: `https://api.weather.gov/points/40.7128,-74.006`, trimmed to the fields used (forecast URLs, office, time zone, nearest city).
+- `nws-forecast-okx-33-42.json`: `https://api.weather.gov/gridpoints/OKX/33,42/forecast`, first three periods, `icon` removed.
+- `nws-alerts-ak.json`: `https://api.weather.gov/alerts/active?area=AK` (16 alerts at the time), first two, trimmed to the fields used; descriptions and instructions shortened.
