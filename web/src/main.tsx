@@ -1,15 +1,20 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import App from './App';
+import App, { preloadRoute } from './App';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import './index.css';
 
-createRoot(document.getElementById('root') as HTMLElement).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-);
+// Fetch the code for the page being opened before the first render, so the prerendered page is
+// replaced by the same page rather than a loading block. If the download fails, render anyway: the
+// page then shows its loading state and retries through React.lazy.
+const start = () =>
+  createRoot(document.getElementById('root') as HTMLElement).render(
+    <StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </StrictMode>,
+  );
+preloadRoute(window.location.pathname).then(start, start);

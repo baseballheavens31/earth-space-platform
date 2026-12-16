@@ -12,3 +12,4 @@ export * from './providers/swpc';
 export * from './providers/eonet';
 export * from './providers/aurora';
 export * from './providers/climate';
+export * from './providers/volcanoes';

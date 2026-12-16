@@ -160,6 +160,22 @@ await step('space weather: X-ray level, flare label and R1 summary', async () =>
   );
 });
 
+await step('volcanoes: elevated volcano with level, synopsis and every monitored volcano', async () => {
+  await go('/volcanoes');
+  await page.waitForFunction(
+    () => {
+      const t = document.querySelector('main')?.textContent ?? '';
+      return (
+        /2 of 4 monitored US volcanoes are above normal/.test(t) &&
+        /slow lava extrusion/.test(t) &&
+        /Sleepy Dome/.test(t) &&
+        !/group/.test(t)
+      );
+    },
+    { timeout: 15000 },
+  );
+});
+
 await step('theme switch toggles and persists', async () => {
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('header button[aria-label^="Use "]');

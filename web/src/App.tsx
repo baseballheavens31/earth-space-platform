@@ -1,83 +1,58 @@
-import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { LoadingBlock } from './components/States';
 import { Layout } from './components/Layout';
+import { lazyPage, type LazyPage } from './lib/lazyPage';
 import Home from './pages/Home';
-import EarthquakesPage from './pages/EarthquakesPage';
-import EarthquakeEventPage from './pages/EarthquakeEventPage';
-import MagnitudeLearnPage from './pages/MagnitudeLearnPage';
-import CoveragePage from './pages/CoveragePage';
-import MethodologyPage from './pages/MethodologyPage';
-import SpaceWeatherPage from './pages/SpaceWeatherPage';
 import NotFound from './pages/NotFound';
 
-// Astronomy maths is large; only the Sky page pays for it.
-const SkyPage = lazy(() => import('./pages/SkyPage'));
-const AsteroidsPage = lazy(() => import('./pages/AsteroidsPage'));
-const SatellitesPage = lazy(() => import('./pages/SatellitesPage'));
-const EventsPage = lazy(() => import('./pages/EventsPage'));
-const PlacePage = lazy(() => import('./pages/PlacePage'));
-const ClimatePage = lazy(() => import('./pages/ClimatePage'));
+// Every page but the home page is its own download, so a visitor only pays for what they open.
+const EarthquakesPage = lazyPage(() => import('./pages/EarthquakesPage'));
+const EarthquakeEventPage = lazyPage(() => import('./pages/EarthquakeEventPage'));
+const MagnitudeLearnPage = lazyPage(() => import('./pages/MagnitudeLearnPage'));
+const SpaceWeatherPage = lazyPage(() => import('./pages/SpaceWeatherPage'));
+const SkyPage = lazyPage(() => import('./pages/SkyPage'), 'Loading the sky calculator…');
+const AsteroidsPage = lazyPage(() => import('./pages/AsteroidsPage'));
+const SatellitesPage = lazyPage(() => import('./pages/SatellitesPage'), 'Loading the pass calculator…');
+const EventsPage = lazyPage(() => import('./pages/EventsPage'));
+const PlacePage = lazyPage(() => import('./pages/PlacePage'));
+const ClimatePage = lazyPage(() => import('./pages/ClimatePage'));
+const VolcanoesPage = lazyPage(() => import('./pages/VolcanoesPage'));
+const CoveragePage = lazyPage(() => import('./pages/CoveragePage'));
+const MethodologyPage = lazyPage(() => import('./pages/MethodologyPage'));
+
+const ROUTES: [path: string, page: LazyPage][] = [
+  ['earthquakes', EarthquakesPage],
+  ['earthquakes/:id', EarthquakeEventPage],
+  ['learn/magnitude', MagnitudeLearnPage],
+  ['space-weather', SpaceWeatherPage],
+  ['events', EventsPage],
+  ['volcanoes', VolcanoesPage],
+  ['climate', ClimatePage],
+  ['place', PlacePage],
+  ['asteroids', AsteroidsPage],
+  ['satellites', SatellitesPage],
+  ['sky', SkyPage],
+  ['coverage', CoveragePage],
+  ['methodology', MethodologyPage],
+];
+
+/** Preload the code for the page at this address (no-op for the home page and unknown addresses). */
+export function preloadRoute(pathname: string): Promise<void> {
+  const parts = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  const hit = ROUTES.find(([p]) => {
+    const pp = p.split('/');
+    return pp.length === parts.length && pp.every((seg, i) => seg.startsWith(':') || seg === parts[i]);
+  });
+  return hit ? hit[1].preload() : Promise.resolve();
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="earthquakes" element={<EarthquakesPage />} />
-        <Route path="earthquakes/:id" element={<EarthquakeEventPage />} />
-        <Route path="learn/magnitude" element={<MagnitudeLearnPage />} />
-        <Route path="space-weather" element={<SpaceWeatherPage />} />
-        <Route
-          path="events"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
-              <EventsPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="climate"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
-              <ClimatePage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="place"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
-              <PlacePage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="asteroids"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading…" />}>
-              <AsteroidsPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="satellites"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading the pass calculator…" />}>
-              <SatellitesPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="sky"
-          element={
-            <Suspense fallback={<LoadingBlock className="mt-6" label="Loading the sky calculator…" />}>
-              <SkyPage />
-            </Suspense>
-          }
-        />
-        <Route path="coverage" element={<CoveragePage />} />
-        <Route path="methodology" element={<MethodologyPage />} />
+        {ROUTES.map(([path, Page]) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

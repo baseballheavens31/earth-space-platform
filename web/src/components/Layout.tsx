@@ -167,7 +167,10 @@ export function Layout() {
                 <Link to="/events">Natural events</Link>
               </li>
               <li>
-                <Link to="/climate">Carbon dioxide and temperature</Link>
+                <Link to="/volcanoes">US volcano alert levels</Link>
+              </li>
+              <li>
+                <Link to="/climate">Carbon dioxide, temperature and sea ice</Link>
               </li>
               <li>
                 <Link to="/place">Your place, now</Link>
@@ -200,6 +203,14 @@ export function Layout() {
               . Asteroid data from{' '}
               <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noreferrer">
                 NASA/JPL CNEOS
+              </a>
+              . Volcano alert levels from the{' '}
+              <a href="https://www.usgs.gov/programs/VHP" target="_blank" rel="noreferrer">
+                USGS Volcano Hazards Program
+              </a>
+              . Sea ice from{' '}
+              <a href="https://nsidc.org/data/g02135" target="_blank" rel="noreferrer">
+                NSIDC
               </a>
               . Climate records from{' '}
               <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noreferrer">

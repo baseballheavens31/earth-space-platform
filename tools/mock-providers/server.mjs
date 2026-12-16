@@ -283,6 +283,22 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
   if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);
   if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
+  if (url.pathname === '/hans/volcano/getMonitoredVolcanoes') {
+    // SYNTHETIC volcano names; the shape matches USGS HANS.
+    const v = (vnum, name, obs, alert, color, daysAgo) => ({ vnum, volcano_name: name, obs_fullname: obs, alert_level: alert, color_code: color, sent_unixtime: Math.round((NOW - daysAgo * 86_400_000) / 1000), notice_url: `https://volcanoes.usgs.gov/hans-public/notice/TEST-${vnum}` });
+    return send(res, 200, [
+      v('900001', 'Test Peak', 'Test Volcano Observatory', 'WATCH', 'ORANGE', 2),
+      v('900002', 'Mock Mountain', 'Test Volcano Observatory', 'ADVISORY', 'YELLOW', 5),
+      v('900003', 'Quiet Cone', 'Test Volcano Observatory', 'NORMAL', 'GREEN', 400),
+      v('900004', 'Sleepy Dome', 'Other Test Observatory', 'NORMAL', 'GREEN', 900),
+      { vnum: null, volcano_name: 'Test Volcanoes (group)', obs_fullname: 'Test Volcano Observatory', alert_level: 'NORMAL', color_code: 'GREEN' },
+    ]);
+  }
+  if (url.pathname === '/hans/notice/getNewestOrRecent') {
+    return send(res, 200, [
+      { noticeIdentifier: 'TEST-N1', sent_unixtime: Math.round((NOW - 2 * 86_400_000) / 1000), noticeType: 'Weekly Update', obsFullname: 'Test Volcano Observatory', notice_url: 'https://volcanoes.usgs.gov/hans-public/notice/TEST-N1', sections: [{ vnum: '900001', volcanoName: 'Test Peak', synopsis: 'SYNTHETIC: slow lava extrusion continues in the summit crater.', alertLevel: 'WATCH', colorCode: 'ORANGE' }] },
+    ]);
+  }
   if (url.pathname === '/json/goes/primary/xrays-1-day.json') {
     // SYNTHETIC: a quiet B-class background with one M1.8 flare four hours ago.
     const rows = [];

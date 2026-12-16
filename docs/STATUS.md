@@ -127,3 +127,15 @@ Still unverified: the web app reading Supabase from a real browser (works agains
 **Checks:** typecheck clean; 116 tests (core 81, web 25, ingest 10); axe 0 violations at two widths in dark and in light; browser click-through 17 of 17 steps with no console errors; anonymous read of the sea ice cache confirmed on the live database; anonymous users cannot run the refresh.
 
 **Not verified:** the flare and sea ice sections against real data in a browser (the browser runs used the mock; the real files were checked from the database server).
+
+## Round 6 (16 December 2026)
+
+**US volcano alert levels (`/volcanoes`).** From the USGS Volcano Hazards Program notification service (HANS), read in the browser (CORS `*`, checked live): which monitored US volcanoes are above normal, each with its ground alert level and aviation colour code (shown as words as well as colour), when the level was last confirmed, the latest observatory synopsis, and links to the USGS notice and the Smithsonian volcano profile; a plain-language table of what each level means; the eight newest USGS notices; and every monitored volcano grouped by observatory. HANS gives no coordinates, so there is no map rather than an invented one. Links from the feed are kept only if they point at volcanoes.usgs.gov. A note at the top says the page repeats USGS levels and points to the USGS and local officials. Linked from natural events, the footer and site search (glossary "Volcano alert level"). Live at check time: Great Sitkin (Watch/Orange), Kilauea and Ahyi Seamount (Advisory/Yellow), 66 others Normal.
+
+**Smaller first download, fuller prerendered pages.** Every page except home is now its own download (`web/src/lib/lazyPage.tsx`). The browser fetches the code for the page being opened before the first render, so there is no loading flash (checked on /sky), and the build-time renderer waits for it too. Before this, code-split pages (sky, asteroids, stations, events, your place, climate) were prerendered as a bare loading block, so search engines and link previews saw no heading or text; they now get the full page. Main script 432 kB → 359 kB (134 → 115 kB gzip).
+
+The Polar division is now "partial" (sea ice), and Coverage lists the volcano page under earthquakes and geology.
+
+**Checks:** typecheck clean; 121 tests (core 86, web 25, ingest 10); axe 0 violations at two widths in dark and in light (one found and fixed: the levels table scrolls sideways on phones and was not keyboard-reachable); browser click-through 18 of 18 steps.
+
+**Not verified:** the volcano page against real HANS data in a browser (the browser run used the mock; the real responses were checked from the database server).

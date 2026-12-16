@@ -115,6 +115,15 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ['magnitude', 'intensity'],
   },
   {
+    slug: 'volcano-alert-level',
+    term: 'Volcano alert level',
+    quick: 'The USGS rating of a US volcano: Normal, Advisory, Watch or Warning on the ground, with a Green to Red colour code for aviation.',
+    detail:
+      'Each US volcano observatory sets the levels for the volcanoes it monitors and announces every change in a public notice. The ground alert level describes hazards to people nearby; the aviation colour code describes the risk of ash to aircraft. Volcanoes without enough monitoring instruments may have no level assigned.',
+    related: ['magnitude'],
+    href: '/volcanoes',
+  },
+  {
     slug: 'solar-flare',
     term: 'Solar flare',
     quick: 'A sudden burst of X-rays and other light from an active region on the Sun, lasting minutes to hours.',

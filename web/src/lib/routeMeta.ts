@@ -35,9 +35,15 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Aurora chances, tonight's sky, the next visible space station pass, and earthquakes and natural events near any place.",
   },
   {
+    path: '/volcanoes',
+    title: 'US volcano alert levels',
+    description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
+  },
+  {
     path: '/climate',
     title: 'Carbon dioxide and a warming planet',
-    description: 'Carbon dioxide at Mauna Loa since 1958, global temperature since 1850 and Arctic and Antarctic sea ice since 1978, from NOAA and NSIDC.',
+    description:
+      'Carbon dioxide at Mauna Loa since 1958, global temperature since 1850 and Arctic and Antarctic sea ice since 1978, from NOAA and NSIDC.',
   },
   {
     path: '/events',

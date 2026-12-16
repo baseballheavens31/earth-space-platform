@@ -17,7 +17,7 @@ const pages = [
   '/asteroids',
   '/satellites?place=london',
   '/events',
-  '/climate',
+  '/climate', '/volcanoes',
   '/place?place=tromso',
   '/does-not-exist',
 ];

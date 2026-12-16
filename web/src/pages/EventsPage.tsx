@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { describeMagnitude, parseEonet, type EonetCategory, type NaturalEvent } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
@@ -90,7 +91,8 @@ export default function EventsPage() {
       {q.data && parsed && !parsed.error && (
         <>
           <p className="font-display text-2xl leading-snug sm:text-3xl" style={{ fontWeight: 420 }}>
-            {parsed.events.length} {parsed.events.length === 1 ? 'event is' : 'events are'} open now: {counts.map((x) => `${x.n} ${x.n === 1 ? CATEGORY_STYLE[x.c].one : CATEGORY_STYLE[x.c].many}`).join(', ')}.
+            {parsed.events.length} {parsed.events.length === 1 ? 'event is' : 'events are'} open now:{' '}
+            {counts.map((x) => `${x.n} ${x.n === 1 ? CATEGORY_STYLE[x.c].one : CATEGORY_STYLE[x.c].many}`).join(', ')}.
           </p>
           <div className="mt-4">
             <DataFreshness
@@ -144,7 +146,8 @@ export default function EventsPage() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
             , refreshed hourly. EONET is a curated index, not a complete record of every hazard, and positions are single points, not the
-            area affected. For warnings and evacuation orders, follow your local authorities.
+            area affected. For warnings and evacuation orders, follow your local authorities. For the official alert level of each US
+            volcano, see <Link to="/volcanoes">US volcano alert levels</Link>.
           </p>
         </>
       )}

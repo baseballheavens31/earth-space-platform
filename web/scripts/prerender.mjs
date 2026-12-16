@@ -43,7 +43,7 @@ writeFileSync(
 );
 
 for (const r of STATIC_ROUTES) {
-  const body = render(r.path);
+  const body = await render(r.path);
   const title = r.path === '/' ? SITE_NAME : `${r.title} | ${SITE_NAME}`;
   const head = [
     `<title>${esc(title)}</title>`,

@@ -8,3 +8,9 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 - `swpc-xrays-1-day.json`: `https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json` (656 kB, gzip, CORS `*`). Trimmed to one pair of rows (both bands) every 2 hours plus the last two minutes; values unchanged.
 - `swpc-xray-flares-7-day.json`: `https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json` (13 kB, 35 flares, largest C9.7, CORS `*`). First three and last two flares.
 - `nsidc-sea-ice-summary.json`: the summary that `ops.refresh_sea_ice()` stores in `provider_cache` (dataset `nsidc-sea-ice`), built from NSIDC Sea Ice Index v4.0 daily CSVs (`noaadata.apps.nsidc.org/NOAA/G02135/{north,south}/daily/data/?_seaice_extent_daily_v4.0.csv`, ~2 MB each, no CORS header). Trimmed: every 60th day plus the last 20 days, every 30th climatology day plus the last 20, and the first 3 and last 6 yearly minimums. Cross-check: the full summary gives the Arctic record low as 3.340 million km² on 16 September 2012, which matches NSIDC's daily value.
+
+## Round 6 (fetched 16 December 2026, ~18:45 UTC, from the database server)
+
+- `usgs-hans-monitored.json`: `https://volcanoes.usgs.gov/hans-public/api/volcano/getMonitoredVolcanoes` (45 kB, 69 entries: 66 green, 2 yellow, 1 orange; CORS `*`). First three entries (one is the "Alaskan Volcanoes" group notice with `vnum: null`) and every entry above green.
+- `usgs-hans-notices.json`: `https://volcanoes.usgs.gov/hans-public/api/notice/getNewestOrRecent` (85 kB, 76 notices; CORS `*`). First three notices.
+- `getElevatedVolcanoes` (2 kB, CORS `*`) matched the three non-green entries above; the site uses the monitored list, which includes them.
