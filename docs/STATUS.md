@@ -161,3 +161,14 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Smaller main script:** the USGS earthquake parser and the NOAA temperature parser (both on the main-script path) now use `zod/mini` instead of classic zod, with identical checks. Main script 365 kB → 329 kB (117 → 107 kB gzip). Code-split pages that still use classic zod share it in a separate chunk. Also marked `@esi/core` as side-effect free.
 
 **Checks:** typecheck clean; 141 tests (core 106, web 25, ingest 10); axe 0 violations at two widths in dark and in light; browser click-through 19 of 19 steps (the sky step now also checks the meteor section).
+
+## Round 9 (16 December 2026): navigation, and where things stand
+
+**Navigation:** the header is now Your place · Earth ▾ · Space ▾ · Coverage. The Earth menu holds earthquakes, volcanoes, natural events, and climate and sea ice (volcanoes were previously only in the footer); Space is unchanged. On phones the menu is grouped under Earth and Space headings. Both menus are disclosure menus (links stay links; Escape closes and returns focus). Checks: 141 tests, axe 0 violations in both themes, click-through 19 of 19 (the earthquake step now goes through the Earth menu).
+
+**Honest position (asked by the owner):**
+- Search: not deployed, no domain, not indexed, so it does not rank yet. Strongest differentiator is per-place answers (meteor best times, eclipses, tides, passes) where most results are generic calendars. Weakest: aurora (no cloud forecast, which needs a weather source) and earthquakes (USGS is the authority). Missing for search: structured data (JSON-LD), titles written for real queries, a direct answer at the top of the meteor, eclipse and aurora pages.
+- Coverage: 10 of the 20 divisions are partly live; none is complete; the rest are not started (weather, solar system, missions, air quality, wildfires and land, freshwater, biodiversity, environmental monitoring, phenomena). Weather, wildfires and missions are blocked on owner-supplied credentials; freshwater (USGS streamflow), solar system (calculated), biodiversity (GBIF, iNaturalist) and satellite imagery (NASA GIBS) can be done without the owner once each source's licence is checked.
+- Not yet seen in a real browser against real data: every browser run here used the mock server; real responses were checked from the database server.
+
+**Needs the owner:** Vercel import (deploy), private GitHub repository name, NASA API key, FIRMS MAP_KEY, NWS contact email, basemap provider, domain approval.

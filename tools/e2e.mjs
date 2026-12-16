@@ -48,7 +48,9 @@ await step('home shows the headline and the live timeline', async () => {
   await page.waitForSelector('.paper .burst', { timeout: 10000 });
 });
 
-await step('menu link opens the earthquake monitor', async () => {
+await step('Earth menu link opens the earthquake monitor', async () => {
+  const buttons = await page.$$('nav[aria-label="Primary"] button[aria-expanded]');
+  for (const b of buttons) if ((await b.evaluate((e) => e.textContent?.trim())) === 'Earth') await b.click();
   await page.click('nav[aria-label="Primary"] a[href="/earthquakes"]');
   await page.waitForSelector('#quake-list table tbody tr', { timeout: 10000 });
   expect(page.url().endsWith('/earthquakes'), `url was ${page.url()}`);
@@ -151,14 +153,19 @@ await step('your place: New York shows tides from the nearest station; Tromsø s
   expect(!(await page.$('section[aria-label="Tides"]')), 'Tromsø should have no tide card');
 });
 
-await step('space menu opens, lists four sections and closes with Escape', async () => {
+await step('Earth and Space menus open, list four sections each and close with Escape', async () => {
   await go('/coverage');
-  await page.click('nav[aria-label="Primary"] button[aria-expanded]');
-  const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-  expect(n === 4, `menu links: ${n}`);
-  await page.keyboard.press('Escape');
-  const open = await page.$eval('nav[aria-label="Primary"] button[aria-expanded]', (b) => b.getAttribute('aria-expanded'));
-  expect(open === 'false', 'menu did not close');
+  for (const label of ['Earth', 'Space']) {
+    const buttons = await page.$$('nav[aria-label="Primary"] button[aria-expanded]');
+    let btn = null;
+    for (const b of buttons) if ((await b.evaluate((e) => e.textContent?.trim())) === label) btn = b;
+    expect(btn, `${label} button missing`);
+    await btn.click();
+    const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
+    expect(n === 4, `${label} menu links: ${n}`);
+    await page.keyboard.press('Escape');
+    expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
+  }
 });
 
 await step('climate: CO2 and temperature charts with summaries', async () => {

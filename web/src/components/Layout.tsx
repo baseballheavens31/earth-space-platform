@@ -3,16 +3,11 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
 import { ThemeChoice, ThemeToggle } from './ThemeControls';
-import { SPACE_LINKS, SpaceMenu } from './SpaceMenu';
+import { EARTH_LINKS, NavMenu, SPACE_LINKS } from './NavMenu';
 import { SearchBox } from './SearchBox';
 import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
 
-const NAV = [
-  { to: '/place', label: 'Your place' },
-  { to: '/earthquakes', label: 'Earthquakes' },
-  { to: '/events', label: 'Natural events' },
-  { to: '/climate', label: 'Climate' },
-];
+const NAV = [{ to: '/place', label: 'Your place' }];
 
 export function Layout() {
   const { pathname, hash } = useLocation();
@@ -93,7 +88,8 @@ export function Layout() {
                 {n.label}
               </NavLink>
             ))}
-            <SpaceMenu linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
+            <NavMenu label="Earth" links={EARTH_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
+            <NavMenu label="Space" links={SPACE_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
             <NavLink to="/coverage" className={navLinkClass}>
               Coverage
             </NavLink>
@@ -118,13 +114,37 @@ export function Layout() {
         {menuOpen && (
           <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
             <ul className="flex flex-col py-2">
-              {[...NAV, ...SPACE_LINKS, { to: '/coverage', label: 'Coverage' }].map((n) => (
+              {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
                     {n.label}
                   </NavLink>
                 </li>
               ))}
+            </ul>
+            {[
+              ['Earth', EARTH_LINKS],
+              ['Space', SPACE_LINKS],
+            ].map(([group, links]) => (
+              <div key={group as string} className="border-t border-border py-2">
+                <p className="px-3 pt-1 text-sm font-medium text-muted">{group as string}</p>
+                <ul className="flex flex-col">
+                  {(links as typeof EARTH_LINKS).map((n) => (
+                    <li key={n.to}>
+                      <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                        {n.label}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <ul className="flex flex-col border-t border-border py-2">
+              <li>
+                <NavLink to="/coverage" className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                  Coverage
+                </NavLink>
+              </li>
             </ul>
           </nav>
         )}
