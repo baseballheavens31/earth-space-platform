@@ -14,6 +14,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Hazards now', to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
   { group: 'Hazards now', to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
   { group: 'Hazards now', to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
+  { group: 'Hazards now', to: '/floods', label: 'River floods', hint: 'Gauges in flood across the US' },
   { group: 'Hazards now', to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
   { group: 'Hazards now', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
   { group: 'Hazards now', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },

@@ -291,3 +291,10 @@ The header search now indexes every prerendered page (title, description and eve
 - **/tsunamis**: US tsunami warnings, advisories and watches in force (NWS, browser, every 2 minutes) and the latest bulletin from each US Tsunami Warning Center, copied every 5 minutes by `ops.refresh_tsunami()` (tsunami.gov has no CORS). Natural-warning guidance leads the page; alert levels explained. Shouted region names are tidied ("CHIAPAS MEXICO" → "Chiapas Mexico"); bulletin links must point at tsunami.gov.
 - Checks: tests core 165, web 35, ingest 10; e2e 35/35; axe 0 in dark and light.
 - The Earth menu now has 13 links; regrouping it (Hazards / Land and water / Ocean and air) is a next UX step.
+
+## Round 24: river floods nationwide (17 December 2026)
+
+- **/floods**: every US gauge in major, moderate or minor flood or at action stage, from NOAA's riv_gauges map layer (the NWPS gauges API times out for the whole country; the map layer allows a status filter). `ops.refresh_river_floods()` copies ~108 gauges (~30 kB) hourly. Counts, NWPS category colours on a map, lists by severity with level, distance above flood stage and thresholds, a state filter, safety line and category definitions.
+- Lake gauges whose thresholds are published on a different datum from the reading (Devils Lake, ND: thresholds 0.1–0.3 ft, reading 49.76 ft) show the reading without thresholds instead of a meaningless comparison.
+- StormMap now takes any categories and colours (used by storms and floods).
+- Checks: tests core 170, web 35, ingest 10; e2e 36/36; axe 0 in dark and light.

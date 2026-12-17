@@ -90,6 +90,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Tsunami warnings, advisories and watches in force on US coasts, the latest bulletins from the US Tsunami Warning Centers, and what to do.',
   },
   {
+    path: '/floods',
+    title: 'Rivers in flood across the US now',
+    description:
+      'Every river, lake and coastal gauge in the US in major, moderate or minor flood or near flood stage, on a map and by state.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

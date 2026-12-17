@@ -2,21 +2,40 @@ import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import type { StormReport } from '@esi/core';
 import { BASEMAP_STYLE } from '../lib/config';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 export const STORM_COLORS = { tornado: '#c8241b', wind: '#2563eb', hail: '#16a34a' } as const;
 
-/** Storm reports as coloured points over the US. The lists on the page are the non-visual alternative. */
-export default function StormMap({ reports, ariaLabel }: { reports: StormReport[]; ariaLabel: string }) {
+export interface MapPoint {
+  lat: number;
+  lon: number;
+  /** Category used to pick the colour and size. */
+  kind: string;
+}
+
+/**
+ * Coloured points over the US (storm reports, flooding gauges). The lists on each page are the non-visual
+ * alternative. `colors` maps kind to colour; kinds in `large` are drawn bigger.
+ */
+export default function StormMap({
+  reports,
+  ariaLabel,
+  colors = STORM_COLORS,
+  large = ['tornado'],
+}: {
+  reports: MapPoint[];
+  ariaLabel: string;
+  colors?: Record<string, string>;
+  large?: string[];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const dataRef = useRef(reports);
   dataRef.current = reports;
   const [unsupported, setUnsupported] = useState(false);
-  const toGeo = (rs: StormReport[]) => ({
+  const toGeo = (rs: MapPoint[]) => ({
     type: 'FeatureCollection' as const,
     features: rs.map((r) => ({
       type: 'Feature' as const,
@@ -53,8 +72,8 @@ export default function StormMap({ reports, ariaLabel }: { reports: StormReport[
         type: 'circle',
         source: 'reports',
         paint: {
-          'circle-radius': ['match', ['get', 'kind'], 'tornado', 7, 5],
-          'circle-color': ['match', ['get', 'kind'], 'tornado', STORM_COLORS.tornado, 'hail', STORM_COLORS.hail, STORM_COLORS.wind],
+          'circle-radius': large.length ? ['match', ['get', 'kind'], large, 7, 5] : 5,
+          'circle-color': ['match', ['get', 'kind'], ...Object.entries(colors).flat(), '#888888'] as unknown as string,
           'circle-stroke-width': 1,
           'circle-stroke-color': '#ffffff',
         },

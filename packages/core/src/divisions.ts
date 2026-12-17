@@ -186,6 +186,7 @@ export const DIVISIONS: Division[] = [
     summary: 'River levels, flooding, reservoirs, groundwater and water quality.',
     status: 'partial',
     liveFeatures: [
+      'Every US river gauge in flood or near flood stage, hourly (NWPS)',
       'Drought for the US and every state, weekly (U.S. Drought Monitor)',
       'River and stream gauges near a US place with NWS flood categories, on Your place',
     ],

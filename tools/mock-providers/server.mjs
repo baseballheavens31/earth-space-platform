@@ -428,6 +428,33 @@ const CACHE = {
       ],
     },
   },
+  'nwps-floods-now': {
+    dataset_id: 'nwps-floods-now',
+    source_url: 'mock',
+    fetched_at: agoIso(20 * 60_000),
+    // Recorded gauges (packages/core/test/recorded/nwps-floods-compact.json) plus one SYNTHETIC minor flood, times moved to now.
+    body: (() => {
+      const b = JSON.parse(readFileSync(new URL('../../packages/core/test/recorded/nwps-floods-compact.json', import.meta.url), 'utf8'));
+      b.gauges.push({
+        id: 'MOCK1',
+        status: 'minor',
+        waterbody: 'Synthetic River',
+        location: 'Testville',
+        state: 'NY',
+        units: 'ft',
+        observed: 12.4,
+        action: 10,
+        flood: 12,
+        moderate: 14,
+        major: 16,
+        lat: 42.1,
+        lon: -75.9,
+      });
+      const t = new Date(NOW - 45 * 60_000).toISOString().slice(0, 19).replace('T', ' ');
+      for (const g of b.gauges) g.time = t;
+      return b;
+    })(),
+  },
   'tsunami-bulletins': {
     dataset_id: 'tsunami-bulletins',
     source_url: 'mock',

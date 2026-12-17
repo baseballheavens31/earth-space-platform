@@ -261,6 +261,28 @@ await step('tsunamis: US advisory in force and latest bulletins', async () => {
   );
 });
 
+await step('river floods: counts, lists by severity, odd thresholds hidden, state filter', async () => {
+  await go('/floods');
+  await page.waitForFunction(
+    () =>
+      /6 gauges are in flood across the US: 3 major, 2 moderate and 1 minor\. 2 more are near flood stage\./.test(
+        document.querySelector('main')?.textContent ?? '',
+      ),
+    { timeout: 15000 },
+  );
+  const t = await text('main');
+  expect(
+    /St\. Johns River at Sanford, FL/.test(t) && /Level 8\.65 ft, 3\.15 ft above flood stage \(flood stage 5\.5 ft, major 8 ft\)/.test(t),
+    'Sanford line: ' + t.slice(0, 600),
+  );
+  expect(/Devils Lake, ND \(NOAA gauge page with forecast, opens in a new tab\)Level 49\.76 ft\. Read/.test(t), 'Devils Lake without thresholds');
+  await page.select('main select', 'NY');
+  await page.waitForFunction(
+    () => /1 gauge is in flood in New York: 0 major, 0 moderate and 1 minor\./.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 5000 },
+  );
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -371,7 +393,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 13 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 14 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
