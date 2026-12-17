@@ -6,22 +6,24 @@ export interface MenuLink {
   to: string;
   label: string;
   hint: string;
+  /** Heading the link is listed under in a menu with several groups. */
+  group?: string;
 }
 
 export const EARTH_LINKS: MenuLink[] = [
-  { to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
-  { to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
-  { to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
-  { to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
-  { to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
-  { to: '/drought', label: 'Drought', hint: 'Every state this week' },
-  { to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
-  { to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
-  { to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
-  { to: '/light', label: 'Light and rainbows', hint: 'Golden hour, blue hour, rainbow times' },
-  { to: '/magnetic-field', label: 'Magnetic field', hint: 'Where your compass really points' },
-  { to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
-  { to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
+  { group: 'Hazards now', to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
+  { group: 'Hazards now', to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
+  { group: 'Hazards now', to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
+  { group: 'Hazards now', to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
+  { group: 'Hazards now', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
+  { group: 'Hazards now', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
+  { group: 'The living planet', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
+  { group: 'The living planet', to: '/drought', label: 'Drought', hint: 'Every state this week' },
+  { group: 'The living planet', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
+  { group: 'The living planet', to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
+  { group: 'The living planet', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
+  { group: 'The living planet', to: '/magnetic-field', label: 'Magnetic field', hint: 'Where your compass really points' },
+  { group: 'The living planet', to: '/light', label: 'Light and rainbows', hint: 'Golden hour, blue hour, rainbow times' },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -46,6 +48,12 @@ export function NavMenu({ label, links, linkClass }: { label: string; links: Men
   const button = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const active = links.some((l) => pathname.startsWith(l.to));
+  const groups: [string | undefined, MenuLink[]][] = [];
+  for (const l of links) {
+    const last = groups[groups.length - 1];
+    if (last && last[0] === l.group) last[1].push(l);
+    else groups.push([l.group, [l]]);
+  }
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -87,19 +95,31 @@ export function NavMenu({ label, links, linkClass }: { label: string; links: Men
         {label} <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={id} className="absolute left-0 top-full z-50 mt-2 w-80 rounded-md border border-border bg-surface p-2 shadow-lg">
-          {links.map((l) => (
-            <li key={l.to}>
-              <NavLink
-                to={l.to}
-                className={({ isActive }) => `block rounded-md px-3 py-2 no-underline hover:bg-surface-2 ${isActive ? 'bg-surface-2' : ''}`}
-              >
-                <span className="block font-medium text-text">{l.label}</span>
-                <span className="block text-sm text-muted">{l.hint}</span>
-              </NavLink>
-            </li>
+        <div
+          id={id}
+          className={`absolute left-0 top-full z-50 mt-2 rounded-md border border-border bg-surface p-2 shadow-lg ${groups.length > 1 ? 'w-[min(38rem,calc(100vw-2rem))] sm:grid sm:grid-cols-2 sm:gap-x-2' : 'w-80'}`}
+        >
+          {groups.map(([group, items]) => (
+            <div key={group ?? 'all'}>
+              {group && <p className="px-3 pb-1 pt-2 text-sm font-medium text-muted">{group}</p>}
+              <ul aria-label={group ?? undefined}>
+                {items.map((l) => (
+                  <li key={l.to}>
+                    <NavLink
+                      to={l.to}
+                      className={({ isActive }) =>
+                        `block rounded-md px-3 py-2 no-underline hover:bg-surface-2 ${isActive ? 'bg-surface-2' : ''}`
+                      }
+                    >
+                      <span className="block font-medium text-text">{l.label}</span>
+                      <span className="block text-sm text-muted">{l.hint}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

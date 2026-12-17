@@ -248,7 +248,32 @@ export function Layout() {
               <a href="https://celestrak.org/" target="_blank" rel="noreferrer">
                 CelesTrak
               </a>
-              . Map data from OpenStreetMap contributors via the basemap provider shown on the map.
+              . Forecasts, alerts and storm reports from the{' '}
+              <a href="https://www.weather.gov/" target="_blank" rel="noreferrer">
+                National Weather Service
+              </a>{' '}
+              and its Storm Prediction Center, National Hurricane Center and Tsunami Warning Centers. Buoys from the{' '}
+              <a href="https://www.ndbc.noaa.gov/" target="_blank" rel="noreferrer">
+                NOAA National Data Buoy Center
+              </a>
+              ; tides from{' '}
+              <a href="https://tidesandcurrents.noaa.gov/" target="_blank" rel="noreferrer">
+                NOAA CO-OPS
+              </a>
+              . Drought from the{' '}
+              <a href="https://droughtmonitor.unl.edu/" target="_blank" rel="noreferrer">
+                U.S. Drought Monitor
+              </a>{' '}
+              (NDMC, USDA, NOAA). Satellite imagery from{' '}
+              <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noreferrer">
+                NASA GIBS
+              </a>
+              . Wildlife records from{' '}
+              <a href="https://www.gbif.org/" target="_blank" rel="noreferrer">
+                GBIF
+              </a>
+              . Launches from Launch Library 2 by The Space Devs. Wildfires from NIFC. Map data from OpenStreetMap contributors via the
+              basemap provider shown on the map.
             </p>
           </div>
         </div>
