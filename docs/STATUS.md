@@ -298,3 +298,11 @@ The header search now indexes every prerendered page (title, description and eve
 - Lake gauges whose thresholds are published on a different datum from the reading (Devils Lake, ND: thresholds 0.1–0.3 ft, reading 49.76 ft) show the reading without thresholds instead of a meaningless comparison.
 - StormMap now takes any categories and colours (used by storms and floods).
 - Checks: tests core 170, web 35, ingest 10; e2e 36/36; axe 0 in dark and light.
+
+## Round 25: air quality, the 20th division (17 December 2026)
+
+- **/air-quality** (division now partial: **all 20 divisions partly live**):
+  - Keyless and live now: NWS air quality, air stagnation, dense smoke and ashfall alerts across the US; a daily NASA VIIRS (NOAA-20) aerosol optical depth map with a legend sampled from NASA's colormap; the EPA AQI scale and advice.
+  - **AirNow readings and forecast near your place**: built and deployed as the Supabase function `airnow` (holds the key server-side, rounds coordinates to 0.1°, caches 30 minutes per area, CORS *). Deployed with `verify_jwt: false` because it is a public read-only proxy called with the publishable key, which is not a JWT; it takes no input but coordinates. **Needs the owner's free AirNow key**: set the Supabase secret `AIRNOW_API_KEY` (request at docs.airnowapi.org). Until then it answers 200 `{"configured":false}` and the page shows no reading section at all (no placeholder). The parser is tested on synthetic data shaped like AirNow's documented responses; it has not seen a live AirNow answer.
+- Also tried and rejected: EPA Envirofacts UV (answered "not found" for every place tried), NOAA CO-OPS sea level trends API (ignores the station parameter and returns one arbitrary station), NOHRSC snow analysis (HTML only; scraping judged too fragile).
+- Checks: tests core 174, web 35, ingest 10; e2e 37/37 (including the not-configured path showing nothing and logging no console error); axe 0 in dark and light.

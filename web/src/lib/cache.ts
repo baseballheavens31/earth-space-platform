@@ -64,3 +64,23 @@ export async function fetchTideStationsNear(lat: number, lon: number, signal?: A
   if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
   return res.json();
 }
+
+/**
+ * Current air quality near a place from AirNow, through our `airnow` server function (which holds the key).
+ * Resolves to null when the function is not configured yet, so callers show nothing rather than an error.
+ */
+export async function fetchAirNow(lat: number, lon: number, signal?: AbortSignal): Promise<unknown | null> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/functions/v1/airnow?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`, {
+      signal,
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+    });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Air quality readings are unavailable right now (HTTP ${res.status}).`, res.status);
+  const body = (await res.json().catch(() => null)) as { configured?: boolean } | null;
+  return body && body.configured === false ? null : body;
+}

@@ -791,6 +791,63 @@ const server = http.createServer((req, res) => {
     }));
     return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
   }
+  if (url.pathname === '/functions/v1/airnow') {
+    // SYNTHETIC AirNow answer, shaped like the documented latLong responses. lat 0 answers {configured:false}.
+    if (Number(url.searchParams.get('lat')) === 0) return send(res, 200, { configured: false });
+    return send(res, 200, {
+      observations: [
+        {
+          DateObserved: '2026-12-17 ',
+          HourObserved: 9,
+          LocalTimeZone: 'EST',
+          ReportingArea: 'Synthetic City',
+          StateCode: 'NY',
+          ParameterName: 'O3',
+          AQI: 22,
+          Category: { Number: 1, Name: 'Good' },
+        },
+        {
+          DateObserved: '2026-12-17 ',
+          HourObserved: 9,
+          LocalTimeZone: 'EST',
+          ReportingArea: 'Synthetic City',
+          StateCode: 'NY',
+          ParameterName: 'PM2.5',
+          AQI: 112,
+          Category: { Number: 3, Name: 'Unhealthy for Sensitive Groups' },
+        },
+      ],
+      forecast: [
+        {
+          DateForecast: '2026-12-18 ',
+          ReportingArea: 'Synthetic City',
+          ParameterName: 'PM2.5',
+          AQI: 85,
+          Category: { Number: 2, Name: 'Moderate' },
+          ActionDay: false,
+        },
+      ],
+    });
+  }
+  if (url.pathname === '/nws/alerts/active' && /Air Quality/.test(url.searchParams.get('event') ?? '')) {
+    return send(res, 200, {
+      type: 'FeatureCollection',
+      features: [
+        {
+          properties: {
+            id: 'TEST-AQA-1',
+            event: 'Air Quality Alert',
+            status: 'Actual',
+            severity: 'Unknown',
+            senderName: 'NWS Synthetic Office',
+            sent: new Date(NOW - 3_600_000).toISOString(),
+            ends: new Date(NOW + 20 * 3_600_000).toISOString(),
+            areaDesc: 'Synthetic County, NY',
+          },
+        },
+      ],
+    });
+  }
   if (url.pathname === '/nws/alerts/active' && /Tsunami/.test(url.searchParams.get('event') ?? '')) {
     return send(res, 200, {
       type: 'FeatureCollection',

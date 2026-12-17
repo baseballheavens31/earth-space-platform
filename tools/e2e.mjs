@@ -275,12 +275,34 @@ await step('river floods: counts, lists by severity, odd thresholds hidden, stat
     /St\. Johns River at Sanford, FL/.test(t) && /Level 8\.65 ft, 3\.15 ft above flood stage \(flood stage 5\.5 ft, major 8 ft\)/.test(t),
     'Sanford line: ' + t.slice(0, 600),
   );
-  expect(/Devils Lake, ND \(NOAA gauge page with forecast, opens in a new tab\)Level 49\.76 ft\. Read/.test(t), 'Devils Lake without thresholds');
+  expect(
+    /Devils Lake, ND \(NOAA gauge page with forecast, opens in a new tab\)Level 49\.76 ft\. Read/.test(t),
+    'Devils Lake without thresholds',
+  );
   await page.select('main select', 'NY');
   await page.waitForFunction(
     () => /1 gauge is in flood in New York: 0 major, 0 moderate and 1 minor\./.test(document.querySelector('main')?.textContent ?? ''),
     { timeout: 5000 },
   );
+});
+
+await step('air quality: AirNow reading, alert in force, smoke map; nothing shown when not configured', async () => {
+  await go('/air-quality?place=new-york');
+  await page.waitForFunction(() => /AQI 112: unhealthy for sensitive groups/.test(document.querySelector('main')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  await page.waitForFunction(() => /Synthetic County, NY/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(
+    /Fine particles \(PM2\.5\): AQI 112/.test(t) && /Forecast: December 18, fine particles \(pm2\.5\) moderate \(AQI 85\)/.test(t),
+    'air page: ' + t.slice(0, 500),
+  );
+  await page.waitForSelector('[aria-label^="Map of aerosol optical depth"]', { timeout: 15000 });
+  await go('/air-quality?lat=0&lon=0&name=Gulf%20of%20Guinea');
+  await page.waitForFunction(() => /Alerts in force/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  await new Promise((r) => setTimeout(r, 1500));
+  const t2 = await text('main');
+  expect(!/Air quality near/.test(t2) && !/could not be loaded/.test(t2), 'not-configured shows nothing');
 });
 
 await step('asteroids table lists approaches', async () => {
@@ -393,7 +415,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 14 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 15 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

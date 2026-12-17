@@ -96,6 +96,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Every river, lake and coastal gauge in the US in major, moderate or minor flood or near flood stage, on a map and by state.',
   },
   {
+    path: '/air-quality',
+    title: 'Air quality, smoke and haze',
+    description:
+      'Air quality and smoke alerts in force across the US, a daily satellite map of smoke, dust and haze, and what the Air Quality Index means.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

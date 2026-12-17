@@ -18,6 +18,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Hazards now', to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
   { group: 'Hazards now', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
   { group: 'Hazards now', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
+  { group: 'The living planet', to: '/air-quality', label: 'Air quality', hint: 'Smoke, haze and alerts' },
   { group: 'The living planet', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { group: 'The living planet', to: '/drought', label: 'Drought', hint: 'Every state this week' },
   { group: 'The living planet', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },

@@ -18,6 +18,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/drought': ['drought', 'dry', 'water shortage', 'drought monitor', 'rain deficit'],
   '/tsunamis': ['tsunami', 'tidal wave', 'tsunami warning', 'seismic sea wave'],
   '/floods': ['flood', 'flooding', 'river', 'flood stage', 'river level', 'high water'],
+  '/air-quality': ['air quality', 'aqi', 'smoke', 'haze', 'pollution', 'pm2.5', 'ozone', 'dust'],
   '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
   '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

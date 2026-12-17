@@ -17,7 +17,7 @@ const pages = [
   '/asteroids',
   '/satellites?place=london',
   '/events',
-  '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets', '/launches', '/earth-from-space', '/magnetic-field', '/light', '/wildlife', '/severe-storms', '/hurricanes', '/drought', '/tsunamis', '/floods', '/oceans?place=new-york',
+  '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets', '/launches', '/earth-from-space', '/magnetic-field', '/light', '/wildlife', '/severe-storms', '/hurricanes', '/drought', '/tsunamis', '/floods', '/air-quality?place=new-york', '/oceans?place=new-york',
   '/place?place=tromso', '/place?place=new-york',
   '/does-not-exist',
 ];
