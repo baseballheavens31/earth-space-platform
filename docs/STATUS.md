@@ -194,3 +194,9 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Live database during the pause:** all jobs succeeded (USGS 762 runs, aurora 68, events 12, stations 7, asteroids 3), no failures.
 
 **Checks:** 147 tests; axe 0 violations in both themes including the two new pages; click-through 21 of 21, no console errors.
+
+## Round 12 (17 December 2026, owner away)
+
+**Rivers and streams** (Your place, US): river and stream gauges within 30 km from the NWS National Water Prediction Service (`api.water.noaa.gov/nwps/v1/gauges` by bounding box; CORS `*`, checked live: 78 gauges in a Washington DC-area box). A one-line answer first ("1 of 3 gauges within 30 km is in flood", or near flood stage, or none), any forecast flooding, then up to five gauges, flooding first, each with its NWS flood category, latest reading, age and distance, linked to its NOAA page. Gauges whose observation is stale or out of service are left out; NWPS's -999 and 0001-01-01 placeholders are treated as missing; all-caps NWS names are tidied ("N Branch Little Hunting Creek near Gum Springs, VA"). The card appears only where there are gauges. `@esi/core` `providers/rivers.ts`, 5 tests. Freshwater (hydrology) division now "partial": 12 of 20 partly live.
+
+**Checks:** 152 tests (core 117, web 25, ingest 10); click-through 22 of 22, no console errors; axe 0 violations in both themes.

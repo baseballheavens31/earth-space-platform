@@ -15,3 +15,4 @@ export * from './providers/climate';
 export * from './providers/volcanoes';
 export * from './providers/tides';
 export * from './providers/nws';
+export * from './providers/rivers';

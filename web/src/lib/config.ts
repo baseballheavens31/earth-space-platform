@@ -2,6 +2,7 @@ import {
   CO2_URL,
   COOPS_DEFAULT_BASE,
   HANS_DEFAULT_BASE,
+  NWPS_DEFAULT_BASE,
   NWS_DEFAULT_BASE,
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
@@ -31,6 +32,9 @@ export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
 export const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
+/** NWS National Water Prediction Service (river gauges). */
+export const NWPS_BASE: string = import.meta.env.VITE_NWPS_BASE ?? NWPS_DEFAULT_BASE;
 
 /** National Weather Service API. */
 export const NWS_BASE: string = import.meta.env.VITE_NWS_BASE ?? NWS_DEFAULT_BASE;

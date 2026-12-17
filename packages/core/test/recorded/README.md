@@ -25,3 +25,7 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 - `nws-points-nyc.json`: `https://api.weather.gov/points/40.7128,-74.006`, trimmed to the fields used (forecast URLs, office, time zone, nearest city).
 - `nws-forecast-okx-33-42.json`: `https://api.weather.gov/gridpoints/OKX/33,42/forecast`, first three periods, `icon` removed.
 - `nws-alerts-ak.json`: `https://api.weather.gov/alerts/active?area=AK` (16 alerts at the time), first two, trimmed to the fields used; descriptions and instructions shortened.
+
+## Round 12 (fetched 17 December 2026, ~03:15 UTC, from the database server; CORS `*`)
+
+- `nwps-gauges-sample.json`: four gauges from the NWS National Water Prediction Service, `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=…&srid=EPSG_4326`: The Battery (New York bbox, with a current forecast) and three from a Washington DC-area bbox (78 gauges; categories seen: no_flooding, not_defined, obs_not_current, out_of_service). Shows the -999 and 0001-01-01 "missing" sentinels and a name with a leading tab in capitals.

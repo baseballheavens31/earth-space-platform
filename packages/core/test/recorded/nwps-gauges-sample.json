@@ -1,0 +1,164 @@
+{
+ "gauges": [
+  {
+   "lid": "BATN6",
+   "name": "New York Harbor at The Battery (IN MLLW)",
+   "rfc": {
+    "abbreviation": "NERFC",
+    "name": "Northeast River Forecast Center"
+   },
+   "wfo": {
+    "abbreviation": "OKX",
+    "name": "Upton"
+   },
+   "state": {
+    "abbreviation": "NY",
+    "name": "New York"
+   },
+   "latitude": 40.700556,
+   "longitude": -74.014167,
+   "pedts": {
+    "observed": "HMIRG",
+    "forecast": "HMIFE"
+   },
+   "status": {
+    "observed": {
+     "primary": -0.06,
+     "primaryUnit": "ft",
+     "secondary": -999,
+     "secondaryUnit": "kcfs",
+     "floodCategory": "no_flooding",
+     "validTime": "2026-12-17T03:06:00Z"
+    },
+    "forecast": {
+     "primary": 5.6,
+     "primaryUnit": "ft",
+     "secondary": -999,
+     "secondaryUnit": "kcfs",
+     "floodCategory": "no_flooding",
+     "validTime": "2026-12-19T08:00:00Z"
+    }
+   }
+  },
+  {
+   "lid": "LHVV2",
+   "rfc": {
+    "name": "Middle Atlantic River Forecast Center",
+    "abbreviation": "MARFC"
+   },
+   "wfo": {
+    "name": "Sterling",
+    "abbreviation": "LWX"
+   },
+   "name": "\tN BRANCH LITTLE HUNTING CREEK NR GUM SPRINGS, VA",
+   "pedts": {
+    "forecast": "",
+    "observed": "HGIRG"
+   },
+   "state": {
+    "name": "Virginia",
+    "abbreviation": "VA"
+   },
+   "status": {
+    "forecast": {
+     "primary": -999,
+     "secondary": -999,
+     "validTime": "0001-01-01T00:00:00Z",
+     "primaryUnit": "",
+     "floodCategory": "fcst_not_current",
+     "secondaryUnit": ""
+    },
+    "observed": {
+     "primary": 4.66,
+     "secondary": -999,
+     "validTime": "2026-12-17T02:15:00Z",
+     "primaryUnit": "ft",
+     "floodCategory": "not_defined",
+     "secondaryUnit": "kcfs"
+    }
+   },
+   "latitude": 38.740919,
+   "longitude": -77.069597
+  },
+  {
+   "lid": "LACV2",
+   "rfc": {
+    "name": "Middle Atlantic River Forecast Center",
+    "abbreviation": "MARFC"
+   },
+   "wfo": {
+    "name": "Sterling",
+    "abbreviation": "LWX"
+   },
+   "name": "Accotink Creek at Lake Accotink near Springfield",
+   "pedts": {
+    "forecast": "HPIFF",
+    "observed": "HPIRR"
+   },
+   "state": {
+    "name": "Virginia",
+    "abbreviation": "VA"
+   },
+   "status": {
+    "forecast": {
+     "primary": -999,
+     "secondary": -999,
+     "validTime": "0001-01-01T00:00:00Z",
+     "primaryUnit": "",
+     "floodCategory": "fcst_not_current",
+     "secondaryUnit": ""
+    },
+    "observed": {
+     "primary": 186.65,
+     "secondary": -999,
+     "validTime": "2026-12-16T22:05:00Z",
+     "primaryUnit": "ft",
+     "floodCategory": "not_defined",
+     "secondaryUnit": "kcfs"
+    }
+   },
+   "latitude": 38.793333333333,
+   "longitude": -77.218055555556
+  },
+  {
+   "lid": "WBAV2",
+   "rfc": {
+    "name": "Middle Atlantic River Forecast Center",
+    "abbreviation": "MARFC"
+   },
+   "wfo": {
+    "name": "Sterling",
+    "abbreviation": "LWX"
+   },
+   "name": "Accotink Creek at Woodburn Road / Strathmeade Springs",
+   "pedts": {
+    "forecast": "",
+    "observed": "HGIRR"
+   },
+   "state": {
+    "name": "Virginia",
+    "abbreviation": "VA"
+   },
+   "status": {
+    "forecast": {
+     "primary": -999,
+     "secondary": -999,
+     "validTime": "0001-01-01T00:00:00Z",
+     "primaryUnit": "",
+     "floodCategory": "fcst_not_current",
+     "secondaryUnit": ""
+    },
+    "observed": {
+     "primary": 247.54,
+     "secondary": -999,
+     "validTime": "2026-12-17T00:05:00Z",
+     "primaryUnit": "ft",
+     "floodCategory": "no_flooding",
+     "secondaryUnit": "kcfs"
+    }
+   },
+   "latitude": 38.846111111111114,
+   "longitude": -77.2375
+  }
+ ]
+}

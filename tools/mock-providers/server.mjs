@@ -265,6 +265,12 @@ const server = http.createServer((req, res) => {
     for (let y = 1850; y <= 2025; y += 1) data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
     return send(res, 200, { description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' }, data });
   }
+  if (url.pathname === '/nwps/gauges') {
+    const ymin = Number(url.searchParams.get('bbox.ymin'));
+    const ny = ymin > 40 && ymin < 41;
+    const g = (lid, name, lat, lon, value, cat) => ({ lid, name, latitude: lat, longitude: lon, state: { abbreviation: 'NY' }, status: { observed: { primary: value, primaryUnit: 'ft', floodCategory: cat, validTime: new Date(NOW - 20 * 60_000).toISOString() }, forecast: { primary: -999, floodCategory: 'fcst_not_current', validTime: '0001-01-01T00:00:00Z' } } });
+    return send(res, 200, { gauges: ny ? [g('TSTA1', 'SYNTHETIC CREEK AT TESTVILLE', 40.75, -73.95, 9.4, 'minor'), g('TSTB1', 'Synthetic River near Mockton', 40.65, -74.1, 3.1, 'no_flooding'), g('TSTC1', 'Synthetic Brook', 40.8, -74.0, 1.2, 'not_defined')] : [] });
+  }
   if (url.pathname.startsWith('/nws/points/')) {
     // Only near New York is "inside the US" here, as tides are; elsewhere NWS answers 404.
     const [lat, lon] = url.pathname.slice('/nws/points/'.length).split(',').map(Number);

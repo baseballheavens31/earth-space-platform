@@ -166,6 +166,19 @@ await step('your place: New York shows tides from the nearest station; Tromsø s
   await new Promise((r) => setTimeout(r, 1500));
   expect(!(await page.$('section[aria-label="Tides"]')), 'Tromsø should have no tide card');
   expect(!(await page.$('section[aria-label="Weather"]')), 'Tromsø should have no NWS weather card');
+  expect(!(await page.$('section[aria-label="Rivers"]')), 'Tromsø should have no rivers card');
+});
+
+await step('your place: New York rivers card leads with the flooding gauge', async () => {
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => /in flood/.test(document.querySelector('section[aria-label="Rivers"]')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  const r = await text('section[aria-label="Rivers"]');
+  expect(
+    /1 of 3 gauges within 30 km is in flood/.test(r) && /Synthetic Creek at Testville/.test(r) && /Minor flooding: 9\.4 ft/.test(r),
+    'rivers card: ' + r.slice(0, 200),
+  );
 });
 
 await step('your place: New York shows the NWS alert first, then a three-period forecast', async () => {
