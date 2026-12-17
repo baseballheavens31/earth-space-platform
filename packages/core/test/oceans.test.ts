@@ -86,3 +86,17 @@ describe('Saffir-Simpson and season', () => {
     expect(inHurricaneSeason(new Date('2027-05-20T00:00Z'), 'Atlantic')).toBe(false);
   });
 });
+
+import { SST_LEGEND, sstTileTemplate } from '../src/providers/gibs';
+describe('sea surface temperature layer', () => {
+  it('builds a level-7 PNG tile template for a day', () => {
+    expect(sstTileTemplate('2026-12-15', 'https://x')).toBe(
+      'https://x/GHRSST_L4_MUR_Sea_Surface_Temperature/default/2026-12-15/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png',
+    );
+    expect(() => sstTileTemplate('15/12/2026')).toThrow();
+  });
+  it('has legend stops in order', () => {
+    const v = SST_LEGEND.map(([t]) => t);
+    expect([...v].sort((a, b) => a - b)).toEqual(v);
+  });
+});

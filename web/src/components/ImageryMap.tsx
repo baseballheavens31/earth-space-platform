@@ -12,7 +12,21 @@ const ATTRIBUTION = 'Imagery: <a href="https://earthdata.nasa.gov/gibs" target="
  * One day of satellite imagery around a place, with the place marked. The description beside it is the
  * non-visual alternative; this map adds the picture.
  */
-export default function ImageryMap({ tiles, lat, lon, ariaLabel }: { tiles: string; lat: number; lon: number; ariaLabel: string }) {
+export default function ImageryMap({
+  tiles,
+  lat,
+  lon,
+  ariaLabel,
+  maxZoom = GIBS_MAX_ZOOM,
+  zoom = 6,
+}: {
+  tiles: string;
+  lat: number;
+  lon: number;
+  ariaLabel: string;
+  maxZoom?: number;
+  zoom?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [unsupported, setUnsupported] = useState(false);
@@ -27,7 +41,7 @@ export default function ImageryMap({ tiles, lat, lon, ariaLabel }: { tiles: stri
         style: {
           version: 8,
           sources: {
-            imagery: { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom: GIBS_MAX_ZOOM, attribution: ATTRIBUTION },
+            imagery: { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom: maxZoom, attribution: ATTRIBUTION },
             place: { type: 'geojson', data: { type: 'Point', coordinates: [lon, lat] } },
           },
           layers: [
@@ -48,8 +62,8 @@ export default function ImageryMap({ tiles, lat, lon, ariaLabel }: { tiles: stri
           ],
         },
         center: [lon, lat],
-        zoom: 6,
-        maxZoom: GIBS_MAX_ZOOM + 1,
+        zoom,
+        maxZoom: maxZoom + 1,
         attributionControl: { compact: false },
         cooperativeGestures: true,
         dragRotate: false,

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { buoysNear, parseBuoys } from '@esi/core';
+import { buoysNear, cToF, parseBuoys, SST_LEGEND, SST_MAX_ZOOM, sstTileTemplate } from '@esi/core';
 import { BuoyList } from '../components/BuoyList';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
@@ -10,6 +10,11 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { GIBS_BASE } from '../lib/config';
+
+const ImageryMap = lazy(() => import('../components/ImageryMap'));
+const fmtDay = (d: string) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).format(new Date(`${d}T12:00:00Z`));
 
 export default function OceansPage() {
   usePageTitle('Ocean conditions: waves, wind and water temperature');
@@ -37,6 +42,7 @@ export default function OceansPage() {
         : [],
     [q.data],
   );
+  const sstDay = new Date(nowMs - 2 * 86_400_000).toISOString().slice(0, 10);
   const withWaves = q.data?.buoys.filter((b) => b.waveM !== null).length ?? 0;
 
   return (
@@ -89,6 +95,44 @@ export default function OceansPage() {
             <BuoyList buoys={biggest} nowMs={nowMs} />
           </section>
         </>
+      )}
+
+      {mounted && (
+        <section aria-labelledby="sst-heading" className="mt-16">
+          <h2 id="sst-heading" className="text-3xl">
+            Sea surface temperature
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            NASA's daily analysis for {fmtDay(sstDay)}, combining several satellites with buoy and ship readings at about 1 km detail. Warm
+            water fuels hurricanes; cold upwelling along coasts brings nutrients and fog.
+          </p>
+          <div className="mt-4">
+            <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+              <ImageryMap
+                tiles={sstTileTemplate(sstDay, GIBS_BASE)}
+                lat={place.lat}
+                lon={place.lon}
+                zoom={3}
+                maxZoom={SST_MAX_ZOOM}
+                ariaLabel={`Map of sea surface temperature on ${fmtDay(sstDay)} centred on ${place.name}, coloured from deep purple below 3°C through blue, green and yellow to dark red above 30°C. Buoy readings above give exact values.`}
+              />
+            </Suspense>
+          </div>
+          <div className="mt-3 max-w-xl" aria-hidden="true">
+            <div
+              className="h-3 rounded-sm"
+              style={{ background: `linear-gradient(to right, ${SST_LEGEND.map(([t, c]) => `${c} ${(t / 32) * 100}%`).join(', ')})` }}
+            />
+            <div className="mt-1 flex justify-between text-xs text-muted tabular-nums">
+              {[0, 8, 16, 24, 32].map((t) => (
+                <span key={t}>
+                  {t}°C / {Math.round(cToF(t))}°F
+                </span>
+              ))}
+            </div>
+          </div>
+          <p className="mt-2 text-sm text-muted">Land and missing data show as dark; water under sea ice shows as the coldest colour.</p>
+        </section>
       )}
 
       <section aria-labelledby="read-heading" className="mt-16">

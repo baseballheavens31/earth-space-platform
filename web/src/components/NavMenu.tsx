@@ -13,6 +13,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
   { to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
   { to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
+  { to: '/drought', label: 'Drought', hint: 'Every state this week' },
   { to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
   { to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
   { to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },

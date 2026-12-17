@@ -428,6 +428,17 @@ const CACHE = {
       ],
     },
   },
+  'usdm-drought': {
+    dataset_id: 'usdm-drought',
+    source_url: 'mock',
+    fetched_at: agoIso(3 * 3_600_000),
+    // Recorded rows (packages/core/test/recorded/usdm-drought-compact.json) plus one SYNTHETIC week a year before the latest.
+    body: (() => {
+      const b = JSON.parse(readFileSync(new URL('../../packages/core/test/recorded/usdm-drought-compact.json', import.meta.url), 'utf8'));
+      b.us.splice(2, 0, ['2025-12-09', 'Total', 50, 30.0, 10, 2, 0.1]);
+      return b;
+    })(),
+  },
   'nhc-active-storms': {
     dataset_id: 'nhc-active-storms',
     source_url: 'mock',

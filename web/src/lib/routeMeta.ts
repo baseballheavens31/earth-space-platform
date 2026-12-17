@@ -78,6 +78,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Wave height, wind and water temperature from buoys nearest to you, updated every 30 minutes, and the biggest waves reported right now.',
   },
   {
+    path: '/drought',
+    title: 'Drought across the US now',
+    description:
+      'How much of the US and each state is in drought this week, the two-year trend, and what D0 to D4 mean, from the U.S. Drought Monitor.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

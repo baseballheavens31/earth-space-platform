@@ -185,7 +185,10 @@ export const DIVISIONS: Division[] = [
     name: 'Hydrology, rivers, lakes and freshwater',
     summary: 'River levels, flooding, reservoirs, groundwater and water quality.',
     status: 'partial',
-    liveFeatures: ['River and stream gauges near a US place with NWS flood categories, on Your place'],
+    liveFeatures: [
+      'Drought for the US and every state, weekly (U.S. Drought Monitor)',
+      'River and stream gauges near a US place with NWS flood categories, on Your place',
+    ],
     href: '/place',
     targetPhase: 4,
     keywords: ['river', 'flood', 'reservoir', 'lake', 'groundwater', 'watershed', 'snowmelt'],

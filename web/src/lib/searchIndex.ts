@@ -15,6 +15,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/severe-storms': ['tornado', 'tornadoes', 'twister', 'hail', 'thunderstorm', 'severe weather', 'storm reports', 'tornado warning'],
   '/hurricanes': ['hurricane', 'tropical storm', 'typhoon', 'cyclone', 'saffir-simpson', 'category'],
   '/oceans': ['ocean', 'sea', 'waves', 'surf', 'swell', 'buoy', 'water temperature', 'marine', 'beach'],
+  '/drought': ['drought', 'dry', 'water shortage', 'drought monitor', 'rain deficit'],
   '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
   '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

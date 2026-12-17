@@ -17,6 +17,7 @@ const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
 const MagneticFieldPage = lazyPage(() => import('./pages/MagneticFieldPage'));
 const LightPage = lazyPage(() => import('./pages/LightPage'));
 const WildlifePage = lazyPage(() => import('./pages/WildlifePage'));
+const DroughtPage = lazyPage(() => import('./pages/DroughtPage'));
 const HurricanesPage = lazyPage(() => import('./pages/HurricanesPage'));
 const OceansPage = lazyPage(() => import('./pages/OceansPage'));
 const SevereStormsPage = lazyPage(() => import('./pages/SevereStormsPage'));
@@ -40,6 +41,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['severe-storms', SevereStormsPage],
   ['hurricanes', HurricanesPage],
   ['oceans', OceansPage],
+  ['drought', DroughtPage],
   ['climate', ClimatePage],
   ['earth-from-space', EarthFromSpacePage],
   ['magnetic-field', MagneticFieldPage],

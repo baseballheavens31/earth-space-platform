@@ -217,6 +217,25 @@ await step('oceans: nearest buoys to New York and biggest waves', async () => {
   expect(big.indexOf('46059') >= 0 && big.indexOf('46059') < big.indexOf('44025'), 'biggest first');
 });
 
+await step('drought: headline, change, chart and state filter', async () => {
+  await go('/drought');
+  await page.waitForFunction(() => /29% of the US is in drought as of December 8, 2026/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(/down from 35% four weeks earlier/.test(t) && /5\.7% is in extreme or exceptional drought/.test(t) && /A year earlier, 30% was in drought/.test(t), 'drought headline: ' + t.slice(0, 400));
+  expect((await page.$$('svg[role="img"][aria-label*="Share of the US in drought"]')).length === 1, 'trend chart');
+  const rows = await page.$$eval('table tbody tr th', (ths) => ths.map((th) => th.textContent));
+  expect(rows[0] === 'Texas' && rows.length === 5, 'state order: ' + rows.join(','));
+  await page.type('#state-filter', 'calif');
+  await page.waitForFunction(() => document.querySelectorAll('table tbody tr').length === 1, { timeout: 5000 });
+  const one = await page.$$eval('table tbody tr th', (ths) => ths.map((th) => th.textContent));
+  expect(one.length === 1 && one[0] === 'California', 'filter: ' + one.join(','));
+});
+
+await step('oceans: sea surface temperature map and legend', async () => {
+  await go('/oceans?place=new-york');
+  await page.waitForSelector('[aria-label^="Map of sea surface temperature"]', { timeout: 15000 });
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -327,7 +346,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 11 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 12 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
