@@ -34,3 +34,9 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 
 - `nifc-wildfires-sample.geojson`: three features from the hourly copy of NIFC WFIGS `WFIGS_Incident_Locations_Current` (wildfires only, 210 at the time): the two largest (Aspen Acres, CO, 102,007 acres, 96% contained; Porcupine Ridge, OR) and one with no size reported.
 - `ll2-launches-compact.json`: the first two launches of the compact launch list that `ops.refresh_launches()` stores (25 launches, 21 kB, from Launch Library 2 `/2.3.0/launches/upcoming/?limit=25&mode=normal`, 253 kB). The first had already flown ("Payload Deployed"), which the site must hide.
+
+## Round 19 (fetched 17 December 2026, ~06:10 UTC, from the database server; CORS `*`)
+
+- `gbif-classes-nyc.json`, `gbif-species-facet-nyc.json`: GBIF occurrence search for 40.5–40.9° N, 74.2–73.8° W, 2025–2026, licences CC0 1.0 and CC BY 4.0 only, present records, faceted by class and by species (`limit=0`). 1,694,722 records, 99% birds.
+- `gbif-species-9510564.json`: `https://api.gbif.org/v1/species/9510564` trimmed to the fields used (American Robin).
+- Class keys checked live: 131 Amphibia, 180 Lecanoromycetes (lichens), 194 Pinopsida, 196 Liliopsida, 204 Actinopterygii, 212 Aves, 216 Insecta, 220 Magnoliopsida, 225 Gastropoda, 229 Malacostraca, 358 Reptilia, 359 Mammalia, 367 Arachnida, 7228684 Polypodiopsida.

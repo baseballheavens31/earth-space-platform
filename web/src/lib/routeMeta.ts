@@ -65,6 +65,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
   },
   {
+    path: '/wildlife',
+    title: 'Wildlife near you: what people have recorded',
+    description:
+      'The birds, plants, insects and mammals recorded near your location in the last two years, from GBIF, with only openly licensed records counted.',
+  },
+  {
     path: '/light',
     title: 'Golden hour, blue hour and rainbows today',
     description:

@@ -16,6 +16,7 @@ const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
 const MagneticFieldPage = lazyPage(() => import('./pages/MagneticFieldPage'));
 const LightPage = lazyPage(() => import('./pages/LightPage'));
+const WildlifePage = lazyPage(() => import('./pages/WildlifePage'));
 const SkyPage = lazyPage(() => import('./pages/SkyPage'), 'Loading the sky calculator…');
 const AsteroidsPage = lazyPage(() => import('./pages/AsteroidsPage'));
 const SatellitesPage = lazyPage(() => import('./pages/SatellitesPage'), 'Loading the pass calculator…');
@@ -37,6 +38,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['earth-from-space', EarthFromSpacePage],
   ['magnetic-field', MagneticFieldPage],
   ['light', LightPage],
+  ['wildlife', WildlifePage],
   ['place', PlacePage],
   ['asteroids', AsteroidsPage],
   ['satellites', SatellitesPage],

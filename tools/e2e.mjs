@@ -162,6 +162,20 @@ await step('light page: four light windows, rainbow times and the shadow line', 
   );
 });
 
+await step('wildlife page: headline share, groups with top species, GBIF link', async () => {
+  await go('/wildlife?place=new-york');
+  await page.waitForFunction(() => /records within about 20 km/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(
+    /1,200 records within about 20 km of New York/.test(t) &&
+      /83% of them birds/.test(t) &&
+      /Synthetic sparrow/.test(t) &&
+      /Nullus nomen/.test(t) &&
+      /See every record/.test(t),
+    'wildlife page: ' + t.slice(600, 900),
+  );
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -272,7 +286,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 7 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 8 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

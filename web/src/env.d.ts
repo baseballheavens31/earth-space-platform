@@ -11,6 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_NWS_BASE?: string;
   readonly VITE_NWPS_BASE?: string;
   readonly VITE_GIBS_BASE?: string;
+  readonly VITE_GBIF_BASE?: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
   /** MapLibre style URL for the basemap. */
   readonly VITE_BASEMAP_STYLE?: string;

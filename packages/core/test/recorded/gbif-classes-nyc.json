@@ -1,0 +1,30 @@
+{
+ "offset": 0,
+ "limit": 0,
+ "endOfRecords": false,
+ "count": 1694722,
+ "results": [],
+ "facets": [
+  {
+   "field": "CLASS_KEY",
+   "counts": [
+    {
+     "name": "212",
+     "count": 1681746
+    },
+    {
+     "name": "220",
+     "count": 5297
+    },
+    {
+     "name": "216",
+     "count": 3997
+    },
+    {
+     "name": "359",
+     "count": 799
+    }
+   ]
+  }
+ ]
+}

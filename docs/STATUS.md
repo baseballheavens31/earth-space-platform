@@ -260,3 +260,11 @@ First-draft wording corrected before commit: a 22° halo "can be a sign that rai
 **Checks:** 170 tests; click-through 28 of 28; axe 0 violations in both themes.
 
 **Remaining divisions:** air quality (needs a free AirNow or OpenAQ key from the owner) and biodiversity (GBIF and iNaturalist are keyless, but record licences vary and some forbid commercial use: needs the owner's decision).
+
+## Round 19 (17 December 2026): wildlife near you
+
+**Wildlife near you (`/wildlife`)**: records from GBIF within about 20 km of the chosen place over the last two calendar years, with a one-line answer ("… records within about 20 km of New York in 2025 and 2026, 99% of them birds" with live data), then the top five groups (birds, broadleaf flowering plants, insects, mammals, …) each with its four most-recorded species (common name, scientific name, record count, link to the GBIF species page), a "how to read this" section (records reflect effort, not populations), and a link to the exact same search on GBIF.org listing every record and its source dataset. In the Earth menu.
+
+**Licensing decision, made on the owner's "go for it":** only records licensed **CC0 1.0 or CC BY 4.0** are counted. GBIF's terms describe CC0 data as for any use without restriction and CC BY data as for any use with attribution; records under CC BY-NC are deliberately excluded, so the page stays usable if the site becomes commercial. The page states this. Credit: "GBIF.org, occurrence records from many datasets", plus the link to the records and their sources. GBIF is keyless and CORS `*` (checked live: 1,694,722 qualifying records around New York). About 26 small requests per page visit, cached by the browser for a day. Biodiversity division now "partial": **19 of 20 partly live**; only air quality (needs a free key) remains.
+
+**Checks:** 173 tests; click-through 29 of 29; axe 0 violations in both themes.

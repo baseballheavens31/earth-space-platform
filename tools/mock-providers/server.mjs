@@ -566,6 +566,45 @@ const server = http.createServer((req, res) => {
       data,
     });
   }
+  if (url.pathname === '/gbif/occurrence/search') {
+    // SYNTHETIC GBIF facets: two groups, two species each.
+    const ck = url.searchParams.get('classKey');
+    if (url.searchParams.get('facet') === 'classKey')
+      return send(res, 200, {
+        count: 1200,
+        facets: [
+          {
+            field: 'CLASS_KEY',
+            counts: [
+              { name: '212', count: 1000 },
+              { name: '216', count: 200 },
+            ],
+          },
+        ],
+      });
+    const counts =
+      ck === '212'
+        ? [
+            { name: '900001', count: 400 },
+            { name: '900002', count: 250 },
+          ]
+        : [
+            { name: '900003', count: 90 },
+            { name: '900004', count: 40 },
+          ];
+    return send(res, 200, { count: ck === '212' ? 1000 : 200, facets: [{ field: 'SPECIES_KEY', counts }] });
+  }
+  if (url.pathname.startsWith('/gbif/species/')) {
+    const k = url.pathname.split('/').pop();
+    const names = {
+      900001: ['Testus avis', 'synthetic sparrow'],
+      900002: ['Mockus volans', 'Synthetic Robin'],
+      900003: ['Fictus insectus', 'Synthetic Bee'],
+      900004: ['Nullus nomen', null],
+    };
+    const [sci, vn] = names[k] ?? ['Unknown', null];
+    return send(res, 200, { key: Number(k), canonicalName: sci, vernacularName: vn });
+  }
   if (url.pathname.startsWith('/gibs/')) {
     // SYNTHETIC imagery tile: the same labelled grid for every tile, so maps load without NASA.
     res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });

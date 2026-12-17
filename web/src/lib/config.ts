@@ -4,6 +4,7 @@ import {
   HANS_DEFAULT_BASE,
   NWPS_DEFAULT_BASE,
   GIBS_DEFAULT_BASE_URL,
+  GBIF_DEFAULT_BASE_URL,
   NWS_DEFAULT_BASE,
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
@@ -33,6 +34,9 @@ export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
 export const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
+/** GBIF biodiversity API. */
+export const GBIF_BASE: string = import.meta.env.VITE_GBIF_BASE ?? GBIF_DEFAULT_BASE_URL;
 
 /** NASA GIBS imagery tiles. */
 export const GIBS_BASE: string = import.meta.env.VITE_GIBS_BASE ?? GIBS_DEFAULT_BASE_URL;
@@ -64,7 +68,8 @@ export const IS_NON_PRODUCTION_SOURCE =
   COOPS_BASE !== COOPS_DEFAULT_BASE ||
   NWS_BASE !== NWS_DEFAULT_BASE ||
   NWPS_BASE !== NWPS_DEFAULT_BASE ||
-  GIBS_BASE !== GIBS_DEFAULT_BASE_URL;
+  GIBS_BASE !== GIBS_DEFAULT_BASE_URL ||
+  GBIF_BASE !== GBIF_DEFAULT_BASE_URL;
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;
