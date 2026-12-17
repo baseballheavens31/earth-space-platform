@@ -200,3 +200,9 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Rivers and streams** (Your place, US): river and stream gauges within 30 km from the NWS National Water Prediction Service (`api.water.noaa.gov/nwps/v1/gauges` by bounding box; CORS `*`, checked live: 78 gauges in a Washington DC-area box). A one-line answer first ("1 of 3 gauges within 30 km is in flood", or near flood stage, or none), any forecast flooding, then up to five gauges, flooding first, each with its NWS flood category, latest reading, age and distance, linked to its NOAA page. Gauges whose observation is stale or out of service are left out; NWPS's -999 and 0001-01-01 placeholders are treated as missing; all-caps NWS names are tidied ("N Branch Little Hunting Creek near Gum Springs, VA"). The card appears only where there are gauges. `@esi/core` `providers/rivers.ts`, 5 tests. Freshwater (hydrology) division now "partial": 12 of 20 partly live.
 
 **Checks:** 152 tests (core 117, web 25, ingest 10); click-through 22 of 22, no console errors; axe 0 violations in both themes.
+
+## Round 13 (17 December 2026, owner away): home page
+
+**Coming up in the sky** strip on the home page: the next meteor shower (with Moon), next solar eclipse, next partial or total lunar eclipse and next full Moon, each linking to its page. Loaded on demand so the astronomy code stays out of the main script, and left out of the prerendered page because it depends on the date. **Start here** cards now lead with "Everything for your place" (weather alerts, tides, rivers, aurora, sky, station pass) and include volcanoes and climate; asteroids and the magnitude explainer remain in the menus. Main script 323 kB (105 kB gzip).
+
+**Checks:** 152 tests; click-through 22 of 22 (home step now checks the strip); axe 0 violations in both themes.

@@ -46,6 +46,9 @@ await step('home shows the headline and the live timeline', async () => {
   await go('/');
   expect((await text('h1')).includes('Earth is never still'), 'missing headline');
   await page.waitForSelector('.paper .burst', { timeout: 10000 });
+  await page.waitForFunction(() => /Next meteor shower/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
+  const coming = await page.evaluate(() => document.querySelector('#coming-heading')?.closest('section')?.textContent ?? '');
+  expect(/Next solar eclipse/.test(coming) && /Next full Moon/.test(coming), 'coming-up strip incomplete');
 });
 
 await step('Earth menu link opens the earthquake monitor', async () => {

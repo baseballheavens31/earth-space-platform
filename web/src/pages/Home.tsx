@@ -1,6 +1,6 @@
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Globe2, MoonStar, Orbit, Satellite, Sun } from 'lucide-react';
+import { ArrowRight, Globe2, MapPin, Mountain, MoonStar, Satellite, Thermometer } from 'lucide-react';
 import { DIVISIONS } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
 import { EventTable } from '../components/EventTable';
@@ -16,14 +16,21 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { sortEvents } from '../lib/feeds';
 
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
+const ComingUp = lazy(() => import('../components/ComingUp'));
 
 export default function Home() {
   usePageTitle(null);
   const feed = useEarthquakeFeed('4.5', 'day');
   const events = useMemo(() => (feed.data ? sortEvents(feed.data.events, 'time') : []), [feed.data]);
   const nowMs = useNow(60_000);
-  const strongest = events.reduce<(typeof events)[number] | null>((a, e) => ((e.ext.magnitude ?? -1) > (a?.ext.magnitude ?? -1) ? e : a), null);
+  const strongest = events.reduce<(typeof events)[number] | null>(
+    (a, e) => ((e.ext.magnitude ?? -1) > (a?.ext.magnitude ?? -1) ? e : a),
+    null,
+  );
   const liveCount = DIVISIONS.filter((d) => d.status !== 'planned').length;
+  // The sky strip depends on today's date, so it is left out of the prerendered page.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
     <div>
@@ -33,8 +40,8 @@ export default function Home() {
           {feed.data ? (
             events.length > 0 && strongest ? (
               <>
-                In the past 24 hours, USGS reported {events.length} earthquake{events.length === 1 ? '' : 's'} of magnitude 4.5 or
-                more. The largest was <strong className="text-text">M{formatMag(strongest.ext.magnitude)}</strong>,{' '}
+                In the past 24 hours, USGS reported {events.length} earthquake{events.length === 1 ? '' : 's'} of magnitude 4.5 or more. The
+                largest was <strong className="text-text">M{formatMag(strongest.ext.magnitude)}</strong>,{' '}
                 {strongest.place ?? 'in an unnamed location'}.
               </>
             ) : (
@@ -103,8 +110,8 @@ export default function Home() {
             <div>
               {events.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-border bg-surface p-5 text-muted">
-                  No earthquakes of magnitude 4.5 or above were reported in the past 24 hours. That is unusual but possible. Try a
-                  longer window in the <Link to="/earthquakes?period=week&mag=4.5">earthquake monitor</Link>.
+                  No earthquakes of magnitude 4.5 or above were reported in the past 24 hours. That is unusual but possible. Try a longer
+                  window in the <Link to="/earthquakes?period=week&mag=4.5">earthquake monitor</Link>.
                 </p>
               ) : (
                 <EventTable events={events.slice(0, 8)} pageSize={8} caption="Latest earthquakes of magnitude 4.5 and above" />
@@ -121,11 +128,33 @@ export default function Home() {
 
       <SpaceWeatherTeaser />
 
+      <section aria-labelledby="coming-heading" className="mt-14">
+        <h2 id="coming-heading" className="text-2xl sm:text-3xl">
+          Coming up in the sky
+        </h2>
+        {mounted ? (
+          <Suspense fallback={<LoadingBlock className="mt-4" label="Working out what is next…" />}>
+            <ComingUp nowMs={nowMs} />
+          </Suspense>
+        ) : (
+          <p className="mt-4 text-muted">
+            The next meteor shower, eclipses and full Moon, from <Link to="/meteor-showers">meteor showers</Link> and{' '}
+            <Link to="/eclipses">eclipses</Link>.
+          </p>
+        )}
+      </section>
+
       <section aria-labelledby="start-heading" className="mt-14">
         <h2 id="start-heading" className="text-2xl sm:text-3xl">
           Start here
         </h2>
         <div className="mt-4 grid border-t border-border md:grid-cols-3 md:border-t-0">
+          <StartCard
+            to="/place"
+            icon={<MapPin className="h-5 w-5" aria-hidden="true" />}
+            title="Everything for your place"
+            body="Weather alerts, tides, rivers, aurora chance, tonight's sky and the next space station pass, all in one page."
+          />
           <StartCard
             to="/earthquakes"
             icon={<Globe2 className="h-5 w-5" aria-hidden="true" />}
@@ -136,7 +165,7 @@ export default function Home() {
             to="/sky"
             icon={<MoonStar className="h-5 w-5" aria-hidden="true" />}
             title="Tonight's sky"
-            body="Moon phase, sunrise and sunset for your place, and which planets you can see tonight."
+            body="Moon phase, sunrise and sunset, the planets you can see, meteor showers and eclipses."
           />
           <StartCard
             to="/satellites"
@@ -145,22 +174,16 @@ export default function Home() {
             body="When the ISS and Tiangong cross your sky in the next three days, and which passes you can see."
           />
           <StartCard
-            to="/asteroids"
-            icon={<Orbit className="h-5 w-5" aria-hidden="true" />}
-            title="Asteroids passing Earth"
-            body="Every close approach NASA expects in the next 60 days, with distances compared to the Moon."
+            to="/volcanoes"
+            icon={<Mountain className="h-5 w-5" aria-hidden="true" />}
+            title="Volcano alert levels"
+            body="Which US volcanoes are above normal right now, and what the observatories last said."
           />
           <StartCard
-            to="/space-weather"
-            icon={<Sun className="h-5 w-5" aria-hidden="true" />}
-            title="Space weather now"
-            body="How disturbed Earth's magnetic field is, NOAA's three-day forecast and the solar wind."
-          />
-          <StartCard
-            to="/learn/magnitude"
-            icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
-            title="Understand magnitude"
-            body="Why a 7 is so much bigger than a 6, with a calculator to compare any two earthquakes."
+            to="/climate"
+            icon={<Thermometer className="h-5 w-5" aria-hidden="true" />}
+            title="Climate, measured"
+            body="Carbon dioxide since 1958, global temperature since 1850, and Arctic and Antarctic sea ice."
           />
         </div>
       </section>
@@ -170,8 +193,8 @@ export default function Home() {
           What is available today
         </h2>
         <p className="mt-1 max-w-3xl text-muted">
-          {liveCount} of {DIVISIONS.length} planned scientific divisions have working features so far. Weather, space weather,
-          wildfires, oceans and the rest are on the roadmap and appear here only when they use real data.
+          {liveCount} of {DIVISIONS.length} planned scientific divisions have working features so far. Weather, space weather, wildfires,
+          oceans and the rest are on the roadmap and appear here only when they use real data.
         </p>
         <p className="mt-3">
           <Link to="/coverage" className="font-medium">
