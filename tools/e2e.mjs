@@ -319,6 +319,11 @@ await step('home: hazards right now from one cache request and NWS', async () =>
   expect(/Tsunami advisory: SYNTHETIC 80 miles S of Testport, Alaska/.test(t), 'tsunami banner');
 });
 
+await step('your place: state drought line under the forecast', async () => {
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => /25% of New York is in drought, worst D1 \(moderate drought\)\./.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });

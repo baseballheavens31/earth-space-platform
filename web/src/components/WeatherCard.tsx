@@ -4,6 +4,7 @@ import { fetchNwsAlerts, fetchNwsForecast, type NwsAlert } from '@esi/core';
 import { usePolled } from '../hooks/usePolled';
 import { NWS_BASE } from '../lib/config';
 import type { Place } from '../lib/places';
+import { StateDrought } from './StateDrought';
 
 const SEVERITY_STYLE: Record<NwsAlert['severity'], string> = {
   Extreme: 'border-[#b3261e]',
@@ -85,6 +86,7 @@ export function WeatherCard({ place }: { place: Place }) {
           ))}
         </div>
       )}
+      {fc.data?.point.state && <StateDrought state={fc.data.point.state} />}
       <p className="mt-4 text-sm text-muted">
         From the National Weather Service{fc.data?.point.office ? ` (office ${fc.data.point.office})` : ''}. This page can lag behind
         official warnings; for warnings and safety, follow{' '}
