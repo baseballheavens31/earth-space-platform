@@ -206,3 +206,11 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Coming up in the sky** strip on the home page: the next meteor shower (with Moon), next solar eclipse, next partial or total lunar eclipse and next full Moon, each linking to its page. Loaded on demand so the astronomy code stays out of the main script, and left out of the prerendered page because it depends on the date. **Start here** cards now lead with "Everything for your place" (weather alerts, tides, rivers, aurora, sky, station pass) and include volcanoes and climate; asteroids and the magnitude explainer remain in the menus. Main script 323 kB (105 kB gzip).
 
 **Checks:** 152 tests; click-through 22 of 22 (home step now checks the strip); axe 0 violations in both themes.
+
+## Round 14 (17 December 2026, owner away): the planets
+
+**The planets now (`/planets`)**: each planet's distance from Earth, light travel time, brightness in words and magnitude (or "lost in the Sun's glare" within 12°), and constellation; then each planet's next best viewing date, soonest first: opposition for Mars to Neptune, greatest morning or evening elongation for Mercury and Venus; a one-line answer at the top; and an evergreen explainer of opposition, elongation, magnitude and light time. In the Space menu and linked from the sky page. `@esi/core/solarsystem`.
+
+Opposition is solved on geocentric ecliptic longitude (planet and Sun 180° apart as seen from Earth), as almanacs define it; the first version used a heliocentric search and was about 8 hours off, which the tests caught. Checked against the National Astronomical Observatory of Japan's 2027 almanac (times in UT+1): Jupiter opposition within 15 minutes (EarthSky: 0:21 UTC on 11 February), Mars within 11 minutes, Mercury's 15 July 2027 western elongation (20°42′); and on the page, Venus 3 January 2027 (46°57′) and Mercury 3 February (18°19′) match NAOJ, Neptune 28 September matches Royal Observatory Greenwich, Saturn 18 October matches the Heidelberg astronomical calendar. Solar system division now "partial": 13 of 20 partly live.
+
+**Checks:** 157 tests (core 122, web 25, ingest 10); click-through 23 of 23; axe 0 violations in both themes.

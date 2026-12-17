@@ -124,6 +124,13 @@ await step('meteor showers and eclipses pages: per-place sections and evergreen 
   );
 });
 
+await step('planets page: distances now and next best viewing dates', async () => {
+  await go('/planets');
+  await page.waitForFunction(() => /Next best view:/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(/Jupiter/.test(t) && /million km/.test(t) && /Opposition: up all night/.test(t) && /Neptune/.test(t), 'planets page incomplete');
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -205,7 +212,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 4 : 6), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 4 : 7), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

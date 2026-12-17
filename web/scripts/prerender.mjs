@@ -45,7 +45,7 @@ writeFileSync(
 // Structured data (schema.org JSON-LD): the site name on the home page, a breadcrumb trail on every
 // other page. Needs absolute URLs, so only written when the site URL is known. "<" is escaped so the
 // JSON can never close the script element.
-const PARENT = { '/meteor-showers': '/sky', '/eclipses': '/sky', '/learn/magnitude': '/earthquakes' };
+const PARENT = { '/meteor-showers': '/sky', '/eclipses': '/sky', '/planets': '/sky', '/learn/magnitude': '/earthquakes' };
 const titleOf = (path) => STATIC_ROUTES.find((x) => x.path === path)?.title;
 const jsonLd = (r) => {
   if (!site) return '';

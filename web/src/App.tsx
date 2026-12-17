@@ -11,6 +11,7 @@ const MagnitudeLearnPage = lazyPage(() => import('./pages/MagnitudeLearnPage'));
 const SpaceWeatherPage = lazyPage(() => import('./pages/SpaceWeatherPage'));
 const MeteorShowersPage = lazyPage(() => import('./pages/MeteorShowersPage'));
 const EclipsesPage = lazyPage(() => import('./pages/EclipsesPage'));
+const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const SkyPage = lazyPage(() => import('./pages/SkyPage'), 'Loading the sky calculator…');
 const AsteroidsPage = lazyPage(() => import('./pages/AsteroidsPage'));
 const SatellitesPage = lazyPage(() => import('./pages/SatellitesPage'), 'Loading the pass calculator…');
@@ -35,6 +36,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['sky', SkyPage],
   ['meteor-showers', MeteorShowersPage],
   ['eclipses', EclipsesPage],
+  ['planets', SolarSystemPage],
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
 ];

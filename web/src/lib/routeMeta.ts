@@ -42,6 +42,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'The next meteor shower peaks, how bright the Moon will be, and the best time to watch from your location. Plus the full yearly calendar and viewing tips.',
   },
   {
+    path: '/planets',
+    title: 'The planets now: distances and best viewing dates',
+    description:
+      'How far each planet is from Earth right now, how long its light takes to reach us, how bright it is, and the next opposition or elongation.',
+  },
+  {
     path: '/eclipses',
     title: 'Solar and lunar eclipses: the next ones, and what you will see',
     description:

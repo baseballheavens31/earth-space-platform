@@ -9,7 +9,8 @@
     "./passes": "./src/astronomy/passes.ts",
     "./jpl": "./src/providers/jpl.ts",
     "./eclipses": "./src/astronomy/eclipses.ts",
-    "./meteors": "./src/astronomy/meteors.ts"
+    "./meteors": "./src/astronomy/meteors.ts",
+    "./solarsystem": "./src/astronomy/solarsystem.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
