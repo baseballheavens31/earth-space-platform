@@ -99,11 +99,25 @@ await step('sky: choosing Tokyo updates the place and shows the Moon phase', asy
   await page.waitForFunction(() => location.search.includes('place=tokyo'), { timeout: 5000 });
   expect((await text('#place-heading')) === 'Tokyo', 'place heading did not change');
   expect(/% lit/.test(await text('#moon-heading')), 'moon heading missing');
-  await page.waitForSelector('#eclipses-heading', { timeout: 10000 });
-  const ecl = await page.evaluate(() => document.querySelector('#eclipses-heading')?.closest('section')?.textContent ?? '');
   expect(
-    /Solar eclipses you can see from Tokyo/.test(ecl) && /ISO 12312-2/.test(ecl) && /2 August 2027/.test(ecl),
-    'eclipse section incomplete',
+    /Meteor showers/.test(await text('main')) && /Eclipses/.test(await text('main')),
+    'sky page lost its links to showers and eclipses',
+  );
+});
+
+await step('meteor showers and eclipses pages: per-place sections and evergreen tables', async () => {
+  await go('/meteor-showers?place=tokyo');
+  await page.waitForFunction(() => /Next up: the/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const met = await text('main');
+  expect(/Geminids/.test(met) && /meteors an hour/.test(met) && /The yearly meteor shower calendar/.test(met), 'meteor page incomplete');
+  await go('/eclipses?place=tokyo');
+  await page.waitForFunction(() => /Solar eclipses you can see from Tokyo/.test(document.querySelector('main')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  const ecl = await text('main');
+  expect(
+    /ISO 12312-2/.test(ecl) && /2 August 2027/.test(ecl) && /All eclipses in the next five years/.test(ecl),
+    'eclipse page incomplete',
   );
 });
 
@@ -175,7 +189,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === 4, `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 4 : 6), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

@@ -7,8 +7,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { formatClock, formatDayTime, startOfLocalDay } from '../lib/places';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
-import { Eclipses } from '../components/Eclipses';
-import { MeteorShowers } from '../components/MeteorShowers';
+import { Link } from 'react-router-dom';
 
 const QUARTER_LABEL = {
   new: 'New Moon',
@@ -162,18 +161,22 @@ export default function SkyPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="meteors-heading" className="mt-16">
-            <h2 id="meteors-heading" className="text-3xl">
-              Meteor showers
+          <section aria-labelledby="more-heading" className="mt-16">
+            <h2 id="more-heading" className="text-3xl">
+              Coming up in the sky
             </h2>
-            <MeteorShowers place={place} now={now} />
-          </section>
-
-          <section aria-labelledby="eclipses-heading" className="mt-16">
-            <h2 id="eclipses-heading" className="text-3xl">
-              Eclipses
-            </h2>
-            <Eclipses place={place} now={now} />
+            <ul className="mt-4 list-none space-y-2 p-0 text-lg">
+              <li>
+                <Link to="/meteor-showers">Meteor showers</Link>: the next peaks, moonlight, and the best time to look from {place.name}.
+              </li>
+              <li>
+                <Link to="/eclipses">Eclipses</Link>: every solar and lunar eclipse in the next five years, and what each looks like from{' '}
+                {place.name}.
+              </li>
+              <li>
+                <Link to="/satellites">Space station passes</Link> over {place.name}.
+              </li>
+            </ul>
           </section>
         </>
       )}

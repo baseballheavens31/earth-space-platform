@@ -184,3 +184,13 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 **Checks:** typecheck clean; 147 tests (core 112, web 25, ingest 10); axe 0 violations in both themes; click-through 20 of 20 with no console errors.
 
 **Still needs the owner:** Vercel (import the project, or connect the Vercel connector; note its tools here read projects and deployments but do not deploy), GitHub (only the unrelated fantasysports365 repository is reachable from here, and I do not create repositories or touch that one), NASA API key and FIRMS MAP_KEY (each is a free sign-up in the owner's name), domain approval.
+
+## Round 11 (17 December 2026, owner away)
+
+**Dedicated pages for meteor showers (`/meteor-showers`) and eclipses (`/eclipses`)**, moved off the sky page (which now links to them, and to station passes). Each has a place picker, a one-line direct answer at the top ("Next up: the Ursids, peaking Tuesday, December 22 under a 98% Moon"), the per-place sections built earlier, and evergreen content that is in the prerendered HTML for search engines and link previews: the yearly shower calendar (typical peak, activity, ZHR, best hemisphere, parent body) with viewing tips, and every solar and lunar eclipse in the next five years with an explainer of eclipse types. Both are in the Space menu.
+
+**Structured data:** prerendered pages now carry schema.org JSON-LD (WebSite on the home page, BreadcrumbList elsewhere, with Sky as the parent of the two new pages and Earthquakes as the parent of the magnitude explainer), written when the site URL is known. Validated as JSON in the build output.
+
+**Live database during the pause:** all jobs succeeded (USGS 762 runs, aurora 68, events 12, stations 7, asteroids 3), no failures.
+
+**Checks:** 147 tests; axe 0 violations in both themes including the two new pages; click-through 21 of 21, no console errors.

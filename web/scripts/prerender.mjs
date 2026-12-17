@@ -42,6 +42,28 @@ writeFileSync(
   template.replace('</head>', `    ${imageTags('/', `${SITE_NAME}: a seismograph trace on chart paper`).join('\n    ')}\n  </head>`),
 );
 
+// Structured data (schema.org JSON-LD): the site name on the home page, a breadcrumb trail on every
+// other page. Needs absolute URLs, so only written when the site URL is known. "<" is escaped so the
+// JSON can never close the script element.
+const PARENT = { '/meteor-showers': '/sky', '/eclipses': '/sky', '/learn/magnitude': '/earthquakes' };
+const titleOf = (path) => STATIC_ROUTES.find((x) => x.path === path)?.title;
+const jsonLd = (r) => {
+  if (!site) return '';
+  const data =
+    r.path === '/'
+      ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/` }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { name: 'Home', path: '/' },
+            ...(PARENT[r.path] && titleOf(PARENT[r.path]) ? [{ name: titleOf(PARENT[r.path]), path: PARENT[r.path] }] : []),
+            { name: r.title, path: r.path },
+          ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
+        };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+
 for (const r of STATIC_ROUTES) {
   const body = await render(r.path);
   const title = r.path === '/' ? SITE_NAME : `${r.title} | ${SITE_NAME}`;
@@ -55,6 +77,7 @@ for (const r of STATIC_ROUTES) {
     site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
     site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
     ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
+    jsonLd(r),
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
     `<meta name="twitter:description" content="${esc(r.description)}" />`,
   ]

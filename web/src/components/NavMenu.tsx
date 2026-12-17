@@ -18,6 +18,8 @@ export const EARTH_LINKS: MenuLink[] = [
 export const SPACE_LINKS: MenuLink[] = [
   { to: '/space-weather', label: 'Space weather', hint: 'Geomagnetic storms, aurora, solar wind' },
   { to: '/sky', label: 'Sun, Moon and planets', hint: 'Moon phase, sunrise, planets tonight' },
+  { to: '/meteor-showers', label: 'Meteor showers', hint: 'Next peaks and the best time to look' },
+  { to: '/eclipses', label: 'Eclipses', hint: 'Solar and lunar, and what you will see' },
   { to: '/satellites', label: 'Space stations', hint: 'When to see the ISS and Tiangong' },
   { to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
 ];

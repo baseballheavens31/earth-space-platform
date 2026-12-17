@@ -27,12 +27,25 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/sky',
     title: 'Sun, Moon and planets',
-    description: "Today's Moon phase, sunrise, sunset and twilight for your place, the planets you can see tonight, meteor shower peaks, and the next eclipses visible from where you are.",
+    description:
+      "Today's Moon phase, sunrise, sunset and twilight for your place, and the planets you can see tonight, calculated for your location.",
   },
   {
     path: '/place',
     title: 'Your place, now',
     description: "Aurora chances, tonight's sky, the next visible space station pass, and earthquakes and natural events near any place.",
+  },
+  {
+    path: '/meteor-showers',
+    title: 'Meteor showers: when and where to look',
+    description:
+      'The next meteor shower peaks, how bright the Moon will be, and the best time to watch from your location. Plus the full yearly calendar and viewing tips.',
+  },
+  {
+    path: '/eclipses',
+    title: 'Solar and lunar eclipses: the next ones, and what you will see',
+    description:
+      'Every solar and lunar eclipse in the next five years, and what each looks like from your location: coverage, totality, times and whether the Moon is up.',
   },
   {
     path: '/volcanoes',
