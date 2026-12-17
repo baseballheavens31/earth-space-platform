@@ -84,3 +84,23 @@ export async function fetchAirNow(lat: number, lon: number, signal?: AbortSignal
   const body = (await res.json().catch(() => null)) as { configured?: boolean } | null;
   return body && body.configured === false ? null : body;
 }
+
+/** Several cached datasets in one request; datasets not loaded yet are simply missing from the map. */
+export async function fetchCachedMany(datasetIds: string[], signal?: AbortSignal): Promise<Map<string, CachedDataset>> {
+  const list = datasetIds.map((d) => `"${d.replace(/"/g, '')}"`).join(',');
+  const url = `${SUPABASE_URL}/rest/v1/provider_cache?dataset_id=in.(${encodeURIComponent(list)})&select=dataset_id,source_url,fetched_at,body`;
+  let res: Response;
+  try {
+    res = await fetch(url, { signal, headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: 'application/json' } });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
+  const rows = (await res.json().catch(() => null)) as
+    { dataset_id: string; source_url: string; fetched_at: string; body: unknown }[] | null;
+  const out = new Map<string, CachedDataset>();
+  for (const r of Array.isArray(rows) ? rows : [])
+    out.set(r.dataset_id, { datasetId: r.dataset_id, sourceUrl: r.source_url, fetchedAt: r.fetched_at, body: r.body });
+  return out;
+}

@@ -985,8 +985,19 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname === '/rest/v1/provider_cache') {
-    const id = (url.searchParams.get('dataset_id') ?? '').replace(/^eq\./, '');
-    return send(res, 200, CACHE[id] ? [CACHE[id]] : []);
+    const q = url.searchParams.get('dataset_id') ?? '';
+    // Supports eq.<id> and in.("a","b") like PostgREST.
+    const ids = q.startsWith('in.(')
+      ? q
+          .slice(4, -1)
+          .split(',')
+          .map((x) => x.replace(/"/g, ''))
+      : [q.replace(/^eq\./, '')];
+    return send(
+      res,
+      200,
+      ids.filter((id) => CACHE[id]).map((id) => CACHE[id]),
+    );
   }
   if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
   if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);

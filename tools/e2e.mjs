@@ -305,6 +305,20 @@ await step('air quality: AirNow reading, alert in force, smoke map; nothing show
   expect(!/Air quality near/.test(t2) && !/could not be loaded/.test(t2), 'not-configured shows nothing');
 });
 
+await step('home: hazards right now from one cache request and NWS', async () => {
+  await go('/');
+  await page.waitForFunction(
+    () => /Hazards right now/.test(document.body.textContent ?? '') && /3 gauges in major flood/.test(document.body.textContent ?? ''),
+    { timeout: 15000 },
+  );
+  const t = await text('main');
+  expect(
+    /1 tornado warning/.test(t) && /Hurricane Synthetica, category 3/.test(t) && /29% of the US in drought/.test(t),
+    'hazard tiles: ' + t.slice(t.indexOf('Hazards right now'), t.indexOf('Hazards right now') + 400),
+  );
+  expect(/Tsunami advisory: SYNTHETIC 80 miles S of Testport, Alaska/.test(t), 'tsunami banner');
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });

@@ -17,6 +17,7 @@ import { sortEvents } from '../lib/feeds';
 
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const ComingUp = lazy(() => import('../components/ComingUp'));
+const EarthNow = lazy(() => import('../components/EarthNow'));
 
 export default function Home() {
   usePageTitle(null);
@@ -127,6 +128,22 @@ export default function Home() {
       </section>
 
       <SpaceWeatherTeaser />
+
+      <section aria-labelledby="hazards-heading" className="mt-14">
+        <h2 id="hazards-heading" className="text-2xl sm:text-3xl">
+          Hazards right now
+        </h2>
+        {mounted ? (
+          <Suspense fallback={<LoadingBlock className="mt-4" label="Checking hazards…" />}>
+            <EarthNow nowMs={nowMs} />
+          </Suspense>
+        ) : (
+          <p className="mt-4 text-muted">
+            Tornado warnings, hurricanes, river floods and drought across the US, from <Link to="/severe-storms">severe storms</Link>,{' '}
+            <Link to="/hurricanes">hurricanes</Link>, <Link to="/floods">river floods</Link> and <Link to="/drought">drought</Link>.
+          </p>
+        )}
+      </section>
 
       <section aria-labelledby="coming-heading" className="mt-14">
         <h2 id="coming-heading" className="text-2xl sm:text-3xl">
