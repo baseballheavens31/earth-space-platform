@@ -194,6 +194,29 @@ await step('severe storms: alerts in force, tornado warning listed, reports swit
   await page.waitForFunction(() => /0 tornado reports/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
 });
 
+await step('hurricanes: active storms with category, warnings and advisory link', async () => {
+  await go('/hurricanes');
+  await page.waitForFunction(() => /Hurricane Synthetica, category 3/.test(document.querySelector('main')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  const t = await text('main');
+  expect(
+    /120 mph \(105 kt\)/.test(t) && /Storm surge and wind watches or warnings are in effect/.test(t) && /Tropical storm Mockito/.test(t),
+    'hurricanes: ' + t.slice(0, 300),
+  );
+  expect(/Public advisory 14/.test(t), 'advisory number');
+});
+
+await step('oceans: nearest buoys to New York and biggest waves', async () => {
+  await go('/oceans?place=new-york');
+  await page.waitForFunction(() => /Station 44065/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(/Waves 5\.9 ft \(1\.8 m\), moderate, every 7 s/.test(t), 'wave line: ' + t.slice(0, 400));
+  expect(/Wind 20 mph \(17 kt\) from the north-west, gusts 27 mph/.test(t), 'wind line');
+  const big = t.split('Biggest waves')[1] ?? '';
+  expect(big.indexOf('46059') >= 0 && big.indexOf('46059') < big.indexOf('44025'), 'biggest first');
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -304,7 +327,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 9 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 11 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

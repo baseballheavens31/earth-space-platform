@@ -54,8 +54,11 @@ export const DIVISIONS: Division[] = [
     name: 'Oceans and marine science',
     summary: 'Sea surface temperature, currents, waves, tides, coral bleaching and ocean chemistry.',
     status: 'partial',
-    liveFeatures: ['High and low tides at the nearest NOAA station (US coasts), on Your place'],
-    href: '/place',
+    liveFeatures: [
+      'Waves, wind and water temperature at the nearest buoys (NDBC)',
+      'High and low tides at the nearest NOAA station (US coasts), on Your place',
+    ],
+    href: '/oceans',
     targetPhase: 4,
     keywords: ['sea surface temperature', 'current', 'tide', 'wave', 'coral', 'acidification', 'algal bloom'],
   },
@@ -205,6 +208,7 @@ export const DIVISIONS: Division[] = [
     summary: 'Cross-hazard events, exposure, disaster history and recovery.',
     status: 'partial',
     liveFeatures: [
+      'Hurricanes and tropical storms being tracked (NHC)',
       'Tornado and severe thunderstorm watches and warnings, and today’s storm reports (SPC)',
       'Open wildfires, volcanoes, storms and ice events worldwide (NASA EONET)',
       'Earthquakes and events near any place',

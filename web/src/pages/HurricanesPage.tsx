@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { inHurricaneSeason, parseStorms, type TropicalCyclone } from '@esi/core';
+import { compassPoint } from '@esi/core/sky';
+import { DataFreshness } from '../components/DataFreshness';
+import { PageHeader } from '../components/PageHeader';
+import { ErrorState, LoadingBlock } from '../components/States';
+import { useNow } from '../hooks/useNow';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { usePolled } from '../hooks/usePolled';
+import { fetchCached } from '../lib/cache';
+
+const mph = (kt: number) => Math.round((kt * 1.15078) / 5) * 5;
+const pos = (lat: number, lon: number) =>
+  `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
+const fmt = (iso: string) =>
+  new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(
+    new Date(iso),
+  );
+
+function Ext({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
+      {children} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
+  );
+}
+
+function StormItem({ s }: { s: TropicalCyclone }) {
+  const title = s.category ? `Hurricane ${s.name}, category ${s.category}` : `${s.kind} ${s.name}`;
+  return (
+    <li className={`border-l-4 bg-surface px-5 py-4 ${s.category && s.category >= 3 ? 'border-[#b3261e]' : 'border-trace-soft'}`}>
+      <h3 className="font-display text-2xl">{title}</h3>
+      <p className="mt-1">
+        {s.windKt !== null && (
+          <>
+            Peak winds {mph(s.windKt)} mph ({s.windKt} kt)
+            {s.pressureMb !== null ? `, pressure ${s.pressureMb} mb` : ''}.{' '}
+          </>
+        )}
+        {s.movementMph !== null && s.movementDir !== null
+          ? s.movementMph === 0
+            ? 'Nearly stationary. '
+            : `Moving ${compassPoint(s.movementDir)} at ${s.movementMph} mph. `
+          : ''}
+        Centre near {pos(s.lat, s.lon)} ({s.basin}).
+      </p>
+      {(s.hasWatchesWarnings || s.hasSurgeWarnings) && (
+        <p className="mt-2 font-medium">
+          {s.hasSurgeWarnings ? 'Storm surge and wind watches or warnings are in effect.' : 'Wind watches or warnings are in effect.'} Check
+          the advisory for the areas.
+        </p>
+      )}
+      <p className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm [&>a]:py-1">
+        {s.advisoryUrl && <Ext href={s.advisoryUrl}>Public advisory{s.advisoryNumber ? ` ${s.advisoryNumber}` : ''}</Ext>}
+        {s.graphicsUrl && <Ext href={s.graphicsUrl}>Forecast cone and maps</Ext>}
+      </p>
+      {s.lastUpdate && <p className="mt-1 text-sm text-muted">Issued {fmt(s.lastUpdate)}.</p>}
+    </li>
+  );
+}
+
+const SCALE: [string, string, string][] = [
+  ['1', '74–95 mph', 'Very dangerous winds: damage to roofs, siding and gutters; large branches snap; power out for days.'],
+  [
+    '2',
+    '96–110 mph',
+    'Extremely dangerous: major roof damage, many shallow-rooted trees uprooted, near-total power loss for days to weeks.',
+  ],
+  ['3', '111–129 mph', 'Devastating: major damage to well-built homes; electricity and water unavailable for days to weeks.'],
+  ['4', '130–156 mph', 'Catastrophic: severe damage including loss of most of the roof; areas uninhabitable for weeks or months.'],
+  ['5', '157 mph or more', 'Catastrophic: a high share of homes destroyed; areas uninhabitable for weeks or months.'],
+];
+
+export default function HurricanesPage() {
+  usePageTitle('Hurricanes and tropical storms now');
+  const nowMs = useNow(60_000);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const q = usePolled(
+    useCallback(async (signal: AbortSignal) => {
+      const c = await fetchCached('nhc-active-storms', signal);
+      return { fetchedAt: c.fetchedAt, storms: parseStorms(c.body) };
+    }, []),
+    15 * 60_000,
+    'the storm list',
+  );
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const atlantic = inHurricaneSeason(now, 'Atlantic');
+  const pacific = inHurricaneSeason(now, 'Eastern Pacific');
+
+  return (
+    <div>
+      <PageHeader
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes' }]}
+        title="Hurricanes and tropical storms"
+        lede="Every storm the US National Hurricane Center is tracking in the Atlantic and the eastern and central Pacific, with strength, movement and the official advisory."
+      />
+      <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">
+        If you are told to evacuate, go. This page repeats the National Hurricane Center's summary and can lag behind it; follow the
+        advisory, your local National Weather Service office and local officials.
+      </p>
+
+      {q.loading && <LoadingBlock className="mt-8" label="Loading active storms…" />}
+      {!q.data && q.error && !q.loading && (
+        <div className="mt-8">
+          <ErrorState title="The storm list is unavailable" message={q.error.message} onRetry={q.refresh} />
+        </div>
+      )}
+      {q.data && mounted && (
+        <section aria-labelledby="now-heading" className="mt-10">
+          <h2 id="now-heading" className="text-3xl">
+            Being tracked now
+          </h2>
+          <div className="mt-3">
+            <DataFreshness
+              fetchedAt={q.data.fetchedAt}
+              generatedAt={null}
+              sourceName="NOAA National Hurricane Center (copied every 30 minutes)"
+              refreshing={q.refreshing}
+              onRefresh={q.refresh}
+            />
+          </div>
+          {q.data.storms.length === 0 ? (
+            <p className="mt-4 max-w-3xl font-display text-2xl leading-snug sm:text-3xl" style={{ fontWeight: 420 }}>
+              No tropical storms or hurricanes are active in the Atlantic or eastern and central Pacific.
+              {!atlantic &&
+                !pacific &&
+                ' It is outside hurricane season: the Atlantic season runs 1 June to 30 November, the eastern Pacific from 15 May.'}
+            </p>
+          ) : (
+            <ul className="mt-5 list-none space-y-4 p-0">
+              {q.data.storms.map((s) => (
+                <StormItem key={s.id || s.name} s={s} />
+              ))}
+            </ul>
+          )}
+          <p className="mt-4 text-sm text-muted">
+            Typhoons and cyclones in the western Pacific, Indian Ocean and southern hemisphere are tracked by other agencies, such as the{' '}
+            <Ext href="https://www.metoc.navy.mil/jtwc/jtwc.html">Joint Typhoon Warning Center</Ext>.
+          </p>
+        </section>
+      )}
+
+      <section aria-labelledby="scale-heading" className="mt-16">
+        <h2 id="scale-heading" className="text-3xl">
+          The hurricane categories
+        </h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          The Saffir-Simpson scale rates hurricanes by their strongest sustained wind. It does not include storm surge or rain, which cause
+          most hurricane deaths, so a category 1 storm can still be deadly.
+        </p>
+        <table className="mt-4 w-full max-w-3xl text-left">
+          <caption className="sr-only">Saffir-Simpson hurricane wind scale</caption>
+          <thead className="text-sm text-muted">
+            <tr>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Category
+              </th>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Sustained wind
+              </th>
+              <th scope="col" className="py-2 font-medium">
+                Typical damage
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {SCALE.map(([c, w, d]) => (
+              <tr key={c} className="border-t border-border align-top">
+                <th scope="row" className="py-2 pr-4 font-display text-xl">
+                  {c}
+                </th>
+                <td className="py-2 pr-4 tabular-nums">{w}</td>
+                <td className="py-2 text-muted">{d}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 max-w-3xl text-sm text-muted">
+          Below hurricane strength: a tropical storm has winds of 39–73 mph and gets a name; a tropical depression has winds under 39 mph.
+        </p>
+      </section>
+    </div>
+  );
+}

@@ -66,6 +66,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Tornado and severe thunderstorm watches and warnings in force across the US now, and today’s tornado, damaging wind and hail reports on a map.',
   },
   {
+    path: '/hurricanes',
+    title: 'Hurricanes and tropical storms now',
+    description:
+      'Every hurricane and tropical storm the National Hurricane Center is tracking, with category, winds, movement and the official advisory.',
+  },
+  {
+    path: '/oceans',
+    title: 'Ocean conditions: waves, wind and water temperature',
+    description:
+      'Wave height, wind and water temperature from buoys nearest to you, updated every 30 minutes, and the biggest waves reported right now.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

@@ -21,3 +21,4 @@ export * from './providers/launches';
 export * from './providers/gibs';
 export * from './providers/gbif';
 export * from './providers/spc';
+export * from './providers/oceans';
