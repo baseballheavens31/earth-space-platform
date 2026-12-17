@@ -65,6 +65,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
   },
   {
+    path: '/magnetic-field',
+    title: 'Magnetic declination: where your compass points',
+    description:
+      'How far your compass points from true north where you are, how fast it is changing, and the field strength, from the World Magnetic Model 2025.',
+  },
+  {
     path: '/earth-from-space',
     title: 'Earth from space: yesterday’s satellite view of your place',
     description:

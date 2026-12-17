@@ -142,6 +142,13 @@ await step('earth from space: map loads imagery tiles and the day buttons switch
   expect((await buttons[2].evaluate((b) => b.getAttribute('aria-pressed'))) === 'true', 'day button not pressed');
 });
 
+await step('magnetic field: declination for the place and the world table', async () => {
+  await go('/magnetic-field?place=new-york');
+  const h = await text('#here-heading');
+  expect(/In New York, a compass points 1\d\.\d° west of true north/.test(h), 'declination heading: ' + h);
+  expect(/Sydney/.test(await text('main')) && /add|subtract/.test(await text('main')), 'world table or bearing advice missing');
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -252,7 +259,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 5 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 6 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

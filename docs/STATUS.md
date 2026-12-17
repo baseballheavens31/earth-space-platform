@@ -240,3 +240,13 @@ Both sources send CORS `*`; terms checked: WFIGS is federal interagency public d
 **Found and fixed while wiring this:** the "test mode" check (which shows the banner when any data source points at the test server) never included the tide, weather and river overrides added in rounds 7, 10 and 12: those edits had silently not applied. It now includes them and the new imagery override. No effect on production, where none of these overrides are set.
 
 **Checks:** 164 tests; click-through 26 of 26 (new step: imagery map loads tiles, day buttons switch the day); axe 0 violations in both themes. The test server now serves a labelled synthetic tile for imagery.
+
+## Round 17 (17 December 2026): Earth's magnetic field
+
+**Where your compass points (`/magnetic-field`)**: magnetic declination for the chosen place (with a compass diagram, its yearly drift, whether to add or subtract it to turn a compass bearing into a true one), dip and field strength; a prerendered table of declination, dip and strength for all 19 preset cities; and an explainer of the core dynamo, pole drift, how seismic waves map the interior, and the field as a shield (linking to earthquakes and space weather). In the Earth menu. Earth's interior and magnetic field division now "partial": 17 of 20 partly live.
+
+Computed in the browser with our own spherical-harmonic implementation of the **World Magnetic Model 2025** (NOAA NCEI and the British Geological Survey; public domain; valid November 2024 to November 2029; `@esi/core/geomag`). Coefficients taken as data from the `geomagnetism` 0.2.0 package (Apache-2.0); first coefficient g(1,0) = −29351.8 nT as in WMM2025. Checked against all 40 official WMM2025 test values (2025.0 and 2027.5, at 0 to 100 km): X, Y, Z, H and F within 1 nT; declination and inclination within 0.01°. No key, no network.
+
+Two statements in my own first draft of the page were wrong and were corrected before commit: the field strength comparison (now "roughly a hundredth as strong as a fridge magnet") and the inner core's size (now "about two-thirds the size of the Moon").
+
+**Checks:** 166 tests; click-through 27 of 27; axe 0 violations in both themes.

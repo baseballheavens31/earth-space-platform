@@ -12,6 +12,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
   { to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
   { to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
+  { to: '/magnetic-field', label: 'Magnetic field', hint: 'Where your compass really points' },
   { to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
   { to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
 ];
