@@ -149,6 +149,19 @@ await step('magnetic field: declination for the place and the world table', asyn
   expect(/Sydney/.test(await text('main')) && /add|subtract/.test(await text('main')), 'world table or bearing advice missing');
 });
 
+await step('light page: four light windows, rainbow times and the shadow line', async () => {
+  await go('/light?place=new-york');
+  await page.waitForSelector('#now-heading', { timeout: 10000 });
+  const t = await text('main');
+  expect(
+    /Morning blue hour/.test(t) &&
+      /Evening golden hour/.test(t) &&
+      /When a rainbow is possible/.test(t) &&
+      /(shadow|below the horizon)/.test(await text('#now-heading')),
+    'light page incomplete',
+  );
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -259,7 +272,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 6 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 7 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

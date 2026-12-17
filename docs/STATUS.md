@@ -250,3 +250,13 @@ Computed in the browser with our own spherical-harmonic implementation of the **
 Two statements in my own first draft of the page were wrong and were corrected before commit: the field strength comparison (now "roughly a hundredth as strong as a fridge magnet") and the inner core's size (now "about two-thirds the size of the Moon").
 
 **Checks:** 166 tests; click-through 27 of 27; axe 0 violations in both themes.
+
+## Round 18 (17 December 2026): light and rainbows
+
+**Golden hour, blue hour and rainbows (`/light`)**: for the chosen place, the Sun's height now with the length of a 1.8 m person's shadow; today's morning and evening blue hour and golden hour; when a rainbow can form (Sun above the horizon and below 42°: all day in a New York winter, morning and late afternoon only in a London summer); and short explainers of halos, sun dogs, the green flash and crepuscular rays. Uses the Sun's geometric altitude (as twilight is defined); golden hour = +6° to −4°, blue hour = −4° to −6°, stated on the page as photographers' conventions. `@esi/core/light`, 4 tests (window edges checked against the computed Sun altitude; New York winter, London midsummer, Tromsø polar night; shadow geometry). In the Earth menu. Phenomena division now "partial": 18 of 20 partly live.
+
+First-draft wording corrected before commit: a 22° halo "can be a sign that rain or snow is on its way" (it rides ahead of warm fronts), rather than "often comes a day before rain".
+
+**Checks:** 170 tests; click-through 28 of 28; axe 0 violations in both themes.
+
+**Remaining divisions:** air quality (needs a free AirNow or OpenAQ key from the owner) and biodiversity (GBIF and iNaturalist are keyless, but record licences vary and some forbid commercial use: needs the owner's decision).

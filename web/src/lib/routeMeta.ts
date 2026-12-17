@@ -65,6 +65,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
   },
   {
+    path: '/light',
+    title: 'Golden hour, blue hour and rainbows today',
+    description:
+      'Today’s golden hour and blue hour for your location, when a rainbow can form, how long your shadow is now, and halos, sun dogs and the green flash.',
+  },
+  {
     path: '/magnetic-field',
     title: 'Magnetic declination: where your compass points',
     description:

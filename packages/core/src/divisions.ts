@@ -246,8 +246,11 @@ export const DIVISIONS: Division[] = [
     number: 19,
     name: 'Scientific phenomena and natural wonders',
     summary: 'Bioluminescence, ball lightning, rogue waves, mirages and other rare phenomena.',
-    status: 'planned',
-    liveFeatures: [],
+    status: 'partial',
+    liveFeatures: [
+      'Golden hour, blue hour, rainbow times and shadow length for any place, with halos, sun dogs and the green flash explained',
+    ],
+    href: '/light',
     targetPhase: 5,
     keywords: ['bioluminescence', 'ball lightning', 'rogue wave', 'moonbow', 'mirage', 'fata morgana'],
   },

@@ -12,7 +12,8 @@
     "./meteors": "./src/astronomy/meteors.ts",
     "./solarsystem": "./src/astronomy/solarsystem.ts",
     "./endpoints": "./src/endpoints.ts",
-    "./geomag": "./src/geomag/wmm.ts"
+    "./geomag": "./src/geomag/wmm.ts",
+    "./light": "./src/astronomy/light.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
