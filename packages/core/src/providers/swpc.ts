@@ -12,7 +12,8 @@ import { ProviderError, type RejectedRecord } from '../types';
 import type { FetchOptions } from './usgs';
 
 export const SWPC_PROVIDER_ID = 'noaa-swpc';
-export const SWPC_DEFAULT_BASE = 'https://services.swpc.noaa.gov';
+import { SWPC_DEFAULT_BASE } from '../endpoints';
+export { SWPC_DEFAULT_BASE };
 export const SWPC_DIVISION_SLUG = 'space-weather';
 
 export const swpcUrls = (base: string = SWPC_DEFAULT_BASE) => ({

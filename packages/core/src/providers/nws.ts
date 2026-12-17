@@ -5,7 +5,8 @@
  */
 import { ProviderError } from '../types';
 
-export const NWS_DEFAULT_BASE = 'https://api.weather.gov';
+import { NWS_DEFAULT_BASE } from '../endpoints';
+export { NWS_DEFAULT_BASE };
 
 export interface NwsPoint {
   forecastUrl: string;

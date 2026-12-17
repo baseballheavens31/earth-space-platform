@@ -6,9 +6,8 @@
 import * as z from 'zod/mini';
 import { ProviderError, type RejectedRecord } from '../types';
 
-export const CO2_URL = 'https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv';
-export const NCEI_GLOBAL_ANNUAL_URL =
-  'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/12/1850-2026/data.json';
+import { CO2_URL, NCEI_GLOBAL_ANNUAL_URL, nceiGlobalAnnualUrl } from '../endpoints';
+export { CO2_URL, NCEI_GLOBAL_ANNUAL_URL };
 
 export interface Co2Month {
   year: number;
@@ -108,7 +107,15 @@ export async function fetchCo2(signal?: AbortSignal, url = CO2_URL) {
 }
 
 export async function fetchGlobalTemperature(signal?: AbortSignal, url = NCEI_GLOBAL_ANNUAL_URL) {
-  const text = await getText(url, signal);
+  let text: string;
+  try {
+    text = await getText(url, signal);
+  } catch (err) {
+    // Early on 1 January (UTC) a visitor's clock can be ahead of NCEI's: retry with the previous year.
+    const m = /1850-(\d{4})\/data\.json$/.exec(url);
+    if (!(err instanceof ProviderError && err.status === 404 && m)) throw err;
+    text = await getText(nceiGlobalAnnualUrl(Number(m[1]) - 1), signal);
+  }
   let json: unknown;
   try {
     json = JSON.parse(text);

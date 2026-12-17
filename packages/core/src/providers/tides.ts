@@ -5,7 +5,8 @@
  */
 import { ProviderError } from '../types';
 
-export const COOPS_DEFAULT_BASE = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter';
+import { COOPS_DEFAULT_BASE } from '../endpoints';
+export { COOPS_DEFAULT_BASE };
 export const COOPS_APPLICATION = 'earth-space-intelligence';
 
 export interface TideStation {

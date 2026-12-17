@@ -214,3 +214,9 @@ The Polar division is now "partial" (sea ice), and Coverage lists the volcano pa
 Opposition is solved on geocentric ecliptic longitude (planet and Sun 180° apart as seen from Earth), as almanacs define it; the first version used a heliocentric search and was about 8 hours off, which the tests caught. Checked against the National Astronomical Observatory of Japan's 2027 almanac (times in UT+1): Jupiter opposition within 15 minutes (EarthSky: 0:21 UTC on 11 February), Mars within 11 minutes, Mercury's 15 July 2027 western elongation (20°42′); and on the page, Venus 3 January 2027 (46°57′) and Mercury 3 February (18°19′) match NAOJ, Neptune 28 September matches Royal Observatory Greenwich, Saturn 18 October matches the Heidelberg astronomical calendar. Solar system division now "partial": 13 of 20 partly live.
 
 **Checks:** 157 tests (core 122, web 25, ingest 10); click-through 23 of 23; axe 0 violations in both themes.
+
+**Housekeeping in the same round:**
+- Default data-source addresses moved into `@esi/core/endpoints`, so the settings module no longer drags five parsers into the first download: main script back to 323 kB (105 kB gzip) from 338 kB.
+- The NOAA temperature address no longer has 2026 hard-coded as its end year (the chart would have stopped gaining years). It now asks for the current year and, because NCEI answers 404 for a year that has not started (checked live), retries the previous year once. Tested with a stubbed network.
+- Basemap comment in `config.ts` updated to reflect the checked OpenFreeMap terms.
+Checks after these changes: 158 tests; click-through 23 of 23; axe 0 violations in both themes.

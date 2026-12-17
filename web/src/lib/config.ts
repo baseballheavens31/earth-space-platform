@@ -7,14 +7,14 @@ import {
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
   USGS_DEFAULT_BASE,
-} from '@esi/core';
+} from '@esi/core/endpoints';
 
 /** Real USGS by default. The mock server is only ever used by pointing this at it for local verification. */
 export const USGS_BASE: string = import.meta.env.VITE_USGS_BASE ?? USGS_DEFAULT_BASE;
 
 /**
- * Development-grade basemap. OpenFreeMap is free and keyless, with no uptime
- * guarantee. Production needs a provider with an SLA (docs/04, docs/07).
+ * Basemap: OpenFreeMap (free, no key, commercial use allowed; terms checked 16 Dec 2026). It has no
+ * uptime guarantee; set VITE_BASEMAP_STYLE to use a paid provider instead.
  */
 export const BASEMAP_STYLE: string = import.meta.env.VITE_BASEMAP_STYLE ?? 'https://tiles.openfreemap.org/styles/liberty';
 

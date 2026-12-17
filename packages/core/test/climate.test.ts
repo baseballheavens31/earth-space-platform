@@ -42,3 +42,29 @@ describe('NOAA NCEI global temperature (recorded live response, trimmed)', () =>
     expect(() => parseNceiAnnual({ description: { title: 't', units: 'Degrees Fahrenheit', base_period: 'x' }, data: {} })).toThrow();
   });
 });
+
+describe('global temperature end year', () => {
+  it('falls back one year when NCEI has not opened the current year yet', async () => {
+    const { fetchGlobalTemperature } = await import('../src/providers/climate');
+    const { nceiGlobalAnnualUrl } = await import('../src/endpoints');
+    const seen: string[] = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async (u: string) => {
+      seen.push(u);
+      if (u.includes('1850-2031')) return new Response('not found', { status: 404 });
+      return new Response(
+        JSON.stringify({
+          description: { title: 't', units: 'Degrees Celsius', base_period: '1901-2000' },
+          data: { '2029': { anomaly: 1.3 } },
+        }),
+      );
+    }) as typeof fetch;
+    try {
+      const r = await fetchGlobalTemperature(undefined, nceiGlobalAnnualUrl(2031));
+      expect(r.years).toEqual([{ year: 2029, anomalyC: 1.3 }]);
+      expect(seen.map((s) => s.match(/1850-(\d+)/)![1])).toEqual(['2031', '2030']);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+});

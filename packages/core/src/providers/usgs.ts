@@ -31,7 +31,8 @@ import type {
 import { ProviderError } from '../types';
 
 export const USGS_PROVIDER_ID = 'usgs-earthquakes';
-export const USGS_DEFAULT_BASE = 'https://earthquake.usgs.gov';
+import { USGS_DEFAULT_BASE } from '../endpoints';
+export { USGS_DEFAULT_BASE };
 export const USGS_DIVISION_SLUG = 'earthquakes-geology';
 
 export type UsgsMagFeed = 'significant' | '4.5' | '2.5' | '1.0' | 'all';

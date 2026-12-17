@@ -5,7 +5,8 @@
  */
 import { ProviderError } from '../types';
 
-export const NWPS_DEFAULT_BASE = 'https://api.water.noaa.gov/nwps/v1';
+import { NWPS_DEFAULT_BASE } from '../endpoints';
+export { NWPS_DEFAULT_BASE };
 
 export type FloodCategory = 'major' | 'moderate' | 'minor' | 'action' | 'no_flooding' | 'not_defined' | 'unknown';
 const LEVELS: FloodCategory[] = ['major', 'moderate', 'minor', 'action'];

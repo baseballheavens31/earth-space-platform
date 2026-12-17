@@ -8,7 +8,8 @@
  */
 import { ProviderError } from '../types';
 
-export const HANS_DEFAULT_BASE = 'https://volcanoes.usgs.gov/hans-public/api';
+import { HANS_DEFAULT_BASE } from '../endpoints';
+export { HANS_DEFAULT_BASE };
 export const hansUrls = (base = HANS_DEFAULT_BASE) => ({
   monitored: `${base}/volcano/getMonitoredVolcanoes`,
   notices: `${base}/notice/getNewestOrRecent`,
