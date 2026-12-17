@@ -205,6 +205,70 @@ export const GLOSSARY: GlossaryEntry[] = [
     href: '/space-weather',
     topic: 'space-weather',
   },
+  {
+    slug: 'watch-warning',
+    term: 'Watch, warning and advisory',
+    quick: 'A watch means a hazard is possible soon, so be ready; a warning means it is happening or about to, so act now.',
+    detail:
+      'The National Weather Service uses the same pattern for tornadoes, severe thunderstorms, floods, hurricanes and tsunamis. An advisory is a step below a warning: the hazard is less serious but still a nuisance or danger, such as dense smoke or minor flooding.',
+    related: [],
+    href: '/severe-storms',
+  },
+  {
+    slug: 'saffir-simpson',
+    term: 'Hurricane category (Saffir-Simpson scale)',
+    quick: 'Hurricanes are rated 1 to 5 by their strongest sustained wind, from 74 mph (category 1) to 157 mph or more (category 5).',
+    detail:
+      'Category 3 and above are called major hurricanes. The scale leaves out storm surge and rain, which cause most hurricane deaths, so a category 1 storm can still be deadly.',
+    related: [],
+    href: '/hurricanes',
+  },
+  {
+    slug: 'flood-stage',
+    term: 'Flood stage',
+    quick: 'The water level at a river gauge where flooding begins to cause trouble; each gauge has its own.',
+    detail:
+      'Forecasters set minor, moderate and major flood levels for each gauge from what floods at those heights, plus a lower action stage where people start preparing. Levels are in feet of gauge height, not water depth.',
+    related: [],
+    href: '/floods',
+  },
+  {
+    slug: 'aqi',
+    term: 'Air Quality Index (AQI)',
+    quick: 'A 0 to 500 scale for how polluted the air is: 0 to 50 is good, above 100 is unhealthy for some people, above 150 for everyone.',
+    detail:
+      "Each pollutant (fine particles, ozone and others) has its own index, and the highest sets the day's number. Smoke from wildfires mostly shows up as fine particles (PM2.5).",
+    related: [],
+    href: '/air-quality',
+  },
+  {
+    slug: 'drought-categories',
+    term: 'Drought levels (D0 to D4)',
+    quick:
+      'The U.S. Drought Monitor rates dryness from D0, abnormally dry, through D1 moderate, D2 severe and D3 extreme to D4 exceptional drought.',
+    detail:
+      'Experts redraw the map each week from rainfall, soil moisture, streamflow and reports from the ground. "In drought" usually means D1 or worse.',
+    related: [],
+    href: '/drought',
+  },
+  {
+    slug: 'significant-wave-height',
+    term: 'Wave height (significant)',
+    quick: 'The average height of the highest third of waves, which is close to what an observer would judge by eye.',
+    detail:
+      'Buoys measure it over about 20 minutes. The single highest wave in that time can be nearly twice as high. The wave period, the seconds between crests, tells long-travelled swell from local wind chop.',
+    related: [],
+    href: '/oceans',
+  },
+  {
+    slug: 'tsunami',
+    term: 'Tsunami',
+    quick: 'A series of ocean waves, usually set off by an undersea earthquake, that can flood coasts far inland.',
+    detail:
+      'The first wave is often not the largest, and danger can last for hours. Strong shaking at the coast, or the sea pulling back unusually far, is a natural warning to move to high ground at once.',
+    related: [],
+    href: '/tsunamis',
+  },
 ];
 
 export function getGlossaryEntry(slug: string): GlossaryEntry | undefined {
