@@ -18,3 +18,4 @@ export * from './providers/nws';
 export * from './providers/rivers';
 export * from './providers/wildfires';
 export * from './providers/launches';
+export * from './providers/gibs';

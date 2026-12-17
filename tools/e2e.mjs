@@ -131,6 +131,17 @@ await step('planets page: distances now and next best viewing dates', async () =
   expect(/Jupiter/.test(t) && /million km/.test(t) && /Opposition: up all night/.test(t) && /Neptune/.test(t), 'planets page incomplete');
 });
 
+await step('earth from space: map loads imagery tiles and the day buttons switch day', async () => {
+  await go('/earth-from-space?place=tokyo');
+  await page.waitForSelector('[aria-label^="Satellite image around Tokyo"] canvas', { timeout: 15000 });
+  const before = await text('#view-heading');
+  const buttons = await page.$$('button[aria-pressed]');
+  expect(buttons.length === 7, `day buttons: ${buttons.length}`);
+  await buttons[2].click();
+  await page.waitForFunction((b) => document.querySelector('#view-heading')?.textContent !== b, { timeout: 5000 }, before);
+  expect((await buttons[2].evaluate((b) => b.getAttribute('aria-pressed'))) === 'true', 'day button not pressed');
+});
+
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
@@ -241,7 +252,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 4 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 5 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

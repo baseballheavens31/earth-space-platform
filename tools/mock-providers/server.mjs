@@ -14,6 +14,7 @@
  *
  * Usage: node tools/mock-providers/server.mjs [port]
  */
+import { readFileSync } from 'node:fs';
 import http from 'node:http';
 
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4010);
@@ -90,11 +91,34 @@ function makeFeature(i) {
 
 const ALL = Array.from({ length: 900 }, (_, i) => makeFeature(i));
 // Guarantee a few notable, recent events so every UI state is reachable.
-ALL[0].properties = { ...ALL[0].properties, mag: 6.4, time: NOW - 42 * 60000, updated: NOW - 30 * 60000, magType: 'mww', title: `M 6.4 - ${ALL[0].properties.place}`, status: 'automatic', alert: 'yellow', tsunami: 1 };
-ALL[1].properties = { ...ALL[1].properties, mag: 5.2, time: NOW - 3 * 3600000, updated: NOW - 2 * 3600000, magType: 'mww', title: `M 5.2 - ${ALL[1].properties.place}`, status: 'reviewed' };
+ALL[0].properties = {
+  ...ALL[0].properties,
+  mag: 6.4,
+  time: NOW - 42 * 60000,
+  updated: NOW - 30 * 60000,
+  magType: 'mww',
+  title: `M 6.4 - ${ALL[0].properties.place}`,
+  status: 'automatic',
+  alert: 'yellow',
+  tsunami: 1,
+};
+ALL[1].properties = {
+  ...ALL[1].properties,
+  mag: 5.2,
+  time: NOW - 3 * 3600000,
+  updated: NOW - 2 * 3600000,
+  magType: 'mww',
+  title: `M 5.2 - ${ALL[1].properties.place}`,
+  status: 'reviewed',
+};
 ALL[2].properties = { ...ALL[2].properties, mag: null, title: ALL[2].properties.place };
 // One deliberately broken record to exercise data-quality handling.
-const BROKEN = { type: 'Feature', id: 'test-broken', properties: { mag: 3.3, place: 'TEST broken coordinates', time: NOW - 60000 }, geometry: { type: 'Point', coordinates: [200, 95, 1] } };
+const BROKEN = {
+  type: 'Feature',
+  id: 'test-broken',
+  properties: { mag: 3.3, place: 'TEST broken coordinates', time: NOW - 60000 },
+  geometry: { type: 'Point', coordinates: [200, 95, 1] },
+};
 
 const PERIOD_MS = { hour: 3600e3, day: 86400e3, week: 7 * 86400e3, month: 30 * 86400e3 };
 
@@ -138,7 +162,12 @@ const KP_OBS = Array.from({ length: 56 }, (_, i) => {
   const t = kpBase - (55 - i) * 3 * HOUR;
   // a synthetic storm about two days ago, otherwise quiet
   const storm = Math.max(0, 5.4 - Math.abs(i - 38) * 0.9);
-  return { time_tag: iso(t).slice(0, 19), Kp: Number(third(Math.min(9, 1 + swpcRand() * 1.6 + storm)).toFixed(2)), a_running: 7, station_count: 8 };
+  return {
+    time_tag: iso(t).slice(0, 19),
+    Kp: Number(third(Math.min(9, 1 + swpcRand() * 1.6 + storm)).toFixed(2)),
+    a_running: 7,
+    station_count: 8,
+  };
 });
 // Forecast uses the older header-row format on purpose, so both parsers stay exercised.
 const KP_FC = [['time_tag', 'kp', 'observed', 'noaa_scale']].concat(
@@ -154,34 +183,194 @@ for (let i = 0; i < 24 * 60; i += 1) {
   const t = NOW - (24 * 60 - i) * 60_000;
   const speed = 380 + 160 / (1 + Math.exp(-(i - 900) / 60)) + (swpcRand() - 0.5) * 25;
   const density = 4 + 9 * Math.exp(-(((i - 880) / 70) ** 2)) + swpcRand() * 1.5;
-  WIND.push({ time_tag: new Date(t).toISOString().slice(0, 19), active: true, source: 'TEST-SAT', proton_speed: Number(speed.toFixed(1)), proton_density: Number(density.toFixed(2)), proton_temperature: 90000 });
-  WIND.push({ time_tag: new Date(t).toISOString().slice(0, 19), active: false, source: 'TEST-BACKUP', proton_speed: 999, proton_density: 99, proton_temperature: 1 });
+  WIND.push({
+    time_tag: new Date(t).toISOString().slice(0, 19),
+    active: true,
+    source: 'TEST-SAT',
+    proton_speed: Number(speed.toFixed(1)),
+    proton_density: Number(density.toFixed(2)),
+    proton_temperature: 90000,
+  });
+  WIND.push({
+    time_tag: new Date(t).toISOString().slice(0, 19),
+    active: false,
+    source: 'TEST-BACKUP',
+    proton_speed: 999,
+    proton_density: 99,
+    proton_temperature: 1,
+  });
 }
 WIND.reverse();
 
 // ---- Synthetic provider_cache rows (Supabase REST shape) for the asteroid and station pages.
-const CAD_FIELDS = ['des', 'orbit_id', 'jd', 'cd', 'dist', 'dist_min', 'dist_max', 'v_rel', 'v_inf', 't_sigma_f', 'h', 'diameter', 'diameter_sigma', 'fullname'];
+const CAD_FIELDS = [
+  'des',
+  'orbit_id',
+  'jd',
+  'cd',
+  'dist',
+  'dist_min',
+  'dist_max',
+  'v_rel',
+  'v_inf',
+  't_sigma_f',
+  'h',
+  'diameter',
+  'diameter_sigma',
+  'fullname',
+];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const cadDate = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}-${MON[d.getUTCMonth()]}-${String(d.getUTCDate()).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const cadDate = (ms) => {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${MON[d.getUTCMonth()]}-${String(d.getUTCDate()).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+};
 const cadRand = mulberry32(77);
-const CAD = { signature: { source: 'SYNTHETIC TEST DATA (mock server)', version: '1.5' }, fields: CAD_FIELDS, data: Array.from({ length: 22 }, (_, i) => {
-  const t = NOW - 86_400_000 + cadRand() * 60 * 86_400_000;
-  const au = 0.0008 + cadRand() * 0.049;
-  const h = 18 + cadRand() * 12;
-  return [`TEST ${i + 1}A`, '1', '0', cadDate(t), String(au), String(au * 0.99), String(au * 1.01), String(4 + cadRand() * 20), '0', '< 00:01', h.toFixed(2), i === 3 ? '0.42' : null, null, `(TEST ${i + 1}A)`];
-}) };
+const CAD = {
+  signature: { source: 'SYNTHETIC TEST DATA (mock server)', version: '1.5' },
+  fields: CAD_FIELDS,
+  data: Array.from({ length: 22 }, (_, i) => {
+    const t = NOW - 86_400_000 + cadRand() * 60 * 86_400_000;
+    const au = 0.0008 + cadRand() * 0.049;
+    const h = 18 + cadRand() * 12;
+    return [
+      `TEST ${i + 1}A`,
+      '1',
+      '0',
+      cadDate(t),
+      String(au),
+      String(au * 0.99),
+      String(au * 1.01),
+      String(4 + cadRand() * 20),
+      '0',
+      '< 00:01',
+      h.toFixed(2),
+      i === 3 ? '0.42' : null,
+      null,
+      `(TEST ${i + 1}A)`,
+    ];
+  }),
+};
 CAD.count = CAD.data.length;
 const epoch = new Date(NOW - 3 * 3_600_000).toISOString().replace('Z', '');
 const GP = [
-  { OBJECT_NAME: 'TEST STATION A', OBJECT_ID: '1998-067A', EPOCH: epoch, MEAN_MOTION: 15.49891222, ECCENTRICITY: 0.0007036, INCLINATION: 51.6313, RA_OF_ASC_NODE: 119.1403, ARG_OF_PERICENTER: 134.057, MEAN_ANOMALY: 226.0999, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 25544, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 59997, BSTAR: 0.000096173365, MEAN_MOTION_DOT: 0.00005017, MEAN_MOTION_DDOT: 0 },
-  { OBJECT_NAME: 'TEST STATION B', OBJECT_ID: '2021-035A', EPOCH: epoch, MEAN_MOTION: 15.59261725, ECCENTRICITY: 0.00057488, INCLINATION: 41.4701, RA_OF_ASC_NODE: 295.5139, ARG_OF_PERICENTER: 46.0115, MEAN_ANOMALY: 314.1197, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 48274, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 32160, BSTAR: 0.00018063198, MEAN_MOTION_DOT: 0.00014306, MEAN_MOTION_DDOT: 0 },
+  {
+    OBJECT_NAME: 'TEST STATION A',
+    OBJECT_ID: '1998-067A',
+    EPOCH: epoch,
+    MEAN_MOTION: 15.49891222,
+    ECCENTRICITY: 0.0007036,
+    INCLINATION: 51.6313,
+    RA_OF_ASC_NODE: 119.1403,
+    ARG_OF_PERICENTER: 134.057,
+    MEAN_ANOMALY: 226.0999,
+    EPHEMERIS_TYPE: 0,
+    CLASSIFICATION_TYPE: 'U',
+    NORAD_CAT_ID: 25544,
+    ELEMENT_SET_NO: 999,
+    REV_AT_EPOCH: 59997,
+    BSTAR: 0.000096173365,
+    MEAN_MOTION_DOT: 0.00005017,
+    MEAN_MOTION_DDOT: 0,
+  },
+  {
+    OBJECT_NAME: 'TEST STATION B',
+    OBJECT_ID: '2021-035A',
+    EPOCH: epoch,
+    MEAN_MOTION: 15.59261725,
+    ECCENTRICITY: 0.00057488,
+    INCLINATION: 41.4701,
+    RA_OF_ASC_NODE: 295.5139,
+    ARG_OF_PERICENTER: 46.0115,
+    MEAN_ANOMALY: 314.1197,
+    EPHEMERIS_TYPE: 0,
+    CLASSIFICATION_TYPE: 'U',
+    NORAD_CAT_ID: 48274,
+    ELEMENT_SET_NO: 999,
+    REV_AT_EPOCH: 32160,
+    BSTAR: 0.00018063198,
+    MEAN_MOTION_DOT: 0.00014306,
+    MEAN_MOTION_DDOT: 0,
+  },
 ];
-const EONET = { title: 'SYNTHETIC TEST DATA (mock server)', events: [
-  { id: 'TEST_1', title: 'TEST Wildfire near Mockton', description: '12 miles from Mockton', link: 'https://example.invalid', closed: null, categories: [{ id: 'wildfires', title: 'Wildfires' }], sources: [{ id: 'IRWIN', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 2 * 86_400_000).toISOString(), type: 'Point', coordinates: [-73.2, 41.1], magnitudeUnit: 'acres', magnitudeValue: 640 }] },
-  { id: 'TEST_2', title: 'TEST Volcano, Testland', description: null, closed: null, categories: [{ id: 'volcanoes', title: 'Volcanoes' }], sources: [{ id: 'SIVolcano', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 5 * 86_400_000).toISOString(), type: 'Point', coordinates: [125.4, 2.8], magnitudeUnit: null, magnitudeValue: null }] },
-  { id: 'TEST_3', title: 'TEST Tropical Cyclone', description: null, closed: null, categories: [{ id: 'severeStorms', title: 'Severe Storms' }], sources: [{ id: 'JTWC', url: 'https://example.invalid' }], geometry: [0, 1, 2, 3].map((i) => ({ date: new Date(NOW - (3 - i) * 21_600_000).toISOString(), type: 'Point', coordinates: [-160 - i * 1.5, -10 - i * 0.8], magnitudeUnit: 'kts', magnitudeValue: 50 + i * 5 })) },
-  { id: 'TEST_4', title: 'TEST Iceberg A1', description: null, closed: null, categories: [{ id: 'seaLakeIce', title: 'Sea and Lake Ice' }], sources: [{ id: 'NATICE', url: 'https://example.invalid' }], geometry: [{ date: new Date(NOW - 40 * 86_400_000).toISOString(), type: 'Point', coordinates: [-40, -65], magnitudeUnit: 'NM^2', magnitudeValue: 70 }, { date: new Date(NOW - 3 * 86_400_000).toISOString(), type: 'Point', coordinates: [-38, -64], magnitudeUnit: 'NM^2', magnitudeValue: 68 }] },
-] };
+const EONET = {
+  title: 'SYNTHETIC TEST DATA (mock server)',
+  events: [
+    {
+      id: 'TEST_1',
+      title: 'TEST Wildfire near Mockton',
+      description: '12 miles from Mockton',
+      link: 'https://example.invalid',
+      closed: null,
+      categories: [{ id: 'wildfires', title: 'Wildfires' }],
+      sources: [{ id: 'IRWIN', url: 'https://example.invalid' }],
+      geometry: [
+        {
+          date: new Date(NOW - 2 * 86_400_000).toISOString(),
+          type: 'Point',
+          coordinates: [-73.2, 41.1],
+          magnitudeUnit: 'acres',
+          magnitudeValue: 640,
+        },
+      ],
+    },
+    {
+      id: 'TEST_2',
+      title: 'TEST Volcano, Testland',
+      description: null,
+      closed: null,
+      categories: [{ id: 'volcanoes', title: 'Volcanoes' }],
+      sources: [{ id: 'SIVolcano', url: 'https://example.invalid' }],
+      geometry: [
+        {
+          date: new Date(NOW - 5 * 86_400_000).toISOString(),
+          type: 'Point',
+          coordinates: [125.4, 2.8],
+          magnitudeUnit: null,
+          magnitudeValue: null,
+        },
+      ],
+    },
+    {
+      id: 'TEST_3',
+      title: 'TEST Tropical Cyclone',
+      description: null,
+      closed: null,
+      categories: [{ id: 'severeStorms', title: 'Severe Storms' }],
+      sources: [{ id: 'JTWC', url: 'https://example.invalid' }],
+      geometry: [0, 1, 2, 3].map((i) => ({
+        date: new Date(NOW - (3 - i) * 21_600_000).toISOString(),
+        type: 'Point',
+        coordinates: [-160 - i * 1.5, -10 - i * 0.8],
+        magnitudeUnit: 'kts',
+        magnitudeValue: 50 + i * 5,
+      })),
+    },
+    {
+      id: 'TEST_4',
+      title: 'TEST Iceberg A1',
+      description: null,
+      closed: null,
+      categories: [{ id: 'seaLakeIce', title: 'Sea and Lake Ice' }],
+      sources: [{ id: 'NATICE', url: 'https://example.invalid' }],
+      geometry: [
+        {
+          date: new Date(NOW - 40 * 86_400_000).toISOString(),
+          type: 'Point',
+          coordinates: [-40, -65],
+          magnitudeUnit: 'NM^2',
+          magnitudeValue: 70,
+        },
+        {
+          date: new Date(NOW - 3 * 86_400_000).toISOString(),
+          type: 'Point',
+          coordinates: [-38, -64],
+          magnitudeUnit: 'NM^2',
+          magnitudeValue: 68,
+        },
+      ],
+    },
+  ],
+};
 // SYNTHETIC sea ice summary in the shape ops.refresh_sea_ice() stores: a seasonal cycle below an average.
 function seaIce(peakDoy, max, min, shift) {
   const days = [];
@@ -198,24 +387,114 @@ function seaIce(peakDoy, max, min, shift) {
   const clim = [];
   for (let t = Date.UTC(2000, 0, 1); t < Date.UTC(2001, 0, 1); t += 86_400_000) clim.push([md(new Date(t)), val(new Date(t))]);
   const mins = [];
-  for (let y = 1979; y < lastDay.getUTCFullYear(); y += 1) mins.push([y, `${y}-0${peakDoy > 180 ? 3 : 9}-15`, Number((min - (y - 1979) * 0.03).toFixed(3))]);
+  for (let y = 1979; y < lastDay.getUTCFullYear(); y += 1)
+    mins.push([y, `${y}-0${peakDoy > 180 ? 3 : 9}-15`, Number((min - (y - 1979) * 0.03).toFixed(3))]);
   return { lastDate: lastDay.toISOString().slice(0, 10), recent: days, climatology: clim, yearlyMinimum: mins };
 }
 const agoIso = (msAgo) => new Date(NOW - msAgo).toISOString();
 const CACHE = {
-  'nifc-wildfires-current': { dataset_id: 'nifc-wildfires-current', source_url: 'mock', fetched_at: agoIso(20 * 60_000), body: { type: 'FeatureCollection', features: [
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [-74.3, 40.9] }, properties: { IncidentName: 'SYNTHETIC RIDGE', UniqueFireIdentifier: '2026-NJTST-000001', POOState: 'US-NJ', IncidentSize: 1250, PercentContained: 40, FireDiscoveryDateTime: NOW - 2 * 86_400_000, ModifiedOnDateTime_dt: NOW - 3_600_000 } },
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [-120, 45] }, properties: { IncidentName: 'Faraway', UniqueFireIdentifier: '2026-ORTST-000002', POOState: 'US-OR', IncidentSize: 50000, PercentContained: 90, FireDiscoveryDateTime: NOW - 30 * 86_400_000 } },
-  ] } },
-  'll2-launches-upcoming': { dataset_id: 'll2-launches-upcoming', source_url: 'mock', fetched_at: agoIso(10 * 60_000), body: { launches: [
-    { id: 'l0', name: 'SYNTHETIC Flown | Already', net: agoIso(5 * 3_600_000), netPrecision: 'Minute', status: 'Success', statusName: 'Launch Successful', provider: 'Test Rockets', rocket: 'Testbird', location: 'Test Range' },
-    { id: 'l1', name: 'SYNTHETIC Testbird | Demo-1', net: new Date(NOW + 3 * 3_600_000).toISOString(), netPrecision: 'Second', status: 'Go', statusName: 'Go for Launch', provider: 'Test Rockets', rocket: 'Testbird', orbit: 'Low Earth Orbit', location: 'Wallops Flight Facility, Virginia, USA', lat: 37.83, lon: -75.49, missionDescription: 'SYNTHETIC test mission.' },
-    { id: 'l2', name: 'SYNTHETIC Heavy | Far-1', net: new Date(NOW + 9 * 86_400_000).toISOString(), netPrecision: 'Month', status: 'TBD', statusName: 'To Be Determined', provider: 'Other Rockets', rocket: 'Heavy', location: 'Far Launch Site, Kazakhstan', lat: 45.9, lon: 63.3 },
-  ] } },
-  'nsidc-sea-ice': { dataset_id: 'nsidc-sea-ice', source_url: 'mock', fetched_at: new Date(NOW - 3 * 3_600_000).toISOString(), body: { note: 'SYNTHETIC TEST DATA (mock server)', north: seaIce(65, 15, 6, 1.2), south: seaIce(258, 18, 3, 0.8) } },
-  'eonet-open-30d': { dataset_id: 'eonet-open-30d', source_url: 'mock', fetched_at: new Date(NOW - 20 * 60_000).toISOString(), body: EONET },
+  'nifc-wildfires-current': {
+    dataset_id: 'nifc-wildfires-current',
+    source_url: 'mock',
+    fetched_at: agoIso(20 * 60_000),
+    body: {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [-74.3, 40.9] },
+          properties: {
+            IncidentName: 'SYNTHETIC RIDGE',
+            UniqueFireIdentifier: '2026-NJTST-000001',
+            POOState: 'US-NJ',
+            IncidentSize: 1250,
+            PercentContained: 40,
+            FireDiscoveryDateTime: NOW - 2 * 86_400_000,
+            ModifiedOnDateTime_dt: NOW - 3_600_000,
+          },
+        },
+        {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [-120, 45] },
+          properties: {
+            IncidentName: 'Faraway',
+            UniqueFireIdentifier: '2026-ORTST-000002',
+            POOState: 'US-OR',
+            IncidentSize: 50000,
+            PercentContained: 90,
+            FireDiscoveryDateTime: NOW - 30 * 86_400_000,
+          },
+        },
+      ],
+    },
+  },
+  'll2-launches-upcoming': {
+    dataset_id: 'll2-launches-upcoming',
+    source_url: 'mock',
+    fetched_at: agoIso(10 * 60_000),
+    body: {
+      launches: [
+        {
+          id: 'l0',
+          name: 'SYNTHETIC Flown | Already',
+          net: agoIso(5 * 3_600_000),
+          netPrecision: 'Minute',
+          status: 'Success',
+          statusName: 'Launch Successful',
+          provider: 'Test Rockets',
+          rocket: 'Testbird',
+          location: 'Test Range',
+        },
+        {
+          id: 'l1',
+          name: 'SYNTHETIC Testbird | Demo-1',
+          net: new Date(NOW + 3 * 3_600_000).toISOString(),
+          netPrecision: 'Second',
+          status: 'Go',
+          statusName: 'Go for Launch',
+          provider: 'Test Rockets',
+          rocket: 'Testbird',
+          orbit: 'Low Earth Orbit',
+          location: 'Wallops Flight Facility, Virginia, USA',
+          lat: 37.83,
+          lon: -75.49,
+          missionDescription: 'SYNTHETIC test mission.',
+        },
+        {
+          id: 'l2',
+          name: 'SYNTHETIC Heavy | Far-1',
+          net: new Date(NOW + 9 * 86_400_000).toISOString(),
+          netPrecision: 'Month',
+          status: 'TBD',
+          statusName: 'To Be Determined',
+          provider: 'Other Rockets',
+          rocket: 'Heavy',
+          location: 'Far Launch Site, Kazakhstan',
+          lat: 45.9,
+          lon: 63.3,
+        },
+      ],
+    },
+  },
+  'nsidc-sea-ice': {
+    dataset_id: 'nsidc-sea-ice',
+    source_url: 'mock',
+    fetched_at: new Date(NOW - 3 * 3_600_000).toISOString(),
+    body: { note: 'SYNTHETIC TEST DATA (mock server)', north: seaIce(65, 15, 6, 1.2), south: seaIce(258, 18, 3, 0.8) },
+  },
+  'eonet-open-30d': {
+    dataset_id: 'eonet-open-30d',
+    source_url: 'mock',
+    fetched_at: new Date(NOW - 20 * 60_000).toISOString(),
+    body: EONET,
+  },
   'jpl-cad-60d': { dataset_id: 'jpl-cad-60d', source_url: 'mock', fetched_at: new Date(NOW - 40 * 60_000).toISOString(), body: CAD },
-  'celestrak-stations': { dataset_id: 'celestrak-stations', source_url: 'mock', fetched_at: new Date(NOW - 50 * 60_000).toISOString(), body: GP },
+  'celestrak-stations': {
+    dataset_id: 'celestrak-stations',
+    source_url: 'mock',
+    fetched_at: new Date(NOW - 50 * 60_000).toISOString(),
+    body: GP,
+  },
 };
 
 const server = http.createServer((req, res) => {
@@ -223,7 +502,12 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
   if (url.pathname === '/style.json') {
-    return send(res, 200, { version: 8, name: 'mock-plain', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0f1b36' } }] });
+    return send(res, 200, {
+      version: 8,
+      name: 'mock-plain',
+      sources: {},
+      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0f1b36' } }],
+    });
   }
 
   let m = url.pathname.match(/^\/earthquakes\/feed\/v1\.0\/summary\/([^_]+)_(hour|day|week|month)\.geojson$/);
@@ -261,41 +545,111 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/climate/co2_mm_mlo.csv') {
     // SYNTHETIC: a smooth rise with a seasonal cycle, shaped like the real record but not real values.
     const rows = ['# SYNTHETIC TEST DATA (mock server)', 'year,month,decimal date,average,deseasonalized,ndays,sdev,unc'];
-    for (let y = 1958; y <= 2026; y += 1) for (let m = 1; m <= 12; m += 1) {
-      if ((y === 1958 && m < 3) || (y === 2026 && m > 10)) continue;
-      const t = y + (m - 0.5) / 12;
-      const trend = 315 + 0.8 * (t - 1958) + 0.0125 * (t - 1958) ** 2;
-      rows.push(`${y},${m},${t.toFixed(4)},${(trend + 3 * Math.sin(((m - 2) / 12) * 2 * Math.PI)).toFixed(2)},${trend.toFixed(2)},20,0.5,0.2`);
-    }
+    for (let y = 1958; y <= 2026; y += 1)
+      for (let m = 1; m <= 12; m += 1) {
+        if ((y === 1958 && m < 3) || (y === 2026 && m > 10)) continue;
+        const t = y + (m - 0.5) / 12;
+        const trend = 315 + 0.8 * (t - 1958) + 0.0125 * (t - 1958) ** 2;
+        rows.push(
+          `${y},${m},${t.toFixed(4)},${(trend + 3 * Math.sin(((m - 2) / 12) * 2 * Math.PI)).toFixed(2)},${trend.toFixed(2)},20,0.5,0.2`,
+        );
+      }
     res.writeHead(200, { 'content-type': 'text/csv', 'access-control-allow-origin': '*' });
     return res.end(rows.join('\n'));
   }
   if (url.pathname === '/climate/global-annual.json') {
     const data = {};
-    for (let y = 1850; y <= 2025; y += 1) data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
-    return send(res, 200, { description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' }, data });
+    for (let y = 1850; y <= 2025; y += 1)
+      data[y] = { departure: Number((-0.25 + Math.max(0, y - 1910) * 0.011 + 0.08 * Math.sin(y)).toFixed(2)) };
+    return send(res, 200, {
+      description: { title: 'SYNTHETIC TEST DATA (mock server)', units: 'Degrees Celsius', base_period: '1901-2000' },
+      data,
+    });
+  }
+  if (url.pathname.startsWith('/gibs/')) {
+    // SYNTHETIC imagery tile: the same labelled grid for every tile, so maps load without NASA.
+    res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
+    return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
   }
   if (url.pathname === '/nwps/gauges') {
     const ymin = Number(url.searchParams.get('bbox.ymin'));
     const ny = ymin > 40 && ymin < 41;
-    const g = (lid, name, lat, lon, value, cat) => ({ lid, name, latitude: lat, longitude: lon, state: { abbreviation: 'NY' }, status: { observed: { primary: value, primaryUnit: 'ft', floodCategory: cat, validTime: new Date(NOW - 20 * 60_000).toISOString() }, forecast: { primary: -999, floodCategory: 'fcst_not_current', validTime: '0001-01-01T00:00:00Z' } } });
-    return send(res, 200, { gauges: ny ? [g('TSTA1', 'SYNTHETIC CREEK AT TESTVILLE', 40.75, -73.95, 9.4, 'minor'), g('TSTB1', 'Synthetic River near Mockton', 40.65, -74.1, 3.1, 'no_flooding'), g('TSTC1', 'Synthetic Brook', 40.8, -74.0, 1.2, 'not_defined')] : [] });
+    const g = (lid, name, lat, lon, value, cat) => ({
+      lid,
+      name,
+      latitude: lat,
+      longitude: lon,
+      state: { abbreviation: 'NY' },
+      status: {
+        observed: { primary: value, primaryUnit: 'ft', floodCategory: cat, validTime: new Date(NOW - 20 * 60_000).toISOString() },
+        forecast: { primary: -999, floodCategory: 'fcst_not_current', validTime: '0001-01-01T00:00:00Z' },
+      },
+    });
+    return send(res, 200, {
+      gauges: ny
+        ? [
+            g('TSTA1', 'SYNTHETIC CREEK AT TESTVILLE', 40.75, -73.95, 9.4, 'minor'),
+            g('TSTB1', 'Synthetic River near Mockton', 40.65, -74.1, 3.1, 'no_flooding'),
+            g('TSTC1', 'Synthetic Brook', 40.8, -74.0, 1.2, 'not_defined'),
+          ]
+        : [],
+    });
   }
   if (url.pathname.startsWith('/nws/points/')) {
     // Only near New York is "inside the US" here, as tides are; elsewhere NWS answers 404.
     const [lat, lon] = url.pathname.slice('/nws/points/'.length).split(',').map(Number);
-    if (!(Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5)) return send(res, 404, { title: 'Data Unavailable For Requested Point' });
-    return send(res, 200, { properties: { forecast: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast`, gridId: 'TST', timeZone: 'America/New_York', relativeLocation: { properties: { city: 'Testville', state: 'NY' } } } });
+    if (!(Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5))
+      return send(res, 404, { title: 'Data Unavailable For Requested Point' });
+    return send(res, 200, {
+      properties: {
+        forecast: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast`,
+        gridId: 'TST',
+        timeZone: 'America/New_York',
+        relativeLocation: { properties: { city: 'Testville', state: 'NY' } },
+      },
+    });
   }
   if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
     const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];
-    const periods = names.map((name, i) => ({ name, startTime: new Date(NOW + i * 12 * 3_600_000).toISOString(), endTime: new Date(NOW + (i + 1) * 12 * 3_600_000).toISOString(), isDaytime: i === 1, temperature: [31, 44, 29][i], temperatureUnit: 'F', windSpeed: '5 to 10 mph', windDirection: 'NW', shortForecast: ['SYNTHETIC Clear', 'SYNTHETIC Sunny', 'SYNTHETIC Partly Cloudy'][i], detailedForecast: 'SYNTHETIC test forecast.', probabilityOfPrecipitation: { value: [0, 10, 20][i] } }));
+    const periods = names.map((name, i) => ({
+      name,
+      startTime: new Date(NOW + i * 12 * 3_600_000).toISOString(),
+      endTime: new Date(NOW + (i + 1) * 12 * 3_600_000).toISOString(),
+      isDaytime: i === 1,
+      temperature: [31, 44, 29][i],
+      temperatureUnit: 'F',
+      windSpeed: '5 to 10 mph',
+      windDirection: 'NW',
+      shortForecast: ['SYNTHETIC Clear', 'SYNTHETIC Sunny', 'SYNTHETIC Partly Cloudy'][i],
+      detailedForecast: 'SYNTHETIC test forecast.',
+      probabilityOfPrecipitation: { value: [0, 10, 20][i] },
+    }));
     return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
   }
   if (url.pathname === '/nws/alerts/active') {
     const [lat, lon] = (url.searchParams.get('point') ?? '0,0').split(',').map(Number);
     const ny = Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5;
-    return send(res, 200, { type: 'FeatureCollection', features: ny ? [{ properties: { id: 'TEST-ALERT-1', event: 'Wind Advisory', status: 'Actual', severity: 'Moderate', senderName: 'NWS Test Office', sent: new Date(NOW - 3_600_000).toISOString(), ends: new Date(NOW + 6 * 3_600_000).toISOString(), areaDesc: 'Test County', description: 'SYNTHETIC: west winds 25 to 35 mph with gusts up to 50 mph.', instruction: 'SYNTHETIC: secure outdoor objects.' } }] : [] });
+    return send(res, 200, {
+      type: 'FeatureCollection',
+      features: ny
+        ? [
+            {
+              properties: {
+                id: 'TEST-ALERT-1',
+                event: 'Wind Advisory',
+                status: 'Actual',
+                severity: 'Moderate',
+                senderName: 'NWS Test Office',
+                sent: new Date(NOW - 3_600_000).toISOString(),
+                ends: new Date(NOW + 6 * 3_600_000).toISOString(),
+                areaDesc: 'Test County',
+                description: 'SYNTHETIC: west winds 25 to 35 mph with gusts up to 50 mph.',
+                instruction: 'SYNTHETIC: secure outdoor objects.',
+              },
+            },
+          ]
+        : [],
+    });
   }
   if (url.pathname === '/rest/v1/rpc/tide_stations_near') {
     // A station only near New York, so inland and foreign places get none (as in production).
@@ -303,9 +657,17 @@ const server = http.createServer((req, res) => {
     req.on('data', (c) => (raw += c));
     req.on('end', () => {
       let b = {};
-      try { b = JSON.parse(raw); } catch {}
+      try {
+        b = JSON.parse(raw);
+      } catch {}
       const nearNy = Math.abs((b.p_lat ?? 0) - 40.7) < 0.5 && Math.abs((b.p_lon ?? 0) + 74.0) < 0.5;
-      send(res, 200, nearNy ? [{ id: '9900001', name: 'TEST HARBOR (synthetic)', state: 'NY', lat: 40.70, lon: -74.01, reference: true, distance_km: 1.5 }] : []);
+      send(
+        res,
+        200,
+        nearNy
+          ? [{ id: '9900001', name: 'TEST HARBOR (synthetic)', state: 'NY', lat: 40.7, lon: -74.01, reference: true, distance_km: 1.5 }]
+          : [],
+      );
     });
     return;
   }
@@ -324,9 +686,17 @@ const server = http.createServer((req, res) => {
     req.on('data', (c) => (raw += c));
     req.on('end', () => {
       let lat = 0;
-      try { lat = Number(JSON.parse(raw).p_lat) || 0; } catch {}
+      try {
+        lat = Number(JSON.parse(raw).p_lat) || 0;
+      } catch {}
       const chance = Math.max(0, Math.min(60, Math.round((Math.abs(lat) - 55) * 3)));
-      send(res, 200, { chance, polewardMax: Math.min(70, chance + 12), observationTime: new Date(NOW - 8 * 60_000).toISOString(), forecastTime: new Date(NOW + 60 * 60_000).toISOString(), fetchedAt: new Date(NOW - 5 * 60_000).toISOString() });
+      send(res, 200, {
+        chance,
+        polewardMax: Math.min(70, chance + 12),
+        observationTime: new Date(NOW - 8 * 60_000).toISOString(),
+        forecastTime: new Date(NOW + 60 * 60_000).toISOString(),
+        fetchedAt: new Date(NOW - 5 * 60_000).toISOString(),
+      });
     });
     return;
   }
@@ -339,18 +709,47 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
   if (url.pathname === '/hans/volcano/getMonitoredVolcanoes') {
     // SYNTHETIC volcano names; the shape matches USGS HANS.
-    const v = (vnum, name, obs, alert, color, daysAgo) => ({ vnum, volcano_name: name, obs_fullname: obs, alert_level: alert, color_code: color, sent_unixtime: Math.round((NOW - daysAgo * 86_400_000) / 1000), notice_url: `https://volcanoes.usgs.gov/hans-public/notice/TEST-${vnum}` });
+    const v = (vnum, name, obs, alert, color, daysAgo) => ({
+      vnum,
+      volcano_name: name,
+      obs_fullname: obs,
+      alert_level: alert,
+      color_code: color,
+      sent_unixtime: Math.round((NOW - daysAgo * 86_400_000) / 1000),
+      notice_url: `https://volcanoes.usgs.gov/hans-public/notice/TEST-${vnum}`,
+    });
     return send(res, 200, [
       v('900001', 'Test Peak', 'Test Volcano Observatory', 'WATCH', 'ORANGE', 2),
       v('900002', 'Mock Mountain', 'Test Volcano Observatory', 'ADVISORY', 'YELLOW', 5),
       v('900003', 'Quiet Cone', 'Test Volcano Observatory', 'NORMAL', 'GREEN', 400),
       v('900004', 'Sleepy Dome', 'Other Test Observatory', 'NORMAL', 'GREEN', 900),
-      { vnum: null, volcano_name: 'Test Volcanoes (group)', obs_fullname: 'Test Volcano Observatory', alert_level: 'NORMAL', color_code: 'GREEN' },
+      {
+        vnum: null,
+        volcano_name: 'Test Volcanoes (group)',
+        obs_fullname: 'Test Volcano Observatory',
+        alert_level: 'NORMAL',
+        color_code: 'GREEN',
+      },
     ]);
   }
   if (url.pathname === '/hans/notice/getNewestOrRecent') {
     return send(res, 200, [
-      { noticeIdentifier: 'TEST-N1', sent_unixtime: Math.round((NOW - 2 * 86_400_000) / 1000), noticeType: 'Weekly Update', obsFullname: 'Test Volcano Observatory', notice_url: 'https://volcanoes.usgs.gov/hans-public/notice/TEST-N1', sections: [{ vnum: '900001', volcanoName: 'Test Peak', synopsis: 'SYNTHETIC: slow lava extrusion continues in the summit crater.', alertLevel: 'WATCH', colorCode: 'ORANGE' }] },
+      {
+        noticeIdentifier: 'TEST-N1',
+        sent_unixtime: Math.round((NOW - 2 * 86_400_000) / 1000),
+        noticeType: 'Weekly Update',
+        obsFullname: 'Test Volcano Observatory',
+        notice_url: 'https://volcanoes.usgs.gov/hans-public/notice/TEST-N1',
+        sections: [
+          {
+            vnum: '900001',
+            volcanoName: 'Test Peak',
+            synopsis: 'SYNTHETIC: slow lava extrusion continues in the summit crater.',
+            alertLevel: 'WATCH',
+            colorCode: 'ORANGE',
+          },
+        ],
+      },
     ]);
   }
   if (url.pathname === '/json/goes/primary/xrays-1-day.json') {
@@ -360,14 +759,24 @@ const server = http.createServer((req, res) => {
       const t = new Date(NOW - i * 60_000).toISOString().slice(0, 17) + '00Z';
       const dt = (i - 240) / 12;
       const flux = 4e-7 * (1 + 0.1 * Math.sin(i / 37)) + 1.8e-5 * Math.exp(-dt * dt);
-      rows.push({ time_tag: t, satellite: 99, flux: flux / 20, energy: '0.05-0.4nm' }, { time_tag: t, satellite: 99, flux, energy: '0.1-0.8nm' });
+      rows.push(
+        { time_tag: t, satellite: 99, flux: flux / 20, energy: '0.05-0.4nm' },
+        { time_tag: t, satellite: 99, flux, energy: '0.1-0.8nm' },
+      );
     }
     return send(res, 200, rows);
   }
   if (url.pathname === '/json/goes/primary/xray-flares-7-day.json') {
     const at = (min) => new Date(NOW - min * 60_000).toISOString().slice(0, 17) + '00Z';
     return send(res, 200, [
-      { begin_time: at(3 * 1440), max_time: at(3 * 1440 - 9), end_time: at(3 * 1440 - 20), max_class: 'C3.1', max_xrlong: 3.1e-6, satellite: 99 },
+      {
+        begin_time: at(3 * 1440),
+        max_time: at(3 * 1440 - 9),
+        end_time: at(3 * 1440 - 20),
+        max_class: 'C3.1',
+        max_xrlong: 3.1e-6,
+        satellite: 99,
+      },
       { begin_time: at(252), max_time: at(240), end_time: at(225), max_class: 'M1.8', max_xrlong: 1.8e-5, satellite: 99 },
     ]);
   }

@@ -232,3 +232,11 @@ Both sources send CORS `*`; terms checked: WFIGS is federal interagency public d
 **Bugs the tests caught this round:** a duplicate name in the test server's synthetic data (the server did not start, so every data step failed), and "1 of the next 2 launch is" on the launches page. Both fixed.
 
 **Checks:** 162 tests; click-through 25 of 25 (after a second fix: the first wording fix did not apply because the formatter had split the line, and commit 06540fa went in with that check still failing; corrected in the next commit); axe 0 violations in both themes.
+
+## Round 16 (17 December 2026): Earth from space
+
+**Earth from space (`/earth-from-space`)**: a map of true-colour satellite imagery around the chosen place for any of the last seven complete UTC days, from NASA GIBS (VIIRS on NOAA-20 or NOAA-21), with the place circled, plus a plain-language guide to reading the picture (cloud or snow, smoke and dust, sediment and blooms, why not today). Keyless and CORS `*`; tile address checked live (VIIRS NOAA-20 answered for 16 December; MODIS Terra true colour no longer does, so it is not offered). NASA imagery is free to use with credit; the map shows "Imagery: NASA GIBS". In the Earth menu. Remote sensing division now "partial": 16 of 20 partly live. The satellite fire-detection layer (same data as FIRMS, keyless through GIBS) is a vector-tile layer with its own style and is left for a later round.
+
+**Found and fixed while wiring this:** the "test mode" check (which shows the banner when any data source points at the test server) never included the tide, weather and river overrides added in rounds 7, 10 and 12: those edits had silently not applied. It now includes them and the new imagery override. No effect on production, where none of these overrides are set.
+
+**Checks:** 164 tests; click-through 26 of 26 (new step: imagery map loads tiles, day buttons switch the day); axe 0 violations in both themes. The test server now serves a labelled synthetic tile for imagery.

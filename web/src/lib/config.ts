@@ -3,6 +3,7 @@ import {
   COOPS_DEFAULT_BASE,
   HANS_DEFAULT_BASE,
   NWPS_DEFAULT_BASE,
+  GIBS_DEFAULT_BASE_URL,
   NWS_DEFAULT_BASE,
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
@@ -33,6 +34,9 @@ export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABAS
 export const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
 
+/** NASA GIBS imagery tiles. */
+export const GIBS_BASE: string = import.meta.env.VITE_GIBS_BASE ?? GIBS_DEFAULT_BASE_URL;
+
 /** NWS National Water Prediction Service (river gauges). */
 export const NWPS_BASE: string = import.meta.env.VITE_NWPS_BASE ?? NWPS_DEFAULT_BASE;
 
@@ -56,7 +60,11 @@ export const IS_NON_PRODUCTION_SOURCE =
   SWPC_BASE !== SWPC_DEFAULT_BASE ||
   SUPABASE_URL !== SUPABASE_DEFAULT_URL ||
   Boolean(CLIMATE_BASE) ||
-  HANS_BASE !== HANS_DEFAULT_BASE;
+  HANS_BASE !== HANS_DEFAULT_BASE ||
+  COOPS_BASE !== COOPS_DEFAULT_BASE ||
+  NWS_BASE !== NWS_DEFAULT_BASE ||
+  NWPS_BASE !== NWPS_DEFAULT_BASE ||
+  GIBS_BASE !== GIBS_DEFAULT_BASE_URL;
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;

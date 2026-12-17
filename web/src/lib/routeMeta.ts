@@ -65,6 +65,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
   },
   {
+    path: '/earth-from-space',
+    title: 'Earth from space: yesterday’s satellite view of your place',
+    description:
+      'True-colour satellite pictures of any place on Earth from the last week, from NASA: clouds, snow, smoke, dust and flooding, with a guide to reading them.',
+  },
+  {
     path: '/climate',
     title: 'Carbon dioxide and a warming planet',
     description:
