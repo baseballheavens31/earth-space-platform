@@ -201,7 +201,17 @@ function seaIce(peakDoy, max, min, shift) {
   for (let y = 1979; y < lastDay.getUTCFullYear(); y += 1) mins.push([y, `${y}-0${peakDoy > 180 ? 3 : 9}-15`, Number((min - (y - 1979) * 0.03).toFixed(3))]);
   return { lastDate: lastDay.toISOString().slice(0, 10), recent: days, climatology: clim, yearlyMinimum: mins };
 }
+const agoIso = (msAgo) => new Date(NOW - msAgo).toISOString();
 const CACHE = {
+  'nifc-wildfires-current': { dataset_id: 'nifc-wildfires-current', source_url: 'mock', fetched_at: agoIso(20 * 60_000), body: { type: 'FeatureCollection', features: [
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [-74.3, 40.9] }, properties: { IncidentName: 'SYNTHETIC RIDGE', UniqueFireIdentifier: '2026-NJTST-000001', POOState: 'US-NJ', IncidentSize: 1250, PercentContained: 40, FireDiscoveryDateTime: NOW - 2 * 86_400_000, ModifiedOnDateTime_dt: NOW - 3_600_000 } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [-120, 45] }, properties: { IncidentName: 'Faraway', UniqueFireIdentifier: '2026-ORTST-000002', POOState: 'US-OR', IncidentSize: 50000, PercentContained: 90, FireDiscoveryDateTime: NOW - 30 * 86_400_000 } },
+  ] } },
+  'll2-launches-upcoming': { dataset_id: 'll2-launches-upcoming', source_url: 'mock', fetched_at: agoIso(10 * 60_000), body: { launches: [
+    { id: 'l0', name: 'SYNTHETIC Flown | Already', net: agoIso(5 * 3_600_000), netPrecision: 'Minute', status: 'Success', statusName: 'Launch Successful', provider: 'Test Rockets', rocket: 'Testbird', location: 'Test Range' },
+    { id: 'l1', name: 'SYNTHETIC Testbird | Demo-1', net: new Date(NOW + 3 * 3_600_000).toISOString(), netPrecision: 'Second', status: 'Go', statusName: 'Go for Launch', provider: 'Test Rockets', rocket: 'Testbird', orbit: 'Low Earth Orbit', location: 'Wallops Flight Facility, Virginia, USA', lat: 37.83, lon: -75.49, missionDescription: 'SYNTHETIC test mission.' },
+    { id: 'l2', name: 'SYNTHETIC Heavy | Far-1', net: new Date(NOW + 9 * 86_400_000).toISOString(), netPrecision: 'Month', status: 'TBD', statusName: 'To Be Determined', provider: 'Other Rockets', rocket: 'Heavy', location: 'Far Launch Site, Kazakhstan', lat: 45.9, lon: 63.3 },
+  ] } },
   'nsidc-sea-ice': { dataset_id: 'nsidc-sea-ice', source_url: 'mock', fetched_at: new Date(NOW - 3 * 3_600_000).toISOString(), body: { note: 'SYNTHETIC TEST DATA (mock server)', north: seaIce(65, 15, 6, 1.2), south: seaIce(258, 18, 3, 0.8) } },
   'eonet-open-30d': { dataset_id: 'eonet-open-30d', source_url: 'mock', fetched_at: new Date(NOW - 20 * 60_000).toISOString(), body: EONET },
   'jpl-cad-60d': { dataset_id: 'jpl-cad-60d', source_url: 'mock', fetched_at: new Date(NOW - 40 * 60_000).toISOString(), body: CAD },

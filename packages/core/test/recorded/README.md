@@ -29,3 +29,8 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 ## Round 12 (fetched 17 December 2026, ~03:15 UTC, from the database server; CORS `*`)
 
 - `nwps-gauges-sample.json`: four gauges from the NWS National Water Prediction Service, `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=…&srid=EPSG_4326`: The Battery (New York bbox, with a current forecast) and three from a Washington DC-area bbox (78 gauges; categories seen: no_flooding, not_defined, obs_not_current, out_of_service). Shows the -999 and 0001-01-01 "missing" sentinels and a name with a leading tab in capitals.
+
+## Round 15 (fetched 17 December 2026, ~04:40 UTC, from the database server; CORS `*` on both)
+
+- `nifc-wildfires-sample.geojson`: three features from the hourly copy of NIFC WFIGS `WFIGS_Incident_Locations_Current` (wildfires only, 210 at the time): the two largest (Aspen Acres, CO, 102,007 acres, 96% contained; Porcupine Ridge, OR) and one with no size reported.
+- `ll2-launches-compact.json`: the first two launches of the compact launch list that `ops.refresh_launches()` stores (25 launches, 21 kB, from Launch Library 2 `/2.3.0/launches/upcoming/?limit=25&mode=normal`, 253 kB). The first had already flown ("Payload Deployed"), which the site must hide.

@@ -1,0 +1,50 @@
+{
+ "launches": [
+  {
+   "id": "04522dea-1450-48f5-bc9d-2d7f1e637f9b",
+   "lat": 37.833262,
+   "lon": -75.488235,
+   "net": "2026-12-16T20:39:00Z",
+   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+   "name": "HASTE | Blizzard",
+   "slug": "haste-blizzard",
+   "orbit": "Suborbital",
+   "rocket": "Electron",
+   "status": "Deployed",
+   "country": "US",
+   "mission": "Blizzard",
+   "location": "Wallops Flight Facility, Virginia, USA",
+   "provider": "Rocket Lab",
+   "windowEnd": "2026-12-16T23:15:00Z",
+   "statusName": "Payload Deployed",
+   "missionType": "Government/Top Secret",
+   "webcastLive": false,
+   "windowStart": "2026-12-16T17:30:00Z",
+   "netPrecision": "Minute",
+   "missionDescription": "Sub-orbital launch under Rocket Lab\u2019s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."
+  },
+  {
+   "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+   "lat": 34.632,
+   "lon": -120.611,
+   "net": "2026-12-17T06:19:16Z",
+   "pad": "Space Launch Complex 4E",
+   "name": "Falcon 9 Block 5 | USSF-491",
+   "slug": "falcon-9-block-5-ussf-491",
+   "orbit": "Low Earth Orbit",
+   "rocket": "Falcon 9 Block 5",
+   "status": "Go",
+   "country": "US",
+   "mission": "USSF-491",
+   "location": "Vandenberg SFB, CA, USA",
+   "provider": "SpaceX",
+   "windowEnd": "2026-12-17T06:21:00Z",
+   "statusName": "Go for Launch",
+   "missionType": "Government/Top Secret",
+   "webcastLive": false,
+   "windowStart": "2026-12-17T02:21:00Z",
+   "netPrecision": "Second",
+   "missionDescription": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program."
+  }
+ ]
+}

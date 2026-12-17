@@ -9,6 +9,7 @@ import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { AuroraCard } from '../components/AuroraCard';
 import { TidesCard } from '../components/TidesCard';
 import { RiversCard } from '../components/RiversCard';
+import { WildfiresCard } from '../components/WildfiresCard';
 import { WeatherCard } from '../components/WeatherCard';
 import { MagnitudeBadge } from '../components/MagnitudeBadge';
 import { useNow } from '../hooks/useNow';
@@ -167,6 +168,7 @@ export default function PlacePage() {
 
         {mounted && <TidesCard place={place} nowMs={nowMs} />}
         {mounted && <RiversCard place={place} nowMs={nowMs} />}
+        {mounted && <WildfiresCard place={place} nowMs={nowMs} />}
 
         <Card title="Next space station pass" to={`/satellites?${q}`} linkLabel="All passes for both stations">
           {!gp.data ? (

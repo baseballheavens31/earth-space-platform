@@ -15,7 +15,7 @@ const pages = [
   ['ast', '/asteroids'],
   ['sat', '/satellites?place=london'],
   ['events', '/events'],
-  ['climate', '/climate'], ['volcanoes', '/volcanoes'], ['meteors', '/meteor-showers'], ['eclipses', '/eclipses'], ['planets', '/planets'],
+  ['climate', '/climate'], ['volcanoes', '/volcanoes'], ['meteors', '/meteor-showers'], ['eclipses', '/eclipses'], ['planets', '/planets'], ['launches', '/launches'],
   ['place', '/place?place=tromso'], ['place-ny', '/place?place=new-york'],
 ];
 const browser = await puppeteer.launch({

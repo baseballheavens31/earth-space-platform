@@ -220,3 +220,15 @@ Opposition is solved on geocentric ecliptic longitude (planet and Sun 180° apar
 - The NOAA temperature address no longer has 2026 hard-coded as its end year (the chart would have stopped gaining years). It now asks for the current year and, because NCEI answers 404 for a year that has not started (checked live), retries the previous year once. Tested with a stubbed network.
 - Basemap comment in `config.ts` updated to reflect the checked OpenFreeMap terms.
 Checks after these changes: 158 tests; click-through 23 of 23; axe 0 violations in both themes.
+
+## Round 15 (17 December 2026): wildfires and rocket launches
+
+**Wildfires** (Your place, US): active wildfires within 100 km from NIFC WFIGS (current incident locations, wildfires only), with size in acres, containment, distance and when each started, or a plain "No active wildfires are reported within 100 km". WFIGS asks users not to query it repeatedly, so the database copies it hourly (`nifc-wildfires-current`, 210 fires and 73 kB at the time) and browsers read the copy. A note says a point marks where a fire started, not its spread, and points to NIFC and local officials for evacuations.
+
+**Rocket launches (`/launches`)**: the next launches worldwide from The Space Devs' Launch Library 2, with a countdown when the time is exact (otherwise "No earlier than …"), status, provider, rocket, orbit, site and mission description; a one-line "Next:" answer; and "Launches you might see from {place}" for sites within 500 km. Flown launches are hidden (the live list's first entry had already flown when checked). LL2 allows 15 requests an hour without a key, so the database fetches once an hour and keeps a compact list (`ops.refresh_launches`, 21 kB instead of 253 kB). In the Space menu.
+
+Both sources send CORS `*`; terms checked: WFIGS is federal interagency public data with no licence stated; LL2 says the database is free and open to everyone but publishes no written terms on commercial use. Both marked "unverified" for commercial use. Migrations `20261217000100`, `…0200`. Missions and wildfires divisions now "partial": 15 of 20 partly live.
+
+**Bugs the tests caught this round:** a duplicate name in the test server's synthetic data (the server did not start, so every data step failed), and "1 of the next 2 launch is" on the launches page. Both fixed.
+
+**Checks:** 162 tests; click-through 25 of 25; axe 0 violations in both themes.

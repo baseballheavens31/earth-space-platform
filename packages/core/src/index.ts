@@ -16,3 +16,5 @@ export * from './providers/volcanoes';
 export * from './providers/tides';
 export * from './providers/nws';
 export * from './providers/rivers';
+export * from './providers/wildfires';
+export * from './providers/launches';

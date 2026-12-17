@@ -177,6 +177,7 @@ await step('your place: New York shows tides from the nearest station; Tromsø s
   expect(!(await page.$('section[aria-label="Tides"]')), 'Tromsø should have no tide card');
   expect(!(await page.$('section[aria-label="Weather"]')), 'Tromsø should have no NWS weather card');
   expect(!(await page.$('section[aria-label="Rivers"]')), 'Tromsø should have no rivers card');
+  expect(!(await page.$('section[aria-label="Wildfires"]')), 'Tromsø should have no wildfire card');
 });
 
 await step('your place: New York rivers card leads with the flooding gauge', async () => {
@@ -188,6 +189,34 @@ await step('your place: New York rivers card leads with the flooding gauge', asy
   expect(
     /1 of 3 gauges within 30 km is in flood/.test(r) && /Synthetic Creek at Testville/.test(r) && /Minor flooding: 9\.4 ft/.test(r),
     'rivers card: ' + r.slice(0, 200),
+  );
+});
+
+await step('your place: New York lists the nearby wildfire only', async () => {
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => /active wildfire/.test(document.querySelector('section[aria-label="Wildfires"]')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  const w = await text('section[aria-label="Wildfires"]');
+  expect(
+    /1 active wildfire reported within 100 km/.test(w) &&
+      /Synthetic Ridge Fire/.test(w) &&
+      /1\.3k acres, 40% contained/.test(w) &&
+      !/Faraway/.test(w),
+    'wildfire card: ' + w.slice(0, 200),
+  );
+});
+
+await step('launches page: hides flown launches, counts down, and spots nearby launches', async () => {
+  await go('/launches?place=new-york');
+  await page.waitForFunction(() => /Next: SYNTHETIC Testbird/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('main');
+  expect(
+    !/Already/.test(t) &&
+      /in 2 h|in 3 h/.test(t) &&
+      /1 of the next 2 launches is from a site within 500 km/.test(t) &&
+      /No earlier than/.test(t),
+    'launches page: ' + t.slice(0, 300),
   );
 });
 
@@ -212,7 +241,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 4 : 7), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 4 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

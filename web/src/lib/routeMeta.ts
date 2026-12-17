@@ -42,6 +42,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'The next meteor shower peaks, how bright the Moon will be, and the best time to watch from your location. Plus the full yearly calendar and viewing tips.',
   },
   {
+    path: '/launches',
+    title: 'Rocket launches: what is going up next',
+    description:
+      'Upcoming rocket launches worldwide with countdowns, providers, rockets and missions, and which launches are close enough to your location to see.',
+  },
+  {
     path: '/planets',
     title: 'The planets now: distances and best viewing dates',
     description:

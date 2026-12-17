@@ -17,7 +17,7 @@ const pages = [
   '/asteroids',
   '/satellites?place=london',
   '/events',
-  '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets',
+  '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets', '/launches',
   '/place?place=tromso', '/place?place=new-york',
   '/does-not-exist',
 ];

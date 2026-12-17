@@ -1,0 +1,62 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0712779393,
+     38.0193211711361
+    ]
+   },
+   "properties": {
+    "POOState": "US-CO",
+    "IncidentName": "Aspen Acres",
+    "IncidentSize": 102007,
+    "PercentContained": 96,
+    "UniqueFireIdentifier": "2026-COCUX-001160",
+    "FireDiscoveryDateTime": 1782734686000,
+    "ModifiedOnDateTime_dt": 1796916186093
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.350271039033,
+     45.1889456797331
+    ]
+   },
+   "properties": {
+    "POOState": "US-OR",
+    "IncidentName": "0449 PORCUPINE RIDGE",
+    "IncidentSize": 79200,
+    "PercentContained": 100,
+    "UniqueFireIdentifier": "2026-ORPRD-000449",
+    "FireDiscoveryDateTime": 1784164020000,
+    "ModifiedOnDateTime_dt": 1796334926030
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.288999304148,
+     35.3137649900966
+    ]
+   },
+   "properties": {
+    "POOState": "US-CA",
+    "IncidentName": "CANYON",
+    "IncidentSize": null,
+    "PercentContained": null,
+    "UniqueFireIdentifier": "2026-CAKRN-011295",
+    "FireDiscoveryDateTime": 1774057620000,
+    "ModifiedOnDateTime_dt": 1797272212247
+   }
+  }
+ ]
+}
