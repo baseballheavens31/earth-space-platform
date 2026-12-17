@@ -112,9 +112,9 @@ export default function LaunchesPage() {
               </p>
             ) : (
               <p className="mt-2">
-                {nearby.length} of the next {list.length} {nearby.length === 1 ? 'launch is' : 'launches are'} from a site within{' '}
-                {VISIBLE_KM} km: {nearby.map((l) => `${l.name} (${when(l, tz)})`).join('; ')}. A rocket is easiest to spot in twilight, when
-                its exhaust is still lit by the Sun.
+                {nearby.length} of the next {list.length} {list.length === 1 ? 'launch' : 'launches'} {nearby.length === 1 ? 'is' : 'are'}{' '}
+                from a site within {VISIBLE_KM} km: {nearby.map((l) => `${l.name} (${when(l, tz)})`).join('; ')}. A rocket is easiest to
+                spot in twilight, when its exhaust is still lit by the Sun.
               </p>
             )}
           </section>

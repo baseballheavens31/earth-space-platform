@@ -231,4 +231,4 @@ Both sources send CORS `*`; terms checked: WFIGS is federal interagency public d
 
 **Bugs the tests caught this round:** a duplicate name in the test server's synthetic data (the server did not start, so every data step failed), and "1 of the next 2 launch is" on the launches page. Both fixed.
 
-**Checks:** 162 tests; click-through 25 of 25; axe 0 violations in both themes.
+**Checks:** 162 tests; click-through 25 of 25 (after a second fix: the first wording fix did not apply because the formatter had split the line, and commit 06540fa went in with that check still failing; corrected in the next commit); axe 0 violations in both themes.
