@@ -15,4 +15,5 @@ export const COOPS_DEFAULT_BASE = 'https://api.tidesandcurrents.noaa.gov/api/pro
 export const NWS_DEFAULT_BASE = 'https://api.weather.gov';
 export const GIBS_DEFAULT_BASE_URL = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
 export const GBIF_DEFAULT_BASE_URL = 'https://api.gbif.org/v1';
+export const SPC_DEFAULT_BASE_URL = 'https://www.spc.noaa.gov/climo/reports';
 export const NWPS_DEFAULT_BASE = 'https://api.water.noaa.gov/nwps/v1';

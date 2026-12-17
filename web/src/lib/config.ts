@@ -5,6 +5,7 @@ import {
   NWPS_DEFAULT_BASE,
   GIBS_DEFAULT_BASE_URL,
   GBIF_DEFAULT_BASE_URL,
+  SPC_DEFAULT_BASE_URL,
   NWS_DEFAULT_BASE,
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
@@ -34,6 +35,9 @@ export const SUPABASE_DEFAULT_URL = 'https://clwvkuoquprsagwokkit.supabase.co';
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? SUPABASE_DEFAULT_URL;
 export const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_FRZAz0fSQbeVENxZvcWNWA_g7A6WsdO';
+
+/** NOAA Storm Prediction Center storm reports. */
+export const SPC_BASE: string = import.meta.env.VITE_SPC_BASE ?? SPC_DEFAULT_BASE_URL;
 
 /** GBIF biodiversity API. */
 export const GBIF_BASE: string = import.meta.env.VITE_GBIF_BASE ?? GBIF_DEFAULT_BASE_URL;
@@ -69,7 +73,8 @@ export const IS_NON_PRODUCTION_SOURCE =
   NWS_BASE !== NWS_DEFAULT_BASE ||
   NWPS_BASE !== NWPS_DEFAULT_BASE ||
   GIBS_BASE !== GIBS_DEFAULT_BASE_URL ||
-  GBIF_BASE !== GBIF_DEFAULT_BASE_URL;
+  GBIF_BASE !== GBIF_DEFAULT_BASE_URL ||
+  SPC_BASE !== SPC_DEFAULT_BASE_URL;
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;

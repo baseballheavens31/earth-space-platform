@@ -40,3 +40,8 @@ USGS and NOAA data are U.S. Government works. Do not edit values by hand.
 - `gbif-classes-nyc.json`, `gbif-species-facet-nyc.json`: GBIF occurrence search for 40.5–40.9° N, 74.2–73.8° W, 2025–2026, licences CC0 1.0 and CC BY 4.0 only, present records, faceted by class and by species (`limit=0`). 1,694,722 records, 99% birds.
 - `gbif-species-9510564.json`: `https://api.gbif.org/v1/species/9510564` trimmed to the fields used (American Robin).
 - Class keys checked live: 131 Amphibia, 180 Lecanoromycetes (lichens), 194 Pinopsida, 196 Liliopsida, 204 Actinopterygii, 212 Aves, 216 Insecta, 220 Magnoliopsida, 225 Gastropoda, 229 Malacostraca, 358 Reptilia, 359 Mammalia, 367 Arachnida, 7228684 Polypodiopsida.
+
+## Round 21 (fetched 17 December 2026, ~06:45 UTC, from the database server; CORS `*`)
+
+- `spc-reports-251228.csv`: NOAA Storm Prediction Center storm reports for 28 December 2025, `https://www.spc.noaa.gov/climo/reports/251228_rpts.csv` (18 tornado, ~100 wind, 2 hail reports), trimmed to 4 tornado, 5 wind and 2 hail rows; rows unchanged. Times are UTC within a report day from 12:00 UTC to 11:59 UTC the next day (rows from 0018 onward belong to 29 December). `today.csv` and `yesterday.csv` have the same layout.
+- NWS `alerts/active?status=actual&event=Tornado Warning,Tornado Watch,…` (comma-separated event list) answered 200.

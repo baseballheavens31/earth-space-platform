@@ -12,6 +12,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/launches': ['rocket', 'launch', 'spacex', 'nasa', 'countdown', 'falcon'],
   '/satellites': ['iss', 'space station', 'tiangong', 'satellite pass', 'see the iss'],
   '/asteroids': ['near earth object', 'close approach', 'asteroid', 'comet'],
+  '/severe-storms': ['tornado', 'tornadoes', 'twister', 'hail', 'thunderstorm', 'severe weather', 'storm reports', 'tornado warning'],
   '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
   '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

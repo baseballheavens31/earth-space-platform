@@ -204,7 +204,11 @@ export const DIVISIONS: Division[] = [
     name: 'Natural hazards and disaster intelligence',
     summary: 'Cross-hazard events, exposure, disaster history and recovery.',
     status: 'partial',
-    liveFeatures: ['Open wildfires, volcanoes, storms and ice events worldwide (NASA EONET)', 'Earthquakes and events near any place'],
+    liveFeatures: [
+      'Tornado and severe thunderstorm watches and warnings, and today’s storm reports (SPC)',
+      'Open wildfires, volcanoes, storms and ice events worldwide (NASA EONET)',
+      'Earthquakes and events near any place',
+    ],
     href: '/events',
     targetPhase: 3,
     keywords: ['hazard', 'disaster', 'tsunami', 'flood', 'heat', 'drought'],

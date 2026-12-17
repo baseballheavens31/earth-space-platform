@@ -164,7 +164,9 @@ await step('light page: four light windows, rainbow times and the shadow line', 
 
 await step('wildlife page: headline share, groups with top species, GBIF link', async () => {
   await go('/wildlife?place=new-york');
-  await page.waitForFunction(() => /records within about 20 km/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(() => /records within about 20 km/.test(document.querySelector('main')?.textContent ?? ''), {
+    timeout: 15000,
+  });
   const t = await text('main');
   expect(
     /1,200 records within about 20 km of New York/.test(t) &&
@@ -174,6 +176,22 @@ await step('wildlife page: headline share, groups with top species, GBIF link', 
       /See every record/.test(t),
     'wildlife page: ' + t.slice(600, 900),
   );
+});
+
+await step('severe storms: alerts in force, tornado warning listed, reports switch days', async () => {
+  await go('/severe-storms');
+  await page.waitForFunction(() => /1 tornado warning, 1 tornado watch in force/.test(document.querySelector('main')?.textContent ?? ''), {
+    timeout: 15000,
+  });
+  await page.waitForFunction(
+    () => /1 tornado report, 1 damaging wind report and 1 large hail report/.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
+  const t = await text('main');
+  expect(/Synthetic County, OK/.test(t) && /1.75 in hail/.test(t) && /70 mph gust/.test(t), 'severe storms page: ' + t.slice(0, 200));
+  const btns = await page.$$('[aria-label="Report day"] button');
+  await btns[1].click();
+  await page.waitForFunction(() => /0 tornado reports/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
 });
 
 await step('asteroids table lists approaches', async () => {
@@ -286,7 +304,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 8 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 9 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

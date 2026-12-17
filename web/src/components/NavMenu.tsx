@@ -10,6 +10,7 @@ export interface MenuLink {
 
 export const EARTH_LINKS: MenuLink[] = [
   { to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
+  { to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
   { to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
   { to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
   { to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },

@@ -60,6 +60,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Every solar and lunar eclipse in the next five years, and what each looks like from your location: coverage, totality, times and whether the Moon is up.',
   },
   {
+    path: '/severe-storms',
+    title: 'Tornadoes and severe storms today',
+    description:
+      'Tornado and severe thunderstorm watches and warnings in force across the US now, and today’s tornado, damaging wind and hail reports on a map.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

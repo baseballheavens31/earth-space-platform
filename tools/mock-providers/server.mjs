@@ -665,6 +665,49 @@ const server = http.createServer((req, res) => {
     }));
     return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
   }
+  if (url.pathname === '/nws/alerts/active' && url.searchParams.get('event')) {
+    return send(res, 200, {
+      type: 'FeatureCollection',
+      features: [
+        {
+          properties: {
+            id: 'TEST-TOR-1',
+            event: 'Tornado Warning',
+            status: 'Actual',
+            severity: 'Extreme',
+            senderName: 'NWS Test Office',
+            sent: new Date(NOW - 600_000).toISOString(),
+            ends: new Date(NOW + 1_800_000).toISOString(),
+            areaDesc: 'Synthetic County, OK',
+          },
+        },
+        {
+          properties: {
+            id: 'TEST-TOA-1',
+            event: 'Tornado Watch',
+            status: 'Actual',
+            severity: 'Severe',
+            senderName: 'NWS Storm Prediction Center',
+            sent: new Date(NOW - 3_600_000).toISOString(),
+            areaDesc: 'Parts of OK and KS',
+          },
+        },
+      ],
+    });
+  }
+  if (url.pathname === '/spc/today.csv' || url.pathname === '/spc/yesterday.csv') {
+    const today = url.pathname.endsWith('today.csv');
+    const rows = ['Time,F_Scale,Location,County,State,Lat,Lon,Comments'];
+    if (today) rows.push('1830,UNK,2 N Synthetic,Test,OK,35.5,-97.5,SYNTHETIC tornado report. (OUN)');
+    rows.push(
+      'Time,Speed,Location,County,State,Lat,Lon,Comments',
+      '1900,70,Mockton,Test,KS,37.7,-97.3,SYNTHETIC wind report. (ICT)',
+      'Time,Size,Location,County,State,Lat,Lon,Comments',
+      '1915,175,Fakeville,Test,TX,33.2,-97.1,SYNTHETIC hail report. (FWD)',
+    );
+    res.writeHead(200, { 'content-type': 'text/csv', 'access-control-allow-origin': '*' });
+    return res.end(rows.join('\n') + '\n');
+  }
   if (url.pathname === '/nws/alerts/active') {
     const [lat, lon] = (url.searchParams.get('point') ?? '0,0').split(',').map(Number);
     const ny = Math.abs(lat - 40.7) < 0.5 && Math.abs(lon + 74.0) < 0.5;

@@ -170,3 +170,12 @@ export async function fetchNwsAlerts(lat: number, lon: number, signal?: AbortSig
   if (!r.ok) throw new ProviderError('http', `Weather alerts are unavailable right now (HTTP ${r.status}).`, r.status);
   return parseAlerts(await r.json());
 }
+
+export const SEVERE_EVENTS = ['Tornado Warning', 'Tornado Watch', 'Severe Thunderstorm Warning', 'Severe Thunderstorm Watch'] as const;
+
+/** Active alerts of the given types anywhere in the US. */
+export async function fetchNwsAlertsByEvent(events: readonly string[], signal?: AbortSignal, base = NWS_DEFAULT_BASE): Promise<NwsAlert[]> {
+  const r = await getNws(`${base}/alerts/active?status=actual&event=${events.map(encodeURIComponent).join(',')}`, signal);
+  if (!r.ok) throw new ProviderError('http', `Weather alerts are unavailable right now (HTTP ${r.status}).`, r.status);
+  return parseAlerts(await r.json());
+}
