@@ -219,9 +219,17 @@ await step('oceans: nearest buoys to New York and biggest waves', async () => {
 
 await step('drought: headline, change, chart and state filter', async () => {
   await go('/drought');
-  await page.waitForFunction(() => /29% of the US is in drought as of December 8, 2026/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(
+    () => /29% of the US is in drought as of December 8, 2026/.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
   const t = await text('main');
-  expect(/down from 35% four weeks earlier/.test(t) && /5\.7% is in extreme or exceptional drought/.test(t) && /A year earlier, 30% was in drought/.test(t), 'drought headline: ' + t.slice(0, 400));
+  expect(
+    /down from 35% four weeks earlier/.test(t) &&
+      /5\.7% is in extreme or exceptional drought/.test(t) &&
+      /A year earlier, 30% was in drought/.test(t),
+    'drought headline: ' + t.slice(0, 400),
+  );
   expect((await page.$$('svg[role="img"][aria-label*="Share of the US in drought"]')).length === 1, 'trend chart');
   const rows = await page.$$eval('table tbody tr th', (ths) => ths.map((th) => th.textContent));
   expect(rows[0] === 'Texas' && rows.length === 5, 'state order: ' + rows.join(','));
@@ -234,6 +242,23 @@ await step('drought: headline, change, chart and state filter', async () => {
 await step('oceans: sea surface temperature map and legend', async () => {
   await go('/oceans?place=new-york');
   await page.waitForSelector('[aria-label^="Map of sea surface temperature"]', { timeout: 15000 });
+});
+
+await step('tsunamis: US advisory in force and latest bulletins', async () => {
+  await go('/tsunamis');
+  await page.waitForFunction(
+    () =>
+      /Synthetic Coast, AK/.test(document.querySelector('main')?.textContent ?? '') &&
+      /Tsunami advisory: Synthetic 80 Miles S of Testport, Alaska/i.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
+  const t = await text('main');
+  expect(
+    /Preliminary earthquake magnitude 7\.4/.test(t) &&
+      /Information statement: Synthetic Mock Islands Region/.test(t) &&
+      /There is NO tsunami threat/.test(t),
+    'tsunami page: ' + t.slice(0, 400),
+  );
 });
 
 await step('asteroids table lists approaches', async () => {
@@ -346,7 +371,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 12 : 8), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 13 : 8), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }

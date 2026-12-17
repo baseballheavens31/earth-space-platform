@@ -23,3 +23,4 @@ export * from './providers/gbif';
 export * from './providers/spc';
 export * from './providers/oceans';
 export * from './providers/drought';
+export * from './providers/tsunami';

@@ -84,6 +84,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'How much of the US and each state is in drought this week, the two-year trend, and what D0 to D4 mean, from the U.S. Drought Monitor.',
   },
   {
+    path: '/tsunamis',
+    title: 'Tsunami warnings and bulletins now',
+    description:
+      'Tsunami warnings, advisories and watches in force on US coasts, the latest bulletins from the US Tsunami Warning Centers, and what to do.',
+  },
+  {
     path: '/volcanoes',
     title: 'US volcano alert levels',
     description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',

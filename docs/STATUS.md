@@ -285,3 +285,9 @@ The header search now indexes every prerendered page (title, description and eve
 - **Sea surface temperature** map on /oceans: NASA GIBS GHRSST MUR daily analysis (CORS *, PNG to level 7), two days back so the analysis is complete. Legend colours sampled from NASA's published colormap XML at 3 °C steps, labelled in °C and °F.
 - **/drought**: U.S. Drought Monitor via `ops.refresh_drought()` (no CORS; daily copy, ~20 kB): two years of weekly US totals and five weeks for every state and Puerto Rico. Headline share in drought (D1+), four-week and one-year change, a stacked two-year chart in the Drought Monitor's own colours, a filterable state table with the worst level covering at least 1%, and what D0–D4 mean. Values checked against the raw CSV.
 - Checks: typecheck clean; tests core 161, web 35, ingest 10; e2e 34/34; axe 0 in dark and light (scrollable state table made keyboard-reachable).
+
+## Round 23: tsunamis (17 December 2026)
+
+- **/tsunamis**: US tsunami warnings, advisories and watches in force (NWS, browser, every 2 minutes) and the latest bulletin from each US Tsunami Warning Center, copied every 5 minutes by `ops.refresh_tsunami()` (tsunami.gov has no CORS). Natural-warning guidance leads the page; alert levels explained. Shouted region names are tidied ("CHIAPAS MEXICO" → "Chiapas Mexico"); bulletin links must point at tsunami.gov.
+- Checks: tests core 165, web 35, ingest 10; e2e 35/35; axe 0 in dark and light.
+- The Earth menu now has 13 links; regrouping it (Hazards / Land and water / Ocean and air) is a next UX step.

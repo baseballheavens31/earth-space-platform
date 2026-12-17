@@ -11,6 +11,7 @@ export interface MenuLink {
 export const EARTH_LINKS: MenuLink[] = [
   { to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
   { to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
+  { to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
   { to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
   { to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { to: '/drought', label: 'Drought', hint: 'Every state this week' },

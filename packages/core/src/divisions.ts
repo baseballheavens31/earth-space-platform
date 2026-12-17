@@ -211,6 +211,7 @@ export const DIVISIONS: Division[] = [
     summary: 'Cross-hazard events, exposure, disaster history and recovery.',
     status: 'partial',
     liveFeatures: [
+      'Tsunami alerts for US coasts and the latest Tsunami Warning Center bulletins',
       'Hurricanes and tropical storms being tracked (NHC)',
       'Tornado and severe thunderstorm watches and warnings, and today’s storm reports (SPC)',
       'Open wildfires, volcanoes, storms and ice events worldwide (NASA EONET)',

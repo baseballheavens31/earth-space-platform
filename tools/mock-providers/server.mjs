@@ -428,6 +428,35 @@ const CACHE = {
       ],
     },
   },
+  'tsunami-bulletins': {
+    dataset_id: 'tsunami-bulletins',
+    source_url: 'mock',
+    fetched_at: agoIso(2 * 60_000),
+    body: {
+      bulletins: [
+        {
+          center: 'National Tsunami Warning Center',
+          region: 'SYNTHETIC 80 miles S of Testport, Alaska',
+          issued: agoIso(20 * 60_000),
+          lat: 55,
+          lon: -160,
+          category: 'Advisory',
+          magnitude: 7.4,
+          bulletinUrl: 'https://www.tsunami.gov/events/PAAQ/test.txt',
+        },
+        {
+          center: 'Pacific Tsunami Warning Center',
+          region: 'SYNTHETIC MOCK ISLANDS REGION',
+          issued: agoIso(3 * 86_400_000),
+          lat: -20,
+          lon: -175,
+          category: 'Information',
+          magnitude: 6.1,
+          note: 'There is NO tsunami threat.',
+        },
+      ],
+    },
+  },
   'usdm-drought': {
     dataset_id: 'usdm-drought',
     source_url: 'mock',
@@ -734,6 +763,25 @@ const server = http.createServer((req, res) => {
       probabilityOfPrecipitation: { value: [0, 10, 20][i] },
     }));
     return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
+  }
+  if (url.pathname === '/nws/alerts/active' && /Tsunami/.test(url.searchParams.get('event') ?? '')) {
+    return send(res, 200, {
+      type: 'FeatureCollection',
+      features: [
+        {
+          properties: {
+            id: 'TEST-TSU-1',
+            event: 'Tsunami Advisory',
+            status: 'Actual',
+            severity: 'Moderate',
+            senderName: 'NWS National Tsunami Warning Center',
+            sent: new Date(NOW - 900_000).toISOString(),
+            expires: new Date(NOW + 7_200_000).toISOString(),
+            areaDesc: 'Synthetic Coast, AK',
+          },
+        },
+      ],
+    });
   }
   if (url.pathname === '/nws/alerts/active' && url.searchParams.get('event')) {
     return send(res, 200, {
