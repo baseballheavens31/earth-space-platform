@@ -1,9 +1,41 @@
 import { DIVISIONS, GLOSSARY, type SearchDoc } from '@esi/core';
+import { STATIC_ROUTES } from './routeMeta';
+
+/** Extra words people use for each page, beyond its title and description. */
+const PAGE_KEYWORDS: Record<string, string[]> = {
+  '/place': ['my location', 'near me', 'local', 'weather', 'tides', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
+  '/space-weather': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
+  '/sky': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
+  '/meteor-showers': ['shooting stars', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
+  '/eclipses': ['solar eclipse', 'lunar eclipse', 'blood moon', 'totality', 'annular'],
+  '/planets': ['mars', 'jupiter', 'saturn', 'venus', 'mercury', 'opposition', 'solar system'],
+  '/launches': ['rocket', 'launch', 'spacex', 'nasa', 'countdown', 'falcon'],
+  '/satellites': ['iss', 'space station', 'tiangong', 'satellite pass', 'see the iss'],
+  '/asteroids': ['near earth object', 'close approach', 'asteroid', 'comet'],
+  '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
+  '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
+  '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],
+  '/earth-from-space': ['satellite image', 'satellite photo', 'nasa', 'clouds', 'smoke', 'imagery'],
+  '/magnetic-field': ['compass', 'declination', 'magnetic north', 'true north', 'magnetic variation'],
+  '/light': ['golden hour', 'blue hour', 'rainbow', 'photography', 'shadow', 'halo', 'sun dogs', 'green flash'],
+  '/wildlife': ['birds', 'animals', 'plants', 'insects', 'species', 'biodiversity', 'nature'],
+};
 
 const STATUS_LABEL = { live: 'Live', partial: 'Partly live', planned: 'Planned, not available yet' } as const;
 
 /** Static pages, tools, concepts and divisions. Events are added at query time. */
 export const STATIC_SEARCH_DOCS: SearchDoc[] = [
+  // Every prerendered page, except the ones given hand-written entries below.
+  ...STATIC_ROUTES.filter((r) => r.path !== '/' && !['/earthquakes', '/learn/magnitude', '/coverage', '/methodology'].includes(r.path)).map(
+    (r): SearchDoc => ({
+      id: `page:${r.path}`,
+      kind: 'page',
+      title: r.title,
+      subtitle: r.description,
+      keywords: PAGE_KEYWORDS[r.path] ?? [],
+      href: r.path,
+    }),
+  ),
   {
     id: 'page:earthquakes',
     kind: 'page',
@@ -44,25 +76,22 @@ export const STATIC_SEARCH_DOCS: SearchDoc[] = [
     keywords: ['sources', 'trust', 'accuracy', 'licence', 'license', 'attribution', 'limitations'],
     href: '/methodology',
   },
-  ...GLOSSARY.map(
-    (g): SearchDoc => ({
-      id: `concept:${g.slug}`,
-      kind: 'concept',
-      title: g.term,
-      subtitle: g.quick,
-      href: `${g.topic === 'space-weather' ? '/space-weather' : '/learn/magnitude'}#${g.slug}`,
-    }),
-  ),
-  ...DIVISIONS.map(
-    (d): SearchDoc => ({
-      id: `division:${d.slug}`,
-      kind: 'division',
-      title: d.name,
-      subtitle: `${STATUS_LABEL[d.status]}. ${d.summary}`,
-      keywords: d.keywords,
-      href: d.href ?? `/coverage#${d.slug}`,
-    }),
-  ),
+  ...GLOSSARY.map((g): SearchDoc => ({
+    id: `concept:${g.slug}`,
+    kind: 'concept',
+    title: g.term,
+    subtitle: g.quick,
+    // An entry's own page wins; otherwise its topic page, anchored to the entry.
+    href: g.href ?? `${g.topic === 'space-weather' ? '/space-weather' : '/learn/magnitude'}#${g.slug}`,
+  })),
+  ...DIVISIONS.map((d): SearchDoc => ({
+    id: `division:${d.slug}`,
+    kind: 'division',
+    title: d.name,
+    subtitle: `${STATUS_LABEL[d.status]}. ${d.summary}`,
+    keywords: d.keywords,
+    href: d.href ?? `/coverage#${d.slug}`,
+  })),
 ];
 
 export const KIND_LABEL: Record<SearchDoc['kind'], string> = {

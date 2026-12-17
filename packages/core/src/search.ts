@@ -40,6 +40,20 @@ const SYNONYMS: Record<string, string[]> = {
   bigger: ['magnitude'],
   compare: ['calculator', 'magnitude'],
   calc: ['calculator'],
+  rocket: ['launch'],
+  rockets: ['launches'],
+  compass: ['declination'],
+  fire: ['wildfire'],
+  fires: ['wildfires'],
+  flooding: ['flood'],
+  tide: ['tides'],
+  bird: ['birds'],
+  animal: ['wildlife'],
+  animals: ['wildlife'],
+  rainbows: ['rainbow'],
+  shooting: ['meteor'],
+  aurora: ['aurora'],
+  iss: ['iss'],
 };
 
 export function normalize(input: string): string {

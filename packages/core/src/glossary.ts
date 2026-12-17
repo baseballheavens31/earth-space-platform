@@ -131,7 +131,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Solar eclipses are total, annular (a ring of Sun left around the Moon) or partial, and each is seen only along a narrow path or a wider region. Lunar eclipses are total, partial or penumbral (a faint dimming), and can be seen from anywhere the Moon is above the horizon. Never look at the Sun without proper eclipse glasses except during totality.',
     related: [],
-    href: '/sky',
+    href: '/eclipses',
   },
   {
     slug: 'meteor-shower',
@@ -141,7 +141,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'The zenithal hourly rate (ZHR) is how many meteors one observer would see in an hour under a perfectly dark sky with the radiant straight overhead. Real counts are lower: a radiant 30° up roughly halves the rate, and moonlight or city lights hide the fainter meteors.',
     related: ['eclipse'],
-    href: '/sky',
+    href: '/meteor-showers',
   },
   {
     slug: 'solar-flare',
