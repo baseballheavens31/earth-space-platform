@@ -353,3 +353,11 @@ Based on the demand research (Wikipedia page views and a look at who ranks; no k
 - Menu: "Aurora and space weather", "ISS tracker", "Full moons", "Solstices and equinoxes". No URLs were renamed.
 - Still noindex: going public is SITE_INDEXING=on in Vercel plus a redeploy, only when the owner says so.
 Checks: core 193 tests, web 40, e2e 41/41, axe 0 violations (new pages included).
+
+## Round 32: best-in-niche tools (18 December 2026)
+
+- Eclipse path maps: core astronomy/eclipsePath.ts works out the path of totality (or of the ring) from the Moon's shadow cone, in about 30 ms. Tested against NASA path widths (2024, Feb 2027, Aug 2027, 2028, all within 10 km) and known cities inside and outside the 2024 and 2027 paths. Each solar eclipse page now has the map (path, centre line, cities shaded by coverage, your place), the longest totality and the path width.
+- Live aurora oval: NOAA's OVATION model (json/ovation_aurora_latest.json, loaded by the browser, CORS allowed) drawn on a world map with the night side shaded; chance overhead at your place, best chance within about 800 km, strongest now in each hemisphere, and a plain sentence on whether to look. Refreshes every 5 minutes.
+- Hurricane forecast cones: new job ops.refresh_nhc_cones (pg_cron 9,39 past the hour) copies each active storm's cone, forecast track and points and past track from NOAA's NHC map service into provider_cache 'nhc-forecast-cones'. The hurricane map draws them, and each storm gets a one-line forecast (peak strength and where it is expected in up to 5 days). No requests when nothing is active.
+- Full moon page: place picker, moonrise and moonset for each full moon.
+Checks: core 206 tests, web 42, e2e 41/41, axe 0 violations in dark and light.

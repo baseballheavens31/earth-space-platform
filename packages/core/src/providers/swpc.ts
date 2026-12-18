@@ -22,6 +22,7 @@ export const swpcUrls = (base: string = SWPC_DEFAULT_BASE) => ({
   solarWind: `${base}/json/rtsw/rtsw_wind_1m.json`,
   xrays: `${base}/json/goes/primary/xrays-1-day.json`,
   flares: `${base}/json/goes/primary/xray-flares-7-day.json`,
+  ovation: `${base}/json/ovation_aurora_latest.json`,
 });
 
 type Row = Record<string, unknown>;
@@ -325,4 +326,80 @@ export async function fetchXrays(opts: FetchOptions = {}) {
 export async function fetchFlares(opts: FetchOptions = {}) {
   const sourceUrl = swpcUrls(opts.baseUrl).flares;
   return parseFlares(await getSwpcJson(sourceUrl, opts), { fetchedAt: (opts.now?.() ?? new Date()).toISOString(), sourceUrl });
+}
+
+/**
+ * NOAA's OVATION aurora model: the chance (0 to 100 %) of aurora overhead on a 1-degree grid, for about an hour
+ * ahead. Stored compactly: index (lon 0..359) * 181 + (lat + 90).
+ */
+export interface OvationGrid {
+  observed: string;
+  forecast: string;
+  /** Percent chance, 0 to 100, Uint8 per cell. */
+  cells: Uint8Array;
+  /** Highest chance anywhere in each hemisphere. */
+  maxNorth: number;
+  maxSouth: number;
+  sourceUrl: string;
+}
+
+export function parseOvation(json: unknown, sourceUrl = ''): OvationGrid {
+  const o = json as Record<string, unknown> | null;
+  const coords = o?.coordinates;
+  if (!o || !Array.isArray(coords) || coords.length < 1000)
+    throw new ProviderError('schema', 'The NOAA aurora model returned an unexpected format.');
+  const cells = new Uint8Array(360 * 181);
+  let maxNorth = 0;
+  let maxSouth = 0;
+  for (const c of coords) {
+    if (!Array.isArray(c) || c.length < 3) continue;
+    const lon = Math.round(Number(c[0]));
+    const lat = Math.round(Number(c[1]));
+    const v = Number(c[2]);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) || !Number.isFinite(v) || lon < 0 || lon > 359 || lat < -90 || lat > 90) continue;
+    const p = Math.max(0, Math.min(100, Math.round(v)));
+    cells[lon * 181 + lat + 90] = p;
+    // Ignore the polar caps, where the model reports a constant background.
+    if (lat >= 45 && lat <= 85) maxNorth = Math.max(maxNorth, p);
+    if (lat <= -45 && lat >= -85) maxSouth = Math.max(maxSouth, p);
+  }
+  return {
+    observed: String(o['Observation Time'] ?? ''),
+    forecast: String(o['Forecast Time'] ?? ''),
+    cells,
+    maxNorth,
+    maxSouth,
+    sourceUrl,
+  };
+}
+
+/** The model's chance of aurora overhead at a place (nearest grid cell). */
+export function ovationAt(g: OvationGrid, lat: number, lon: number): number {
+  const lo = ((Math.round(lon) % 360) + 360) % 360;
+  const la = Math.max(-90, Math.min(90, Math.round(lat)));
+  return g.cells[lo * 181 + la + 90] ?? 0;
+}
+
+/**
+ * The best chance within `km` of a place: aurora high in the sky can be seen from several hundred kilometres
+ * away, low on the horizon toward the pole.
+ */
+export function ovationNear(g: OvationGrid, lat: number, lon: number, km = 800): number {
+  const dLat = km / 111;
+  let best = 0;
+  for (let la = Math.ceil(lat - dLat); la <= Math.floor(lat + dLat); la += 1) {
+    if (la < -90 || la > 90) continue;
+    const dLon = dLat / Math.max(0.1, Math.cos((la * Math.PI) / 180));
+    for (let lo = Math.ceil(lon - dLon); lo <= Math.floor(lon + dLon); lo += 1) {
+      const dy = (la - lat) * 111;
+      const dx = (lo - lon) * 111 * Math.cos((la * Math.PI) / 180);
+      if (dx * dx + dy * dy <= km * km) best = Math.max(best, ovationAt(g, la, lo));
+    }
+  }
+  return best;
+}
+
+export async function fetchOvation(opts: FetchOptions = {}): Promise<OvationGrid> {
+  const sourceUrl = swpcUrls(opts.baseUrl).ovation;
+  return parseOvation(await getSwpcJson(sourceUrl, opts), sourceUrl);
 }

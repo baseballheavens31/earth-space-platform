@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ECLIPSE_CITIES,
@@ -11,12 +11,16 @@ import {
   type LocalSolarEclipse,
   type LunarEclipse,
 } from '@esi/core/eclipses';
+import { solarEclipsePath } from '@esi/core/eclipse-path';
+import { LoadingBlock } from '../components/States';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { eclipseTitle } from '../lib/eclipseRoutes';
 import NotFound from './NotFound';
+
+const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
 
 const fmtUtcDate = (d: Date) =>
   new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
@@ -133,6 +137,14 @@ export default function EclipseEventPage() {
     };
   }, [found]);
 
+  // The path takes about 30 ms, so it is worked out in the browser rather than shipped in the page.
+  const path = useMemo(() => (mounted && found?.body === 'solar' ? solarEclipsePath(found.eclipse.peak) : null), [mounted, found]);
+  const longest = useMemo(() => {
+    if (!found || found.body !== 'solar' || found.eclipse.latitude === null || found.eclipse.longitude === null) return null;
+    const v = solarEclipseAt(found.eclipse.peak, found.eclipse.latitude, found.eclipse.longitude);
+    return v?.central ? dur(v.central.start, v.central.end) : null;
+  }, [found]);
+
   if (!found || !title || !cities) return <NotFound />;
   const e = found.eclipse;
   const past = e.peak.getTime() < now.getTime();
@@ -151,7 +163,7 @@ export default function EclipseEventPage() {
       />
       {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">This eclipse has happened. The times below are kept for reference.</p>}
 
-      <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-3">
+      <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="border-t border-border pt-3">
           <dt className="text-sm text-muted">Date of greatest eclipse</dt>
           <dd className="mt-1 font-display text-xl">{fmtUtcDate(e.peak)}</dd>
@@ -181,7 +193,70 @@ export default function EclipseEventPage() {
             </dd>
           </div>
         )}
+        {longest && (
+          <div className="border-t border-border pt-3">
+            <dt className="text-sm text-muted">{e.kind === 'annular' ? 'Longest ring of fire' : 'Longest totality'}</dt>
+            <dd className="mt-1 font-display text-xl">{longest}</dd>
+          </div>
+        )}
+        {path && (
+          <div className="border-t border-border pt-3">
+            <dt className="text-sm text-muted">Path width at greatest eclipse</dt>
+            <dd className="mt-1 font-display text-xl">
+              {Math.round(path.widthKm)} km ({Math.round(path.widthKm * 0.621)} miles)
+            </dd>
+          </div>
+        )}
       </dl>
+
+      {found.body === 'solar' && (
+        <section aria-labelledby="map-heading" className="mt-14">
+          <h2 id="map-heading" className="text-3xl">
+            {e.kind === 'partial' ? 'Where it can be seen' : e.kind === 'annular' ? 'Path of the ring of fire' : 'Path of totality'}
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            {e.kind === 'partial'
+              ? 'Cities are shaded by how much of the Sun is covered: pale for a small bite, red for most of it.'
+              : `Inside the ${e.kind === 'annular' ? 'amber' : 'violet'} band the eclipse is ${e.kind === 'annular' ? 'annular' : 'total'}; the dashed line is the centre, where it lasts longest. Outside the band it is partial. Cities are shaded by how much of the Sun is covered, and your place is the blue dot.`}
+          </p>
+          <div className="mt-5">
+            {mounted ? (
+              <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+                <EclipsePathMap
+                  path={path}
+                  kind={e.kind as 'total' | 'annular' | 'hybrid' | 'partial'}
+                  cities={
+                    cities.body === 'solar'
+                      ? cities.seen.map(({ c, v }) => ({
+                          name: c.name,
+                          lat: c.lat,
+                          lon: c.lon,
+                          coverage: (v as LocalSolarEclipse).obscuration,
+                          central: !!(v as LocalSolarEclipse).central,
+                        }))
+                      : []
+                  }
+                  place={{ lat: place.lat, lon: place.lon, name: place.name }}
+                  greatest={
+                    found.eclipse.latitude !== null && found.eclipse.longitude !== null
+                      ? [found.eclipse.latitude, found.eclipse.longitude]
+                      : null
+                  }
+                  ariaLabel={`Map of the ${e.kind} solar eclipse of ${fmtUtcDate(e.peak)}. The table of city times below has the same information.`}
+                />
+              </Suspense>
+            ) : (
+              <LoadingBlock label="Loading the map…" />
+            )}
+          </div>
+          {path && (
+            <p className="mt-3 text-sm text-muted">
+              The shadow touches the Earth from {fmtUtcTime(path.start)} to {fmtUtcTime(path.end)}. Path calculated from the geometry of the
+              Moon’s shadow; near the edges, check the times for your exact spot with the place picker below.
+            </p>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby="yours-heading" className="mt-14">
         <h2 id="yours-heading" className="text-3xl">

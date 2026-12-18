@@ -1,7 +1,7 @@
-import { useCallback, useMemo } from 'react';
+import { lazy, Suspense, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
-import { GLOSSARY, fetchKp, fetchKpForecast, fetchSolarWind, gScale } from '@esi/core';
+import { GLOSSARY, fetchKp, fetchKpForecast, fetchOvation, fetchSolarWind, gScale, ovationAt, ovationNear } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { AuroraCard } from '../components/AuroraCard';
 import { usePlace } from '../components/PlacePicker';
@@ -18,6 +18,10 @@ import { usePolled } from '../hooks/usePolled';
 import { SWPC_BASE, SWPC_REFRESH_MS } from '../lib/config';
 import { activityWord, forecastPeak, kpThirds, latestKp, latestWind, meanSpeed, mergeKp } from '../lib/spaceWeather';
 import { formatRelative, formatUtc } from '../lib/format';
+import { subsolarPoint } from '../lib/subsolar';
+
+const AuroraMap = lazy(() => import('../components/AuroraMap'));
+const OVATION_REFRESH_MS = 5 * 60_000;
 
 const SOURCE = 'NOAA Space Weather Prediction Center';
 
@@ -25,6 +29,11 @@ export default function SpaceWeatherPage() {
   usePageTitle('Space weather now');
   const nowMs = useNow(60_000);
   const { place } = usePlace();
+  const oval = usePolled(
+    useCallback((signal: AbortSignal) => fetchOvation({ baseUrl: SWPC_BASE, signal }), []),
+    OVATION_REFRESH_MS,
+    'the aurora forecast map',
+  );
   const kp = usePolled(
     useCallback((signal: AbortSignal) => fetchKp({ baseUrl: SWPC_BASE, signal }), []),
     SWPC_REFRESH_MS,
@@ -198,6 +207,69 @@ export default function SpaceWeatherPage() {
           NOAA's OVATION model turns the solar wind measured upstream of Earth into the chance of seeing aurora in the next hour or so.
         </p>
         <AuroraCard place={place} showChangeLink />
+
+        <h3 className="mt-12 font-display text-2xl">Aurora oval now</h3>
+        <p className="mt-2 max-w-3xl text-muted">
+          Where NOAA's model expects aurora in the next 30 to 90 minutes. Green is a low chance overhead, yellow medium, red high. The shaded
+          half of the map is night, the only place aurora can be seen.
+        </p>
+        {oval.error && !oval.data ? (
+          <ErrorState title="The aurora forecast map is unavailable" message={oval.error.message} onRetry={oval.refresh} />
+        ) : !oval.data ? (
+          <LoadingBlock label="Loading NOAA's aurora forecast…" />
+        ) : (
+          <>
+            <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-3">
+              <div className="border-t border-border pt-3">
+                <dt className="text-sm text-muted">Chance overhead at {place.name}</dt>
+                <dd className="mt-1 font-display text-2xl">{ovationAt(oval.data, place.lat, place.lon)}%</dd>
+              </div>
+              <div className="border-t border-border pt-3">
+                <dt className="text-sm text-muted">Best chance within view (about 800 km)</dt>
+                <dd className="mt-1 font-display text-2xl">{ovationNear(oval.data, place.lat, place.lon)}%</dd>
+              </div>
+              <div className="border-t border-border pt-3">
+                <dt className="text-sm text-muted">Strongest anywhere now</dt>
+                <dd className="mt-1 font-display text-2xl">
+                  {oval.data.maxNorth}% north, {oval.data.maxSouth}% south
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-3 max-w-3xl">
+              {(() => {
+                const sun = subsolarPoint(new Date());
+                const r = Math.PI / 180;
+                const alt =
+                  Math.asin(
+                    Math.sin(place.lat * r) * Math.sin(sun.lat * r) +
+                      Math.cos(place.lat * r) * Math.cos(sun.lat * r) * Math.cos((place.lon - sun.lon) * r),
+                  ) / r;
+                const near = ovationNear(oval.data, place.lat, place.lon);
+                if (alt > -6) return `It is daylight or twilight in ${place.name} now, so aurora cannot be seen there until it is dark.`;
+                if (near >= 30) return `It is dark in ${place.name} and the oval is close: look toward the ${place.lat >= 0 ? 'north' : 'south'} from somewhere away from lights.`;
+                if (near >= 10) return `It is dark in ${place.name}. Aurora may show low on the ${place.lat >= 0 ? 'northern' : 'southern'} horizon, often clearer in a phone photo than to the eye.`;
+                return `It is dark in ${place.name}, but the oval is too far away for aurora there right now.`;
+              })()}
+            </p>
+            <div className="mt-5">
+              <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+                <AuroraMap
+                  grid={oval.data}
+                  place={place}
+                  ariaLabel={`Map of NOAA's aurora forecast. Chance overhead at ${place.name}: ${ovationAt(oval.data, place.lat, place.lon)}%. The figures above give the same information.`}
+                />
+              </Suspense>
+            </div>
+            <p className="mt-3 text-sm text-muted">
+              Forecast for {formatUtc(oval.data.forecast)}, from solar wind measured at {formatUtc(oval.data.observed)}.
+              Updated every 5 minutes. Source:{' '}
+              <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noreferrer">
+                NOAA SWPC OVATION model
+              </a>
+              .
+            </p>
+          </>
+        )}
       </section>
 
       <section aria-labelledby="flares-heading" className="mt-16">

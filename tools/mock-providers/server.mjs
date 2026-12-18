@@ -547,6 +547,37 @@ const CACHE = {
       ],
     },
   },
+  'nhc-forecast-cones': {
+    dataset_id: 'nhc-forecast-cones',
+    source_url: 'mock',
+    fetched_at: agoIso(5 * 60_000),
+    body: {
+      bins: {
+        AT1: {
+          // A synthetic storm curving north toward the Carolinas, widening cone.
+          cone: [
+            {
+              type: 'Feature',
+              properties: { stormname: 'Synthetica' },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [[[-71.3, 24.0], [-73.6, 25.2], [-76.8, 28.0], [-78.9, 32.2], [-78.6, 36.4], [-75.4, 37.0], [-73.9, 32.6], [-73.2, 28.4], [-71.6, 25.3], [-71.3, 24.0]]],
+              },
+            },
+          ],
+          track: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-71.3, 24.1], [-73.4, 25.6], [-75.0, 28.2], [-76.3, 32.4], [-77.0, 36.6]] } }],
+          past: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-62.5, 19.8], [-65.6, 21.0], [-68.7, 22.6], [-71.3, 24.1]] } }],
+          points: [
+            { type: 'Feature', properties: { tau: 0, maxwind: 105, ssnum: 2, datelbl: '2 PM Wed' }, geometry: { type: 'Point', coordinates: [-71.3, 24.1] } },
+            { type: 'Feature', properties: { tau: 24, maxwind: 115, ssnum: 4, datelbl: '2 PM Thu' }, geometry: { type: 'Point', coordinates: [-73.4, 25.6] } },
+            { type: 'Feature', properties: { tau: 48, maxwind: 120, ssnum: 4, datelbl: '2 PM Fri' }, geometry: { type: 'Point', coordinates: [-75.0, 28.2] } },
+            { type: 'Feature', properties: { tau: 72, maxwind: 100, ssnum: 3, datelbl: '2 PM Sat' }, geometry: { type: 'Point', coordinates: [-76.3, 32.4] } },
+            { type: 'Feature', properties: { tau: 96, maxwind: 65, ssnum: 0, datelbl: '2 PM Sun' }, geometry: { type: 'Point', coordinates: [-77.0, 36.6] } },
+          ],
+        },
+      },
+    },
+  },
   'ndbc-latest-obs': {
     dataset_id: 'ndbc-latest-obs',
     source_url: 'mock',
@@ -1043,6 +1074,23 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/products/noaa-planetary-k-index.json') return send(res, 200, KP_OBS);
   if (url.pathname === '/products/noaa-planetary-k-index-forecast.json') return send(res, 200, KP_FC);
   if (url.pathname === '/json/rtsw/rtsw_wind_1m.json') return send(res, 200, WIND);
+  if (url.pathname === '/json/ovation_aurora_latest.json') {
+    // Synthetic oval: a band near 66 degrees in each hemisphere, strongest over northern Canada.
+    const coordinates = [];
+    for (let lon = 0; lon < 360; lon += 1)
+      for (let lat = -90; lat <= 90; lat += 1) {
+        const band = Math.max(0, 40 - Math.abs(Math.abs(lat) - 66) * 7);
+        const boost = lat > 0 && lon > 230 && lon < 290 ? 1.8 : 1;
+        coordinates.push([lon, lat, Math.round(Math.min(95, band * boost))]);
+      }
+    const t = new Date();
+    return send(res, 200, {
+      'Observation Time': new Date(t.getTime() - 40 * 60_000).toISOString().slice(0, 19) + 'Z',
+      'Forecast Time': new Date(t.getTime() + 30 * 60_000).toISOString().slice(0, 19) + 'Z',
+      'Data Format': '[Longitude, Latitude, Aurora]',
+      coordinates,
+    });
+  }
   if (url.pathname === '/hans/volcano/getMonitoredVolcanoes') {
     // SYNTHETIC volcano names; the shape matches USGS HANS.
     const v = (vnum, name, obs, alert, color, daysAgo) => ({

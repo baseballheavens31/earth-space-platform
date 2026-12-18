@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { inHurricaneSeason, parseStorms, type TropicalCyclone } from '@esi/core';
+import { inHurricaneSeason, parseStormForecasts, parseStorms, type StormForecast, type TropicalCyclone } from '@esi/core';
 import { compassPoint } from '@esi/core/sky';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
@@ -8,9 +8,9 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { fetchCached } from '../lib/cache';
+import { fetchCachedMany } from '../lib/cache';
 
-const StormMap = lazy(() => import('../components/StormMap'));
+const HurricaneMap = lazy(() => import('../components/HurricaneMap'));
 const CAT_COLORS = ['#ffe066', '#ffb347', '#ff7f50', '#e0412b', '#9b1c4f'];
 const mph = (kt: number) => Math.round((kt * 1.15078) / 5) * 5;
 const pos = (lat: number, lon: number) =>
@@ -29,7 +29,20 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-function StormItem({ s }: { s: TropicalCyclone }) {
+/** One sentence on where the forecast takes the storm: peak strength and the last forecast position. */
+function forecastSentence(f: StormForecast | undefined): string | null {
+  const pts = f?.points.filter((p) => p.tau > 0) ?? [];
+  if (!pts.length) return null;
+  const peak = pts.reduce((a, b) => ((b.windKt ?? 0) > (a.windKt ?? 0) ? b : a));
+  const last = pts[pts.length - 1]!;
+  const days = Math.round(last.tau / 24);
+  const strength = (p: (typeof pts)[number]) =>
+    p.windKt === null ? 'unknown strength' : p.category ? `category ${p.category}, ${mph(p.windKt)} mph` : `${mph(p.windKt)} mph winds`;
+  return `NHC forecast: strongest ${peak.label ? `around ${peak.label}` : `in about ${Math.round(peak.tau / 24)} days`} (${strength(peak)}); in ${days} day${days === 1 ? '' : 's'} near ${pos(last.lat, last.lon)} with ${strength(last)}.`;
+}
+
+function StormItem({ s, forecast }: { s: TropicalCyclone; forecast?: StormForecast }) {
+  const fs = forecastSentence(forecast);
   const title = s.category ? `Hurricane ${s.name}, category ${s.category}` : `${s.kind} ${s.name}`;
   return (
     <li className={`border-l-4 bg-surface px-5 py-4 ${s.category && s.category >= 3 ? 'border-[#b3261e]' : 'border-trace-soft'}`}>
@@ -48,6 +61,7 @@ function StormItem({ s }: { s: TropicalCyclone }) {
           : ''}
         Centre near {pos(s.lat, s.lon)} ({s.basin}).
       </p>
+      {fs && <p className="mt-2">{fs}</p>}
       {(s.hasWatchesWarnings || s.hasSurgeWarnings) && (
         <p className="mt-2 font-medium">
           {s.hasSurgeWarnings ? 'Storm surge and wind watches or warnings are in effect.' : 'Wind watches or warnings are in effect.'} Check
@@ -82,8 +96,10 @@ export default function HurricanesPage() {
   useEffect(() => setMounted(true), []);
   const q = usePolled(
     useCallback(async (signal: AbortSignal) => {
-      const c = await fetchCached('nhc-active-storms', signal);
-      return { fetchedAt: c.fetchedAt, storms: parseStorms(c.body) };
+      const m = await fetchCachedMany(['nhc-active-storms', 'nhc-forecast-cones'], signal);
+      const c = m.get('nhc-active-storms');
+      if (!c) throw new Error('The storm list has not been copied yet.');
+      return { fetchedAt: c.fetchedAt, storms: parseStorms(c.body), forecasts: parseStormForecasts(m.get('nhc-forecast-cones')?.body ?? null) };
     }, []),
     15 * 60_000,
     'the storm list',
@@ -135,26 +151,21 @@ export default function HurricanesPage() {
             <>
               <div className="mt-5">
                 <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
-                  <StormMap
-                    reports={q.data.storms.map((s) => ({ lat: s.lat, lon: s.lon, kind: s.category ? `c${s.category}` : 'ts' }))}
-                    colors={{
-                      c1: CAT_COLORS[0]!,
-                      c2: CAT_COLORS[1]!,
-                      c3: CAT_COLORS[2]!,
-                      c4: CAT_COLORS[3]!,
-                      c5: CAT_COLORS[4]!,
-                      ts: '#5ad1e6',
-                    }}
-                    large={['c1', 'c2', 'c3', 'c4', 'c5']}
-                    center={[-90, 20]}
-                    zoom={1.6}
-                    ariaLabel={`Map of ${q.data.storms.length} tropical cyclones being tracked. The list below describes each one.`}
+                  <HurricaneMap
+                    storms={q.data.storms}
+                    forecasts={q.data.forecasts}
+                    ariaLabel={`Map of ${q.data.storms.length} tropical cyclones with their forecast cones and tracks. The list below describes each one.`}
                   />
                 </Suspense>
               </div>
+              <p className="mt-3 max-w-3xl text-sm text-muted">
+                The white area is the National Hurricane Center's cone: the centre of the storm is expected to stay inside it about two
+                thirds of the time. Dangerous wind, surge and rain often reach far outside the cone. The solid line is the forecast track,
+                dots are forecast positions coloured by category, and the dashed line is where the storm has been.
+              </p>
               <ul className="mt-5 list-none space-y-4 p-0">
                 {q.data.storms.map((s) => (
-                  <StormItem key={s.id || s.name} s={s} />
+                  <StormItem key={s.id || s.name} s={s} forecast={s.bin ? q.data?.forecasts.get(s.bin) : undefined} />
                 ))}
               </ul>
             </>

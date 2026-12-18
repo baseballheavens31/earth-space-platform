@@ -113,6 +113,8 @@ export interface TropicalCyclone {
   hasWatchesWarnings: boolean;
   hasSurgeWarnings: boolean;
   category: number | null;
+  /** NHC map slot (AT1..AT5, EP1..EP5, CP1..CP5): selects the storm's cone and track. */
+  bin: string | null;
 }
 
 const KINDS: Record<string, string> = {
@@ -170,6 +172,7 @@ export function parseStorms(body: unknown): TropicalCyclone[] {
       movementMph: num(s.movementMph),
       lastUpdate: typeof s.lastUpdate === 'string' ? s.lastUpdate : null,
       advisoryNumber: typeof s.advisoryNumber === 'string' ? s.advisoryNumber.replace(/^0+(?=\d)/, '') : null,
+      bin: typeof s.bin === 'string' && /^(AT|EP|CP)[1-5]$/i.test(s.bin) ? s.bin.toUpperCase() : null,
       advisoryUrl: url(s.advisoryUrl),
       graphicsUrl: url(s.graphicsUrl),
       hasWatchesWarnings: s.hasWatchesWarnings === true,
@@ -186,4 +189,57 @@ export function inHurricaneSeason(date: Date, basin: 'Atlantic' | 'Eastern Pacif
   const d = date.getUTCDate();
   if (m === 10 || (m >= 5 && m <= 9)) return true;
   return basin === 'Eastern Pacific' && m === 4 && d >= 15;
+}
+
+/** One forecast position from the NHC: where the centre is expected, how strong, and when. */
+export interface ForecastPoint {
+  lat: number;
+  lon: number;
+  /** Hours after the advisory (0 is now). */
+  tau: number;
+  windKt: number | null;
+  category: number | null;
+  /** NHC's own short time label, e.g. "2 PM Wed", in the storm's local time. */
+  label: string;
+}
+
+export interface StormForecast {
+  /** GeoJSON geometries, simplified, longitude-latitude. */
+  cone: unknown[];
+  track: unknown[];
+  past: unknown[];
+  points: ForecastPoint[];
+}
+
+/** The cached cones and tracks, keyed by storm bin. Anything malformed is dropped. */
+export function parseStormForecasts(body: unknown): Map<string, StormForecast> {
+  const out = new Map<string, StormForecast>();
+  const bins = (body as { bins?: Record<string, Record<string, unknown>> } | null)?.bins;
+  if (!bins || typeof bins !== 'object') return out;
+  const geoms = (v: unknown) =>
+    Array.isArray(v) ? v.map((f) => (f as { geometry?: unknown })?.geometry).filter((g): g is object => !!g && typeof g === 'object') : [];
+  for (const [bin, parts] of Object.entries(bins)) {
+    if (!/^(AT|EP|CP)[1-5]$/.test(bin) || !parts) continue;
+    const points: ForecastPoint[] = [];
+    for (const f of Array.isArray(parts.points) ? parts.points : []) {
+      const p = (f as { properties?: Record<string, unknown>; geometry?: { coordinates?: unknown } })?.properties ?? {};
+      const c = (f as { geometry?: { coordinates?: unknown } })?.geometry?.coordinates;
+      const lon = Array.isArray(c) ? Number(c[0]) : Number(p.lon);
+      const lat = Array.isArray(c) ? Number(c[1]) : Number(p.lat);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      const wind = Number(p.maxwind);
+      const ss = Number(p.ssnum);
+      points.push({
+        lat,
+        lon,
+        tau: Number.isFinite(Number(p.tau)) ? Number(p.tau) : 0,
+        windKt: Number.isFinite(wind) && wind > 0 ? wind : null,
+        category: Number.isFinite(ss) && ss >= 1 && ss <= 5 ? ss : null,
+        label: String(p.fldatelbl ?? p.datelbl ?? '').trim(),
+      });
+    }
+    points.sort((a, b) => a.tau - b.tau);
+    out.set(bin, { cone: geoms(parts.cone), track: geoms(parts.track), past: geoms(parts.past), points });
+  }
+  return out;
 }

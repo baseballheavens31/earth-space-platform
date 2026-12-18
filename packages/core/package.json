@@ -14,7 +14,8 @@
     "./endpoints": "./src/endpoints.ts",
     "./geomag": "./src/geomag/wmm.ts",
     "./light": "./src/astronomy/light.ts",
-    "./calendar": "./src/astronomy/calendar.ts"
+    "./calendar": "./src/astronomy/calendar.ts",
+    "./eclipse-path": "./src/astronomy/eclipsePath.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

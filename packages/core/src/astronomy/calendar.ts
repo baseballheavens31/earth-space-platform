@@ -109,3 +109,14 @@ export function fullMoonNames(moons: { time: Date; month: number; year: number }
     return MONTH_MOON_NAMES[m.month] ?? 'Full Moon';
   });
 }
+
+/**
+ * The moonrise nearest a full Moon (the full Moon rises around sunset) and the moonset after it, at a place.
+ * Either can be null near the poles, where the Moon can stay up or down all day.
+ */
+export function fullMoonRiseSet(fullMoon: Date, lat: number, lon: number): { rise: Date | null; set: Date | null } {
+  const obs = new A.Observer(lat, lon, 0);
+  const rise = A.SearchRiseSet(A.Body.Moon, obs, +1, A.MakeTime(new Date(fullMoon.getTime() - 15 * 3_600_000)), 1.2);
+  const set = A.SearchRiseSet(A.Body.Moon, obs, -1, rise ?? A.MakeTime(fullMoon), 1.2);
+  return { rise: rise?.date ?? null, set: set?.date ?? null };
+}

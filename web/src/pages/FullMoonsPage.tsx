@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fullMoonNames, fullMoons, MICROMOON_KM, SUPERMOON_KM } from '@esi/core/calendar';
+import { fullMoonNames, fullMoonRiseSet, fullMoons, MICROMOON_KM, SUPERMOON_KM } from '@esi/core/calendar';
 import { eclipseSlug, upcomingLunarEclipses } from '@esi/core/eclipses';
 import { PageHeader } from '../components/PageHeader';
-import { viewerTz } from '../components/PlacePicker';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -23,8 +23,10 @@ export default function FullMoonsPage() {
   const day = new Date(nowMs).toISOString().slice(0, 10);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const { place, setPlace } = usePlace();
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
   // Before the page runs in the browser (and in the prerendered HTML) everything is in UTC.
-  const tz = mounted && viewerTz ? viewerTz : 'UTC';
+  const tz = mounted && place.tz ? place.tz : 'UTC';
 
   const rows = useMemo(() => {
     const moons = fullMoons(new Date(`${day}T00:00:00Z`), 13);
@@ -34,8 +36,11 @@ export default function FullMoonsPage() {
       ...m,
       name: names[i],
       eclipse: eclipses.find((e) => Math.abs(e.peak.getTime() - m.time.getTime()) < 86_400_000) ?? null,
+      riseSet: mounted ? fullMoonRiseSet(m.time, place.lat, place.lon) : null,
     }));
-  }, [day, tz]);
+  }, [day, tz, mounted, place.lat, place.lon]);
+  const clock = (d: Date | null) =>
+    d ? new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(d) : '—';
   const next = rows[0]!;
   const closest = rows.reduce((a, b) => (b.distanceKm < a.distanceKm ? b : a));
 
@@ -59,21 +64,36 @@ export default function FullMoonsPage() {
           {next.size === 'supermoon' ? ', close enough to count as a supermoon' : next.size === 'micromoon' ? ', far enough to count as a micromoon' : ''}.
           The Moon looks full to the eye for about a day either side.
         </p>
+        {next.riseSet && (
+          <p className="mt-2">
+            In {place.name} it rises {clock(next.riseSet.rise)} and sets {clock(next.riseSet.set)}.
+          </p>
+        )}
       </section>
+
+      <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       <section aria-labelledby="list-heading" className="mt-14">
         <h2 id="list-heading" className="text-3xl">
           The next 13 full moons
         </h2>
-        <p className="mt-2 text-muted">Times in {tz === 'UTC' ? 'UTC' : `your time zone (${tz.replace(/_/g, ' ')})`}.</p>
+        <p className="mt-2 text-muted">
+          Times in {tz === 'UTC' ? 'UTC' : `${place.name}’s time zone (${tz.replace(/_/g, ' ')})`}
+          {mounted ? `, with moonrise and moonset for ${place.name}` : ''}.
+        </p>
         <div className="mt-6 overflow-x-auto" role="region" aria-label="Full moon list, scrolls sideways on small screens" tabIndex={0}>
-          <table className="w-full min-w-[36rem] text-left">
+          <table className="w-full min-w-[44rem] text-left">
             <caption className="sr-only">Full moon dates, times, names, distance from Earth and notes</caption>
             <thead className="text-sm text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">Date</th>
                 <th scope="col" className="py-2 pr-4 font-medium">Time</th>
                 <th scope="col" className="py-2 pr-4 font-medium">Name</th>
+                {mounted && (
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    Rises / sets
+                  </th>
+                )}
                 <th scope="col" className="py-2 pr-4 font-medium">Distance</th>
                 <th scope="col" className="py-2 font-medium">Note</th>
               </tr>
@@ -84,6 +104,11 @@ export default function FullMoonsPage() {
                   <td className="py-2 pr-4 tabular-nums">{fmtDate(m.time, tz)}</td>
                   <td className="py-2 pr-4 tabular-nums">{fmtTime(m.time, tz)}</td>
                   <th scope="row" className="py-2 pr-4 text-left font-medium">{m.name}</th>
+                  {mounted && (
+                    <td className="py-2 pr-4 tabular-nums">
+                      {clock(m.riseSet?.rise ?? null)} / {clock(m.riseSet?.set ?? null)}
+                    </td>
+                  )}
                   <td className="py-2 pr-4 tabular-nums">{km(m.distanceKm)}</td>
                   <td className="py-2">
                     {[

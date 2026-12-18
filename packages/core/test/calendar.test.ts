@@ -66,3 +66,14 @@ describe('eclipse pages', () => {
     expect(solarEclipseAt(e.peak, 34.05, -118.24)).toBeNull(); // Los Angeles: night
   });
 });
+
+describe('full Moon rise and set', () => {
+  it('rises around sunset and sets around sunrise (New York, 24 December 2026)', async () => {
+    const { fullMoonRiseSet } = await import('../src/astronomy/calendar');
+    const r = fullMoonRiseSet(new Date('2026-12-24T01:28Z'), 40.71, -74.01);
+    // Sunset in New York that day is about 4:32 PM EST and sunrise about 7:18 AM; a full Moon rises and sets near them.
+    expect(Math.abs(r.rise!.getTime() - Date.parse('2026-12-23T21:32Z')) / 60_000).toBeLessThan(90);
+    expect(Math.abs(r.set!.getTime() - Date.parse('2026-12-24T12:18Z')) / 60_000).toBeLessThan(90);
+    expect(r.rise!.getTime()).toBeLessThan(r.set!.getTime());
+  });
+});
