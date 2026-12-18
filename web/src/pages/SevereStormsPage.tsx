@@ -237,6 +237,49 @@ export default function SevereStormsPage() {
         </dl>
       </section>
 
+      <section aria-labelledby="ef-heading" className="mt-16">
+        <h2 id="ef-heading" className="text-3xl">
+          The Enhanced Fujita (EF) scale
+        </h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          Survey teams rate a tornado by the worst damage it did, then estimate the wind that damage takes. The winds are 3-second gusts.
+        </p>
+        <div className="mt-6 overflow-x-auto" role="region" aria-label="EF scale table, scrolls sideways on small screens" tabIndex={0}>
+          <table className="w-full min-w-[36rem] text-left">
+            <caption className="sr-only">Enhanced Fujita tornado ratings, estimated wind gusts and typical damage</caption>
+            <thead className="text-sm text-muted">
+              <tr>
+                <th scope="col" className="py-2 pr-4 font-medium">Rating</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Wind gusts</th>
+                <th scope="col" className="py-2 font-medium">Typical damage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  ['EF0', '65–85 mph (105–137 km/h)', 'Light: shingles and gutters off, branches broken, shallow-rooted trees pushed over.'],
+                  ['EF1', '86–110 mph (138–177 km/h)', 'Moderate: roofs badly stripped, mobile homes overturned, windows and doors blown in.'],
+                  ['EF2', '111–135 mph (178–217 km/h)', 'Considerable: roofs torn off well-built houses, mobile homes destroyed, large trees snapped.'],
+                  ['EF3', '136–165 mph (218–266 km/h)', 'Severe: whole storeys of well-built houses destroyed, heavy cars lifted, trains overturned.'],
+                  ['EF4', '166–200 mph (267–322 km/h)', 'Devastating: well-built houses levelled, cars thrown.'],
+                  ['EF5', 'Over 200 mph (over 322 km/h)', 'Incredible: strong frame houses swept off their foundations, concrete buildings badly damaged.'],
+                ] as const
+              ).map(([r, w, d]) => (
+                <tr key={r} className="border-t border-border">
+                  <th scope="row" className="py-2 pr-4 text-left font-display text-xl">{r}</th>
+                  <td className="py-2 pr-4 tabular-nums">{w}</td>
+                  <td className="py-2">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm text-muted">
+          The scale replaced the original Fujita (F) scale in the US in 2007. A tornado that hits only open fields can be rated low because
+          there was little to damage.
+        </p>
+      </section>
+
       <p className="mt-12 max-w-3xl text-sm text-muted">
         Reports from the{' '}
         <a href="https://www.spc.noaa.gov/climo/reports/" target="_blank" rel="noreferrer">

@@ -139,3 +139,91 @@ export function localSolarEclipses(from: Date, lat: number, lon: number, count =
   }
   return out;
 }
+
+/** URL slug for an eclipse: its UTC date of greatest eclipse, e.g. "2027-08-02". */
+export const eclipseSlug = (peak: Date): string => peak.toISOString().slice(0, 10);
+
+/**
+ * What one particular solar eclipse (given by its time of greatest eclipse) looks like from a place, or
+ * null if it cannot be seen there (outside the shadow, or the Sun is down throughout).
+ */
+export function solarEclipseAt(globalPeak: Date, lat: number, lon: number): LocalSolarEclipse | null {
+  const obs = new A.Observer(lat, lon, 0);
+  const e = A.SearchLocalSolarEclipse(new Date(globalPeak.getTime() - 86_400_000), obs);
+  // The local peak is within a few hours of the global one when the place is in the shadow at all.
+  if (Math.abs(e.peak.time.date.getTime() - globalPeak.getTime()) > 6 * 3_600_000) return null;
+  const alts = [e.partial_begin.altitude, e.peak.altitude, e.partial_end.altitude];
+  const up = alts.filter((a) => a > 0).length;
+  if (up === 0) return null;
+  return {
+    kind: kindOf(e.kind) as LocalSolarEclipse['kind'],
+    obscuration: e.obscuration,
+    start: ev(e.partial_begin),
+    peak: ev(e.peak),
+    end: ev(e.partial_end),
+    central: e.total_begin && e.total_end ? { start: e.total_begin.time.date, end: e.total_end.time.date } : null,
+    visibility: up === alts.length ? 'all' : 'part',
+  };
+}
+
+/** The solar or lunar eclipse whose greatest eclipse falls on this UTC date (slug), if any. */
+export function eclipseOnDate(
+  slug: string,
+): { body: 'solar'; eclipse: SolarEclipse } | { body: 'lunar'; eclipse: LunarEclipse } | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(slug)) return null;
+  const day = new Date(`${slug}T00:00:00Z`);
+  if (Number.isNaN(day.getTime())) return null;
+  const solar = upcomingSolarEclipses(day, 1)[0]!;
+  if (eclipseSlug(solar.peak) === slug) return { body: 'solar', eclipse: solar };
+  const lunar = upcomingLunarEclipses(day, 1)[0]!;
+  if (eclipseSlug(lunar.peak) === slug) return { body: 'lunar', eclipse: lunar };
+  return null;
+}
+
+/** Cities used for eclipse time tables: big cities on every continent, plus ones near the 2027 and 2028 paths. */
+export const ECLIPSE_CITIES: { name: string; country: string; lat: number; lon: number; tz: string }[] = [
+  { name: 'New York', country: 'United States', lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
+  { name: 'Chicago', country: 'United States', lat: 41.8781, lon: -87.6298, tz: 'America/Chicago' },
+  { name: 'Los Angeles', country: 'United States', lat: 34.0522, lon: -118.2437, tz: 'America/Los_Angeles' },
+  { name: 'Mexico City', country: 'Mexico', lat: 19.4326, lon: -99.1332, tz: 'America/Mexico_City' },
+  { name: 'Toronto', country: 'Canada', lat: 43.6532, lon: -79.3832, tz: 'America/Toronto' },
+  { name: 'Bogotá', country: 'Colombia', lat: 4.711, lon: -74.0721, tz: 'America/Bogota' },
+  { name: 'Lima', country: 'Peru', lat: -12.0464, lon: -77.0428, tz: 'America/Lima' },
+  { name: 'Santiago', country: 'Chile', lat: -33.4489, lon: -70.6693, tz: 'America/Santiago' },
+  { name: 'Buenos Aires', country: 'Argentina', lat: -34.6037, lon: -58.3816, tz: 'America/Argentina/Buenos_Aires' },
+  { name: 'São Paulo', country: 'Brazil', lat: -23.5505, lon: -46.6333, tz: 'America/Sao_Paulo' },
+  { name: 'Reykjavík', country: 'Iceland', lat: 64.1466, lon: -21.9426, tz: 'Atlantic/Reykjavik' },
+  { name: 'London', country: 'United Kingdom', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' },
+  { name: 'Lisbon', country: 'Portugal', lat: 38.7223, lon: -9.1393, tz: 'Europe/Lisbon' },
+  { name: 'Madrid', country: 'Spain', lat: 40.4168, lon: -3.7038, tz: 'Europe/Madrid' },
+  { name: 'Seville', country: 'Spain', lat: 37.3891, lon: -5.9845, tz: 'Europe/Madrid' },
+  { name: 'Cádiz', country: 'Spain', lat: 36.527, lon: -6.2886, tz: 'Europe/Madrid' },
+  { name: 'Málaga', country: 'Spain', lat: 36.7213, lon: -4.4214, tz: 'Europe/Madrid' },
+  { name: 'Paris', country: 'France', lat: 48.8566, lon: 2.3522, tz: 'Europe/Paris' },
+  { name: 'Rome', country: 'Italy', lat: 41.9028, lon: 12.4964, tz: 'Europe/Rome' },
+  { name: 'Berlin', country: 'Germany', lat: 52.52, lon: 13.405, tz: 'Europe/Berlin' },
+  { name: 'Athens', country: 'Greece', lat: 37.9838, lon: 23.7275, tz: 'Europe/Athens' },
+  { name: 'Istanbul', country: 'Türkiye', lat: 41.0082, lon: 28.9784, tz: 'Europe/Istanbul' },
+  { name: 'Moscow', country: 'Russia', lat: 55.7558, lon: 37.6173, tz: 'Europe/Moscow' },
+  { name: 'Tangier', country: 'Morocco', lat: 35.7595, lon: -5.834, tz: 'Africa/Casablanca' },
+  { name: 'Casablanca', country: 'Morocco', lat: 33.5731, lon: -7.5898, tz: 'Africa/Casablanca' },
+  { name: 'Tunis', country: 'Tunisia', lat: 36.8065, lon: 10.1815, tz: 'Africa/Tunis' },
+  { name: 'Benghazi', country: 'Libya', lat: 32.1167, lon: 20.0667, tz: 'Africa/Tripoli' },
+  { name: 'Cairo', country: 'Egypt', lat: 30.0444, lon: 31.2357, tz: 'Africa/Cairo' },
+  { name: 'Luxor', country: 'Egypt', lat: 25.6872, lon: 32.6396, tz: 'Africa/Cairo' },
+  { name: 'Lagos', country: 'Nigeria', lat: 6.5244, lon: 3.3792, tz: 'Africa/Lagos' },
+  { name: 'Nairobi', country: 'Kenya', lat: -1.2921, lon: 36.8219, tz: 'Africa/Nairobi' },
+  { name: 'Johannesburg', country: 'South Africa', lat: -26.2041, lon: 28.0473, tz: 'Africa/Johannesburg' },
+  { name: 'Jeddah', country: 'Saudi Arabia', lat: 21.4858, lon: 39.1925, tz: 'Asia/Riyadh' },
+  { name: 'Dubai', country: 'United Arab Emirates', lat: 25.2048, lon: 55.2708, tz: 'Asia/Dubai' },
+  { name: 'Mumbai', country: 'India', lat: 19.076, lon: 72.8777, tz: 'Asia/Kolkata' },
+  { name: 'Singapore', country: 'Singapore', lat: 1.3521, lon: 103.8198, tz: 'Asia/Singapore' },
+  { name: 'Beijing', country: 'China', lat: 39.9042, lon: 116.4074, tz: 'Asia/Shanghai' },
+  { name: 'Tokyo', country: 'Japan', lat: 35.6762, lon: 139.6503, tz: 'Asia/Tokyo' },
+  { name: 'Perth', country: 'Australia', lat: -31.9505, lon: 115.8605, tz: 'Australia/Perth' },
+  { name: 'Alice Springs', country: 'Australia', lat: -23.698, lon: 133.8807, tz: 'Australia/Darwin' },
+  { name: 'Sydney', country: 'Australia', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney' },
+  { name: 'Auckland', country: 'New Zealand', lat: -36.8485, lon: 174.7633, tz: 'Pacific/Auckland' },
+  { name: 'Dunedin', country: 'New Zealand', lat: -45.8788, lon: 170.5028, tz: 'Pacific/Auckland' },
+  { name: 'Honolulu', country: 'United States', lat: 21.3069, lon: -157.8583, tz: 'Pacific/Honolulu' },
+];

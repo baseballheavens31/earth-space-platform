@@ -7,156 +7,178 @@ export interface RouteMeta {
 
 export const SITE_NAME = 'Earth & Space Intelligence';
 
+/**
+ * The year that dated pages (meteor showers, full Moons, solstices) lead with: the year two weeks from now, so
+ * pages built in late December already name the coming year. Pages are rebuilt on every deploy.
+ */
+export const Y = new Date(Date.now() + 14 * 86_400_000).getUTCFullYear();
+
+/** The text of the browser tab and search result title. The site name is added only where it still fits. */
+export function documentTitle(title: string): string {
+  const full = `${title} | ${SITE_NAME}`;
+  return full.length <= 65 ? full : title;
+}
+
 export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/',
-    title: SITE_NAME,
-    description: 'Real earthquakes and space weather, explained in plain language, with the source and update time of every number.',
+    title: "Earthquakes, aurora, storms and tonight's sky",
+    description: 'Live earthquakes, the aurora forecast, storm and flood warnings, and the Moon, planets and eclipses for your place, from NASA, NOAA and USGS data, in plain language.',
   },
   {
     path: '/earthquakes',
-    title: 'Live earthquake monitor',
+    title: 'Earthquakes today: live map of the latest quakes',
     description:
-      'Earthquakes reported worldwide by the U.S. Geological Survey, with a map, a timeline, filters and plain-language explanations.',
+      'Every earthquake in the last day, week or month on a live map, from the U.S. Geological Survey: how strong, how deep, where, and whether it was felt.',
   },
   {
     path: '/space-weather',
-    title: 'Space weather now',
-    description: "The planetary K index, NOAA's 3-day geomagnetic forecast and real-time solar wind, explained in plain language.",
+    title: 'Aurora forecast tonight and space weather now',
+    description: "Will the northern lights be visible tonight? The Kp index now, NOAA's 3-day aurora and geomagnetic storm forecast, solar wind and a live view of the Sun.",
   },
   {
     path: '/sky',
-    title: 'Sun, Moon and planets',
+    title: 'Moon phase tonight, sunrise, sunset and planets',
     description:
-      "Today's Moon phase, sunrise, sunset and twilight for your place, and the planets you can see tonight, calculated for your location.",
+      "Tonight's Moon phase and moonrise, today's sunrise, sunset and twilight, and which planets you can see tonight, calculated for your location.",
   },
   {
     path: '/place',
-    title: 'Your place, now',
-    description: "Aurora chances, tonight's sky, the next visible space station pass, and earthquakes and natural events near any place.",
+    title: 'Your place now: aurora, sky and hazards nearby',
+    description: 'One page for any place: aurora chances tonight, the next space station pass, the sky, and earthquakes, floods and fires nearby.',
   },
   {
     path: '/meteor-showers',
-    title: 'Meteor showers: when and where to look',
+    title: `Meteor showers ${Y}: dates, peaks and best times`,
     description:
-      'The next meteor shower peaks, how bright the Moon will be, and the best time to watch from your location. Plus the full yearly calendar and viewing tips.',
+      `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,
   },
   {
     path: '/launches',
-    title: 'Rocket launches: what is going up next',
+    title: 'Rocket launch schedule: upcoming launches',
     description:
-      'Upcoming rocket launches worldwide with countdowns, providers, rockets and missions, and which launches are close enough to your location to see.',
+      'Upcoming rocket launches worldwide with countdowns, rockets and missions, and which launches you may see from your location.',
   },
   {
     path: '/planets',
-    title: 'The planets now: distances and best viewing dates',
+    title: 'Planets now: distances and best viewing dates',
     description:
-      'How far each planet is from Earth right now, how long its light takes to reach us, how bright it is, and the next opposition or elongation.',
+      'How far each planet is from Earth right now, how long its light takes to reach us, how bright it is, and its next best viewing date.',
   },
   {
     path: '/eclipses',
-    title: 'Solar and lunar eclipses: the next ones, and what you will see',
+    title: 'Next solar and lunar eclipses: dates and times',
     description:
-      'Every solar and lunar eclipse in the next five years, and what each looks like from your location: coverage, totality, times and whether the Moon is up.',
+      'Every solar and lunar eclipse in the next five years, and what each looks like from your location: how much of the Sun is covered, totality and times.',
   },
   {
     path: '/severe-storms',
-    title: 'Tornadoes and severe storms today',
+    title: 'Tornado warnings and storm reports today',
     description:
-      'Tornado and severe thunderstorm watches and warnings in force across the US now, and today’s tornado, damaging wind and hail reports on a map.',
+      "Tornado and severe thunderstorm watches and warnings in force across the US now, today's tornado, wind and hail reports on a map, and the EF scale explained.",
   },
   {
     path: '/hurricanes',
-    title: 'Hurricanes and tropical storms now',
+    title: 'Hurricane tracker: active storms now',
     description:
-      'Every hurricane and tropical storm the National Hurricane Center is tracking, with category, winds, movement and the official advisory.',
+      'Every hurricane and tropical storm the National Hurricane Center is tracking, with category, winds, movement, a map and the official advisory.',
   },
   {
     path: '/oceans',
-    title: 'Ocean conditions: waves, wind and water temperature',
+    title: 'Wave height and water temperature now',
     description:
-      'Wave height, wind and water temperature from buoys nearest to you, updated every 30 minutes, and the biggest waves reported right now.',
+      'Wave height, wind and water temperature from the buoys nearest you, updated every 30 minutes, and the biggest waves reported right now.',
   },
   {
     path: '/drought',
-    title: 'Drought across the US now',
+    title: 'US drought map this week, by state',
     description:
       'How much of the US and each state is in drought this week, the two-year trend, and what D0 to D4 mean, from the U.S. Drought Monitor.',
   },
   {
     path: '/tsunamis',
-    title: 'Tsunami warnings and bulletins now',
+    title: 'Tsunami warnings now: US alerts and bulletins',
     description:
       'Tsunami warnings, advisories and watches in force on US coasts, the latest bulletins from the US Tsunami Warning Centers, and what to do.',
   },
   {
     path: '/floods',
-    title: 'Rivers in flood across the US now',
+    title: 'River flooding now: US flood gauge map',
     description:
-      'Every river, lake and coastal gauge in the US in major, moderate or minor flood or near flood stage, on a map and by state.',
+      'Every US river, lake and coastal gauge in major, moderate or minor flood or near flood stage, on a map and by state.',
   },
   {
     path: '/air-quality',
-    title: 'Air quality, smoke and haze',
+    title: 'Air quality today: AQI alerts and smoke map',
     description:
-      'Air quality and smoke alerts in force across the US, a daily satellite map of smoke, dust and haze, and what the Air Quality Index means.',
+      "Air quality and smoke alerts across the US now, today's satellite map of smoke, dust and haze, and what each Air Quality Index level means.",
   },
   {
     path: '/volcanoes',
-    title: 'US volcano alert levels',
-    description: 'Which US volcanoes the USGS has raised above normal, the latest observatory notices, and what each alert level means.',
+    title: 'Volcano alert levels and eruptions now',
+    description: "US volcanoes above normal alert level, the latest observatory notices, this week's eruptions worldwide, and what each alert level means.",
   },
   {
     path: '/wildlife',
-    title: 'Wildlife near you: what people have recorded',
+    title: 'Wildlife near me: animals and plants seen nearby',
     description:
-      'The birds, plants, insects and mammals recorded near your location in the last two years, from GBIF, with only openly licensed records counted.',
+      'The birds, plants, insects and mammals people have recorded near your location in the last two years, with photos, from GBIF.',
   },
   {
     path: '/light',
-    title: 'Golden hour, blue hour and rainbows today',
+    title: 'Golden hour today, blue hour and rainbow times',
     description:
-      'Today’s golden hour and blue hour for your location, when a rainbow can form, how long your shadow is now, and halos, sun dogs and the green flash.',
+      "Today's golden hour and blue hour for your location, when a rainbow can form, how long your shadow is now, and halos and sun dogs.",
   },
   {
     path: '/magnetic-field',
     title: 'Magnetic declination: where your compass points',
     description:
-      'How far your compass points from true north where you are, how fast it is changing, and the field strength, from the World Magnetic Model 2025.',
+      'How far your compass points from true north where you are, how fast that is changing, and the field strength, from the World Magnetic Model 2025.',
   },
   {
     path: '/earth-from-space',
-    title: 'Earth from space: yesterday’s satellite view of your place',
+    title: 'Satellite images of any place, from the last week',
     description:
-      'True-colour satellite pictures of any place on Earth from the last week, from NASA: clouds, snow, smoke, dust and flooding, with a guide to reading them.',
+      'True-colour NASA satellite pictures of any place on Earth from the last week: clouds, snow, smoke, dust and flooding, with a guide to reading them.',
   },
   {
     path: '/climate',
-    title: 'Carbon dioxide and a warming planet',
+    title: 'CO2 levels, global temperature and sea ice now',
     description:
-      'Carbon dioxide at Mauna Loa since 1958, global temperature since 1850 and Arctic and Antarctic sea ice since 1978, from NOAA and NSIDC.',
+      'Carbon dioxide at Mauna Loa since 1958, global temperature since 1850, and Arctic and Antarctic sea ice since 1978, from NOAA and NSIDC.',
   },
   {
     path: '/events',
-    title: 'Natural events',
-    description: "Wildfires, erupting volcanoes, tropical storms and large icebergs active now, from NASA's Natural Event Tracker.",
+    title: 'Wildfires, eruptions and storms active now',
+    description: "Wildfires, erupting volcanoes, tropical storms and large icebergs active now around the world, from NASA's Earth Observatory Natural Event Tracker.",
   },
   {
     path: '/asteroids',
-    title: 'Asteroids passing Earth',
+    title: 'Asteroids passing Earth: next close approaches',
     description:
       'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',
   },
   {
     path: '/satellites',
-    title: 'See the space stations',
-    description: 'When the International Space Station and Tiangong cross your sky in the next three days, and which passes you can see.',
+    title: 'ISS tracker: when to see the space station',
+    description: "When the International Space Station and China's Tiangong pass over your location in the next three days, and which passes you can see.",
   },
   {
     path: '/learn/magnitude',
-    title: 'What is earthquake magnitude?',
+    title: 'Earthquake magnitude explained, with a calculator',
     description:
-      'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, with a calculator and the terms you will meet.',
+      'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, the Richter and moment magnitude scales, and a calculator.',
+  },
+  {
+    path: '/seasons',
+    title: `Solstices and equinoxes ${Y}: dates, times, day length`,
+    description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
+  },
+  {
+    path: '/full-moons',
+    title: `Full moon calendar ${Y}: dates, names, supermoons`,
+    description: `Every full moon of the next year with the date and time where you are, its traditional name, how close it comes (supermoons), and Blue Moons.`,
   },
   {
     path: '/coverage',
@@ -169,3 +191,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Where the data on this site comes from, how fresh it is, how it is processed and what it cannot tell you.',
   },
 ];
+
+/** The <title> for a prerendered page: the home page leads with the site name, the rest end with it if it fits. */
+export const titleForRoute = (r: RouteMeta): string =>
+  r.path === '/' ? `${SITE_NAME}: ${r.title.charAt(0).toLowerCase()}${r.title.slice(1)}` : documentTitle(r.title);
+
+/** Route metadata for a path, if it is one of the prerendered pages. */
+export const routeMetaFor = (path: string): RouteMeta | undefined =>
+  STATIC_ROUTES.find((r) => r.path === (path.replace(/\/+$/, '') || '/'));

@@ -174,6 +174,12 @@ export default function SkyPage() {
                 {place.name}.
               </li>
               <li>
+                <Link to="/full-moons">Full moons</Link>: every full moon of the next year, with names and supermoons.
+              </li>
+              <li>
+                <Link to="/seasons">Solstices and equinoxes</Link>: when the seasons turn, and how long the day is in {place.name}.
+              </li>
+              <li>
                 <Link to="/planets">The planets</Link>: distances now and each planet's next best viewing date.
               </li>
               <li>

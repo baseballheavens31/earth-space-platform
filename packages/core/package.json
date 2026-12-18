@@ -13,7 +13,8 @@
     "./solarsystem": "./src/astronomy/solarsystem.ts",
     "./endpoints": "./src/endpoints.ts",
     "./geomag": "./src/geomag/wmm.ts",
-    "./light": "./src/astronomy/light.ts"
+    "./light": "./src/astronomy/light.ts",
+    "./calendar": "./src/astronomy/calendar.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

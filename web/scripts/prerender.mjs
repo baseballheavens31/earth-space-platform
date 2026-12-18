@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '../dist');
 const ssrDir = resolve(here, '../dist-ssr');
-const { render, STATIC_ROUTES, SITE_NAME } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
+const { render, STATIC_ROUTES, SITE_NAME, titleForRoute } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
 const rawSite =
   process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
@@ -49,20 +49,40 @@ writeFileSync(
 // Structured data (schema.org JSON-LD): the site name on the home page, a breadcrumb trail on every
 // other page. Needs absolute URLs, so only written when the site URL is known. "<" is escaped so the
 // JSON can never close the script element.
-const PARENT = { '/meteor-showers': '/sky', '/eclipses': '/sky', '/planets': '/sky', '/learn/magnitude': '/earthquakes' };
-const titleOf = (path) => STATIC_ROUTES.find((x) => x.path === path)?.title;
+const PARENT = {
+  '/meteor-showers': '/sky',
+  '/eclipses': '/sky',
+  '/planets': '/sky',
+  '/seasons': '/sky',
+  '/full-moons': '/sky',
+  '/learn/magnitude': '/earthquakes',
+};
+const parentOf = (path) => PARENT[path] ?? (path.startsWith('/eclipses/') ? '/eclipses' : undefined);
+// Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
+const SHORT = { '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes' };
+const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 const jsonLd = (r) => {
   if (!site) return '';
   const data =
     r.path === '/'
-      ? { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/` }
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: `${site}/`,
+          description: r.description,
+          inLanguage: 'en',
+        }
       : {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
             { name: 'Home', path: '/' },
-            ...(PARENT[r.path] && titleOf(PARENT[r.path]) ? [{ name: titleOf(PARENT[r.path]), path: PARENT[r.path] }] : []),
-            { name: r.title, path: r.path },
+            // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
+            ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
+              .filter((p) => p && titleOf(p))
+              .map((p) => ({ name: titleOf(p), path: p })),
+            { name: r.title.split(':')[0], path: r.path },
           ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
         };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -70,7 +90,7 @@ const jsonLd = (r) => {
 
 for (const r of STATIC_ROUTES) {
   const body = await render(r.path);
-  const title = r.path === '/' ? SITE_NAME : `${r.title} | ${SITE_NAME}`;
+  const title = titleForRoute(r);
   const head = [
     robotsMeta,
     `<title>${esc(title)}</title>`,
@@ -103,7 +123,8 @@ for (const r of STATIC_ROUTES) {
 writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site && indexing ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
 if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and no sitemap is written.');
 if (site && indexing) {
-  const urls = STATIC_ROUTES.map((r) => `  <url><loc>${site}${r.path}</loc></url>`).join('\n');
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = STATIC_ROUTES.map((r) => `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
   writeFileSync(
     resolve(dist, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
+import { eclipseSlug, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
 import { Eclipses } from '../components/Eclipses';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -55,7 +55,7 @@ export default function EclipsesPage() {
           tabIndex={0}
         >
           <table className="w-full min-w-[28rem] text-left">
-            <caption className="sr-only">Solar and lunar eclipses in date order, greatest eclipse date in UTC</caption>
+            <caption className="sr-only">Solar and lunar eclipses in date order, greatest eclipse date in UTC, each linking to its own page with local times</caption>
             <thead className="text-sm text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">
@@ -73,7 +73,9 @@ export default function EclipsesPage() {
               {list.map((e) => (
                 <tr key={`${e.body}-${e.when.toISOString()}`} className="border-t border-border">
                   <td className="py-2 pr-4 tabular-nums">{fmtUtc(e.when)}</td>
-                  <td className="py-2 pr-4">{e.body}</td>
+                  <td className="py-2 pr-4">
+                    <Link to={`/eclipses/${eclipseSlug(e.when)}`}>{e.body} eclipse</Link>
+                  </td>
                   <td className="py-2">{WORD[e.kind]}</td>
                 </tr>
               ))}

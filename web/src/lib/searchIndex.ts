@@ -8,6 +8,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/sky': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
   '/meteor-showers': ['shooting stars', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
   '/eclipses': ['solar eclipse', 'lunar eclipse', 'blood moon', 'totality', 'annular'],
+  '/seasons': ['solstice', 'equinox', 'shortest day', 'longest day', 'first day of winter', 'first day of spring', 'day length'],
+  '/full-moons': ['full moon', 'supermoon', 'blue moon', 'harvest moon', 'moon names', 'wolf moon', 'next full moon'],
   '/planets': ['mars', 'jupiter', 'saturn', 'venus', 'mercury', 'opposition', 'solar system'],
   '/launches': ['rocket', 'launch', 'spacex', 'nasa', 'countdown', 'falcon'],
   '/satellites': ['iss', 'space station', 'tiangong', 'satellite pass', 'see the iss'],

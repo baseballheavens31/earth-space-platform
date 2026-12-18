@@ -342,3 +342,14 @@ The header search now indexes every prerendered page (title, description and eve
 - **Hurricanes**: a storm map when storms are active, and colour keys on the category table. **Tsunamis**: an original diagram of how a tsunami slows and grows near shore (speeds from √(g·depth)).
 - **Wildlife**: a photo for each group's most-recorded species near the place, only when **the photo's own licence** is CC0 or CC BY 4.0, credited to the photographer and linked to the GBIF record. Served at 480 px through GBIF's occurrence image service, addressed by record key and MD5 of the source URL (`@esi/core` `md5`, checked against RFC 1321 vectors and Postgres `md5()`).
 - Checks: tests core 185, web 36, ingest 10; e2e 41/41 (including the photo, Use my location with a test geolocation, and the licensed-photo filter); axe 0 in dark (two widths) and light. Main script 345 kB (113 kB gzip); the new tiles, photo and astronomy load lazily.
+
+## Round 31: search optimisation (18 December 2026)
+
+Based on the demand research (Wikipedia page views and a look at who ranks; no keyword tool connected).
+- Every page title and description rewritten in the words people search with ("Aurora forecast tonight", "Earthquakes today", "ISS tracker", "Hurricane tracker"). One source of truth in web/src/lib/routeMeta.ts; the browser tab uses the same title as the prerendered HTML. A test keeps titles and descriptions within search-result length, unique, and paths lowercase and hyphenated.
+- New pages: one per eclipse for five years (/eclipses/2027-08-02 and 24 more), with local times and Sun coverage for 44 cities and for the visitor's place, and safety guidance; /seasons (solstices and equinoxes with day length and the earliest sunset); /full-moons (13 full moons with names, supermoons, Blue Moons and lunar eclipses). Core: astronomy/calendar.ts, solarEclipseAt, eclipseOnDate, ECLIPSE_CITIES, with tests against USNO and NASA values.
+- Tornado EF0 to EF5 table on /severe-storms.
+- Structured data: breadcrumbs now use short names and include grandparents (eclipse page -> Eclipses -> Sky); the home page WebSite entry has a description. The sitemap (written only at launch) now carries lastmod.
+- Menu: "Aurora and space weather", "ISS tracker", "Full moons", "Solstices and equinoxes". No URLs were renamed.
+- Still noindex: going public is SITE_INDEXING=on in Vercel plus a redeploy, only when the owner says so.
+Checks: core 193 tests, web 40, e2e 41/41, axe 0 violations (new pages included).

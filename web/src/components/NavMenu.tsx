@@ -29,13 +29,15 @@ export const EARTH_LINKS: MenuLink[] = [
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
-  { to: '/space-weather', label: 'Space weather', hint: 'Geomagnetic storms, aurora, solar wind' },
+  { to: '/space-weather', label: 'Aurora and space weather', hint: 'Aurora forecast, geomagnetic storms, the Sun' },
   { to: '/sky', label: 'Sun, Moon and planets', hint: 'Moon phase, sunrise, planets tonight' },
   { to: '/planets', label: 'The planets', hint: 'Distances now and best viewing dates' },
   { to: '/meteor-showers', label: 'Meteor showers', hint: 'Next peaks and the best time to look' },
   { to: '/eclipses', label: 'Eclipses', hint: 'Solar and lunar, and what you will see' },
+  { to: '/full-moons', label: 'Full moons', hint: 'Dates, names and supermoons' },
+  { to: '/seasons', label: 'Solstices and equinoxes', hint: 'When the seasons turn, and day length' },
   { to: '/launches', label: 'Rocket launches', hint: 'What is going up next, with countdowns' },
-  { to: '/satellites', label: 'Space stations', hint: 'When to see the ISS and Tiangong' },
+  { to: '/satellites', label: 'ISS tracker', hint: 'When to see the space stations pass' },
   { to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
 ];
 
