@@ -20,6 +20,10 @@ const { render, STATIC_ROUTES, SITE_NAME } = await import(pathToFileURL(resolve(
 const rawSite =
   process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
 const site = rawSite.replace(/\/$/, '');
+// Search engines are kept out until launch: every page says noindex and there is no sitemap, unless the
+// build has SITE_INDEXING=on (set it in Vercel's environment variables and redeploy to go public).
+const indexing = process.env.SITE_INDEXING === 'on';
+const robotsMeta = indexing ? '' : '<meta name="robots" content="noindex, nofollow" />';
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Untouched shell for every other URL (event pages, unknown paths): the host rewrites to it, so those
@@ -39,7 +43,7 @@ const imageTags = (path, alt) =>
     : ['<meta name="twitter:card" content="summary" />'];
 writeFileSync(
   resolve(dist, 'app-shell.html'),
-  template.replace('</head>', `    ${imageTags('/', `${SITE_NAME}: a seismograph trace on chart paper`).join('\n    ')}\n  </head>`),
+  template.replace('</head>', `    ${[robotsMeta, ...imageTags('/', `${SITE_NAME}: a seismograph trace on chart paper`)].filter(Boolean).join('\n    ')}\n  </head>`),
 );
 
 // Structured data (schema.org JSON-LD): the site name on the home page, a breadcrumb trail on every
@@ -68,6 +72,7 @@ for (const r of STATIC_ROUTES) {
   const body = await render(r.path);
   const title = r.path === '/' ? SITE_NAME : `${r.title} | ${SITE_NAME}`;
   const head = [
+    robotsMeta,
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
     `<meta property="og:title" content="${esc(r.title)}" />`,
@@ -94,15 +99,17 @@ for (const r of STATIC_ROUTES) {
   console.log(`prerendered ${r.path} -> ${file.replace(dist, 'dist')} (${body.length} chars of HTML)`);
 }
 
-writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
-if (site) {
+// Crawling stays allowed so search engines can read the noindex tags; a robots.txt block would hide them.
+writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site && indexing ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
+if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and no sitemap is written.');
+if (site && indexing) {
   const urls = STATIC_ROUTES.map((r) => `  <url><loc>${site}${r.path}</loc></url>`).join('\n');
   writeFileSync(
     resolve(dist, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
   console.log(`sitemap.xml written for ${site}`);
-} else {
+} else if (!site) {
   console.log('No SITE_URL or VERCEL_PROJECT_PRODUCTION_URL: skipped sitemap.xml and canonical links.');
 }
 rmSync(ssrDir, { recursive: true, force: true });

@@ -323,3 +323,9 @@ The header search now indexes every prerendered page (title, description and eve
 ## Round 28: fetch timeouts (18 December 2026)
 
 - The NASA EONET hourly copy failed twice overnight with pgsql-http's 5-second default timeout. The eight older scheduled jobs (JPL close approaches, CelesTrak, aurora, EONET, sea ice, tide stations, wildfires, launches) now raise the timeout to 25 seconds at the start of each run (migration 20261218000200). Newer refresh functions already set it themselves.
+
+## Round 29: live on Vercel, hidden from search (18 December 2026)
+
+- Live at https://earth-space-platform.vercel.app (GitHub: baseballheavens31/earth-space-platform). All main pages answer 200 with their own titles; canonical links use Vercel's production URL automatically.
+- **Not public yet, at the owner's request.** Every page (prerendered pages and the app shell) carries `<meta name="robots" content="noindex, nofollow">`, and no sitemap is written. robots.txt still allows crawling so search engines can read the noindex. **To launch:** add the Vercel environment variable `SITE_INDEXING=on` (Production) and redeploy; the tags disappear and the sitemap returns.
+- Known: unknown URLs get Vercel's plain "NOT_FOUND" text instead of the site's 404 page (to fix).
