@@ -68,6 +68,8 @@ export default function StormMap({
       return;
     }
     mapRef.current = map;
+    // MapLibre labels every canvas "Map"; give each its own name so several maps on a page stay distinct.
+    map.getCanvas().setAttribute('aria-label', `Interactive map: drag to pan, use the buttons or keys to zoom. ${ariaLabel}`);
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.on('style.load', () => {
       if (map.getSource('reports')) return;

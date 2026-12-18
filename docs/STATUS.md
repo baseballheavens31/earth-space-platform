@@ -361,3 +361,12 @@ Checks: core 193 tests, web 40, e2e 41/41, axe 0 violations (new pages included)
 - Hurricane forecast cones: new job ops.refresh_nhc_cones (pg_cron 9,39 past the hour) copies each active storm's cone, forecast track and points and past track from NOAA's NHC map service into provider_cache 'nhc-forecast-cones'. The hurricane map draws them, and each storm gets a one-line forecast (peak strength and where it is expected in up to 5 days). No requests when nothing is active.
 - Full moon page: place picker, moonrise and moonset for each full moon.
 Checks: core 206 tests, web 42, e2e 41/41, axe 0 violations in dark and light.
+
+## Round 33: El Niño, Starlink, freshness (18 December 2026)
+
+- /el-nino: NOAA CPC Oceanic Niño Index since 1950, weekly Niño 3.4 for two years, and the official alert status and synopsis, copied daily by ops.refresh_enso (cron 14:23 UTC). Strength words, record comparison, every episode by NOAA's five-season rule (checked against NOAA's peaks for 1982-83, 1997-98, 2015-16 with the real file as a test fixture), typical effects and an explainer.
+- /starlink: ops.refresh_starlink (every 6 hours) keeps a summary of CelesTrak's ~11,000 Starlink objects: count, newest 10 batches with mean altitude, and elements for the two newest batches. The page predicts visible passes over your place and groups them into trains, says honestly whether the newest batch is still a bright train or spread out and faint, and lists the next Starlink launches. CelesTrak's 2-hour "not updated" 403 is treated as a no-op.
+- Keeping data current: ops.freshness_rules gives every copied dataset a "stale after" age; ops.watchdog (hourly) re-runs the job for anything stale and logs it in ops.watchdog_log (tested by forcing one stale). Pages reading copies now say so when the copy is older than planned (DataFreshness copyStaleAfterMinutes). ops.daily_rebuild (09:17 UTC) triggers a Vercel rebuild each day once the owner adds a deploy hook URL to ops.settings key 'vercel_deploy_hook'; until then it skips.
+- Drought: tile map of states coloured by worst level (keyboard and screen-reader usable, filters the table). Oceans: map of wave height at every reporting station.
+- Every map canvas now has its own accessible name.
+Checks: core 215 tests, web 42, e2e 41/41, axe 0 violations dark and light.

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DROUGHT_LEVELS, parseDrought, worstLevel, yearEarlier, type DroughtWeek } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
+import { StateTileMap } from '../components/StateTileMap';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
@@ -112,7 +113,7 @@ export default function DroughtPage() {
           <DataFreshness
             fetchedAt={q.data.fetchedAt}
             generatedAt={null}
-            sourceName="U.S. Drought Monitor (copied daily; new maps on Thursdays)"
+            sourceName="U.S. Drought Monitor (copied daily; new maps on Thursdays)" copyStaleAfterMinutes={3000}
             refreshing={q.refreshing}
             onRefresh={q.refresh}
           />
@@ -149,7 +150,29 @@ export default function DroughtPage() {
             <h2 id="states-heading" className="text-3xl">
               By state
             </h2>
-            <label className="mt-4 block max-w-xs text-sm">
+            <p className="mt-2 max-w-3xl text-muted">
+              Each square is a state, coloured by its worst drought level this week, with the share in drought (D1 or worse). Choose one to
+              see it in the table.
+            </p>
+            <div className="mt-5">
+              <StateTileMap
+                selected={q.data.states.find((s) => s.state.toLowerCase() === filter.toLowerCase())?.state}
+                onSelect={(code) => setFilter((f) => (f.toLowerCase() === code.toLowerCase() ? '' : code))}
+                tiles={q.data.states.map((s) => {
+                  const worst = worstLevel(s.latest);
+                  return {
+                    code: s.state,
+                    name: s.name,
+                    color: worst ? COLORS[worst.key] : '#e5e7eb',
+                    darkFill: worst?.key === 'd3' || worst?.key === 'd4',
+                    value: pct(s.latest.d1),
+                    label: `, ${s.name}, in drought${worst ? `, worst level ${worst.code} ${worst.name.toLowerCase()}` : ', no part even abnormally dry'}`,
+                  };
+                })}
+              />
+              <p className="mt-2 text-sm text-muted">Grey: no part of the state is even abnormally dry.</p>
+            </div>
+            <label className="mt-6 block max-w-xs text-sm">
               <span className="text-muted">Find a state</span>
               <input
                 id="state-filter"

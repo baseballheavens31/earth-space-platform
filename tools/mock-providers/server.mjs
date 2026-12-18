@@ -547,6 +547,51 @@ const CACHE = {
       ],
     },
   },
+  'celestrak-starlink': {
+    dataset_id: 'celestrak-starlink',
+    source_url: 'mock',
+    fetched_at: agoIso(2 * 3_600_000),
+    body: {
+      total: 11141,
+      batches: [
+        { launch: '2026-300', count: 3, altKm: 352, altMinKm: 349, epoch: new Date(NOW).toISOString() },
+        { launch: '2026-256', count: 25, altKm: 552, altMinKm: 548, epoch: new Date(NOW).toISOString() },
+      ],
+      // Three satellites a few seconds apart in a real low orbit (the ISS's elements), epoch now.
+      newest: [0, 0.5, 1].map((d, i) => ({
+        OBJECT_NAME: `STARLINK-SYN${i}`, OBJECT_ID: `2026-300${'ABC'[i]}`, EPOCH: new Date(NOW).toISOString().slice(0, 23),
+        MEAN_MOTION: 15.4991342, ECCENTRICITY: 0.00069578, INCLINATION: 51.6314, RA_OF_ASC_NODE: 109.237,
+        ARG_OF_PERICENTER: 140.9633, MEAN_ANOMALY: 219.1859 - d, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U',
+        NORAD_CAT_ID: 99001 + i, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 60028, BSTAR: 0.000072265182,
+        MEAN_MOTION_DOT: 0.00003658, MEAN_MOTION_DDOT: 0,
+      })),
+    },
+  },
+  'cpc-enso': {
+    dataset_id: 'cpc-enso',
+    source_url: 'mock',
+    fetched_at: agoIso(3 * 3_600_000),
+    body: {
+      // A short synthetic ONI record ending in a moderate El Niño; weekly rows for 30 weeks.
+      oni:
+        ' SEAS  YR   TOTAL   ANOM\n' +
+        Array.from({ length: 60 }, (_, i) => {
+          const seasons = ['DJF', 'JFM', 'FMA', 'MAM', 'AMJ', 'MJJ', 'JJA', 'JAS', 'ASO', 'SON', 'OND', 'NDJ'];
+          const a = (Math.sin(i / 6) * 1.4).toFixed(2);
+          return `  ${seasons[i % 12]} ${2022 + Math.floor(i / 12)}  27.00  ${a}`;
+        }).join('\n'),
+      weekly:
+        ' Weekly SST data\n\n                Nino1+2      Nino3        Nino34        Nino4\n Week          SST SSTA     SST SSTA     SST SSTA     SST SSTA\n' +
+        Array.from({ length: 30 }, (_, i) => {
+          const d = new Date(Date.UTC(2026, 5, 3) + i * 7 * 86_400_000);
+          const mon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getUTCMonth()];
+          const a = (0.2 + i * 0.045).toFixed(1);
+          return ` ${String(d.getUTCDate()).padStart(2, '0')}${mon}${d.getUTCFullYear()}     25.0 ${a}     27.0 ${a}     28.0 ${a}     29.0 ${a}`;
+        }).join('\n'),
+      discussion:
+        'ENSO Alert System Status: </font><a href="x"><span>El Ni&ntilde;o Advisory</span></a> 10 December 2026 <u>Synopsis:</u>&nbsp;<strong>A synthetic El Ni&ntilde;o is expected to continue (test data).</strong>',
+    },
+  },
   'nhc-forecast-cones': {
     dataset_id: 'nhc-forecast-cones',
     source_url: 'mock',
@@ -605,6 +650,17 @@ const CACHE = {
           netPrecision: 'Minute',
           status: 'Success',
           statusName: 'Launch Successful',
+          provider: 'Test Rockets',
+          rocket: 'Testbird',
+          location: 'Test Range',
+        },
+        {
+          id: 'l-starlink',
+          name: 'SYNTHETIC Falcon 9 | Starlink Group 99-1',
+          net: new Date(NOW + 30 * 3_600_000).toISOString(),
+          netPrecision: 'Minute',
+          status: 'Go',
+          statusName: 'Go for Launch',
           provider: 'Test Rockets',
           rocket: 'Testbird',
           location: 'Test Range',

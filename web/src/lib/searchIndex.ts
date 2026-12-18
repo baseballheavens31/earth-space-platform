@@ -23,6 +23,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/air-quality': ['air quality', 'aqi', 'smoke', 'haze', 'pollution', 'pm2.5', 'ozone', 'dust'],
   '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
   '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
+  '/starlink': ['starlink', 'starlink train', 'spacex satellites', 'satellite train', 'lights in the sky'],
+  '/el-nino': ['el nino', 'la nina', 'enso', 'el niño', 'la niña', 'oni', 'nino 3.4', 'pacific'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],
   '/earth-from-space': ['satellite image', 'satellite photo', 'nasa', 'clouds', 'smoke', 'imagery'],
   '/magnetic-field': ['compass', 'declination', 'magnetic north', 'true north', 'magnetic variation'],

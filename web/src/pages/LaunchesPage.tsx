@@ -85,7 +85,7 @@ export default function LaunchesPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="Launch Library 2 by The Space Devs (copied hourly)"
+              sourceName="Launch Library 2 by The Space Devs (copied hourly)" copyStaleAfterMinutes={150}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />

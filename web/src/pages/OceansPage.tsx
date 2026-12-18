@@ -13,6 +13,16 @@ import { fetchCached } from '../lib/cache';
 import { GIBS_BASE } from '../lib/config';
 
 const ImageryMap = lazy(() => import('../components/ImageryMap'));
+const StormMap = lazy(() => import('../components/StormMap'));
+/** Wave height bands for the map, metres. */
+const WAVE_BANDS: { kind: string; max: number; color: string; label: string }[] = [
+  { kind: 'w0', max: 1, color: '#9ec5e8', label: 'Under 1 m (3 ft)' },
+  { kind: 'w1', max: 2, color: '#3b82c4', label: '1 to 2 m (3–7 ft)' },
+  { kind: 'w2', max: 4, color: '#f2b134', label: '2 to 4 m (7–13 ft)' },
+  { kind: 'w3', max: 6, color: '#e4572e', label: '4 to 6 m (13–20 ft)' },
+  { kind: 'w4', max: Infinity, color: '#8e1b3a', label: 'Over 6 m (20 ft)' },
+];
+const waveKind = (m: number) => WAVE_BANDS.find((b) => m < b.max)!.kind;
 const fmtDay = (d: string) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).format(new Date(`${d}T12:00:00Z`));
 
@@ -66,7 +76,7 @@ export default function OceansPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="NOAA National Data Buoy Center (copied every 30 minutes)"
+              sourceName="NOAA National Data Buoy Center (copied every 30 minutes)" copyStaleAfterMinutes={75}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />
@@ -92,6 +102,26 @@ export default function OceansPage() {
             <p className="mt-2 text-muted">
               Out of {withWaves} stations measuring waves in the last 6 hours, of {q.data.buoys.length} reporting.
             </p>
+            <div className="mt-5">
+              <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+                <StormMap
+                  reports={q.data.buoys.filter((b) => b.waveM !== null).map((b) => ({ lat: b.lat, lon: b.lon, kind: waveKind(b.waveM!) }))}
+                  colors={Object.fromEntries(WAVE_BANDS.map((b) => [b.kind, b.color]))}
+                  large={['w3', 'w4']}
+                  center={[-110, 30]}
+                  zoom={1.6}
+                  ariaLabel={`Map of wave height at ${withWaves} stations. The list below names the biggest.`}
+                />
+              </Suspense>
+              <ul className="mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-sm" aria-label="Map colours">
+                {WAVE_BANDS.map((b) => (
+                  <li key={b.kind} className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-3 w-3 rounded-full border border-border" style={{ background: b.color }} aria-hidden="true" />
+                    {b.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <BuoyList buoys={biggest} nowMs={nowMs} />
           </section>
         </>

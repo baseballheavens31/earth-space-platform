@@ -146,7 +146,7 @@ export default function TsunamisPage() {
               <DataFreshness
                 fetchedAt={bulletins.data.fetchedAt}
                 generatedAt={null}
-                sourceName="U.S. Tsunami Warning Centers (copied every 5 minutes)"
+                sourceName="U.S. Tsunami Warning Centers (copied every 5 minutes)" copyStaleAfterMinutes={20}
                 refreshing={bulletins.refreshing}
                 onRefresh={bulletins.refresh}
               />

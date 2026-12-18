@@ -171,6 +171,16 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Why a magnitude 7 earthquake releases about 32 times the energy of a magnitude 6, the Richter and moment magnitude scales, and a calculator.',
   },
   {
+    path: '/starlink',
+    title: 'Starlink satellites tonight: passes, trains, launches',
+    description: 'When the newest Starlink satellites pass over your location and where to look, the next Starlink launch, and how many Starlink satellites are in orbit.',
+  },
+  {
+    path: '/el-nino',
+    title: 'El Niño now: strength, forecast and what it means',
+    description: "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

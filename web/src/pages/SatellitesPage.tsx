@@ -67,7 +67,7 @@ export default function SatellitesPage() {
             <DataFreshness
               fetchedAt={gp.data.fetchedAt}
               generatedAt={null}
-              sourceName="CelesTrak (US Space Force elements)"
+              sourceName="CelesTrak (US Space Force elements)" copyStaleAfterMinutes={300}
               refreshing={gp.refreshing}
               onRefresh={gp.refresh}
             />

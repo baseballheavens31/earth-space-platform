@@ -182,7 +182,7 @@ export function SeaIce() {
             <DataFreshness
               fetchedAt={res.data.fetchedAt}
               generatedAt={null}
-              sourceName="NSIDC Sea Ice Index (copied daily by our server)"
+              sourceName="NSIDC Sea Ice Index (copied daily by our server)" copyStaleAfterMinutes={3000}
               refreshing={res.refreshing}
               onRefresh={res.refresh}
             />

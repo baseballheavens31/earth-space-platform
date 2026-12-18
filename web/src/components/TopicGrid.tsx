@@ -67,6 +67,8 @@ const ICONS: Record<string, ReactNode> = {
   '/satellites': <Satellite />,
   '/asteroids': <Telescope />,
   '/full-moons': <Moon />,
+  '/el-nino': <Waves />,
+  '/starlink': <Satellite />,
   '/seasons': <Sunrise />,
 };
 

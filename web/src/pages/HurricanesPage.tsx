@@ -135,7 +135,7 @@ export default function HurricanesPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="NOAA National Hurricane Center (copied every 30 minutes)"
+              sourceName="NOAA National Hurricane Center (copied every 30 minutes)" copyStaleAfterMinutes={75}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />

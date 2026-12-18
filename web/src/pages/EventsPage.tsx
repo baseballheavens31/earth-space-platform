@@ -98,7 +98,7 @@ export default function EventsPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="NASA EONET"
+              sourceName="NASA EONET" copyStaleAfterMinutes={150}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />

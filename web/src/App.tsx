@@ -14,6 +14,8 @@ const EclipsesPage = lazyPage(() => import('./pages/EclipsesPage'));
 const EclipseEventPage = lazyPage(() => import('./pages/EclipseEventPage'), 'Calculating the eclipse…');
 const SeasonsPage = lazyPage(() => import('./pages/SeasonsPage'));
 const FullMoonsPage = lazyPage(() => import('./pages/FullMoonsPage'));
+const StarlinkPage = lazyPage(() => import('./pages/StarlinkPage'));
+const ElNinoPage = lazyPage(() => import('./pages/ElNinoPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -64,6 +66,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['el-nino', ElNinoPage],
+  ['starlink', StarlinkPage],
   ['full-moons', FullMoonsPage],
   ['planets', SolarSystemPage],
   ['launches', LaunchesPage],

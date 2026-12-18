@@ -15,7 +15,8 @@
     "./geomag": "./src/geomag/wmm.ts",
     "./light": "./src/astronomy/light.ts",
     "./calendar": "./src/astronomy/calendar.ts",
-    "./eclipse-path": "./src/astronomy/eclipsePath.ts"
+    "./eclipse-path": "./src/astronomy/eclipsePath.ts",
+    "./starlink": "./src/astronomy/starlink.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

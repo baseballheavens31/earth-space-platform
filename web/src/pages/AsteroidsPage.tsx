@@ -173,7 +173,7 @@ export default function AsteroidsPage() {
             <DataFreshness
               fetchedAt={cad.data.fetchedAt}
               generatedAt={null}
-              sourceName="NASA/JPL Center for Near Earth Object Studies"
+              sourceName="NASA/JPL Center for Near Earth Object Studies" copyStaleAfterMinutes={780}
               refreshing={cad.refreshing}
               onRefresh={cad.refresh}
             />

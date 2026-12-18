@@ -92,7 +92,7 @@ export default function FloodsPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="NOAA National Water Prediction Service (copied hourly)"
+              sourceName="NOAA National Water Prediction Service (copied hourly)" copyStaleAfterMinutes={150}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />
