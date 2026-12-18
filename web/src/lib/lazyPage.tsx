@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { LoadingBlock } from '../components/States';
+import { isChunkLoadError, reloadForNewVersion } from './staleBuild';
 
 export interface LazyPage {
   (): JSX.Element;
@@ -16,7 +17,24 @@ export interface LazyPage {
 export function lazyPage(load: () => Promise<{ default: ComponentType }>, label = 'Loading…'): LazyPage {
   let loaded: ComponentType | null = null;
   let pending: Promise<void> | null = null;
-  const preload = () => (pending ??= load().then((m) => void (loaded = m.default)));
+  const attempt = () =>
+    load().catch(async (err: unknown) => {
+      if (!isChunkLoadError(err)) throw err;
+      // One quick retry covers a dropped connection; if the file is really gone, the site was updated.
+      await new Promise((r) => setTimeout(r, 400));
+      return load().catch((again: unknown) => {
+        if (isChunkLoadError(again) && reloadForNewVersion()) return new Promise<never>(() => {});
+        throw again;
+      });
+    });
+  const preload = () =>
+    (pending ??= attempt().then(
+      (m) => void (loaded = m.default),
+      (err: unknown) => {
+        pending = null; // allow a later try
+        throw err;
+      },
+    ));
   const Lazy = lazy(() => preload().then(() => ({ default: loaded! })));
   const Page = (() => {
     const [Ready] = useState(() => loaded);

@@ -5,6 +5,12 @@ import App, { preloadRoute } from './App';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import './index.css';
+import { reloadForNewVersion } from './lib/staleBuild';
+
+// Vite reports code files (maps, charts) that fail to load after a new version is published; reload once.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadForNewVersion()) event.preventDefault();
+});
 
 // Fetch the code for the page being opened before the first render, so the prerendered page is
 // replaced by the same page rather than a loading block. If the download fails, render anyway: the

@@ -33,11 +33,18 @@ function drawOverlay(g: OvationGrid, now: Date): string {
   const sLat = sun.lat * RAD;
   for (let y = 0; y < SIZE; y += 1) {
     const lat = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / SIZE))) / RAD;
-    const la = Math.round(lat) + 90;
+    // Bilinear blend between the four surrounding 1-degree grid points, so the oval draws smoothly.
+    const la0 = Math.max(-90, Math.min(89, Math.floor(lat)));
+    const fy = lat - la0;
     for (let x = 0; x < SIZE; x += 1) {
       const lon = -180 + ((x + 0.5) / SIZE) * 360;
-      const lo = ((Math.round(lon) % 360) + 360) % 360;
-      const p = g.cells[lo * 181 + la] ?? 0;
+      const lon360 = (lon + 360) % 360;
+      const lo0 = Math.floor(lon360) % 360;
+      const lo1 = (lo0 + 1) % 360;
+      const fx = lon360 - Math.floor(lon360);
+      const at = (lo: number, la: number) => g.cells[lo * 181 + la + 90] ?? 0;
+      const p =
+        at(lo0, la0) * (1 - fx) * (1 - fy) + at(lo1, la0) * fx * (1 - fy) + at(lo0, la0 + 1) * (1 - fx) * fy + at(lo1, la0 + 1) * fx * fy;
       const i = (y * SIZE + x) * 4;
       // Sun altitude: night (below -6°, civil twilight) gets a soft shade.
       const cosZ = Math.sin(lat * RAD) * Math.sin(sLat) + Math.cos(lat * RAD) * Math.cos(sLat) * Math.cos((lon - sun.lon) * RAD);

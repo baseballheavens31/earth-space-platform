@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { inHurricaneSeason, parseStormForecasts, parseStorms, type StormForecast, type TropicalCyclone } from '@esi/core';
+import { inHurricaneSeason, ProviderError, parseStormForecasts, parseStorms, type StormForecast, type TropicalCyclone } from '@esi/core';
 import { compassPoint } from '@esi/core/sky';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
@@ -98,7 +98,7 @@ export default function HurricanesPage() {
     useCallback(async (signal: AbortSignal) => {
       const m = await fetchCachedMany(['nhc-active-storms', 'nhc-forecast-cones'], signal);
       const c = m.get('nhc-active-storms');
-      if (!c) throw new Error('The storm list has not been copied yet.');
+      if (!c) throw new ProviderError('not-found', 'The storm list has not been copied to our server yet. It refreshes every 30 minutes; try again shortly.');
       return { fetchedAt: c.fetchedAt, storms: parseStorms(c.body), forecasts: parseStormForecasts(m.get('nhc-forecast-cones')?.body ?? null) };
     }, []),
     15 * 60_000,

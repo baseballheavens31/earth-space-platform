@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { PageErrorBoundary } from './PageErrorBoundary';
 import { Menu, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
 import { ThemeChoice, ThemeToggle } from './ThemeControls';
@@ -156,7 +157,9 @@ export function Layout() {
       </header>
 
       <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none">
-        <Outlet />
+        <PageErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </PageErrorBoundary>
       </main>
 
       <footer className="border-t border-border bg-surface">

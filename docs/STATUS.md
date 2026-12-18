@@ -370,3 +370,10 @@ Checks: core 206 tests, web 42, e2e 41/41, axe 0 violations in dark and light.
 - Drought: tile map of states coloured by worst level (keyboard and screen-reader usable, filters the table). Oceans: map of wave height at every reporting station.
 - Every map canvas now has its own accessible name.
 Checks: core 215 tests, web 42, e2e 41/41, axe 0 violations dark and light.
+
+## Round 34: live site check and fixes (18 December 2026)
+
+Checked every page on the live site in a real browser (Chrome): content, failed requests, script errors, and phone width (390 px). All 34 pages load with data; no sideways overflow on phones.
+- Old tabs after an update: a tab opened before a new version asked for code files that no longer exist, and Vercel answered with the app page (200 HTML), so in-site navigation broke until a manual refresh. Now: lazy pages retry once, then reload once to the new version (lib/staleBuild.ts, guarded against loops); Vite's preload errors (maps, charts) do the same; a page that still cannot load shows "This page could not load" with a Reload button inside the normal layout (PageErrorBoundary). vercel.json no longer sends the app page for missing /assets, /share or file-like addresses (real 404), and assets are cached as immutable. Tested by deleting a page's file and navigating in-app.
+- Starlink and hurricanes: a copy that has not been made yet now says so plainly instead of "Something went wrong".
+- Aurora map: the 1-degree model grid is blended smoothly instead of drawn as blocks.

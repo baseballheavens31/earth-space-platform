@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { parseLaunches, upcomingLaunches } from '@esi/core';
+import { parseLaunches, ProviderError, upcomingLaunches } from '@esi/core';
 import { compassPoint } from '@esi/core/sky';
 import { parseStarlink, STARLINK_WORKING_ALT_KM, starlinkTrains, type StarlinkTrain } from '@esi/core/starlink';
 import { DataFreshness } from '../components/DataFreshness';
@@ -43,7 +43,7 @@ export default function StarlinkPage() {
     useCallback(async (signal: AbortSignal) => {
       const m = await fetchCachedMany(['celestrak-starlink', 'll2-launches-upcoming'], signal);
       const s = m.get('celestrak-starlink');
-      if (!s) throw new Error('The Starlink data has not been copied yet. Try again in an hour.');
+      if (!s) throw new ProviderError('not-found', 'Our server has not made its first copy of the Starlink data yet. It updates every 6 hours; check back later today.');
       return {
         fetchedAt: s.fetchedAt,
         summary: parseStarlink(s.body),
