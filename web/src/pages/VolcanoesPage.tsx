@@ -12,6 +12,7 @@ import {
   type VolcanoNotice,
 } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
+import { WorldVolcanoes } from '../components/WorldVolcanoes';
 import { PageHeader } from '../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
@@ -123,7 +124,7 @@ export default function VolcanoesPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Volcanoes' }]}
         title="US volcano alert levels"
-        lede="Which US volcanoes the USGS observatories have raised above normal, what they last said about each one, and the level of every volcano they monitor."
+        lede="Which US volcanoes the USGS observatories have raised above normal and what they last said, which volcanoes are erupting around the world, and the level of every US volcano they monitor."
       />
       <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">
         This page repeats the levels the USGS publishes and can lag behind them. If you live near or are travelling to a volcano, follow the{' '}
@@ -173,6 +174,8 @@ export default function VolcanoesPage() {
           </>
         )}
       </section>
+
+      <WorldVolcanoes />
 
       <section aria-labelledby="levels-heading" className="mt-16">
         <h2 id="levels-heading" className="text-3xl">

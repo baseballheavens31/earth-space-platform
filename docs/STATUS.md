@@ -312,3 +312,10 @@ The header search now indexes every prerendered page (title, description and eve
 - Home has a **Hazards right now** strip: tornado and severe thunderstorm warnings (NWS), the strongest storm the hurricane center is tracking, gauges in major flood, and the share of the US in drought. If a tsunami warning, advisory, watch or threat was issued in the last 24 hours, a banner sits on top. The four database copies come in **one** request (`fetchCachedMany`, PostgREST `in.(…)`, checked against the live database). A tile whose data fails is left out.
 - Your place: under the US forecast, one line on drought in the place's state (state from the NWS point lookup), linking to all states.
 - Checks: e2e 39/39; axe 0 in dark and light; main script 339 kB (new code is in lazily loaded chunks).
+
+## Round 27: volcanoes worldwide (18 December 2026)
+
+- /volcanoes now has **Erupting around the world**: volcanoes in the Smithsonian / USGS Weekly Volcanic Activity Report, new activity first, on a world map, with a link to the full report. `ops.refresh_gvp_weekly()` copies the RSS every 6 hours, keeping only facts (name, country, dates, new or continuing, coordinates); the Smithsonian's report text is not copied. The latest report on 18 December covered 26 November–2 December, and the page states the report's dates.
+- StormMap takes a starting centre and zoom (world view for volcanoes).
+- GDACS (global disaster alerts) was tried for worldwide cyclones but does not answer requests from the database server; not used.
+- Checks: tests core 176, web 35, ingest 10; e2e 40/40; axe 0 in dark and light.

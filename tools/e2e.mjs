@@ -321,7 +321,24 @@ await step('home: hazards right now from one cache request and NWS', async () =>
 
 await step('your place: state drought line under the forecast', async () => {
   await go('/place?place=new-york');
-  await page.waitForFunction(() => /25% of New York is in drought, worst D1 \(moderate drought\)\./.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(
+    () => /25% of New York is in drought, worst D1 \(moderate drought\)\./.test(document.querySelector('main')?.textContent ?? ''),
+    { timeout: 15000 },
+  );
+});
+
+await step('volcanoes: erupting around the world from the weekly report', async () => {
+  await go('/volcanoes');
+  await page.waitForFunction(
+    () =>
+      /6 volcanoes in the Smithsonian and USGS weekly report for 26 November–2 December 2026, 1 of them with new activity/.test(
+        document.querySelector('main')?.textContent ?? '',
+      ),
+    { timeout: 15000 },
+  );
+  const t = await text('main');
+  expect(/Pelorus Reef, TongaNew eruptive activity/.test(t) && /Kilauea, United StatesContinuing eruption/.test(t), 'world list');
+  await page.waitForSelector('[aria-label^="World map of 6 volcanoes"]', { timeout: 15000 });
 });
 
 await step('asteroids table lists approaches', async () => {

@@ -24,11 +24,16 @@ export default function StormMap({
   ariaLabel,
   colors = STORM_COLORS,
   large = ['tornado'],
+  center = [-96, 38],
+  zoom = 2.8,
 }: {
   reports: MapPoint[];
   ariaLabel: string;
   colors?: Record<string, string>;
   large?: string[];
+  /** Starting view; defaults to the contiguous US. */
+  center?: [number, number];
+  zoom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -52,8 +57,8 @@ export default function StormMap({
       map = new maplibregl.Map({
         container: el,
         style: BASEMAP_STYLE,
-        center: [-96, 38],
-        zoom: 2.8,
+        center,
+        zoom,
         attributionControl: { compact: true },
         cooperativeGestures: true,
         dragRotate: false,

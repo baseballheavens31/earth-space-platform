@@ -428,6 +428,13 @@ const CACHE = {
       ],
     },
   },
+  'gvp-weekly': {
+    dataset_id: 'gvp-weekly',
+    source_url: 'mock',
+    fetched_at: agoIso(2 * 3_600_000),
+    // Recorded rows: packages/core/test/recorded/gvp-weekly-compact.json
+    body: JSON.parse(readFileSync(new URL('../../packages/core/test/recorded/gvp-weekly-compact.json', import.meta.url), 'utf8')),
+  },
   'nwps-floods-now': {
     dataset_id: 'nwps-floods-now',
     source_url: 'mock',
