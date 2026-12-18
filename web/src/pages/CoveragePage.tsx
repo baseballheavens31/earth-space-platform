@@ -45,10 +45,12 @@ export default function CoveragePage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Coverage' }]}
         title="What is covered today"
-        lede={<>
-        The platform is designed around {DIVISIONS.length} scientific divisions and is being built one at a time, with real data
-        for each. This page is the honest status: nothing listed as live here is simulated.
-        </>}
+        lede={
+          <>
+            The platform is designed around {DIVISIONS.length} scientific divisions and is being built one at a time, with real data for
+            each. This page is the honest status: nothing listed as live here is simulated.
+          </>
+        }
       />
 
       <section aria-labelledby="board-heading">
@@ -110,7 +112,12 @@ export default function CoveragePage() {
       <p className="mt-1 text-sm text-muted">
         Phases are targets, not promises. Each division ships only when it can show real, sourced data.
       </p>
-      <div className="mt-3 overflow-x-auto rounded-xl border border-border" role="region" aria-label="Planned divisions table, scrollable" tabIndex={0}>
+      <div
+        className="mt-3 overflow-x-auto rounded-xl border border-border"
+        role="region"
+        aria-label="Planned divisions table, scrollable"
+        tabIndex={0}
+      >
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
           <caption className="sr-only">Planned scientific divisions and their target roadmap phase</caption>
           <thead className="bg-surface-2 text-muted">

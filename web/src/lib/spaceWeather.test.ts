@@ -6,7 +6,11 @@ const p = (time: string, kp: number, kind: KpPoint['kind']): KpPoint => ({ time,
 
 describe('space weather helpers', () => {
   const obs = [p('2026-12-15T18:00:00.000Z', 2, 'estimated'), p('2026-12-15T21:00:00.000Z', 3, 'estimated')];
-  const fc = [p('2026-12-15T21:00:00.000Z', 9, 'observed'), p('2026-12-16T00:00:00.000Z', 3.67, 'estimated'), p('2026-12-16T03:00:00.000Z', 5.33, 'predicted')];
+  const fc = [
+    p('2026-12-15T21:00:00.000Z', 9, 'observed'),
+    p('2026-12-16T00:00:00.000Z', 3.67, 'estimated'),
+    p('2026-12-16T03:00:00.000Z', 5.33, 'predicted'),
+  ];
 
   it('keeps history from the observed product and appends only later forecast rows', () => {
     const m = mergeKp(obs, fc);

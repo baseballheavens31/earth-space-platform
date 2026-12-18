@@ -8,13 +8,7 @@ import { EventTable } from '../components/EventTable';
 import { MagnitudeBadge } from '../components/MagnitudeBadge';
 import { EmptyState, ErrorState, LoadingBlock } from '../components/States';
 import { UsgsAttribution } from '../components/Attribution';
-import {
-  NEARBY_DAYS,
-  NEARBY_MIN_MAG,
-  NEARBY_RADIUS_KM,
-  useEarthquakeEvent,
-  useNearbyEarthquakes,
-} from '../hooks/useEarthquakeEvent';
+import { NEARBY_DAYS, NEARBY_MIN_MAG, NEARBY_RADIUS_KM, useEarthquakeEvent, useNearbyEarthquakes } from '../hooks/useEarthquakeEvent';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { explainEarthquake } from '../lib/explain';
 import { formatDepth, formatLocal, formatMag, formatRelative, formatUtc } from '../lib/format';
@@ -54,8 +48,8 @@ export default function EarthquakeEventPage() {
         <Breadcrumbs items={crumbs} />
         <EmptyState title="We could not find that earthquake">
           <p>
-            The address may be mistyped, or USGS may have removed the event (this happens when an automatic detection turns out
-            not to be an earthquake).
+            The address may be mistyped, or USGS may have removed the event (this happens when an automatic detection turns out not to be an
+            earthquake).
           </p>
           <p className="mt-3">
             <Link to="/earthquakes">See the latest earthquakes</Link>
@@ -120,12 +114,18 @@ export default function EarthquakeEventPage() {
       </header>
 
       <dl className="mt-6 grid grid-cols-2 border-y border-border md:grid-cols-4">
-        <Fact label="Magnitude" value={mag !== null ? `${formatMag(mag)}${e.ext.magnitudeType ? ` (${e.ext.magnitudeType})` : ''}` : 'Not reported'} sub={cls ? `${cls.label} class` : undefined} />
+        <Fact
+          label="Magnitude"
+          value={mag !== null ? `${formatMag(mag)}${e.ext.magnitudeType ? ` (${e.ext.magnitudeType})` : ''}` : 'Not reported'}
+          sub={cls ? `${cls.label} class` : undefined}
+        />
         <Fact label="Depth" value={formatDepth(depth)} sub={dClass ? `${dClass.label} (${dClass.rangeLabel})` : undefined} />
         <Fact label="Location" value={formatLatLon(e.location.lat, e.location.lon)} sub="Epicenter" />
         <Fact
           label="Review status"
-          value={e.status === 'reviewed' ? 'Reviewed' : e.status === 'automatic' ? 'Automatic' : e.status === 'deleted' ? 'Deleted' : 'Unknown'}
+          value={
+            e.status === 'reviewed' ? 'Reviewed' : e.status === 'automatic' ? 'Automatic' : e.status === 'deleted' ? 'Deleted' : 'Unknown'
+          }
           sub={e.status === 'automatic' ? 'May change' : undefined}
         />
       </dl>
@@ -151,7 +151,9 @@ export default function EarthquakeEventPage() {
           <ul className="mt-3 space-y-3">
             {points.map((p, i) => (
               <li key={i} className="border-l-2 border-border pl-4">
-                <span className={`mb-1 inline-block rounded-md border px-2 py-0.5 text-xs font-medium ${TAG_STYLE[p.tag] ?? ''}`}>{p.tag}</span>
+                <span className={`mb-1 inline-block rounded-md border px-2 py-0.5 text-xs font-medium ${TAG_STYLE[p.tag] ?? ''}`}>
+                  {p.tag}
+                </span>
                 <p className="text-[1.05rem] leading-relaxed">{p.text}</p>
               </li>
             ))}
@@ -263,15 +265,12 @@ function NearbySummary({
   origin: { lat: number; lon: number };
   truncated: boolean;
 }) {
-  const sorted = useMemo(
-    () => [...others].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt)),
-    [others],
-  );
+  const sorted = useMemo(() => [...others].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt)), [others]);
   if (others.length === 0) {
     return (
       <p className="mt-3 text-muted">
-        No other earthquakes of magnitude {NEARBY_MIN_MAG} or more were reported within {NEARBY_RADIUS_KM} km in the past{' '}
-        {NEARBY_DAYS} days. In regions where the catalogue is less complete, smaller earthquakes may not be listed.
+        No other earthquakes of magnitude {NEARBY_MIN_MAG} or more were reported within {NEARBY_RADIUS_KM} km in the past {NEARBY_DAYS}{' '}
+        days. In regions where the catalogue is less complete, smaller earthquakes may not be listed.
       </p>
     );
   }
@@ -282,12 +281,12 @@ function NearbySummary({
       <p className="max-w-3xl">
         {truncated ? 'At least ' : ''}
         <strong>{others.length}</strong> other earthquake{others.length === 1 ? '' : 's'} of magnitude {NEARBY_MIN_MAG} or more{' '}
-        {others.length === 1 ? 'was' : 'were'} reported within {NEARBY_RADIUS_KM} km in the past {NEARBY_DAYS} days. The largest was
-        M{formatMag(biggest.ext.magnitude)}, about {dist} km from this one.
+        {others.length === 1 ? 'was' : 'were'} reported within {NEARBY_RADIUS_KM} km in the past {NEARBY_DAYS} days. The largest was M
+        {formatMag(biggest.ext.magnitude)}, about {dist} km from this one.
       </p>
       <p className="mt-1 max-w-3xl text-sm text-muted">
-        This is context, not a forecast. Clusters can be aftershocks, swarms or ordinary background activity, and this page does
-        not decide which.
+        This is context, not a forecast. Clusters can be aftershocks, swarms or ordinary background activity, and this page does not decide
+        which.
       </p>
       <div className="mt-3">
         <EventTable events={sorted} pageSize={10} caption="Other earthquakes within 250 km in the past 30 days" />

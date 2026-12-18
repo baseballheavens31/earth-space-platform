@@ -17,3 +17,8 @@ export const GIBS_DEFAULT_BASE_URL = 'https://gibs.earthdata.nasa.gov/wmts/epsg3
 export const GBIF_DEFAULT_BASE_URL = 'https://api.gbif.org/v1';
 export const SPC_DEFAULT_BASE_URL = 'https://www.spc.noaa.gov/climo/reports';
 export const NWPS_DEFAULT_BASE = 'https://api.water.noaa.gov/nwps/v1';
+
+/** NASA EPIC (DSCOVR) whole-Earth photos: image list and archive (CORS *, public domain). */
+export const EPIC_DEFAULT_BASE_URL = 'https://epic.gsfc.nasa.gov';
+/** NOAA SWPC images (GOES SUVI Sun images). */
+export const SWPC_IMAGES_DEFAULT_BASE_URL = 'https://services.swpc.noaa.gov/images';

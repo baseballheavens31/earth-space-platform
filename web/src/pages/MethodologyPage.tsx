@@ -9,10 +9,12 @@ export default function MethodologyPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Sources and methodology' }]}
         title="Data sources and methodology"
-        lede={<>
-        Trust is part of usability. This page says exactly where the information on this site comes from, how fresh it is, and
-        what it cannot tell you.
-        </>}
+        lede={
+          <>
+            Trust is part of usability. This page says exactly where the information on this site comes from, how fresh it is, and what it
+            cannot tell you.
+          </>
+        }
       />
 
       <Section title="What is live today">
@@ -24,46 +26,45 @@ export default function MethodologyPage() {
 
       <Section title="Space weather data source">
         <p>
-          Space weather comes from the NOAA Space Weather Prediction Center (SWPC): the planetary K index product, the Kp forecast
-          product and the real-time solar wind file. Kp shown here is NOAA's near-real-time estimate; the definitive index is
-          published later from more observatories. The forecast is NOAA's official 3-day prediction and is always marked as a
-          forecast.
+          Space weather comes from the NOAA Space Weather Prediction Center (SWPC): the planetary K index product, the Kp forecast product
+          and the real-time solar wind file. Kp shown here is NOAA's near-real-time estimate; the definitive index is published later from
+          more observatories. The forecast is NOAA's official 3-day prediction and is always marked as a forecast.
         </p>
         <p>
-          SWPC changed the format of several of these files in 2026. This site reads both the old and new formats and rejects rows
-          it cannot read rather than guessing. For official alerts, watches and warnings, use SWPC directly.
+          SWPC changed the format of several of these files in 2026. This site reads both the old and new formats and rejects rows it cannot
+          read rather than guessing. For official alerts, watches and warnings, use SWPC directly.
         </p>
       </Section>
 
       <Section title="Earthquake data source">
         <p>
-          Earthquakes come from the U.S. Geological Survey (USGS) Earthquake Hazards Program, using its public GeoJSON summary
-          feeds and event detail feeds, plus its event search service for nearby earthquakes. USGS compiles the catalogue from
-          seismic networks around the world.
+          Earthquakes come from the U.S. Geological Survey (USGS) Earthquake Hazards Program, using its public GeoJSON summary feeds and
+          event detail feeds, plus its event search service for nearby earthquakes. USGS compiles the catalogue from seismic networks around
+          the world.
         </p>
         <p>
-          USGS-authored information is generally in the U.S. public domain, and USGS asks that it be credited. Pages on USGS sites
-          can include third-party material with other terms, so this site links to the original event page for every earthquake.
+          USGS-authored information is generally in the U.S. public domain, and USGS asks that it be credited. Pages on USGS sites can
+          include third-party material with other terms, so this site links to the original event page for every earthquake.
         </p>
       </Section>
 
       <Section title="How fresh it is">
         <p>
-          USGS regenerates its summary feeds about once a minute. This site asks for new data when you open a page, every two
-          minutes while the tab is visible, and when you press Refresh. Each data page shows two times: when this site last
-          retrieved the data, and when USGS says the feed was generated. If the feed looks old, the page says so.
+          USGS regenerates its summary feeds about once a minute. This site asks for new data when you open a page, every two minutes while
+          the tab is visible, and when you press Refresh. Each data page shows two times: when this site last retrieved the data, and when
+          USGS says the feed was generated. If the feed looks old, the page says so.
         </p>
       </Section>
 
       <Section title="What kind of number am I looking at?">
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Measurement:</strong> derived from seismic recordings, such as magnitude, depth and location. These are
-            estimates with uncertainty.
+            <strong>Measurement:</strong> derived from seismic recordings, such as magnitude, depth and location. These are estimates with
+            uncertainty.
           </li>
           <li>
-            <strong>Model estimate:</strong> produced by a model, such as the USGS PAGER impact level. It is not an observation of
-            what happened.
+            <strong>Model estimate:</strong> produced by a model, such as the USGS PAGER impact level. It is not an observation of what
+            happened.
           </li>
           <li>
             <strong>Context:</strong> background that helps interpret a number, such as magnitude classes.
@@ -78,49 +79,45 @@ export default function MethodologyPage() {
       <Section title="Known limitations">
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            Automatic solutions can change. Magnitude, location and depth are often revised after review, and some events are
-            deleted.
+            Automatic solutions can change. Magnitude, location and depth are often revised after review, and some events are deleted.
           </li>
           <li>
-            Depth is among the least certain values. Quality indicators (stations used, azimuthal gap) are on each event page
-            under technical details.
+            Depth is among the least certain values. Quality indicators (stations used, azimuthal gap) are on each event page under
+            technical details.
           </li>
           <li>
-            The catalogue is not equally complete everywhere. Outside the United States and neighbouring regions, smaller
-            earthquakes are often missing, so counts of small earthquakes there are undercounts and are not global rates.
+            The catalogue is not equally complete everywhere. Outside the United States and neighbouring regions, smaller earthquakes are
+            often missing, so counts of small earthquakes there are undercounts and are not global rates.
           </li>
           <li>
-            The USGS tsunami flag only means an ocean-region earthquake large enough that tsunami warning centres should be
-            consulted. It does not mean a tsunami happened.
+            The USGS tsunami flag only means an ocean-region earthquake large enough that tsunami warning centres should be consulted. It
+            does not mean a tsunami happened.
           </li>
           <li>
-            This site does not store history yet. Event pages show what USGS provides now. A long-term archive with revision
-            history is planned.
+            This site does not store history yet. Event pages show what USGS provides now. A long-term archive with revision history is
+            planned.
           </li>
-          <li>
-            The 30-day “all magnitudes” and “M1.0 and above” views are not offered because the data sets are very large.
-          </li>
+          <li>The 30-day “all magnitudes” and “M1.0 and above” views are not offered because the data sets are very large.</li>
         </ul>
       </Section>
 
       <Section title="Not an official warning system">
         <p>
-          This site is for understanding and monitoring. It does not issue warnings and has not been validated as an emergency
-          system. In an emergency follow your local authorities and official warning services.
+          This site is for understanding and monitoring. It does not issue warnings and has not been validated as an emergency system. In an
+          emergency follow your local authorities and official warning services.
         </p>
       </Section>
 
       <Section title="Maps">
         <p>
-          The basemap is drawn from OpenStreetMap data by the basemap provider named in the map's attribution. If it cannot be
-          loaded, earthquakes are shown on a plain background and the list shows the same events.
+          The basemap is drawn from OpenStreetMap data by the basemap provider named in the map's attribution. If it cannot be loaded,
+          earthquakes are shown on a plain background and the list shows the same events.
         </p>
       </Section>
 
       <Section title="Corrections">
         <p>
-          A public corrections channel has not been set up yet. When it is, it will be linked here along with a log of material
-          corrections.
+          A public corrections channel has not been set up yet. When it is, it will be linked here along with a log of material corrections.
         </p>
       </Section>
     </div>

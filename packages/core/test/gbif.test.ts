@@ -44,3 +44,38 @@ describe('GBIF (recorded)', () => {
     }
   });
 });
+
+import { parseSpeciesPhoto } from '../src/providers/gbif';
+describe('species photos (recorded)', () => {
+  const body = JSON.parse(readFileSync(resolve(__dirname, 'recorded/gbif-photo-cardinal.json'), 'utf8'));
+  it('takes the first photo with a reusable licence, resized through GBIF, with its credit', () => {
+    expect(parseSpeciesPhoto(body, 'https://api.gbif.org/v1')).toEqual({
+      src: 'https://api.gbif.org/v1/image/cache/480x/occurrence/5938201555/media/7b850239c5581539c1b83aafe5f25a2b', // MD5 checked with Postgres md5()
+      credit: 'foxsu',
+      licence: 'CC BY 4.0',
+      recordUrl: 'https://www.gbif.org/occurrence/5938201555',
+    });
+  });
+  it('skips photos under other licences, even on reusable records', () => {
+    const nc = JSON.parse(JSON.stringify(body));
+    nc.results[0].media[0].license = 'http://creativecommons.org/licenses/by-nc/4.0/';
+    expect(parseSpeciesPhoto(nc)!.credit).toBe('Caroline Quinn');
+    nc.results[1].media[0].license = 'All rights reserved';
+    expect(parseSpeciesPhoto(nc)).toBeNull();
+    expect(parseSpeciesPhoto({})).toBeNull();
+  });
+});
+
+import { md5 } from '../src/md5';
+describe('md5', () => {
+  it('matches the RFC 1321 test vectors and Postgres md5()', () => {
+    expect(md5('')).toBe('d41d8cd98f00b204e9800998ecf8427e');
+    expect(md5('abc')).toBe('900150983cd24fb0d6963f7d28e17f72');
+    expect(md5('message digest')).toBe('f96b697d7cb7938d525a2f31aaf161d0');
+    expect(md5('12345678901234567890123456789012345678901234567890123456789012345678901234567890')).toBe(
+      '57edf4a22be3c955ac49da2e2107b67a',
+    );
+    expect(md5('https://inaturalist-open-data.s3.amazonaws.com/photos/605489383/original.jpg')).toBe('7b850239c5581539c1b83aafe5f25a2b');
+    expect(md5('Reykjavík Ü 漢字')).toBe('06c3d5ceba93d661939e06b77f370544'); // Postgres md5(), UTF-8
+  });
+});

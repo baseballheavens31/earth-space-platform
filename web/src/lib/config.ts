@@ -6,6 +6,8 @@ import {
   GIBS_DEFAULT_BASE_URL,
   GBIF_DEFAULT_BASE_URL,
   SPC_DEFAULT_BASE_URL,
+  EPIC_DEFAULT_BASE_URL,
+  SWPC_IMAGES_DEFAULT_BASE_URL,
   NWS_DEFAULT_BASE,
   NCEI_GLOBAL_ANNUAL_URL,
   SWPC_DEFAULT_BASE,
@@ -45,6 +47,12 @@ export const GBIF_BASE: string = import.meta.env.VITE_GBIF_BASE ?? GBIF_DEFAULT_
 /** NASA GIBS imagery tiles. */
 export const GIBS_BASE: string = import.meta.env.VITE_GIBS_BASE ?? GIBS_DEFAULT_BASE_URL;
 
+/** NASA EPIC whole-Earth photos. */
+export const EPIC_BASE: string = import.meta.env.VITE_EPIC_BASE ?? EPIC_DEFAULT_BASE_URL;
+
+/** NOAA SWPC images (GOES SUVI Sun). */
+export const SWPC_IMAGES_BASE: string = import.meta.env.VITE_SWPC_IMAGES_BASE ?? SWPC_IMAGES_DEFAULT_BASE_URL;
+
 /** NWS National Water Prediction Service (river gauges). */
 export const NWPS_BASE: string = import.meta.env.VITE_NWPS_BASE ?? NWPS_DEFAULT_BASE;
 
@@ -73,6 +81,8 @@ export const IS_NON_PRODUCTION_SOURCE =
   NWS_BASE !== NWS_DEFAULT_BASE ||
   NWPS_BASE !== NWPS_DEFAULT_BASE ||
   GIBS_BASE !== GIBS_DEFAULT_BASE_URL ||
+  EPIC_BASE !== EPIC_DEFAULT_BASE_URL ||
+  SWPC_IMAGES_BASE !== SWPC_IMAGES_DEFAULT_BASE_URL ||
   GBIF_BASE !== GBIF_DEFAULT_BASE_URL ||
   SPC_BASE !== SPC_DEFAULT_BASE_URL;
 

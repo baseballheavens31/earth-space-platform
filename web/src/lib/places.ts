@@ -59,7 +59,14 @@ export function formatClock(d: Date | null, tz: string | null): string {
 }
 
 export function formatDayTime(d: Date, tz: string | null): string {
-  return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: tz ?? undefined,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(d);
 }
 
 export function zoneLabel(tz: string | null, at: Date): string {

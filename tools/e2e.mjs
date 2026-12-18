@@ -47,8 +47,23 @@ await step('home shows the headline and the live timeline', async () => {
   expect((await text('h1')).includes('Earth is never still'), 'missing headline');
   await page.waitForSelector('.paper .burst', { timeout: 10000 });
   await page.waitForFunction(() => /Next meteor shower/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
-  const coming = await page.evaluate(() => document.querySelector('#coming-heading')?.closest('section')?.textContent ?? '');
-  expect(/Next solar eclipse/.test(coming) && /Next full Moon/.test(coming), 'coming-up strip incomplete');
+  // Live NASA Earth photo, facing the viewer's side of the planet, with a caption and a real description.
+  await page.waitForSelector('figure img[alt^="Photograph of the whole sunlit Earth"]', { timeout: 15000 });
+  const cap = await text('figure figcaption');
+  expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
+  // Every topic is in the Explore grid, built from the menus.
+  const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
+  expect(topics.length === 23 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  // Live satellite thumbnails for the image topics.
+  expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
+  // Use my location goes to Your place (geolocation granted for the test).
+  const ctx = page.browserContext();
+  await ctx.overridePermissions(B, ['geolocation']);
+  await page.setGeolocation({ latitude: 40.7128, longitude: -74.006 });
+  await page.$$eval('button', (bs) => bs.find((b) => b.textContent?.includes('Use my location'))?.click());
+  await page.waitForFunction(() => location.pathname === '/place' && location.search.includes('lat=40.7128'), { timeout: 10000 });
+  await go('/');
+  await page.waitForSelector('.paper .burst', { timeout: 10000 });
 });
 
 await step('Earth menu link opens the earthquake monitor', async () => {
@@ -305,16 +320,20 @@ await step('air quality: AirNow reading, alert in force, smoke map; nothing show
   expect(!/Air quality near/.test(t2) && !/could not be loaded/.test(t2), 'not-configured shows nothing');
 });
 
-await step('home: hazards right now from one cache request and NWS', async () => {
+await step('home: right-now tiles from one cache request, NWS and SWPC', async () => {
   await go('/');
   await page.waitForFunction(
-    () => /Hazards right now/.test(document.body.textContent ?? '') && /3 gauges in major flood/.test(document.body.textContent ?? ''),
+    () => /Right now/.test(document.body.textContent ?? '') && /6 gauges in flood/.test(document.body.textContent ?? ''),
     { timeout: 15000 },
   );
   const t = await text('main');
   expect(
-    /1 tornado warning/.test(t) && /Hurricane Synthetica, category 3/.test(t) && /29% of the US in drought/.test(t),
-    'hazard tiles: ' + t.slice(t.indexOf('Hazards right now'), t.indexOf('Hazards right now') + 400),
+    /1 tornado warning/.test(t) &&
+      /Synthetica, category 3/.test(t) &&
+      /29% of the US/.test(t) &&
+      /3 major, 2 moderate, 1 minor/.test(t) &&
+      /Kp \d/.test(t),
+    'hazard tiles: ' + t.slice(t.indexOf('Right now'), t.indexOf('Right now') + 600),
   );
   expect(/Tsunami advisory: SYNTHETIC 80 miles S of Testport, Alaska/.test(t), 'tsunami banner');
 });
@@ -339,6 +358,21 @@ await step('volcanoes: erupting around the world from the weekly report', async 
   const t = await text('main');
   expect(/Pelorus Reef, TongaNew eruptive activity/.test(t) && /Kilauea, United StatesContinuing eruption/.test(t), 'world list');
   await page.waitForSelector('[aria-label^="World map of 6 volcanoes"]', { timeout: 15000 });
+});
+
+await step('pictures: live Sun on space weather, storm map key, tsunami diagram, credited wildlife photo', async () => {
+  await go('/space-weather');
+  await page.waitForSelector('img[alt^="The Sun in extreme ultraviolet light"]', { timeout: 15000 });
+  expect((await page.$$('svg[aria-label^="Kp "]')).length >= 1, 'Kp gauge on space weather');
+  await go('/hurricanes');
+  await page.waitForSelector('[aria-label^="Map of 2 tropical cyclones"]', { timeout: 15000 });
+  await go('/tsunamis');
+  await page.waitForSelector('svg[aria-labelledby="tsu-title tsu-desc"]', { timeout: 15000 });
+  await go('/wildlife?place=new-york');
+  await page.waitForSelector('figure img[alt^="Photo of"]', { timeout: 15000 });
+  const cap = await text('figure figcaption');
+  expect(/Photo: Test Photographer \(CC BY 4\.0\)/.test(cap), 'photo credit: ' + cap);
+  expect((await page.$$('figure img[alt^="Photo of"]')).length === 1, 'only licensed photos shown');
 });
 
 await step('asteroids table lists approaches', async () => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { inHurricaneSeason, parseStorms, type TropicalCyclone } from '@esi/core';
 import { compassPoint } from '@esi/core/sky';
@@ -10,6 +10,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 
+const StormMap = lazy(() => import('../components/StormMap'));
+const CAT_COLORS = ['#ffe066', '#ffb347', '#ff7f50', '#e0412b', '#9b1c4f'];
 const mph = (kt: number) => Math.round((kt * 1.15078) / 5) * 5;
 const pos = (lat: number, lon: number) =>
   `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
@@ -130,11 +132,32 @@ export default function HurricanesPage() {
                 ' It is outside hurricane season: the Atlantic season runs 1 June to 30 November, the eastern Pacific from 15 May.'}
             </p>
           ) : (
-            <ul className="mt-5 list-none space-y-4 p-0">
-              {q.data.storms.map((s) => (
-                <StormItem key={s.id || s.name} s={s} />
-              ))}
-            </ul>
+            <>
+              <div className="mt-5">
+                <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+                  <StormMap
+                    reports={q.data.storms.map((s) => ({ lat: s.lat, lon: s.lon, kind: s.category ? `c${s.category}` : 'ts' }))}
+                    colors={{
+                      c1: CAT_COLORS[0]!,
+                      c2: CAT_COLORS[1]!,
+                      c3: CAT_COLORS[2]!,
+                      c4: CAT_COLORS[3]!,
+                      c5: CAT_COLORS[4]!,
+                      ts: '#5ad1e6',
+                    }}
+                    large={['c1', 'c2', 'c3', 'c4', 'c5']}
+                    center={[-90, 20]}
+                    zoom={1.6}
+                    ariaLabel={`Map of ${q.data.storms.length} tropical cyclones being tracked. The list below describes each one.`}
+                  />
+                </Suspense>
+              </div>
+              <ul className="mt-5 list-none space-y-4 p-0">
+                {q.data.storms.map((s) => (
+                  <StormItem key={s.id || s.name} s={s} />
+                ))}
+              </ul>
+            </>
           )}
           <p className="mt-4 text-sm text-muted">
             Typhoons and cyclones in the western Pacific, Indian Ocean and southern hemisphere are tracked by other agencies, such as the{' '}
@@ -170,7 +193,14 @@ export default function HurricanesPage() {
             {SCALE.map(([c, w, d]) => (
               <tr key={c} className="border-t border-border align-top">
                 <th scope="row" className="py-2 pr-4 font-display text-xl">
-                  {c}
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      className="inline-block h-4 w-4 rounded-sm ring-1 ring-border"
+                      style={{ background: CAT_COLORS[Number(c) - 1] }}
+                      aria-hidden="true"
+                    />
+                    {c}
+                  </span>
                 </th>
                 <td className="py-2 pr-4 tabular-nums">{w}</td>
                 <td className="py-2 text-muted">{d}</td>

@@ -27,3 +27,4 @@ export * from './providers/tsunami';
 export * from './providers/floods';
 export * from './providers/air';
 export * from './providers/gvp';
+export * from './providers/epic';

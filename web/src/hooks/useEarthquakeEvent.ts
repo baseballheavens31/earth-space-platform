@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react';
-import {
-  ProviderError,
-  fetchUsgsEvent,
-  fetchUsgsNearby,
-  type EarthquakeEvent,
-  type FeedResult,
-} from '@esi/core';
+import { ProviderError, fetchUsgsEvent, fetchUsgsNearby, type EarthquakeEvent, type FeedResult } from '@esi/core';
 import { USGS_BASE } from '../lib/config';
 import { publishEvents } from '../lib/eventStore';
 import { toProviderError } from './useEarthquakeFeed';
 
-export type EventState =
-  | { status: 'loading' }
-  | { status: 'error'; error: ProviderError }
-  | { status: 'ready'; event: EarthquakeEvent };
+export type EventState = { status: 'loading' } | { status: 'error'; error: ProviderError } | { status: 'ready'; event: EarthquakeEvent };
 
 export function useEarthquakeEvent(id: string): EventState {
   const [state, setState] = useState<EventState>({ status: 'loading' });

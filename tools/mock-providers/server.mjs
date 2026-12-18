@@ -702,6 +702,25 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/gbif/occurrence/search') {
     // SYNTHETIC GBIF facets: two groups, two species each.
     const ck = url.searchParams.get('classKey');
+    if (url.searchParams.get('mediaType') === 'StillImage') {
+      // SYNTHETIC photo record: a CC BY 4.0 photo for the birds' top species; none for the insects.
+      if (url.searchParams.get('speciesKey') !== '900001') return send(res, 200, { results: [] });
+      return send(res, 200, {
+        results: [
+          {
+            key: 700001,
+            media: [
+              {
+                type: 'StillImage',
+                license: 'http://creativecommons.org/licenses/by/4.0/',
+                creator: 'Test Photographer',
+                identifier: 'https://example.org/synthetic-bird.jpg',
+              },
+            ],
+          },
+        ],
+      });
+    }
     if (url.searchParams.get('facet') === 'classKey')
       return send(res, 200, {
         count: 1200,
@@ -737,6 +756,21 @@ const server = http.createServer((req, res) => {
     };
     const [sci, vn] = names[k] ?? ['Unknown', null];
     return send(res, 200, { key: Number(k), canonicalName: sci, vernacularName: vn });
+  }
+  if (url.pathname === '/epic/api/natural') {
+    // Recorded EPIC list (packages/core/test/recorded/epic-natural-251215.json) moved to two days ago.
+    const list = JSON.parse(readFileSync(new URL('../../packages/core/test/recorded/epic-natural-251215.json', import.meta.url), 'utf8'));
+    const d = new Date(NOW - 2 * 86_400_000).toISOString().slice(0, 10);
+    return send(
+      res,
+      200,
+      list.map((e) => ({ ...e, date: `${d} ${e.date.slice(11)}`, image: e.image.replace('20261215', d.replace(/-/g, '')) })),
+    );
+  }
+  if (url.pathname.startsWith('/epic/archive/') || url.pathname.startsWith('/swpc-images/') || url.pathname.startsWith('/gbif/image/')) {
+    // SYNTHETIC image: the labelled test tile stands in for NASA's Earth photos and NOAA's Sun images.
+    res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
+    return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
   }
   if (url.pathname.startsWith('/gibs/')) {
     // SYNTHETIC imagery tile: the same labelled grid for every tile, so maps load without NASA.

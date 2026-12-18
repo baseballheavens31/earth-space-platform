@@ -153,9 +153,10 @@ export default function SatellitesPage() {
               a minute before the time shown, in the direction it appears. Higher passes are brighter and easier.
             </p>
             <p className="mt-4 max-w-3xl text-sm text-muted">
-              Calculated here with the SGP4 orbit model (satellite.js) from CelesTrak elements, refreshed every 2 hours. Checked against Heavens-Above for London: start times within a minute, highest points within 3°. Hills, buildings
-              and clouds are not taken into account. Stations change orbit to avoid debris or raise altitude, so check again close to the
-              time. Our copy was refreshed {formatRelative(gp.data.fetchedAt, nowMs)}.
+              Calculated here with the SGP4 orbit model (satellite.js) from CelesTrak elements, refreshed every 2 hours. Checked against
+              Heavens-Above for London: start times within a minute, highest points within 3°. Hills, buildings and clouds are not taken
+              into account. Stations change orbit to avoid debris or raise altitude, so check again close to the time. Our copy was
+              refreshed {formatRelative(gp.data.fetchedAt, nowMs)}.
             </p>
           </section>
         </>

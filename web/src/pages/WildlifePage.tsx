@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { fetchWildlifeNear } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { SpeciesPhoto } from '../components/SpeciesPhoto';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
@@ -66,6 +67,14 @@ export default function WildlifePage() {
                   <h3 className="font-display text-xl">
                     {g.name} <span className="text-base font-normal text-muted">({n(g.records)} records)</span>
                   </h3>
+                  {g.species[0] && (
+                    <SpeciesPhoto
+                      speciesKey={g.species[0].key}
+                      name={g.species[0].commonName ?? g.species[0].scientificName}
+                      lat={place.lat}
+                      lon={place.lon}
+                    />
+                  )}
                   <ol className="mt-3 list-none space-y-2 p-0">
                     {g.species.map((s) => (
                       <li key={s.key} className="flex items-baseline justify-between gap-4 border-t border-border pt-2">

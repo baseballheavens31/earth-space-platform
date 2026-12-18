@@ -9,6 +9,8 @@ import { DataFreshness } from '../components/DataFreshness';
 import { KpChart } from '../components/KpChart';
 import { SolarWindChart } from '../components/SolarWindChart';
 import { SolarFlares } from '../components/SolarFlares';
+import { SunImage } from '../components/SunImage';
+import { KpGauge } from '../components/KpGauge';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -56,41 +58,49 @@ export default function SpaceWeatherPage() {
         lede="How disturbed Earth's magnetic field is, what NOAA forecasts for the next three days, and what the solar wind is doing upstream of Earth."
       />
 
-      <section aria-labelledby="now-heading" className="border-l-4 border-trace-soft pl-6">
-        <h2 id="now-heading" className="sr-only">
-          Current conditions
-        </h2>
-        {kpLoading && <LoadingBlock label="Loading space weather from NOAA…" />}
-        {kpFailed && (
-          <ErrorState
-            title="Geomagnetic data is unavailable"
-            message={(kp.error ?? fc.error)?.message ?? 'Unknown error.'}
-            onRetry={() => {
-              kp.refresh();
-              fc.refresh();
-            }}
-          />
-        )}
-        {now && (
-          <p className="font-display text-2xl leading-snug sm:text-4xl" style={{ fontWeight: 420 }}>
-            Earth's magnetic field is {activityWord(now.kp)}. The latest Kp is {kpThirds(now.kp)}
-            {peak ? (
-              <>
-                , and NOAA's forecast peaks at Kp {kpThirds(peak.kp)}
-                {gScale(peak.kp).level >= 1 ? ` (${gScale(peak.kp).label})` : ''} in the next three days.
-              </>
-            ) : (
-              '.'
-            )}
-          </p>
-        )}
-        {now && (
-          <p className="mt-3 text-muted">
-            Latest value for the 3 hours starting {formatUtc(now.time)} ({now.kind === 'observed' ? 'observed' : 'NOAA estimate'}). Kp runs
-            from 0 to 9; storms start at 5.
-          </p>
-        )}
-      </section>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
+        <section aria-labelledby="now-heading" className="border-l-4 border-trace-soft pl-6">
+          <h2 id="now-heading" className="sr-only">
+            Current conditions
+          </h2>
+          {kpLoading && <LoadingBlock label="Loading space weather from NOAA…" />}
+          {kpFailed && (
+            <ErrorState
+              title="Geomagnetic data is unavailable"
+              message={(kp.error ?? fc.error)?.message ?? 'Unknown error.'}
+              onRetry={() => {
+                kp.refresh();
+                fc.refresh();
+              }}
+            />
+          )}
+          {now && (
+            <p className="font-display text-2xl leading-snug sm:text-4xl" style={{ fontWeight: 420 }}>
+              Earth's magnetic field is {activityWord(now.kp)}. The latest Kp is {kpThirds(now.kp)}
+              {peak ? (
+                <>
+                  , and NOAA's forecast peaks at Kp {kpThirds(peak.kp)}
+                  {gScale(peak.kp).level >= 1 ? ` (${gScale(peak.kp).label})` : ''} in the next three days.
+                </>
+              ) : (
+                '.'
+              )}
+            </p>
+          )}
+          {now && (
+            <p className="mt-3 text-muted">
+              Latest value for the 3 hours starting {formatUtc(now.time)} ({now.kind === 'observed' ? 'observed' : 'NOAA estimate'}). Kp
+              runs from 0 to 9; storms start at 5.
+            </p>
+          )}
+          {now && (
+            <div className="mt-4 text-text">
+              <KpGauge kp={now.kp} size={180} />
+            </div>
+          )}
+        </section>
+        <SunImage nowMs={nowMs} className="mx-auto w-full max-w-xs" />
+      </div>
 
       <section aria-labelledby="kp-heading" className="mt-14">
         <h2 id="kp-heading" className="text-3xl">

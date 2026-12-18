@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { LocateFixed } from 'lucide-react';
 import { PLACES, placeForTimeZone, zoneLabel, type Place } from '../lib/places';
 
-const viewerTz = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined;
+export const viewerTz = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined;
 
 function readPlace(sp: URLSearchParams): Place | null {
   const id = sp.get('place');

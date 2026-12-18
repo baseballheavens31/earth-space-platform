@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import { fetchNwsAlertsByEvent, parseTsunamiBulletins, TSUNAMI_EVENTS, type TsunamiBulletin } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
+import { TsunamiDiagram } from '../components/TsunamiDiagram';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -162,6 +163,13 @@ export default function TsunamisPage() {
             </p>
           </>
         )}
+      </section>
+
+      <section aria-labelledby="how-heading" className="mt-16">
+        <h2 id="how-heading" className="text-3xl">
+          Why a small wave at sea becomes a big one at the coast
+        </h2>
+        <TsunamiDiagram />
       </section>
 
       <section aria-labelledby="levels-heading" className="mt-16">

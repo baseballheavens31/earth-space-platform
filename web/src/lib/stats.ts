@@ -36,7 +36,7 @@ export function strongest(events: EarthquakeEvent[]): EarthquakeEvent | null {
   let best: EarthquakeEvent | null = null;
   for (const e of events) {
     if (e.ext.magnitude === null) continue;
-    if (best === null || (e.ext.magnitude > (best.ext.magnitude ?? -Infinity))) best = e;
+    if (best === null || e.ext.magnitude > (best.ext.magnitude ?? -Infinity)) best = e;
   }
   return best;
 }

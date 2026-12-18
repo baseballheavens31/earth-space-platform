@@ -132,7 +132,9 @@ input {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  font-variation-settings:
+    'opsz' 96,
+    'SOFT' 50;
   letter-spacing: -0.015em;
   font-weight: 560;
 }
@@ -141,11 +143,13 @@ h2 {
 .paper {
   background-color: var(--color-paper);
   background-image:
-    linear-gradient(var(--color-paper-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-paper-grid) 1px, transparent 1px),
-    linear-gradient(rgba(195, 207, 217, 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(195, 207, 217, 0.45) 1px, transparent 1px);
-  background-size: 100% 25%, 12.5% 100%, 100% 5%, 2.5% 100%;
+    linear-gradient(var(--color-paper-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-paper-grid) 1px, transparent 1px),
+    linear-gradient(rgba(195, 207, 217, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(195, 207, 217, 0.45) 1px, transparent 1px);
+  background-size:
+    100% 25%,
+    12.5% 100%,
+    100% 5%,
+    2.5% 100%;
   border-radius: 6px;
   box-shadow: inset 0 0 0 1px rgba(10, 16, 32, 0.25);
 }
@@ -222,7 +226,9 @@ h2 {
 /* Large magnitude numeral on event pages. */
 .mag-numeral {
   font-family: var(--font-display);
-  font-variation-settings: 'opsz' 144, 'SOFT' 0;
+  font-variation-settings:
+    'opsz' 144,
+    'SOFT' 0;
   font-weight: 640;
   letter-spacing: -0.03em;
   line-height: 0.85;
@@ -236,4 +242,29 @@ h2 {
 .burst[data-edge='start'] .burst-label {
   left: 0;
   transform: none;
+}
+
+/* Explore cards without satellite imagery: chart paper for hazards (the seismograph's look), a soft wash for the
+   living planet, a starfield for space. Decorative only. */
+.topic-hazard {
+  color: var(--color-trace);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-paper-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-paper-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.topic-planet {
+  color: var(--color-accent);
+  background:
+    radial-gradient(120% 90% at 30% 20%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 85% 90%, color-mix(in oklab, var(--color-ok) 18%, transparent), transparent 60%), var(--color-surface-2);
+}
+.topic-space {
+  color: #8be3f3;
+  background-color: #0b1430;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 78% 14%, #cfe9ff 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 64% 72%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 30% 80%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 90% 58%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 46% 36%, #9fd6ff 60%, transparent 61%),
+    radial-gradient(120% 80% at 50% 120%, rgba(90, 209, 230, 0.18), transparent 60%);
 }

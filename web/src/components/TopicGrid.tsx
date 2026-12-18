@@ -1,0 +1,148 @@
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Activity,
+  Bird,
+  CloudLightning,
+  CloudRain,
+  Compass,
+  Eclipse,
+  Flame,
+  MoonStar,
+  Orbit,
+  Rainbow,
+  Rocket,
+  Satellite,
+  Sparkles,
+  Sun,
+  SunDim,
+  Telescope,
+  Thermometer,
+  Tornado,
+  Waves,
+} from 'lucide-react';
+import { GIBS_BASE } from '../lib/config';
+import { EARTH_LINKS, SPACE_LINKS, type MenuLink } from './NavMenu';
+
+/** A simple volcano cone with an ash plume (lucide has no volcano icon). */
+function VolcanoIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3 21l6-10h6l6 10z" />
+      <path d="M9.5 11l1.5 2 1-1.5 1 1.5 1.5-2" />
+      <path d="M12 8c-1-1.5 0-3 1.5-3S15 3 17 3.5" />
+    </svg>
+  );
+}
+
+const ICONS: Record<string, ReactNode> = {
+  '/earthquakes': <Activity />,
+  '/severe-storms': <Tornado />,
+  '/hurricanes': <CloudLightning />,
+  '/floods': <CloudRain />,
+  '/tsunamis': <Waves />,
+  '/volcanoes': <VolcanoIcon />,
+  '/events': <Flame />,
+  '/drought': <SunDim />,
+  '/climate': <Thermometer />,
+  '/wildlife': <Bird />,
+  '/magnetic-field': <Compass />,
+  '/light': <Rainbow />,
+  '/space-weather': <Sun />,
+  '/sky': <MoonStar />,
+  '/planets': <Orbit />,
+  '/meteor-showers': <Sparkles />,
+  '/eclipses': <Eclipse />,
+  '/launches': <Rocket />,
+  '/satellites': <Satellite />,
+  '/asteroids': <Telescope />,
+};
+
+/**
+ * Real satellite imagery (NASA GIBS) for the topics that are images: one 256-pixel tile over the Americas and
+ * Atlantic. Layer names match @esi/core's gibs.ts and air.ts (kept out of this file so the home page's main
+ * script stays small).
+ */
+export function satelliteThumb(to: string, day: string): { src: string } | null {
+  const layer: Record<string, [string, string, string]> = {
+    '/earth-from-space': ['VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'GoogleMapsCompatible_Level9', 'jpg'],
+    '/oceans': ['GHRSST_L4_MUR_Sea_Surface_Temperature', 'GoogleMapsCompatible_Level7', 'png'],
+    '/air-quality': ['VIIRS_NOAA20_AOD_Deep_Blue_Land_Ocean', 'GoogleMapsCompatible_Level6', 'png'],
+  };
+  const l = layer[to];
+  return l ? { src: `${GIBS_BASE}/${l[0]}/default/${day}/${l[1]}/2/1/1.${l[2]}` } : null;
+}
+
+function Thumb({ link, day, space }: { link: MenuLink; day: string | null; space: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const sat = day ? satelliteThumb(link.to, day) : null;
+  if (sat && !failed)
+    return (
+      <img
+        src={sat.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={256}
+        height={256}
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    );
+  return (
+    <span
+      className={`topic-thumb flex h-full w-full items-center justify-center ${space ? 'topic-space' : link.group === 'Hazards now' ? 'topic-hazard' : 'topic-planet'}`}
+    >
+      <span className="block h-12 w-12 transition duration-500 group-hover:scale-110 motion-reduce:transition-none [&>svg]:h-full [&>svg]:w-full [&>svg]:stroke-[1.6]">
+        {ICONS[link.to] ?? <Sparkles />}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Every topic on the site as a picture card: live satellite imagery where the topic is an image, otherwise its
+ * icon. Built from the menu's own lists, so a new page shows up here automatically.
+ */
+export function TopicGrid({ day }: { day: string | null }) {
+  const groups: { title: string; links: MenuLink[]; space: boolean }[] = [
+    { title: 'Hazards now', links: EARTH_LINKS.filter((l) => l.group === 'Hazards now'), space: false },
+    { title: 'The living planet', links: EARTH_LINKS.filter((l) => l.group !== 'Hazards now'), space: false },
+    { title: 'Space', links: SPACE_LINKS, space: true },
+  ];
+  return (
+    <div className="space-y-10">
+      {groups.map((g) => (
+        <div key={g.title}>
+          <h3 className="text-xl">{g.title}</h3>
+          <ul className="mt-3 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
+            {g.links.map((l) => (
+              <li key={l.to}>
+                <Link
+                  to={l.to}
+                  className="group block h-full overflow-hidden rounded-2xl border border-border bg-surface text-text no-underline transition hover:border-accent"
+                >
+                  <span className="block aspect-[16/10] overflow-hidden">
+                    <Thumb link={l} day={day} space={g.space} />
+                  </span>
+                  <span className="block p-3">
+                    <span className="block font-medium group-hover:underline">{l.label}</span>
+                    <span className="mt-0.5 block text-sm text-muted">{l.hint}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ProviderError,
-  fetchUsgsFeed,
-  type EarthquakeEvent,
-  type FeedResult,
-  type UsgsMagFeed,
-  type UsgsPeriod,
-} from '@esi/core';
+import { ProviderError, fetchUsgsFeed, type EarthquakeEvent, type FeedResult, type UsgsMagFeed, type UsgsPeriod } from '@esi/core';
 import { REFRESH_MS, USGS_BASE } from '../lib/config';
 import { publishEvents } from '../lib/eventStore';
 

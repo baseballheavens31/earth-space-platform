@@ -143,8 +143,8 @@ export default function EarthquakesPage() {
         )}
         {params.period === 'month' && (
           <p className="min-[440px]:col-span-2 basis-full text-xs text-muted">
-            “All magnitudes” and “M1.0 and above” are not offered for 30 days because those data sets are very large. Choose a
-            shorter window to see smaller earthquakes.
+            “All magnitudes” and “M1.0 and above” are not offered for 30 days because those data sets are very large. Choose a shorter
+            window to see smaller earthquakes.
           </p>
         )}
       </form>
@@ -185,8 +185,8 @@ export default function EarthquakesPage() {
         <>
           <section aria-labelledby="summary-heading" className="mt-5">
             <h2 id="summary-heading" className="text-2xl sm:text-3xl">
-              {filtered.length.toLocaleString('en-US')} {filtered.length === 1 ? 'earthquake' : 'earthquakes'} in{' '}
-              {periodMeta.long}, {describeFloor(params)}
+              {filtered.length.toLocaleString('en-US')} {filtered.length === 1 ? 'earthquake' : 'earthquakes'} in {periodMeta.long},{' '}
+              {describeFloor(params)}
             </h2>
             {top && top.ext.magnitude !== null && (
               <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
@@ -206,8 +206,7 @@ export default function EarthquakesPage() {
             <div className="mt-5">
               <EmptyState title="No earthquakes match these filters">
                 <p>
-                  Try a longer time window or a lower minimum magnitude. A quiet period is normal for large earthquakes, which are
-                  rare.
+                  Try a longer time window or a lower minimum magnitude. A quiet period is normal for large earthquakes, which are rare.
                 </p>
               </EmptyState>
             </div>
@@ -305,8 +304,8 @@ export default function EarthquakesPage() {
           })}
         </dl>
         <p className="mt-6 max-w-3xl text-sm text-muted">
-          Counts show what USGS reports in this feed, not every earthquake that happened. Outside the United States, smaller
-          earthquakes are often missing from the catalogue, so low-magnitude counts there are undercounts and are not global rates.
+          Counts show what USGS reports in this feed, not every earthquake that happened. Outside the United States, smaller earthquakes are
+          often missing from the catalogue, so low-magnitude counts there are undercounts and are not global rates.
         </p>
       </section>
 

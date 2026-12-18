@@ -8,15 +8,18 @@ export default function MagnitudeLearnPage() {
   usePageTitle('What is earthquake magnitude?');
   return (
     <div className="max-w-5xl">
-      <PageHeader crumbs={[{ label: 'Home', to: '/' }, { label: 'Learn' }, { label: 'Earthquake magnitude' }]} title="What is earthquake magnitude?" />
+      <PageHeader
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Learn' }, { label: 'Earthquake magnitude' }]}
+        title="What is earthquake magnitude?"
+      />
 
       <section aria-labelledby="quick" className="border-l-4 border-trace-soft pl-6">
         <h2 id="quick" className="sr-only">
           The short answer
         </h2>
         <p className="font-display text-2xl leading-snug sm:text-3xl" style={{ fontWeight: 420 }}>
-          Magnitude is a number for how big an earthquake is at its source. It is a logarithmic scale: each whole-number step up
-          means about <strong>10 times</strong> more ground motion and about <strong>32 times</strong> more energy released.
+          Magnitude is a number for how big an earthquake is at its source. It is a logarithmic scale: each whole-number step up means about{' '}
+          <strong>10 times</strong> more ground motion and about <strong>32 times</strong> more energy released.
         </p>
         <p className="mt-4 text-lg text-muted">
           So a magnitude 7 earthquake is not “a bit bigger” than a magnitude 6. It releases roughly 32 times as much energy.
@@ -36,10 +39,15 @@ export default function MagnitudeLearnPage() {
           Magnitude classes and typical effects
         </h2>
         <p className="mb-3 mt-1 text-muted">
-          USGS groups earthquakes into classes. The effects are generalised: depth, distance, local geology and building quality
-          matter as much as magnitude.
+          USGS groups earthquakes into classes. The effects are generalised: depth, distance, local geology and building quality matter as
+          much as magnitude.
         </p>
-        <div className="overflow-x-auto rounded-xl border border-border" role="region" aria-label="Magnitude classes table, scrollable" tabIndex={0}>
+        <div
+          className="overflow-x-auto rounded-xl border border-border"
+          role="region"
+          aria-label="Magnitude classes table, scrollable"
+          tabIndex={0}
+        >
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
             <caption className="sr-only">Earthquake magnitude classes</caption>
             <thead className="bg-surface-2 text-muted">
@@ -75,15 +83,14 @@ export default function MagnitudeLearnPage() {
           Why the scale is logarithmic
         </h2>
         <p className="mt-2 text-muted">
-          Earthquakes range from tremors only instruments can detect to ruptures along hundreds of kilometres of fault. A
-          logarithmic scale fits that enormous range into a handful of numbers. The recorded ground motion at a station grows
-          tenfold per magnitude step, and because energy grows faster than motion, energy increases by a factor of about 31.6 per
-          step.
+          Earthquakes range from tremors only instruments can detect to ruptures along hundreds of kilometres of fault. A logarithmic scale
+          fits that enormous range into a handful of numbers. The recorded ground motion at a station grows tenfold per magnitude step, and
+          because energy grows faster than motion, energy increases by a factor of about 31.6 per step.
         </p>
         <p className="mt-2 text-muted">
-          Modern magnitudes for medium and large earthquakes are usually <em>moment magnitudes</em>, which come from the physical
-          size of the rupture rather than from how a particular instrument responded. Early automatic magnitudes are estimates
-          and are often revised within hours.
+          Modern magnitudes for medium and large earthquakes are usually <em>moment magnitudes</em>, which come from the physical size of
+          the rupture rather than from how a particular instrument responded. Early automatic magnitudes are estimates and are often revised
+          within hours.
         </p>
       </section>
 
@@ -103,8 +110,8 @@ export default function MagnitudeLearnPage() {
       </section>
 
       <p className="mt-10 text-sm text-muted">
-        Definitions here follow standard seismological usage and USGS documentation. Want to see the numbers on real events? Open
-        the <Link to="/earthquakes">live earthquake monitor</Link>.
+        Definitions here follow standard seismological usage and USGS documentation. Want to see the numbers on real events? Open the{' '}
+        <Link to="/earthquakes">live earthquake monitor</Link>.
       </p>
     </div>
   );

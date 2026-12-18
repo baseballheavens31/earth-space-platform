@@ -5,6 +5,7 @@
  * Keyless, CORS *.
  */
 import { ProviderError } from '../types';
+import { md5 } from '../md5';
 
 import { GBIF_DEFAULT_BASE_URL as GBIF_DEFAULT_BASE } from '../endpoints';
 export { GBIF_DEFAULT_BASE };
@@ -133,4 +134,60 @@ export async function fetchWildlifeNear(
   );
   const y = now.getUTCFullYear();
   return { totalRecords: classes.total, groups, gbifUrl: `https://www.gbif.org/occurrence/search?${q}`, years: [y - 1, y] };
+}
+
+export interface SpeciesPhoto {
+  /** A resized copy (480 px wide) from GBIF's occurrence image service, addressed by record and MD5 of the source URL. */
+  src: string;
+  /** Photographer as credited on the record. */
+  credit: string;
+  licence: 'CC0' | 'CC BY 4.0';
+  /** The GBIF record the photo belongs to, which has the full credit and original. */
+  recordUrl: string;
+}
+
+/** CC0 or CC BY 4.0 by the photo's own licence; anything else is not shown. */
+function photoLicence(url: unknown): SpeciesPhoto['licence'] | null {
+  if (typeof url !== 'string') return null;
+  if (/creativecommons\.org\/publicdomain\/zero\/1\.0/i.test(url) || /^CC0/i.test(url)) return 'CC0';
+  if (/creativecommons\.org\/licenses\/by\/4\.0/i.test(url) || /^CC[ _-]?BY[ _-]?4\.0$/i.test(url)) return 'CC BY 4.0';
+  return null;
+}
+
+/** The first photo in an occurrence search whose own licence allows reuse, with its credit. */
+export function parseSpeciesPhoto(json: unknown, base = GBIF_DEFAULT_BASE): SpeciesPhoto | null {
+  const results = (json as { results?: unknown })?.results;
+  if (!Array.isArray(results)) return null;
+  for (const r of results as Record<string, unknown>[]) {
+    const media = Array.isArray(r.media) ? (r.media as Record<string, unknown>[]) : [];
+    for (const m of media) {
+      const licence = photoLicence(m.license);
+      const id = typeof m.identifier === 'string' && /^https:\/\//.test(m.identifier) ? m.identifier : null;
+      if (m.type !== 'StillImage' || !licence || !id || typeof r.key !== 'number') continue;
+      const who = [m.creator, m.rightsHolder].find((v) => typeof v === 'string' && v.trim()) as string | undefined;
+      return {
+        src: `${base}/image/cache/480x/occurrence/${r.key}/media/${md5(id)}`,
+        credit: who?.trim() ?? 'Unknown photographer',
+        licence,
+        recordUrl: `https://www.gbif.org/occurrence/${r.key}`,
+      };
+    }
+  }
+  return null;
+}
+
+/** A reusable photo of a species recorded near a place (same area, years and licences as the counts). */
+export async function fetchSpeciesPhoto(
+  speciesKey: string,
+  lat: number,
+  lon: number,
+  now: Date,
+  opts: { signal?: AbortSignal; base?: string } = {},
+): Promise<SpeciesPhoto | null> {
+  const base = opts.base ?? GBIF_DEFAULT_BASE;
+  const q = wildlifeQuery(lat, lon, now);
+  q.set('speciesKey', speciesKey);
+  q.set('mediaType', 'StillImage');
+  q.set('limit', '5');
+  return parseSpeciesPhoto(await getJson(`${base}/occurrence/search?${q}`, opts.signal), base);
 }

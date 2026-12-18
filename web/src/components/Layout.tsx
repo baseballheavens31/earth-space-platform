@@ -168,46 +168,30 @@ export function Layout() {
             <p className="mt-1">Working title. Not an official warning system. In an emergency, follow your local authorities.</p>
             <ThemeChoice />
           </div>
-          <nav aria-label="Footer">
-            <p className="font-semibold text-text">Explore</p>
-            <ul className="mt-1 space-y-1">
-              <li>
-                <Link to="/earthquakes">Earthquake monitor</Link>
-              </li>
-              <li>
-                <Link to="/space-weather">Space weather now</Link>
-              </li>
-              <li>
-                <Link to="/sky">Sun, Moon and planets</Link>
-              </li>
-              <li>
-                <Link to="/asteroids">Asteroids passing Earth</Link>
-              </li>
-              <li>
-                <Link to="/events">Natural events</Link>
-              </li>
-              <li>
-                <Link to="/volcanoes">US volcano alert levels</Link>
-              </li>
-              <li>
-                <Link to="/climate">Carbon dioxide, temperature and sea ice</Link>
-              </li>
-              <li>
-                <Link to="/place">Your place, now</Link>
-              </li>
-              <li>
-                <Link to="/satellites">See the space stations</Link>
-              </li>
-              <li>
-                <Link to="/learn/magnitude">Magnitude explainer and calculator</Link>
-              </li>
-              <li>
-                <Link to="/coverage">What is covered today</Link>
-              </li>
-              <li>
-                <Link to="/methodology">Sources and methodology</Link>
-              </li>
-            </ul>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4">
+            {[
+              { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, ...EARTH_LINKS] },
+              {
+                title: 'Space',
+                links: [
+                  ...SPACE_LINKS,
+                  { to: '/learn/magnitude', label: 'Magnitude explained' },
+                  { to: '/coverage', label: 'What is covered' },
+                  { to: '/methodology', label: 'Sources and methodology' },
+                ],
+              },
+            ].map((col) => (
+              <div key={col.title}>
+                <p className="font-semibold text-text">{col.title}</p>
+                <ul className="mt-1 space-y-1">
+                  {col.links.map((l) => (
+                    <li key={l.to}>
+                      <Link to={l.to}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
           <div>
             <p className="font-semibold text-text">Data credit</p>
@@ -272,8 +256,9 @@ export function Layout() {
               <a href="https://www.gbif.org/" target="_blank" rel="noreferrer">
                 GBIF
               </a>
-              . Launches from Launch Library 2 by The Space Devs. Wildfires from NIFC. Map data from OpenStreetMap contributors via the
-              basemap provider shown on the map.
+              . Launches from Launch Library 2 by The Space Devs. Wildfires from NIFC. Photos of the whole Earth from NASA's EPIC camera on
+              NOAA's DSCOVR; Sun images from NOAA's GOES SUVI. Map data from OpenStreetMap contributors via the basemap provider shown on
+              the map.
             </p>
           </div>
         </div>

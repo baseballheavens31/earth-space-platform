@@ -69,8 +69,7 @@ function TideBody({
     <>
       {t.next ? (
         <p className="mt-2 text-lg">
-          The tide is {t.rising ? 'rising' : 'falling'}. Next {t.next.type} tide {until(t.next.time, nowMs)}, at{' '}
-          {fmt(t.next.time, tz)}.
+          The tide is {t.rising ? 'rising' : 'falling'}. Next {t.next.type} tide {until(t.next.time, nowMs)}, at {fmt(t.next.time, tz)}.
         </p>
       ) : (
         <p className="mt-2 text-muted">NOAA returned no upcoming tides for this station.</p>
