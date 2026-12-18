@@ -319,3 +319,7 @@ The header search now indexes every prerendered page (title, description and eve
 - StormMap takes a starting centre and zoom (world view for volcanoes).
 - GDACS (global disaster alerts) was tried for worldwide cyclones but does not answer requests from the database server; not used.
 - Checks: tests core 176, web 35, ingest 10; e2e 40/40; axe 0 in dark and light.
+
+## Round 28: fetch timeouts (18 December 2026)
+
+- The NASA EONET hourly copy failed twice overnight with pgsql-http's 5-second default timeout. The eight older scheduled jobs (JPL close approaches, CelesTrak, aurora, EONET, sea ice, tide stations, wildfires, launches) now raise the timeout to 25 seconds at the start of each run (migration 20261218000200). Newer refresh functions already set it themselves.
