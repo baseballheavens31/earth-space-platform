@@ -48,14 +48,14 @@ export async function fetchAuroraAt(lat: number, lon: number, signal?: AbortSign
 }
 
 /** Nearest NOAA tide stations to a point (public.tide_stations_near); empty away from US coasts. */
-export async function fetchTideStationsNear(lat: number, lon: number, signal?: AbortSignal): Promise<unknown> {
+export async function fetchTideStationsNear(lat: number, lon: number, signal?: AbortSignal, maxKm = 40): Promise<unknown> {
   let res: Response;
   try {
     res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/tide_stations_near`, {
       method: 'POST',
       signal,
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ p_lat: lat, p_lon: lon, p_max_km: 40 }),
+      body: JSON.stringify({ p_lat: lat, p_lon: lon, p_max_km: maxKm }),
     });
   } catch (err) {
     if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');

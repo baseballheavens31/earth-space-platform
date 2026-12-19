@@ -56,3 +56,15 @@ describe('tide stations', () => {
     expect(s).toEqual([{ id: '1612340', name: 'Honolulu', state: 'HI', lat: 21.3, lon: -157.86, reference: true, distanceKm: 0.8 }]);
   });
 });
+
+describe('tide curve', () => {
+  it('reads 30-minute predictions as UTC', async () => {
+    const { parseTideCurve, tideCurveUrl } = await import('../src/providers/tides');
+    const pts = parseTideCurve({ predictions: [{ t: '2026-12-19 06:30', v: '1.234' }, { t: '2026-12-19 07:00', v: 'x' }] });
+    expect(pts).toEqual([{ time: '2026-12-19T06:30:00Z', heightM: 1.234 }]);
+    expect(() => parseTideCurve({ error: { message: 'No Predictions data was found.' } })).toThrow('No Predictions');
+    const u = new URL(tideCurveUrl('8518750', new Date('2026-12-19T12:00:00Z'), 'https://x/api'));
+    expect(u.searchParams.get('interval')).toBe('30');
+    expect(u.searchParams.get('begin_date')).toBe('20261219 06:00');
+  });
+});

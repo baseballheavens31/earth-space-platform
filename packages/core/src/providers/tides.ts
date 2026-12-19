@@ -104,3 +104,52 @@ export function tideNow(extremes: TideExtreme[], nowMs: number) {
     nextLow: extremes.find((e) => Date.parse(e.time) > nowMs && e.type === 'low') ?? null,
   };
 }
+
+export interface TidePoint {
+  time: string;
+  heightM: number;
+}
+
+/** Predicted water level every 30 minutes from 6 hours ago to three days ahead, for drawing the tide curve. */
+export function tideCurveUrl(stationId: string, now: Date, base = COOPS_DEFAULT_BASE): string {
+  const begin = new Date(now.getTime() - 6 * 3_600_000);
+  const q = new URLSearchParams({
+    station: stationId,
+    product: 'predictions',
+    datum: 'MLLW',
+    time_zone: 'gmt',
+    interval: '30',
+    units: 'metric',
+    format: 'json',
+    begin_date: `${yyyymmdd(begin)} ${begin.toISOString().slice(11, 16)}`,
+    range: '78',
+    application: COOPS_APPLICATION,
+  });
+  return `${base}?${q}`;
+}
+
+/** { predictions: [{ t: "2026-12-19 06:30", v: "1.234" }] } in GMT. */
+export function parseTideCurve(json: unknown): TidePoint[] {
+  const rows = (json as { predictions?: unknown })?.predictions;
+  if (!Array.isArray(rows)) {
+    const msg = (json as { error?: { message?: string } })?.error?.message;
+    throw new ProviderError('schema', msg ? `NOAA: ${msg}` : 'NOAA Tides and Currents returned an unexpected format.');
+  }
+  return rows.flatMap((r) => {
+    const t = typeof (r as { t?: unknown }).t === 'string' ? (r as { t: string }).t : null;
+    const v = Number((r as { v?: unknown }).v);
+    return t && Number.isFinite(v) ? [{ time: `${t.replace(' ', 'T')}:00Z`, heightM: v }] : [];
+  });
+}
+
+export async function fetchTideCurve(stationId: string, now: Date, signal?: AbortSignal, base?: string): Promise<TidePoint[]> {
+  let res: Response;
+  try {
+    res = await fetch(tideCurveUrl(stationId, now, base), { signal });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach NOAA Tides and Currents. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `NOAA Tides and Currents responded with an error (HTTP ${res.status}).`, res.status);
+  return parseTideCurve(await res.json());
+}

@@ -14,6 +14,8 @@ import { useEarthquakeFeed } from '../hooks/useEarthquakeFeed';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { sortEvents } from '../lib/feeds';
 
+const OnThisDay = lazy(() => import('../components/OnThisDay'));
+
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const EarthPhoto = lazy(() => import('../components/EarthPhoto'));
 const RightNow = lazy(() => import('../components/RightNow'));
@@ -139,6 +141,10 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <Suspense fallback={null}>
+        <OnThisDay />
+      </Suspense>
 
       <section aria-labelledby="explore-heading" className="mt-16">
         <h2 id="explore-heading" className="text-2xl sm:text-3xl">

@@ -9,7 +9,7 @@ describe('site search finds pages by everyday words', () => {
     ['compass', '/magnetic-field'],
     ['rocket launch', '/launches'],
     ['golden hour', '/light'],
-    ['tides', '/place'],
+    ['tides', '/tides'],
     ['shooting stars', '/meteor-showers'],
     ['solar eclipse', '/eclipses'],
     ['birds', '/wildlife'],

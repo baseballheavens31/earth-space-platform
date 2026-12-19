@@ -1,11 +1,45 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { lightDay, shadowRatio, sunAltitude, type Window } from '@esi/core/light';
+import { lightDay, rainbowNow, shadowRatio, sunAltitude, type Window } from '@esi/core/light';
+import { compassPoint } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { startOfLocalDay } from '../lib/places';
+
+/** The geometry of a rainbow: Sun behind, the point opposite the Sun, and the bow 42° around it. */
+function RainbowDiagram() {
+  const R = 150;
+  const cx = 300;
+  const cy = 210;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const colours = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#5e35b1'];
+  return (
+    <figure className="mt-6 max-w-2xl">
+      <svg viewBox="0 0 600 260" role="img" aria-labelledby="bow-title bow-desc" className="w-full">
+        <title id="bow-title">How a rainbow forms</title>
+        <desc id="bow-desc">
+          The Sun is behind the viewer and low in the sky. A line from the Sun through the viewer’s head points to a spot below the horizon,
+          the antisolar point. The rainbow is a circle 42 degrees around that spot; only the part above the horizon is seen.
+        </desc>
+        <line x1="0" y1="190" x2="600" y2="190" stroke="currentColor" strokeOpacity="0.5" />
+        <text x="8" y="184" fontSize="12" fill="currentColor" opacity="0.7">horizon</text>
+        {colours.map((c, i) => (
+          <path key={c} d={`M ${cx - (R - i * 4)} 190 A ${R - i * 4} ${R - i * 4} 0 0 1 ${cx + (R - i * 4)} 190`} fill="none" stroke={c} strokeWidth="4" opacity="0.9" />
+        ))}
+        <circle cx={cx} cy={cy} r="4" fill="currentColor" />
+        <text x={cx + 8} y={cy + 16} fontSize="12" fill="currentColor">point opposite the Sun</text>
+        <line x1={cx} y1={cy} x2={cx + R * Math.cos(rad(-60))} y2={cy + R * Math.sin(rad(-60))} stroke="currentColor" strokeDasharray="4 4" />
+        <text x={cx + 30} y={cy - 70} fontSize="13" fill="currentColor">42°</text>
+        <circle cx="530" cy="40" r="14" fill="#f5b700" />
+        <text x="490" y="72" fontSize="12" fill="currentColor">Sun behind you</text>
+        <line x1="530" y1="40" x2={cx} y2={cy} stroke="#f5b700" strokeDasharray="2 5" opacity="0.8" />
+      </svg>
+      <figcaption className="mt-1 text-sm text-muted">The bow is a circle 42° around the point opposite the Sun. The higher the Sun, the lower that point, and the less of the bow clears the horizon.</figcaption>
+    </figure>
+  );
+}
 
 export default function LightPage() {
   usePageTitle('Golden hour, blue hour and rainbows today');
@@ -19,6 +53,7 @@ export default function LightPage() {
   const day = useMemo(() => (mounted ? lightDay(place.lat, place.lon, dayStart) : null), [mounted, place.lat, place.lon, dayStart]);
   const alt = mounted ? sunAltitude(place.lat, place.lon, now) : null;
   const shadow = alt !== null ? shadowRatio(alt) : null;
+  const bow = mounted ? rainbowNow(place.lat, place.lon, now) : null;
   const t = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d);
   const span = (w: Window | null) => (w ? `${t(w.start)} to ${t(w.end)}` : 'Not today');
 
@@ -87,6 +122,15 @@ export default function LightPage() {
                   ? `All day today, from ${t(day.rainbow[0]!.start)} to ${t(day.rainbow[0]!.end)}: the Sun stays below 42°.`
                   : `${day.rainbow.map((w) => `${t(w.start)} to ${t(w.end)}`).join(' and ')}. Around midday the Sun is higher than 42°, so the bow would be below the horizon.`}
             </p>
+            <p className="mt-4 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3">
+              <strong className="font-medium">Right now: </strong>
+              {bow
+                ? `if it is raining in front of you while the Sun shines in ${place.name}, look ${compassPoint(bow.lookAzimuth)}. The top of the bow would be ${Math.round(bow.primaryTopDeg)}° above the horizon (about ${Math.max(1, Math.round(bow.primaryTopDeg / 10))} fist${Math.round(bow.primaryTopDeg / 10) === 1 ? '' : 's'} at arm’s length), with a second bow ${Math.round(bow.secondaryTopDeg)}° up.`
+                : alt !== null && alt >= 42
+                  ? `the Sun is ${Math.round(alt)}° up in ${place.name}, too high: any rainbow would be below the horizon. You might still see one in spray from a hose or a waterfall, looking down.`
+                  : `the Sun is down in ${place.name}, so no rainbow (a faint white moonbow is possible under a bright Moon).`}
+            </p>
+            <RainbowDiagram />
             <p className="mt-2 max-w-3xl text-muted">
               You also need rain or spray in front of you and sunshine from behind. Stand with your back to the Sun: the bow is centred on
               the shadow of your head, 42° from it. A fainter second bow, with its colours reversed, sits at about 51°.
@@ -128,6 +172,30 @@ export default function LightPage() {
             </dd>
           </div>
         </dl>
+      </section>
+
+      <section aria-labelledby="colours-heading" className="mt-16 max-w-3xl">
+        <h2 id="colours-heading" className="text-3xl">
+          Why the sky is blue and sunsets are red
+        </h2>
+        <p className="mt-3">
+          Sunlight contains every colour. Air molecules scatter short, blue wavelengths far more than long, red ones (about five times more
+          for blue than red), so blue light reaches your eyes from every part of the sky. The sky is not violet, though violet scatters even
+          more, because sunlight has less violet in it and our eyes are less sensitive to it.
+        </p>
+        <p className="mt-3">
+          When the Sun is low its light crosses up to 40 times more air. Most of the blue is scattered away on the way, leaving the yellows,
+          oranges and reds. Dust and smoke scatter more light and can make sunsets deeper red; see{' '}
+          <Link to="/air-quality">smoke and haze today</Link>.
+        </p>
+        <h3 className="mt-8 font-display text-2xl">Why rainbows are round and always 42°</h3>
+        <p className="mt-3">
+          Each raindrop bends sunlight as it enters, reflects it once off the back, and bends it again on the way out. The light comes back
+          most strongly at about 42° from the direction it was going, a little less for violet and a little more for red, which spreads the
+          colours. So every drop sitting 42° from the point opposite the Sun sends you its colour, and together they make a circle. The
+          ground usually hides the lower part; from a plane you can see a full circle. In the second bow the light reflects twice inside
+          each drop, which flips the colour order and makes it fainter.
+        </p>
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">

@@ -16,6 +16,12 @@ const SeasonsPage = lazyPage(() => import('./pages/SeasonsPage'));
 const FullMoonsPage = lazyPage(() => import('./pages/FullMoonsPage'));
 const StarlinkPage = lazyPage(() => import('./pages/StarlinkPage'));
 const ElNinoPage = lazyPage(() => import('./pages/ElNinoPage'));
+const TidesPage = lazyPage(() => import('./pages/TidesPage'));
+const CometsPage = lazyPage(() => import('./pages/CometsPage'));
+const RingOfFirePage = lazyPage(() => import('./pages/RingOfFirePage'));
+const AlertsPage = lazyPage(() => import('./pages/AlertsPage'));
+const CitiesPage = lazyPage(() => import('./pages/CitiesPage'));
+const CityPage = lazyPage(() => import('./pages/CityPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -66,6 +72,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['cities', CitiesPage],
+  ['cities/:slug', CityPage],
+  ['alerts', AlertsPage],
+  ['ring-of-fire', RingOfFirePage],
+  ['comets', CometsPage],
+  ['tides', TidesPage],
   ['el-nino', ElNinoPage],
   ['starlink', StarlinkPage],
   ['full-moons', FullMoonsPage],

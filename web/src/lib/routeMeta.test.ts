@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { cityRoutes } from './cityRoutes';
 import { eclipseRoutes } from './eclipseRoutes';
 import { STATIC_ROUTES, titleForRoute } from './routeMeta';
 
-const all = [...STATIC_ROUTES, ...eclipseRoutes(new Date('2026-12-18T00:00Z'))];
+const all = [...STATIC_ROUTES, ...eclipseRoutes(new Date('2026-12-18T00:00Z')), ...cityRoutes()];
 
 describe('search titles and descriptions', () => {
   it('fit in a search result: titles up to 65 characters, descriptions 70 to 165', () => {

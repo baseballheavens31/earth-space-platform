@@ -377,3 +377,16 @@ Checked every page on the live site in a real browser (Chrome): content, failed 
 - Old tabs after an update: a tab opened before a new version asked for code files that no longer exist, and Vercel answered with the app page (200 HTML), so in-site navigation broke until a manual refresh. Now: lazy pages retry once, then reload once to the new version (lib/staleBuild.ts, guarded against loops); Vite's preload errors (maps, charts) do the same; a page that still cannot load shows "This page could not load" with a Reload button inside the normal layout (PageErrorBoundary). vercel.json no longer sends the app page for missing /assets, /share or file-like addresses (real 404), and assets are cached as immutable. Tested by deleting a page's file and navigating in-app.
 - Starlink and hurricanes: a copy that has not been made yet now says so plainly instead of "Something went wrong".
 - Aurora map: the 1-degree model grid is blended smoothly instead of drawn as blocks.
+
+## Round 35: tides, comets, Ring of Fire, sky optics, saved places, on this day, alerts, cities (19 December 2026)
+
+- /tides: NOAA CO-OPS high/low and 30-minute predictions for the nearest station within 150 km (choose among nearby), a 3-day tide chart, highs and lows by day, spring/neap explainer.
+- /comets: ops.refresh_comets (daily) copies JPL SBDB comets with perihelion within a year of today (q < 4 AU). Core astronomy/comets.ts computes position (elliptic, parabolic, hyperbolic Kepler), light-time, total magnitude from M1/K1, constellation, best time tonight; tested against Halley's 1986 apparition (0.42 AU on 11 April). Honest when nothing is bright; lists comets predicted to brighten in the next year.
+- /ring-of-fire: this month's M4.5+ earthquakes and this week's volcanoes on a Pacific map, with the share on the ring (within 400 km of a traced plate-boundary line, core geo/ringOfFire.ts, tested on 19 places).
+- /light: live "where to look for a rainbow now", a geometry diagram, why the sky is blue and sunsets red.
+- Saved places: up to 8 in this browser, one tap to switch, the first is the default when a page has no place in its address.
+- On this day (home page): 64 hand-checked Earth and space milestones plus the strongest M7+ earthquakes on the date since 1900 (ops.refresh_quake_history, weekly, 1,622 events).
+- /alerts: web push (VAPID; private key in ops.settings). alert_subscriptions with RPCs subscribe/unsubscribe/settings; send-alerts edge function every 5 minutes: earthquakes (magnitude and distance chosen), aurora (once a night, ≥20% nearby, after dark), US NWS warnings for the point; test notifications rate-limited. Service worker public/sw.js does push only, no caching.
+- /cities and 334 /cities/<slug> pages (GeoNames, CC BY 4.0, tools/build-cities.cjs): today's sunrise, sunset and Moon, day length through the year, solstice days, next eclipses visible there, links into every tool set to the city (now with its time zone via ?tz=).
+- Every new copy job has a freshness rule for the watchdog.
+Checks: core 226 tests, web 44, e2e 41/41, axe 0 violations dark and light.

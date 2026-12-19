@@ -17,6 +17,7 @@ import {
   Sun,
   SunDim,
   Telescope,
+  BellRing,
   Moon,
   Sunrise,
   Thermometer,
@@ -69,6 +70,10 @@ const ICONS: Record<string, ReactNode> = {
   '/full-moons': <Moon />,
   '/el-nino': <Waves />,
   '/starlink': <Satellite />,
+  '/alerts': <BellRing />,
+  '/ring-of-fire': <Flame />,
+  '/comets': <Sparkles />,
+  '/tides': <Waves />,
   '/seasons': <Sunrise />,
 };
 

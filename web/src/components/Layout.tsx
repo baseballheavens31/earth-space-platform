@@ -261,7 +261,12 @@ export function Layout() {
               </a>
               . Launches from Launch Library 2 by The Space Devs. Wildfires from NIFC. Photos of the whole Earth from NASA's EPIC camera on
               NOAA's DSCOVR; Sun images from NOAA's GOES SUVI. Map data from OpenStreetMap contributors via the basemap provider shown on
-              the map.
+              the map. Comets from the NASA/JPL Small-Body Database; tides from NOAA Tides and Currents; El Niño data from the NOAA
+              Climate Prediction Center; city locations from{' '}
+              <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
+                GeoNames
+              </a>{' '}
+              (CC BY 4.0). <Link to="/cities">Sun and Moon by city</Link>.
             </p>
           </div>
         </div>

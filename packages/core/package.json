@@ -16,7 +16,10 @@
     "./light": "./src/astronomy/light.ts",
     "./calendar": "./src/astronomy/calendar.ts",
     "./eclipse-path": "./src/astronomy/eclipsePath.ts",
-    "./starlink": "./src/astronomy/starlink.ts"
+    "./starlink": "./src/astronomy/starlink.ts",
+    "./comets": "./src/astronomy/comets.ts",
+    "./ring-of-fire": "./src/geo/ringOfFire.ts",
+    "./history": "./src/history/onThisDay.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

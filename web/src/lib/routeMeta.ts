@@ -181,6 +181,31 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
   },
   {
+    path: '/tides',
+    title: "Tide times: high and low tides for the next 3 days",
+    description: "High and low tide times and heights for the next three days at the NOAA station nearest you, a tide chart, and why tides rise and fall.",
+  },
+  {
+    path: '/comets',
+    title: "Comets visible now: brightness and where to look",
+    description: "The brightest comets right now with predicted brightness, the best time and direction to look from your location, and comets expected to brighten this year.",
+  },
+  {
+    path: '/ring-of-fire',
+    title: "Ring of Fire: map of this month\u2019s quakes and volcanoes",
+    description: "What the Ring of Fire is and why it has most of the world\u2019s earthquakes and volcanoes, with a live map of this month\u2019s earthquakes and this week\u2019s eruptions.",
+  },
+  {
+    path: '/alerts',
+    title: "Aurora, earthquake and storm alerts for your place",
+    description: "Free notifications on your phone or computer when the aurora may be visible from your place, a strong earthquake strikes nearby, or a US weather warning covers you.",
+  },
+  {
+    path: '/cities',
+    title: 'Sunrise, sunset and moon phase in 334 cities',
+    description: 'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

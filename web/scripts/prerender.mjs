@@ -57,9 +57,9 @@ const PARENT = {
   '/full-moons': '/sky',
   '/learn/magnitude': '/earthquakes',
 };
-const parentOf = (path) => PARENT[path] ?? (path.startsWith('/eclipses/') ? '/eclipses' : undefined);
+const parentOf = (path) => PARENT[path] ?? (path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes' };
+const SHORT = { '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 const jsonLd = (r) => {
   if (!site) return '';

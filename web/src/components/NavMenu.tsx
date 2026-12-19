@@ -22,6 +22,9 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'The living planet', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { group: 'The living planet', to: '/drought', label: 'Drought', hint: 'Every state this week' },
   { group: 'The living planet', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
+  { group: 'The living planet', to: '/tides', label: "Tides", hint: "High and low tides near you" },
+  { group: 'Hazards now', to: '/ring-of-fire', label: "Ring of Fire", hint: "Pacific quakes and volcanoes" },
+  { group: 'Hazards now', to: '/alerts', label: "Alerts", hint: "Aurora, quakes and warnings, sent to you" },
   { group: 'The living planet', to: '/el-nino', label: 'El Niño and La Niña', hint: 'How strong it is and what it means' },
   { group: 'The living planet', to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
   { group: 'The living planet', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
@@ -39,6 +42,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { to: '/seasons', label: 'Solstices and equinoxes', hint: 'When the seasons turn, and day length' },
   { to: '/launches', label: 'Rocket launches', hint: 'What is going up next, with countdowns' },
   { to: '/satellites', label: 'ISS tracker', hint: 'When to see the space stations pass' },
+  { to: '/comets', label: "Comets", hint: "Brightest now and where to look" },
   { to: '/starlink', label: 'Starlink', hint: 'Satellite trains over you, next launch' },
   { to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
 ];

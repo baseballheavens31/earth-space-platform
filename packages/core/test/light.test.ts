@@ -38,3 +38,19 @@ describe('golden hour, blue hour and rainbows', () => {
     expect(shadowRatio(-3)).toBeNull();
   });
 });
+
+describe('rainbow now', () => {
+  it('points away from the Sun with the top of the bow 42° minus the Sun’s height', async () => {
+    const { rainbowNow, sunPosition } = await import('../src/astronomy/light');
+    // London, late afternoon in June: Sun in the west-southwest, about 20° up.
+    const t = new Date('2026-06-21T17:30:00Z');
+    const s = sunPosition(51.5, -0.13, t);
+    const r = rainbowNow(51.5, -0.13, t)!;
+    expect(r.primaryTopDeg).toBeCloseTo(42 - s.altitude, 5);
+    expect(Math.abs(((r.lookAzimuth - s.azimuth + 360) % 360) - 180)).toBeLessThan(1e-6);
+    expect(r.lookAzimuth).toBeGreaterThan(45);
+    expect(r.lookAzimuth).toBeLessThan(135); // east
+    // Noon in June: Sun above 42°, no bow possible.
+    expect(rainbowNow(51.5, -0.13, new Date('2026-06-21T12:00:00Z'))).toBeNull();
+  });
+});

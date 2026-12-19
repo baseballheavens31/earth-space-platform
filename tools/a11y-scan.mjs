@@ -19,7 +19,7 @@ const pages = [
   '/events',
   '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets', '/launches', '/earth-from-space', '/magnetic-field', '/light', '/wildlife', '/severe-storms', '/hurricanes', '/drought', '/tsunamis', '/floods', '/air-quality?place=new-york', '/oceans?place=new-york',
   '/place?place=tromso', '/place?place=new-york',
-  '/seasons?place=london', '/full-moons', '/el-nino', '/starlink?place=london', '/drought', '/oceans?place=new-york', '/eclipses/2027-08-02?place=london', '/eclipses/2028-12-31', '/eclipses/2030-01-01',
+  '/seasons?place=london', '/full-moons', '/tides?place=new-york', '/comets?place=london', '/ring-of-fire', '/alerts', '/cities', '/cities/london', '/light?place=london', '/el-nino', '/starlink?place=london', '/drought', '/oceans?place=new-york', '/eclipses/2027-08-02?place=london', '/eclipses/2028-12-31', '/eclipses/2030-01-01',
   '/does-not-exist',
 ];
 const browser = await puppeteer.launch({

@@ -37,6 +37,25 @@ export function sunAltitude(lat: number, lon: number, t: Date): number {
   return A.Horizon(t, obs, eq.ra, eq.dec).altitude;
 }
 
+/** The Sun's altitude and azimuth (degrees, azimuth clockwise from north). */
+export function sunPosition(lat: number, lon: number, t: Date): { altitude: number; azimuth: number } {
+  const obs = new A.Observer(lat, lon, 0);
+  const eq = A.Equator(A.Body.Sun, t, obs, true, true);
+  const h = A.Horizon(t, obs, eq.ra, eq.dec);
+  return { altitude: h.altitude, azimuth: h.azimuth };
+}
+
+/**
+ * Where a rainbow would be if there were rain in front of you now: centred on the point opposite the Sun,
+ * 42° out (primary) and 51° (secondary). Null when the Sun is down or too high for any of the bow to clear the
+ * horizon.
+ */
+export function rainbowNow(lat: number, lon: number, t: Date): { lookAzimuth: number; primaryTopDeg: number; secondaryTopDeg: number } | null {
+  const s = sunPosition(lat, lon, t);
+  if (s.altitude <= 0 || s.altitude >= 42) return null;
+  return { lookAzimuth: (s.azimuth + 180) % 360, primaryTopDeg: 42 - s.altitude, secondaryTopDeg: 51 - s.altitude };
+}
+
 /** Windows for the local day that starts at `dayStart` (local midnight as a Date). */
 export function lightDay(lat: number, lon: number, dayStart: Date): LightDay {
   const obs = new A.Observer(lat, lon, 0);

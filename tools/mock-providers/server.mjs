@@ -547,6 +547,25 @@ const CACHE = {
       ],
     },
   },
+  'usgs-m7-history': {
+    dataset_id: 'usgs-m7-history',
+    source_url: 'mock',
+    fetched_at: agoIso(2 * 86_400_000),
+    // SYNTHETIC: two big earthquakes on today's date in past years.
+    body: {
+      quakes: [
+        { id: 'synthetic1950', t: `1950-${new Date(NOW).toISOString().slice(5, 10)}T03:00:00Z`, m: 7.6, p: 'Synthetic Trench (test data)' },
+        { id: 'synthetic1988', t: `1988-${new Date(NOW).toISOString().slice(5, 10)}T12:00:00Z`, m: 7.1, p: 'Synthetic Islands region (test data)' },
+      ],
+    },
+  },
+  'jpl-comets': {
+    dataset_id: 'jpl-comets',
+    source_url: 'mock',
+    fetched_at: agoIso(5 * 3_600_000),
+    // A real copy of JPL's comet list (December 2026), kept with the core tests.
+    body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/jpl-comets.json', import.meta.url), 'utf8')),
+  },
   'celestrak-starlink': {
     dataset_id: 'celestrak-starlink',
     source_url: 'mock',
@@ -1085,9 +1104,19 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname === '/coops/datagetter') {
     // SYNTHETIC semidiurnal tide: highs and lows every ~6h12m around the current time.
+    if (url.searchParams.get('interval') === '30') {
+      const curve = [];
+      const start = NOW - 6 * 3_600_000;
+      for (let i = 0; i < 156; i += 1) {
+        const t = new Date(start + i * 30 * 60_000);
+        const phase = ((t.getTime() - (NOW - 12 * 3_600_000 + 37 * 60_000)) / (744 * 60_000)) * 2 * Math.PI;
+        curve.push({ t: t.toISOString().slice(0, 16).replace('T', ' '), v: (0.825 + 0.575 * Math.cos(phase)).toFixed(3) });
+      }
+      return send(res, 200, { predictions: curve });
+    }
     const preds = [];
     const start = NOW - 12 * 3_600_000;
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 14; i += 1) {
       const t = new Date(start + i * 372 * 60_000 + 37 * 60_000);
       preds.push({ t: t.toISOString().slice(0, 16).replace('T', ' '), v: (i % 2 ? 0.25 : 1.4).toFixed(3), type: i % 2 ? 'L' : 'H' });
     }
