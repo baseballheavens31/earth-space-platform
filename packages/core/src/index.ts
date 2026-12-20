@@ -32,3 +32,4 @@ export * from './providers/enso';
 
 export * from './providers/weather';
 export * from './providers/spacecraft';
+export * from './providers/quakeBaseline';

@@ -1,11 +1,14 @@
 /** One prerendered page per city (/cities/london and so on). Built only into the build-time renderer. */
-import { CITIES, cityLabel } from './cities';
+import { CITIES, cityLabel, cityTitle } from './cities';
 import type { RouteMeta } from './routeMeta';
 
 export function cityRoutes(): RouteMeta[] {
   return CITIES.map((c) => ({
     path: `/cities/${c.slug}`,
-    title: `Sunrise, sunset and moon phase in ${c.name}`,
-    description: `Sunrise and sunset in ${cityLabel(c)} today, the Moon, day length through the year and the next eclipses visible there.`,
+    title: cityTitle(c),
+    description:
+      Math.abs(c.lat) >= 45
+        ? `Sunrise and sunset in ${cityLabel(c)} today, the Moon, the chance of ${c.lat < 0 ? 'southern' : 'northern'} lights now, and the next eclipses visible there.`
+        : `Sunrise and sunset in ${cityLabel(c)} today, the Moon, day length through the year and the next eclipses visible there.`,
   }));
 }

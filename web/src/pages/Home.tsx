@@ -19,6 +19,7 @@ const OnThisDay = lazy(() => import('../components/OnThisDay'));
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const EarthPhoto = lazy(() => import('../components/EarthPhoto'));
 const RightNow = lazy(() => import('../components/RightNow'));
+const ComingUp = lazy(() => import('../components/ComingUp'));
 
 export default function Home() {
   usePageTitle(null);
@@ -70,6 +71,22 @@ export default function Home() {
             Earthquakes, <Link to="/severe-storms">tornado warnings</Link>, <Link to="/hurricanes">hurricanes</Link>,{' '}
             <Link to="/floods">river floods</Link>, <Link to="/drought">drought</Link>, <Link to="/space-weather">space weather</Link> and{' '}
             <Link to="/sky">the Moon</Link>, updated live.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="coming-heading" className="mt-14">
+        <h2 id="coming-heading" className="text-2xl sm:text-3xl">
+          Coming up in the sky
+        </h2>
+        {mounted ? (
+          <Suspense fallback={<LoadingBlock className="mt-4" label="Working out the dates…" />}>
+            <ComingUp nowMs={nowMs} />
+          </Suspense>
+        ) : (
+          <p className="mt-4 text-muted">
+            The next <Link to="/eclipses">eclipses</Link>, <Link to="/meteor-showers">meteor showers</Link>, <Link to="/full-moons">full Moons</Link> and{' '}
+            <Link to="/seasons">solstices</Link>, and <Link to="/night-sky">what to see this month</Link>.
           </p>
         )}
       </section>

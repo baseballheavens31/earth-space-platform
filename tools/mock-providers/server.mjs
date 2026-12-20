@@ -559,6 +559,12 @@ const CACHE = {
       ],
     },
   },
+  'usgs-quake-baseline': {
+    dataset_id: 'usgs-quake-baseline',
+    source_url: 'mock',
+    fetched_at: agoIso(2 * 86_400_000),
+    body: { from: '2025-12-20', to: '2026-12-20', days: 365, counts: { '4.5': 7858, '5': 2019, '6': 143, '7': 15 } },
+  },
   'jpl-spacecraft': {
     dataset_id: 'jpl-spacecraft',
     source_url: 'mock',

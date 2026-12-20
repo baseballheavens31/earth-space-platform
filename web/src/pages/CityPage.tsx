@@ -3,10 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { eclipseSlug, lunarEclipseView, solarEclipseAt, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
 import { seasonsOf } from '@esi/core/calendar';
 import { moonRiseSet, moonState, sunDay } from '@esi/core/sky';
+import { CityAurora } from '../components/CityAurora';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { CITIES, cityBySlug, cityLabel, cityQuery, nearestCities } from '../lib/cities';
+import { CITIES, cityBySlug, cityLabel, cityQuery, cityTitle, nearestCities } from '../lib/cities';
 import { startOfLocalDay } from '../lib/places';
 import NotFound from './NotFound';
 
@@ -15,7 +16,7 @@ const hm = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} m
 export default function CityPage() {
   const { slug = '' } = useParams();
   const city = cityBySlug(slug);
-  usePageTitle(city ? `Sunrise, sunset and moon phase in ${city.name}` : 'Page not found');
+  usePageTitle(city ? cityTitle(city) : 'Page not found');
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const [mounted, setMounted] = useState(false);
@@ -112,6 +113,16 @@ export default function CityPage() {
           <Link to={`/light?${q}`}>golden hour</Link>
         </p>
       </section>
+
+      {today && (
+        <CityAurora
+          name={city.name}
+          lat={city.lat}
+          lon={city.lon}
+          query={q}
+          daylight={today.sun.regime === 'polar-day' || (!!today.sun.sunrise && !!today.sun.sunset && nowMs > today.sun.sunrise.getTime() && nowMs < today.sun.sunset.getTime())}
+        />
+      )}
 
       <section aria-labelledby="year-heading" className="mt-14">
         <h2 id="year-heading" className="text-3xl">

@@ -424,3 +424,10 @@ Not verified: phone pointing on the star chart on real devices (needs a phone wi
 | Snow expected this week on the weather page | `/weather` | NWS grid `snowfallAmount`, split by local day |
 
 "Next eclipses from your place" already existed on `/eclipses`. Checks: core 244 and web 57 unit tests, 56 click-through steps, axe 0 violations dark and light.
+
+## Round 38 (2026-12-20): from the SEO plan
+
+- Home page: "Coming up in the sky", the next central and total solar eclipses (so the 2 Aug 2027 total eclipse is always linked while it is the next total), lunar eclipse, meteor shower peak, full Moon and solstice or equinox.
+- Earthquakes page: "Is today normal?", the last 24 hours against a typical day over the past 365 days (new weekly job `cache-usgs-quake-baseline`, USGS count service; Poisson two-standard-deviation test, `@esi/core` `compareDay`, tested).
+- City pages: northern or southern lights right now for the city (OVATION nowcast, with a daytime note), and "aurora" in titles and descriptions for cities 45° or more from the equator only.
+Checks: core 247 and web 57 unit tests, 59 click-through steps, axe 0 violations on the changed pages in both themes.

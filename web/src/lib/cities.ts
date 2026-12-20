@@ -48,3 +48,7 @@ export function nearestCities(c: City, n: number): City[] {
     .sort((a, b) => d(a) - d(b))
     .slice(0, n);
 }
+
+/** Page title for a city; aurora is only promised where it can realistically be seen (45° from the equator or more). */
+export const cityTitle = (c: { name: string; lat: number }) =>
+  Math.abs(c.lat) >= 45 ? `Sunrise, sunset, moon and aurora in ${c.name}` : `Sunrise, sunset and moon phase in ${c.name}`;

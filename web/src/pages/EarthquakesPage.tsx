@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { GLOSSARY } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { QuakeDayCompare } from '../components/QuakeDayCompare';
 import { Seismogram } from '../components/Seismogram';
 import { useNow } from '../hooks/useNow';
 import { DataFreshness } from '../components/DataFreshness';
@@ -78,6 +79,7 @@ export default function EarthquakesPage() {
           See every big earthquake near your town since 1900
         </Link>
       </p>
+      <QuakeDayCompare />
 
       <form
         className="mt-5 grid grid-cols-1 min-[440px]:grid-cols-2 items-end gap-3 rounded-xl border border-border bg-surface p-4 sm:flex sm:flex-wrap sm:gap-4"

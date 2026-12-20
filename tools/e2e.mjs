@@ -666,6 +666,26 @@ await step('earthquake history: summary and list from the catalogue', async () =
   await page.waitForFunction(() => document.querySelectorAll('fieldset button[aria-pressed="true"]')[0]?.textContent?.includes('310'));
 });
 
+await step('home: coming up lists the next eclipses with links', async () => {
+  await go('/');
+  await page.waitForSelector('a[href^="/eclipses/2027-08-02"]', { timeout: 15000 });
+  expect((await page.$$('#coming-heading + ul li')).length >= 4, 'coming up should list at least 4 dates');
+});
+
+await step('earthquakes: is today normal compares with the past year', async () => {
+  await go('/earthquakes');
+  await page.waitForSelector('#normal-heading', { timeout: 15000 });
+  expect(/Is today normal\? (About normal|Busier than usual|Quieter than usual)/.test(await text('#normal-heading')), 'verdict missing');
+  expect(/over the past year there were about 22 a day/.test(await mainText()), 'baseline wording');
+});
+
+await step('city page: aurora section for a northern city', async () => {
+  await go('/cities/oslo');
+  await page.waitForSelector('#aurora-heading', { timeout: 15000 });
+  await waitMain(/Good chance|Some chance|Possible low|Unlikely/);
+  expect(/aurora/.test(await page.title()), 'Oslo title should mention aurora: ' + (await page.title()));
+});
+
 await step('theme switch toggles and persists', async () => {
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('header button[aria-label^="Use "]');
