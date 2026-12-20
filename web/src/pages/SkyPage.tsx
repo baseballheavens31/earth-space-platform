@@ -56,6 +56,12 @@ export default function SkyPage() {
         title="Sun, Moon and planets"
         lede="Today's Moon phase, sunrise, sunset and twilight, and which planets you can see tonight. Calculated from the positions of the Sun, Moon and planets, not fetched from a service."
       />
+      <nav aria-label="More sky guides" className="-mt-2 mb-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <Link to="/night-sky" className="underline underline-offset-4">Night sky this month</Link>
+        <Link to="/moon-calendar" className="underline underline-offset-4">Moon calendar</Link>
+        <Link to="/sunrise-sunset" className="underline underline-offset-4">Sunrise and sunset table</Link>
+        <Link to="/sky-chart" className="underline underline-offset-4">Star chart</Link>
+      </nav>
 
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 

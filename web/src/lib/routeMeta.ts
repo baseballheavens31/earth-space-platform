@@ -278,6 +278,26 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Los huracanes y tormentas tropicales que sigue el Centro Nacional de Huracanes en el Atlántico y el Pacífico: categoría, viento y movimiento.',
   },
   {
+    path: '/moon-calendar',
+    title: "Moon calendar: phase for every day of the month",
+    description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",
+  },
+  {
+    path: '/sunrise-sunset',
+    title: "Sunrise and sunset times for any place, by month",
+    description: "Sunrise, sunset, first and last light, solar noon and day length for every day of the month at your place, with how much daylight changes. Printable.",
+  },
+  {
+    path: '/night-sky',
+    title: "Night sky this month: planets, Moon and meteors",
+    description: "What to see in the night sky this month from your place: planets after dark and before dawn, Moon phases and close passes, meteor showers and eclipses.",
+  },
+  {
+    path: '/earthquake-history',
+    title: "Earthquake history near you: every big quake since 1900",
+    description: "Every magnitude 5, 6 or 7+ earthquake near your place since 1900 from the USGS catalogue: how often they happen, the biggest, the closest and the latest.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

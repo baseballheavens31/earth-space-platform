@@ -70,3 +70,15 @@ describe('hourly forecast periods', () => {
     expect(out.periods[0]!.name).toBe('');
   });
 });
+
+describe('snowfall totals', () => {
+  it('splits a grid period between days by overlap', async () => {
+    const { amountByWindow } = await import('../src/providers/weather');
+    const h = 3_600_000;
+    const series = [
+      { start: 18 * h, end: 30 * h, value: 120 }, // 12 h: 6 h in day 0, 6 h in day 1
+      { start: 30 * h, end: 36 * h, value: 30 },
+    ];
+    expect(amountByWindow(series, [0, 24 * h, 48 * h, 72 * h])).toEqual([60, 90, null]);
+  });
+});

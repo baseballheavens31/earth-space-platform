@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 38 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 42 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 23 : 15), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 24 : 18), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -628,6 +628,42 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
+});
+
+await step('weather: snow expected shows daily totals', async () => {
+  await go('/weather?place=new-york');
+  await page.waitForSelector('#snow-heading', { timeout: 15000 });
+  expect(/Snow expected: about \d/.test(await text('#snow-heading')), 'snow heading: ' + (await text('#snow-heading')));
+});
+
+await step('moon calendar: a full month grid and month navigation', async () => {
+  await go('/moon-calendar?place=london&month=2027-01');
+  await page.waitForFunction(() => document.querySelectorAll('main table td svg').length >= 28);
+  const q = await mainText();
+  expect(/Full Moon/.test(q) && /New Moon/.test(q), 'quarters missing');
+  await page.click('xpath/.//button[contains(., "Next month")]');
+  await page.waitForFunction(() => location.search.includes('month=2027-02'));
+  expect((await page.$$eval('main table td svg', (s) => s.length)) === 28, 'February should have 28 days');
+});
+
+await step('sunrise and sunset: one row per day with day length', async () => {
+  await go('/sunrise-sunset?place=london&month=2027-06');
+  await page.waitForFunction(() => document.querySelectorAll('main table tbody tr').length === 30);
+  expect(/16h \d\dm/.test(await mainText()), 'London June day length should be about 16 hours');
+});
+
+await step('night sky this month: planets and dated events', async () => {
+  await go('/night-sky?place=new-york&month=2027-02');
+  await waitMain(/Mars at opposition/);
+  expect(/In the evening/.test(await mainText()), 'planet section missing');
+});
+
+await step('earthquake history: summary and list from the catalogue', async () => {
+  await go('/earthquake-history?place=new-york');
+  await page.waitForFunction(() => /Magnitude 5\+ within|No magnitude 5\+/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const btns = await page.$$('fieldset button');
+  await btns[2].click();
+  await page.waitForFunction(() => document.querySelectorAll('fieldset button[aria-pressed="true"]')[0]?.textContent?.includes('310'));
 });
 
 await step('theme switch toggles and persists', async () => {

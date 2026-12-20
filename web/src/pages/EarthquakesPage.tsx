@@ -73,6 +73,11 @@ export default function EarthquakesPage() {
         title="Live earthquake monitor"
         lede="Earthquakes reported worldwide by the U.S. Geological Survey. Pick a time window and a minimum size, then select an earthquake to read what it means."
       />
+      <p className="-mt-2 mb-6">
+        <Link to="/earthquake-history" className="font-medium underline underline-offset-4">
+          See every big earthquake near your town since 1900
+        </Link>
+      </p>
 
       <form
         className="mt-5 grid grid-cols-1 min-[440px]:grid-cols-2 items-end gap-3 rounded-xl border border-border bg-surface p-4 sm:flex sm:flex-wrap sm:gap-4"

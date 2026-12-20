@@ -29,6 +29,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'The living planet', to: '/uv-index', label: "UV index", hint: "Sun protection hour by hour" },
   { group: 'Hazards now', to: '/hurricane-history', label: "Hurricane history", hint: "Every storm that passed near you" },
   { group: 'The living planet', to: '/learn', label: "Quizzes and explainers", hint: "Test yourself, with answers explained" },
+  { group: 'Hazards now', to: '/earthquake-history', label: "Earthquake history", hint: "Big quakes near you since 1900" },
   { group: 'The living planet', to: '/el-nino', label: 'El Niño and La Niña', hint: 'How strong it is and what it means' },
   { group: 'The living planet', to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
   { group: 'The living planet', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
@@ -50,6 +51,9 @@ export const SPACE_LINKS: MenuLink[] = [
   { to: '/stargazing', label: "Stargazing forecast", hint: "Best night this week to see stars" },
   { to: '/sky-chart', label: "Star chart", hint: "The whole sky above you, any time" },
   { to: '/spacecraft', label: "Spacecraft distances", hint: "Voyager, Webb and more, live" },
+  { to: '/moon-calendar', label: "Moon calendar", hint: "Phase for every day" },
+  { to: '/sunrise-sunset', label: "Sunrise and sunset table", hint: "Every day this month" },
+  { to: '/night-sky', label: "Night sky this month", hint: "Planets, Moon and meteors" },
   { to: '/starlink', label: 'Starlink', hint: 'Satellite trains over you, next launch' },
   { to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
 ];

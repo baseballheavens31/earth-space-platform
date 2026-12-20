@@ -15,6 +15,7 @@
     "./geomag": "./src/geomag/wmm.ts",
     "./light": "./src/astronomy/light.ts",
     "./calendar": "./src/astronomy/calendar.ts",
+    "./month": "./src/astronomy/month.ts",
     "./eclipse-path": "./src/astronomy/eclipsePath.ts",
     "./starlink": "./src/astronomy/starlink.ts",
     "./comets": "./src/astronomy/comets.ts",

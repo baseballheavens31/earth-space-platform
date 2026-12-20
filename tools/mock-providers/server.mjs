@@ -956,7 +956,12 @@ const server = http.createServer((req, res) => {
       validTime: `${new Date(start + i * 6 * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT6H`,
       value: [10, 60, 95, 20, 5, 40, 80][i % 7],
     }));
-    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values } } });
+    // Synthetic snow: a 6-hour burst of 40 mm on day two, then lighter amounts.
+    const snow = Array.from({ length: 28 }, (_, i) => ({
+      validTime: `${new Date(start + i * 6 * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT6H`,
+      value: [0, 0, 0, 0, 0, 40, 12, 3, 0, 0][i % 10] ?? 0,
+    }));
+    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow } } });
   }
   if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
     const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { seriesAt, uvCategory, uvIndex, type ForecastPeriod } from '@esi/core';
+import { amountByWindow, seriesAt, uvCategory, uvIndex, type ForecastPeriod } from '@esi/core';
 import { sunPosition } from '@esi/core/light';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
@@ -9,6 +9,7 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { useNwsWeather } from '../hooks/useNwsWeather';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { startOfLocalDay } from '../lib/places';
 
 const W = 1000;
 const H = 220;
@@ -77,6 +78,22 @@ export default function WeatherPage() {
     return best;
   }, [w, place.lat, place.lon, nowMs, now, tz]);
 
+  // Expected new snow per local day for a week (NWS grid snowfallAmount, mm).
+  const snow = useMemo(() => {
+    if (!w || !w.snowfall.length) return null;
+    const starts: number[] = [];
+    let day = startOfLocalDay(now, tz);
+    for (let i = 0; i <= 7; i++) {
+      starts.push(day.getTime());
+      day = startOfLocalDay(new Date(day.getTime() + 36 * 3_600_000), tz);
+    }
+    const mm = amountByWindow(w.snowfall, starts);
+    const days = starts.slice(0, -1).map((t, i) => ({ t: new Date(t), mm: mm[i] ?? null })).filter((d) => d.mm !== null);
+    const total = days.reduce((a, d) => a + (d.mm ?? 0), 0);
+    return total >= 2.5 ? { days, total } : null; // at least about a tenth of an inch
+  }, [w, now, tz]);
+  const inches = (mm: number) => (mm / 25.4 < 3 ? (mm / 25.4).toFixed(1) : Math.round(mm / 25.4).toString());
+
   return (
     <div>
       <PageHeader
@@ -121,6 +138,28 @@ export default function WeatherPage() {
                   </>
                 )}
               </p>
+            </section>
+          )}
+          {snow && (
+            <section aria-labelledby="snow-heading" className="mt-8">
+              <h2 id="snow-heading" className="text-2xl">
+                Snow expected: about {inches(snow.total)} in ({(snow.total / 10).toFixed(snow.total < 100 ? 1 : 0)} cm) this week
+              </h2>
+              <ul className="mt-4 grid list-none grid-cols-7 gap-2 p-0 text-center text-sm">
+                {snow.days.map((d) => {
+                  const max = Math.max(25, ...snow.days.map((x) => x.mm ?? 0));
+                  return (
+                    <li key={d.t.toISOString()} className="flex flex-col items-center">
+                      <span className="flex h-24 w-full items-end justify-center rounded-sm bg-surface" aria-hidden="true">
+                        <span className="w-3/5 rounded-t-sm bg-[#5aa9e6]" style={{ height: `${((d.mm ?? 0) / max) * 100}%` }} />
+                      </span>
+                      <span className="mt-1 font-medium">{new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short' }).format(d.t)}</span>
+                      <span className="text-muted">{(d.mm ?? 0) < 0.5 ? '—' : (d.mm ?? 0) < 2.5 ? 'trace' : `${inches(d.mm ?? 0)} in`}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-2 text-sm text-muted">New snow on the ground, from the forecast grid. Totals can change a lot from one update to the next; check the latest before you travel.</p>
             </section>
           )}
           <div className="mt-4">

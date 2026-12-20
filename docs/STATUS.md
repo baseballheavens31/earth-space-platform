@@ -412,3 +412,15 @@ Bug found and fixed while testing: NWS hourly forecast periods have an empty `na
 Checks: core 239 and web 54 unit tests; build; 51 click-through steps; axe 0 violations in dark and light at 1280 and 390 px, including every new page and embed; screenshots reviewed.
 
 Not verified: phone pointing on the star chart on real devices (needs a phone with a compass); installing the app on iOS and Android; widgets embedded on a third-party site.
+
+## Round 37 (2026-12-20): five more
+
+| Addition | Where | Data |
+| --- | --- | --- |
+| Moon calendar (month grid, quarter times in your zone, southern-hemisphere view) | `/moon-calendar` | Astronomy Engine |
+| Sunrise and sunset table for any month, printable | `/sunrise-sunset` | Astronomy Engine |
+| Night sky this month: planets evening and dawn, Moon passes, showers, oppositions, eclipses, solstices | `/night-sky` | `@esi/core/month` (tested: Mars opposition 19 Feb 2027, Jupiter 11 Feb 2027, Geminids, Aug 2027 eclipse) |
+| Earthquake history near a place since 1900 (M5/6/7+, 100/250/500 km) | `/earthquake-history` | USGS ComCat FDSN query from the browser |
+| Snow expected this week on the weather page | `/weather` | NWS grid `snowfallAmount`, split by local day |
+
+"Next eclipses from your place" already existed on `/eclipses`. Checks: core 244 and web 57 unit tests, 56 click-through steps, axe 0 violations dark and light.

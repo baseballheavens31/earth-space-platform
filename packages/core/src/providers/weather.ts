@@ -64,11 +64,33 @@ export function parseGridSeries(json: unknown, layer: string): SeriesValue[] {
 
 export const seriesAt = (s: SeriesValue[], t: number): number | null => s.find((v) => t >= v.start && t < v.end)?.value ?? null;
 
+/**
+ * Totals of an amount layer (e.g. snowfallAmount, mm) for each window [starts[i], starts[i+1]). A grid value
+ * covering several hours is split between windows in proportion to the overlap. Null when no forecast covers
+ * any of the window.
+ */
+export function amountByWindow(s: SeriesValue[], starts: number[]): (number | null)[] {
+  return starts.slice(0, -1).map((a, i) => {
+    const b = starts[i + 1]!;
+    let total = 0;
+    let covered = false;
+    for (const v of s) {
+      const overlap = Math.min(b, v.end) - Math.max(a, v.start);
+      if (overlap <= 0 || v.end <= v.start) continue;
+      covered = true;
+      total += (v.value * overlap) / (v.end - v.start);
+    }
+    return covered ? total : null;
+  });
+}
+
 export interface NwsWeather {
   links: NwsLinks;
   periods: ForecastPeriod[];
   hourly: ForecastPeriod[];
   skyCover: SeriesValue[];
+  /** Expected new snow, millimetres per grid period (NWS snowfallAmount). */
+  snowfall: SeriesValue[];
   updated: string | null;
 }
 
@@ -101,7 +123,7 @@ export async function fetchNwsWeather(lat: number, lon: number, signal?: AbortSi
     getJson(links.grid, signal).catch(() => null),
   ]);
   const d = parseForecast(daily);
-  return { links, periods: d.periods, hourly: parseForecast(hourly).periods, skyCover: grid ? parseGridSeries(grid, 'skyCover') : [], updated: d.updated };
+  return { links, periods: d.periods, hourly: parseForecast(hourly).periods, skyCover: grid ? parseGridSeries(grid, 'skyCover') : [], snowfall: grid ? parseGridSeries(grid, 'snowfallAmount') : [], updated: d.updated };
 }
 
 /**
