@@ -19,7 +19,8 @@
     "./starlink": "./src/astronomy/starlink.ts",
     "./comets": "./src/astronomy/comets.ts",
     "./ring-of-fire": "./src/geo/ringOfFire.ts",
-    "./history": "./src/history/onThisDay.ts"
+    "./history": "./src/history/onThisDay.ts",
+    "./nights": "./src/astronomy/nights.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

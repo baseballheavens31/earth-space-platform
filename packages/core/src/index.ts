@@ -30,3 +30,5 @@ export * from './providers/gvp';
 export * from './providers/epic';
 export * from './providers/enso';
 
+export * from './providers/weather';
+export * from './providers/spacecraft';

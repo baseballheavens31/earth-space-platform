@@ -3,6 +3,8 @@ export interface RouteMeta {
   path: string;
   title: string;
   description: string;
+  /** Page language when not English (sets <html lang> and hreflang). */
+  lang?: 'es';
 }
 
 export const SITE_NAME = 'Earth & Space Intelligence';
@@ -161,7 +163,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/satellites',
-    title: 'ISS tracker: when to see the space station',
+    title: 'ISS tracker: live map and when to see it',
     description: "When the International Space Station and China's Tiangong pass over your location in the next three days, and which passes you can see.",
   },
   {
@@ -204,6 +206,76 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/cities',
     title: 'Sunrise, sunset and moon phase in 334 cities',
     description: 'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
+  },
+  {
+    path: '/weather',
+    title: "Weather forecast: hourly and 7-day for your place",
+    description: "The National Weather Service forecast for your place: conditions now, temperature and rain chance hour by hour for 48 hours, and the next seven days.",
+  },
+  {
+    path: '/uv-index',
+    title: "UV index today: hour by hour for your place",
+    description: "How strong UV will be at your place through today, hour by hour, adjusted for the cloud forecast, with when you need sun protection.",
+  },
+  {
+    path: '/stargazing',
+    title: "Stargazing forecast: the best night this week",
+    description: "Which night this week is best for seeing stars from your place, scored from the cloud forecast, moonlight and hours of true darkness.",
+  },
+  {
+    path: '/sky-chart',
+    title: "Star chart: the night sky above you, at any time",
+    description: "An interactive map of the whole sky above your place, with planets, the Moon, bright stars and constellations, for now or any time; point your phone to find them.",
+  },
+  {
+    path: '/widgets',
+    title: 'Free aurora, Moon and earthquake widgets for your site',
+    description: 'Free widgets for your own website: a live aurora outlook for your place, tonight’s Moon phase and today’s earthquakes. Copy, paste, done.',
+  },
+  {
+    path: '/hurricane-history',
+    title: "Hurricane history near you: every storm since 1851",
+    description: "Every tropical storm and hurricane that passed near your town since 1851 (Atlantic) and 1949 (eastern Pacific): how often, how strong, the latest and the worst.",
+  },
+  {
+    path: '/spacecraft',
+    title: "Where is Voyager 1 now? Live spacecraft distances",
+    description: "Live distance of Voyager 1 and 2, New Horizons, the Webb telescope, Parker Solar Probe and 11 more spacecraft from Earth and the Sun, and their signal times.",
+  },
+  {
+    path: '/learn',
+    title: "Earth and space quizzes and explainers",
+    description: "Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.",
+  },
+  {
+    path: '/es',
+    lang: 'es',
+    title: 'La Tierra y el espacio, en directo',
+    description: 'Terremotos de hoy, fase lunar, próximos eclipses y huracanes activos, con datos oficiales actualizados y explicados en español.',
+  },
+  {
+    path: '/es/terremotos',
+    lang: 'es',
+    title: 'Terremotos hoy en el mundo: lista en directo',
+    description: 'Todos los terremotos de magnitud 4,5 o más de las últimas 24 horas y los últimos 7 días, con hora, lugar y profundidad, según el USGS.',
+  },
+  {
+    path: '/es/luna',
+    lang: 'es',
+    title: 'Fase lunar hoy y calendario de lunas llenas',
+    description: 'Cómo está la Luna hoy, cuánto está iluminada y las fechas y horas de las lunas llenas de los próximos 12 meses, con superlunas y eclipses.',
+  },
+  {
+    path: '/es/eclipses',
+    lang: 'es',
+    title: 'Próximos eclipses de Sol y de Luna',
+    description: 'Todos los eclipses solares y lunares de los próximos cinco años, con fecha y hora, dónde se verán y cómo mirarlos sin peligro.',
+  },
+  {
+    path: '/es/huracanes',
+    lang: 'es',
+    title: 'Huracanes y tormentas tropicales activos hoy',
+    description: 'Los huracanes y tormentas tropicales que sigue el Centro Nacional de Huracanes en el Atlántico y el Pacífico: categoría, viento y movimiento.',
   },
   {
     path: '/seasons',

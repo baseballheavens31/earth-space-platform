@@ -93,8 +93,9 @@ export function parseForecast(json: unknown): { periods: ForecastPeriod[]; updat
   for (const r of p.periods as Record<string, unknown>[]) {
     const start = iso(r?.startTime);
     const end = iso(r?.endTime);
-    const name = str(r?.name);
-    if (!start || !end || !name || typeof r.temperature !== 'number') continue;
+    // Hourly periods come with an empty name; the 7-day ones are named ("Tonight", "Monday").
+    const name = str(r?.name) ?? '';
+    if (!start || !end || typeof r.temperature !== 'number') continue;
     const pop = (r.probabilityOfPrecipitation as { value?: unknown } | undefined)?.value;
     periods.push({
       name,

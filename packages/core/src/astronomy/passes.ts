@@ -93,6 +93,41 @@ export function satelliteAltitudeKm(omm: OmmRecord, at: Date): number | null {
   return S.eciToGeodetic(pv.position, S.gstime(at)).height;
 }
 
+export interface GroundPoint {
+  lat: number;
+  lon: number;
+  altKm: number;
+  /** Speed relative to the Earth's centre, km/s. */
+  speedKms: number;
+}
+
+/** Where a satellite is over the Earth at a moment (sub-satellite point). */
+export function groundPoint(omm: OmmRecord, at: Date): GroundPoint | null {
+  const pv = S.propagate(S.json2satrec(omm as unknown as S.OMMJsonObject), at);
+  if (!pv || typeof pv.position === 'boolean' || !pv.position || typeof pv.velocity === 'boolean' || !pv.velocity) return null;
+  const g = S.eciToGeodetic(pv.position, S.gstime(at));
+  const v = pv.velocity;
+  return { lat: S.degreesLat(g.latitude), lon: S.degreesLong(g.longitude), altKm: g.height, speedKms: Math.hypot(v.x, v.y, v.z) };
+}
+
+/** The ground track from `before` minutes ago to `after` minutes ahead, split where it crosses the date line. */
+export function groundTrack(omm: OmmRecord, at: Date, before = 45, after = 90, stepSec = 30): [number, number][][] {
+  const rec = S.json2satrec(omm as unknown as S.OMMJsonObject);
+  const lines: [number, number][][] = [[]];
+  let prevLon: number | null = null;
+  for (let s = -before * 60; s <= after * 60; s += stepSec) {
+    const t = new Date(at.getTime() + s * 1000);
+    const pv = S.propagate(rec, t);
+    if (!pv || typeof pv.position === 'boolean' || !pv.position) continue;
+    const g = S.eciToGeodetic(pv.position, S.gstime(t));
+    const lon = S.degreesLong(g.longitude);
+    if (prevLon !== null && Math.abs(lon - prevLon) > 180) lines.push([]);
+    lines[lines.length - 1]!.push([lon, S.degreesLat(g.latitude)]);
+    prevLon = lon;
+  }
+  return lines.filter((l) => l.length > 1);
+}
+
 export function predictPasses(omm: OmmRecord, lat: number, lon: number, start: Date, hours = 72, minAltitudeDeg = 10, stepSec = 20): Pass[] {
   const rec = S.json2satrec(omm as unknown as S.OMMJsonObject);
   const observerGd = { latitude: lat / RAD, longitude: lon / RAD, height: 0 };

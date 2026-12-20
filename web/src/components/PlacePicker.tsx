@@ -141,7 +141,7 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
             <input
               inputMode="decimal"
               className="w-28 rounded-md border border-border bg-surface px-3 py-2"
-              placeholder="40.71"
+              placeholder={place.lat.toFixed(2)}
               value={manual.lat}
               onChange={(e) => setManual((m) => ({ ...m, lat: e.target.value }))}
             />
@@ -151,7 +151,7 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
             <input
               inputMode="decimal"
               className="w-28 rounded-md border border-border bg-surface px-3 py-2"
-              placeholder="-74.01"
+              placeholder={place.lon.toFixed(2)}
               value={manual.lon}
               onChange={(e) => setManual((m) => ({ ...m, lon: e.target.value }))}
             />

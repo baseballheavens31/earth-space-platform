@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { compassPoint } from '@esi/core/sky';
 import { parseGp, predictPasses, satelliteAltitudeKm, type OmmRecord, type Pass } from '@esi/core/passes';
 import { PageHeader } from '../components/PageHeader';
@@ -11,6 +11,8 @@ import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { formatClock, formatDayTime } from '../lib/places';
 import { formatRelative } from '../lib/format';
+
+const IssLiveMap = lazy(() => import('../components/IssLiveMap'));
 
 const STATIONS = [
   { id: 25544, label: 'International Space Station' },
@@ -91,6 +93,13 @@ export default function SatellitesPage() {
                   <p className="mt-2 text-muted">No current orbital elements for this station in our copy of the CelesTrak data.</p>
                 ) : (
                   <>
+                    {r.id === results[0]?.id && mounted && (
+                      <div className="mt-4">
+                        <Suspense fallback={<LoadingBlock label="Loading the live map…" />}>
+                          <IssLiveMap omm={r.omm} name={r.label} place={place} />
+                        </Suspense>
+                      </div>
+                    )}
                     <p className="mt-2 text-muted">
                       Orbiting about {altKm !== null ? Math.round(altKm) : '?'} km up, once every {Math.round(1440 / r.omm.MEAN_MOTION)}{' '}
                       minutes. Orbit data is {ageH !== null ? `${Math.round(ageH)} hours` : 'of unknown'} old

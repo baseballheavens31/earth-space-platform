@@ -8,6 +8,12 @@ import './index.css';
 import { reloadForNewVersion } from './lib/staleBuild';
 
 // Vite reports code files (maps, charts) that fail to load after a new version is published; reload once.
+// The service worker only shows push notifications (no caching); registering it everywhere lets browsers
+// offer to install the site as an app.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => null));
+}
+
 window.addEventListener('vite:preloadError', (event) => {
   if (reloadForNewVersion()) event.preventDefault();
 });

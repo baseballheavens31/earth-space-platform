@@ -22,6 +22,20 @@ const RingOfFirePage = lazyPage(() => import('./pages/RingOfFirePage'));
 const AlertsPage = lazyPage(() => import('./pages/AlertsPage'));
 const CitiesPage = lazyPage(() => import('./pages/CitiesPage'));
 const CityPage = lazyPage(() => import('./pages/CityPage'));
+const WeatherPage = lazyPage(() => import('./pages/WeatherPage'));
+const UvIndexPage = lazyPage(() => import('./pages/UvIndexPage'));
+const StargazingPage = lazyPage(() => import('./pages/StargazingPage'));
+const SkyChartPage = lazyPage(() => import('./pages/SkyChartPage'));
+const EmbedPage = lazyPage(() => import('./pages/EmbedPage'));
+const WidgetsPage = lazyPage(() => import('./pages/WidgetsPage'));
+const HurricaneHistoryPage = lazyPage(() => import('./pages/HurricaneHistoryPage'));
+const SpacecraftPage = lazyPage(() => import('./pages/SpacecraftPage'));
+const LearnPage = lazyPage(() => import('./pages/LearnPage'));
+const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
+const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
+const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
+const EsEclipsesPage = lazyPage(() => import('./pages/es/EsEclipsesPage'));
+const EsHuracanesPage = lazyPage(() => import('./pages/es/EsHuracanesPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -72,6 +86,19 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['es', EsHomePage],
+  ['es/terremotos', EsTerremotosPage],
+  ['es/luna', EsLunaPage],
+  ['es/eclipses', EsEclipsesPage],
+  ['es/huracanes', EsHuracanesPage],
+  ['learn', LearnPage],
+  ['spacecraft', SpacecraftPage],
+  ['hurricane-history', HurricaneHistoryPage],
+  ['widgets', WidgetsPage],
+  ['sky-chart', SkyChartPage],
+  ['stargazing', StargazingPage],
+  ['uv-index', UvIndexPage],
+  ['weather', WeatherPage],
   ['cities', CitiesPage],
   ['cities/:slug', CityPage],
   ['alerts', AlertsPage],
@@ -100,6 +127,7 @@ export function preloadRoute(pathname: string): Promise<void> {
 export default function App() {
   return (
     <Routes>
+      <Route path="/embed/:widget" element={<EmbedPage />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         {ROUTES.map(([path, Page]) => (

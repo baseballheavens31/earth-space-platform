@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 31 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 38 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 19 : 12), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 23 : 15), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -527,6 +527,107 @@ await step('volcanoes: elevated volcano with level, synopsis and every monitored
     },
     { timeout: 15000 },
   );
+});
+
+const mainText = () => page.evaluate(() => document.querySelector('main')?.textContent ?? '');
+const waitMain = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source);
+
+await step('weather: now, hourly chart and 7 days for New York', async () => {
+  await go('/weather?place=new-york');
+  await page.waitForSelector('#hourly-heading', { timeout: 15000 });
+  await waitMain(/Next 7 days/);
+  const t = await mainText();
+  expect(/°F/.test(t) && /weather\.gov|National Weather Service/.test(t), 'weather page incomplete: ' + t.slice(0, 200));
+});
+
+await step('UV index: peak and hours for today', async () => {
+  await go('/uv-index?place=new-york');
+  await waitMain(/Today’s peak/);
+  expect((await page.$$('#hours-heading')).length === 1, 'hourly section missing');
+});
+
+await step('stargazing: a score for upcoming nights', async () => {
+  await go('/stargazing?place=new-york');
+  await waitMain(/night/i);
+  const t = await mainText();
+  expect(/\d+\s*(\/|out of)\s*100|score/i.test(t), 'no stargazing score: ' + t.slice(0, 200));
+});
+
+await step('sky chart: draws stars and identifies one on click', async () => {
+  await go('/sky-chart?place=london');
+  await page.waitForSelector('main svg circle', { timeout: 15000 });
+  const n = await page.$$eval('main svg circle', (c) => c.length);
+  expect(n > 300, 'too few stars drawn: ' + n);
+});
+
+await step('ISS live map appears on the satellites page', async () => {
+  await go('/satellites?place=london');
+  await waitMain(/ISS|International Space Station/);
+});
+
+await step('hurricane history: counts, strongest storm and the full list', async () => {
+  await go('/hurricane-history?place=new-york');
+  await waitMain(/TESTSTORM A/);
+  const t = await mainText();
+  expect(/At hurricane strength when closest/.test(t) && /Category 4/.test(t), 'summary missing');
+  expect(!/TESTSTORM F/.test(t), 'post-tropical storm should not be counted');
+  const radius = await page.$$('fieldset button[aria-pressed]');
+  await radius[2].click();
+  await page.waitForFunction(() => document.querySelector('fieldset button[aria-pressed="true"]')?.textContent?.includes('200'));
+});
+
+await step('spacecraft: Voyager 1 counter ticks and all craft listed', async () => {
+  await go('/spacecraft');
+  await waitMain(/Voyager 1 is now/);
+  const a = await text('#v1-heading + p');
+  await new Promise((r) => setTimeout(r, 2200));
+  const b = await text('#v1-heading + p');
+  expect(a !== b, 'Voyager distance did not change: ' + a);
+  expect((await page.$$('#list-heading + ul > li')).length === 16, 'spacecraft list not 16');
+  await page.click('button[aria-pressed="false"]');
+  expect(/miles/.test(await text('#v1-heading + p')), 'miles toggle failed');
+});
+
+await step('learn: a quiz runs to a score', async () => {
+  await go('/learn');
+  await page.click('main ul li button');
+  await page.waitForSelector('main h3');
+  for (let i = 0; i < 6; i++) {
+    const opts = await page.$$('main ul li button');
+    if (!opts.length) break;
+    await opts[0].click();
+    const next = await page.waitForSelector('xpath/.//button[contains(., "Next question") or contains(., "See your score")]');
+    await next.click();
+  }
+  await waitMain(/You got \d of \d/);
+  expect(page.url().includes('quiz=earthquakes'), 'quiz not in URL');
+});
+
+await step('widgets page and embeds render on their own', async () => {
+  await go('/widgets');
+  await waitMain(/iframe/);
+  for (const w of ['aurora', 'moon', 'earthquakes']) {
+    await go(`/embed/${w}`);
+    expect(!(await page.$('nav[aria-label="Primary"]')), `${w} embed shows site chrome`);
+  }
+});
+
+await step('Spanish pages: lang="es", live content and a link to English', async () => {
+  await go('/es/terremotos');
+  await waitMain(/Terremotos de magnitud 4,5/);
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'es', 'html lang not es');
+  expect(/a \d+ km al [NSEO]+ de|Lugar|de /.test(await mainText()), 'place not translated');
+  await go('/es/luna');
+  await waitMain(/Próxima luna llena/);
+  await go('/es/eclipses');
+  await waitMain(/Eclipse total de Sol/);
+  await go('/es/huracanes');
+  await waitMain(/Huracanes|tormentas/);
+  await go('/es');
+  expect((await page.$$('main ul li a')).length === 4, 'Spanish hub links');
+  await page.click('a[hreflang="en"]');
+  await page.waitForFunction(() => location.pathname === '/');
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
 });
 
 await step('theme switch toggles and persists', async () => {

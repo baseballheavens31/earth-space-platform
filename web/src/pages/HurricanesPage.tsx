@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { inHurricaneSeason, ProviderError, parseStormForecasts, parseStorms, type StormForecast, type TropicalCyclone } from '@esi/core';
 import { compassPoint } from '@esi/core/sky';
 import { DataFreshness } from '../components/DataFreshness';
@@ -118,6 +119,11 @@ export default function HurricanesPage() {
       <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">
         If you are told to evacuate, go. This page repeats the National Hurricane Center's summary and can lag behind it; follow the
         advisory, your local National Weather Service office and local officials.
+      </p>
+      <p className="mt-4">
+        <Link to="/hurricane-history" className="font-medium underline underline-offset-4">
+          See every hurricane that has passed near your town since 1851
+        </Link>
       </p>
 
       {q.loading && <LoadingBlock className="mt-8" label="Loading active storms…" />}

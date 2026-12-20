@@ -559,6 +559,18 @@ const CACHE = {
       ],
     },
   },
+  'jpl-spacecraft': {
+    dataset_id: 'jpl-spacecraft',
+    source_url: 'mock',
+    fetched_at: agoIso(4 * 3_600_000),
+    // A real copy of JPL Horizons distances (December 2026), with the dates moved to yesterday..two days ahead.
+    body: (() => {
+      const b = JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/jpl-spacecraft.json', import.meta.url), 'utf8'));
+      const day0 = Math.floor(NOW / 86_400_000) * 86_400_000 - 86_400_000;
+      for (const c of b.craft) c.rows.forEach((r, i) => (r[0] = new Date(day0 + i * 86_400_000).toISOString().replace('.000Z', 'Z')));
+      return b;
+    })(),
+  },
   'jpl-comets': {
     dataset_id: 'jpl-comets',
     source_url: 'mock',
@@ -915,11 +927,36 @@ const server = http.createServer((req, res) => {
     return send(res, 200, {
       properties: {
         forecast: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast`,
+        forecastHourly: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast/hourly`,
+        forecastGridData: `http://${req.headers.host}/nws/gridpoints/TST/1,1`,
         gridId: 'TST',
         timeZone: 'America/New_York',
         relativeLocation: { properties: { city: 'Testville', state: 'NY' } },
       },
     });
+  }
+  if (url.pathname === '/nws/gridpoints/TST/1,1/forecast/hourly') {
+    // SYNTHETIC: 72 hours, a daily temperature swing and a rainy afternoon tomorrow.
+    const start = Math.floor(NOW / 3_600_000) * 3_600_000;
+    const periods = Array.from({ length: 72 }, (_, i) => {
+      const t = start + i * 3_600_000;
+      const h = new Date(t).getUTCHours();
+      return {
+        number: i + 1, name: '', startTime: new Date(t).toISOString(), endTime: new Date(t + 3_600_000).toISOString(),
+        isDaytime: h >= 12 && h < 22, temperature: Math.round(38 + 8 * Math.sin(((h - 13) / 24) * 2 * Math.PI)), temperatureUnit: 'F',
+        windSpeed: '8 mph', windDirection: 'NW', shortForecast: i > 20 && i < 28 ? 'Rain' : 'Partly Cloudy (test data)',
+        probabilityOfPrecipitation: { value: i > 20 && i < 28 ? 70 : 5 }, detailedForecast: '',
+      };
+    });
+    return send(res, 200, { properties: { updateTime: new Date(NOW - 3_600_000).toISOString(), periods } });
+  }
+  if (url.pathname === '/nws/gridpoints/TST/1,1') {
+    const start = Math.floor(NOW / 3_600_000) * 3_600_000;
+    const values = Array.from({ length: 28 }, (_, i) => ({
+      validTime: `${new Date(start + i * 6 * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT6H`,
+      value: [10, 60, 95, 20, 5, 40, 80][i % 7],
+    }));
+    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values } } });
   }
   if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
     const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];
@@ -1081,6 +1118,22 @@ const server = http.createServer((req, res) => {
           ]
         : [],
     });
+  }
+  if (url.pathname === '/rest/v1/rpc/hurricanes_near') {
+    // Synthetic storms (names marked) for any place; one per category plus a post-tropical remnant.
+    const rows = [
+      ['TESTSTORM A', 2024, 'HU', 120, 45, 140],
+      ['TESTSTORM B', 2017, 'HU', 90, 80, 150],
+      ['TESTSTORM C', 2005, 'TS', 50, 30, 110],
+      ['TESTSTORM D', 1992, 'HU', 145, 60, 150],
+      ['TESTSTORM E', 1965, 'HU', 70, 100, 85],
+      ['TESTSTORM F', 1938, 'EX', 60, 20, 100],
+      ['UNNAMED', 1900, 'TS', 40, 120, 70],
+    ].map(([name, year, status, w, km, peak], i) => ({
+      id: `AL${String(i + 1).padStart(2, '0')}${year}`, name: name === 'UNNAMED' ? 'Unnamed' : name, year, basin: 'AL',
+      max_wind_kt: peak, closest_km: km, wind_at_closest_kt: w, closest_at: `${year}-09-1${i}T12:00:00Z`, status,
+    }));
+    return send(res, 200, rows);
   }
   if (url.pathname === '/rest/v1/rpc/tide_stations_near') {
     // A station only near New York, so inland and foreign places get none (as in production).

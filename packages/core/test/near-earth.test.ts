@@ -93,3 +93,21 @@ describe('satellite passes (recorded live CelesTrak elements)', () => {
     expect(isSunlit({ x: 6800, y: 0, z: 0 }, sun)).toBe(true);
   });
 });
+
+describe('ISS ground position', () => {
+  it('stays between 51.7° N and S at about 400 km, moving at about 7.66 km/s, and the track breaks at the date line', async () => {
+    const { groundPoint, groundTrack } = await import('../src/astronomy/passes');
+    const iss = { OBJECT_NAME: 'ISS (ZARYA)', OBJECT_ID: '1998-067A', EPOCH: '2026-12-18T05:21:43.628832', MEAN_MOTION: 15.4991342, ECCENTRICITY: 0.00069578, INCLINATION: 51.6314, RA_OF_ASC_NODE: 109.237, ARG_OF_PERICENTER: 140.9633, MEAN_ANOMALY: 219.1859, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: 25544, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 60028, BSTAR: 0.000072265182, MEAN_MOTION_DOT: 0.00003658, MEAN_MOTION_DDOT: 0 };
+    for (let m = 0; m < 180; m += 7) {
+      const g = groundPoint(iss, new Date(Date.parse('2026-12-18T06:00:00Z') + m * 60_000))!;
+      expect(Math.abs(g.lat)).toBeLessThan(51.8);
+      expect(g.altKm).toBeGreaterThan(380);
+      expect(g.altKm).toBeLessThan(440);
+      expect(g.speedKms).toBeGreaterThan(7.5);
+      expect(g.speedKms).toBeLessThan(7.8);
+    }
+    const track = groundTrack(iss, new Date('2026-12-18T06:00:00Z'), 45, 90);
+    for (const line of track) for (let i = 1; i < line.length; i += 1) expect(Math.abs(line[i]![0] - line[i - 1]![0])).toBeLessThan(30);
+    expect(track.flat().length).toBeGreaterThan(200);
+  });
+});

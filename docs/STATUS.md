@@ -1,6 +1,6 @@
 # Status (living document)
 
-Last updated: 2026-12-16. Project name is a working title: **Earth & Space Intelligence**. No domain has been bought or registered.
+Last updated: 2026-12-19. Project name is a working title: **Earth & Space Intelligence**. No domain has been bought or registered.
 
 ## What exists
 
@@ -390,3 +390,25 @@ Checked every page on the live site in a real browser (Chrome): content, failed 
 - /cities and 334 /cities/<slug> pages (GeoNames, CC BY 4.0, tools/build-cities.cjs): today's sunrise, sunset and Moon, day length through the year, solstice days, next eclipses visible there, links into every tool set to the city (now with its time zone via ?tz=).
 - Every new copy job has a freshness rule for the watchdog.
 Checks: core 226 tests, web 44, e2e 41/41, axe 0 violations dark and light.
+
+## Round 36 (2026-12-19): eleven additions
+
+| Addition | Where | Data |
+| --- | --- | --- |
+| Weather forecast: now, 48 hours, 7 days | `/weather` | NWS (US only; elsewhere the page says so) |
+| UV index by hour, adjusted for cloud | `/uv-index` | Sun position plus NWS sky cover |
+| Stargazing score for 7 nights | `/stargazing` | NWS sky cover, Moon, darkness. Score = clear share × (1 − 0.7 × moonlight) |
+| Live ISS map with ground track | `/satellites` | CelesTrak orbits (SGP4 in the browser) |
+| Star chart, any time, phone pointing | `/sky-chart` | d3-celestial star and line data (BSD-3), Astronomy Engine planets |
+| Install as an app | Footer button | Web app manifest and icons; service worker is push-only, no offline caching |
+| Embeddable widgets | `/widgets`, `/embed/aurora`, `/embed/moon`, `/embed/earthquakes` | Same live data; embeds are noindex |
+| Hurricane history for any place | `/hurricane-history` | HURDAT2 (3,250 storms, 87,584 points) loaded into `hurricane_storms`/`hurricane_points`; `hurricanes_near()` RPC; monthly job `cache-nhc-hurdat2` |
+| Spacecraft distances, ticking live | `/spacecraft` | JPL Horizons for 16 craft, daily job `cache-jpl-spacecraft`, interpolated in the browser |
+| Quizzes and explainers | `/learn` | Five hand-written quizzes (29 questions); a test checks answers and links |
+| Spanish pages | `/es`, `/es/terremotos`, `/es/luna`, `/es/eclipses`, `/es/huracanes` | `lang="es"`, hreflang pairs with the English pages. Menus and other pages stay English (stated on each page) |
+
+Bug found and fixed while testing: NWS hourly forecast periods have an empty `name`, and the parser dropped them, so "now" and the hourly chart would never have shown. Test added.
+
+Checks: core 239 and web 54 unit tests; build; 51 click-through steps; axe 0 violations in dark and light at 1280 and 390 px, including every new page and embed; screenshots reviewed.
+
+Not verified: phone pointing on the star chart on real devices (needs a phone with a compass); installing the app on iOS and Android; widgets embedded on a third-party site.

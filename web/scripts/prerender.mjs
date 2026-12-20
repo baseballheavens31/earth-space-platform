@@ -56,10 +56,16 @@ const PARENT = {
   '/seasons': '/sky',
   '/full-moons': '/sky',
   '/learn/magnitude': '/earthquakes',
+  '/hurricane-history': '/hurricanes',
+  '/spacecraft': '/planets',
+  '/es/terremotos': '/es',
+  '/es/luna': '/es',
+  '/es/eclipses': '/es',
+  '/es/huracanes': '/es',
 };
 const parentOf = (path) => PARENT[path] ?? (path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
+const SHORT = { '/es': 'Inicio', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 const jsonLd = (r) => {
   if (!site) return '';
@@ -76,8 +82,9 @@ const jsonLd = (r) => {
       : {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
+          inLanguage: r.lang ?? 'en',
           itemListElement: [
-            { name: 'Home', path: '/' },
+            ...(r.path.startsWith('/es') ? [] : [{ name: 'Home', path: '/' }]),
             // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
             ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
               .filter((p) => p && titleOf(p))
@@ -86,6 +93,21 @@ const jsonLd = (r) => {
           ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
         };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+
+// English and Spanish twins point at each other (hreflang), with English as the default.
+const ES_PAIRS = { '/es': '/', '/es/terremotos': '/earthquakes', '/es/luna': '/full-moons', '/es/eclipses': '/eclipses', '/es/huracanes': '/hurricanes' };
+const EN_TO_ES = Object.fromEntries(Object.entries(ES_PAIRS).map(([es, en]) => [en, es]));
+const hreflang = (path) => {
+  const en = ES_PAIRS[path] ?? (EN_TO_ES[path] ? path : null);
+  const es = EN_TO_ES[path] ?? (ES_PAIRS[path] ? path : null);
+  if (!site || !en || !es) return [];
+  const u = (p) => `${site}${p}`;
+  return [
+    `<link rel="alternate" hreflang="en" href="${u(en)}" />`,
+    `<link rel="alternate" hreflang="es" href="${u(es)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${u(en)}" />`,
+  ];
 };
 
 for (const r of STATIC_ROUTES) {
@@ -101,6 +123,8 @@ for (const r of STATIC_ROUTES) {
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
     site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
+    ...hreflang(r.path),
+    r.lang ? `<meta property="og:locale" content="es_ES" />` : '',
     ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
     jsonLd(r),
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
@@ -108,7 +132,7 @@ for (const r of STATIC_ROUTES) {
   ]
     .filter(Boolean)
     .join('\n    ');
-  let html = template
+  let html = (r.lang ? template.replace('<html lang="en">', `<html lang="${r.lang}">`) : template)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
     .replace('</head>', `    ${head}\n  </head>`)

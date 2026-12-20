@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { InstallButton } from './InstallButton';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { Menu, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
@@ -266,7 +267,14 @@ export function Layout() {
               <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
                 GeoNames
               </a>{' '}
-              (CC BY 4.0). <Link to="/cities">Sun and Moon by city</Link>.
+              (CC BY 4.0). <Link to="/cities">Sun and Moon by city</Link> · <Link to="/widgets">Widgets for your site</Link> ·{' '}
+              <Link to="/es" hrefLang="es" lang="es">
+                En español
+              </Link>
+              .
+            </p>
+            <p className="mt-3">
+              <InstallButton />
             </p>
           </div>
         </div>

@@ -1,0 +1,37 @@
+import { Link } from 'react-router-dom';
+import { PageHeader } from '../../components/PageHeader';
+import { usePageTitle } from '../../hooks/usePageTitle';
+import { useSpanish } from '../../lib/es';
+import { EsNote } from './EsShared';
+
+const PAGES = [
+  { to: '/es/terremotos', title: 'Terremotos hoy', text: 'Los sismos de magnitud 4,5 o más en el mundo en las últimas 24 horas y la última semana, en directo.' },
+  { to: '/es/luna', title: 'Fase lunar y luna llena', text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.' },
+  { to: '/es/eclipses', title: 'Próximos eclipses', text: 'Todos los eclipses de Sol y de Luna de los próximos años y dónde se verán.' },
+  { to: '/es/huracanes', title: 'Huracanes activos', text: 'Las tormentas tropicales y huracanes que sigue ahora el Centro Nacional de Huracanes de EE. UU.' },
+];
+
+export default function EsHomePage() {
+  useSpanish();
+  usePageTitle('La Tierra y el espacio, en directo');
+  return (
+    <div lang="es">
+      <PageHeader
+        crumbs={[{ label: 'Inicio', to: '/es' }]}
+        title="La Tierra y el espacio, en directo"
+        lede="Terremotos, la Luna, eclipses y huracanes con datos oficiales y actualizados, explicados en español."
+      />
+      <ul className="grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
+        {PAGES.map((p) => (
+          <li key={p.to} className="border-t border-border pt-3">
+            <Link to={p.to} className="font-display text-2xl underline-offset-4 hover:underline">
+              {p.title}
+            </Link>
+            <p className="mt-1 text-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <EsNote path="/es" />
+    </div>
+  );
+}

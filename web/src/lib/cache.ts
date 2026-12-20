@@ -104,3 +104,21 @@ export async function fetchCachedMany(datasetIds: string[], signal?: AbortSignal
     out.set(r.dataset_id, { datasetId: r.dataset_id, sourceUrl: r.source_url, fetchedAt: r.fetched_at, body: r.body });
   return out;
 }
+
+/** Call one of our read-only database functions (public RPCs granted to anon). */
+export async function callRpc<T>(name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      signal,
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(args),
+    });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Our data service responded with an error (HTTP ${res.status}).`, res.status);
+  return res.json() as Promise<T>;
+}
