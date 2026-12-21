@@ -445,3 +445,15 @@ Checks: core 247 and web 57 unit tests, 59 click-through steps, axe 0 violations
 | "Feels like" on the weather page | `/weather` | NWS grid `apparentTemperature` |
 
 An early draft of the wildfire job reused the existing job's name and briefly pointed it at a duplicate dataset; it was repointed the same evening and the duplicate removed (migration 20261220000300). Also new: `tools/linkcheck.py` (420 prerendered pages, no broken internal links). Checks: core 255 and web 62 unit tests, 66 click-through steps, axe 0 violations on all new pages in both themes.
+
+## Round 40 (2026-12-20): 30-tool list, batch 1 of 5
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Weather radar loop, last hour | `/radar` | NOAA nowCOAST WMS `conus_bref_qcd` (MRMS), frames from GetCapabilities, browser direct (CORS *) |
+| People in space now | `/people-in-space` | Launch Library 2 astronauts in_space, hourly (`ll2-in-space`); non-humans (Starman, Laika) filtered out; no photos or bios |
+| Elevation | `/elevation` | USGS EPQS, browser direct (US only) |
+| Sea level rise map, 1–10 ft | `/sea-level-rise-map` | NOAA OCM `dc_slr/slr_Nft` tile caches |
+| Frost dates | `/frost-dates` | `normals_stations_near` RPC (15,287 stations loaded) then NCEI data service, browser direct |
+| Plant hardiness zone | `/hardiness-zone` | 2023 USDA PHZM by ZIP (40,502) + Census ZCTA centres (33,791); `hardiness_at`, `hardiness_for_zip` |
+Yearly reload job `load-reference-yearly` (2 Feb). Checks: web 67 unit tests, 72 click-through steps, 426 pages no broken links, axe 0 in both themes.

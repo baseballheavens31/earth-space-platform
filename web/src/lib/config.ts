@@ -91,3 +91,9 @@ export const SWPC_REFRESH_MS = 300_000;
 
 /** USGS Water Data OGC API (live river gauges); the mock server stands in for it in tests. */
 export const USGS_WATER_BASE: string = import.meta.env.VITE_USGS_WATER_BASE ?? 'https://api.waterdata.usgs.gov/ogcapi/v1';
+
+/** Batch 1 services; the mock server stands in for them in tests. */
+export const RADAR_BASE: string = import.meta.env.VITE_RADAR_BASE ?? 'https://opengeo.ncep.noaa.gov/geoserver';
+export const SLR_BASE: string = import.meta.env.VITE_SLR_BASE ?? 'https://coast.noaa.gov/arcgis/rest/services/dc_slr';
+export const EPQS_BASE: string = import.meta.env.VITE_EPQS_BASE ?? 'https://epqs.nationalmap.gov/v1';
+export const NCEI_BASE: string = import.meta.env.VITE_NCEI_BASE ?? 'https://www.ncei.noaa.gov/access/services/data/v1';

@@ -328,6 +328,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "How big the Antarctic ozone hole has been each year since 1979 from NASA satellites, the record years, and why the ozone layer is slowly recovering.",
   },
   {
+    path: '/radar',
+    title: "Weather radar near me: live US rain and storm radar",
+    description: "Live rain, snow and storm radar for the US over the last hour, from the National Weather Service radar mosaic, with a loop you can pause and step through.",
+  },
+  {
+    path: '/people-in-space',
+    title: "How many people are in space right now?",
+    description: "Everyone in orbit right now: who they are, their space agency, when they launched and how long each has spent in space, updated hourly.",
+  },
+  {
+    path: '/elevation',
+    title: "Elevation: how high above sea level am I?",
+    description: "Height above sea level for any spot in the US from USGS data, with what it means for air, boiling water and temperature, and how it compares.",
+  },
+  {
+    path: '/sea-level-rise-map',
+    title: "Sea level rise map: 1 to 10 feet on the US coast",
+    description: "See which US coastal land would flood at high tide with 1 to 10 feet of sea level rise, from NOAA data, with what NOAA expects by 2050 and 2100.",
+  },
+  {
+    path: '/frost-dates',
+    title: "Frost dates near me: last spring and first fall frost",
+    description: "Average last spring frost, first fall frost, safe planting date and growing season length for your place, from NOAA 1991\u20132020 climate normals.",
+  },
+  {
+    path: '/hardiness-zone',
+    title: "What is my plant hardiness zone? 2023 USDA map",
+    description: "Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, with the coldest winter night to expect and what it means for plants.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

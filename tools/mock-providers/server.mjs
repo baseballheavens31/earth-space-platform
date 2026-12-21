@@ -136,6 +136,12 @@ function floorFor(name) {
   return Number(name);
 }
 
+// A 1x1 transparent PNG for map tile stand-ins.
+const PNG_1PX = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+function sendPng(res) {
+  res.writeHead(200, { 'Content-Type': 'image/png', 'Access-Control-Allow-Origin': '*' });
+  res.end(PNG_1PX);
+}
 function send(res, status, body, type = 'application/json') {
   res.writeHead(status, {
     'content-type': type,
@@ -568,6 +574,7 @@ const CACHE = {
   'avalanche-danger': { dataset_id: 'avalanche-danger', source_url: 'mock', fetched_at: agoIso(40 * 60_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/avalanche-map-layer.json', import.meta.url), 'utf8')) },
   'noaa-sea-level-trends': { dataset_id: 'noaa-sea-level-trends', source_url: 'mock', fetched_at: agoIso(5 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/noaa-sea-level-trends.json', import.meta.url), 'utf8')) },
   'nasa-ozone-hole': { dataset_id: 'nasa-ozone-hole', source_url: 'mock', fetched_at: agoIso(2 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/nasa-ozone-hole.json', import.meta.url), 'utf8')) },
+  'll2-in-space': { dataset_id: 'll2-in-space', source_url: 'mock', fetched_at: agoIso(30 * 60_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/ll2-in-space.json', import.meta.url), 'utf8')) },
   'jpl-spacecraft': {
     dataset_id: 'jpl-spacecraft',
     source_url: 'mock',
@@ -1133,6 +1140,24 @@ const server = http.createServer((req, res) => {
         : [],
     });
   }
+  // Batch 1 stand-ins: NOAA radar (WMS), sea level rise tiles, USGS elevation, NOAA normals, and our lookups.
+  if (url.pathname.startsWith('/radar/')) {
+    if (url.searchParams.get('REQUEST') === 'GetCapabilities') {
+      const times = Array.from({ length: 31 }, (_, i) => new Date(Math.floor(NOW / 120_000) * 120_000 - (30 - i) * 120_000).toISOString());
+      res.writeHead(200, { 'Content-Type': 'text/xml', 'Access-Control-Allow-Origin': '*' });
+      return res.end(`<WMS_Capabilities><Layer><Dimension name="time" units="ISO8601">${times.join(',')}</Dimension></Layer></WMS_Capabilities>`);
+    }
+    return sendPng(res);
+  }
+  if (url.pathname.startsWith('/slr/')) return sendPng(res);
+  if (url.pathname === '/epqs/json') return send(res, 200, { location: { x: Number(url.searchParams.get('x')), y: Number(url.searchParams.get('y')) }, value: 412.6, resolution: 1 });
+  if (url.pathname === '/ncei') {
+    const ids = (url.searchParams.get('stations') ?? '').split(',').filter(Boolean);
+    return send(res, 200, ids.slice(0, 3).map((id, i) => ({ STATION: id, NAME: ['TESTVILLE AP, TS US', 'MOCK RIVER 2 SW, TS US', 'FIXTURE HILL, TS US'][i], 'ANN-TMIN-PRBLST-T32FP10': ` 04/0${5 + i}`, 'ANN-TMIN-PRBLST-T32FP50': ` 03/2${2 + i}`, 'ANN-TMIN-PRBLST-T32FP90': ' 03/08', 'ANN-TMIN-PRBFST-T32FP10': ' 10/30', 'ANN-TMIN-PRBFST-T32FP50': ` 11/1${5 - i}`, 'ANN-TMIN-PRBFST-T32FP90': ' 11/01', 'ANN-TMIN-PRBGSL-T32FP50': ` ${238 - i * 6}.0`, 'ANN-TMIN-PRBLST-T28FP50': ' 03/05', 'ANN-TMIN-PRBFST-T28FP50': ' 11/30' })));
+  }
+  if (url.pathname === '/rest/v1/rpc/normals_stations_near') return send(res, 200, [['USW90000001', 'Testville Ap', 4], ['USC90000002', 'Mock River 2 Sw', 9], ['USC90000003', 'Fixture Hill', 15]].map(([id, name, km]) => ({ id, name, state: 'TS', lat: 0, lon: 0, km })));
+  if (url.pathname === '/rest/v1/rpc/hardiness_at') return send(res, 200, [{ zip: '90001', zone: '7a', trange: '0 to 5', km: 2 }]);
+  if (url.pathname === '/rest/v1/rpc/hardiness_for_zip') return send(res, 200, [{ zip: '90002', zone: '9b', trange: '25 to 30' }]);
   if (url.pathname.startsWith('/usgswater/collections/')) {
     const bbox = (url.searchParams.get('bbox') ?? '-77.3,38.7,-76.8,39.1').split(',').map(Number);
     const cx = (bbox[0] + bbox[2]) / 2;

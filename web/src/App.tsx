@@ -46,6 +46,12 @@ const RiversPage = lazyPage(() => import('./pages/RiversPage'));
 const SeaLevelPage = lazyPage(() => import('./pages/SeaLevelPage'));
 const TectonicPlatesPage = lazyPage(() => import('./pages/TectonicPlatesPage'));
 const OzonePage = lazyPage(() => import('./pages/OzonePage'));
+const RadarPage = lazyPage(() => import('./pages/RadarPage'));
+const PeopleInSpacePage = lazyPage(() => import('./pages/PeopleInSpacePage'));
+const ElevationPage = lazyPage(() => import('./pages/ElevationPage'));
+const SeaLevelRiseMapPage = lazyPage(() => import('./pages/SeaLevelRiseMapPage'));
+const FrostDatesPage = lazyPage(() => import('./pages/FrostDatesPage'));
+const HardinessZonePage = lazyPage(() => import('./pages/HardinessZonePage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -96,6 +102,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['hardiness-zone', HardinessZonePage],
+  ['frost-dates', FrostDatesPage],
+  ['sea-level-rise-map', SeaLevelRiseMapPage],
+  ['elevation', ElevationPage],
+  ['people-in-space', PeopleInSpacePage],
+  ['radar', RadarPage],
   ['ozone-layer', OzonePage],
   ['tectonic-plates', TectonicPlatesPage],
   ['sea-level', SeaLevelPage],

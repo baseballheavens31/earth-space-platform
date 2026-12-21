@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 48 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 54 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 30 : 18), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 35 : 19), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -728,6 +728,53 @@ await step('ozone layer: yearly chart and records', async () => {
   await go('/ozone-layer');
   await waitMain(/Biggest on record/);
   expect((await page.$$('#chart-heading ~ svg rect')).length >= 40, 'bars missing');
+});
+
+await step('radar: frames load, loop pauses and steps', async () => {
+  await go('/radar?place=new-york');
+  await page.waitForSelector('input[type=range]', { timeout: 15000 });
+  await page.click('button[aria-pressed="true"]');
+  expect(/\(latest\)|AM|PM/.test(await mainText()), 'frame time label');
+});
+
+await step('people in space: count without Starman or Laika', async () => {
+  await go('/people-in-space');
+  await page.waitForSelector('#count-heading', { timeout: 15000 });
+  const t = await mainText();
+  expect(!/Starman|Laika/.test(t), 'non-humans listed');
+  expect((await page.$$('#list-heading + ul > li')).length === 10, 'should list 10 people');
+});
+
+await step('elevation: height and comparisons', async () => {
+  await go('/elevation?place=new-york');
+  await waitMain(/413 ft/);
+  expect(/For comparison/.test(await mainText()), 'comparison list');
+});
+
+await step('sea level rise map: slider changes the level', async () => {
+  await go('/sea-level-rise-map?place=new-york');
+  await page.waitForSelector('input[type=range]');
+  await page.$eval('input[type=range]', (el) => {
+    const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    s.call(el, '6');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await waitMain(/6 ft/);
+});
+
+await step('frost dates: nearest station and safe planting date', async () => {
+  await go('/frost-dates?place=new-york');
+  await waitMain(/Average last spring frost/);
+  expect(/Testville Airport, TS/.test(await mainText()), 'tidied station name');
+  expect(/Safe to plant after about April/.test(await mainText()), 'safe date');
+});
+
+await step('hardiness zone: by place and by ZIP', async () => {
+  await go('/hardiness-zone?place=new-york');
+  await waitMain(/Zone 7a/);
+  await page.type('input[inputmode=numeric]', '90002');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Look up"]')).click();
+  await waitMain(/Zone 9b/);
 });
 
 await step('theme switch toggles and persists', async () => {
