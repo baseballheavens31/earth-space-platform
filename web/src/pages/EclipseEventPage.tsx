@@ -132,7 +132,8 @@ export default function EclipseEventPage() {
       ...upcomingLunarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('lunar', e.kind, e.peak) })),
     ].sort((a, b) => a.peak.getTime() - b.peak.getTime());
     return {
-      prev: [...all].reverse().find((e) => e.peak.getTime() < p - 86_400_000),
+      // Only eclipses still to come have pages (the site is rebuilt daily), so a past one gets no link.
+      prev: [...all].reverse().find((e) => e.peak.getTime() < p - 86_400_000 && e.peak.getTime() > Date.now()),
       next: all.find((e) => e.peak.getTime() > p + 86_400_000),
     };
   }, [found]);
