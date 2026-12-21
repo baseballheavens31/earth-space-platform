@@ -431,3 +431,17 @@ Not verified: phone pointing on the star chart on real devices (needs a phone wi
 - Earthquakes page: "Is today normal?", the last 24 hours against a typical day over the past 365 days (new weekly job `cache-usgs-quake-baseline`, USGS count service; Poisson two-standard-deviation test, `@esi/core` `compareDay`, tested).
 - City pages: northern or southern lights right now for the city (OVATION nowcast, with a daytime note), and "aurora" in titles and descriptions for cities 45° or more from the equator only.
 Checks: core 247 and web 57 unit tests, 59 click-through steps, axe 0 violations on the changed pages in both themes.
+
+## Round 39 (2026-12-20): seven Earth additions
+
+| Addition | Where | Data |
+| --- | --- | --- |
+| Wildfires near me: nearest fires, totals, map, full list with containment | `/wildfires` | Existing hourly NIFC WFIGS copy (`nifc-wildfires-current`), now also county, cause and "near" text |
+| Avalanche danger by zone, your zone, centers by highest rating | `/avalanche` | avalanche.org map layer, hourly (`avalanche-danger`) |
+| River levels near me with a 7-day flow chart | `/rivers` | USGS Water Data OGC API from the browser (CORS *, no key) |
+| Sea level trend at the nearest tide gauge, map and ranking | `/sea-level` | NOAA CO-OPS sea level trends, monthly (`noaa-sea-level-trends`) |
+| Tectonic plates map, plate under you, nearest boundary and speed | `/tectonic-plates` | PB2002 (Bird 2003, ODC-BY) built by `tools/build-plates.py`; drawn across the date line by `drawableRing` |
+| Ozone hole by year | `/ozone-layer` | NASA Ozone Watch annual file, weekly (`nasa-ozone-hole`) |
+| "Feels like" on the weather page | `/weather` | NWS grid `apparentTemperature` |
+
+An early draft of the wildfire job reused the existing job's name and briefly pointed it at a duplicate dataset; it was repointed the same evening and the duplicate removed (migration 20261220000300). Also new: `tools/linkcheck.py` (420 prerendered pages, no broken internal links). Checks: core 255 and web 62 unit tests, 66 click-through steps, axe 0 violations on all new pages in both themes.

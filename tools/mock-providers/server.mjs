@@ -565,6 +565,9 @@ const CACHE = {
     fetched_at: agoIso(2 * 86_400_000),
     body: { from: '2025-12-20', to: '2026-12-20', days: 365, counts: { '4.5': 7858, '5': 2019, '6': 143, '7': 15 } },
   },
+  'avalanche-danger': { dataset_id: 'avalanche-danger', source_url: 'mock', fetched_at: agoIso(40 * 60_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/avalanche-map-layer.json', import.meta.url), 'utf8')) },
+  'noaa-sea-level-trends': { dataset_id: 'noaa-sea-level-trends', source_url: 'mock', fetched_at: agoIso(5 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/noaa-sea-level-trends.json', import.meta.url), 'utf8')) },
+  'nasa-ozone-hole': { dataset_id: 'nasa-ozone-hole', source_url: 'mock', fetched_at: agoIso(2 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/nasa-ozone-hole.json', import.meta.url), 'utf8')) },
   'jpl-spacecraft': {
     dataset_id: 'jpl-spacecraft',
     source_url: 'mock',
@@ -967,7 +970,7 @@ const server = http.createServer((req, res) => {
       validTime: `${new Date(start + i * 6 * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT6H`,
       value: [0, 0, 0, 0, 0, 40, 12, 3, 0, 0][i % 10] ?? 0,
     }));
-    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow } } });
+    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow }, apparentTemperature: { uom: 'wmoUnit:degC', values: Array.from({ length: 72 }, (_, i) => ({ validTime: `${new Date(start + i * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT1H`, value: -9 })) } } });
   }
   if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
     const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];
@@ -1129,6 +1132,25 @@ const server = http.createServer((req, res) => {
           ]
         : [],
     });
+  }
+  if (url.pathname.startsWith('/usgswater/collections/')) {
+    const bbox = (url.searchParams.get('bbox') ?? '-77.3,38.7,-76.8,39.1').split(',').map(Number);
+    const cx = (bbox[0] + bbox[2]) / 2;
+    const cy = (bbox[1] + bbox[3]) / 2;
+    const sites = [
+      ['USGS-90000001', 'TEST RIVER NEAR SAMPLETOWN, TS', 0.05, 0.03, 4560, 6.12],
+      ['USGS-90000002', 'MOCK CREEK AT FIXTURE BRIDGE, TS', -0.08, 0.06, 81.7, 2.4],
+      ['USGS-90000003', 'PLACEHOLDER RUN ABOVE DAM, TS', 0.12, -0.1, 950, 11.85],
+    ];
+    const t = new Date(NOW - 20 * 60_000).toISOString().replace('.000Z', '+00:00');
+    if (url.pathname.endsWith('/monitoring-locations/items'))
+      return send(res, 200, { type: 'FeatureCollection', features: sites.map(([id, name, dx, dy]) => ({ type: 'Feature', id, properties: { monitoring_location_name: name, state_name: 'Testland' }, geometry: { type: 'Point', coordinates: [cx + dx, cy + dy] } })) });
+    if (url.pathname.endsWith('/latest-continuous/items')) {
+      const pc = url.searchParams.get('parameter_code');
+      return send(res, 200, { type: 'FeatureCollection', features: sites.map(([id, , dx, dy, q, h]) => ({ type: 'Feature', properties: { monitoring_location_id: id, parameter_code: pc, time: t, value: String(pc === '00060' ? q : h), unit_of_measure: pc === '00060' ? 'ft^3/s' : 'ft' }, geometry: { type: 'Point', coordinates: [cx + dx, cy + dy] } })) });
+    }
+    if (url.pathname.endsWith('/continuous/items'))
+      return send(res, 200, { type: 'FeatureCollection', features: Array.from({ length: 7 * 24 }, (_, i) => ({ type: 'Feature', properties: { time: new Date(NOW - (7 * 24 - i) * 3_600_000).toISOString(), value: String(4000 + 800 * Math.sin(i / 20)) } })) });
   }
   if (url.pathname === '/rest/v1/rpc/hurricanes_near') {
     // Synthetic storms (names marked) for any place; one per category plus a post-tropical remnant.

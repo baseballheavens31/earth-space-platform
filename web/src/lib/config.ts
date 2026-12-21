@@ -88,3 +88,6 @@ export const IS_NON_PRODUCTION_SOURCE =
 
 /** SWPC Kp updates every 3 hours and solar wind every minute; poll every 5 minutes. */
 export const SWPC_REFRESH_MS = 300_000;
+
+/** USGS Water Data OGC API (live river gauges); the mock server stands in for it in tests. */
+export const USGS_WATER_BASE: string = import.meta.env.VITE_USGS_WATER_BASE ?? 'https://api.waterdata.usgs.gov/ogcapi/v1';

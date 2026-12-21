@@ -91,6 +91,8 @@ export interface NwsWeather {
   skyCover: SeriesValue[];
   /** Expected new snow, millimetres per grid period (NWS snowfallAmount). */
   snowfall: SeriesValue[];
+  /** "Feels like" temperature in °C (NWS apparentTemperature: heat index when hot, wind chill when cold). */
+  apparent: SeriesValue[];
   updated: string | null;
 }
 
@@ -123,7 +125,7 @@ export async function fetchNwsWeather(lat: number, lon: number, signal?: AbortSi
     getJson(links.grid, signal).catch(() => null),
   ]);
   const d = parseForecast(daily);
-  return { links, periods: d.periods, hourly: parseForecast(hourly).periods, skyCover: grid ? parseGridSeries(grid, 'skyCover') : [], snowfall: grid ? parseGridSeries(grid, 'snowfallAmount') : [], updated: d.updated };
+  return { links, periods: d.periods, hourly: parseForecast(hourly).periods, skyCover: grid ? parseGridSeries(grid, 'skyCover') : [], snowfall: grid ? parseGridSeries(grid, 'snowfallAmount') : [], apparent: grid ? parseGridSeries(grid, 'apparentTemperature') : [], updated: d.updated };
 }
 
 /**

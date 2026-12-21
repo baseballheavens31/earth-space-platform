@@ -78,6 +78,17 @@ export default function WeatherPage() {
     return best;
   }, [w, place.lat, place.lon, nowMs, now, tz]);
 
+  // "Feels like" from the grid's apparent temperature (°C): wind chill when cold and windy, heat index when hot and humid.
+  const feels = useMemo(() => {
+    if (!w || !current) return null;
+    const c = seriesAt(w.apparent, nowMs);
+    if (c === null) return null;
+    const f = current.temperatureUnit === 'C' ? Math.round(c) : Math.round((c * 9) / 5 + 32);
+    const diff = f - current.temperature;
+    if (Math.abs(diff) < 3) return `Feels like ${f}°, about the same as the air temperature.`;
+    return `Feels like ${f}°${current.temperatureUnit}, because of ${diff < 0 ? 'the wind (wind chill)' : 'the humidity (heat index)'}.`;
+  }, [w, current, nowMs]);
+
   // Expected new snow per local day for a week (NWS grid snowfallAmount, mm).
   const snow = useMemo(() => {
     if (!w || !w.snowfall.length) return null;
@@ -126,6 +137,7 @@ export default function WeatherPage() {
               <p className="mt-1 font-display text-4xl">
                 {current.temperature}°{current.temperatureUnit} · {current.shortForecast}
               </p>
+              {feels && <p className="mt-1 text-lg">{feels}</p>}
               <p className="mt-2">
                 Wind {current.wind}
                 {current.precipChance !== null ? `. Chance of rain or snow this hour: ${current.precipChance}%` : ''}.

@@ -40,6 +40,12 @@ const MoonCalendarPage = lazyPage(() => import('./pages/MoonCalendarPage'));
 const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
 const EarthquakeHistoryPage = lazyPage(() => import('./pages/EarthquakeHistoryPage'));
+const WildfiresPage = lazyPage(() => import('./pages/WildfiresPage'));
+const AvalanchePage = lazyPage(() => import('./pages/AvalanchePage'));
+const RiversPage = lazyPage(() => import('./pages/RiversPage'));
+const SeaLevelPage = lazyPage(() => import('./pages/SeaLevelPage'));
+const TectonicPlatesPage = lazyPage(() => import('./pages/TectonicPlatesPage'));
+const OzonePage = lazyPage(() => import('./pages/OzonePage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -90,6 +96,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['ozone-layer', OzonePage],
+  ['tectonic-plates', TectonicPlatesPage],
+  ['sea-level', SeaLevelPage],
+  ['rivers', RiversPage],
+  ['avalanche', AvalanchePage],
+  ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
   ['night-sky', NightSkyMonthPage],
   ['sunrise-sunset', SunriseSunsetPage],

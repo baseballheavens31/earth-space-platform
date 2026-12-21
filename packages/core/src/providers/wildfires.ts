@@ -15,6 +15,10 @@ export interface Wildfire {
   containment: number | null;
   discovered: string | null;
   updated: string | null;
+  county?: string | null;
+  cause?: string | null;
+  /** Short place description from the incident, e.g. "20 Miles SW from Pueblo, CO". */
+  near?: string | null;
 }
 
 const ms = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? new Date(v).toISOString() : null);
@@ -42,6 +46,10 @@ export function parseWildfires(json: unknown): Wildfire[] {
       containment: pc,
       discovered: ms(p.FireDiscoveryDateTime),
       updated: ms(p.ModifiedOnDateTime_dt),
+      // Extra details, included only when the incident reports them.
+      ...(typeof p.POOCounty === 'string' && p.POOCounty.trim() ? { county: p.POOCounty.trim() } : {}),
+      ...(typeof p.FireCause === 'string' && p.FireCause.trim() ? { cause: p.FireCause.trim() } : {}),
+      ...(typeof p.IncidentShortDescription === 'string' && p.IncidentShortDescription.trim() ? { near: p.IncidentShortDescription.trim() } : {}),
     });
   }
   return out;

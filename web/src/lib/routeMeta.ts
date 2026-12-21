@@ -298,6 +298,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Every magnitude 5, 6 or 7+ earthquake near your place since 1900 from the USGS catalogue: how often they happen, the biggest, the closest and the latest.",
   },
   {
+    path: '/wildfires',
+    title: "Wildfires near me: active US fire map and list",
+    description: "Every active US wildfire with its size, containment and start date, the fires nearest your place, and a map, from the National Interagency Fire Center.",
+  },
+  {
+    path: '/avalanche',
+    title: "Avalanche danger today: forecast map for every US zone",
+    description: "Today\u2019s avalanche danger, Low to Extreme, for every US backcountry forecast zone, on a map and by avalanche center, with what each level means.",
+  },
+  {
+    path: '/rivers',
+    title: "River levels near me: live USGS gauges",
+    description: "Live water level and flow at the river and stream gauges nearest you, updated about every 15 minutes, with how each river changed over the past week.",
+  },
+  {
+    path: '/sea-level',
+    title: "Sea level rise near me: the trend on every US coast",
+    description: "How fast the sea is rising or falling at the tide gauge nearest you, from NOAA records going back up to a century, with a map of every US gauge.",
+  },
+  {
+    path: '/tectonic-plates',
+    title: "Tectonic plates map: boundaries, types and speeds",
+    description: "Map of all 52 tectonic plates and where they meet: pulling apart, pushing together or sliding past, how fast, and the plate under your feet.",
+  },
+  {
+    path: '/ozone-layer',
+    title: "Ozone hole: size every year since 1979",
+    description: "How big the Antarctic ozone hole has been each year since 1979 from NASA satellites, the record years, and why the ozone layer is slowly recovering.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

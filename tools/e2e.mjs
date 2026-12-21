@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 42 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 48 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 24 : 18), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 30 : 18), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -643,6 +643,7 @@ await step('moon calendar: a full month grid and month navigation', async () => 
   expect(/Full Moon/.test(q) && /New Moon/.test(q), 'quarters missing');
   await page.click('xpath/.//button[contains(., "Next month")]');
   await page.waitForFunction(() => location.search.includes('month=2027-02'));
+  await page.waitForFunction(() => document.querySelectorAll('main table td svg').length === 28, { timeout: 10000 }).catch(() => {});
   expect((await page.$$eval('main table td svg', (s) => s.length)) === 28, 'February should have 28 days');
 });
 
@@ -684,6 +685,49 @@ await step('city page: aurora section for a northern city', async () => {
   await page.waitForSelector('#aurora-heading', { timeout: 15000 });
   await waitMain(/Good chance|Some chance|Possible low|Unlikely/);
   expect(/aurora/.test(await page.title()), 'Oslo title should mention aurora: ' + (await page.title()));
+});
+
+await step('weather: feels like shows wind chill', async () => {
+  await go('/weather?place=new-york');
+  await waitMain(/Feels like \d+°/);
+});
+
+await step('wildfires: nearest, totals, map and list', async () => {
+  await go('/wildfires?place=new-york');
+  await waitMain(/Active wildfires in the US/);
+  expect((await page.$$('#all-heading + ul > li')).length > 0, 'fire list empty');
+});
+
+await step('avalanche: zones, danger scale and centers', async () => {
+  await go('/avalanche?place=london');
+  await waitMain(/Avalanche centers, highest danger first/);
+  expect((await page.$$('#centers-heading + ul > li')).length > 0, 'center list empty');
+});
+
+await step('rivers: nearby gauges with flow and a week chart', async () => {
+  await go('/rivers?place=new-york');
+  await waitMain(/Test River near Sampletown/);
+  await page.waitForSelector('main figure svg path', { timeout: 15000 });
+});
+
+await step('sea level: nearest gauge trend and ranked table', async () => {
+  await go('/sea-level?place=new-york');
+  await page.waitForSelector('#here-heading', { timeout: 15000 });
+  expect(/inches per decade/.test(await mainText()), 'trend missing');
+  expect((await page.$$('#rank-heading ~ div table tbody tr')).length === 20, 'table rows');
+});
+
+await step('tectonic plates: plate under London and nearest boundary', async () => {
+  await go('/tectonic-plates?place=london');
+  await page.waitForSelector('#here-heading', { timeout: 20000 });
+  expect(/The Eurasia plate/.test(await mainText()), 'London should be on Eurasia');
+  expect((await page.$$('#fast-heading + ol > li')).length === 10, 'fastest list');
+});
+
+await step('ozone layer: yearly chart and records', async () => {
+  await go('/ozone-layer');
+  await waitMain(/Biggest on record/);
+  expect((await page.$$('#chart-heading ~ svg rect')).length >= 40, 'bars missing');
 });
 
 await step('theme switch toggles and persists', async () => {
