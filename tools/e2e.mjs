@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 54 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 60 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 35 : 19), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 41 : 19), `${label} menu links: ${n}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -775,6 +775,49 @@ await step('hardiness zone: by place and by ZIP', async () => {
   await page.type('input[inputmode=numeric]', '90002');
   await (await page.waitForSelector('xpath/.//button[normalize-space()="Look up"]')).click();
   await waitMain(/Zone 9b/);
+});
+
+await step('seismograph: nearest live station and a drawn trace', async () => {
+  await go('/seismograph?place=new-york');
+  await waitMain(/Station XX\.TST1/);
+  const d = await page.$eval('#trace-heading ~ figure path', (el) => el.getAttribute('d') ?? '');
+  expect(d.length > 2000, 'trace path drawn');
+});
+
+await step('did you feel it: answer, lists and report links', async () => {
+  await go('/did-you-feel-it?place=new-york');
+  await page.waitForSelector('#answer-heading', { timeout: 15000 });
+  expect((await page.$$('a[href*="/tellus"]')).length > 0, 'tell-us links');
+});
+
+await step('quake size comparer: pick two and compare', async () => {
+  await go('/earthquake-size-comparer?a=m5&b=m7');
+  await waitMain(/1,000 times/);
+  await page.select('select', 'm6');
+  await waitMain(/32 times/);
+});
+
+await step('ocean buoys: nearest stations and station lookup', async () => {
+  await go('/ocean-buoys?place=new-york');
+  await waitMain(/Station 44065/);
+  await page.type('#find-heading ~ form input', '46059');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Find station"]')).click();
+  await waitMain(/Waves 18\.4 ft/);
+});
+
+await step('great lakes: four lakes against normal', async () => {
+  await go('/great-lakes-water-levels');
+  await waitMain(/Lake Ontario/);
+  expect((await page.$$('main section[aria-labelledby$="-h"]')).length === 4, 'four lake cards');
+  expect(/the usual/.test(await mainText()), 'normal comparison');
+});
+
+await step('coral bleaching: counts and region filter', async () => {
+  await go('/coral-bleaching');
+  await waitMain(/3 of 6 reef regions/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="US reefs"]')).click();
+  const items = await page.$$eval('#list-heading ~ ul > li', (els) => els.map((e) => e.textContent));
+  expect(items.length === 1 && /Mock Keys/.test(items[0]), `US filter: ${items.length}`);
 });
 
 await step('theme switch toggles and persists', async () => {

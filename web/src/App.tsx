@@ -52,6 +52,12 @@ const ElevationPage = lazyPage(() => import('./pages/ElevationPage'));
 const SeaLevelRiseMapPage = lazyPage(() => import('./pages/SeaLevelRiseMapPage'));
 const FrostDatesPage = lazyPage(() => import('./pages/FrostDatesPage'));
 const HardinessZonePage = lazyPage(() => import('./pages/HardinessZonePage'));
+const SeismographPage = lazyPage(() => import('./pages/SeismographPage'));
+const DidYouFeelItPage = lazyPage(() => import('./pages/DidYouFeelItPage'));
+const QuakeSizeComparerPage = lazyPage(() => import('./pages/QuakeSizeComparerPage'));
+const OceanBuoysPage = lazyPage(() => import('./pages/OceanBuoysPage'));
+const GreatLakesLevelsPage = lazyPage(() => import('./pages/GreatLakesLevelsPage'));
+const CoralBleachingPage = lazyPage(() => import('./pages/CoralBleachingPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -102,6 +108,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['coral-bleaching', CoralBleachingPage],
+  ['great-lakes-water-levels', GreatLakesLevelsPage],
+  ['ocean-buoys', OceanBuoysPage],
+  ['earthquake-size-comparer', QuakeSizeComparerPage],
+  ['did-you-feel-it', DidYouFeelItPage],
+  ['seismograph', SeismographPage],
   ['hardiness-zone', HardinessZonePage],
   ['frost-dates', FrostDatesPage],
   ['sea-level-rise-map', SeaLevelRiseMapPage],

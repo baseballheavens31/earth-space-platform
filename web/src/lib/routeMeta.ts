@@ -358,6 +358,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, with the coldest winter night to expect and what it means for plants.",
   },
   {
+    path: '/seismograph',
+    title: "Live seismograph near me: the last hour of ground motion",
+    description: "The last hour of ground motion at the nearest live seismic station, from EarthScope, with each recent earthquake marked where its waves arrive.",
+  },
+  {
+    path: '/did-you-feel-it',
+    title: "Did you feel that earthquake? Felt reports near you",
+    description: "Earthquakes people felt near you in the last 30 days, from the USGS \"Did You Feel It?\" reports: how strong the shaking was and how to add your report.",
+  },
+  {
+    path: '/earthquake-size-comparer',
+    title: "Earthquake size comparer: how much bigger is one quake?",
+    description: "Compare any two earthquakes, from this month to the largest on record: how many times the energy, shaking and fault length, drawn to scale.",
+  },
+  {
+    path: '/ocean-buoys',
+    title: "Ocean buoys near me: waves, wind and water temperature",
+    description: "Live wave height, period, wind, water temperature and pressure from the NOAA buoys nearest you, plus the biggest waves reported anywhere now.",
+  },
+  {
+    path: '/great-lakes-water-levels',
+    title: "Great Lakes water levels now vs normal",
+    description: "This month's level on Lakes Superior, Michigan-Huron, Erie and Ontario against the 1991-2020 average, a year ago, and the highs and lows since 1991.",
+  },
+  {
+    path: '/coral-bleaching',
+    title: "Coral bleaching alerts today: reef heat stress",
+    description: "Which coral reefs are hot enough to bleach today, from NOAA Coral Reef Watch satellites: alert levels 1 to 5, water temperature and heating weeks.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

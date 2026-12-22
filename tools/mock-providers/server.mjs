@@ -16,6 +16,7 @@
  */
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
+const MSEED = readFileSync(new URL('../../packages/core/test/fixtures/mseed/steim2_be.mseed', import.meta.url));
 
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4010);
 const NOW = Date.now();
@@ -670,6 +671,22 @@ const CACHE = {
       },
     },
   },
+  'crw-virtual-stations': {
+    dataset_id: 'crw-virtual-stations',
+    source_url: 'mock',
+    fetched_at: agoIso(3 * 3_600_000),
+    body: {
+      // SYNTHETIC reef regions, one at each alert level.
+      stations: [
+        ['Testland Outer Reef', 7, 31.2, 2.4, 1.8, 22.5, 'test_outer.php', -18.2, 147.5],
+        ['Mock Keys, Florida', 4, 29.9, 1.6, 1.2, 9.1, 'mock_keys.php', 24.6, -81.5],
+        ['Fixture Atoll', 3, 30.1, 1.4, 1.1, 5.0, null, 8.0, 167.7],
+        ['Sample Bay', 2, 28.8, 1.1, 1.0, 1.2, null, 12.3, -69.1],
+        ['Placeholder Bank', 1, 28.1, 0.6, 0.5, 0, null, 20.0, 40.0],
+        ['Quiet Lagoon', 0, 26.4, -0.2, 0, 0, null, -8.5, 115.2],
+      ].map(([name, alert, sst, ssta, hs, dhw, page, lat, lon]) => ({ name, date: new Date(NOW - 86_400_000).toISOString().slice(0, 10), alert, sst, ssta, hs, dhw, page, lat, lon })),
+    },
+  },
   'ndbc-latest-obs': {
     dataset_id: 'ndbc-latest-obs',
     source_url: 'mock',
@@ -802,6 +819,7 @@ const server = http.createServer((req, res) => {
     const start = q.get('starttime') ? Date.parse(q.get('starttime') + (q.get('starttime').endsWith('Z') ? '' : 'Z')) : 0;
     const limit = Number(q.get('limit') ?? 20000);
     let list = ALL.filter((f) => f.properties.time >= start && (f.properties.mag ?? -9) >= minMag);
+    if (q.has('minfelt')) list = list.filter((f) => (f.properties.felt ?? 0) >= Number(q.get('minfelt')));
     if (Number.isFinite(lat) && Number.isFinite(lon) && q.has('latitude')) {
       list = list.filter((f) => haversine(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) <= radius);
     }
@@ -1212,6 +1230,36 @@ const server = http.createServer((req, res) => {
       );
     });
     return;
+  }
+  // Batch 2 stand-ins: EarthScope station list and miniSEED, and Great Lakes monthly means.
+  if (url.pathname === '/iris/fdsnws/station/1/query') {
+    res.writeHead(200, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' });
+    return res.end(['#Network | Station | Location | Channel | Latitude | Longitude', 'XX|TST1|00|LHZ|41.0|-74.5|100|0|0|-90|Test sensor|1|1|m/s|1|2020-01-01T00:00:00|', 'XX|TST2||LHZ|42.0|-72.0|100|0|0|-90|Test sensor|1|1|m/s|1|2020-01-01T00:00:00|'].join('\n'));
+  }
+  if (url.pathname === '/iris/fdsnws/dataselect/1/query') {
+    // SYNTHETIC: the ObsPy-written Steim-2 test file, re-stamped to start at the requested time.
+    const buf = Buffer.from(MSEED);
+    let t = Date.parse(url.searchParams.get('starttime') + 'Z');
+    for (let pos = 0; pos + 512 <= buf.length; pos += 512) {
+      const d = new Date(t);
+      const doy = Math.floor((t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000) + 1;
+      buf.writeUInt16BE(d.getUTCFullYear(), pos + 20); buf.writeUInt16BE(doy, pos + 22);
+      buf[pos + 24] = d.getUTCHours(); buf[pos + 25] = d.getUTCMinutes(); buf[pos + 26] = d.getUTCSeconds(); buf.writeUInt16BE(0, pos + 28);
+      t += buf.readUInt16BE(pos + 30) * 1000;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/vnd.fdsn.mseed', 'Access-Control-Allow-Origin': '*' });
+    return res.end(buf);
+  }
+  if (url.pathname === '/coops/datagetter' && url.searchParams.get('product') === 'monthly_mean') {
+    // SYNTHETIC monthly lake levels: a seasonal swing on a slow wave, ending last month.
+    const base = { '9099064': 601.5, '9075014': 578.5, '9063063': 571.0, '9052030': 245.0 }[url.searchParams.get('station')] ?? 580;
+    const end = new Date(NOW); const data = [];
+    for (let y = 1991; y <= end.getUTCFullYear(); y++)
+      for (let m = 1; m <= 12; m++) {
+        if (y === end.getUTCFullYear() && m >= end.getUTCMonth() + 1) break;
+        data.push({ year: String(y), month: String(m), MSL: (base + 0.6 * Math.sin(((m - 4) / 12) * 2 * Math.PI) + 1.2 * Math.sin((y - 1991) / 4)).toFixed(3) });
+      }
+    return send(res, 200, { metadata: { id: url.searchParams.get('station'), name: 'Test gauge' }, data });
   }
   if (url.pathname === '/coops/datagetter') {
     // SYNTHETIC semidiurnal tide: highs and lows every ~6h12m around the current time.

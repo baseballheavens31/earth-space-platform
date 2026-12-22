@@ -97,3 +97,6 @@ export const RADAR_BASE: string = import.meta.env.VITE_RADAR_BASE ?? 'https://op
 export const SLR_BASE: string = import.meta.env.VITE_SLR_BASE ?? 'https://coast.noaa.gov/arcgis/rest/services/dc_slr';
 export const EPQS_BASE: string = import.meta.env.VITE_EPQS_BASE ?? 'https://epqs.nationalmap.gov/v1';
 export const NCEI_BASE: string = import.meta.env.VITE_NCEI_BASE ?? 'https://www.ncei.noaa.gov/access/services/data/v1';
+
+/** EarthScope (IRIS) FDSN web services: station lists and miniSEED waveforms, CORS open. */
+export const IRIS_BASE: string = import.meta.env.VITE_IRIS_BASE ?? 'https://service.iris.edu';

@@ -457,3 +457,15 @@ An early draft of the wildfire job reused the existing job's name and briefly po
 | Frost dates | `/frost-dates` | `normals_stations_near` RPC (15,287 stations loaded) then NCEI data service, browser direct |
 | Plant hardiness zone | `/hardiness-zone` | 2023 USDA PHZM by ZIP (40,502) + Census ZCTA centres (33,791); `hardiness_at`, `hardiness_for_zip` |
 Yearly reload job `load-reference-yearly` (2 Feb). Checks: web 67 unit tests, 72 click-through steps, 426 pages no broken links, axe 0 in both themes.
+
+## Round 41 (2026-12-21): 30-tool list, batch 2
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Live seismograph | `/seismograph` | EarthScope (IRIS) FDSN station + dataselect (LHZ, last hour), browser direct, CORS *; miniSEED decoded in `@esi/core/miniseed` (Steim-1/2, ints, floats; tested against ObsPy-written files); USGS quakes marked at rough P arrival |
+| Did you feel it? | `/did-you-feel-it` | USGS FDSN event search `minfelt`, near (500 km, 30 days) and worldwide (week); links to each event's DYFI map and "Tell us" form |
+| Earthquake size comparer | `/earthquake-size-comparer` | USGS catalogue (M8.5+ since 1900, M4.5+ month); energy and amplitude ratios; Wells and Coppersmith rupture length and area |
+| Ocean buoys | `/ocean-buoys` | Existing `ndbc-latest-obs` copy; nearest 8 within 500 km, station lookup, biggest waves |
+| Great Lakes levels | `/great-lakes-water-levels` | NOAA CO-OPS monthly means since 1991 (IGLD), one gauge per lake; 1991–2020 normal per month |
+| Coral bleaching | `/coral-bleaching` | NOAA Coral Reef Watch virtual stations copied every 6 h (`crw-virtual-stations`, 428 regions); alert wording from CRW's December 2023 table |
+Checks: core 262 and web 75 unit tests, 78 click-through steps, 432 pages no broken links, axe 0 in both themes.
