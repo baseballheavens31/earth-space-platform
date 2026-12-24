@@ -608,6 +608,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Every leap second since 1972, why Earth\u2019s day is not exactly 24 hours, and the 2026 decision to stop adding leap seconds from May 2027.",
   },
   {
+    path: '/constellations',
+    title: "All 88 constellations: when and where to see each one",
+    description: "Every IAU constellation with its brightest stars, the best month to see it in the evening and how far north or south it can be seen.",
+  },
+  {
+    path: '/brightest-stars',
+    title: "The brightest stars in the night sky, ranked",
+    description: "The 25 brightest stars you can see, ranked: how bright, what colour, how far away, and which constellation to find each in.",
+  },
+  {
+    path: '/nearest-stars',
+    title: "The nearest stars to the Sun: map and list",
+    description: "The 20 closest star systems, all within 12 light years: a map of where they sit around us, how far they are and which you can see.",
+  },
+  {
+    path: '/night-sky-on-my-birthday',
+    title: "The night sky on your birthday: planets, Moon and stars",
+    description: "What was in the sky on any night from 1800 to 2100 where you choose: the Moon, the planets up and the constellations overhead, with a full star chart.",
+  },
+  {
+    path: '/past-eclipses',
+    title: "Past eclipses seen from my city since 1950",
+    description: "Every solar eclipse that reached your location and every lunar eclipse visible from it since 1950, with how much of the Sun was covered.",
+  },
+  {
+    path: '/moon-landing-sites',
+    title: "Moon landing sites map: Apollo and every lander",
+    description: "A map of where every crewed Apollo mission and the robotic landers from Luna 9 to Blue Ghost touched down on the Moon\u2019s near side.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

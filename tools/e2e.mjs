@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 104 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 110 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 66 : 38), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 66 : 44), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1106,6 +1106,50 @@ await step('leap seconds: 27 dates and the 2027 change', async () => {
   await go('/leap-seconds');
   await waitMain(/May 20, 2027/);
   expect(/List all 27 dates/.test(await mainText()), '27');
+});
+
+await step('constellations: index filter and a constellation page', async () => {
+  await go('/constellations');
+  await waitMain(/Andromeda/);
+  expect((await page.$$('main ul.grid > li')).length === 88, '88 listed');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Along the Sun’s path (zodiac)"]')).click();
+  const z = (await page.$$('main ul.grid > li')).length;
+  expect(z === 13, `zodiac ${z}`);
+  await go('/constellations/orion');
+  await waitMain(/Rigel/);
+  expect((await page.$$('main svg polyline')).length > 0, 'stick figure');
+});
+
+await step('brightest and nearest stars', async () => {
+  await go('/brightest-stars');
+  await waitMain(/Sirius/);
+  expect((await page.$$('main ol.max-w-3xl > li')).length === 25, '25 stars');
+  await go('/nearest-stars');
+  await waitMain(/Alpha Centauri/);
+  await page.select('#star-pick', '6');
+  await waitMain(/Sirius, 1985|Sirius/);
+});
+
+await step('sky on your birthday: summary and star chart link', async () => {
+  await go('/night-sky-on-my-birthday?place=new-york&d=1969-07-20&t=22:56');
+  await waitMain(/July 20, 1969 at 22:56/);
+  const href = await page.$eval('a[href^="/sky-chart?"]', (a) => a.getAttribute('href'));
+  expect(/at=1969-07-21T02%3A56/.test(href ?? ''), `chart link ${href}`);
+  await page.goto(`http://localhost:4173${href}`, { waitUntil: 'networkidle2' });
+  await waitMain(/Jul 20, 1969/);
+});
+
+await step('past eclipses: totals and list', async () => {
+  await go('/past-eclipses?place=new-york');
+  await waitMain(/solar and \d+ lunar eclipses since 1950/, 45000);
+  expect((await page.$$('main ul.max-w-3xl > li')).length > 20, 'many eclipses');
+});
+
+await step('moon landing sites: map and picker', async () => {
+  await go('/moon-landing-sites');
+  await waitMain(/Apollo 11, 1969/);
+  await page.select('#site-pick', '12');
+  await waitMain(/Chandrayaan-3, 2023/);
 });
 
 await step('theme switch toggles and persists', async () => {

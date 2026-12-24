@@ -6,10 +6,11 @@ import App, { preloadRoute } from './App';
 import { STATIC_ROUTES as BASE_ROUTES } from './lib/routeMeta';
 import { cityRoutes } from './lib/cityRoutes';
 import { eclipseRoutes } from './lib/eclipseRoutes';
+import { constellationRoutes } from './lib/constellationRoutes';
 
 export { SITE_NAME, titleForRoute } from './lib/routeMeta';
 /** Every page to prerender: the fixed pages plus one per eclipse in the next five years. */
-export const STATIC_ROUTES = [...BASE_ROUTES, ...eclipseRoutes(), ...cityRoutes()];
+export const STATIC_ROUTES = [...BASE_ROUTES, ...eclipseRoutes(), ...cityRoutes(), ...constellationRoutes()];
 
 /** Loads the page's code first, so code-split pages render in full rather than as a loading block. */
 export async function render(url: string): Promise<string> {

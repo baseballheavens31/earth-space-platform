@@ -562,3 +562,15 @@ Checks: web 123 unit tests, 114 click-through steps, 468 pages no broken links, 
 | Carbon cycle | `/carbon-cycle` | IPCC AR6 WG1 Fig. 5.12 and Global Carbon Budget, rounded |
 | Leap seconds | `/leap-seconds` | 27 IERS dates; Bulletin C 72 (no leap second end 2026); CGPM Resolution 5 (2026), continuous UTC from 20 May 2027 |
 Checks: web 129 unit tests, 121 click-through steps, 476 pages no broken links, axe 0 in both themes.
+
+## Round 49 (2026-12-24): batch 10 (sky catalogue tools)
+
+| Tool | Where | Data or method |
+| --- | --- | --- |
+| The 88 constellations | `/constellations` and 88 prerendered `/constellations/<latin-slug>` | `sky.json` (d3-celestial, BSD-3) stars to mag 5 and figures; IAU boundaries via astronomy-engine `Constellation`; Latin names per IAU; best 9 pm month and visible latitudes computed; `lib/constellationRoutes.ts` adds the routes to the prerender and sitemap |
+| Brightest stars | `/brightest-stars` | Top 25 named stars by magnitude; distances rounded from Hipparcos and Gaia |
+| Nearest stars | `/nearest-stars` | 20 nearest systems (RECONS, Gaia, WISE), map by RA and distance |
+| Sky on your birthday | `/night-sky-on-my-birthday` | Moon, planets and constellations overhead for any date 1800–2100; links to `/sky-chart?at=<ISO>` (new: the star chart accepts a fixed time) |
+| Past eclipses here | `/past-eclipses` | `localSolarEclipses` and `upcomingLunarEclipses` + `lunarEclipseView` from 1950 to now |
+| Moon landing sites | `/moon-landing-sites` | 16 near-side soft landings 1966–2025, orthographic map |
+Checks: web 133 unit tests, 126 click-through steps, 570 pages no broken links, axe 0 in both themes.

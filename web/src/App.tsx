@@ -102,6 +102,13 @@ const CloudTypesPage = lazyPage(() => import('./pages/CloudTypesPage'));
 const WaterCyclePage = lazyPage(() => import('./pages/WaterCyclePage'));
 const CarbonCyclePage = lazyPage(() => import('./pages/CarbonCyclePage'));
 const LeapSecondsPage = lazyPage(() => import('./pages/LeapSecondsPage'));
+const ConstellationPage = lazyPage(() => import('./pages/ConstellationPage'));
+const ConstellationsPage = lazyPage(() => import('./pages/ConstellationsPage'));
+const BrightestStarsPage = lazyPage(() => import('./pages/BrightestStarsPage'));
+const NearestStarsPage = lazyPage(() => import('./pages/NearestStarsPage'));
+const BirthdaySkyPage = lazyPage(() => import('./pages/BirthdaySkyPage'));
+const PastEclipsesPage = lazyPage(() => import('./pages/PastEclipsesPage'));
+const MoonLandingSitesPage = lazyPage(() => import('./pages/MoonLandingSitesPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -152,6 +159,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['moon-landing-sites', MoonLandingSitesPage],
+  ['past-eclipses', PastEclipsesPage],
+  ['night-sky-on-my-birthday', BirthdaySkyPage],
+  ['nearest-stars', NearestStarsPage],
+  ['brightest-stars', BrightestStarsPage],
+  ['constellations', ConstellationsPage],
   ['leap-seconds', LeapSecondsPage],
   ['carbon-cycle', CarbonCyclePage],
   ['water-cycle', WaterCyclePage],
@@ -233,6 +246,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['weather', WeatherPage],
   ['cities', CitiesPage],
   ['cities/:slug', CityPage],
+  ['constellations/:slug', ConstellationPage],
   ['alerts', AlertsPage],
   ['ring-of-fire', RingOfFirePage],
   ['comets', CometsPage],

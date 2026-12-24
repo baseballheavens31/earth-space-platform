@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import * as A from 'astronomy-engine';
 import { compassPoint } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -43,12 +43,20 @@ export default function SkyChartPage() {
   const [pointing, setPointing] = useState(false);
   const [picked, setPicked] = useState<Thing | null>(null);
   const [lines, setLines] = useState(true);
+  // ?at=<ISO time> opens the chart at a past or future moment (used by "the sky on your birthday"); otherwise it follows the clock.
+  const [sp] = useSearchParams();
+  const atParam = sp.get('at');
+  const fixedAt = atParam && Number.isFinite(Date.parse(atParam)) ? Date.parse(atParam) : null;
   useEffect(() => {
     setMounted(true);
+    if (fixedAt !== null) {
+      setBase(fixedAt);
+      return;
+    }
     setBase(Date.now());
     const id = window.setInterval(() => setBase(Date.now()), 60_000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [fixedAt]);
   const t = useMemo(() => new Date(base + offsetH * 3_600_000), [base, offsetH]);
 
   // Phone pointing: turn the chart so the direction the top of the phone faces is at the bottom of the chart.
@@ -113,7 +121,7 @@ export default function SkyChartPage() {
   }, [mounted, place.lat, place.lon, t, facing, lines]);
 
   const brightest = view ? [...view.planets, ...view.stars.filter((s) => s.name)].sort((a, b) => a.mag - b.mag).slice(0, 12) : [];
-  const clock = new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t);
+  const clock = new Intl.DateTimeFormat('en-US', fixedAt !== null ? { timeZone: place.tz ?? undefined, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' } : { timeZone: place.tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t);
   const cardinal = (deg: number) => project(-2, deg, R + 22, facing);
 
   function pick(e: React.MouseEvent<SVGSVGElement>) {
