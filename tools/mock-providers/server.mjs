@@ -1231,6 +1231,8 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  // Batch 5 stand-in: CelesTrak "visual" group, reusing the station elements (SYNTHETIC copy).
+  if (url.pathname === '/celestrak/NORAD/elements/gp.php') return send(res, 200, GP);
   // Batch 4 stand-ins: SWPC solar cycle files (SYNTHETIC: a smooth cycle peaking in late 2024).
   if (url.pathname === '/json/solar-cycle/observed-solar-cycle-indices.json') {
     const out = []; const end = new Date(NOW);

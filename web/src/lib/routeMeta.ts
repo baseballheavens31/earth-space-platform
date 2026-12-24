@@ -438,6 +438,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "This month\u2019s sunspot number, Solar Cycle 25\u2019s peak so far and NOAA\u2019s forecast, on a chart from 2008 to the end of the cycle.",
   },
   {
+    path: '/deep-sky-tonight',
+    title: "Deep-sky objects to see tonight: the Messier list for your sky",
+    description: "Which of the 110 Messier galaxies, star clusters and nebulae are well placed in your dark sky tonight, when and where to look, and what gear you need.",
+  },
+  {
+    path: '/bright-satellites',
+    title: "Bright satellites to see tonight, including Hubble",
+    description: "Visible passes in the next 24 hours of the brightest satellites, including the Hubble Space Telescope and old rocket stages, for where you are.",
+  },
+  {
+    path: '/astrophotography-calculator',
+    title: "500 rule and NPF rule calculator for star photos",
+    description: "The longest exposure for sharp stars without a tracker, from your sensor, lens and aperture, by the 500 rule and the more accurate NPF rule.",
+  },
+  {
+    path: '/magnetic-declination',
+    title: "Magnetic declination near me: compass vs true north",
+    description: "How far a compass points from true north where you are, from the World Magnetic Model 2025, how fast it is changing and how to correct a bearing.",
+  },
+  {
+    path: '/shadow-length',
+    title: "Shadow length calculator: how long is my shadow now?",
+    description: "The length and direction of the shadow cast by a person, pole or tree where you are, at any time today, from the Sun\u2019s exact height.",
+  },
+  {
+    path: '/sun-path',
+    title: "Sun path chart and solar panel angle for your location",
+    description: "Where the Sun rises, how high it climbs and where it sets through the year at your location, with the best tilt for solar panels.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

@@ -56,6 +56,9 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
   { group: 'Land, garden and climate', to: '/light', label: 'Light and rainbows', hint: 'Golden hour, blue hour, rainbow times' },
   { group: 'Land, garden and climate', to: '/learn', label: "Quizzes and explainers", hint: "Test yourself, with answers explained" },
+  { group: 'Land, garden and climate', to: '/magnetic-declination', label: "Magnetic declination", hint: "Compass vs true north" },
+  { group: 'Land, garden and climate', to: '/shadow-length', label: "Shadow length", hint: "Any height, any time today" },
+  { group: 'Land, garden and climate', to: '/sun-path', label: "Sun path and solar panels", hint: "The Sun\u2019s track and panel tilt" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -68,6 +71,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/meteor-showers', label: 'Meteor showers', hint: 'Next peaks and the best time to look' },
   { group: 'Tonight’s sky', to: '/comets', label: "Comets", hint: "Brightest now and where to look" },
   { group: 'Tonight’s sky', to: '/sunrise-sunset', label: "Sunrise and sunset table", hint: "Every day this month" },
+  { group: 'Tonight’s sky', to: '/deep-sky-tonight', label: "Deep-sky objects tonight", hint: "Galaxies, clusters and nebulae" },
+  { group: 'Tonight’s sky', to: '/astrophotography-calculator', label: "Astrophotography calculator", hint: "500 and NPF exposure rules" },
   { group: 'Sun and space weather', to: '/space-weather', label: 'Aurora and space weather', hint: 'Aurora forecast, geomagnetic storms, the Sun' },
   { group: 'Sun and space weather', to: '/sun-today', label: "The Sun today", hint: "Live in six colours of ultraviolet" },
   { group: 'Sun and space weather', to: '/solar-cycle', label: "Solar cycle", hint: "Sunspots now and the forecast" },
@@ -84,6 +89,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Spaceflight', to: '/starlink', label: 'Starlink', hint: 'Satellite trains over you, next launch' },
   { group: 'Spaceflight', to: '/spacecraft', label: "Spacecraft distances", hint: "Voyager, Webb and more, live" },
   { group: 'Spaceflight', to: '/people-in-space', label: "People in space", hint: "Who is in orbit now" },
+  { group: 'Spaceflight', to: '/bright-satellites', label: "Bright satellites tonight", hint: "Hubble and the brightest 100" },
 ];
 
 /**

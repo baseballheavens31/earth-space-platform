@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 70 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 76 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 45 : 25), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 48 : 28), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -893,6 +893,50 @@ await step('solar cycle: summary and chart', async () => {
   await go('/solar-cycle');
   await waitMain(/highest smoothed sunspot number so far/);
   expect((await page.$$('main figure svg path')).length >= 3, 'chart lines');
+});
+
+await step('deep-sky tonight: list, darkness times and gear filter', async () => {
+  await go('/deep-sky-tonight?place=new-york');
+  await waitMain(/of 110 are well placed tonight/);
+  const all = (await page.$$('main tbody tr')).length;
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Binoculars"]')).click();
+  const bino = (await page.$$('main tbody tr')).length;
+  expect(all > 10 && bino > 0 && bino < all, `rows all ${all}, binoculars ${bino}`);
+});
+
+await step('bright satellites: Hubble summary and pass list', async () => {
+  await go('/bright-satellites?place=new-york');
+  await page.waitForSelector('#hst-heading', { timeout: 20000 });
+  expect(/Every visible pass/.test(await mainText()), 'pass list');
+});
+
+await step('astrophotography: NPF shorter than 500 rule on a 45 MP camera', async () => {
+  await go('/astrophotography-calculator?s=ff&f=20&n=1.8&mp=45');
+  await waitMain(/NPF rule/);
+  const nums = await page.$$eval('main .text-5xl', (els) => els.map((e) => parseFloat(e.textContent ?? '')));
+  expect(nums.length === 2 && nums[0] < nums[1], `npf ${nums[0]} vs 500 ${nums[1]}`);
+});
+
+await step('magnetic declination: New York about 12° W', async () => {
+  await go('/magnetic-declination?place=new-york');
+  await waitMain(/Declination in New York: 1[23]\.\d° W/);
+});
+
+await step('shadow length: changes with the height entered', async () => {
+  await go('/shadow-length?place=new-york');
+  await page.waitForSelector('#sum-heading');
+  await page.$eval('main input[type=range]', (el) => {
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    set.call(el, '720');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await waitMain(/A 6-foot object casts a/);
+});
+
+await step('sun path: chart lines and panel tilt', async () => {
+  await go('/sun-path?place=new-york');
+  await waitMain(/Fixed all year: about 41°/);
+  expect((await page.$$('main figure polyline')).length === 4, 'four sun tracks');
 });
 
 await step('theme switch toggles and persists', async () => {

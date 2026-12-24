@@ -105,3 +105,6 @@ export const IRIS_BASE: string = import.meta.env.VITE_IRIS_BASE ?? 'https://serv
 export const ACIS_BASE: string = import.meta.env.VITE_ACIS_BASE ?? 'https://data.rcc-acis.org';
 /** NOAA map services (ArcGIS): NWS HeatRisk and CPC drought outlooks, CORS open. */
 export const NOAA_MAPS_BASE: string = import.meta.env.VITE_NOAA_MAPS_BASE ?? 'https://mapservices.weather.noaa.gov';
+
+/** CelesTrak general perturbations (orbits) service, CORS open. */
+export const CELESTRAK_BASE: string = import.meta.env.VITE_CELESTRAK_BASE ?? 'https://celestrak.org';

@@ -495,3 +495,16 @@ Checks: web 83 unit tests, 82 click-through steps, 436 pages no broken links, ax
 | Solar cycle | `/solar-cycle` | SWPC observed indices and prediction, browser direct; cycle 25 from Dec 2019 |
 Space menu now in four groups: Tonight's sky; Sun and space weather; Solar system and beyond; Spaceflight.
 Checks: web 90 unit tests, 88 click-through steps, 442 pages no broken links, axe 0 in both themes.
+
+## Round 44 (2026-12-23): batch 5
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Deep-sky objects tonight | `/deep-sky-tonight` | 110 Messier objects from OpenNGC (CC BY-SA 4.0; `tools/build-messier.py`, M102 = NGC 5866, marked disputed); best altitude during astronomical darkness |
+| Bright satellites tonight | `/bright-satellites` | CelesTrak `GROUP=visual`, browser direct, SGP4 passes 24 h, min 25°; Hubble summary |
+| Astrophotography calculator | `/astrophotography-calculator` | 500 rule and simplified NPF (Michaud) with declination factor |
+| Magnetic declination | `/magnetic-declination` | `geomagnetism` 0.2.0 (Apache-2.0) with WMM-2025 coefficients; CJS import guarded for the Node prerender |
+| Shadow length | `/shadow-length` | astronomy-engine Sun altitude, any time today |
+| Sun path and solar panels | `/sun-path` | Sun tracks at solstices, equinox and today; tilt rules of thumb; noon altitude by month |
+Search test: "compass" now finds `/magnetic-declination`; "magnetic poles" finds `/magnetic-field`.
+Checks: web 98 unit tests, 94 click-through steps, 448 pages no broken links, axe 0 in both themes.

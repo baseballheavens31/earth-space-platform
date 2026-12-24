@@ -68,6 +68,12 @@ const LightTravelTimePage = lazyPage(() => import('./pages/LightTravelTimePage')
 const CosmicTimelinePage = lazyPage(() => import('./pages/CosmicTimelinePage'));
 const SunTodayPage = lazyPage(() => import('./pages/SunTodayPage'));
 const SolarCyclePage = lazyPage(() => import('./pages/SolarCyclePage'));
+const DeepSkyTonightPage = lazyPage(() => import('./pages/DeepSkyTonightPage'));
+const BrightSatellitesPage = lazyPage(() => import('./pages/BrightSatellitesPage'));
+const AstrophotographyPage = lazyPage(() => import('./pages/AstrophotographyPage'));
+const MagneticDeclinationPage = lazyPage(() => import('./pages/MagneticDeclinationPage'));
+const ShadowLengthPage = lazyPage(() => import('./pages/ShadowLengthPage'));
+const SunPathPage = lazyPage(() => import('./pages/SunPathPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -118,6 +124,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['sun-path', SunPathPage],
+  ['shadow-length', ShadowLengthPage],
+  ['magnetic-declination', MagneticDeclinationPage],
+  ['astrophotography-calculator', AstrophotographyPage],
+  ['bright-satellites', BrightSatellitesPage],
+  ['deep-sky-tonight', DeepSkyTonightPage],
   ['solar-cycle', SolarCyclePage],
   ['sun-today', SunTodayPage],
   ['cosmic-timeline', CosmicTimelinePage],
