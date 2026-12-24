@@ -100,3 +100,8 @@ export const NCEI_BASE: string = import.meta.env.VITE_NCEI_BASE ?? 'https://www.
 
 /** EarthScope (IRIS) FDSN web services: station lists and miniSEED waveforms, CORS open. */
 export const IRIS_BASE: string = import.meta.env.VITE_IRIS_BASE ?? 'https://service.iris.edu';
+
+/** NOAA Regional Climate Centers' ACIS web services: daily station data and 1991-2020 normals, CORS open. */
+export const ACIS_BASE: string = import.meta.env.VITE_ACIS_BASE ?? 'https://data.rcc-acis.org';
+/** NOAA map services (ArcGIS): NWS HeatRisk and CPC drought outlooks, CORS open. */
+export const NOAA_MAPS_BASE: string = import.meta.env.VITE_NOAA_MAPS_BASE ?? 'https://mapservices.weather.noaa.gov';

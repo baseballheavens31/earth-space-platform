@@ -469,3 +469,16 @@ Yearly reload job `load-reference-yearly` (2 Feb). Checks: web 67 unit tests, 72
 | Great Lakes levels | `/great-lakes-water-levels` | NOAA CO-OPS monthly means since 1991 (IGLD), one gauge per lake; 1991–2020 normal per month |
 | Coral bleaching | `/coral-bleaching` | NOAA Coral Reef Watch virtual stations copied every 6 h (`crw-virtual-stations`, 428 regions); alert wording from CRW's December 2023 table |
 Checks: core 262 and web 75 unit tests, 78 click-through steps, 432 pages no broken links, axe 0 in both themes.
+
+## Round 42 (2026-12-23): 30-tool list, batch 3 (first four) and Earth menu groups
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Rainfall totals | `/rainfall-totals` | NOAA RCC ACIS: MultiStnData (nearest station reporting at least 85% of the last 30 days) then StnData daily pcpn with 1991–2020 daily normals, browser direct |
+| Snowfall totals and depth | `/snowfall-totals` | Same ACIS call: daily snow, snow depth and snow normals, season from 1 July |
+| Heat risk | `/heat-risk` | NWS HeatRisk (experimental) ImageServer identify at the point, 7 days; pixel values paired with catalog items' valid dates |
+| Drought outlook | `/drought-outlook` | CPC monthly and seasonal drought outlook, MapServer identify at the point |
+Open-Meteo stays out of new tools: its free API excludes commercial use (providers row says so).
+Earth menu: five groups (Earthquakes and volcanoes; Storms and hazards; Weather; Water and oceans; Land, garden and climate); groups merge by name; long menus use a three-column, hint-free, scrollable panel that slides left to stay on screen. Home topic grid uses the same groups.
+Pending owner approval: migration `20261224000100_batch3_fireballs_greenland.sql` (CNEOS fireball copy, NSIDC Greenland melt with 1981–2010 median). Pages for those two follow once applied.
+Checks: web 83 unit tests, 82 click-through steps, 436 pages no broken links, axe 0 in both themes.

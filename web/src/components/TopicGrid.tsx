@@ -90,6 +90,10 @@ const ICONS: Record<string, ReactNode> = {
   '/full-moons': <Moon />,
   '/el-nino': <Waves />,
   '/starlink': <Satellite />,
+  '/drought-outlook': <SunDim />,
+  '/heat-risk': <Thermometer />,
+  '/snowfall-totals': <Snowflake />,
+  '/rainfall-totals': <CloudRain />,
   '/coral-bleaching': <Shell />,
   '/great-lakes-water-levels': <Waves />,
   '/ocean-buoys': <Anchor />,
@@ -159,7 +163,7 @@ function Thumb({ link, day, space }: { link: MenuLink; day: string | null; space
     );
   return (
     <span
-      className={`topic-thumb flex h-full w-full items-center justify-center ${space ? 'topic-space' : link.group === 'Hazards now' ? 'topic-hazard' : 'topic-planet'}`}
+      className={`topic-thumb flex h-full w-full items-center justify-center ${space ? 'topic-space' : HAZARD_GROUPS.has(link.group ?? '') ? 'topic-hazard' : 'topic-planet'}`}
     >
       <span className="block h-12 w-12 transition duration-500 group-hover:scale-110 motion-reduce:transition-none [&>svg]:h-full [&>svg]:w-full [&>svg]:stroke-[1.6]">
         {ICONS[link.to] ?? <Sparkles />}
@@ -172,10 +176,12 @@ function Thumb({ link, day, space }: { link: MenuLink; day: string | null; space
  * Every topic on the site as a picture card: live satellite imagery where the topic is an image, otherwise its
  * icon. Built from the menu's own lists, so a new page shows up here automatically.
  */
+const HAZARD_GROUPS = new Set(['Earthquakes and volcanoes', 'Storms and hazards']);
+
 export function TopicGrid({ day }: { day: string | null }) {
+  const earthGroups = [...new Set(EARTH_LINKS.map((l) => l.group ?? 'Earth'))];
   const groups: { title: string; links: MenuLink[]; space: boolean }[] = [
-    { title: 'Hazards now', links: EARTH_LINKS.filter((l) => l.group === 'Hazards now'), space: false },
-    { title: 'The living planet', links: EARTH_LINKS.filter((l) => l.group !== 'Hazards now'), space: false },
+    ...earthGroups.map((g) => ({ title: g, links: EARTH_LINKS.filter((l) => (l.group ?? 'Earth') === g), space: false })),
     { title: 'Space', links: SPACE_LINKS, space: true },
   ];
   return (

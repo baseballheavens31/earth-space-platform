@@ -1231,6 +1231,44 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  // Batch 3 stand-ins: NOAA ACIS station data, NWS HeatRisk and CPC drought outlook (all SYNTHETIC).
+  if (url.pathname === '/acis/MultiStnData') {
+    const p = JSON.parse(url.searchParams.get('params') ?? '{}');
+    const [w, s0, e, n] = String(p.bbox).split(',').map(Number);
+    const lat = (s0 + n) / 2, lon = (w + e) / 2;
+    const days = Math.round((Date.parse(p.edate) - Date.parse(p.sdate)) / 86_400_000) + 1;
+    // Only near New York, like the real network's US-only coverage for the tests' foreign cities.
+    if (Math.abs(lat - 40.7) > 2 || Math.abs(lon + 74) > 2) return send(res, 200, { data: [] });
+    return send(res, 200, { data: [
+      { meta: { uid: 1, name: 'MOCK GAPPY STATION', ll: [lon + 0.01, lat + 0.01] }, data: Array.from({ length: days }, (_, i) => [i % 3 ? 'M' : '0.10']) },
+      { meta: { uid: 2, name: 'TESTVILLE INTL AP', ll: [lon + 0.1, lat + 0.05] }, data: Array.from({ length: days }, () => ['0.05']) },
+    ] });
+  }
+  if (url.pathname === '/acis/StnData') {
+    const p = JSON.parse(url.searchParams.get('params') ?? '{}');
+    const rows = [];
+    for (let t = Date.parse(p.sdate); t <= Date.parse(p.edate); t += 86_400_000) {
+      const d = new Date(t); const k = d.getUTCDate();
+      const today = t > NOW - 86_400_000;
+      rows.push([d.toISOString().slice(0, 10), today ? 'M' : k % 5 === 0 ? '0.50' : k % 7 === 0 ? 'T' : '0.00', '0.12', today ? 'M' : k === 10 ? '6.0' : '0.0', today ? 'M' : '3', '0.3']);
+    }
+    return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+  }
+  if (url.pathname === '/noaamaps/experimental/rest/services/NWS_HeatRisk/ImageServer/identify') {
+    const g = JSON.parse(url.searchParams.get('geometry') ?? '{}');
+    if (g.y < 24 || g.y > 50 || g.x < -125 || g.x > -66) return send(res, 200, { value: 'NoData', properties: {}, catalogItems: { features: [] } });
+    const day0 = Date.UTC(new Date(NOW).getUTCFullYear(), new Date(NOW).getUTCMonth(), new Date(NOW).getUTCDate(), 12);
+    const levels = [0, 1, 2, 0, 0, 3, 0];
+    // Real responses list catalog items out of order; so does this one.
+    const order = [3, 0, 4, 1, 5, 2, 6];
+    return send(res, 200, { value: '0', properties: { Values: order.map((i) => String(levels[i])) }, catalogItems: { features: order.map((i) => ({ attributes: { idp_validtime: day0 + i * 86_400_000 } })) } });
+  }
+  if (url.pathname === '/noaamaps/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/identify') {
+    return send(res, 200, { results: [
+      { layerId: 1, layerName: 'Monthly Drought Outlook For US and Puerto Rico', attributes: { Outlook: 'Persistence', 'Forecast Date': '11/30/2026', Target: 'Dec 2026' } },
+      { layerId: 4, layerName: 'Seasonal Drought Outlook For US and Puerto Rico', attributes: { Outlook: 'Improvement', 'Forecast Date': '12/17/2026', Target: 'March 31' } },
+    ] });
+  }
   // Batch 2 stand-ins: EarthScope station list and miniSEED, and Great Lakes monthly means.
   if (url.pathname === '/iris/fdsnws/station/1/query') {
     res.writeHead(200, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' });

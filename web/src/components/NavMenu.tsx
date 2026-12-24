@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 
@@ -6,52 +6,56 @@ export interface MenuLink {
   to: string;
   label: string;
   hint: string;
-  /** Heading the link is listed under in a menu with several groups. */
+  /** Heading the link is listed under in a menu with several groups; links with the same group are shown together. */
   group?: string;
 }
 
 export const EARTH_LINKS: MenuLink[] = [
-  { group: 'Hazards now', to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
-  { group: 'Hazards now', to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
-  { group: 'Hazards now', to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
-  { group: 'Hazards now', to: '/floods', label: 'River floods', hint: 'Gauges in flood across the US' },
-  { group: 'Hazards now', to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
-  { group: 'Hazards now', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
-  { group: 'Hazards now', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
-  { group: 'The living planet', to: '/air-quality', label: 'Air quality', hint: 'Smoke, haze and alerts' },
-  { group: 'The living planet', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
-  { group: 'The living planet', to: '/drought', label: 'Drought', hint: 'Every state this week' },
-  { group: 'The living planet', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
-  { group: 'The living planet', to: '/tides', label: "Tides", hint: "High and low tides near you" },
-  { group: 'Hazards now', to: '/ring-of-fire', label: "Ring of Fire", hint: "Pacific quakes and volcanoes" },
-  { group: 'Hazards now', to: '/alerts', label: "Alerts", hint: "Aurora, quakes and warnings, sent to you" },
-  { group: 'The living planet', to: '/weather', label: "Weather forecast", hint: "Now, hourly and 7 days (US)" },
-  { group: 'The living planet', to: '/uv-index', label: "UV index", hint: "Sun protection hour by hour" },
-  { group: 'Hazards now', to: '/hurricane-history', label: "Hurricane history", hint: "Every storm that passed near you" },
-  { group: 'The living planet', to: '/learn', label: "Quizzes and explainers", hint: "Test yourself, with answers explained" },
-  { group: 'Hazards now', to: '/earthquake-history', label: "Earthquake history", hint: "Big quakes near you since 1900" },
-  { group: 'Hazards now', to: '/wildfires', label: "Wildfires", hint: "Active fires near you" },
-  { group: 'Hazards now', to: '/avalanche', label: "Avalanche danger", hint: "Today\u2019s rating by zone" },
-  { group: 'The living planet', to: '/rivers', label: "River levels", hint: "Live gauges near you" },
-  { group: 'The living planet', to: '/sea-level', label: "Sea level rise", hint: "Trend at your coast" },
-  { group: 'The living planet', to: '/tectonic-plates', label: "Tectonic plates", hint: "The plate under your feet" },
-  { group: 'The living planet', to: '/ozone-layer', label: "Ozone layer", hint: "The ozone hole by year" },
-  { group: 'The living planet', to: '/radar', label: "Weather radar", hint: "Rain and storms, last hour" },
-  { group: 'The living planet', to: '/elevation', label: "Elevation", hint: "How high you are" },
-  { group: 'The living planet', to: '/sea-level-rise-map', label: "Sea level rise map", hint: "1 to 10 feet of rise" },
-  { group: 'The living planet', to: '/frost-dates', label: "Frost dates", hint: "Last and first frost" },
-  { group: 'The living planet', to: '/hardiness-zone', label: "Hardiness zone", hint: "USDA zone by ZIP" },
-  { group: 'Hazards now', to: '/seismograph', label: "Live seismograph", hint: "The last hour at the nearest station" },
-  { group: 'Hazards now', to: '/did-you-feel-it', label: "Did you feel it?", hint: "Earthquakes felt near you" },
-  { group: 'Hazards now', to: '/earthquake-size-comparer', label: "Earthquake size comparer", hint: "Energy and fault length side by side" },
-  { group: 'The living planet', to: '/ocean-buoys', label: "Ocean buoys", hint: "Waves and water temperature offshore" },
-  { group: 'The living planet', to: '/great-lakes-water-levels', label: "Great Lakes levels", hint: "Each lake against normal" },
-  { group: 'The living planet', to: '/coral-bleaching', label: "Coral bleaching", hint: "Reef heat stress today" },
-  { group: 'The living planet', to: '/el-nino', label: 'El Niño and La Niña', hint: 'How strong it is and what it means' },
-  { group: 'The living planet', to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
-  { group: 'The living planet', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
-  { group: 'The living planet', to: '/magnetic-field', label: 'Magnetic field', hint: 'Where your compass really points' },
-  { group: 'The living planet', to: '/light', label: 'Light and rainbows', hint: 'Golden hour, blue hour, rainbow times' },
+  { group: 'Earthquakes and volcanoes', to: '/earthquakes', label: 'Earthquakes', hint: 'Live worldwide, with magnitudes explained' },
+  { group: 'Earthquakes and volcanoes', to: '/seismograph', label: "Live seismograph", hint: "The last hour at the nearest station" },
+  { group: 'Earthquakes and volcanoes', to: '/did-you-feel-it', label: "Did you feel it?", hint: "Earthquakes felt near you" },
+  { group: 'Earthquakes and volcanoes', to: '/earthquake-size-comparer', label: "Earthquake size comparer", hint: "Energy and fault length side by side" },
+  { group: 'Earthquakes and volcanoes', to: '/earthquake-history', label: "Earthquake history", hint: "Big quakes near you since 1900" },
+  { group: 'Earthquakes and volcanoes', to: '/ring-of-fire', label: "Ring of Fire", hint: "Pacific quakes and volcanoes" },
+  { group: 'Earthquakes and volcanoes', to: '/tectonic-plates', label: "Tectonic plates", hint: "The plate under your feet" },
+  { group: 'Earthquakes and volcanoes', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },
+  { group: 'Earthquakes and volcanoes', to: '/tsunamis', label: 'Tsunamis', hint: 'Warnings and latest bulletins' },
+  { group: 'Storms and hazards', to: '/alerts', label: "Alerts", hint: "Aurora, quakes and warnings, sent to you" },
+  { group: 'Storms and hazards', to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
+  { group: 'Storms and hazards', to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
+  { group: 'Storms and hazards', to: '/hurricane-history', label: "Hurricane history", hint: "Every storm that passed near you" },
+  { group: 'Storms and hazards', to: '/floods', label: 'River floods', hint: 'Gauges in flood across the US' },
+  { group: 'Storms and hazards', to: '/wildfires', label: "Wildfires", hint: "Active fires near you" },
+  { group: 'Storms and hazards', to: '/avalanche', label: "Avalanche danger", hint: "Today\u2019s rating by zone" },
+  { group: 'Storms and hazards', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
+  { group: 'Weather', to: '/weather', label: "Weather forecast", hint: "Now, hourly and 7 days (US)" },
+  { group: 'Weather', to: '/radar', label: "Weather radar", hint: "Rain and storms, last hour" },
+  { group: 'Weather', to: '/rainfall-totals', label: "Rainfall totals", hint: "How much rain fell, vs normal" },
+  { group: 'Weather', to: '/snowfall-totals', label: "Snowfall totals", hint: "Snow depth and season total" },
+  { group: 'Weather', to: '/heat-risk', label: "Heat risk", hint: "Health risk from heat, 7 days" },
+  { group: 'Weather', to: '/uv-index', label: "UV index", hint: "Sun protection hour by hour" },
+  { group: 'Weather', to: '/air-quality', label: 'Air quality', hint: 'Smoke, haze and alerts' },
+  { group: 'Water and oceans', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
+  { group: 'Water and oceans', to: '/ocean-buoys', label: "Ocean buoys", hint: "Waves and water temperature offshore" },
+  { group: 'Water and oceans', to: '/tides', label: "Tides", hint: "High and low tides near you" },
+  { group: 'Water and oceans', to: '/rivers', label: "River levels", hint: "Live gauges near you" },
+  { group: 'Water and oceans', to: '/great-lakes-water-levels', label: "Great Lakes levels", hint: "Each lake against normal" },
+  { group: 'Water and oceans', to: '/sea-level', label: "Sea level rise", hint: "Trend at your coast" },
+  { group: 'Water and oceans', to: '/sea-level-rise-map', label: "Sea level rise map", hint: "1 to 10 feet of rise" },
+  { group: 'Water and oceans', to: '/coral-bleaching', label: "Coral bleaching", hint: "Reef heat stress today" },
+  { group: 'Land, garden and climate', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
+  { group: 'Land, garden and climate', to: '/el-nino', label: 'El Niño and La Niña', hint: 'How strong it is and what it means' },
+  { group: 'Land, garden and climate', to: '/drought', label: 'Drought', hint: 'Every state this week' },
+  { group: 'Land, garden and climate', to: '/drought-outlook', label: "Drought outlook", hint: "Will drought start or end?" },
+  { group: 'Land, garden and climate', to: '/ozone-layer', label: "Ozone layer", hint: "The ozone hole by year" },
+  { group: 'Land, garden and climate', to: '/frost-dates', label: "Frost dates", hint: "Last and first frost" },
+  { group: 'Land, garden and climate', to: '/hardiness-zone', label: "Hardiness zone", hint: "USDA zone by ZIP" },
+  { group: 'Land, garden and climate', to: '/elevation', label: "Elevation", hint: "How high you are" },
+  { group: 'Land, garden and climate', to: '/magnetic-field', label: 'Magnetic field', hint: 'Where your compass really points' },
+  { group: 'Land, garden and climate', to: '/wildlife', label: 'Wildlife near you', hint: 'Birds, plants and insects recorded nearby' },
+  { group: 'Land, garden and climate', to: '/earth-from-space', label: 'Earth from space', hint: 'Satellite view of your place this week' },
+  { group: 'Land, garden and climate', to: '/light', label: 'Light and rainbows', hint: 'Golden hour, blue hour, rainbow times' },
+  { group: 'Land, garden and climate', to: '/learn', label: "Quizzes and explainers", hint: "Test yourself, with answers explained" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -89,10 +93,21 @@ export function NavMenu({ label, links, linkClass }: { label: string; links: Men
   const active = links.some((l) => pathname.startsWith(l.to));
   const groups: [string | undefined, MenuLink[]][] = [];
   for (const l of links) {
-    const last = groups[groups.length - 1];
-    if (last && last[0] === l.group) last[1].push(l);
+    const g = groups.find((x) => x[0] === l.group);
+    if (g) g[1].push(l);
     else groups.push([l.group, [l]]);
   }
+  const big = links.length > 24;
+  const panel = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState(0);
+  // Keep a wide panel on screen: slide it left when it would run past the right edge.
+  useLayoutEffect(() => {
+    if (!open || !panel.current) return setShift(0);
+    const r = panel.current.getBoundingClientRect();
+    const over = r.right - shift - (window.innerWidth - 16);
+    setShift(over > 0 ? -Math.min(over, r.left - shift - 16) : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -136,10 +151,12 @@ export function NavMenu({ label, links, linkClass }: { label: string; links: Men
       {open && (
         <div
           id={id}
-          className={`absolute left-0 top-full z-50 mt-2 rounded-md border border-border bg-surface p-2 shadow-lg ${groups.length > 1 ? 'w-[min(38rem,calc(100vw-2rem))] sm:grid sm:grid-cols-2 sm:gap-x-2' : 'w-80'}`}
+          ref={panel}
+          style={shift ? { transform: `translateX(${shift}px)` } : undefined}
+          className={`absolute left-0 top-full z-50 mt-2 rounded-md border border-border bg-surface p-2 shadow-lg ${big ? 'max-h-[80vh] w-[min(64rem,calc(100vw-2rem))] gap-x-2 overflow-y-auto sm:columns-2 lg:columns-3' : groups.length > 1 ? 'w-[min(38rem,calc(100vw-2rem))] sm:grid sm:grid-cols-2 sm:gap-x-2' : 'w-80'}`}
         >
           {groups.map(([group, items]) => (
-            <div key={group ?? 'all'}>
+            <div key={group ?? 'all'} className="break-inside-avoid">
               {group && <p className="px-3 pb-1 pt-2 text-sm font-medium text-muted">{group}</p>}
               <ul aria-label={group ?? undefined}>
                 {items.map((l) => (
@@ -147,11 +164,11 @@ export function NavMenu({ label, links, linkClass }: { label: string; links: Men
                     <NavLink
                       to={l.to}
                       className={({ isActive }) =>
-                        `block rounded-md px-3 py-2 no-underline hover:bg-surface-2 ${isActive ? 'bg-surface-2' : ''}`
+                        `block rounded-md px-3 ${big ? 'py-1.5' : 'py-2'} no-underline hover:bg-surface-2 ${isActive ? 'bg-surface-2' : ''}`
                       }
                     >
                       <span className="block font-medium text-text">{l.label}</span>
-                      <span className="block text-sm text-muted">{l.hint}</span>
+                      {!big && <span className="block text-sm text-muted">{l.hint}</span>}
                     </NavLink>
                   </li>
                 ))}

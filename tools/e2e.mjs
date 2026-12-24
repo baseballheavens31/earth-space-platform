@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 60 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 64 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,11 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 41 : 19), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 45 : 19), `${label} menu links: ${n}`);
+    if (label === 'Earth') {
+      const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
+      expect(groups.length === 5 && new Set(groups).size === 5, `Earth menu groups: ${groups.join(', ')}`);
+    }
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -818,6 +822,35 @@ await step('coral bleaching: counts and region filter', async () => {
   await (await page.waitForSelector('xpath/.//button[normalize-space()="US reefs"]')).click();
   const items = await page.$$eval('#list-heading ~ ul > li', (els) => els.map((e) => e.textContent));
   expect(items.length === 1 && /Mock Keys/.test(items[0]), `US filter: ${items.length}`);
+});
+
+await step('rainfall totals: nearest reporting station and totals table', async () => {
+  await go('/rainfall-totals?place=new-york');
+  await waitMain(/Testville International Airport/);
+  const t = await mainText();
+  expect(/Last 30 days/.test(t) && /normal/.test(t), 'totals vs normal');
+  expect(!/Gappy/i.test(t), 'skips the station with gaps');
+});
+
+await step('snowfall totals: depth, season total and outside-US message', async () => {
+  await go('/snowfall-totals?place=new-york');
+  await waitMain(/3 inches of snow on the ground/);
+  expect(/has fallen this season/.test(await mainText()), 'season total');
+  await go('/snowfall-totals?place=london');
+  await waitMain(/No reporting weather station/);
+});
+
+await step('heat risk: seven days in date order with the week peak', async () => {
+  await go('/heat-risk?place=new-york');
+  await waitMain(/Highest this week: major heat risk/);
+  const items = await page.$$eval('#days-heading + ol > li', (els) => els.map((e) => e.textContent ?? ''));
+  expect(items.length === 7 && /0: Little/.test(items[0]) && /3: Major/.test(items[5]), `days: ${items.join(' | ')}`);
+});
+
+await step('drought outlook: monthly and seasonal cards', async () => {
+  await go('/drought-outlook?place=new-york');
+  await waitMain(/Drought likely to persist/);
+  expect(/Drought likely to ease/.test(await mainText()), 'seasonal card');
 });
 
 await step('theme switch toggles and persists', async () => {

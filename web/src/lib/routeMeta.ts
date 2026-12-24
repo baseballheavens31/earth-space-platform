@@ -388,6 +388,26 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Which coral reefs are hot enough to bleach today, from NOAA Coral Reef Watch satellites: alert levels 1 to 5, water temperature and heating weeks.",
   },
   {
+    path: '/rainfall-totals',
+    title: "Rainfall totals near me: this week, month and year vs normal",
+    description: "How much rain fell at the nearest NOAA weather station: the latest day, 7 days, 30 days and year to date, each against the 1991-2020 normal.",
+  },
+  {
+    path: '/snowfall-totals',
+    title: "Snowfall totals and snow depth near me this winter",
+    description: "Snow on the ground and snow fallen this season at the nearest NOAA weather station, with the last 7 and 30 days and the 1991-2020 normal.",
+  },
+  {
+    path: '/heat-risk',
+    title: "Heat risk forecast near me: NWS HeatRisk for 7 days",
+    description: "The National Weather Service HeatRisk for the next seven days where you are, from 0 to 4, with who is at risk at each level and what to do.",
+  },
+  {
+    path: '/drought-outlook',
+    title: "Drought outlook near me: next month and next 3 months",
+    description: "Whether drought is expected to develop, persist, ease or end where you are, from NOAA's Climate Prediction Center monthly and seasonal outlooks.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
