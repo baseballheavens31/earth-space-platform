@@ -408,6 +408,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Whether drought is expected to develop, persist, ease or end where you are, from NOAA's Climate Prediction Center monthly and seasonal outlooks.",
   },
   {
+    path: '/solar-system-map',
+    title: "Where are the planets right now? Live solar system map",
+    description: "A top-down map of the eight planets in their orbits today, from their real orbits, with a slider to watch them move and each planet\u2019s distance from Earth.",
+  },
+  {
+    path: '/planet-weight-age',
+    title: "Your weight and age on other planets: calculator",
+    description: "What you would weigh on the Moon, Mars, Jupiter and every planet, your age in each planet\u2019s years and the date of your next birthday there.",
+  },
+  {
+    path: '/light-travel-time',
+    title: "How long does light take from the Sun, Moon and planets?",
+    description: "How long light takes to reach Earth from the Moon, the Sun and every planet right now, and from the nearest stars, the galactic centre and Andromeda.",
+  },
+  {
+    path: '/cosmic-timeline',
+    title: "Cosmic timeline: the history of the universe in one year",
+    description: "The 13.8-billion-year history of the universe from the Big Bang to today, squeezed into one calendar year, with each milestone in years ago.",
+  },
+  {
+    path: '/sun-today',
+    title: "The Sun today: live images in six ultraviolet colours",
+    description: "The Sun right now in six wavelengths of extreme ultraviolet light from NOAA\u2019s GOES satellite, with what each shows: flares, loops, coronal holes, prominences.",
+  },
+  {
+    path: '/solar-cycle',
+    title: "Solar cycle 25 tracker: sunspot number and forecast",
+    description: "This month\u2019s sunspot number, Solar Cycle 25\u2019s peak so far and NOAA\u2019s forecast, on a chart from 2008 to the end of the cycle.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

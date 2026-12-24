@@ -482,3 +482,16 @@ Open-Meteo stays out of new tools: its free API excludes commercial use (provide
 Earth menu: five groups (Earthquakes and volcanoes; Storms and hazards; Weather; Water and oceans; Land, garden and climate); groups merge by name; long menus use a three-column, hint-free, scrollable panel that slides left to stay on screen. Home topic grid uses the same groups.
 Pending owner approval: migration `20261224000100_batch3_fireballs_greenland.sql` (CNEOS fireball copy, NSIDC Greenland melt with 1981–2010 median). Pages for those two follow once applied.
 Checks: web 83 unit tests, 82 click-through steps, 436 pages no broken links, axe 0 in both themes.
+
+## Round 43 (2026-12-23): batch 4 and Space menu groups
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Solar system map | `/solar-system-map` | astronomy-engine heliocentric ecliptic positions, slider −1 to +2 years, play |
+| Weight and age on planets | `/planet-weight-age` | NASA Planetary Fact Sheet gravity, year and day lengths; inputs stay in the address bar only |
+| Light travel time | `/light-travel-time` | astronomy-engine geocentric distances now; star and galaxy distances rounded from published measurements |
+| Cosmic timeline | `/cosmic-timeline` | 16 milestones, one-year calendar or years ago |
+| The Sun today | `/sun-today` | GOES SUVI latest images in six channels from SWPC (SDO does not answer from the server, so SUVI is used) |
+| Solar cycle | `/solar-cycle` | SWPC observed indices and prediction, browser direct; cycle 25 from Dec 2019 |
+Space menu now in four groups: Tonight's sky; Sun and space weather; Solar system and beyond; Spaceflight.
+Checks: web 90 unit tests, 88 click-through steps, 442 pages no broken links, axe 0 in both themes.

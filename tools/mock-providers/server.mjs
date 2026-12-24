@@ -1231,6 +1231,28 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  // Batch 4 stand-ins: SWPC solar cycle files (SYNTHETIC: a smooth cycle peaking in late 2024).
+  if (url.pathname === '/json/solar-cycle/observed-solar-cycle-indices.json') {
+    const out = []; const end = new Date(NOW);
+    for (let y = 2000; y <= end.getUTCFullYear(); y++)
+      for (let m = 1; m <= 12; m++) {
+        if (y === end.getUTCFullYear() && m >= end.getUTCMonth() + 1) break;
+        const t = y + (m - 0.5) / 12;
+        const ssn = Math.max(2, 150 * Math.sin(((t - 2019.9) / 11) * Math.PI) ** 2 * (t > 2019.9 && t < 2030.9 ? 1 : 0.6));
+        const smooth = (y * 12 + m) <= (end.getUTCFullYear() * 12 + end.getUTCMonth() + 1 - 7);
+        out.push({ 'time-tag': `${y}-${String(m).padStart(2, '0')}`, ssn: Math.round(ssn * 10) / 10, smoothed_ssn: smooth ? Math.round(ssn * 9) / 10 : -1, 'f10.7': -1 });
+      }
+    return send(res, 200, out);
+  }
+  if (url.pathname === '/json/solar-cycle/predicted-solar-cycle.json') {
+    const out = []; const d = new Date(NOW);
+    for (let i = 0; i < 48; i++) {
+      const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 15));
+      const v = Math.max(5, 90 - i * 1.8);
+      out.push({ 'time-tag': dt.toISOString().slice(0, 7), predicted_ssn: v, high_ssn: v + 10, low_ssn: Math.max(0, v - 10) });
+    }
+    return send(res, 200, out);
+  }
   // Batch 3 stand-ins: NOAA ACIS station data, NWS HeatRisk and CPC drought outlook (all SYNTHETIC).
   if (url.pathname === '/acis/MultiStnData') {
     const p = JSON.parse(url.searchParams.get('params') ?? '{}');

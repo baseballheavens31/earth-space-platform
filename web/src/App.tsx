@@ -62,6 +62,12 @@ const RainfallTotalsPage = lazyPage(() => import('./pages/RainfallTotalsPage'));
 const SnowfallTotalsPage = lazyPage(() => import('./pages/SnowfallTotalsPage'));
 const HeatRiskPage = lazyPage(() => import('./pages/HeatRiskPage'));
 const DroughtOutlookPage = lazyPage(() => import('./pages/DroughtOutlookPage'));
+const SolarSystemMapPage = lazyPage(() => import('./pages/SolarSystemMapPage'));
+const PlanetWeightAgePage = lazyPage(() => import('./pages/PlanetWeightAgePage'));
+const LightTravelTimePage = lazyPage(() => import('./pages/LightTravelTimePage'));
+const CosmicTimelinePage = lazyPage(() => import('./pages/CosmicTimelinePage'));
+const SunTodayPage = lazyPage(() => import('./pages/SunTodayPage'));
+const SolarCyclePage = lazyPage(() => import('./pages/SolarCyclePage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -112,6 +118,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['solar-cycle', SolarCyclePage],
+  ['sun-today', SunTodayPage],
+  ['cosmic-timeline', CosmicTimelinePage],
+  ['light-travel-time', LightTravelTimePage],
+  ['planet-weight-age', PlanetWeightAgePage],
+  ['solar-system-map', SolarSystemMapPage],
   ['drought-outlook', DroughtOutlookPage],
   ['heat-risk', HeatRiskPage],
   ['snowfall-totals', SnowfallTotalsPage],

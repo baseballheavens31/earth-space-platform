@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 64 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 70 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,11 +485,10 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 45 : 19), `${label} menu links: ${n}`);
-    if (label === 'Earth') {
-      const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
-      expect(groups.length === 5 && new Set(groups).size === 5, `Earth menu groups: ${groups.join(', ')}`);
-    }
+    expect(n === (label === 'Earth' ? 45 : 25), `${label} menu links: ${n}`);
+    const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
+    const want = label === 'Earth' ? 5 : 4;
+    expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
     await page.keyboard.press('Escape');
     expect((await btn.evaluate((b) => b.getAttribute('aria-expanded'))) === 'false', `${label} menu did not close`);
   }
@@ -851,6 +850,49 @@ await step('drought outlook: monthly and seasonal cards', async () => {
   await go('/drought-outlook?place=new-york');
   await waitMain(/Drought likely to persist/);
   expect(/Drought likely to ease/.test(await mainText()), 'seasonal card');
+});
+
+await step('solar system map: eight planets, slider and play', async () => {
+  await go('/solar-system-map');
+  await waitMain(/Today/);
+  expect((await page.$$eval('main svg text', (t) => t.map((x) => x.textContent))).filter((x) => /^(Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune)$/.test(x ?? '')).length === 8, 'eight planet labels');
+  await page.$eval('input[type=range]', (el) => {
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    set.call(el, '180');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await waitMain(/Days from today: \+180/);
+});
+
+await step('weight and age: Moon weight and planet ages from the address', async () => {
+  await go('/planet-weight-age?w=150&u=lb&b=2000-01-01');
+  await waitMain(/24 lb/);
+  expect(/Next birthday there/.test(await mainText()), 'age columns');
+});
+
+await step('light travel time: sunlight about 8 minutes', async () => {
+  await go('/light-travel-time');
+  await waitMain(/The sunlight on you left the Sun 8 minutes/);
+  expect(/Andromeda/.test(await mainText()), 'far list');
+});
+
+await step('cosmic timeline: switch between calendar and years ago', async () => {
+  await go('/cosmic-timeline');
+  await waitMain(/September 1/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="In years ago"]')).click();
+  await waitMain(/13\.8 billion years ago/);
+});
+
+await step('the Sun today: six ultraviolet images', async () => {
+  await go('/sun-today');
+  await page.waitForSelector('main img[alt*="SUVI"]');
+  expect((await page.$$('main img[alt*="SUVI"]')).length === 6, 'six images');
+});
+
+await step('solar cycle: summary and chart', async () => {
+  await go('/solar-cycle');
+  await waitMain(/highest smoothed sunspot number so far/);
+  expect((await page.$$('main figure svg path')).length >= 3, 'chart lines');
 });
 
 await step('theme switch toggles and persists', async () => {
