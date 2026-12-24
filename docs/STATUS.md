@@ -534,3 +534,17 @@ Checks: web 107 unit tests, 101 click-through steps, 455 pages no broken links, 
 | Fog and visibility | `/fog-visibility` | NWS observations and grid visibility; fog spells under 1 mile |
 Hurricane season vs average needs an RPC over `hurricane_storms` (RLS, no anon policy), so it joins the pending migration.
 Checks: web 116 unit tests, 107 click-through steps, 461 pages no broken links, axe 0 in both themes.
+
+## Round 47 (2026-12-24): batch 8 (computed in the browser)
+
+| Tool | Where | Method |
+| --- | --- | --- |
+| Planet conjunctions | `/planet-conjunctions` | Daily separations of Mercury–Saturn pairs for 730 days, minima under 3°, refined hourly; hidden if under 15° from the Sun |
+| Retrograde dates | `/retrograde` | Daily geocentric ecliptic longitude, Mercury–Neptune |
+| Milky Way calendar | `/milky-way-calendar` | Galactic centre ≥10° up in astronomical darkness, Moon down or <25% lit, 20-minute steps for 365 nights |
+| Moon distance | `/moon-distance` | GeoMoon now; SearchLunarApsis; full moons with distance (supermoon <362,000 km) |
+| Sunrise on other planets | `/sunrise-on-other-planets` | Sun size and brightness from mean distance; day lengths from the NASA fact sheet |
+| Telescope calculator | `/telescope-calculator` | Magnification, true field, exit pupil, 2×D max power, 7.7+5log D(cm), Dawes |
+| Asteroid impact | `/asteroid-impact-calculator` | ½mv²; Collins et al. 2005 crater; airburst thresholds by size and type |
+Tests check against real events: Venus–Jupiter 1–2 Mar 2023, Mars retrograde Dec 2024–Feb 2025, Meteor Crater ~1.2 km, Chelyabinsk ~0.5 Mt.
+Checks: web 123 unit tests, 114 click-through steps, 468 pages no broken links, axe 0 in both themes.

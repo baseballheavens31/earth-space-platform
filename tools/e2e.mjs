@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 89 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 96 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 60 : 29), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 60 : 36), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1017,6 +1017,49 @@ await step('fog and visibility: reading and fog spell', async () => {
   await go('/fog-visibility?place=new-york');
   await waitMain(/Mist or haze: visibility 1 mile(?!s)/);
   expect(/dense fog, down to 1\/4 mile/.test(await mainText()), 'fog spell');
+});
+
+await step('planet conjunctions: list appears after calculation', async () => {
+  await go('/planet-conjunctions');
+  await waitMain(/close pairings you can see in the next two years/, 30000);
+  expect((await page.$$('#list-heading + ol > li')).length > 0, 'pairings listed');
+});
+
+await step('retrograde: now and upcoming', async () => {
+  await go('/retrograde');
+  await waitMain(/Coming up/, 30000);
+  expect((await page.$$('#up-heading + ul > li')).length > 3, 'upcoming list');
+});
+
+await step('Milky Way calendar: months listed', async () => {
+  await go('/milky-way-calendar?place=new-york');
+  await waitMain(/Month by month/, 45000);
+  expect((await page.$$('#cal-heading + ul > li')).length >= 12, '12 months');
+});
+
+await step('moon distance: now, apsides and full moons', async () => {
+  await go('/moon-distance');
+  await waitMain(/miles \(\d{3},\d{3} km\)/);
+  expect((await page.$$('#full-heading + ul > li')).length === 13, '13 full moons');
+});
+
+await step('sunrise on other planets: eight worlds', async () => {
+  await go('/sunrise-on-other-planets');
+  await waitMain(/Mars/);
+  expect((await page.$$('main section[aria-labelledby$="-h"]')).length === 8, 'eight cards');
+});
+
+await step('telescope calculator: 26x and 2 degrees from defaults', async () => {
+  await go('/telescope-calculator');
+  await waitMain(/26×/);
+  expect(/2\.00°/.test(await mainText()), 'field of view');
+});
+
+await step('asteroid impact: airburst for 20 m, crater for 1 km', async () => {
+  await go('/asteroid-impact-calculator?d=20');
+  await waitMain(/explode high in the air/);
+  await go('/asteroid-impact-calculator?d=1000');
+  await waitMain(/blast a crater about/);
 });
 
 await step('theme switch toggles and persists', async () => {

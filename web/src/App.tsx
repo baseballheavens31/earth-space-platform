@@ -87,6 +87,13 @@ const BarometerPage = lazyPage(() => import('./pages/BarometerPage'));
 const DewPointPage = lazyPage(() => import('./pages/DewPointPage'));
 const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
+const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
+const RetrogradePage = lazyPage(() => import('./pages/RetrogradePage'));
+const MilkyWayCalendarPage = lazyPage(() => import('./pages/MilkyWayCalendarPage'));
+const MoonDistancePage = lazyPage(() => import('./pages/MoonDistancePage'));
+const SunriseOtherPlanetsPage = lazyPage(() => import('./pages/SunriseOtherPlanetsPage'));
+const TelescopeCalculatorPage = lazyPage(() => import('./pages/TelescopeCalculatorPage'));
+const AsteroidImpactPage = lazyPage(() => import('./pages/AsteroidImpactPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -137,6 +144,13 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['asteroid-impact-calculator', AsteroidImpactPage],
+  ['telescope-calculator', TelescopeCalculatorPage],
+  ['sunrise-on-other-planets', SunriseOtherPlanetsPage],
+  ['moon-distance', MoonDistancePage],
+  ['milky-way-calendar', MilkyWayCalendarPage],
+  ['retrograde', RetrogradePage],
+  ['planet-conjunctions', ConjunctionsPage],
   ['fog-visibility', FogVisibilityPage],
   ['wind-forecast', WindForecastPage],
   ['dew-point', DewPointPage],

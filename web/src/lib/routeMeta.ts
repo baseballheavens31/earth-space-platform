@@ -533,6 +533,41 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days.",
   },
   {
+    path: '/planet-conjunctions',
+    title: "Planet conjunctions calendar: when planets meet in the sky",
+    description: "When two bright planets pass close together in the sky over the next two years, how close they get and whether they can be seen.",
+  },
+  {
+    path: '/retrograde',
+    title: "Planet retrograde dates and why planets seem to go backwards",
+    description: "When each planet appears to move backwards against the stars over the next two years, and the simple geometry behind it. Astronomy, not astrology.",
+  },
+  {
+    path: '/milky-way-calendar',
+    title: "Milky Way calendar: best nights to see the galactic core",
+    description: "The nights over the next year when the Milky Way\u2019s core is up in a fully dark sky where you are, with no bright Moon in the way.",
+  },
+  {
+    path: '/moon-distance',
+    title: "How far away is the Moon right now? Distance and supermoons",
+    description: "The Moon\u2019s distance from Earth this minute, the next perigee and apogee, and which full moons in the year ahead are supermoons.",
+  },
+  {
+    path: '/sunrise-on-other-planets',
+    title: "What does sunrise look like on other planets?",
+    description: "How big and bright the Sun looks from each planet, how long a day lasts there, and the colour of the sky, from NASA data and mission images.",
+  },
+  {
+    path: '/telescope-calculator',
+    title: "Telescope calculator: magnification, field of view and limits",
+    description: "Magnification, true field of view, exit pupil, faintest stars and finest detail for your telescope and eyepiece, with what each means.",
+  },
+  {
+    path: '/asteroid-impact-calculator',
+    title: "Asteroid impact calculator: energy and crater size",
+    description: "Choose an asteroid\u2019s size, speed and type to see the energy it would release, whether it would explode in the air, and the crater it would leave.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
