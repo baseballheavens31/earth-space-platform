@@ -81,6 +81,12 @@ const WeatherRecordsTodayPage = lazyPage(() => import('./pages/WeatherRecordsTod
 const ClimateNormalsPage = lazyPage(() => import('./pages/ClimateNormalsPage'));
 const ThisYearVsNormalPage = lazyPage(() => import('./pages/ThisYearVsNormalPage'));
 const MoonOnBirthdayPage = lazyPage(() => import('./pages/MoonOnBirthdayPage'));
+const EarthquakeRiskPage = lazyPage(() => import('./pages/EarthquakeRiskPage'));
+const DisasterDeclarationsPage = lazyPage(() => import('./pages/DisasterDeclarationsPage'));
+const BarometerPage = lazyPage(() => import('./pages/BarometerPage'));
+const DewPointPage = lazyPage(() => import('./pages/DewPointPage'));
+const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
+const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -131,6 +137,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['fog-visibility', FogVisibilityPage],
+  ['wind-forecast', WindForecastPage],
+  ['dew-point', DewPointPage],
+  ['barometer', BarometerPage],
+  ['disaster-declarations', DisasterDeclarationsPage],
+  ['earthquake-risk', EarthquakeRiskPage],
   ['moon-phase-on-my-birthday', MoonOnBirthdayPage],
   ['this-year-vs-normal', ThisYearVsNormalPage],
   ['climate-normals', ClimateNormalsPage],

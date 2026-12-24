@@ -115,3 +115,8 @@ export const MACROSTRAT_BASE: string = import.meta.env.VITE_MACROSTRAT_BASE ?? '
 export const PBDB_BASE: string = import.meta.env.VITE_PBDB_BASE ?? 'https://paleobiodb.org/data1.2';
 /** USGS Network-Linked Data Index (NHDPlus river network), CORS open. */
 export const NLDI_BASE: string = import.meta.env.VITE_NLDI_BASE ?? 'https://api.water.usgs.gov/nldi';
+
+/** OpenFEMA API, CORS open. */
+export const FEMA_BASE: string = import.meta.env.VITE_FEMA_BASE ?? 'https://www.fema.gov';
+/** US Census Bureau TIGERweb map services, CORS open. */
+export const TIGERWEB_BASE: string = import.meta.env.VITE_TIGERWEB_BASE ?? 'https://tigerweb.geo.census.gov/arcgis/rest/services';

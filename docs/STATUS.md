@@ -521,3 +521,16 @@ Checks: web 98 unit tests, 94 click-through steps, 448 pages no broken links, ax
 | This year vs normal | `/this-year-vs-normal` | ACIS monthly means this year vs normals |
 | Moon on your birthday | `/moon-phase-on-my-birthday` | astronomy-engine, 1700–2200; Metonic returns |
 Checks: web 107 unit tests, 101 click-through steps, 455 pages no broken links, axe 0 in both themes.
+
+## Round 46 (2026-12-24): batch 7
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Earthquake risk | `/earthquake-risk` | USGS seismic design service (NEHRP 2020: site-modified PGA, design category) and catalogue M4.5+ within 160 km since 1900; PGA→MMI by Worden et al. 2012 |
+| Disasters in your county | `/disaster-declarations` | TIGERweb county at the point; OpenFEMA declarations for the county and statewide (code 000), one row per disaster |
+| Barometer | `/barometer` | NWS nearest station observations (sea-level pressure), 3-hour tendency, 48-hour chart |
+| Humidity and dew point | `/dew-point` | NWS observations and grid dewpoint and relative humidity; NWS outreach comfort scale |
+| Wind forecast | `/wind-forecast` | NWS grid windSpeed, windGust, windDirection hourly for 48 hours; Beaufort |
+| Fog and visibility | `/fog-visibility` | NWS observations and grid visibility; fog spells under 1 mile |
+Hurricane season vs average needs an RPC over `hurricane_storms` (RLS, no anon policy), so it joins the pending migration.
+Checks: web 116 unit tests, 107 click-through steps, 461 pages no broken links, axe 0 in both themes.

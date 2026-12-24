@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 83 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 89 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 54 : 29), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 60 : 29), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -982,6 +982,41 @@ await step('moon on your birthday: phase from the address and returns', async ()
   await go('/moon-phase-on-my-birthday?d=1969-07-20');
   await waitMain(/July 20, 1969: Waxing crescent/);
   expect(/The same Moon returns on your birthday in/.test(await mainText()), 'returns');
+});
+
+await step('earthquake risk: design category, intensity and history', async () => {
+  await go('/earthquake-risk?place=new-york');
+  await waitMain(/Seismic design category D/);
+  expect(/62% of gravity/.test(await mainText()) && /intensity/i.test(await mainText()), 'shaking');
+});
+
+await step('disaster declarations: one per disaster, statewide included', async () => {
+  await go('/disaster-declarations?place=new-york');
+  await waitMain(/4 federal declarations for Test County/);
+  expect(/Covid-19 pandemic|COVID-19 pandemic/.test(await mainText()), 'statewide');
+});
+
+await step('barometer: reading, tendency and chart', async () => {
+  await go('/barometer?place=new-york');
+  await waitMain(/30\.06 inHg, falling/);
+  expect((await page.$$('main figure polyline')).length === 1, 'chart');
+});
+
+await step('dew point: comfort now and next two days', async () => {
+  await go('/dew-point?place=new-york');
+  await waitMain(/Dew point 45°F: comfortable/);
+  expect(/Next 24 hours/.test(await mainText()), 'forecast');
+});
+
+await step('wind forecast: windiest hour and chart', async () => {
+  await go('/wind-forecast?place=new-york');
+  await waitMain(/Windiest: .*30 mph gusting 50/);
+});
+
+await step('fog and visibility: reading and fog spell', async () => {
+  await go('/fog-visibility?place=new-york');
+  await waitMain(/Mist or haze: visibility 1 mile(?!s)/);
+  expect(/dense fog, down to 1\/4 mile/.test(await mainText()), 'fog spell');
 });
 
 await step('theme switch toggles and persists', async () => {

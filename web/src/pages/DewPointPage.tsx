@@ -1,0 +1,93 @@
+import { useCallback, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/PageHeader';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { ErrorState, LoadingBlock } from '../components/States';
+import { useNow } from '../hooks/useNow';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { usePolled } from '../hooks/usePolled';
+import { cToF, dewComfort, hourly, loadNwsLocal } from '../lib/batch7';
+
+export default function DewPointPage() {
+  usePageTitle('Humidity and dew point near me: how muggy will it feel?');
+  const nowMs = useNow(15 * 60_000);
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const { place, setPlace } = usePlace();
+  const q = usePolled(useCallback((s: AbortSignal) => loadNwsLocal(place.lat, place.lon, s), [place.lat, place.lon]), 30 * 60_000, 'humidity', `${place.lat},${place.lon}`);
+  const last = q.data ? [...q.data.obs].reverse().find((o) => o.dewC !== null) : undefined;
+  const dews = q.data ? hourly(q.data.grid.dewpoint ?? [], nowMs, 48) : [];
+  const rhs = q.data ? hourly(q.data.grid.relativeHumidity ?? [], nowMs, 48) : [];
+  const days = useMemo(() => {
+    const out: { label: string; max: number; min: number }[] = [];
+    for (let d = 0; d < 2; d++) {
+      const vs = dews.slice(d * 24, d * 24 + 24).map((x) => x.v).filter((v): v is number => v !== null).map(cToF);
+      if (vs.length) out.push({ label: d === 0 ? 'Next 24 hours' : 'The 24 hours after', max: Math.max(...vs), min: Math.min(...vs) });
+    }
+    return out;
+  }, [dews]);
+  const fmt = (t: number) => new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', timeZone: place.tz ?? undefined }).format(new Date(t));
+  const dewF = last ? cToF(last.dewC!) : null;
+  const c = dewF !== null ? dewComfort(dewF) : null;
+
+  return (
+    <div>
+      <PageHeader
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Humidity and dew point' }]}
+        title="How humid is it? Dew point and comfort"
+        lede="The dew point is the best measure of how muggy it feels. Here it is now at the nearest weather station, with relative humidity and the comfort forecast for the next two days."
+      />
+      <PlacePicker place={place} setPlace={setPlace} now={now} />
+
+      {q.loading && !q.data && <LoadingBlock label="Measuring the humidity…" />}
+      {q.error && !q.data && <ErrorState title="Humidity data is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {!q.loading && !q.error && q.data === null && (
+        <p className="mt-6 max-w-prose border-l-4 border-border bg-surface px-5 py-4">These readings cover the United States. There is no National Weather Service data for {place.name}.</p>
+      )}
+
+      {q.data && dewF !== null && c && (
+        <section aria-labelledby="sum-heading" className="mt-8 border-l-4 bg-surface px-5 py-5" style={{ borderColor: c.tone }}>
+          <h2 id="sum-heading" className="text-2xl">
+            Dew point {Math.round(dewF)}°F: {c.label.toLowerCase()}
+          </h2>
+          <p className="mt-2">
+            {last!.tempC !== null ? `Temperature ${Math.round(cToF(last!.tempC))}°F. ` : ''}
+            {last!.rh !== null ? `Relative humidity ${Math.round(last!.rh)}%. ` : ''}
+            Reading at {fmt(last!.t)}{q.data.station ? `, ${q.data.station.name}` : ''}.
+          </p>
+        </section>
+      )}
+
+      {days.length > 0 && (
+        <section aria-labelledby="fc-heading" className="mt-10">
+          <h2 id="fc-heading" className="text-2xl">Coming up</h2>
+          <ul className="mt-3 max-w-2xl list-none p-0">
+            {days.map((d) => (
+              <li key={d.label} className="flex flex-wrap justify-between gap-2 border-t border-border py-3">
+                <span>{d.label}</span>
+                <span>
+                  Dew point {Math.round(d.min)}–{Math.round(d.max)}°F, <strong>{dewComfort(d.max).label.toLowerCase()}</strong> at worst
+                </span>
+              </li>
+            ))}
+          </ul>
+          {rhs.some((r) => r.v !== null) && (
+            <p className="mt-2 text-sm text-muted">Relative humidity will range from {Math.round(Math.min(...rhs.map((r) => r.v ?? 100)))}% to {Math.round(Math.max(...rhs.map((r) => r.v ?? 0)))}% over the next two days.</p>
+          )}
+        </section>
+      )}
+
+      <section className="mt-12 max-w-prose">
+        <h2 className="text-2xl">Why dew point beats relative humidity</h2>
+        <p className="mt-3">
+          Relative humidity compares the moisture in the air with the most it could hold at the current temperature, so it changes all day as the air warms and cools:
+          a cool morning can show 90% and still feel crisp. The dew point is the actual amount of moisture, so it tells you how sticky it feels. Below 55°F is
+          comfortable for most people, 60s feel sticky to muggy, and 70 or more is oppressive.
+        </p>
+        <p className="mt-3">
+          The dew point is also the temperature the air would need to cool to for dew or fog to form. See <Link to="/fog-visibility">fog and visibility</Link>, <Link to="/heat-risk">heat risk</Link> and the <Link to="/weather">forecast</Link>.
+        </p>
+        <p className="mt-3 text-sm text-muted">Data: National Weather Service station observations and forecast grid. Comfort scale as used in NWS outreach; people feel humidity differently.</p>
+      </section>
+    </div>
+  );
+}

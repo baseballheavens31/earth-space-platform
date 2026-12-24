@@ -963,6 +963,7 @@ const server = http.createServer((req, res) => {
         forecast: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast`,
         forecastHourly: `http://${req.headers.host}/nws/gridpoints/TST/1,1/forecast/hourly`,
         forecastGridData: `http://${req.headers.host}/nws/gridpoints/TST/1,1`,
+        observationStations: `http://${req.headers.host}/nws/gridpoints/TST/1,1/stations`,
         gridId: 'TST',
         timeZone: 'America/New_York',
         relativeLocation: { properties: { city: 'Testville', state: 'NY' } },
@@ -995,7 +996,18 @@ const server = http.createServer((req, res) => {
       validTime: `${new Date(start + i * 6 * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT6H`,
       value: [0, 0, 0, 0, 0, 40, 12, 3, 0, 0][i % 10] ?? 0,
     }));
-    return send(res, 200, { properties: { skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow }, apparentTemperature: { uom: 'wmoUnit:degC', values: Array.from({ length: 72 }, (_, i) => ({ validTime: `${new Date(start + i * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT1H`, value: -9 })) } } });
+    // SYNTHETIC hourly layers for the batch 7 tools: humid afternoons, a windy evening, fog before dawn on day two.
+    const hourlyLayer = (f) => ({ values: Array.from({ length: 72 }, (_, i) => ({ validTime: `${new Date(start + i * 3_600_000).toISOString().replace('.000Z', '+00:00')}/PT1H`, value: f(i) })) });
+    return send(res, 200, { properties: {
+      skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow },
+      apparentTemperature: { uom: 'wmoUnit:degC', ...hourlyLayer(() => -9) },
+      dewpoint: { uom: 'wmoUnit:degC', ...hourlyLayer((i) => 12 + 10 * Math.sin((i / 24) * 2 * Math.PI)) },
+      relativeHumidity: { uom: 'wmoUnit:percent', ...hourlyLayer((i) => 55 + 30 * Math.cos((i / 24) * 2 * Math.PI)) },
+      windSpeed: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 48 : 12 + (i % 5) * 3)) },
+      windGust: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 80 : 25)) },
+      windDirection: { uom: 'wmoUnit:degree_(angle)', ...hourlyLayer((i) => (i * 15) % 360) },
+      visibility: { uom: 'wmoUnit:m', ...hourlyLayer((i) => (i >= 28 && i <= 31 ? 300 : 16000)) },
+    } });
   }
   if (url.pathname === '/nws/gridpoints/TST/1,1/forecast') {
     const names = ['Tonight', 'Tomorrow', 'Tomorrow Night'];
@@ -1230,6 +1242,24 @@ const server = http.createServer((req, res) => {
       );
     });
     return;
+  }
+  // Batch 7 stand-ins (SYNTHETIC): NWS stations and observations, USGS design values, TIGERweb county, OpenFEMA.
+  if (url.pathname === '/nws/gridpoints/TST/1,1/stations') {
+    return send(res, 200, { features: [{ properties: { stationIdentifier: 'KTST', name: 'Testville Airport' }, geometry: { type: 'Point', coordinates: [-74.05, 40.75] } }] });
+  }
+  if (url.pathname === '/nws/stations/KTST/observations') {
+    const features = Array.from({ length: 72 }, (_, i) => {
+      const t = NOW - i * 3_600_000;
+      return { properties: { timestamp: new Date(t).toISOString(), textDescription: i === 0 ? 'Mostly Cloudy' : 'Clear', temperature: { value: 8 }, dewpoint: { value: 7 }, relativeHumidity: { value: 93 },
+        seaLevelPressure: { value: 101800 - (72 - i) * 0 + i * 40 }, barometricPressure: { value: 101500 }, windSpeed: { value: 14 }, windGust: { value: null }, windDirection: { value: 220 }, visibility: { value: 2400 } } };
+    });
+    return send(res, 200, { features });
+  }
+  if (url.pathname === '/ws/designmaps/nehrp-2020.json') return send(res, 200, { response: { data: { pgam: 0.62, sdc: 'D', ss: 1.5, s1: 0.6 } } });
+  if (url.pathname === '/tigerweb/TIGERweb/State_County/MapServer/1/query') return send(res, 200, { features: [{ attributes: { GEOID: '36061', NAME: 'Test County' } }] });
+  if (url.pathname === '/fema/api/open/v2/DisasterDeclarationsSummaries') {
+    const d = (n, type, incident, title, date, ia) => ({ disasterNumber: n, declarationType: type, incidentType: incident, declarationTitle: title, declarationDate: `${date}T00:00:00.000Z`, ihProgramDeclared: ia, iaProgramDeclared: false, paProgramDeclared: true, hmProgramDeclared: true });
+    return send(res, 200, { DisasterDeclarationsSummaries: [d(4615, 'DR', 'Hurricane', 'REMNANTS OF HURRICANE IDA', '2021-09-05', true), d(4615, 'DR', 'Hurricane', 'REMNANTS OF HURRICANE IDA', '2021-09-05', true), d(4480, 'DR', 'Biological', 'COVID-19 PANDEMIC', '2020-03-20', true), d(3434, 'EM', 'Snowstorm', 'SNOWSTORM', '2016-01-23', false), d(1391, 'DR', 'Fire', 'WORLD TRADE CENTER', '2001-09-11', true)] });
   }
   // Batch 6 stand-ins: Macrostrat, PBDB and NLDI (SYNTHETIC).
   if (url.pathname === '/macrostrat/geologic_units/map') {

@@ -503,6 +503,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "The Moon\u2019s phase on any date from 1700 to 2200, how much of it was lit, and the future birthdays when the same Moon returns.",
   },
   {
+    path: '/earthquake-risk',
+    title: "Earthquake risk where I live: hazard and history",
+    description: "How strong the ground could shake where you are, from the USGS hazard model behind US building codes, and the biggest earthquakes within 100 miles since 1900.",
+  },
+  {
+    path: '/disaster-declarations',
+    title: "Disasters declared in my county since 1953",
+    description: "Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, and the help approved.",
+  },
+  {
+    path: '/barometer',
+    title: "Barometric pressure near me: now and the last 48 hours",
+    description: "Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.",
+  },
+  {
+    path: '/dew-point',
+    title: "Humidity and dew point near me: how muggy will it feel?",
+    description: "The dew point and relative humidity now at the nearest station, what they feel like, and the comfort forecast for the next two days.",
+  },
+  {
+    path: '/wind-forecast',
+    title: "Wind forecast near me: speed, gusts and direction by hour",
+    description: "Hour-by-hour wind speed, gusts and direction for the next two days from the National Weather Service, with the windiest time and what it feels like.",
+  },
+  {
+    path: '/fog-visibility',
+    title: "Fog and visibility near me: now and the next 48 hours",
+    description: "How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
