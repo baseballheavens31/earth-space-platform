@@ -1231,6 +1231,31 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  // Batch 6 stand-ins: Macrostrat, PBDB and NLDI (SYNTHETIC).
+  if (url.pathname === '/macrostrat/geologic_units/map') {
+    return send(res, 200, { success: { v: 2, license: 'CC-BY 4.0', data: [
+      { name: 'Testland Schist', lith: 'schist, gneiss', descrip: 'Gray mica schist with garnet.', b_age: 470, t_age: 443, b_int_name: 'Ordovician', t_int_name: 'Ordovician', best_int_name: 'Ordovician', color: '#8a6fb0' },
+      { name: 'Testland Schist', lith: 'schist', descrip: '', b_age: 470, t_age: 443, color: '#8a6fb0' },
+      { name: 'Metamorphic rocks, undivided', lith: 'metamorphic', descrip: '', b_age: 541, t_age: 252, b_int_name: 'Paleozoic', t_int_name: 'Paleozoic', color: '#999999' },
+    ] } });
+  }
+  if (url.pathname === '/pbdb/occs/list.json') {
+    const lat = (Number(url.searchParams.get('latmin')) + Number(url.searchParams.get('latmax'))) / 2;
+    const lon = (Number(url.searchParams.get('lngmin')) + Number(url.searchParams.get('lngmax'))) / 2;
+    const taxa = [['Nucula', 'Mollusca', 'Bivalvia', 'Maastrichtian', 72.2, 66], ['Exogyra', 'Mollusca', 'Bivalvia', 'Campanian', 83.6, 72.1], ['Isotelus', 'Arthropoda', 'Trilobita', 'Katian', 453, 445], ['Otodus', 'Chordata', 'Chondrichthyes', 'Lutetian', 47.8, 41.2]];
+    return send(res, 200, { records: Array.from({ length: 40 }, (_, i) => { const t = taxa[i % 4]; return { tna: t[0], phl: t[1], cll: t[2], oei: t[3], eag: t[4], lag: t[5], lat: String(lat + (i % 7) * 0.05), lng: String(lon - (i % 5) * 0.05) }; }) });
+  }
+  if (url.pathname === '/nldi/linked-data/comid/position') {
+    return send(res, 200, { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { identifier: '123456', comid: 123456 }, geometry: { type: 'LineString', coordinates: [[-74, 40.7], [-74.01, 40.69]] } }] });
+  }
+  if (url.pathname === '/nldi/linked-data/comid/123456/navigation/DM/flowlines') {
+    const line = Array.from({ length: 60 }, (_, i) => [-89.4 + i * 0.006, 43.07 - i * 0.23]);
+    return send(res, 200, { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: line } }] });
+  }
+  if (url.pathname === '/nldi/linked-data/comid/123456/navigation/DM/nwissite') {
+    const site = (name, i) => ({ type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates: [-89.4 + i * 0.006, 43.07 - i * 0.23] } });
+    return send(res, 200, { type: 'FeatureCollection', features: [site('MISSISSIPPI RIVER AT MEMPHIS, TN', 40), site('YAHARA RIVER NEAR FULTON, WI', 2), site('ROCK RIVER AT DIXON, IL', 8), site('MISS. R. @ MI 96', 55), site('LAKE KEGONSA OUTLET', 1)] });
+  }
   // Batch 5 stand-in: CelesTrak "visual" group, reusing the station elements (SYNTHETIC copy).
   if (url.pathname === '/celestrak/NORAD/elements/gp.php') return send(res, 200, GP);
   // Batch 4 stand-ins: SWPC solar cycle files (SYNTHETIC: a smooth cycle peaking in late 2024).
@@ -1265,11 +1290,29 @@ const server = http.createServer((req, res) => {
     if (Math.abs(lat - 40.7) > 2 || Math.abs(lon + 74) > 2) return send(res, 200, { data: [] });
     return send(res, 200, { data: [
       { meta: { uid: 1, name: 'MOCK GAPPY STATION', ll: [lon + 0.01, lat + 0.01] }, data: Array.from({ length: days }, (_, i) => [i % 3 ? 'M' : '0.10']) },
-      { meta: { uid: 2, name: 'TESTVILLE INTL AP', ll: [lon + 0.1, lat + 0.05] }, data: Array.from({ length: days }, () => ['0.05']) },
+      { meta: { uid: 2, name: 'TESTVILLE INTL AP', ll: [lon + 0.1, lat + 0.05], valid_daterange: [['1871-01-01', p.edate]] }, data: Array.from({ length: days }, () => ['0.05']) },
     ] });
   }
   if (url.pathname === '/acis/StnData') {
     const p = JSON.parse(url.searchParams.get('params') ?? '{}');
+    if (Array.isArray(p.elems?.[0]?.interval)) {
+      // Same calendar date every year since 1871 (SYNTHETIC): a warm 2015, a cold 1880, a snowy 1947.
+      const [, mm, dd] = p.sdate.split('-');
+      const rows = [];
+      for (let y = 1871; y <= new Date(NOW).getUTCFullYear(); y++)
+        rows.push([`${y}-${mm}-${dd}`, String(y === 2015 ? 71 : 40 + (y % 7)), String(y === 1880 ? -2 : 28 + (y % 5)), y === 1990 ? '2.41' : 'T', y === 1947 ? '14.2' : '0.0', '44', '31']);
+      return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+    }
+    if (p.elems?.[0]?.interval === 'mly') {
+      const y = Number(p.sdate.slice(0, 4)); const nowD = new Date(NOW);
+      const rows = [];
+      for (let m = 1; m <= 12; m++) {
+        const future = y === nowD.getUTCFullYear() && m > nowD.getUTCMonth() + 1;
+        const n = 33 + 22 * Math.sin(((m - 4) / 12) * 2 * Math.PI) + 22;
+        rows.push([`${y}-${String(m).padStart(2, '0')}`, future ? 'M' : (n + (m % 3) - 0.5).toFixed(2), n.toFixed(2), (n + 9).toFixed(1), (n - 8).toFixed(1), future ? 'M' : (3 + (m % 4) * 0.5).toFixed(2), '3.80', m < 4 || m > 11 ? '7.5' : '0.0']);
+      }
+      return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+    }
     const rows = [];
     for (let t = Date.parse(p.sdate); t <= Date.parse(p.edate); t += 86_400_000) {
       const d = new Date(t); const k = d.getUTCDate();

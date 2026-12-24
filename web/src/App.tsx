@@ -74,6 +74,13 @@ const AstrophotographyPage = lazyPage(() => import('./pages/AstrophotographyPage
 const MagneticDeclinationPage = lazyPage(() => import('./pages/MagneticDeclinationPage'));
 const ShadowLengthPage = lazyPage(() => import('./pages/ShadowLengthPage'));
 const SunPathPage = lazyPage(() => import('./pages/SunPathPage'));
+const RocksUnderMePage = lazyPage(() => import('./pages/RocksUnderMePage'));
+const FossilsNearMePage = lazyPage(() => import('./pages/FossilsNearMePage'));
+const WhereRainGoesPage = lazyPage(() => import('./pages/WhereRainGoesPage'));
+const WeatherRecordsTodayPage = lazyPage(() => import('./pages/WeatherRecordsTodayPage'));
+const ClimateNormalsPage = lazyPage(() => import('./pages/ClimateNormalsPage'));
+const ThisYearVsNormalPage = lazyPage(() => import('./pages/ThisYearVsNormalPage'));
+const MoonOnBirthdayPage = lazyPage(() => import('./pages/MoonOnBirthdayPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -124,6 +131,13 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['moon-phase-on-my-birthday', MoonOnBirthdayPage],
+  ['this-year-vs-normal', ThisYearVsNormalPage],
+  ['climate-normals', ClimateNormalsPage],
+  ['weather-records-today', WeatherRecordsTodayPage],
+  ['where-does-my-rain-go', WhereRainGoesPage],
+  ['fossils-near-me', FossilsNearMePage],
+  ['rocks-under-me', RocksUnderMePage],
   ['sun-path', SunPathPage],
   ['shadow-length', ShadowLengthPage],
   ['magnetic-declination', MagneticDeclinationPage],

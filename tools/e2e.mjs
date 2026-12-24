@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 76 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 83 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 48 : 28), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 54 : 29), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -937,6 +937,51 @@ await step('sun path: chart lines and panel tilt', async () => {
   await go('/sun-path?place=new-york');
   await waitMain(/Fixed all year: about 41°/);
   expect((await page.$$('main figure polyline')).length === 4, 'four sun tracks');
+});
+
+await step('rocks under me: top unit, age and other maps', async () => {
+  await go('/rocks-under-me?place=new-york');
+  await waitMain(/Testland Schist/);
+  const t = await mainText();
+  expect(/about 470 million years old/.test(t) && /Ordovician/.test(t), 'age and period');
+  expect((t.match(/Testland Schist/g) ?? []).length === 1, 'duplicates removed');
+});
+
+await step('fossils near me: count, groups and nearest finds', async () => {
+  await go('/fossils-near-me?place=new-york');
+  await waitMain(/40 fossil records/);
+  expect(/molluscs/.test(await mainText()) && /Isotelus/.test(await mainText()), 'groups and finds');
+});
+
+await step('where your rain goes: distance, rivers in order and map', async () => {
+  await go('/where-does-my-rain-go?place=new-york');
+  await waitMain(/Your rain travels about/);
+  expect(/Via Yahara River, Rock River and Mississippi River/.test(await mainText()), 'rivers in order');
+  expect((await page.$$('main svg path')).length >= 1, 'path drawn');
+});
+
+await step('weather records today: record cards with years', async () => {
+  await go('/weather-records-today?place=new-york');
+  await waitMain(/Record high/);
+  const t = await mainText();
+  expect(/71°F/.test(t) && /2015/.test(t) && /-2°F/.test(t) && /14\.2 in/.test(t), 'records');
+});
+
+await step('climate normals: table of twelve months and chart', async () => {
+  await go('/climate-normals?place=new-york');
+  await waitMain(/A year at Testville International Airport/);
+  expect((await page.$$('main tbody tr')).length === 12, '12 months');
+});
+
+await step('this year vs normal: summary and month bars', async () => {
+  await go('/this-year-vs-normal?place=new-york');
+  await waitMain(/months ran warmer than normal/);
+});
+
+await step('moon on your birthday: phase from the address and returns', async () => {
+  await go('/moon-phase-on-my-birthday?d=1969-07-20');
+  await waitMain(/July 20, 1969: Waxing crescent/);
+  expect(/The same Moon returns on your birthday in/.test(await mainText()), 'returns');
 });
 
 await step('theme switch toggles and persists', async () => {

@@ -108,3 +108,10 @@ export const NOAA_MAPS_BASE: string = import.meta.env.VITE_NOAA_MAPS_BASE ?? 'ht
 
 /** CelesTrak general perturbations (orbits) service, CORS open. */
 export const CELESTRAK_BASE: string = import.meta.env.VITE_CELESTRAK_BASE ?? 'https://celestrak.org';
+
+/** Macrostrat geologic map API (CC BY 4.0), CORS open. */
+export const MACROSTRAT_BASE: string = import.meta.env.VITE_MACROSTRAT_BASE ?? 'https://macrostrat.org/api/v2';
+/** Paleobiology Database data service (CC BY 4.0), CORS open. */
+export const PBDB_BASE: string = import.meta.env.VITE_PBDB_BASE ?? 'https://paleobiodb.org/data1.2';
+/** USGS Network-Linked Data Index (NHDPlus river network), CORS open. */
+export const NLDI_BASE: string = import.meta.env.VITE_NLDI_BASE ?? 'https://api.water.usgs.gov/nldi';

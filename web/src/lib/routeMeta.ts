@@ -468,6 +468,41 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Where the Sun rises, how high it climbs and where it sets through the year at your location, with the best tilt for solar panels.",
   },
   {
+    path: '/rocks-under-me',
+    title: "What rocks are under me? Bedrock geology at your location",
+    description: "The bedrock beneath your feet, what it is made of and how old it is, from the Macrostrat geologic map compiled from state and national maps.",
+  },
+  {
+    path: '/fossils-near-me',
+    title: "Fossils found near me: what lived here and when",
+    description: "Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.",
+  },
+  {
+    path: '/where-does-my-rain-go',
+    title: "Where does my rain go? Trace your water to the sea",
+    description: "Follow a raindrop from where you are down the US river network to the sea: the rivers it passes through and how far it travels.",
+  },
+  {
+    path: '/weather-records-today',
+    title: "Weather records for today\u2019s date near me",
+    description: "The hottest, coldest, wettest and snowiest this date has been at the nearest long-running NOAA weather station, with today\u2019s normal high and low.",
+  },
+  {
+    path: '/climate-normals',
+    title: "Climate normals by month near me (1991\u20132020)",
+    description: "The typical high, low, rain and snow for every month at the nearest long-running weather station: NOAA\u2019s official 1991\u20132020 normals.",
+  },
+  {
+    path: '/this-year-vs-normal',
+    title: "This year vs normal: temperature and rain near me",
+    description: "Month by month, how much warmer or cooler and wetter or drier this year has been at the nearest weather station, against the 1991\u20132020 normals.",
+  },
+  {
+    path: '/moon-phase-on-my-birthday',
+    title: "What was the Moon phase on my birthday?",
+    description: "The Moon\u2019s phase on any date from 1700 to 2200, how much of it was lit, and the future birthdays when the same Moon returns.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

@@ -508,3 +508,16 @@ Checks: web 90 unit tests, 88 click-through steps, 442 pages no broken links, ax
 | Sun path and solar panels | `/sun-path` | Sun tracks at solstices, equinox and today; tilt rules of thumb; noon altitude by month |
 Search test: "compass" now finds `/magnetic-declination`; "magnetic poles" finds `/magnetic-field`.
 Checks: web 98 unit tests, 94 click-through steps, 448 pages no broken links, axe 0 in both themes.
+
+## Round 45 (2026-12-24): batch 6
+
+| Tool | Where | Data |
+| --- | --- | --- |
+| Rocks under me | `/rocks-under-me` | Macrostrat geologic units at a point (CC BY 4.0), browser direct |
+| Fossils near me | `/fossils-near-me` | Paleobiology Database occurrences within ±0.5° (CC BY 4.0), browser direct |
+| Where your rain goes | `/where-does-my-rain-go` | USGS NLDI: comid at the point, downstream-main flowlines (length, path) and NWIS sites (river names in order); outlet named from the last point |
+| Weather records for today | `/weather-records-today` | ACIS: longest-record station within 40 km reporting now, same calendar date every year, plus daily normals |
+| Climate normals | `/climate-normals` | ACIS monthly 1991–2020 normals |
+| This year vs normal | `/this-year-vs-normal` | ACIS monthly means this year vs normals |
+| Moon on your birthday | `/moon-phase-on-my-birthday` | astronomy-engine, 1700–2200; Metonic returns |
+Checks: web 107 unit tests, 101 click-through steps, 455 pages no broken links, axe 0 in both themes.

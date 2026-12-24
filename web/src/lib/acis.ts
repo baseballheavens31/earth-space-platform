@@ -1,6 +1,7 @@
 import { ProviderError } from '@esi/core';
 import { ACIS_BASE } from './config';
 import { parseDailyClimate, pickAcisStations, type AcisStation, type DailyClimate } from './batch3';
+import { pickLongRecord } from './batch6';
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -50,4 +51,66 @@ export async function loadStationClimate(lat: number, lon: number, from: Date, s
     }
   }
   return null;
+}
+
+/** The nearby station with the longest record (see pickLongRecord); null outside the US. */
+export async function loadLongRecordStation(lat: number, lon: number, signal: AbortSignal) {
+  const today = new Date();
+  for (const pad of [0.4, 1]) {
+    const bbox = [lon - pad, lat - pad, lon + pad, lat + pad].map((x) => x.toFixed(3)).join(',');
+    const body = await acis(
+      'MultiStnData',
+      { bbox, elems: [{ name: 'maxt', interval: 'dly' }], sdate: ymd(new Date(today.getTime() - 10 * 86_400_000)), edate: ymd(today), meta: 'name,ll,uid,valid_daterange' },
+      signal,
+    );
+    const s = pickLongRecord(body, lat, lon);
+    if (s) return s;
+  }
+  return null;
+}
+
+/** Each year's value on one calendar date, for max and min temperature, rain and snow. */
+export async function loadSameDay(uid: number, month: number, day: number, signal: AbortSignal) {
+  const mm = String(month).padStart(2, '0'), dd = String(day).padStart(2, '0');
+  const today = new Date();
+  const body = (await acis(
+    'StnData',
+    {
+      uid,
+      sdate: `1840-${mm}-${dd}`,
+      edate: ymd(today),
+      elems: [
+        { name: 'maxt', interval: [1, 0, 0] },
+        { name: 'mint', interval: [1, 0, 0] },
+        { name: 'pcpn', interval: [1, 0, 0] },
+        { name: 'snow', interval: [1, 0, 0] },
+        { name: 'maxt', interval: [1, 0, 0], normal: '1' },
+        { name: 'mint', interval: [1, 0, 0], normal: '1' },
+      ],
+    },
+    signal,
+  )) as { data?: unknown[][] };
+  return Array.isArray(body.data) ? body.data : [];
+}
+
+/** Monthly mean temperature and rain for a year, with 1991-2020 monthly normals. */
+export async function loadMonthly(uid: number, year: number, signal: AbortSignal) {
+  return acis(
+    'StnData',
+    {
+      uid,
+      sdate: `${year}-01`,
+      edate: `${year}-12`,
+      elems: [
+        { name: 'avgt', interval: 'mly', reduce: 'mean' },
+        { name: 'avgt', interval: 'mly', reduce: 'mean', normal: '1' },
+        { name: 'maxt', interval: 'mly', reduce: 'mean', normal: '1' },
+        { name: 'mint', interval: 'mly', reduce: 'mean', normal: '1' },
+        { name: 'pcpn', interval: 'mly', reduce: 'sum' },
+        { name: 'pcpn', interval: 'mly', reduce: 'sum', normal: '1' },
+        { name: 'snow', interval: 'mly', reduce: 'sum', normal: '1' },
+      ],
+    },
+    signal,
+  );
 }

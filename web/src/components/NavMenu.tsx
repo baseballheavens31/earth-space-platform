@@ -35,6 +35,9 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Weather', to: '/heat-risk', label: "Heat risk", hint: "Health risk from heat, 7 days" },
   { group: 'Weather', to: '/uv-index', label: "UV index", hint: "Sun protection hour by hour" },
   { group: 'Weather', to: '/air-quality', label: 'Air quality', hint: 'Smoke, haze and alerts' },
+  { group: 'Weather', to: '/weather-records-today', label: "Records for today", hint: "Hottest, coldest, wettest on this date" },
+  { group: 'Weather', to: '/climate-normals', label: "Climate normals", hint: "Typical weather month by month" },
+  { group: 'Weather', to: '/this-year-vs-normal', label: "This year vs normal", hint: "Warmer or wetter than usual?" },
   { group: 'Water and oceans', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { group: 'Water and oceans', to: '/ocean-buoys', label: "Ocean buoys", hint: "Waves and water temperature offshore" },
   { group: 'Water and oceans', to: '/tides', label: "Tides", hint: "High and low tides near you" },
@@ -43,6 +46,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Water and oceans', to: '/sea-level', label: "Sea level rise", hint: "Trend at your coast" },
   { group: 'Water and oceans', to: '/sea-level-rise-map', label: "Sea level rise map", hint: "1 to 10 feet of rise" },
   { group: 'Water and oceans', to: '/coral-bleaching', label: "Coral bleaching", hint: "Reef heat stress today" },
+  { group: 'Water and oceans', to: '/where-does-my-rain-go', label: "Where your rain goes", hint: "Trace a raindrop to the sea" },
   { group: 'Land, garden and climate', to: '/climate', label: 'Climate and sea ice', hint: 'Carbon dioxide, temperature, polar ice' },
   { group: 'Land, garden and climate', to: '/el-nino', label: 'El Niño and La Niña', hint: 'How strong it is and what it means' },
   { group: 'Land, garden and climate', to: '/drought', label: 'Drought', hint: 'Every state this week' },
@@ -59,6 +63,8 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/magnetic-declination', label: "Magnetic declination", hint: "Compass vs true north" },
   { group: 'Land, garden and climate', to: '/shadow-length', label: "Shadow length", hint: "Any height, any time today" },
   { group: 'Land, garden and climate', to: '/sun-path', label: "Sun path and solar panels", hint: "The Sun\u2019s track and panel tilt" },
+  { group: 'Land, garden and climate', to: '/rocks-under-me', label: "Rocks under me", hint: "Your bedrock and its age" },
+  { group: 'Land, garden and climate', to: '/fossils-near-me', label: "Fossils near me", hint: "What lived here, and when" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -73,6 +79,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/sunrise-sunset', label: "Sunrise and sunset table", hint: "Every day this month" },
   { group: 'Tonight’s sky', to: '/deep-sky-tonight', label: "Deep-sky objects tonight", hint: "Galaxies, clusters and nebulae" },
   { group: 'Tonight’s sky', to: '/astrophotography-calculator', label: "Astrophotography calculator", hint: "500 and NPF exposure rules" },
+  { group: 'Tonight’s sky', to: '/moon-phase-on-my-birthday', label: "Moon on your birthday", hint: "The phase on any date" },
   { group: 'Sun and space weather', to: '/space-weather', label: 'Aurora and space weather', hint: 'Aurora forecast, geomagnetic storms, the Sun' },
   { group: 'Sun and space weather', to: '/sun-today', label: "The Sun today", hint: "Live in six colours of ultraviolet" },
   { group: 'Sun and space weather', to: '/solar-cycle', label: "Solar cycle", hint: "Sunspots now and the forecast" },
