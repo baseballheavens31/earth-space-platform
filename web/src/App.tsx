@@ -94,6 +94,14 @@ const MoonDistancePage = lazyPage(() => import('./pages/MoonDistancePage'));
 const SunriseOtherPlanetsPage = lazyPage(() => import('./pages/SunriseOtherPlanetsPage'));
 const TelescopeCalculatorPage = lazyPage(() => import('./pages/TelescopeCalculatorPage'));
 const AsteroidImpactPage = lazyPage(() => import('./pages/AsteroidImpactPage'));
+const DayNightMapPage = lazyPage(() => import('./pages/DayNightMapPage'));
+const FishingTimesPage = lazyPage(() => import('./pages/FishingTimesPage'));
+const EarthLayersPage = lazyPage(() => import('./pages/EarthLayersPage'));
+const VolcanoVeiPage = lazyPage(() => import('./pages/VolcanoVeiPage'));
+const CloudTypesPage = lazyPage(() => import('./pages/CloudTypesPage'));
+const WaterCyclePage = lazyPage(() => import('./pages/WaterCyclePage'));
+const CarbonCyclePage = lazyPage(() => import('./pages/CarbonCyclePage'));
+const LeapSecondsPage = lazyPage(() => import('./pages/LeapSecondsPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -144,6 +152,14 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['leap-seconds', LeapSecondsPage],
+  ['carbon-cycle', CarbonCyclePage],
+  ['water-cycle', WaterCyclePage],
+  ['cloud-types', CloudTypesPage],
+  ['volcano-vei', VolcanoVeiPage],
+  ['earth-layers', EarthLayersPage],
+  ['fishing-times', FishingTimesPage],
+  ['day-night-map', DayNightMapPage],
   ['asteroid-impact-calculator', AsteroidImpactPage],
   ['telescope-calculator', TelescopeCalculatorPage],
   ['sunrise-on-other-planets', SunriseOtherPlanetsPage],

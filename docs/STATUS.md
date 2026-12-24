@@ -548,3 +548,17 @@ Checks: web 116 unit tests, 107 click-through steps, 461 pages no broken links, 
 | Asteroid impact | `/asteroid-impact-calculator` | ½mv²; Collins et al. 2005 crater; airburst thresholds by size and type |
 Tests check against real events: Venus–Jupiter 1–2 Mar 2023, Mars retrograde Dec 2024–Feb 2025, Meteor Crater ~1.2 km, Chelyabinsk ~0.5 Mt.
 Checks: web 123 unit tests, 114 click-through steps, 468 pages no broken links, axe 0 in both themes.
+
+## Round 48 (2026-12-24): batch 9
+
+| Tool | Where | Data or method |
+| --- | --- | --- |
+| Day and night map | `/day-night-map` | Subsolar point from astronomy-engine (RA − GAST); terminator atan(−cos h / tan δ); land from Natural Earth 1:110m (public domain; `tools/build-land-path.py` → `web/src/data/land-path.json`) |
+| Fishing and hunting times | `/fishing-times` | Solunar majors ±1 h at Moon upper and lower transit, minors ±30 min at moonrise and moonset; 7 days |
+| Earth's layers | `/earth-layers` | PREM depths; rounded temperatures |
+| Eruption sizes (VEI) | `/volcano-vei` | Newhall and Self (1982) scale, Smithsonian examples |
+| Cloud types | `/cloud-types` | WMO ten genera; SVG sketches; quiz |
+| Water cycle | `/water-cycle` | USGS stores (after Gleick 1996) |
+| Carbon cycle | `/carbon-cycle` | IPCC AR6 WG1 Fig. 5.12 and Global Carbon Budget, rounded |
+| Leap seconds | `/leap-seconds` | 27 IERS dates; Bulletin C 72 (no leap second end 2026); CGPM Resolution 5 (2026), continuous UTC from 20 May 2027 |
+Checks: web 129 unit tests, 121 click-through steps, 476 pages no broken links, axe 0 in both themes.

@@ -568,6 +568,46 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Choose an asteroid\u2019s size, speed and type to see the energy it would release, whether it would explode in the air, and the crater it would leave.",
   },
   {
+    path: '/day-night-map',
+    title: "Day and night world map: where the Sun is up right now",
+    description: "A live world map of where it is day and night right now, the point where the Sun is overhead, and whether your place is in daylight or twilight.",
+  },
+  {
+    path: '/fishing-times',
+    title: "Solunar fishing and hunting times for the week",
+    description: "The traditional best times to fish and hunt today and for the next week, from when the Moon is overhead, underfoot, rising and setting where you are.",
+  },
+  {
+    path: '/earth-layers',
+    title: "Earth\u2019s layers: crust, mantle and core explained",
+    description: "An interactive cross-section of the Earth: how deep, hot and thick each layer is, what it is made of, and how we know without digging.",
+  },
+  {
+    path: '/volcano-vei',
+    title: "Volcanic Explosivity Index (VEI): eruption sizes compared",
+    description: "The 0 to 8 scale for volcanic eruptions: how much rock and ash each level throws out, how high the column rises, and famous examples.",
+  },
+  {
+    path: '/cloud-types',
+    title: "Cloud types guide and quiz: name the clouds in your sky",
+    description: "The ten main cloud types, how high each floats, how to recognize them and what weather they bring, with a quick quiz to test yourself.",
+  },
+  {
+    path: '/water-cycle',
+    title: "The water cycle explained: where Earth\u2019s water goes",
+    description: "Where Earth\u2019s water is stored, how it moves through evaporation, clouds, rain and rivers, and how little of it is usable fresh water.",
+  },
+  {
+    path: '/carbon-cycle',
+    title: "The carbon cycle explained: where our CO\u2082 goes",
+    description: "How much carbon the air, oceans, plants, soils and rocks hold, how it flows between them, and where the carbon from fossil fuels ends up.",
+  },
+  {
+    path: '/leap-seconds',
+    title: "Leap seconds and Earth\u2019s rotation: why they are ending",
+    description: "Every leap second since 1972, why Earth\u2019s day is not exactly 24 hours, and the 2026 decision to stop adding leap seconds from May 2027.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 96 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 104 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 60 : 36), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 66 : 38), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1060,6 +1060,52 @@ await step('asteroid impact: airburst for 20 m, crater for 1 km', async () => {
   await waitMain(/explode high in the air/);
   await go('/asteroid-impact-calculator?d=1000');
   await waitMain(/blast a crater about/);
+});
+
+await step('day and night map: map, night shading and place status', async () => {
+  await go('/day-night-map?place=new-york');
+  await waitMain(/New York is in/);
+  expect((await page.$$('main figure svg path')).length === 2, 'land and night');
+});
+
+await step('fishing times: today and the week', async () => {
+  await go('/fishing-times?place=new-york');
+  await waitMain(/The week ahead/);
+  expect(/Major|Minor/.test(await mainText()), 'periods');
+});
+
+await step('Earth’s layers: switching layers updates the panel', async () => {
+  await go('/earth-layers');
+  await waitMain(/Solid rock/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Outer core"]')).click();
+  await waitMain(/Liquid iron and nickel/);
+});
+
+await step('VEI: table of nine levels', async () => {
+  await go('/volcano-vei');
+  await waitMain(/Pinatubo/);
+  expect((await page.$$('main tbody tr')).length === 9, 'nine rows');
+});
+
+await step('cloud types: guide and quiz scoring', async () => {
+  await go('/cloud-types');
+  await waitMain(/The ten cloud types/);
+  expect((await page.$$('#guide-heading + ul > li')).length === 10, 'ten clouds');
+  await (await page.$('#quiz-heading ~ div[role=group] button')).click();
+  await waitMain(/Score: \d of 1/);
+});
+
+await step('water and carbon cycles: stores listed', async () => {
+  await go('/water-cycle');
+  await waitMain(/96\.5%/);
+  await go('/carbon-cycle');
+  await waitMain(/37,000 GtC/);
+});
+
+await step('leap seconds: 27 dates and the 2027 change', async () => {
+  await go('/leap-seconds');
+  await waitMain(/May 20, 2027/);
+  expect(/List all 27 dates/.test(await mainText()), '27');
 });
 
 await step('theme switch toggles and persists', async () => {
