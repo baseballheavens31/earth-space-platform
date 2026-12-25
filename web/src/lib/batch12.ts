@@ -297,3 +297,52 @@ export function parseWebbFeed(xml: string, testOrigin?: string): WebbImage[] {
   }
   return out;
 }
+
+// ---------- Hurricane seasons compared ----------
+
+export interface Season {
+  year: number;
+  named: number;
+  hurricanes: number;
+  majors: number;
+  ace: number;
+  strongestKt: number | null;
+  strongest: string | null;
+}
+
+export function seasonsFrom(rows: (number | string | null)[][]): Season[] {
+  return rows.map((r) => ({ year: Number(r[0]), named: Number(r[1]), hurricanes: Number(r[2]), majors: Number(r[3]), ace: Number(r[4]), strongestKt: r[5] === null ? null : Number(r[5]), strongest: r[6] === null ? null : String(r[6]) }));
+}
+
+/** Averages over a span of years (NOAA uses 1991-2020). */
+export function seasonAverage(list: Season[], from = 1991, to = 2020): { named: number; hurricanes: number; majors: number; ace: number } {
+  const s = list.filter((x) => x.year >= from && x.year <= to);
+  const n = Math.max(1, s.length);
+  return { named: s.reduce((a, b) => a + b.named, 0) / n, hurricanes: s.reduce((a, b) => a + b.hurricanes, 0) / n, majors: s.reduce((a, b) => a + b.majors, 0) / n, ace: s.reduce((a, b) => a + b.ace, 0) / n };
+}
+
+/** NOAA CPC's Atlantic season types by ACE (based on 1951-2020): extremely active > 159.6, above > 126.1, below < 73.0. */
+export function atlanticSeasonType(ace: number): 'extremely active' | 'above normal' | 'near normal' | 'below normal' {
+  if (ace > 159.6) return 'extremely active';
+  if (ace > 126.1) return 'above normal';
+  if (ace < 73.0) return 'below normal';
+  return 'near normal';
+}
+
+/** 1-based rank of a season's value among seasons since `since` (1 = highest). */
+export function seasonRank(list: Season[], year: number, key: 'named' | 'hurricanes' | 'majors' | 'ace', since: number): { rank: number; of: number } | null {
+  const pool = list.filter((s) => s.year >= since);
+  const me = pool.find((s) => s.year === year);
+  if (!me) return null;
+  return { rank: 1 + pool.filter((s) => s[key] > me[key]).length, of: pool.length };
+}
+
+/** Knots to the Saffir-Simpson category ("Category 5", or "tropical storm" below 64 kt). */
+export function saffirSimpson(kt: number): string {
+  if (kt >= 137) return 'Category 5';
+  if (kt >= 113) return 'Category 4';
+  if (kt >= 96) return 'Category 3';
+  if (kt >= 83) return 'Category 2';
+  if (kt >= 64) return 'Category 1';
+  return 'tropical storm';
+}

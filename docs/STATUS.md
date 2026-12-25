@@ -605,3 +605,10 @@ Checks: web 152 and core 263 unit tests, 135 click-through steps, 579 pages no b
 | --- | --- | --- |
 | Webb telescope images | `/webb-images` | ESA/Webb images RSS (`esawebb.org/images/feed/`, CORS `*`, CC BY 4.0, credit ESA/Webb, NASA & CSA); only esawebb.org pages and cdn.esawebb.org pictures shown; alt text is ESA/Webb's own published image description |
 Checks: web 153 unit tests, 136 click-through steps, 580 pages no broken links, axe 0 in both themes.
+
+## Round 53 (2026-12-25): hurricane seasons compared (no database change needed)
+
+| Tool | Where | Data or method |
+| --- | --- | --- |
+| Hurricane seasons compared | `/hurricane-seasons` | Season counts and ACE worked out from the HURDAT2 track points already in the database (`tools/hurricane-seasons.sql`, read-only) and built into `web/src/data/hurricane-seasons.json` (Atlantic 1851–2025, Eastern Pacific 1949–2025). Status-aware: named = 34 kt as TS/SS/HU, hurricane = HU status, major = 96 kt as HU, ACE per NOAA at synoptic hours. Matches NOAA: 2005 28/15/7, 2020 30/14/7, 2025 13/5/4, 2017 ACE 224.9, 1991–2020 averages 14.4/7.2/3.2. NOAA CPC season types for the Atlantic. Rerun the query after each spring HURDAT2 update |
+Checks: web 156 unit tests, 137 click-through steps, 581 pages no broken links, axe 0 in both themes.

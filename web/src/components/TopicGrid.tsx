@@ -126,6 +126,7 @@ const ICONS: Record<string, ReactNode> = {
   '/full-moons': <Moon />,
   '/el-nino': <Waves />,
   '/starlink': <Satellite />,
+  '/hurricane-seasons': <Wind />,
   '/webb-images': <Telescope />,
   '/hail-history': <CloudHail />,
   '/iss-transits': <CircleDot />,

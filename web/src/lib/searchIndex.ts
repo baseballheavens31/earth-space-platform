@@ -116,6 +116,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/iss-transits': ["iss transit", "iss sun transit", "iss moon transit", "space station crossing sun", "transit finder", "iss silhouette"],
   '/hail-history': ["hail history", "hail near me", "hail reports", "biggest hail", "hail size", "hail storm history", "hail by address"],
   '/webb-images': ["jwst", "james webb", "webb images", "webb telescope pictures", "latest jwst image", "infrared telescope"],
+  '/hurricane-seasons': ["hurricane season", "hurricane season 2025", "how many hurricanes", "ace", "accumulated cyclone energy", "above normal hurricane season", "busiest hurricane season"],
   '/starlink': ['starlink', 'starlink train', 'spacex satellites', 'satellite train', 'lights in the sky'],
   '/el-nino': ['el nino', 'la nina', 'enso', 'el niño', 'la niña', 'oni', 'nino 3.4', 'pacific'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

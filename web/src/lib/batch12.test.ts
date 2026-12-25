@@ -93,3 +93,30 @@ describe('Webb images feed', async () => {
     expect(list[0]).toMatchObject({ title: 'Hebe in GOODS North (NIRCam Image)', summary: 'Only Webb can see this. It is very faint.', alt: 'Thousands of galaxies on black.', date: '2026-12-18T13:00:00.000Z' });
   });
 });
+
+describe('hurricane seasons', async () => {
+  const { atlanticSeasonType, saffirSimpson, seasonAverage, seasonRank, seasonsFrom } = await import('./batch12');
+  const data = JSON.parse(readFileSync(resolve(__dirname, '../data/hurricane-seasons.json'), 'utf8'));
+  const al = seasonsFrom(data.basins.AL);
+  it('matches NOAA’s published counts for well-known seasons', () => {
+    expect(al.find((s) => s.year === 2005)).toMatchObject({ named: 28, hurricanes: 15, majors: 7 });
+    expect(al.find((s) => s.year === 2020)).toMatchObject({ named: 30, hurricanes: 14, majors: 7 });
+    expect(al.find((s) => s.year === 2017)!.ace).toBeCloseTo(224.9, 0);
+    expect(al.find((s) => s.year === 2025)).toMatchObject({ named: 13, hurricanes: 5, majors: 4, strongest: 'Melissa' });
+  });
+  it('gives the 1991-2020 averages NOAA quotes (about 14, 7 and 3)', () => {
+    const a = seasonAverage(al);
+    expect(a.named).toBeCloseTo(14.4, 1);
+    expect(a.hurricanes).toBeCloseTo(7.2, 1);
+    expect(a.majors).toBeCloseTo(3.2, 1);
+  });
+  it('classifies and ranks seasons', () => {
+    expect(atlanticSeasonType(224.9)).toBe('extremely active');
+    expect(atlanticSeasonType(129.9)).toBe('above normal');
+    expect(atlanticSeasonType(100)).toBe('near normal');
+    expect(atlanticSeasonType(60)).toBe('below normal');
+    expect(seasonRank(al, 2020, 'named', 1950)).toEqual({ rank: 1, of: 76 });
+    expect(saffirSimpson(165)).toBe('Category 5');
+    expect(saffirSimpson(50)).toBe('tropical storm');
+  });
+});

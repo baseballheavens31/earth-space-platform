@@ -688,6 +688,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "The newest pictures released from the James Webb Space Telescope, with what each one shows, straight from ESA/Webb\u2019s image releases.",
   },
   {
+    path: '/hurricane-seasons',
+    title: "Hurricane seasons compared: any season vs the average",
+    description: "How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average: named storms, hurricanes, majors and storm energy (ACE).",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
