@@ -6,10 +6,10 @@ insert into public.providers (id, name, homepage_url, requires_key, license_summ
 on conflict (id) do nothing;
 
 insert into public.datasets (id, provider_id, division_slug, name, description, update_cadence, methodology_note, limitations) values
-  ('cneos-fireballs', 'jpl-ssd-cneos', 'space', 'Fireballs reported by US government sensors',
+  ('cneos-fireballs', 'jpl-ssd-cneos', 'asteroids', 'Fireballs reported by US government sensors',
    'Date, location, altitude, speed and energy of bright meteors detected by US government sensors since 1988.', 'Daily',
    'Copy of the JPL Fireball Data API.', 'Only events bright enough for the sensors; some entries lack location, altitude or speed. Reports arrive weeks to months after the event.'),
-  ('nsidc-greenland-melt', 'nsidc-greenland', 'climate', 'Greenland ice sheet melt extent',
+  ('nsidc-greenland-melt', 'nsidc-greenland', 'polar', 'Greenland ice sheet melt extent',
    'Daily area of the Greenland ice sheet with surface melt, April to October, this year, last year, 2012 and the 1981-2010 median.', 'Daily in season',
    'Each year from the NSIDC Greenland Today melt-area API; days missing in alternate-day early years are filled from the neighbouring days before the median is taken.',
    'Surface melt extent, not ice lost. Satellite data are preliminary for the current year.')

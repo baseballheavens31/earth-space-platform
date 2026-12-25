@@ -14,16 +14,16 @@ insert into public.providers (id, name, homepage_url, requires_key, license_summ
 on conflict (id) do nothing;
 
 insert into public.datasets (id, provider_id, division_slug, name, description, update_cadence, methodology_note, limitations) values
-  ('exoplanets', 'nasa-exoplanet-archive', 'space', 'Confirmed exoplanets',
+  ('exoplanets', 'nasa-exoplanet-archive', 'astronomy', 'Confirmed exoplanets',
    'Every confirmed planet beyond the Solar System: host star, year and method of discovery, size, mass, orbit and distance.', 'Weekly',
    'Copy of the Planetary Systems Composite Parameters table (pscomppars) via TAP.', 'Composite values mix sources; many planets lack a measured size or mass.'),
-  ('gracedb-superevents', 'gracedb', 'space', 'Gravitational-wave alerts',
+  ('gracedb-superevents', 'gracedb', 'astronomy', 'Gravitational-wave alerts',
    'Recent public candidate gravitational-wave events from the LIGO, Virgo and KAGRA detectors.', 'Every 6 hours',
    'Copy of the newest 300 Production superevents from the GraceDB API.', 'Most alerts are low-significance candidates; some are retracted. No alerts arrive between observing runs.'),
-  ('ll2-launches-previous', 'thespacedevs-ll2', 'space', 'Recent rocket launches',
+  ('ll2-launches-previous', 'thespacedevs-ll2', 'missions', 'Recent rocket launches',
    'The latest 100 orbital launch attempts worldwide with rocket, provider, pad, mission and outcome.', 'Every 6 hours',
    'Launch Library 2 launches/previous (normal mode), trimmed on the server to the fields shown.', 'Community-maintained; details can change after a launch.'),
-  ('satcat-counts', 'celestrak', 'space', 'Objects in Earth orbit',
+  ('satcat-counts', 'celestrak', 'satellites', 'Objects in Earth orbit',
    'Counts of tracked objects in orbit by type (working and dead satellites, rocket bodies, debris), orbit and owner.', 'Daily',
    'Summarised from the full CelesTrak SATCAT (pub/satcat.csv) on the database server.', 'Only objects big enough to track, roughly 10 cm and up in low orbit; classified objects are not listed.')
 on conflict (id) do nothing;
