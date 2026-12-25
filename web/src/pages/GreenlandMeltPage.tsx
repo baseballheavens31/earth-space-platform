@@ -19,7 +19,11 @@ export default function GreenlandMeltPage() {
   const prev = years.filter((y) => y !== 2012 && y !== cur).pop();
   const curSeries = cur !== undefined && m ? m.years[String(cur)] ?? [] : [];
   const curPeak = peak(curSeries);
-  const ratio = m && curSeries.length ? meltTotal(curSeries) / meltTotal(m.median.filter(([d]) => d <= curSeries[curSeries.length - 1]![0])) : null;
+  const lastDoy = curSeries.length ? curSeries[curSeries.length - 1]![0] : 0;
+  const thisYear = new Date().getUTCFullYear();
+  // A season is over once it reaches late October, or when NSIDC has not published a newer year.
+  const complete = lastDoy >= 300 || (cur !== undefined && cur < thisYear);
+  const ratio = m && curSeries.length ? meltTotal(curSeries) / meltTotal(m.median.filter(([d]) => d <= lastDoy)) : null;
 
   const W = 760, H = 300, L = 56, R = 12, T = 12, B = 30;
   const maxKm2 = m ? Math.max(...Object.values(m.years).flat().map(([, v]) => v), ...m.median.map(([, v]) => v)) : 1;
@@ -48,12 +52,17 @@ export default function GreenlandMeltPage() {
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {ratio !== null ? `${cur}: ${Math.round(ratio * 100)}% of ${curSeries[curSeries.length - 1]![0] >= 300 ? 'a normal season’s' : 'the usual'} melt${curSeries[curSeries.length - 1]![0] >= 300 ? '' : ' so far'}` : `${cur} melt season`}
+              {ratio !== null ? `${cur}: ${Math.round(ratio * 100)}% of ${complete ? 'a normal season’s' : 'the usual'} melt${complete ? '' : ' so far'}` : `${cur} melt season`}
             </h2>
             <p className="mt-2">
               {curPeak ? `Melting peaked on ${dayFmt.format(doyToDate(cur, curPeak.doy))}, across ${Math.round(curPeak.km2).toLocaleString('en-US')} km², ${Math.round((curPeak.km2 / m.iceSheetKm2) * 100)}% of the ice sheet. ` : ''}
               In July 2012 surface melt briefly covered almost the whole ice sheet, the most in the satellite record.
             </p>
+            {cur < thisYear && (
+              <p className="mt-2">
+                NSIDC has not yet published melt data for {thisYear}, so this shows {cur}, the latest season available{lastDoy < 300 ? `, with readings through ${dayFmt.format(doyToDate(cur, lastDoy))}` : ''}.
+              </p>
+            )}
             {q.data && <DataFreshness fetchedAt={q.data.fetchedAt} generatedAt={null} sourceName="NSIDC" copyStaleAfterMinutes={4 * 24 * 60} />}
           </section>
           <figure className="mt-8">
