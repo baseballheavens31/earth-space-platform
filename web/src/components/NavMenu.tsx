@@ -33,6 +33,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Storms and hazards', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
   { group: 'Storms and hazards', to: '/disaster-declarations', label: "Disasters in your county", hint: "Every FEMA declaration since 1953" },
   { group: 'Storms and hazards', to: '/tornado-history', label: "Tornado history", hint: "Every tornado near you since 1950" },
+  { group: 'Storms and hazards', to: '/hail-history', label: "Hail history", hint: "The biggest hail near you since 1955" },
   { group: 'Weather', to: '/weather', label: "Weather forecast", hint: "Now, hourly and 7 days (US)" },
   { group: 'Weather', to: '/radar', label: "Weather radar", hint: "Rain and storms, last hour" },
   { group: 'Weather', to: '/rainfall-totals', label: "Rainfall totals", hint: "How much rain fell, vs normal" },

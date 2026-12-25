@@ -114,6 +114,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/tornado-history': ["tornado history", "tornadoes near me", "past tornadoes", "tornado tracks", "ef5 tornado", "tornado record by county", "how many tornadoes"],
   '/methane': ["methane", "ch4", "methane levels", "greenhouse gas", "methane ppb", "methane rising"],
   '/iss-transits': ["iss transit", "iss sun transit", "iss moon transit", "space station crossing sun", "transit finder", "iss silhouette"],
+  '/hail-history': ["hail history", "hail near me", "hail reports", "biggest hail", "hail size", "hail storm history", "hail by address"],
   '/starlink': ['starlink', 'starlink train', 'spacex satellites', 'satellite train', 'lights in the sky'],
   '/el-nino': ['el nino', 'la nina', 'enso', 'el niño', 'la niña', 'oni', 'nino 3.4', 'pacific'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

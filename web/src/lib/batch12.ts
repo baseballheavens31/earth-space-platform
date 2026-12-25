@@ -163,3 +163,88 @@ export const COMPASS8 = ['north', 'northeast', 'east', 'southeast', 'south', 'so
 export function compass8(deg: number): string {
   return COMPASS8[Math.round((((deg % 360) + 360) % 360) / 45) % 8]!;
 }
+
+// ---------- Hail history ----------
+
+/** [yyyymmdd, size in hundredths of an inch, hundredths of a degree north of the square's south edge, hundredths east of its west edge] */
+export type HailRow = [number, number, number, number];
+
+export interface HailReport {
+  date: string;
+  year: number;
+  month: number;
+  sizeIn: number;
+  lat: number;
+  lon: number;
+  distanceMi: number;
+}
+
+/** 1-degree map squares a circle touches. */
+export function hailCellsNear(lat: number, lon: number, radiusMi: number): string[] {
+  const dLat = radiusMi / 69;
+  const dLon = radiusMi / (69 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+  const out: string[] = [];
+  for (let la = Math.floor(lat - dLat); la <= Math.floor(lat + dLat); la++) for (let lo = Math.floor(lon - dLon); lo <= Math.floor(lon + dLon); lo++) out.push(`${la}_${lo}`);
+  return out;
+}
+
+export function hailNear(cells: { key: string; rows: HailRow[] }[], lat: number, lon: number, radiusMi: number): HailReport[] {
+  const k = Math.cos((lat * Math.PI) / 180);
+  const out: HailReport[] = [];
+  for (const c of cells) {
+    const [cla, clo] = c.key.split('_').map(Number) as [number, number];
+    for (const r of c.rows) {
+      const la = cla + r[2] / 100, lo = clo + r[3] / 100;
+      const d = Math.hypot((lo - lon) * 69.172 * k, (la - lat) * 69);
+      if (d > radiusMi) continue;
+      const s = String(r[0]);
+      out.push({ date: `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`, year: Number(s.slice(0, 4)), month: Number(s.slice(4, 6)), sizeIn: r[1] / 100, lat: la, lon: lo, distanceMi: d });
+    }
+  }
+  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.sizeIn - a.sizeIn));
+}
+
+/** NWS hail size comparisons (inches). */
+export const HAIL_SIZES: [number, string][] = [
+  [0.25, 'pea'], [0.5, 'marble'], [0.75, 'penny'], [0.88, 'nickel'], [1.0, 'quarter'], [1.25, 'half dollar'], [1.5, 'ping pong ball'],
+  [1.75, 'golf ball'], [2.0, 'hen egg'], [2.5, 'tennis ball'], [2.75, 'baseball'], [3.0, 'teacup'], [4.0, 'softball'], [4.5, 'grapefruit'],
+];
+
+/** The nearest everyday comparison at or below a size, e.g. 1.75 → "golf ball". */
+export function hailName(sizeIn: number): string {
+  let name = 'pea';
+  for (const [s, n] of HAIL_SIZES) if (sizeIn + 1e-9 >= s) name = n;
+  return name;
+}
+
+export interface HailSummary {
+  total: number;
+  days: number;
+  atLeast1: number;
+  atLeast2: number;
+  largest: HailReport[];
+  byDecade: { decade: number; count: number }[];
+  byMonth: number[];
+}
+
+export function summarizeHail(list: HailReport[], firstYear: number, lastYear: number): HailSummary {
+  const byMonth = Array.from({ length: 12 }, () => 0);
+  const dec = new Map<number, number>();
+  const days = new Set<string>();
+  let a1 = 0, a2 = 0;
+  for (const h of list) {
+    byMonth[h.month - 1]!++;
+    days.add(h.date);
+    if (h.sizeIn >= 1) a1++;
+    if (h.sizeIn >= 2) a2++;
+    const d = Math.floor(h.year / 10) * 10;
+    dec.set(d, (dec.get(d) ?? 0) + 1);
+  }
+  const byDecade: { decade: number; count: number }[] = [];
+  for (let d = Math.floor(firstYear / 10) * 10; d <= lastYear; d += 10) byDecade.push({ decade: d, count: dec.get(d) ?? 0 });
+  // Largest: one report per day, so a single storm does not fill the list.
+  const bestByDay = new Map<string, HailReport>();
+  for (const h of list) if (!bestByDay.has(h.date) || h.sizeIn > bestByDay.get(h.date)!.sizeIn) bestByDay.set(h.date, h);
+  const largest = [...bestByDay.values()].sort((a, b) => b.sizeIn - a.sizeIn || (a.date < b.date ? 1 : -1)).slice(0, 10);
+  return { total: list.length, days: days.size, atLeast1: a1, atLeast2: a2, largest, byDecade, byMonth };
+}

@@ -591,8 +591,10 @@ Checks: web 143 unit tests, 131 click-through steps, 575 pages no broken links, 
 
 | Tool | Where | Data or method |
 | --- | --- | --- |
-| Tornado history | `/tornado-history` | NOAA SPC Severe Weather Database 1950–2024 (`1950-2024_actual_tornadoes.csv`, public domain), whole-track rows only (71,165 tornadoes), split by `tools/build-tornadoes.py` into 271 two-degree squares in `web/public/data/tornadoes/` (4.7 MB in all, 76 KB largest). Rebuild each spring when SPC finalizes the year. Distance to straight start–end track; F scale before 1 Feb 2007, EF after |
+| Tornado history | `/tornado-history` | NOAA SPC Severe Weather Database 1950–2025 (`1950-2025_actual_tornadoes.csv`, public domain), whole-track rows only (72,788 tornadoes), split by `tools/build-tornadoes.py` into 271 two-degree squares in `web/public/data/tornadoes/` (4.7 MB in all, 76 KB largest). Rebuild each spring when SPC finalizes the year. Distance to straight start–end track; F scale before 1 Feb 2007, EF after |
 | Methane | `/methane` | NOAA GML `ch4_mm_gl.csv` (global marine surface, CORS `*`), yearly means and rises; 1750 level 729 ppb (IPCC AR6) |
 | ISS transits | `/iss-transits` | New core `findTransits`: centre line = where the line from the Sun or Moon through the ISS meets the WGS84 ellipsoid (true-of-date frame ≈ TEME); 10 s search then 0.2 s refinement, 7 days. Test: at every centre-line point the ISS is within 0.01° of the disc centre (refraction left out on both sides) |
 Unit tests confirm the Moore, Oklahoma tornadoes of 3 May 1999 (F5, 36 deaths) and 20 May 2013 (EF5, 24 deaths) in the built data.
-Checks: web 150 and core 263 unit tests, 134 click-through steps, 578 pages no broken links, axe 0 in both themes.
+| Hail history | `/hail-history` | NOAA SPC hail reports 1955–2025 (26 period files, trimmed to date, size, lat, lon on the database server and fetched once), `tools/build-hail.py` → 951 one-degree squares in `web/public/data/hail/` (11 MB in all, 80 KB largest, 17 KB gzipped); 405,825 reports after removing exact duplicates; NWS size names |
+Web unit tests also confirm the 5.9-inch El Reno hail of 31 May 2013.
+Checks: web 152 and core 263 unit tests, 135 click-through steps, 579 pages no broken links, axe 0 in both themes.

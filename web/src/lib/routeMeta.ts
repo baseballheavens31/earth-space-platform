@@ -678,6 +678,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "When the International Space Station will cross in front of the Sun or the Moon in the next week, and where to stand to see it, worked out from the latest orbit.",
   },
   {
+    path: '/hail-history',
+    title: "Hail history near me: hail reports since 1955",
+    description: "Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: the biggest stones, how often each size falls, and the months hail comes.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

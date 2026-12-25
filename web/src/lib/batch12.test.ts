@@ -56,3 +56,24 @@ describe('methane', () => {
     expect(compass8(300)).toBe('northwest');
   });
 });
+
+describe('hail history', async () => {
+  const { hailCellsNear, hailName, hailNear, summarizeHail } = await import('./batch12');
+  it('names hail sizes the way the NWS does', () => {
+    expect(hailName(1.75)).toBe('golf ball');
+    expect(hailName(1.8)).toBe('golf ball');
+    expect(hailName(4)).toBe('softball');
+    expect(hailName(0.3)).toBe('pea');
+  });
+  it('finds the 2013 El Reno area giant hail in the NOAA record', () => {
+    const keys = hailCellsNear(35.52, -97.98, 5);
+    expect(keys).toContain('35_-98');
+    const cells = keys.map((key) => ({ key, rows: JSON.parse(readFileSync(resolve(__dirname, `../../public/data/hail/${key}.json`), 'utf8')) }));
+    const list = hailNear(cells, 35.52, -97.98, 5);
+    const s = summarizeHail(list, 1955, 2025);
+    const big = s.largest.find((h) => h.date === '2013-05-31');
+    expect(big?.sizeIn).toBeCloseTo(5.9, 2);
+    expect(s.days).toBeLessThanOrEqual(s.total);
+    expect(s.byMonth[4]).toBeGreaterThan(s.byMonth[11]!);
+  });
+});
