@@ -118,6 +118,7 @@ const TornadoHistoryPage = lazyPage(() => import('./pages/TornadoHistoryPage'));
 const MethanePage = lazyPage(() => import('./pages/MethanePage'));
 const IssTransitsPage = lazyPage(() => import('./pages/IssTransitsPage'));
 const HailHistoryPage = lazyPage(() => import('./pages/HailHistoryPage'));
+const WebbImagesPage = lazyPage(() => import('./pages/WebbImagesPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -168,6 +169,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['webb-images', WebbImagesPage],
   ['hail-history', HailHistoryPage],
   ['iss-transits', IssTransitsPage],
   ['methane', MethanePage],

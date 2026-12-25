@@ -598,3 +598,10 @@ Unit tests confirm the Moore, Oklahoma tornadoes of 3 May 1999 (F5, 36 deaths) a
 | Hail history | `/hail-history` | NOAA SPC hail reports 1955–2025 (26 period files, trimmed to date, size, lat, lon on the database server and fetched once), `tools/build-hail.py` → 951 one-degree squares in `web/public/data/hail/` (11 MB in all, 80 KB largest, 17 KB gzipped); 405,825 reports after removing exact duplicates; NWS size names |
 Web unit tests also confirm the 5.9-inch El Reno hail of 31 May 2013.
 Checks: web 152 and core 263 unit tests, 135 click-through steps, 579 pages no broken links, axe 0 in both themes.
+
+## Round 52 (2026-12-25): Webb images
+
+| Tool | Where | Data or method |
+| --- | --- | --- |
+| Webb telescope images | `/webb-images` | ESA/Webb images RSS (`esawebb.org/images/feed/`, CORS `*`, CC BY 4.0, credit ESA/Webb, NASA & CSA); only esawebb.org pages and cdn.esawebb.org pictures shown; alt text is ESA/Webb's own published image description |
+Checks: web 153 unit tests, 136 click-through steps, 580 pages no broken links, axe 0 in both themes.

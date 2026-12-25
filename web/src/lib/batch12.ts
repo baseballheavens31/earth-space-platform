@@ -248,3 +248,52 @@ export function summarizeHail(list: HailReport[], firstYear: number, lastYear: n
   const largest = [...bestByDay.values()].sort((a, b) => b.sizeIn - a.sizeIn || (a.date < b.date ? 1 : -1)).slice(0, 10);
   return { total: list.length, days: days.size, atLeast1: a1, atLeast2: a2, largest, byDecade, byMonth };
 }
+
+// ---------- Webb images ----------
+
+export interface WebbImage {
+  title: string;
+  link: string;
+  image: string;
+  date: string; // ISO
+  summary: string;
+  alt: string;
+}
+
+const decode = (s: string) =>
+  s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&');
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const firstSentences = (s: string, max = 260) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  return end > 60 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+};
+
+/** ESA/Webb images RSS: title, page, screen-size picture, date, a short summary and the published image description. */
+export function parseWebbFeed(xml: string, testOrigin?: string): WebbImage[] {
+  const out: WebbImage[] = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1]!;
+    const tag = (t: string) => it.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1] ?? '';
+    const link = decode(tag('link')).trim();
+    const image = it.match(/<enclosure[^>]*url="([^"]+)"/)?.[1] ?? '';
+    const okImage = /^https:\/\/cdn\.esawebb\.org\//.test(image) || (testOrigin !== undefined && image.startsWith(`${testOrigin}/`));
+    if (!/^https:\/\/esawebb\.org\//.test(link) || !okImage) continue;
+    const html = decode(tag('description'));
+    const paras = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((p) => stripTags(p[1]!)).filter(Boolean);
+    const descPara = paras.find((p) => /^\[?\s*Image description\s*:/i.test(p));
+    const alt = descPara ? descPara.replace(/^\[?\s*Image description\s*:\s*/i, '').replace(/\]\s*$/, '').trim() : '';
+    const body = paras.filter((p) => p !== descPara);
+    const pub = new Date(tag('pubDate'));
+    out.push({
+      title: stripTags(decode(tag('title'))),
+      link,
+      image,
+      date: Number.isNaN(pub.getTime()) ? '' : pub.toISOString(),
+      summary: firstSentences(body[0] ?? ''),
+      alt,
+    });
+  }
+  return out;
+}

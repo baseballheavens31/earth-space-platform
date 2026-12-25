@@ -683,6 +683,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: the biggest stones, how often each size falls, and the months hail comes.",
   },
   {
+    path: '/webb-images',
+    title: "Latest James Webb Space Telescope images",
+    description: "The newest pictures released from the James Webb Space Telescope, with what each one shows, straight from ESA/Webb\u2019s image releases.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

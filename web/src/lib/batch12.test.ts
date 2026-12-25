@@ -77,3 +77,19 @@ describe('hail history', async () => {
     expect(s.byMonth[4]).toBeGreaterThan(s.byMonth[11]!);
   });
 });
+
+describe('Webb images feed', async () => {
+  const { parseWebbFeed } = await import('./batch12');
+  const xml = `<rss><channel>
+<item><title>Hebe in GOODS North (NIRCam Image)</title><link>https://esawebb.org/images/weic2623a/</link><description>
+&lt;img src="https://cdn.esawebb.org/x.jpg" /&gt;&lt;p&gt;Only Webb can see this. It is &lt;a href="x"&gt;very&lt;/a&gt; faint.&lt;/p&gt;
+&lt;p&gt;[&lt;em&gt;Image description&lt;/em&gt;: Thousands of galaxies on black.]&lt;/p&gt;
+</description><pubDate>Fri, 18 Dec 2026 14:00:00 +0100</pubDate><enclosure length="1" type="image/jpeg" url="https://cdn.esawebb.org/archives/images/screen/weic2623a.jpg"></enclosure></item>
+<item><title>Bad</title><link>https://evil.example/</link><enclosure url="https://cdn.esawebb.org/a.jpg"></enclosure></item>
+</channel></rss>`;
+  it('reads items, keeps only ESA/Webb links and pulls out the image description', () => {
+    const list = parseWebbFeed(xml);
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ title: 'Hebe in GOODS North (NIRCam Image)', summary: 'Only Webb can see this. It is very faint.', alt: 'Thousands of galaxies on black.', date: '2026-12-18T13:00:00.000Z' });
+  });
+});

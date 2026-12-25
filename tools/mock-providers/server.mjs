@@ -827,6 +827,12 @@ const server = http.createServer((req, res) => {
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 
+  if (url.pathname === '/webb/feed') {
+    // SYNTHETIC ESA/Webb feed: three made-up releases in the real RSS shape.
+    const item = (n, title, days) => `<item><title>${title}</title><link>https://esawebb.org/images/test${n}/</link><description>&lt;p&gt;Test release ${n}: a synthetic description of a galaxy field.&lt;/p&gt;&lt;p&gt;[&lt;em&gt;Image description&lt;/em&gt;: Test picture ${n}, galaxies on black.]&lt;/p&gt;</description><pubDate>${new Date(NOW - days * 86_400_000).toUTCString()}</pubDate><enclosure length="1" type="image/jpeg" url="http://localhost:4010/webb/img/test${n}.jpg"></enclosure></item>`;
+    res.writeHead(200, { 'Content-Type': 'application/rss+xml', 'Access-Control-Allow-Origin': '*' });
+    return res.end(`<?xml version="1.0"?><rss version="2.0"><channel><title>Test</title>${item(1, 'Test Galaxy Field (NIRCam Image)', 2)}${item(2, 'Test Nebula (MIRI Image)', 9)}${item(3, 'Test Cluster', 16)}</channel></rss>`);
+  }
   if (url.pathname === '/climate/ch4_mm_gl.csv') {
     // SYNTHETIC methane: a steady 8 ppb a year rise with a seasonal wiggle, Jan 2000 to Aug 2026, and one missing month.
     const lines = ['# SYNTHETIC test data', 'year,month,decimal,average,average_unc,trend,trend_unc'];
@@ -931,7 +937,7 @@ const server = http.createServer((req, res) => {
       list.map((e) => ({ ...e, date: `${d} ${e.date.slice(11)}`, image: e.image.replace('20261215', d.replace(/-/g, '')) })),
     );
   }
-  if (url.pathname.startsWith('/epic/archive/') || url.pathname.startsWith('/swpc-images/') || url.pathname.startsWith('/gbif/image/') || url.pathname.startsWith('/mars/img/')) {
+  if (url.pathname.startsWith('/epic/archive/') || url.pathname.startsWith('/swpc-images/') || url.pathname.startsWith('/gbif/image/') || url.pathname.startsWith('/mars/img/') || url.pathname.startsWith('/webb/img/')) {
     // SYNTHETIC image: the labelled test tile stands in for NASA's Earth photos and NOAA's Sun images.
     res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));

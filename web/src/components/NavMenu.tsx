@@ -123,6 +123,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Solar system and beyond', to: '/sunrise-on-other-planets', label: "Sunrise on other planets", hint: "The Sun from Mars to Neptune" },
   { group: 'Solar system and beyond', to: '/asteroid-impact-calculator', label: "Asteroid impact calculator", hint: "Energy and crater size" },
   { group: 'Solar system and beyond', to: '/nearest-stars', label: "Nearest stars", hint: "Our 20 closest neighbours" },
+  { group: 'Solar system and beyond', to: '/webb-images', label: "Webb telescope images", hint: "Newest pictures from Webb" },
   { group: 'Spaceflight', to: '/launches', label: 'Rocket launches', hint: 'What is going up next, with countdowns' },
   { group: 'Spaceflight', to: '/satellites', label: 'ISS tracker', hint: 'When to see the space stations pass' },
   { group: 'Spaceflight', to: '/starlink', label: 'Starlink', hint: 'Satellite trains over you, next launch' },
