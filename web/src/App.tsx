@@ -114,6 +114,9 @@ const MarsRoverPhotosPage = lazyPage(() => import('./pages/MarsRoverPhotosPage')
 const RadioBlackoutPage = lazyPage(() => import('./pages/RadioBlackoutPage'));
 const MoonTonightPage = lazyPage(() => import('./pages/MoonTonightPage'));
 const LightPollutionPage = lazyPage(() => import('./pages/LightPollutionPage'));
+const TornadoHistoryPage = lazyPage(() => import('./pages/TornadoHistoryPage'));
+const MethanePage = lazyPage(() => import('./pages/MethanePage'));
+const IssTransitsPage = lazyPage(() => import('./pages/IssTransitsPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -164,6 +167,9 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['iss-transits', IssTransitsPage],
+  ['methane', MethanePage],
+  ['tornado-history', TornadoHistoryPage],
   ['light-pollution', LightPollutionPage],
   ['moon-map-tonight', MoonTonightPage],
   ['radio-blackout', RadioBlackoutPage],

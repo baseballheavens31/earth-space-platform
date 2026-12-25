@@ -827,6 +827,18 @@ const server = http.createServer((req, res) => {
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 
+  if (url.pathname === '/climate/ch4_mm_gl.csv') {
+    // SYNTHETIC methane: a steady 8 ppb a year rise with a seasonal wiggle, Jan 2000 to Aug 2026, and one missing month.
+    const lines = ['# SYNTHETIC test data', 'year,month,decimal,average,average_unc,trend,trend_unc'];
+    for (let y = 2000; y <= 2026; y++) for (let m = 1; m <= 12; m++) {
+      if (y === 2026 && m > 8) break;
+      const trend = 1750 + (y - 2000 + (m - 1) / 12) * 8;
+      lines.push(`${y},${m},0,${(trend + 8 * Math.cos(((m - 9) / 12) * 2 * Math.PI)).toFixed(2)},1,${trend.toFixed(2)},1`);
+    }
+    lines.push('2026,9,0,-9.99,-9.99,-9.99,-9.99');
+    res.writeHead(200, { 'Content-Type': 'text/csv', 'Access-Control-Allow-Origin': '*' });
+    return res.end(lines.join('\n') + '\n');
+  }
   if (url.pathname === '/climate/co2_mm_mlo.csv') {
     // SYNTHETIC: a smooth rise with a seasonal cycle, shaped like the real record but not real values.
     const rows = ['# SYNTHETIC TEST DATA (mock server)', 'year,month,decimal date,average,deseasonalized,ndays,sdev,unc'];

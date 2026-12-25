@@ -32,6 +32,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Storms and hazards', to: '/avalanche', label: "Avalanche danger", hint: "Today\u2019s rating by zone" },
   { group: 'Storms and hazards', to: '/events', label: 'Natural events', hint: 'Wildfires, storms, eruptions and ice' },
   { group: 'Storms and hazards', to: '/disaster-declarations', label: "Disasters in your county", hint: "Every FEMA declaration since 1953" },
+  { group: 'Storms and hazards', to: '/tornado-history', label: "Tornado history", hint: "Every tornado near you since 1950" },
   { group: 'Weather', to: '/weather', label: "Weather forecast", hint: "Now, hourly and 7 days (US)" },
   { group: 'Weather', to: '/radar', label: "Weather radar", hint: "Rain and storms, last hour" },
   { group: 'Weather', to: '/rainfall-totals', label: "Rainfall totals", hint: "How much rain fell, vs normal" },
@@ -77,6 +78,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/fossils-near-me', label: "Fossils near me", hint: "What lived here, and when" },
   { group: 'Land, garden and climate', to: '/day-night-map', label: "Day and night map", hint: "Where the Sun is up now" },
   { group: 'Land, garden and climate', to: '/carbon-cycle', label: "The carbon cycle", hint: "Where our CO\u2082 goes" },
+  { group: 'Land, garden and climate', to: '/methane', label: "Methane", hint: "The global methane record" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -129,6 +131,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Spaceflight', to: '/moon-landing-sites', label: "Moon landing sites", hint: "Apollo and every lander" },
   { group: 'Spaceflight', to: '/satellite-catalog', label: "Satellite catalog search", hint: "Look up any object in orbit" },
   { group: 'Spaceflight', to: '/mars-rover-photos', label: "Mars rover photos", hint: "Newest pictures from Mars" },
+  { group: 'Spaceflight', to: '/iss-transits', label: "ISS transits", hint: "When the station crosses the Sun or Moon" },
 ];
 
 /**

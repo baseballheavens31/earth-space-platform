@@ -663,6 +663,21 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "Night lights around you seen from space in NASA\u2019s Black Marble images, with a rough Bortle-style guide to how many stars you can expect to see.",
   },
   {
+    path: '/tornado-history',
+    title: "Tornado history near me: every tornado since 1950",
+    description: "Every tornado NOAA has recorded within 10, 25 or 50 miles of a US place since 1950, with tracks on a map, ratings, deaths and injuries, and the months they happen.",
+  },
+  {
+    path: '/methane',
+    title: "Methane in the atmosphere: the global record from NOAA",
+    description: "Global methane in the air now, how fast it is rising each year, and why it matters for warming, from NOAA\u2019s worldwide air sampling since 1983.",
+  },
+  {
+    path: '/iss-transits',
+    title: "ISS transits of the Sun and Moon near me",
+    description: "When the International Space Station will cross in front of the Sun or the Moon in the next week, and where to stand to see it, worked out from the latest orbit.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

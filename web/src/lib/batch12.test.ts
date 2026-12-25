@@ -1,0 +1,58 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { cellsNear, compass8, distanceToTrackMi, parseGmlMonthly, ratingLabel, summarizeTornadoes, tornadoesNear, yearlyGrowth, type TornadoRow } from './batch12';
+
+const cell = (k: string) => JSON.parse(readFileSync(resolve(__dirname, `../../public/data/tornadoes/${k}.json`), 'utf8')) as TornadoRow[];
+
+describe('tornado history', () => {
+  it('measures distance to a track segment', () => {
+    expect(distanceToTrackMi(35, -97, [35, -97.1], [35, -96.9])).toBeCloseTo(0, 5);
+    expect(distanceToTrackMi(35.1, -97, [35, -97.1], [35, -96.9])).toBeCloseTo(6.9, 1);
+    expect(distanceToTrackMi(35, -96.8, [35, -97.1], [35, -96.9])).toBeCloseTo(5.67, 1);
+  });
+  it('picks the map squares around a place', () => {
+    expect(cellsNear(35.3, -97.5, 25)).toEqual(['34_-98']);
+    expect(cellsNear(36.1, -97.9, 25).sort()).toEqual(['34_-100', '34_-98', '36_-100', '36_-98']);
+  });
+  it('finds the Moore, Oklahoma tornadoes of 1999 and 2013 in the NOAA record', () => {
+    const moore = tornadoesNear(cell('34_-98'), 35.339, -97.487, 10);
+    const may1999 = moore.find((t) => t.date === '1999-05-03' && t.mag === 5)!;
+    const may2013 = moore.find((t) => t.date === '2013-05-20')!;
+    expect(may1999.deaths).toBe(36);
+    expect(ratingLabel(may1999)).toBe('F5');
+    expect(may2013.deaths).toBe(24);
+    expect(ratingLabel(may2013)).toBe('EF5');
+    const s = summarizeTornadoes(moore, 1950, 2024);
+    expect(s.deadliest[0]!.date).toBe('1999-05-03');
+    expect(s.byDecade).toHaveLength(8);
+    expect(s.byMonth[4]).toBeGreaterThan(s.byMonth[0]!);
+  });
+  it('labels ratings by scale era', () => {
+    expect(ratingLabel({ mag: 3, date: '2007-01-31' })).toBe('F3');
+    expect(ratingLabel({ mag: 3, date: '2007-02-01' })).toBe('EF3');
+    expect(ratingLabel({ mag: null, date: '2020-04-12' })).toBe('EF?');
+  });
+});
+
+describe('methane', () => {
+  const csv = ['# comment', 'year,month,decimal,average,average_unc,trend,trend_unc',
+    ...Array.from({ length: 24 }, (_, i) => `${2023 + Math.floor(i / 12)},${(i % 12) + 1},0,${1900 + i},1,${1899 + i},1`), '2025,1,0,-9.99,-9.99,-9.99,-9.99'].join('\n');
+  it('parses NOAA GML monthly files and skips missing values', () => {
+    const m = parseGmlMonthly(csv);
+    expect(m).toHaveLength(24);
+    expect(m[0]).toEqual({ year: 2023, month: 1, value: 1900, trend: 1899 });
+  });
+  it('works out yearly rises for complete years only', () => {
+    const g = yearlyGrowth(parseGmlMonthly(csv));
+    expect(g.map((x) => x.year)).toEqual([2023, 2024]);
+    expect(g[1]!.rise).toBeCloseTo(12, 6);
+    expect(g[0]!.rise).toBeNull();
+  });
+  it('names compass directions', () => {
+    expect(compass8(0)).toBe('north');
+    expect(compass8(134)).toBe('southeast');
+    expect(compass8(-10)).toBe('north');
+    expect(compass8(300)).toBe('northwest');
+  });
+});

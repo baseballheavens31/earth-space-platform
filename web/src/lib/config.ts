@@ -123,3 +123,6 @@ export const TIGERWEB_BASE: string = import.meta.env.VITE_TIGERWEB_BASE ?? 'http
 
 /** NASA/JPL Mars raw image feeds (Perseverance and Curiosity), CORS open. */
 export const MARS_RAW_BASE: string = import.meta.env.VITE_MARS_RAW_BASE ?? 'https://mars.nasa.gov';
+
+/** NOAA GML global monthly methane (CORS open). */
+export const CLIMATE_CH4_URL: string = CLIMATE_BASE ? `${CLIMATE_BASE}/climate/ch4_mm_gl.csv` : 'https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv';

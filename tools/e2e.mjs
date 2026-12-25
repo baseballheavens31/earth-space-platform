@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 115 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 118 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 66 : 49), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 68 : 50), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1185,6 +1185,28 @@ await step('light pollution: sky class from the night-lights tile', async () => 
   await go('/light-pollution?place=new-york');
   await waitMain(/sky, about Bortle|Could not read the night-lights image/);
   expect(!/Could not read/.test(await text('main')), 'night-lights image unreadable');
+});
+
+await step('tornado history: Moore, Oklahoma record and radius buttons', async () => {
+  await go('/tornado-history?lat=35.339&lon=-97.487');
+  await waitMain(/tornadoes within 25 miles of .* since 1950/);
+  await waitMain(/F5, May 3, 1999, OK/);
+  await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => /10 miles/.test(b.textContent ?? ''))?.click());
+  await waitMain(/within 10 miles of/);
+  expect(page.url().includes('r=10'), 'radius in the address');
+});
+
+await step('methane: latest level and yearly table', async () => {
+  await go('/methane');
+  await waitMain(/parts per billion in August 2026/);
+  expect((await page.$$('main table tbody tr')).length === 12, 'twelve yearly rows');
+  await waitMain(/2025\s*1953\.7\s*8\.0/);
+});
+
+await step('iss transits: safety note and a computed answer', async () => {
+  await go('/iss-transits?place=new-york');
+  await waitMain(/certified solar filter/);
+  await waitMain(/(transits?|No transits) within 30 miles of New York in the next 7 days/);
 });
 
 await step('theme switch toggles and persists', async () => {
