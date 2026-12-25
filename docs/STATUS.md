@@ -623,3 +623,7 @@ Branch `server-copy-tools` (pushed, not merged) has finished pages for fireballs
 After applying: check each dataset has a row in `provider_cache`, rerun the click-through tests on the branch (the Greenland step was reworded last), merge, deploy.
 
 Still without a source: meteorite landings (NASA's file moved to data.nasa.gov/docs/legacy/meteorite_landings/Meteorite_Landings.csv, which neither our database server nor this workspace can reach) and dark sky places (no open dataset; Wikidata is blocked from the server).
+
+## Round 55 (2026-12-25): both migrations applied, six tools live
+
+Applied `batch3_fireballs_greenland` and `more_server_copies` (division slugs corrected to the database's list: asteroids, polar, astronomy, missions, satellites). First copies: 1,074 fireballs (newest 4 Oct 2026); Greenland median plus 2012 and 2025 (NSIDC's API returns nothing for 2026 and 2025 ends 24 Sept, so the page says it shows the latest published season); 6,488 exoplanets (TAP timed out once at 60 s, then succeeded); 300 GraceDB alerts (newest S251118cm, end of O4); 100 launches (303 attempts in 2026); 35,468 objects in orbit, 17,664 working. Merged `server-copy-tools`. Checks: 164 unit tests, 138 click-through steps, 587 pages, axe 0 both themes. 78 of 80 tools live.
