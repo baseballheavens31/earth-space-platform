@@ -81,6 +81,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/day-night-map', label: "Day and night map", hint: "Where the Sun is up now" },
   { group: 'Land, garden and climate', to: '/carbon-cycle', label: "The carbon cycle", hint: "Where our CO\u2082 goes" },
   { group: 'Land, garden and climate', to: '/methane', label: "Methane", hint: "The global methane record" },
+  { group: 'Land, garden and climate', to: '/greenland-melt', label: "Greenland melt", hint: "Ice sheet melt this year" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [
@@ -125,6 +126,9 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Solar system and beyond', to: '/asteroid-impact-calculator', label: "Asteroid impact calculator", hint: "Energy and crater size" },
   { group: 'Solar system and beyond', to: '/nearest-stars', label: "Nearest stars", hint: "Our 20 closest neighbours" },
   { group: 'Solar system and beyond', to: '/webb-images', label: "Webb telescope images", hint: "Newest pictures from Webb" },
+  { group: 'Solar system and beyond', to: '/fireballs', label: "Fireballs", hint: "Big meteors caught by sensors" },
+  { group: 'Solar system and beyond', to: '/exoplanets', label: "Exoplanets", hint: "Planets around other stars" },
+  { group: 'Solar system and beyond', to: '/gravitational-waves', label: "Gravitational waves", hint: "Black hole mergers detected" },
   { group: 'Spaceflight', to: '/launches', label: 'Rocket launches', hint: 'What is going up next, with countdowns' },
   { group: 'Spaceflight', to: '/satellites', label: 'ISS tracker', hint: 'When to see the space stations pass' },
   { group: 'Spaceflight', to: '/starlink', label: 'Starlink', hint: 'Satellite trains over you, next launch' },
@@ -135,6 +139,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Spaceflight', to: '/satellite-catalog', label: "Satellite catalog search", hint: "Look up any object in orbit" },
   { group: 'Spaceflight', to: '/mars-rover-photos', label: "Mars rover photos", hint: "Newest pictures from Mars" },
   { group: 'Spaceflight', to: '/iss-transits', label: "ISS transits", hint: "When the station crosses the Sun or Moon" },
+  { group: 'Spaceflight', to: '/launch-history', label: "Launch history", hint: "The last 100 launches" },
+  { group: 'Spaceflight', to: '/space-junk', label: "Space junk counter", hint: "How crowded orbit is" },
 ];
 
 /**

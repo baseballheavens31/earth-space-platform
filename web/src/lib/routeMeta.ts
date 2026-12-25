@@ -693,6 +693,36 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average: named storms, hurricanes, majors and storm energy (ACE).",
   },
   {
+    path: '/fireballs',
+    title: "Fireballs: big meteors seen by US government sensors",
+    description: "Bright fireballs detected by US government sensors since 1988: where and how high each one exploded, how fast it was going and how much energy it released.",
+  },
+  {
+    path: '/greenland-melt',
+    title: "Greenland ice sheet melt: this year against the average",
+    description: "How much of the Greenland ice sheet is melting at the surface each day from April to October, against 2012\u2019s record and the 1981\u20132010 median, from NSIDC.",
+  },
+  {
+    path: '/exoplanets',
+    title: "Exoplanets: every confirmed planet beyond the Solar System",
+    description: "How many planets have been found around other stars, how they were discovered, the nearest ones and the few rocky, temperate worlds, from NASA\u2019s Exoplanet Archive.",
+  },
+  {
+    path: '/gravitational-waves',
+    title: "Gravitational waves: the latest LIGO, Virgo and KAGRA alerts",
+    description: "Public alerts from the LIGO, Virgo and KAGRA gravitational-wave detectors: when black holes or neutron stars merged and how sure scientists are it was real.",
+  },
+  {
+    path: '/launch-history',
+    title: "Recent rocket launches worldwide and how they went",
+    description: "The last 100 orbital rocket launches around the world: rocket, launch company, site, mission and whether each one reached orbit, with this year\u2019s total.",
+  },
+  {
+    path: '/space-junk',
+    title: "Space junk: how many objects are in orbit around Earth",
+    description: "How many tracked objects circle Earth today, how many are working satellites, dead satellites, rocket stages and debris, which orbits they use and who owns them.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

@@ -781,6 +781,49 @@ const CACHE = {
   },
 };
 
+// SYNTHETIC server copies for the fireball, Greenland, exoplanet, gravitational-wave, launch and space junk pages.
+const cacheRow = (id, body, agoMin = 90) => ({ dataset_id: id, source_url: 'mock', fetched_at: agoIso(agoMin * 60_000), body });
+Object.assign(CACHE, {
+  'cneos-fireballs': cacheRow('cneos-fireballs', {
+    signature: { source: 'SYNTHETIC', version: '1.2' }, count: '4', fields: ['date', 'energy', 'impact-e', 'lat', 'lat-dir', 'lon', 'lon-dir', 'alt', 'vel'],
+    data: [
+      ['2026-11-02 08:15:00', '12.0', '0.35', '20.5', 'N', '150.2', 'W', '31.0', '18.2'],
+      ['2026-06-10 22:01:00', '3.1', '0.11', '', '', '', '', '', null],
+      ['2013-02-15 03:20:33', '3750', '440', '54.8', 'N', '61.1', 'E', '23.3', '18.6'],
+      ['2009-10-08 02:57:00', '40', '0.5', '4.2', 'S', '120.6', 'E', '19.1', '20.1'],
+    ],
+  }),
+  'nsidc-greenland-melt': cacheRow('nsidc-greenland-melt', (() => {
+    const curve = (peakKm2) => Array.from({ length: 214 }, (_, i) => [91 + i, Math.round(peakKm2 * Math.exp(-(((91 + i - 200) / 35) ** 2)))]);
+    return { median: curve(300000), years: { 2012: curve(1500000), 2025: curve(420000), 2026: curve(360000) }, iceSheetKm2: 1710000 };
+  })()),
+  exoplanets: cacheRow('exoplanets', [
+    { pl_name: 'Test Prime b', hostname: 'Test Prime', disc_year: 2026, discoverymethod: 'Transit', pl_rade: 1.1, pl_bmasse: 1.3, pl_orbper: 12.4, sy_dist: 12.2, pl_eqt: 255 },
+    { pl_name: 'Test Prime c', hostname: 'Test Prime', disc_year: 2026, discoverymethod: 'Transit', pl_rade: 3.0, pl_bmasse: 9, pl_orbper: 40, sy_dist: 12.2, pl_eqt: 180 },
+    { pl_name: 'Nearby Giant b', hostname: 'Nearby Giant', disc_year: 2001, discoverymethod: 'Radial Velocity', pl_rade: 12, pl_bmasse: 600, pl_orbper: 1200, sy_dist: 3.2, pl_eqt: null },
+    { pl_name: 'Hot Thing b', hostname: 'Hot Thing', disc_year: 2015, discoverymethod: 'Transit', pl_rade: 14, pl_bmasse: 300, pl_orbper: 0.9, sy_dist: 210, pl_eqt: 2100 },
+  ]),
+  'gracedb-superevents': cacheRow('gracedb-superevents', {
+    numRows: 3, superevents: [
+      { superevent_id: 'S251118cm', category: 'Production', t_0: 1447504872.73, far: 5.9e-6, labels: ['LOW_SIGNIF_LOCKED'], preferred_event_data: { group: 'CBC', instruments: 'H1,L1', far: 5.9e-6 } },
+      { superevent_id: 'S251020ab', category: 'Production', t_0: 1445040018.0, far: 1.0e-12, labels: ['SIGNIF_LOCKED', 'ADVOK'], preferred_event_data: { group: 'CBC', instruments: 'H1,L1,V1', far: 1.0e-12 } },
+      { superevent_id: 'S250901x', category: 'Production', t_0: 1440720018.0, far: 2.0e-9, labels: ['SIGNIF_LOCKED', 'ADVNO'], preferred_event_data: { group: 'CBC', instruments: 'H1,L1', far: 2.0e-9 } },
+    ],
+  }),
+  'll2-launches-previous': cacheRow('ll2-launches-previous', {
+    count: 7700,
+    launches: [
+      { net: agoIso(20 * 3_600_000), name: 'Test Rocket 9 | Test Sats Group 1', rocket: 'Test Rocket 9', mission: 'Test Sats Group 1', type: 'Communications', orbit: 'LEO', provider: 'Test Launch Company', providerAbbrev: 'TLC', site: 'Test Coast Launch Site, USA', country: 'United States of America', status: 'Success', failreason: null, designator: '2026-300', yearCount: 310 },
+      { net: agoIso(50 * 3_600_000), name: 'Example March 2 | Example Sat', rocket: 'Example March 2', mission: 'Example Sat', type: 'Earth Science', orbit: 'SSO', provider: 'Example Aerospace', providerAbbrev: 'EXA', site: 'Example Inland Site, China', country: 'China', status: 'Success', failreason: null, designator: '2026-299', yearCount: 309 },
+      { net: agoIso(90 * 3_600_000), name: 'Small Lifter | Demo', rocket: 'Small Lifter', mission: 'Demo', type: 'Test Flight', orbit: 'LEO', provider: 'Startup Rockets', providerAbbrev: null, site: 'Island Pad, New Zealand', country: 'New Zealand', status: 'Failure', failreason: 'Second stage shut down early (synthetic).', designator: null, yearCount: 308 },
+    ],
+  }),
+  'satcat-counts': cacheRow('satcat-counts', {
+    tracked: 70000, inOrbit: 35000, byType: { PAY: 20000, 'R/B': 2500, DEB: 12490, UNK: 10 }, activePayloads: 17000,
+    byOrbit: { leo: 29000, meo: 1000, geo: 1400, heo: 2600 }, decayed: 35000, beyondEarth: 300, topOwners: [['US', 18000], ['PRC', 6500], ['CIS', 6400]],
+  }),
+});
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');

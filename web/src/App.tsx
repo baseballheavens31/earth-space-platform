@@ -120,6 +120,12 @@ const IssTransitsPage = lazyPage(() => import('./pages/IssTransitsPage'));
 const HailHistoryPage = lazyPage(() => import('./pages/HailHistoryPage'));
 const WebbImagesPage = lazyPage(() => import('./pages/WebbImagesPage'));
 const HurricaneSeasonsPage = lazyPage(() => import('./pages/HurricaneSeasonsPage'));
+const FireballsPage = lazyPage(() => import('./pages/FireballsPage'));
+const GreenlandMeltPage = lazyPage(() => import('./pages/GreenlandMeltPage'));
+const ExoplanetsPage = lazyPage(() => import('./pages/ExoplanetsPage'));
+const GravitationalWavesPage = lazyPage(() => import('./pages/GravitationalWavesPage'));
+const LaunchHistoryPage = lazyPage(() => import('./pages/LaunchHistoryPage'));
+const SpaceJunkPage = lazyPage(() => import('./pages/SpaceJunkPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -170,6 +176,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['space-junk', SpaceJunkPage],
+  ['launch-history', LaunchHistoryPage],
+  ['gravitational-waves', GravitationalWavesPage],
+  ['exoplanets', ExoplanetsPage],
+  ['greenland-melt', GreenlandMeltPage],
+  ['fireballs', FireballsPage],
   ['hurricane-seasons', HurricaneSeasonsPage],
   ['webb-images', WebbImagesPage],
   ['hail-history', HailHistoryPage],

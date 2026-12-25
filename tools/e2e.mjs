@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 121 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 127 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 70 : 51), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 71 : 56), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1219,6 +1219,29 @@ await step('hurricane seasons: latest season, pick 2005, switch ocean', async ()
   expect(page.url().includes('year=2005'), 'year in the address');
   await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => /Eastern Pacific/.test(b.textContent ?? ''))?.click());
   await waitMain(/The 2025 Eastern Pacific season/);
+});
+
+await step('server copies: fireballs, Greenland, exoplanets, gravitational waves, launches, space junk', async () => {
+  await go('/fireballs');
+  await waitMain(/4 fireballs reported since 2009/);
+  await waitMain(/Feb 15, 2013: about 440 kilotons of TNT, 54\.8° N, 61\.1° E/);
+  await go('/greenland-melt');
+  await waitMain(/2026: \d+% of a normal season’s melt/);
+  await go('/exoplanets');
+  await waitMain(/4 confirmed planets around 3 stars/);
+  await page.type('main input', 'prime');
+  await waitMain(/Test Prime c: Neptune-like/);
+  await go('/gravitational-waves');
+  await waitMain(/No new alerts for [\d,]+ days: the detectors are between observing runs/);
+  expect(!(await text('main')).includes('S250901x'), 'retracted alert hidden');
+  await waitMain(/S251020ab/);
+  await go('/launch-history');
+  await waitMain(/310 orbital launch attempts so far in 2026/);
+  await page.select('#launch-country', 'New Zealand');
+  await waitMain(/What went wrong: Second stage shut down early/);
+  await go('/space-junk');
+  await waitMain(/35,000 tracked objects in orbit/);
+  await waitMain(/Dead satellites: 3,000/);
 });
 
 await step('methane: latest level and yearly table', async () => {
