@@ -99,6 +99,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/constellations', label: "The 88 constellations", hint: "Every constellation, and when to look" },
   { group: 'Tonight’s sky', to: '/brightest-stars', label: "Brightest stars", hint: "The top 25, ranked" },
   { group: 'Tonight’s sky', to: '/night-sky-on-my-birthday', label: "Sky on your birthday", hint: "The sky on any night" },
+  { group: 'Tonight’s sky', to: '/moon-map-tonight', label: "Moon map tonight", hint: "Craters to look for tonight" },
+  { group: 'Tonight’s sky', to: '/light-pollution', label: "Light pollution", hint: "How dark is your sky?" },
   { group: 'Sun and space weather', to: '/space-weather', label: 'Aurora and space weather', hint: 'Aurora forecast, geomagnetic storms, the Sun' },
   { group: 'Sun and space weather', to: '/sun-today', label: "The Sun today", hint: "Live in six colours of ultraviolet" },
   { group: 'Sun and space weather', to: '/solar-cycle', label: "Solar cycle", hint: "Sunspots now and the forecast" },
@@ -106,6 +108,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Sun and space weather', to: '/seasons', label: 'Solstices and equinoxes', hint: 'When the seasons turn, and day length' },
   { group: 'Sun and space weather', to: '/leap-seconds', label: "Leap seconds", hint: "Earth\u2019s spin and our clocks" },
   { group: 'Sun and space weather', to: '/past-eclipses', label: "Past eclipses here", hint: "Every eclipse since 1950" },
+  { group: 'Sun and space weather', to: '/radio-blackout', label: "Radio blackouts", hint: "Flare effects on radio and GPS" },
   { group: 'Solar system and beyond', to: '/planets', label: 'The planets', hint: 'Distances now and best viewing dates' },
   { group: 'Solar system and beyond', to: '/solar-system-map', label: "Solar system map", hint: "Where the planets are now" },
   { group: 'Solar system and beyond', to: '/planet-weight-age', label: "Weight and age on planets", hint: "Your weight and age elsewhere" },
@@ -124,6 +127,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Spaceflight', to: '/people-in-space', label: "People in space", hint: "Who is in orbit now" },
   { group: 'Spaceflight', to: '/bright-satellites', label: "Bright satellites tonight", hint: "Hubble and the brightest 100" },
   { group: 'Spaceflight', to: '/moon-landing-sites', label: "Moon landing sites", hint: "Apollo and every lander" },
+  { group: 'Spaceflight', to: '/satellite-catalog', label: "Satellite catalog search", hint: "Look up any object in orbit" },
+  { group: 'Spaceflight', to: '/mars-rover-photos', label: "Mars rover photos", hint: "Newest pictures from Mars" },
 ];
 
 /**

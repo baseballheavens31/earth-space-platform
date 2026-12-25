@@ -574,3 +574,15 @@ Checks: web 129 unit tests, 121 click-through steps, 476 pages no broken links, 
 | Past eclipses here | `/past-eclipses` | `localSolarEclipses` and `upcomingLunarEclipses` + `lunarEclipseView` from 1950 to now |
 | Moon landing sites | `/moon-landing-sites` | 16 near-side soft landings 1966–2025, orthographic map |
 Checks: web 133 unit tests, 126 click-through steps, 570 pages no broken links, axe 0 in both themes.
+
+## Round 50 (2026-12-25): batch 11 (orbit, Mars, Moon and night-sky tools)
+
+| Tool | Where | Data or method |
+| --- | --- | --- |
+| Satellite catalog search | `/satellite-catalog` | CelesTrak SATCAT JSON (`satcat/records.php`, by name, catalog number or launch ID); nicknames such as Hubble → HST |
+| Mars rover photos | `/mars-rover-photos` | NASA/JPL raw image feeds for Perseverance and Curiosity (`VITE_MARS_RAW_BASE`); only mars.nasa.gov links shown; readable camera names |
+| Radio blackouts | `/radio-blackout` | SWPC GOES `xrays-6-hour.json` → NOAA R scale; SWPC D-RAP global image |
+| Moon map tonight | `/moon-map-tonight` | astronomy-engine phase → Sun's selenographic longitude; craters within ~14° of the terminator labelled |
+| Light pollution | `/light-pollution` | NASA GIBS `VIIRS_Black_Marble` (2016) tiles; one level-8 pixel read in the browser (GIBS sends CORS `*`) → rough Bortle class; `RasterMap` layers now accept `maxzoom` |
+Live feeds checked from the server on 25 Dec: GIBS tile, SWPC X-rays and D-RAP, both Mars feeds all 200 with `access-control-allow-origin: *`. Curiosity's feed gives relative page links (`/raw_images/<id>`); these are resolved to mars.nasa.gov.
+Checks: web 143 unit tests, 131 click-through steps, 575 pages no broken links, axe 0 in both themes.

@@ -919,7 +919,7 @@ const server = http.createServer((req, res) => {
       list.map((e) => ({ ...e, date: `${d} ${e.date.slice(11)}`, image: e.image.replace('20261215', d.replace(/-/g, '')) })),
     );
   }
-  if (url.pathname.startsWith('/epic/archive/') || url.pathname.startsWith('/swpc-images/') || url.pathname.startsWith('/gbif/image/')) {
+  if (url.pathname.startsWith('/epic/archive/') || url.pathname.startsWith('/swpc-images/') || url.pathname.startsWith('/gbif/image/') || url.pathname.startsWith('/mars/img/')) {
     // SYNTHETIC image: the labelled test tile stands in for NASA's Earth photos and NOAA's Sun images.
     res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
@@ -1242,6 +1242,35 @@ const server = http.createServer((req, res) => {
       );
     });
     return;
+  }
+  // Batch 11 stand-ins (SYNTHETIC): GOES X-rays (an M2 flare 3 hours ago, C-class now), SATCAT, Mars raw images.
+  if (url.pathname === '/json/goes/primary/xrays-6-hour.json') {
+    const rows = [];
+    for (let i = 360; i >= 0; i--) {
+      const t = new Date(NOW - i * 60_000).toISOString().replace('.000Z', 'Z');
+      const flux = i === 180 ? 2.1e-5 : 3.2e-6;
+      rows.push({ time_tag: t, satellite: 18, flux, energy: '0.1-0.8nm' }, { time_tag: t, satellite: 18, flux: flux / 10, energy: '0.05-0.4nm' });
+    }
+    return send(res, 200, rows);
+  }
+  if (url.pathname === '/celestrak/satcat/records.php') {
+    const name = (url.searchParams.get('NAME') ?? '').toUpperCase();
+    const cat = url.searchParams.get('CATNR');
+    const all = [
+      { OBJECT_NAME: 'HST', OBJECT_ID: '1990-037B', NORAD_CAT_ID: 20580, OBJECT_TYPE: 'PAY', OPS_STATUS_CODE: '+', OWNER: 'US', LAUNCH_DATE: '1990-04-24', DECAY_DATE: '', PERIOD: 95.2, INCLINATION: 28.5, APOGEE: 520, PERIGEE: 510 },
+      { OBJECT_NAME: 'ISS (ZARYA)', OBJECT_ID: '1998-067A', NORAD_CAT_ID: 25544, OBJECT_TYPE: 'PAY', OPS_STATUS_CODE: '+', OWNER: 'ISS', LAUNCH_DATE: '1998-11-20', DECAY_DATE: '', PERIOD: 92.9, INCLINATION: 51.6, APOGEE: 422, PERIGEE: 415 },
+      { OBJECT_NAME: 'SL-1 R/B', OBJECT_ID: '1957-001A', NORAD_CAT_ID: 1, OBJECT_TYPE: 'R/B', OPS_STATUS_CODE: 'D', OWNER: 'CIS', LAUNCH_DATE: '1957-10-04', DECAY_DATE: '1957-12-01', PERIOD: 96.2, INCLINATION: 65.1, APOGEE: 938, PERIGEE: 214 },
+    ];
+    const hits = all.filter((r) => (cat && String(r.NORAD_CAT_ID) === cat) || (name && r.OBJECT_NAME.includes(name)));
+    if (!hits.length) { res.writeHead(200, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' }); return res.end('No SATCAT records found'); }
+    return send(res, 200, hits);
+  }
+  if (url.pathname === '/mars/rss/api/') {
+    const images = Array.from({ length: 6 }, (_, i) => ({ sol: 2077 - i, date_taken_utc: new Date(NOW - (i + 1) * 86_400_000).toISOString().slice(0, 19), camera: { instrument: 'NAVCAM_LEFT' }, link: 'https://mars.nasa.gov/mars2020/multimedia/raw-images/', image_files: { small: `http://localhost:4010/mars/img/p-${i}.jpg`, large: `http://localhost:4010/mars/img/p-${i}.jpg` } }));
+    return send(res, 200, { images });
+  }
+  if (url.pathname === '/mars/api/v1/raw_image_items/') {
+    return send(res, 200, { items: Array.from({ length: 4 }, (_, i) => ({ sol: 5112 - i, instrument: 'MAST_RIGHT', date_taken: new Date(NOW - (i + 1) * 86_400_000).toISOString(), https_url: `http://localhost:4010/mars/img/c-${i}.jpg`, link: null })) });
   }
   // Batch 7 stand-ins (SYNTHETIC): NWS stations and observations, USGS design values, TIGERweb county, OpenFEMA.
   if (url.pathname === '/nws/gridpoints/TST/1,1/stations') {

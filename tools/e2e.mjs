@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 110 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 115 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 66 : 44), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 66 : 49), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1150,6 +1150,41 @@ await step('moon landing sites: map and picker', async () => {
   await waitMain(/Apollo 11, 1969/);
   await page.select('#site-pick', '12');
   await waitMain(/Chandrayaan-3, 2023/);
+});
+
+await step('satellite catalog: search by name and by number', async () => {
+  await go('/satellite-catalog?q=hubble');
+  await waitMain(/1 result for “hubble”/);
+  await waitMain(/HST/);
+  await go('/satellite-catalog?q=1');
+  await waitMain(/SL-1 R\/B/);
+  await go('/satellite-catalog?q=zzzz');
+  await waitMain(/Nothing found for “zzzz”/);
+});
+
+await step('mars rover photos: both rovers', async () => {
+  await go('/mars-rover-photos');
+  await page.waitForSelector('main img[src*="/mars/img/p-0"]', { timeout: 15000 });
+  await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => /Curiosity/.test(b.textContent ?? ''))?.click());
+  await page.waitForSelector('main img[src*="/mars/img/c-0"]', { timeout: 15000 });
+});
+
+await step('radio blackout: current level and recent peak', async () => {
+  await go('/radio-blackout');
+  await waitMain(/No radio blackout now/);
+  await waitMain(/Strongest in the last 6 hours: M2\.1/);
+});
+
+await step('moon map tonight: phase and terminator features', async () => {
+  await go('/moon-map-tonight');
+  await waitMain(/% lit/);
+  expect((await page.$$('main svg[role=img] circle')).length > 5, 'moon features drawn');
+});
+
+await step('light pollution: sky class from the night-lights tile', async () => {
+  await go('/light-pollution?place=new-york');
+  await waitMain(/sky, about Bortle|Could not read the night-lights image/);
+  expect(!/Could not read/.test(await text('main')), 'night-lights image unreadable');
 });
 
 await step('theme switch toggles and persists', async () => {

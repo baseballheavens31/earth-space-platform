@@ -109,6 +109,11 @@ const NearestStarsPage = lazyPage(() => import('./pages/NearestStarsPage'));
 const BirthdaySkyPage = lazyPage(() => import('./pages/BirthdaySkyPage'));
 const PastEclipsesPage = lazyPage(() => import('./pages/PastEclipsesPage'));
 const MoonLandingSitesPage = lazyPage(() => import('./pages/MoonLandingSitesPage'));
+const SatelliteCatalogPage = lazyPage(() => import('./pages/SatelliteCatalogPage'));
+const MarsRoverPhotosPage = lazyPage(() => import('./pages/MarsRoverPhotosPage'));
+const RadioBlackoutPage = lazyPage(() => import('./pages/RadioBlackoutPage'));
+const MoonTonightPage = lazyPage(() => import('./pages/MoonTonightPage'));
+const LightPollutionPage = lazyPage(() => import('./pages/LightPollutionPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -159,6 +164,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['light-pollution', LightPollutionPage],
+  ['moon-map-tonight', MoonTonightPage],
+  ['radio-blackout', RadioBlackoutPage],
+  ['mars-rover-photos', MarsRoverPhotosPage],
+  ['satellite-catalog', SatelliteCatalogPage],
   ['moon-landing-sites', MoonLandingSitesPage],
   ['past-eclipses', PastEclipsesPage],
   ['night-sky-on-my-birthday', BirthdaySkyPage],

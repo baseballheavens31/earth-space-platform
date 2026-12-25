@@ -11,6 +11,8 @@ export interface RasterLayer {
   /** Tile URL templates ({z}/{x}/{y}, or {bbox-epsg-3857} for WMS). */
   tiles: string[];
   attribution?: string;
+  /** Highest zoom the tiles exist at; the map enlarges them beyond it. */
+  maxzoom?: number;
 }
 
 /**
@@ -70,7 +72,7 @@ export default function RasterMap({
     const want = new Set(layers.map((l) => l.id));
     for (const l of layers) {
       if (map.getSource(l.id)) continue;
-      map.addSource(l.id, { type: 'raster', tiles: l.tiles, tileSize: 256, attribution: l.attribution });
+      map.addSource(l.id, { type: 'raster', tiles: l.tiles, tileSize: 256, attribution: l.attribution, ...(l.maxzoom !== undefined ? { maxzoom: l.maxzoom } : {}) });
       map.addLayer({ id: l.id, type: 'raster', source: l.id, paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 } });
     }
     for (const layer of map.getStyle().layers ?? []) {

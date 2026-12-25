@@ -638,6 +638,31 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "A map of where every crewed Apollo mission and the robotic landers from Luna 9 to Blue Ghost touched down on the Moon\u2019s near side.",
   },
   {
+    path: '/satellite-catalog',
+    title: "Satellite catalog search: look up any object in orbit",
+    description: "Search every tracked object in orbit by name or number: owner, launch date, orbit, and whether it is still up, from the US Space Force catalog via CelesTrak.",
+  },
+  {
+    path: '/mars-rover-photos',
+    title: "Latest Mars rover photos from Perseverance and Curiosity",
+    description: "The newest raw pictures from NASA\u2019s Perseverance and Curiosity rovers on Mars, usually within a day or two of being taken.",
+  },
+  {
+    path: '/radio-blackout',
+    title: "Radio blackout and GPS impact from solar flares right now",
+    description: "Whether a solar flare is causing a radio blackout now, the R1 to R5 level, a map of where shortwave radio is absorbed, and what it means for GPS.",
+  },
+  {
+    path: '/moon-map-tonight',
+    title: "Moon map tonight: craters and seas to see on the terminator",
+    description: "Which seas and craters are sunlit on the Moon tonight, and which sit on the terminator, where long shadows make them easy to see in binoculars.",
+  },
+  {
+    path: '/light-pollution',
+    title: "Light pollution near me: how dark is my sky?",
+    description: "Night lights around you seen from space in NASA\u2019s Black Marble images, with a rough Bortle-style guide to how many stars you can expect to see.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
