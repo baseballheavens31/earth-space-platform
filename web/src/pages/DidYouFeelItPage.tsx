@@ -74,11 +74,16 @@ export default function DidYouFeelItPage() {
       async (s: AbortSignal) => {
         const start = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 19);
         const weekStart = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 19);
+        // USGS can only sort by time or magnitude, so fetch the week's widely felt quakes and sort by reports here.
+        // The worldwide list is extra: if it fails, still show what was felt near the place.
         const [near, world] = await Promise.all([
           query({ latitude: place.lat.toFixed(3), longitude: place.lon.toFixed(3), maxradiuskm: '500', starttime: start, orderby: 'time', limit: '30' }, s),
-          query({ starttime: weekStart, orderby: 'felt', limit: '8', minfelt: '25' }, s),
+          query({ starttime: weekStart, orderby: 'time', limit: '200', minfelt: '25' }, s).catch((e: unknown) => {
+            if (s.aborted) throw e;
+            return [];
+          }),
         ]);
-        return { near, world: world.sort((a, b) => (b.ext.feltReports ?? 0) - (a.ext.feltReports ?? 0)) };
+        return { near, world: world.sort((a, b) => (b.ext.feltReports ?? 0) - (a.ext.feltReports ?? 0)).slice(0, 8) };
       },
       [place.lat, place.lon],
     ),

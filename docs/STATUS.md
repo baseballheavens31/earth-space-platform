@@ -635,3 +635,10 @@ Applied `trim_gracedb_exoplanets`: `ops.refresh_gracedb()` keeps only the fields
 ## Round 57 (2026-12-25): dark sky places
 
 `/dark-sky-places`: 283 certified International Dark Sky Places (144 parks, 27 reserves, 24 sanctuaries, 67 communities, 21 urban night sky places) from DarkSky International's public listing (its WordPress `darksky_place` data, read 25 Dec), excluding approved lodgings and resorts. Coordinates from OpenStreetMap Nominatim (one request a second, identified user agent), then checked: 27 wrong or missing matches fixed by hand from DarkSky's own descriptions (e.g. ARTIS Amsterdam, Great Barrier not Little Barrier, Elan Valley, Cranborne Chase, Rockport State Park in Utah, Stacy Park in Olivette), every point inside its country's bounds, 47 large areas marked approximate. Data in `web/src/data/dark-sky-places.json`; refresh by hand when DarkSky adds places. 79 of 80 tools live; meteorite landings still needs NASA's file.
+
+## Round 58 (2026-12-25): live check in a real browser
+
+Loaded all 146 linked pages, the Spanish pages and sample city, constellation, eclipse and earthquake pages on the live site in Chrome with real data, and exercised the interactive tools (satellite search, rover and Webb images, ISS transits, tornado and hail history, exoplanet search, the six server-copy tools). Two real bugs, both missed by the stand-in server:
+- `/did-you-feel-it`: the worldwide list asked USGS for `orderby=felt`, which it rejects (HTTP 400) and which blanked the page. Now fetched by time and sorted by felt reports in the page; a failure there no longer hides the local results. The stand-in server now rejects sort orders USGS does not accept.
+- `/light-pollution`: tile URLs repeated `wmts/epsg3857/best` (already part of `GIBS_BASE`), so every night-lights tile was HTTP 400. Fixed; the stand-in now rejects the doubled path.
+Checks: 167 unit tests, 139 click-through steps, 588 pages.

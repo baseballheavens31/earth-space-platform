@@ -854,6 +854,9 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/fdsnws/event/1/query') {
+    // Like the real service: only these sort orders are accepted.
+    const ob = url.searchParams.get('orderby');
+    if (ob && !['time', 'time-asc', 'magnitude', 'magnitude-asc'].includes(ob)) return send(res, 400, { error: `Bad orderby value "${ob}"` });
     const q = url.searchParams;
     const lat = Number(q.get('latitude'));
     const lon = Number(q.get('longitude'));
@@ -986,6 +989,8 @@ const server = http.createServer((req, res) => {
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
   }
   if (url.pathname.startsWith('/gibs/')) {
+    // The base already stands for .../wmts/epsg3857/best; a second copy of that path is a bug, as on the real service (HTTP 400).
+    if (url.pathname.includes('/wmts/')) { res.writeHead(400, { 'Access-Control-Allow-Origin': '*' }); return res.end('bad path'); }
     // SYNTHETIC imagery tile: the same labelled grid for every tile, so maps load without NASA.
     res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));

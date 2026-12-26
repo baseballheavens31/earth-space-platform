@@ -10,7 +10,7 @@ import { GIBS_BASE } from '../lib/config';
 
 const RasterMap = lazy(() => import('../components/RasterMap'));
 const LAYER = 'VIIRS_Black_Marble';
-const tileUrl = (z: number | string, y: number | string, x: number | string) => `${GIBS_BASE}/wmts/epsg3857/best/${LAYER}/default/2016-01-01/GoogleMapsCompatible_Level8/${z}/${y}/${x}.png`;
+const tileUrl = (z: number | string, y: number | string, x: number | string) => `${GIBS_BASE}/${LAYER}/default/2016-01-01/GoogleMapsCompatible_Level8/${z}/${y}/${x}.png`;
 
 /** Average brightness of the Black Marble pixels around a point (0–255), read from a map tile in the browser. */
 function useBrightness(lat: number, lon: number): number | null | 'error' {
