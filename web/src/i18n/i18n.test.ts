@@ -105,6 +105,14 @@ describe('translated pages', () => {
     expect(missing).toEqual([]);
   });
 
+  it('translates USGS place descriptions', async () => {
+    const { QUAKE_MESSAGES, quakePlace } = await import('./messages/quakes');
+    expect(quakePlace('12 km SSW of Ojai, CA', QUAKE_MESSAGES.de)).toBe('12 km SSW von Ojai, CA');
+    expect(quakePlace('5 km ENE of Lima, Peru', QUAKE_MESSAGES.pt)).toBe('a 5 km LNL de Lima, Peru');
+    expect(quakePlace('30 km W of Nice, France', QUAKE_MESSAGES.fr)).toBe('à 30 km O de Nice, France');
+    expect(quakePlace('Fiji region', QUAKE_MESSAGES.fr)).toBe('Fiji region');
+  });
+
   it('every language has its address prefix and tags', () => {
     expect(LOCALES.pt.hreflang).toEqual(['pt-BR', 'pt']);
     expect(localeOfPath('/pt/eclipses/2027-02-06')).toBe('pt');

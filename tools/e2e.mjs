@@ -1455,6 +1455,21 @@ await step('aurora pages in Spanish, Portuguese, German and French', async () =>
   await page.waitForFunction(() => location.pathname === '/space-weather');
 });
 
+await step('earthquake pages in Portuguese, German and French', async () => {
+  await go('/de/erdbeben');
+  await waitMain(/Erdbeben der Stärke 4,5 oder mehr/);
+  await waitMain(/Liste, das neueste zuerst/);
+  await waitMain(/km tief/);
+  await page.click('main [role="group"] button:nth-child(2)');
+  await waitMain(/Erdbeben der Stärke 4,5 oder mehr/);
+  await go('/pt/terremotos');
+  await waitMain(/Terremotos de magnitude 4,5 ou mais/);
+  await waitMain(/Defesa Civil/);
+  await page.click('header nav[aria-label="Idioma"] a[lang="fr"]');
+  await page.waitForFunction(() => location.pathname === '/fr/seismes');
+  await waitMain(/Séismes de magnitude 4,5 ou plus/);
+});
+
 await step('methane: latest level and yearly table', async () => {
   await go('/methane');
   await waitMain(/parts per billion in August 2026/);

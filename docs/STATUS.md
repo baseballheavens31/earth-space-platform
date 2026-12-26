@@ -694,3 +694,8 @@ Checks: 184 unit tests, 151 click-through steps, 720 pages with no broken links,
 - Aurora forecast in Spanish, Portuguese, German and French (/es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores), paired with /space-weather: NOAA's aurora chance for your place, the latest Kp with NOAA's three-day peak, what Kp means for that audience (northern Germany, northern France; for Brazil, that auroras are essentially never visible there), and viewing tips. Text in `i18n/messages/aurora.ts`. Aurora widgets in those languages now link here.
 - Translated menus grew past the header width (Spanish has seven pages), so the translated desktop menu shows from 1280 px and the Menu button below that; "full site in English" moved to the footer and the Menu panel (the EN switch also leads there).
 Checks: 184 unit tests, 152 click-through steps, 724 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 67 (2026-12-26): earthquakes in Portuguese, German and French
+
+/pt/terremotos, /de/erdbeben and /fr/seismes: every M4.5+ earthquake of the last day or week from USGS, the count and the strongest, USGS place descriptions turned into each language ("12 km SSW von …", "à 30 km O de …"), local number and time formats, and a short guide to magnitude ending with "follow civil protection advice". Shared page `pages/intl/IntlEarthquakesPage.tsx`, text in `i18n/messages/quakes.ts`; twins with /earthquakes and /es/terremotos.
+Checks: 185 unit tests, 153 click-through steps, 727 pages with no broken links, translated pages pass the HTML check, accessibility clean.

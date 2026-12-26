@@ -15,7 +15,7 @@ export const ECLIPSES: Twin = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/ec
 /** Fixed pages. */
 export const TWINS: Twin[] = [
   { en: '/', es: '/es', pt: '/pt', de: '/de', fr: '/fr' },
-  { en: '/earthquakes', es: '/es/terremotos' },
+  { en: '/earthquakes', es: '/es/terremotos', pt: '/pt/terremotos', de: '/de/erdbeben', fr: '/fr/seismes' },
   { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
   ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes' },
