@@ -748,3 +748,9 @@ Lighthouse, simulated mid-range phone on slow 4G, before → after:
 - Layout shift on /earthquakes: 0.14 → 0 ("Is today normal?" box holds its place while loading).
 - Scores: performance 65 → 75–94; accessibility and best practices 100; SEO 100 once indexing is on (its only failure now is the deliberate noindex).
 Left for later: the remaining main-thread time is the full client render over prerendered HTML. Real hydration (hydrateRoot) would remove most of it, but needs every time-dependent value to match between build and visit; worth a dedicated pass after launch.
+
+## Round 77 (2026-12-26): launch-day tools
+
+- `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`: ownership tags on the home page for Search Console and Bing Webmaster Tools (values sanitised; tested).
+- `tools/launch-check.mjs https://<domain> --langs en`: about 50 outside checks of the live site on launch day (indexable pages, canonicals and sitemap on the domain, hidden languages noindex, 404s, trailing-slash and vercel.app redirects, security headers, structured data, share image).
+- docs/09-deploying.md "Going public" now lists all eight steps in order.
