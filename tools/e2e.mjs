@@ -1378,6 +1378,30 @@ await step('translated pages: own menu, no English search, translated footer and
   await waitBody(/Sources des données/);
 });
 
+await step('widgets in other languages: Spanish, Portuguese, German and French', async () => {
+  await go('/embed/eclipse?lat=-22.91&lon=-43.17&name=Rio&lang=pt');
+  await waitBody(/Próximo eclipse solar · Rio/);
+  await waitBody(/Parcial: 8\d\s?% do Sol coberto/);
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'pt-BR', 'widget lang pt-BR');
+  expect(await page.$('a[href*="/pt/eclipses/2027-02-06"]'), 'links to the Portuguese eclipse page');
+  await go('/embed/moon?lang=es');
+  await waitBody(/La Luna esta noche/);
+  await waitBody(/iluminada/);
+  await go('/embed/meteors?lang=de');
+  await waitBody(/Nächster Meteorstrom/);
+  await waitBody(/Quadrantiden|Lyriden|Perseiden|Geminiden|Ursiden|Orioniden|Leoniden|Draconiden|Aquariiden/);
+  await go('/embed/sun?lat=48.86&lon=2.35&name=Paris&lang=fr');
+  await waitBody(/Lever et coucher du Soleil · Paris/);
+  await waitBody(/de jour aujourd’hui/);
+  await go('/embed/earthquakes?lang=es');
+  await waitBody(/Terremotos de hoy/);
+  await go('/widgets');
+  await page.select('main select:nth-of-type(1)', 'dark').catch(() => {});
+  const langSel = await page.$$('main select');
+  await langSel[langSel.length - 1].select('fr');
+  await page.waitForFunction(() => [...document.querySelectorAll('main textarea')].every((t) => t.value.includes('lang=fr')));
+});
+
 await step('methane: latest level and yearly table', async () => {
   await go('/methane');
   await waitMain(/parts per billion in August 2026/);

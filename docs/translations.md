@@ -23,5 +23,8 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Place-picker privacy sentence.
 - Portuguese sentences that put a place name after a preposition were rewritten as "Name: …" to avoid article errors ("no Rio", "em São Paulo"); a reviewer may prefer natural phrasing per city.
 
+- Widget text (`messages/widgets.ts`): meteor shower and Moon phase names, aurora wording.
+- German and French eclipse safety text, hub notes and picker text.
+
 ## Not yet translated
 The header menu, footer, search and every other tool (phases 2 to 6 of the Spanish plan).
