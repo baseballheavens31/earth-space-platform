@@ -1086,6 +1086,24 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'The honest status of all 20 planned science divisions: what is live, what is partly live and what is planned.',
   },
   {
+    path: '/about',
+    title: 'About this site',
+    description:
+      'An independent, free site with live Earth and space data in plain language: what it covers, where the data comes from and how it is made.',
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy',
+    description:
+      'No accounts, ads or tracking. What the site does with your location, the settings kept on your device, and the alerts you can turn off.',
+  },
+  {
+    path: '/terms',
+    title: 'Terms of use',
+    description:
+      'The site is free and informational, not an official warning service. What you can rely on it for, data credits and using the widgets.',
+  },
+  {
     path: '/methodology',
     title: 'Data sources and methodology',
     description: 'Where the data on this site comes from, how fresh it is, how it is processed and what it cannot tell you.',

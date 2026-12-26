@@ -138,3 +138,6 @@ export const GLOBAL_TEMP_URL: string = import.meta.env.VITE_GLOBAL_TEMP_URL ?? '
  * VITE_PUBLIC_SITE_URL) when the domain is live.
  */
 export const PUBLIC_SITE_URL: string = (import.meta.env.VITE_PUBLIC_SITE_URL ?? 'https://earth-space-platform.vercel.app').replace(/\/$/, '');
+
+/** Where readers write to the site (privacy requests, corrections). Unset until the domain has a mailbox; the pages then leave the line out. */
+export const CONTACT_EMAIL: string | null = import.meta.env.VITE_CONTACT_EMAIL || null;
