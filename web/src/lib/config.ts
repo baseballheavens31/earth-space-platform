@@ -132,3 +132,9 @@ export const WEBB_FEED_URL: string = import.meta.env.VITE_WEBB_FEED_URL ?? 'http
 
 /** NOAA NCEI Climate at a Glance, global land and ocean monthly anomalies (CORS open, public domain). */
 export const GLOBAL_TEMP_URL: string = import.meta.env.VITE_GLOBAL_TEMP_URL ?? 'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1/0/1850-2026/data.json';
+
+/**
+ * The site's public address, used in embed code that other sites paste. Change it in one place (or set
+ * VITE_PUBLIC_SITE_URL) when the domain is live.
+ */
+export const PUBLIC_SITE_URL: string = (import.meta.env.VITE_PUBLIC_SITE_URL ?? 'https://earth-space-platform.vercel.app').replace(/\/$/, '');

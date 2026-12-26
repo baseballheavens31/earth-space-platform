@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePlace } from '../components/PlacePicker';
+import { PUBLIC_SITE_URL } from '../lib/config';
+import { LOCALE_LIST, LOCALES, type Locale } from '../i18n/locales';
 
-const SITE = 'https://earth-space-platform.vercel.app';
+const SITE = PUBLIC_SITE_URL;
 const WIDGETS = [
   { id: 'aurora', name: 'Aurora chance', note: 'The aurora outlook for a place you choose, updated every 10 minutes.', place: true },
   { id: 'moon', name: 'Moon tonight', note: 'Today’s Moon phase and how much is lit.', place: false },
@@ -17,10 +19,12 @@ export default function WidgetsPage() {
   usePageTitle('Free widgets for your website');
   const { place } = usePlace();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [lang, setLang] = useState<Locale>('en');
   const [copied, setCopied] = useState<string | null>(null);
   const code = (w: (typeof WIDGETS)[number]) => {
     const q = new URLSearchParams(w.place ? { lat: String(place.lat), lon: String(place.lon), name: place.name } : {});
     if (theme === 'light') q.set('theme', 'light');
+    if (lang !== 'en') q.set('lang', lang);
     const qs = q.toString();
     return `<iframe src="${SITE}/embed/${w.id}${qs ? `?${qs}` : ''}" title="${w.name}" width="320" height="190" style="border:0" loading="lazy"></iframe>`;
   };
@@ -29,7 +33,7 @@ export default function WidgetsPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Widgets' }]}
         title="Free widgets for your website"
-        lede="Put a live aurora outlook, tonight’s Moon or today’s earthquakes on your own site. Copy the code and paste it where you want the widget. Free, no sign-up, and they update by themselves."
+        lede="Put a live aurora outlook, tonight’s Moon, today’s earthquakes, sunrise and sunset, or the next eclipse or meteor shower on your own site, in English, Spanish, Portuguese, German or French. Copy the code and paste it where you want the widget. Free, no sign-up, and they update by themselves."
       />
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <span>
@@ -40,6 +44,16 @@ export default function WidgetsPage() {
           <select className="rounded-md border border-border bg-surface px-2 py-1" value={theme} onChange={(e) => setTheme(e.target.value as 'dark' | 'light')}>
             <option value="dark">Dark</option>
             <option value="light">Light</option>
+          </select>
+        </label>
+        <label className="flex items-center gap-2">
+          Language
+          <select className="rounded-md border border-border bg-surface px-2 py-1" value={lang} onChange={(e) => setLang(e.target.value as Locale)}>
+            {LOCALE_LIST.map((l) => (
+              <option key={l} value={l} lang={LOCALES[l].htmlLang}>
+                {LOCALES[l].name}
+              </option>
+            ))}
           </select>
         </label>
       </div>

@@ -5,6 +5,7 @@ import { LOCALE_LIST, LOCALES, localeOfPath, type Locale } from './locales';
 import { alternates, TWINS } from './twins';
 import { COMMON_MESSAGES } from './messages/common';
 import { ECLIPSE_MESSAGES } from './messages/eclipse';
+import { WIDGET_MESSAGES } from './messages/widgets';
 import { formats } from './format';
 
 const from = new Date('2026-12-26T00:00:00Z');
@@ -63,6 +64,9 @@ describe('translated pages', () => {
     for (const loc of ['es', 'pt', 'de', 'fr'] as const) {
       walk(COMMON_MESSAGES.en, COMMON_MESSAGES[loc], 'common', loc);
       walk(ECLIPSE_MESSAGES.en, ECLIPSE_MESSAGES[loc], 'eclipse', loc);
+      walk(WIDGET_MESSAGES.en, WIDGET_MESSAGES[loc], 'widgets', loc);
+      expect(Object.keys(WIDGET_MESSAGES[loc].showers)).toHaveLength(10);
+      expect(Object.keys(WIDGET_MESSAGES[loc].phases)).toEqual(Object.keys(WIDGET_MESSAGES.en.phases));
       // Function messages: compare their output for sample arguments.
       const sample = (m: typeof ECLIPSE_MESSAGES.en) => [m.fromPlace('X'), m.localTimes('1', '2', '3', '4'), m.notVisible('X'), m.mapCentral(true)];
       sample(ECLIPSE_MESSAGES[loc]).forEach((s, i) => {
