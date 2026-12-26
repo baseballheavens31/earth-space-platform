@@ -1423,6 +1423,22 @@ await step('meteor showers in Spanish, Portuguese, German and French', async () 
   await waitMain(/Perseids/);
 });
 
+await step('Moon pages in Portuguese, German and French', async () => {
+  await go('/pt/fases-da-lua');
+  await waitMain(/A Lua hoje/);
+  await waitMain(/Luas cheias dos próximos 12 meses/);
+  await waitMain(/Hemisfério Sul/);
+  await go('/de/mondphasen');
+  await waitMain(/Der Mond heute/);
+  await waitMain(/Nächster Vollmond: /);
+  await page.click('header nav[aria-label="Sprache"] a[lang="fr"]');
+  await page.waitForFunction(() => location.pathname === '/fr/phases-de-la-lune');
+  await waitMain(/Pleines lunes des 12 prochains mois/);
+  await page.click('header nav[aria-label="Langue"] a[lang="es"]');
+  await page.waitForFunction(() => location.pathname === '/es/luna');
+  await waitMain(/Lunas llenas de los próximos 12 meses/);
+});
+
 await step('methane: latest level and yearly table', async () => {
   await go('/methane');
   await waitMain(/parts per billion in August 2026/);

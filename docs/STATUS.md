@@ -683,3 +683,8 @@ Checks: 184 unit tests, 149 click-through steps, 713 pages, accessibility clean 
 
 The meteor showers page now reads its text for the page's language: /es/lluvias-de-estrellas, /pt/chuvas-de-meteoros, /de/sternschnuppen, /fr/etoiles-filantes (addresses chosen for what people search). Shower and parent-body names translated (`i18n/messages/meteors.ts`), shared with the widgets; hemisphere notes, how-to-watch tips and the calendar table in every language; local date and time formats; each language's menu lists the page. Test checks: no English left in translated text (organisation names allowed), all 10 showers and 9 parent bodies named.
 Checks: 184 unit tests, 150 click-through steps, 717 pages with no broken links, 115 translated pages pass the HTML check, accessibility clean.
+
+## Round 65 (2026-12-26): Moon pages in Portuguese, German and French
+
+/pt/fases-da-lua, /de/mondphasen and /fr/phases-de-la-lune (addresses chosen for "fase da lua hoje", "Mondphase heute", "phase de la lune aujourd'hui"): today's phase and how much is lit, the next 13 full Moons with supermoons and lunar eclipses, and why the Moon changes, with the Southern Hemisphere note leading for Brazil. Shared page `pages/intl/IntlMoonPage.tsx`, text in `i18n/messages/moon.ts`; twins with /full-moons and /es/luna, so the language switch moves between all five.
+Checks: 184 unit tests, 151 click-through steps, 720 pages with no broken links, translated pages pass the HTML check, accessibility clean.
