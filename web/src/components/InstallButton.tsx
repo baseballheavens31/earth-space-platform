@@ -11,6 +11,9 @@ export function InstallButton() {
   const [evt, setEvt] = useState<InstallEvent | null>(null);
   const { common } = useI18n();
   useEffect(() => {
+    // The browser announces installability once, often before this component mounts: main.tsx keeps it.
+    const early = (window as Window & { __installEvent?: Event }).__installEvent;
+    if (early) setEvt(early as InstallEvent);
     const on = (e: Event) => {
       e.preventDefault();
       setEvt(e as InstallEvent);

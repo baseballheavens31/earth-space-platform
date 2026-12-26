@@ -14,6 +14,12 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => null));
 }
 
+// Chrome and Edge say once, early, that the site can be installed; keep that for the install button.
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  (window as Window & { __installEvent?: Event }).__installEvent = e;
+});
+
 window.addEventListener('vite:preloadError', (event) => {
   if (reloadForNewVersion()) event.preventDefault();
 });
@@ -23,6 +29,8 @@ window.addEventListener('vite:preloadError', (event) => {
 // page then shows its loading state and retries through React.lazy.
 // The render runs as a transition: React works in short slices and keeps the prerendered page on screen
 // until the new one is ready, instead of blocking the phone's main thread for a second or more (TBT, INP).
+// Hydration (hydrateRoot) would be cheaper still, but tools/check-hydration.mjs shows it would keep stale,
+// build-time attributes on time-dependent pages (see docs/STATUS.md, round 78), so it waits for a later pass.
 const start = () => {
   const root = createRoot(document.getElementById('root') as HTMLElement);
   startTransition(() =>
