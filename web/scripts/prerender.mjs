@@ -99,7 +99,23 @@ const jsonLd = (r) => {
             { name: r.title.split(':')[0], path: r.path },
           ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
         };
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  const scripts = [data];
+  // Eclipse pages also say what they are about. Not Event markup: Google's event results are for bookable
+  // events at a venue, and marking a natural event that way breaks its structured-data rules.
+  if (/^\/((es|pt|fr)\/eclipses|de\/finsternisse|eclipses)\/\d{4}-\d{2}-\d{2}$/.test(r.path)) {
+    scripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: r.title,
+      description: r.description,
+      url: `${site}${r.path}`,
+      inLanguage: LOCALES[localeOfPath(r.path)].htmlLang,
+      dateModified: new Date().toISOString().slice(0, 10),
+      about: { '@type': 'Thing', name: r.title.split(/\s?:/)[0] },
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${site}/` },
+    });
+  }
+  return scripts.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n    ');
 };
 
 // Language versions of a page point at each other (hreflang), English as the default, from the one table of
