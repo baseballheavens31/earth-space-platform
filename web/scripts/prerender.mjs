@@ -20,6 +20,12 @@ const { render, STATIC_ROUTES, SITE_NAME, titleForRoute, alternates, LOCALES, lo
 const rawSite =
   process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
 const site = rawSite.replace(/\/$/, '');
+// Search engine ownership checks (Google Search Console, Bing Webmaster Tools): paste the code each one gives
+// for the "HTML tag" method into GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION. Home page only.
+const verifyTags = [
+  process.env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${process.env.GOOGLE_SITE_VERIFICATION.replace(/[^\w-]/g, '')}" />`,
+  process.env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${process.env.BING_SITE_VERIFICATION.replace(/[^\w-]/g, '')}" />`,
+].filter(Boolean);
 // Search engines are kept out until launch: every page says noindex and there is no sitemap, unless the
 // build has SITE_INDEXING=on (set it in Vercel's environment variables and redeploy to go public).
 const indexing = process.env.SITE_INDEXING === 'on';
@@ -223,6 +229,7 @@ for (const r of STATIC_ROUTES) {
   const title = titleForRoute(r);
   const head = [
     robotsFor(r.path),
+    ...(r.path === '/' ? verifyTags : []),
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
     `<meta property="og:title" content="${esc(r.title)}" />`,

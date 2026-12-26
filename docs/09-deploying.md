@@ -26,5 +26,9 @@ Everything below is set in Vercel → Project → Settings → Environment Varia
 2. `SITE_INDEXING=on`: removes the noindex tags, writes sitemap.xml and adds it to robots.txt.
 3. `SITE_LANGS`: which languages search engines may index. Default `en`. Add each language once its texts in `docs/native-review.md` are checked, e.g. `SITE_LANGS=en,es`. Languages not listed stay online and in the language switch, but are noindex, out of the sitemap and out of hreflang (the build check enforces all three).
 4. `VITE_CONTACT_EMAIL=<mailbox>`: shows the contact line on /privacy, /terms and /about.
-5. Redeploy, then submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools after verifying the domain there.
+5. Search engines: add the domain in Google Search Console and Bing Webmaster Tools, choose the "HTML tag" method, and paste only the code from each tag into `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (the home page then carries the tags; DNS verification works too). Redeploy, press Verify, then submit `https://<domain>/sitemap.xml` in both.
 6. Daily rebuild: create a Deploy Hook (Settings → Git → Deploy Hooks) and store its URL in the database setting `ops.settings` key `vercel_deploy_hook`. Without it the dated pages (month pages, "this month" links, eclipse lists) stop rolling forward.
+7. In Vercel, set the domain as the primary one, so earth-space-platform.vercel.app redirects to it (Settings → Domains → Redirect to).
+8. Check from outside: `node tools/launch-check.mjs https://<domain> --langs en` (add a language to --langs once it is in SITE_LANGS). It checks about 50 things: pages load and are indexable, canonicals and sitemap on the domain, hidden languages noindex, 404s, redirects, security headers, structured data, share image. From the cloud workspace this needs the domain allowed in its network settings; from any computer with Node it just runs.
+
+Alert subscriptions belong to the address they were made on: anyone who turned alerts on at vercel.app has to turn them on again at the domain (none have been made yet).
