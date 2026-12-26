@@ -25,6 +25,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Shared: place picker, skip link, language switch.
 
 ## Needs native review before going public
+The safety and legal texts, English beside every translation with a checkbox, are in `docs/native-review.md` (regenerate with `npx tsx tools/build-review-pack.ts`). Also:
 - Eclipse eye-safety text (`safety1`, `safetyTotal`, `safetyNoSafeMoment`, `safetyOptics`, `lunarSafety`) in both languages, and the safety section of /pt/eclipses.
 - Place-picker privacy sentence.
 - Portuguese sentences that put a place name after a preposition were rewritten as "Name: …" to avoid article errors ("no Rio", "em São Paulo"); a reviewer may prefer natural phrasing per city.
