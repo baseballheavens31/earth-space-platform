@@ -21,7 +21,9 @@ async function load(lat: number, lon: number, signal: AbortSignal) {
   });
   const r = await fetch(`${SVC}/identify?${p.toString()}`, { signal });
   if (!r.ok) throw new Error(`NOAA’s smoke forecast did not answer (HTTP ${r.status}).`);
-  const hours = parseSmokeIdentify(await r.json());
+  // The forecast run starts hours before now; show from the current hour on.
+  const from = Date.now() - 3_600_000;
+  const hours = parseSmokeIdentify(await r.json()).filter((h) => h.time.getTime() > from);
   if (!hours.length) throw new Error('NOAA’s smoke forecast had no values for this place.');
   return hours;
 }

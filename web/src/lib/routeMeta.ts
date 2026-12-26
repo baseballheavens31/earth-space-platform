@@ -229,8 +229,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/widgets',
-    title: 'Free aurora, Moon and earthquake widgets for your site',
-    description: 'Free widgets for your own website: a live aurora outlook for your place, tonight’s Moon phase and today’s earthquakes. Copy, paste, done.',
+    title: 'Free aurora, Moon, sky and earthquake widgets for your site',
+    description: 'Free widgets for your own website: aurora outlook, Moon phase, sunrise and sunset, the next eclipse and meteor shower, and today’s earthquakes. Copy and paste.',
   },
   {
     path: '/hurricane-history',

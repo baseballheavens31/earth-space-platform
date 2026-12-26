@@ -33,6 +33,9 @@ describe('snow and smoke', () => {
     const d = parseSnowIdentify({ results: [{ layerId: 2, attributes: { idp_validtime: '12/25/2026 6:00:00 PM' } }, { layerId: 3, attributes: { 'Service Pixel Value': '0.35' } }, { layerId: 7, attributes: { 'Service Pixel Value': 'NoData' } }] });
     expect(d.depthM).toBe(0.35);
     expect(d.sweM).toBeNull();
+    const w = parseSnowIdentify({ results: [{ layerId: 3, attributes: { 'Service Pixel Value': '0.33' } }, { layerId: 7, attributes: { 'Service Pixel Value': '71' } }] });
+    expect(w.depthM).toBe(0.33);
+    expect(w.sweM).toBeCloseTo(0.071);
     expect(d.valid?.toISOString()).toBe('2026-12-25T18:00:00.000Z');
     expect(snowWords(0.35)).toBe('Deep snow');
     expect(snowWords(0)).toBe('No snow on the ground');

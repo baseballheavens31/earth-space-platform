@@ -1569,6 +1569,8 @@ const server = http.createServer((req, res) => {
   // curve, so the warmest years are the latest ones.
   if (url.pathname.startsWith('/ncei-cag/')) {
     if (!/\/1850-\d{4}\/data\.json$/.test(url.pathname)) return send(res, 400, { error: 'expected 1850-YYYY/data.json' });
+    // Like NCEI: a final year that has not started is a 404 page.
+    if (Number(url.pathname.match(/1850-(\d{4})/)[1]) > new Date(NOW).getUTCFullYear()) return send(res, 404, '<!DOCTYPE html>');
     const data = {};
     const last = new Date(NOW);
     for (let y = 1850; y <= last.getUTCFullYear(); y++) {
@@ -1591,7 +1593,7 @@ const server = http.createServer((req, res) => {
       results: [
         r(2, '0', { idp_validtime: new Date(NOW - 6 * 3_600_000).toISOString().slice(0, 19).replace('T', ' ') }),
         r(3, snowy ? '0.61' : '0'),
-        r(7, snowy ? '0.15' : '0'),
+        r(7, snowy ? '150' : '0'), // millimetres, like NOHRSC
       ],
     });
   }

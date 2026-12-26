@@ -8,9 +8,11 @@ import { MONTHS_LONG, parseCag, preindustrialOffset, yearToDate, yearlyMeans, ty
 import { GLOBAL_TEMP_URL } from '../lib/config';
 
 async function load(signal: AbortSignal) {
-  // The address names a final year; asking for a later one than exists is fine, so extend it to next year.
-  const url = GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${new Date().getUTCFullYear() + 1}`);
-  const r = await fetch(url, { signal });
+  // The address names a final year. NCEI answers 404 for a year that has not started, and possibly early in a
+  // year with no months yet, so ask for this year and fall back to last year.
+  const year = new Date().getUTCFullYear();
+  let r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year}`), { signal });
+  if (r.status === 404) r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year - 1}`), { signal });
   if (!r.ok) throw new Error(`NOAA’s temperature record did not load (HTTP ${r.status}).`);
   const months = parseCag(await r.json());
   if (months.length < 1200) throw new Error('NOAA’s temperature record came back incomplete.');

@@ -102,14 +102,16 @@ export const YELLOWSTONE_BOX = { minlatitude: 44.0, maxlatitude: 45.2, minlongit
 /** NOHRSC Snow Analysis MapServer identify: snow depth (layer 3, metres) and snow water equivalent (layer 7, metres). */
 export function parseSnowIdentify(body: unknown): { depthM: number | null; sweM: number | null; valid: Date | null } {
   const results = (body as { results?: { layerId?: number; attributes?: Record<string, string> }[] })?.results ?? [];
-  const px = (id: number) => {
+  // Depth (layer 3) is in metres; snow water equivalent (layer 7) is in millimetres.
+  const px = (id: number, max: number) => {
     const v = results.find((r) => r.layerId === id)?.attributes?.['Service Pixel Value'];
     const n = v === undefined || v === 'NoData' ? NaN : Number(v);
-    return Number.isFinite(n) && n >= 0 && n < 50 ? n : null;
+    return Number.isFinite(n) && n >= 0 && n < max ? n : null;
   };
+  const sweMm = px(7, 20_000);
   const vt = results.find((r) => r.layerId === 2)?.attributes?.idp_validtime;
   const valid = vt ? new Date(`${vt} UTC`) : null;
-  return { depthM: px(3), sweM: px(7), valid: valid && !Number.isNaN(valid.getTime()) ? valid : null };
+  return { depthM: px(3, 50), sweM: sweMm === null ? null : sweMm / 1000, valid: valid && !Number.isNaN(valid.getTime()) ? valid : null };
 }
 
 export function snowWords(depthM: number | null): string {

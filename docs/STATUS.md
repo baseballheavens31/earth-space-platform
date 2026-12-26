@@ -654,3 +654,4 @@ Checks: 167 unit tests, 139 click-through steps, 588 pages.
 - Email alerts are not built: they need an email-sending account (for example Resend: an API key and a verified sending domain, which needs the site's own domain first).
 - Stand-in server: routes for the four new sources, Yellowstone added to the volcano list.
 Checks: 172 unit tests, 144 click-through steps, 592 pages with no broken links, accessibility scan clean in dark and light.
+Live check in Chrome after deploy found three issues, fixed in the follow-up: NCEI answers 404 for a range ending in a year that has not started (the page asked for next year; now this year, then last year); NOHRSC's water-content layer is in millimetres, not metres (the "water it holds" line was missing); the smoke list started at the forecast run's first hour, in the past (now from the current hour). The stand-in server now copies the first two behaviours.
