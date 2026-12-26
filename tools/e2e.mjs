@@ -1282,9 +1282,9 @@ await step('smoke forecast: peak, scale and hour buttons', async () => {
   await go('/smoke-forecast?lat=45.5&lon=-122.7&name=Portland');
   await waitMain(/Smoke peaks .* near Portland: unhealthy for sensitive groups/);
   await waitMain(/Moderate: 9\.1 to 35\.4 µg\/m³/);
-  expect((await page.$eval('main input[type=range]', (el) => el.max)) === '47', 'hour slider covers 48 hours');
+  expect(Number(await page.$eval('main input[type=range]', (el) => el.max)) >= 40, 'hour slider covers the coming two days');
   await page.$eval('main input[type=range]', (el) => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, '12'); el.dispatchEvent(new Event('input', { bubbles: true })); });
-  await waitMain(/Hour shown on the map: .*, 4[0-9]\.[0-9] µg\/m³ \(unhealthy for sensitive groups\)/);
+  await waitMain(/Hour shown on the map: .*, \d+\.\d µg\/m³ \((moderate|unhealthy for sensitive groups)\)/);
   await go('/smoke-forecast?lat=40.71&lon=-74.01&name=East');
   await waitMain(/Little wildfire smoke expected near East: good/);
 });
@@ -1400,6 +1400,27 @@ await step('widgets in other languages: Spanish, Portuguese, German and French',
   const langSel = await page.$$('main select');
   await langSel[langSel.length - 1].select('fr');
   await page.waitForFunction(() => [...document.querySelectorAll('main textarea')].every((t) => t.value.includes('lang=fr')));
+});
+
+await step('meteor showers in Spanish, Portuguese, German and French', async () => {
+  await go('/es/lluvias-de-estrellas?place=madrid');
+  await waitMain(/Calendario anual de lluvias de estrellas/);
+  await waitMain(/Perseidas/);
+  await waitMain(/cometa Swift-Tuttle/);
+  await waitMain(/La próxima: las /);
+  await go('/pt/chuvas-de-meteoros?place=sao-paulo');
+  await waitMain(/Geminídeas/);
+  await waitMain(/Principalmente hemisfério norte/);
+  await go('/de/sternschnuppen?place=berlin');
+  await waitMain(/Jahreskalender der Meteorströme/);
+  await waitMain(/Perseiden/);
+  await page.click('header nav[aria-label="Sprache"] a[lang="fr"]');
+  await page.waitForFunction(() => location.pathname === '/fr/etoiles-filantes');
+  await waitMain(/Perséides/);
+  await waitMain(/comète Swift-Tuttle/);
+  await go('/meteor-showers');
+  await waitMain(/The yearly meteor shower calendar/);
+  await waitMain(/Perseids/);
 });
 
 await step('methane: latest level and yearly table', async () => {

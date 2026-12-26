@@ -19,6 +19,7 @@ export const TWINS: Twin[] = [
   { en: '/full-moons', es: '/es/luna' },
   ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes' },
+  { en: '/meteor-showers', es: '/es/lluvias-de-estrellas', pt: '/pt/chuvas-de-meteoros', de: '/de/sternschnuppen', fr: '/fr/etoiles-filantes' },
 ];
 
 /** Families of generated pages: the same slug after a translated base. */

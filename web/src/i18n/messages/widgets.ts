@@ -3,6 +3,7 @@
  * English keys and signatures. Meteor shower and Moon phase names are flagged for native review.
  */
 import type { Locale } from '../locales';
+import { METEOR_MESSAGES } from './meteors';
 
 const en = {
   aurora: (place: string) => `Aurora · ${place}`,
@@ -42,6 +43,7 @@ const en = {
   glasses: 'Never look at the Sun without eclipse glasses',
   noEclipse: 'No solar eclipse visible here in the next 25 years.',
   meteors: 'Next meteor shower',
+  /** Filled from the meteors page messages, so the names match. */
   showers: {} as Record<string, string>,
   peaks: (day: string, zhr: number) => `Peaks ${day}; up to ${zhr} an hour under ideal skies`,
   moonlight: (level: 'little' | 'some' | 'strong') => `Moonlight: ${level} interference`,
@@ -83,10 +85,7 @@ const es: WidgetMessages = {
   glasses: 'Nunca mires al Sol sin gafas de eclipse',
   noEclipse: 'Ningún eclipse de Sol visible aquí en los próximos 25 años.',
   meteors: 'Próxima lluvia de estrellas',
-  showers: {
-    Quadrantids: 'Cuadrántidas', Lyrids: 'Líridas', 'Eta Aquariids': 'Eta Acuáridas', 'Southern Delta Aquariids': 'Delta Acuáridas del Sur',
-    Perseids: 'Perseidas', Draconids: 'Dracónidas', Orionids: 'Oriónidas', Leonids: 'Leónidas', Geminids: 'Gemínidas', Ursids: 'Úrsidas',
-  },
+  showers: {},
   peaks: (day, zhr) => `Máximo el ${day}; hasta ${zhr} por hora con cielo ideal`,
   moonlight: (level) => `Luz de la Luna: ${level === 'little' ? 'molesta poco' : level === 'some' ? 'molesta algo' : 'molesta mucho'}`,
   yourPlace: 'Tu ubicación',
@@ -125,10 +124,7 @@ const pt: WidgetMessages = {
   glasses: 'Nunca olhe para o Sol sem óculos de eclipse',
   noEclipse: 'Nenhum eclipse solar visível aqui nos próximos 25 anos.',
   meteors: 'Próxima chuva de meteoros',
-  showers: {
-    Quadrantids: 'Quadrântidas', Lyrids: 'Líridas', 'Eta Aquariids': 'Eta Aquáridas', 'Southern Delta Aquariids': 'Delta Aquáridas do Sul',
-    Perseids: 'Perseidas', Draconids: 'Dracônidas', Orionids: 'Orionídeas', Leonids: 'Leonídeas', Geminids: 'Geminídeas', Ursids: 'Ursídeas',
-  },
+  showers: {},
   peaks: (day, zhr) => `Máximo em ${day}; até ${zhr} por hora com céu ideal`,
   moonlight: (level) => `Luz da Lua: ${level === 'little' ? 'atrapalha pouco' : level === 'some' ? 'atrapalha um pouco' : 'atrapalha muito'}`,
   yourPlace: 'Sua localização',
@@ -167,10 +163,7 @@ const de: WidgetMessages = {
   glasses: 'Nie ohne Finsternisbrille in die Sonne schauen',
   noEclipse: 'In den nächsten 25 Jahren ist hier keine Sonnenfinsternis zu sehen.',
   meteors: 'Nächster Meteorstrom',
-  showers: {
-    Quadrantids: 'Quadrantiden', Lyrids: 'Lyriden', 'Eta Aquariids': 'Eta-Aquariiden', 'Southern Delta Aquariids': 'Südliche Delta-Aquariiden',
-    Perseids: 'Perseiden', Draconids: 'Draconiden', Orionids: 'Orioniden', Leonids: 'Leoniden', Geminids: 'Geminiden', Ursids: 'Ursiden',
-  },
+  showers: {},
   peaks: (day, zhr) => `Maximum am ${day}; bis zu ${zhr} pro Stunde unter idealem Himmel`,
   moonlight: (level) => `Mondlicht: stört ${level === 'little' ? 'wenig' : level === 'some' ? 'etwas' : 'stark'}`,
   yourPlace: 'Dein Ort',
@@ -209,14 +202,13 @@ const fr: WidgetMessages = {
   glasses: 'Ne regardez jamais le Soleil sans lunettes d’éclipse',
   noEclipse: 'Aucune éclipse de Soleil visible ici dans les 25 prochaines années.',
   meteors: 'Prochaine pluie d’étoiles filantes',
-  showers: {
-    Quadrantids: 'Quadrantides', Lyrids: 'Lyrides', 'Eta Aquariids': 'Êta Aquarides', 'Southern Delta Aquariids': 'Delta Aquarides du Sud',
-    Perseids: 'Perséides', Draconids: 'Draconides', Orionids: 'Orionides', Leonids: 'Léonides', Geminids: 'Géminides', Ursids: 'Ursides',
-  },
+  showers: {},
   peaks: (day, zhr) => `Maximum le ${day} ; jusqu’à ${zhr} par heure dans un ciel idéal`,
   moonlight: (level) => `Clair de Lune : gêne ${level === 'little' ? 'faible' : level === 'some' ? 'moyenne' : 'forte'}`,
   yourPlace: 'Votre lieu',
   unknown: 'Widget inconnu. Essayez /embed/aurora, /embed/moon, /embed/earthquakes, /embed/sun, /embed/eclipse ou /embed/meteors.',
 };
+
+for (const [l, m] of Object.entries({ en, es, pt, de, fr })) m.showers = METEOR_MESSAGES[l as Locale].showers;
 
 export const WIDGET_MESSAGES: Record<Locale, WidgetMessages> = { en, es, pt, de, fr };

@@ -6,6 +6,7 @@ import { alternates, TWINS } from './twins';
 import { COMMON_MESSAGES } from './messages/common';
 import { ECLIPSE_MESSAGES } from './messages/eclipse';
 import { WIDGET_MESSAGES } from './messages/widgets';
+import { METEOR_MESSAGES } from './messages/meteors';
 import { formats } from './format';
 
 const from = new Date('2026-12-26T00:00:00Z');
@@ -54,9 +55,11 @@ describe('translated pages', () => {
   it('translations are not English text left untranslated', () => {
     // Every Spanish or Portuguese string longer than a few words must differ from the English one.
     const leftovers: string[] = [];
+    // Proper names that readers in every language see in English.
+    const NAMES = new Set(['International Meteor Organization']);
     const walk = (en: unknown, other: unknown, key: string, loc: Locale) => {
       if (typeof en === 'string' && typeof other === 'string') {
-        if (en.length > 20 && en === other) leftovers.push(`${loc}.${key}`);
+        if (en.length > 20 && en === other && !NAMES.has(en)) leftovers.push(`${loc}.${key}`);
       } else if (en && typeof en === 'object' && other && typeof other === 'object') {
         for (const k of Object.keys(en)) walk((en as Record<string, unknown>)[k], (other as Record<string, unknown>)[k], `${key}.${k}`, loc);
       }
@@ -65,6 +68,8 @@ describe('translated pages', () => {
       walk(COMMON_MESSAGES.en, COMMON_MESSAGES[loc], 'common', loc);
       walk(ECLIPSE_MESSAGES.en, ECLIPSE_MESSAGES[loc], 'eclipse', loc);
       walk(WIDGET_MESSAGES.en, WIDGET_MESSAGES[loc], 'widgets', loc);
+      walk(METEOR_MESSAGES.en, METEOR_MESSAGES[loc], 'meteors', loc);
+      expect(Object.keys(METEOR_MESSAGES[loc].parents)).toHaveLength(9);
       expect(Object.keys(WIDGET_MESSAGES[loc].showers)).toHaveLength(10);
       expect(Object.keys(WIDGET_MESSAGES[loc].phases)).toEqual(Object.keys(WIDGET_MESSAGES.en.phases));
       // Function messages: compare their output for sample arguments.
