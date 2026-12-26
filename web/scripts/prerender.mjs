@@ -24,6 +24,14 @@ const site = rawSite.replace(/\/$/, '');
 // build has SITE_INDEXING=on (set it in Vercel's environment variables and redeploy to go public).
 const indexing = process.env.SITE_INDEXING === 'on';
 const robotsMeta = indexing ? '' : '<meta name="robots" content="noindex, nofollow" />';
+// Languages open to search engines once indexing is on. English alone by default, so that switching the site
+// public never publishes a translation before its native review; add a language when it has been checked,
+// e.g. SITE_LANGS=en,es. Other languages stay online, reachable from the language switch, but noindex, out of
+// the sitemap and out of hreflang.
+const publicLangs = new Set((process.env.SITE_LANGS ?? 'en').split(',').map((x) => x.trim()).filter(Boolean));
+publicLangs.add('en');
+const isPublic = (path) => indexing && publicLangs.has(localeOfPath(path));
+const robotsFor = (path) => (isPublic(path) ? '' : '<meta name="robots" content="noindex, nofollow" />');
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Untouched shell for every other URL (event pages, unknown paths): the host rewrites to it, so those
@@ -178,7 +186,10 @@ const jsonLd = (r) => {
 // Language versions of a page point at each other (hreflang), English as the default, from the one table of
 // translations (web/src/i18n/twins.ts). Pages with no translation get no hreflang.
 const hreflangLinks = (path) => {
-  const alt = alternates(path);
+  // Only languages open to search engines are listed (when indexing is off, all are, so the tags can be tested).
+  const alt = Object.fromEntries(Object.entries(alternates(path)).filter(([l]) => !indexing || publicLangs.has(l)));
+  // A hidden (noindex) language version carries no hreflang of its own.
+  if (indexing && !isPublic(path)) return [];
   if (!site || Object.keys(alt).length < 2 || !alt.en) return [];
   const u = (p) => `${site}${p}`;
   const links = [];
@@ -199,7 +210,7 @@ for (const r of STATIC_ROUTES) {
   const body = await render(r.path);
   const title = titleForRoute(r);
   const head = [
-    robotsMeta,
+    robotsFor(r.path),
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
     `<meta property="og:title" content="${esc(r.title)}" />`,
@@ -232,10 +243,11 @@ for (const r of STATIC_ROUTES) {
 // Crawling stays allowed so search engines can read the noindex tags; a robots.txt block would hide them.
 writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site && indexing ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
 if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and no sitemap is written.');
+else console.log(`Open to search engines: ${[...publicLangs].join(', ')}. Other languages are noindex and out of the sitemap.`);
 if (site && indexing) {
   const today = new Date().toISOString().slice(0, 10);
   // Each page lists its language versions too (the sitemap form of hreflang).
-  const urls = STATIC_ROUTES.filter((r) => !r.canonical).map((r) => {
+  const urls = STATIC_ROUTES.filter((r) => !r.canonical && isPublic(r.path)).map((r) => {
     const alt = hreflangLinks(r.path).map((l) => '\n    ' + l.replace('<link rel="alternate"', '<xhtml:link rel="alternate"'));
     return `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod>${alt.join('')}${alt.length ? '\n  ' : ''}</url>`;
   }).join('\n');
