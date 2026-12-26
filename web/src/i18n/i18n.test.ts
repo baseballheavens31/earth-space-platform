@@ -33,7 +33,7 @@ describe('translated pages', () => {
     const en = eclipseRoutes(from, 5, 'en').map((r) => r.path);
     for (const p of en) {
       const alt = alternates(p);
-      expect(Object.keys(alt).sort()).toEqual(['en', 'es', 'pt']);
+      expect(Object.keys(alt).sort()).toEqual(['de', 'en', 'es', 'fr', 'pt']);
     }
   });
 
@@ -60,7 +60,7 @@ describe('translated pages', () => {
         for (const k of Object.keys(en)) walk((en as Record<string, unknown>)[k], (other as Record<string, unknown>)[k], `${key}.${k}`, loc);
       }
     };
-    for (const loc of ['es', 'pt'] as const) {
+    for (const loc of ['es', 'pt', 'de', 'fr'] as const) {
       walk(COMMON_MESSAGES.en, COMMON_MESSAGES[loc], 'common', loc);
       walk(ECLIPSE_MESSAGES.en, ECLIPSE_MESSAGES[loc], 'eclipse', loc);
       // Function messages: compare their output for sample arguments.
@@ -82,6 +82,13 @@ describe('translated pages', () => {
     expect(formats('en').time(d, 'America/New_York')).toBe('10:59 AM');
     expect(formats('pt').int(1234)).toBe('1.234');
     expect(formats('es').pct(0.82)).toMatch(/^82\s?%$/);
+    expect(formats('de').utcDate(d)).toBe('Samstag, 6. Februar 2027');
+    expect(formats('fr').utcDate(new Date('2027-03-01T12:00:00Z'))).toBe('Lundi 1er mars 2027');
+    expect(formats('fr').utcDate(d)).toBe('Samedi 6 février 2027');
+    expect(formats('de').time(d, 'Europe/Berlin')).toBe('16:59');
+    expect(formats('fr').time(d, 'Europe/Paris')).toBe('16:59');
+    expect(eclipseRoutes(from, 5, 'fr').some((r) => r.title.startsWith('Éclipse solaire annulaire du 6 février 2027'))).toBe(true);
+    expect(eclipseRoutes(from, 5, 'de').some((r) => r.path === '/de/finsternisse/2027-08-02' && r.title.startsWith('Totale Sonnenfinsternis am 2. August 2027'))).toBe(true);
   });
 
   it('every language has its address prefix and tags', () => {

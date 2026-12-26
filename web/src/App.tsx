@@ -36,11 +36,12 @@ const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
 const EsEclipsesPage = lazyPage(() => import('./pages/es/EsEclipsesPage'));
 const EsHuracanesPage = lazyPage(() => import('./pages/es/EsHuracanesPage'));
-const PtHomePage = lazyPage(() => import('./pages/pt/PtHomePage'));
-const PtEclipsesPage = lazyPage(() => import('./pages/pt/PtEclipsesPage'));
+const IntlHomePage = lazyPage(() => import('./pages/intl/IntlHomePage'));
+const IntlEclipsesPage = lazyPage(() => import('./pages/intl/IntlEclipsesPage'));
 const MoonCalendarPage = lazyPage(() => import('./pages/MoonCalendarPage'));
 const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
+const MonthRoundupPage = lazyPage(() => import('./pages/MonthRoundupPage'));
 const EarthquakeHistoryPage = lazyPage(() => import('./pages/EarthquakeHistoryPage'));
 const WildfiresPage = lazyPage(() => import('./pages/WildfiresPage'));
 const AvalanchePage = lazyPage(() => import('./pages/AvalanchePage'));
@@ -275,6 +276,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
   ['night-sky', NightSkyMonthPage],
+  ['month', MonthRoundupPage],
+  ['month/:ym', MonthRoundupPage],
   ['sunrise-sunset', SunriseSunsetPage],
   ['moon-calendar', MoonCalendarPage],
   ['es', EsHomePage],
@@ -283,9 +286,15 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['es/eclipses', EsEclipsesPage],
   ['es/huracanes', EsHuracanesPage],
   ['es/eclipses/:date', EclipseEventPage],
-  ['pt', PtHomePage],
-  ['pt/eclipses', PtEclipsesPage],
+  ['pt', IntlHomePage],
+  ['pt/eclipses', IntlEclipsesPage],
   ['pt/eclipses/:date', EclipseEventPage],
+  ['de', IntlHomePage],
+  ['de/finsternisse', IntlEclipsesPage],
+  ['de/finsternisse/:date', EclipseEventPage],
+  ['fr', IntlHomePage],
+  ['fr/eclipses', IntlEclipsesPage],
+  ['fr/eclipses/:date', EclipseEventPage],
   ['learn', LearnPage],
   ['spacecraft', SpacecraftPage],
   ['hurricane-history', HurricaneHistoryPage],

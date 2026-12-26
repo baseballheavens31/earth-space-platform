@@ -102,7 +102,7 @@ const en = {
   creditNasa: 'NASA’s eclipse catalogue',
   creditSafety: 'Eye safety advice follows',
   creditSafetyLink: 'NASA’s eclipse safety guidance',
-  duration: (h: number, m: number, s: number) => (h > 0 ? `${h} h ${m} min` : `${m} min ${s} s`),
+  duration: (h: number, m: number, s: number) => (h > 0 ? `${h} h ${m} min` : m > 0 ? `${m} min ${s} s` : `${s} s`),
   coord: (lat: number, lon: number) =>
     `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`,
 };
@@ -201,7 +201,7 @@ const es: EclipseMessages = {
   creditNasa: 'catálogo de eclipses de la NASA',
   creditSafety: 'Los consejos para proteger la vista siguen la',
   creditSafetyLink: 'guía de seguridad de la NASA',
-  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : `${m} min ${s} s`),
+  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : m > 0 ? `${m} min ${s} s` : `${s} s`),
   coord: (lat, lon) =>
     `${Math.abs(lat).toFixed(1).replace('.', ',')}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1).replace('.', ',')}° ${lon >= 0 ? 'E' : 'O'}`,
 };
@@ -298,9 +298,209 @@ const pt: EclipseMessages = {
   creditNasa: 'catálogo de eclipses da NASA',
   creditSafety: 'As orientações para proteger os olhos seguem o',
   creditSafetyLink: 'guia de segurança da NASA',
-  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : `${m} min ${s} s`),
+  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : m > 0 ? `${m} min ${s} s` : `${s} s`),
   coord: (lat, lon) =>
     `${Math.abs(lat).toFixed(1).replace('.', ',')}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1).replace('.', ',')}° ${lon >= 0 ? 'L' : 'O'}`,
 };
 
-export const ECLIPSE_MESSAGES: Record<Locale, EclipseMessages> = { en, es, pt };
+
+const KIND_DE_SOLAR = { partial: 'Partielle Sonnenfinsternis', annular: 'Ringförmige Sonnenfinsternis', total: 'Totale Sonnenfinsternis', hybrid: 'Hybride Sonnenfinsternis', penumbral: 'Sonnenfinsternis' } as const;
+const KIND_DE_LUNAR = { partial: 'Partielle Mondfinsternis', annular: 'Mondfinsternis', total: 'Totale Mondfinsternis', hybrid: 'Mondfinsternis', penumbral: 'Halbschatten-Mondfinsternis' } as const;
+const KIND_DE_ADJ = { partial: 'partielle', annular: 'ringförmige', total: 'totale', hybrid: 'hybride', penumbral: 'Halbschatten-' } as const;
+/** Genitive ("der totalen Mondfinsternis"). */
+const KIND_DE_GEN = { partial: 'partiellen', annular: 'ringförmigen', total: 'totalen', hybrid: 'hybriden', penumbral: 'Halbschatten-' } as const;
+const de: EclipseMessages = {
+  titleDate: (d) => new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(d),
+  title: (body, kind, date) => `${body === 'solar' ? KIND_DE_SOLAR[kind] : KIND_DE_LUNAR[kind]} am ${date}`,
+  titleSuffix: ': Uhrzeiten',
+  solarDescription: (kind, date, cities) =>
+    `Wo die ${KIND_DE_ADJ[kind]} Sonnenfinsternis am ${date} zu sehen ist: Uhrzeiten und Bedeckung in ${cities} Städten und an deinem Ort, und sicher beobachten.`,
+  lunarDescription: (kind, date, cities) =>
+    `Beginn, Maximum und Ende der ${kind === 'penumbral' ? 'Halbschatten-Mondfinsternis' : `${KIND_DE_GEN[kind]} Mondfinsternis`} am ${date} in deiner Zeitzone, und ob der Mond in ${cities} Städten über dem Horizont steht.`,
+  crumbs: { home: 'Startseite', sky: 'Himmel', eclipses: 'Finsternisse' },
+  solarLede: {
+    total: 'Der Mond verdeckt die Sonne entlang eines schmalen Streifens vollständig. Dort wird der Himmel dunkel und die Korona erscheint; außerhalb ist die Finsternis partiell.',
+    annular: 'Der Mond ist zu weit von der Erde entfernt, um die Sonne ganz zu verdecken. Entlang eines schmalen Streifens bleibt ein heller Ring, der „Feuerring“. Außerhalb ist die Finsternis partiell.',
+    hybrid: 'Auf einem Teil des Streifens total, auf dem Rest ringförmig, weil die Erdkrümmung manche Orte näher an den Mond rückt.',
+    partial: 'Der Mond verdeckt überall nur einen Teil der Sonne: Das Zentrum seines Schattens verfehlt die Erde.',
+  },
+  lunarLede: {
+    total: 'Der ganze Mond tritt in den Erdschatten und färbt sich kupferrot. Zu sehen überall, wo der Mond über dem Horizont steht, ganz ohne Augenschutz.',
+    partial: 'Ein Teil des Mondes tritt in den dunklen Erdschatten und sieht angebissen aus. Zu sehen überall, wo der Mond über dem Horizont steht.',
+    penumbral: 'Der Mond durchquert nur den schwachen äußeren Erdschatten. Die Verdunkelung ist gering und leicht zu übersehen.',
+  },
+  past: 'Diese Finsternis hat bereits stattgefunden. Die Zeiten bleiben zum Nachschlagen stehen.',
+  dateOfGreatest: 'Datum des Maximums',
+  timeOfGreatest: 'Zeitpunkt des Maximums',
+  whereGreatest: 'Ort des Maximums',
+  edgeOnly: 'Nahe am Rand der Erde (nur partiell)',
+  totalityLasts: 'Dauer der Totalität',
+  inDarkShadow: 'Mond im Kernschatten',
+  atMost: (pct) => `höchstens ${pct}`,
+  penumbralOnly: 'Keine (nur Halbschatten)',
+  longestRing: 'Längster Feuerring',
+  longestTotality: 'Längste Totalität',
+  pathWidth: 'Breite des Streifens beim Maximum',
+  width: (km) => `${km} km`,
+  mapHeading: { partial: 'Wo sie zu sehen ist', annular: 'Streifen des Feuerrings', other: 'Streifen der Totalität' },
+  mapPartial: 'Die Städte sind danach eingefärbt, wie viel von der Sonne bedeckt ist: hell für ein kleines Stück, rot für fast alles.',
+  mapCentral: (annular) =>
+    `Im ${annular ? 'bernsteinfarbenen' : 'violetten'} Streifen ist die Finsternis ${annular ? 'ringförmig' : 'total'}; die gestrichelte Linie ist die Mitte, wo sie am längsten dauert. Außerhalb ist sie partiell. Die Städte sind nach der Bedeckung eingefärbt, dein Ort ist der blaue Punkt.`,
+  mapLabel: (kind, date) => `Karte der ${KIND_DE_GEN[kind]} Sonnenfinsternis am ${date}. Die Tabelle mit den Zeiten der Städte unten enthält dieselben Angaben.`,
+  loadingMap: 'Karte wird geladen …',
+  shadowTouches: (a, b) =>
+    `Der Schatten trifft die Erde von ${a} bis ${b}. Streifen berechnet aus der Geometrie des Mondschattens; nahe den Rändern prüfe die Zeiten für deinen genauen Ort mit der Ortsauswahl unten.`,
+  fromPlace: (name) => `Von ${name} aus`,
+  yourPlace: 'deinem Ort',
+  calculating: 'Wird für deinen Ort berechnet …',
+  centralFor: (total, d) => `${total ? 'Total' : 'Ringförmig'} für ${d}`,
+  partialCovered: (pct) => `Partiell, ${pct} der Sonne bedeckt`,
+  localTimes: (a, b, c, day) => `Beginn ${a}, Maximum ${b}, Ende ${c} (${day}, Ortszeit).`,
+  sunDownPart: ' Die Sonne steht dabei teilweise unter dem Horizont.',
+  notVisible: (name) => `In ${name} nicht zu sehen: Der Mondschatten verfehlt den Ort, oder die Sonne steht unter dem Horizont. Wähle einen anderen Ort.`,
+  moonWhole: (name) => `In ${name} steht der Mond während der ganzen Finsternis über dem Horizont.`,
+  moonPart: (name) => `In ${name} steht der Mond während eines Teils der Finsternis über dem Horizont.`,
+  moonDown: (name) => `In ${name} steht der Mond während der Finsternis unter dem Horizont.`,
+  lunarStages: {
+    penStart: 'Beginn der Halbschattenfinsternis',
+    partStart: 'Beginn der partiellen Finsternis',
+    totStart: 'Beginn der Totalität',
+    greatest: 'Maximum der Finsternis',
+    totEnd: 'Ende der Totalität',
+    partEnd: 'Ende der partiellen Finsternis',
+    penEnd: 'Ende der Halbschattenfinsternis',
+  },
+  everyoneHeading: 'Zeiten für alle (UTC)',
+  everyoneNote: 'Eine Mondfinsternis findet für alle, die den Mond sehen, im selben Moment statt.',
+  citiesHeading: (body, n) => (body === 'solar' ? `Ortszeiten in ${n} Städten` : 'Wo der Mond über dem Horizont steht'),
+  tableRegion: 'Finsterniszeiten der Städte; auf kleinen Bildschirmen seitlich scrollbar',
+  tableCaption: 'Ortszeit von Beginn, Maximum und Ende, bedeckter Anteil der Sonne und Dauer der totalen oder ringförmigen Phase',
+  cols: { city: 'Stadt', begins: 'Beginn', greatest: 'Maximum', ends: 'Ende', covered: 'Sonne bedeckt', ring: 'Feuerring', totality: 'Totalität' },
+  risesEclipsed: 'Geht verfinstert auf',
+  sunDown: 'Sonne unter dem Horizont',
+  setsEclipsed: 'Geht verfinstert unter',
+  ringFor: (total, d) => `${total ? 'Total' : 'Ring'} ${d}`,
+  wholeEclipse: 'Ganze Finsternis',
+  partOfIt: 'Ein Teil',
+  greatestAt: (t) => `Maximum ${t}`,
+  notVisibleFrom: (list) => `Nicht zu sehen in: ${list}.`,
+  timesNote: 'Ortszeiten, auf die Minute gerundet, für Meereshöhe im Stadtzentrum.',
+  safetyHeading: (solar) => (solar ? 'Sicher beobachten' : 'So beobachtest du sie'),
+  safety1:
+    'Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht.',
+  safetyTotal:
+    'Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setz die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt.',
+  safetyNoSafeMoment: 'Es gibt keinen Moment, in dem man ohne Schutz hinsehen darf: Selbst der Ring einer ringförmigen Finsternis ist zu hell.',
+  safetyOptics: 'Kameras, Ferngläser und Teleskope brauchen vorne einen geeigneten Sonnenfilter.',
+  lunarSafety:
+    'Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt.',
+  otherEclipses: 'Weitere Finsternisse',
+  allEclipses: 'Alle Finsternisse',
+  creditCalc: 'Berechnet mit astronomy-engine und abgeglichen mit dem',
+  creditNasa: 'Finsterniskatalog der NASA',
+  creditSafety: 'Die Hinweise zum Augenschutz folgen dem',
+  creditSafetyLink: 'Sicherheitsleitfaden der NASA',
+  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : m > 0 ? `${m} min ${s} s` : `${s} s`),
+  coord: (lat, lon) =>
+    `${Math.abs(lat).toFixed(1).replace('.', ',')}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1).replace('.', ',')}° ${lon >= 0 ? 'O' : 'W'}`,
+};
+
+const KIND_FR = { partial: 'partielle', annular: 'annulaire', total: 'totale', hybrid: 'hybride', penumbral: 'pénombrale' } as const;
+const frDate = (d: Date) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(d).replace(/^1 /, '1er ');
+const fr: EclipseMessages = {
+  titleDate: frDate,
+  title: (body, kind, date) => `Éclipse ${body === 'solar' ? 'solaire' : 'lunaire'} ${KIND_FR[kind]} du ${date}`,
+  titleSuffix: ' : horaires',
+  solarDescription: (kind, date, cities) =>
+    `Où voir l’éclipse solaire ${KIND_FR[kind]} du ${date} : horaires et part du Soleil cachée dans ${cities} villes et chez vous, et comment l’observer sans danger.`,
+  lunarDescription: (kind, date, cities) =>
+    `Début, maximum et fin de l’éclipse lunaire ${KIND_FR[kind]} du ${date} dans votre fuseau horaire, et si la Lune est levée dans ${cities} villes.`,
+  crumbs: { home: 'Accueil', sky: 'Ciel', eclipses: 'Éclipses' },
+  solarLede: {
+    total: 'La Lune cache entièrement le Soleil le long d’une bande étroite. Dans cette bande le ciel s’assombrit et la couronne apparaît ; en dehors, l’éclipse est partielle.',
+    annular: 'La Lune est trop loin de la Terre pour cacher tout le Soleil : le long d’une bande étroite, il reste un anneau brillant, l’« anneau de feu ». En dehors de la bande, l’éclipse est partielle.',
+    hybrid: 'Totale sur une partie de la bande et annulaire sur le reste, car la courbure de la Terre rapproche certains lieux de la Lune.',
+    partial: 'La Lune ne cache qu’une partie du Soleil partout : le centre de son ombre manque la Terre.',
+  },
+  lunarLede: {
+    total: 'Toute la Lune entre dans l’ombre de la Terre et prend une teinte cuivrée. Visible partout où la Lune est au-dessus de l’horizon, sans protection pour les yeux.',
+    partial: 'Une partie de la Lune entre dans l’ombre sombre de la Terre et semble entamée. Visible partout où la Lune est au-dessus de l’horizon.',
+    penumbral: 'La Lune ne traverse que la pénombre de la Terre. L’assombrissement est faible et passe facilement inaperçu.',
+  },
+  past: 'Cette éclipse a déjà eu lieu. Les horaires sont conservés pour mémoire.',
+  dateOfGreatest: 'Date du maximum',
+  timeOfGreatest: 'Heure du maximum',
+  whereGreatest: 'Lieu du maximum',
+  edgeOnly: 'Près du bord de la Terre (partielle seulement)',
+  totalityLasts: 'Durée de la totalité',
+  inDarkShadow: 'Lune dans l’ombre',
+  atMost: (pct) => `${pct} au maximum`,
+  penumbralOnly: 'Aucune (pénombrale seulement)',
+  longestRing: 'Anneau de feu le plus long',
+  longestTotality: 'Totalité la plus longue',
+  pathWidth: 'Largeur de la bande au maximum',
+  width: (km) => `${km} km`,
+  mapHeading: { partial: 'Où la voir', annular: 'Bande de l’anneau de feu', other: 'Bande de totalité' },
+  mapPartial: 'Les villes sont colorées selon la part du Soleil cachée : clair pour une petite échancrure, rouge pour presque tout.',
+  mapCentral: (annular) =>
+    `Dans la bande ${annular ? 'ambre' : 'violette'}, l’éclipse est ${annular ? 'annulaire' : 'totale'} ; la ligne en tirets est le centre, où elle dure le plus longtemps. En dehors de la bande, elle est partielle. Les villes sont colorées selon la part du Soleil cachée, et votre lieu est le point bleu.`,
+  mapLabel: (kind, date) => `Carte de l’éclipse solaire ${KIND_FR[kind]} du ${date}. Le tableau des horaires par ville ci-dessous donne les mêmes informations.`,
+  loadingMap: 'Chargement de la carte…',
+  shadowTouches: (a, b) =>
+    `L’ombre touche la Terre de ${a} à ${b}. Bande calculée d’après la géométrie de l’ombre de la Lune ; près des bords, vérifiez les horaires pour votre lieu exact avec le sélecteur ci-dessous.`,
+  fromPlace: (name) => `Lieu choisi : ${name}`,
+  yourPlace: 'chez vous',
+  calculating: 'Calcul pour votre lieu…',
+  centralFor: (total, d) => `${total ? 'Totale' : 'Annulaire'} pendant ${d}`,
+  partialCovered: (pct) => `Partielle, ${pct} du Soleil caché`,
+  localTimes: (a, b, c, day) => `Début à ${a}, maximum à ${b}, fin à ${c} (${day}, heure locale).`,
+  sunDownPart: ' Le Soleil est sous l’horizon pendant une partie.',
+  notVisible: (name) => `${name} : pas visible, car l’ombre de la Lune n’y passe pas, ou le Soleil est couché. Choisissez un autre lieu.`,
+  moonWhole: (name) => `${name} : la Lune est levée pendant toute l’éclipse.`,
+  moonPart: (name) => `${name} : la Lune est levée pendant une partie de l’éclipse.`,
+  moonDown: (name) => `${name} : la Lune est sous l’horizon pendant l’éclipse.`,
+  lunarStages: {
+    penStart: 'Début de l’éclipse pénombrale',
+    partStart: 'Début de l’éclipse partielle',
+    totStart: 'Début de la totalité',
+    greatest: 'Maximum de l’éclipse',
+    totEnd: 'Fin de la totalité',
+    partEnd: 'Fin de l’éclipse partielle',
+    penEnd: 'Fin de l’éclipse pénombrale',
+  },
+  everyoneHeading: 'Horaires pour tous (UTC)',
+  everyoneNote: 'Une éclipse de Lune se produit au même instant pour tous ceux qui voient la Lune.',
+  citiesHeading: (body, n) => (body === 'solar' ? `Horaires locaux dans ${n} villes` : 'Où la Lune est levée'),
+  tableRegion: 'Horaires de l’éclipse par ville ; défilement horizontal sur petit écran',
+  tableCaption: 'Heure locale du début, du maximum et de la fin, part du Soleil cachée et durée de la phase totale ou annulaire',
+  cols: { city: 'Ville', begins: 'Début', greatest: 'Maximum', ends: 'Fin', covered: 'Soleil caché', ring: 'Anneau de feu', totality: 'Totalité' },
+  risesEclipsed: 'Se lève éclipsé',
+  sunDown: 'Soleil couché',
+  setsEclipsed: 'Se couche éclipsé',
+  ringFor: (total, d) => `${total ? 'Totale' : 'Anneau'} ${d}`,
+  wholeEclipse: 'Toute l’éclipse',
+  partOfIt: 'Une partie',
+  greatestAt: (t) => `maximum à ${t}`,
+  notVisibleFrom: (list) => `Pas visible depuis : ${list}.`,
+  timesNote: 'Heures locales, arrondies à la minute, au niveau de la mer au centre de chaque ville.',
+  safetyHeading: (solar) => (solar ? 'Observer sans danger' : 'Comment l’observer'),
+  safety1:
+    'Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas.',
+  safetyTotal:
+    'Ce n’est que pendant la totalité, quand le Soleil est entièrement caché, qu’on peut regarder sans protection. Remettez les lunettes dès que le premier point lumineux du Soleil réapparaît.',
+  safetyNoSafeMoment: 'Il n’y a aucun moment où l’on peut regarder sans protection : même l’anneau d’une éclipse annulaire est trop lumineux.',
+  safetyOptics: 'Les appareils photo, jumelles et télescopes doivent être équipés d’un filtre solaire adapté à l’avant.',
+  lunarSafety:
+    'Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre.',
+  otherEclipses: 'Autres éclipses',
+  allEclipses: 'Toutes les éclipses',
+  creditCalc: 'Calculé avec astronomy-engine et vérifié avec le',
+  creditNasa: 'catalogue des éclipses de la NASA',
+  creditSafety: 'Les conseils de protection des yeux suivent le',
+  creditSafetyLink: 'guide de sécurité de la NASA',
+  duration: (h, m, s) => (h > 0 ? `${h} h ${m} min` : m > 0 ? `${m} min ${s} s` : `${s} s`),
+  coord: (lat, lon) =>
+    `${Math.abs(lat).toFixed(1).replace('.', ',')}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1).replace('.', ',')}° ${lon >= 0 ? 'E' : 'O'}`,
+};
+
+export const ECLIPSE_MESSAGES: Record<Locale, EclipseMessages> = { en, es, pt, de, fr };

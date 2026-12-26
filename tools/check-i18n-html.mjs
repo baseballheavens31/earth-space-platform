@@ -27,17 +27,23 @@ const problems = [];
 const attr = (tag, name) => new RegExp(`${name}="([^"]*)"`).exec(tag)?.[1];
 const alts = (html) =>
   [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="[^"]+" \/>/g)].map((m) => ({ lang: attr(m[0], 'hreflang'), href: attr(m[0], 'href') }));
-const WORDS = { es: /\b(el|la|los|las|del|que|para|con)\b/g, 'pt-BR': /\b(o|a|os|as|do|da|que|para|com)\b/g };
+const WORDS = {
+  es: /\b(el|la|los|las|del|que|para|con)\b/g,
+  'pt-BR': /\b(o|a|os|as|do|da|que|para|com)\b/g,
+  de: /\b(der|die|das|und|ist|mit|für|den)\b/g,
+  fr: /\b(le|la|les|des|du|et|pour|est)\b/g,
+};
+const LANG_OF = { es: 'es', pt: 'pt-BR', de: 'de', fr: 'fr' };
 
-let site = null;
+// The site address, from the home page's canonical link (null when built without a site URL).
+let site = /<link rel="canonical" href="([^"]+?)\/?" \/>/.exec(pages.get('/') ?? '')?.[1] ?? null;
 for (const [path, html] of pages) {
   const lang = /<html lang="([^"]+)"/.exec(html)?.[1];
-  const translated = path === '/es' || path.startsWith('/es/') ? 'es' : path === '/pt' || path.startsWith('/pt/') ? 'pt-BR' : null;
+  const translated = LANG_OF[/^\/(es|pt|de|fr)(\/|$)/.exec(path)?.[1]] ?? null;
   if (translated && lang !== translated) problems.push(`${path}: <html lang="${lang}">, expected ${translated}`);
   const canon = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
   if (canon) {
-    site ??= canon.replace(path === '/' ? /\/$/ : new RegExp(`${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
-    if (canon !== `${site}${path === '/' ? '/' : path}`) problems.push(`${path}: canonical ${canon} is not its own address`);
+    if ((translated || alts(html).length) && canon !== `${site}${path === '/' ? '/' : path}`) problems.push(`${path}: canonical ${canon} is not its own address`);
   }
   if (translated) {
     const body = /<div id="root">([\s\S]*)<\/div>/.exec(html)?.[1].replace(/<[^>]+>/g, ' ') ?? '';
@@ -74,7 +80,7 @@ if (existsSync(sitemapFile)) {
   }
 }
 
-const translatedCount = [...pages.keys()].filter((p) => /^\/(es|pt)(\/|$)/.test(p)).length;
+const translatedCount = [...pages.keys()].filter((p) => /^\/(es|pt|de|fr)(\/|$)/.test(p)).length;
 if (problems.length) {
   console.error(`${problems.length} problem(s) in translated pages:\n- ${problems.slice(0, 40).join('\n- ')}`);
   process.exit(1);

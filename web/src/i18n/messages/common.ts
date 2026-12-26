@@ -96,4 +96,65 @@ const pt: CommonMessages = {
   },
 };
 
-export const COMMON_MESSAGES: Record<Locale, CommonMessages> = { en, es, pt };
+
+const de: CommonMessages = {
+  skip: 'Zum Hauptinhalt springen',
+  languageSwitch: 'Sprache',
+  translatedNote: () => 'Bisher sind erst einige Seiten auf Deutsch; das Menü führt zu englischen Seiten.',
+  allPagesInLanguage: 'Alle Seiten auf Deutsch',
+  picker: {
+    coords: (lat, ns, lon, ew) => `${lat}° ${ns}, ${lon}° ${ew}.`,
+    north: 'N', south: 'S', east: 'O', west: 'W',
+    timesIn: (zone) => `Zeiten in ${zone}.`,
+    deviceZone: (zone) => `${zone}, der Zeitzone deines Geräts`,
+    chooseCity: 'Stadt wählen',
+    custom: 'Eigener Ort',
+    useMine: 'Meinen Standort verwenden',
+    noGeo: 'Dieser Browser kann keinen Standort teilen. Wähle eine Stadt oder gib Koordinaten ein.',
+    asking: 'Standort wird beim Browser angefragt …',
+    yourLocation: 'Dein Standort',
+    notShared: 'Der Standort wurde nicht geteilt. Wähle eine Stadt oder gib Koordinaten ein.',
+    badCoords: 'Die Breite muss zwischen -90 und 90 liegen, die Länge zwischen -180 und 180.',
+    latitude: 'Breite',
+    longitude: 'Länge',
+    show: 'Diesen Ort zeigen',
+    privacy: 'Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht.',
+    saved: 'Gespeichert:',
+    defaultMark: ' (Standard)',
+    remove: (name) => `${name} aus den gespeicherten Orten entfernen`,
+    save: (name) => `${name} speichern`,
+    makeDefault: (name) => `${name} als Standard festlegen`,
+  },
+};
+
+const fr: CommonMessages = {
+  skip: 'Aller au contenu principal',
+  languageSwitch: 'Langue',
+  translatedNote: () => 'Pour l’instant, seules quelques pages sont en français ; le menu mène à des pages en anglais.',
+  allPagesInLanguage: 'Toutes les pages en français',
+  picker: {
+    coords: (lat, ns, lon, ew) => `${lat}° ${ns}, ${lon}° ${ew}.`,
+    north: 'N', south: 'S', east: 'E', west: 'O',
+    timesIn: (zone) => `Heures en ${zone}.`,
+    deviceZone: (zone) => `${zone}, le fuseau horaire de votre appareil`,
+    chooseCity: 'Choisir une ville',
+    custom: 'Lieu personnalisé',
+    useMine: 'Utiliser ma position',
+    noGeo: 'Ce navigateur ne peut pas partager de position. Choisissez une ville ou saisissez des coordonnées.',
+    asking: 'Demande de votre position au navigateur…',
+    yourLocation: 'Votre position',
+    notShared: 'La position n’a pas été partagée. Choisissez une ville ou saisissez des coordonnées.',
+    badCoords: 'La latitude doit être comprise entre -90 et 90, et la longitude entre -180 et 180.',
+    latitude: 'Latitude',
+    longitude: 'Longitude',
+    show: 'Afficher ce lieu',
+    privacy: 'Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas.',
+    saved: 'Enregistrés :',
+    defaultMark: ' (par défaut)',
+    remove: (name) => `Retirer ${name} des lieux enregistrés`,
+    save: (name) => `Enregistrer ${name}`,
+    makeDefault: (name) => `Faire de ${name} le lieu par défaut`,
+  },
+};
+
+export const COMMON_MESSAGES: Record<Locale, CommonMessages> = { en, es, pt, de, fr };

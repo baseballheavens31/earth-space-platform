@@ -9,18 +9,21 @@ import { LOCALE_LIST, localeOfPath, type Locale } from './locales';
 
 type Twin = Partial<Record<Locale, string>> & { en: string };
 
+/** Eclipse list in each language; each eclipse's own page is this plus /<date>. */
+export const ECLIPSES: Twin = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses', de: '/de/finsternisse', fr: '/fr/eclipses' };
+
 /** Fixed pages. */
 export const TWINS: Twin[] = [
-  { en: '/', es: '/es', pt: '/pt' },
+  { en: '/', es: '/es', pt: '/pt', de: '/de', fr: '/fr' },
   { en: '/earthquakes', es: '/es/terremotos' },
   { en: '/full-moons', es: '/es/luna' },
-  { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses' },
+  ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes' },
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
 export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
-  { base: { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses' }, slug: /^\d{4}-\d{2}-\d{2}$/ },
+  { base: ECLIPSES, slug: /^\d{4}-\d{2}-\d{2}$/ },
 ];
 
 /** Every language version of a page, itself included; just the page itself when it has no translation. */
@@ -43,3 +46,6 @@ export function alternates(path: string): Partial<Record<Locale, string>> {
 
 /** The page in another language, or null when it has not been translated. */
 export const twinFor = (path: string, locale: Locale): string | null => alternates(path)[locale] ?? null;
+
+/** Address of the eclipse list in a language (each eclipse page is this plus /<date>). */
+export const eclipseBase = (locale: Locale): string => ECLIPSES[locale] ?? ECLIPSES.en;

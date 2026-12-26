@@ -5,7 +5,8 @@
  */
 import { ECLIPSE_CITIES, eclipseSlug, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
 import { ECLIPSE_MESSAGES, type EclipseKind } from '../i18n/messages/eclipse';
-import { LOCALES, type Locale } from '../i18n/locales';
+import type { Locale } from '../i18n/locales';
+import { eclipseBase } from '../i18n/twins';
 import type { RouteMeta } from './routeMeta';
 
 export function eclipseTitle(body: 'solar' | 'lunar', kind: EclipseKind, peak: Date, locale: Locale = 'en'): string {
@@ -15,7 +16,7 @@ export function eclipseTitle(body: 'solar' | 'lunar', kind: EclipseKind, peak: D
 
 export function eclipseRoutes(from = new Date(), years = 5, locale: Locale = 'en'): RouteMeta[] {
   const m = ECLIPSE_MESSAGES[locale];
-  const base = `${LOCALES[locale].prefix}/eclipses`;
+  const base = eclipseBase(locale);
   const n = ECLIPSE_CITIES.length;
   const day = new Date(from.toISOString().slice(0, 10) + 'T00:00:00Z');
   const until = day.getTime() + years * 365.25 * 86_400_000;

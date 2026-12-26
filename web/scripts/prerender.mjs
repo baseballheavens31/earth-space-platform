@@ -67,10 +67,12 @@ const PARENT = {
   '/es/eclipses': '/es',
   '/es/huracanes': '/es',
   '/pt/eclipses': '/pt',
+  '/de/finsternisse': '/de',
+  '/fr/eclipses': '/fr',
 };
-const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt)\/eclipses\//.test(path) ? path.slice(0, 12) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
+const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
+const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 const jsonLd = (r) => {
   if (!site) return '';
@@ -97,7 +99,23 @@ const jsonLd = (r) => {
             { name: r.title.split(':')[0], path: r.path },
           ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
         };
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  const scripts = [data];
+  // Eclipse pages also say what they are about. Not Event markup: Google's event results are for bookable
+  // events at a venue, and marking a natural event that way breaks its structured-data rules.
+  if (/^\/((es|pt|fr)\/eclipses|de\/finsternisse|eclipses)\/\d{4}-\d{2}-\d{2}$/.test(r.path)) {
+    scripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: r.title,
+      description: r.description,
+      url: `${site}${r.path}`,
+      inLanguage: LOCALES[localeOfPath(r.path)].htmlLang,
+      dateModified: new Date().toISOString().slice(0, 10),
+      about: { '@type': 'Thing', name: r.title.split(/\s?:/)[0] },
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${site}/` },
+    });
+  }
+  return scripts.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n    ');
 };
 
 // Language versions of a page point at each other (hreflang), English as the default, from the one table of
@@ -131,8 +149,8 @@ for (const r of STATIC_ROUTES) {
     `<meta property="og:description" content="${esc(r.description)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
-    site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
+    site ? `<link rel="canonical" href="${site}${r.canonical ?? (r.path === '/' ? '/' : r.path)}" />` : '',
+    site ? `<meta property="og:url" content="${site}${r.canonical ?? r.path}" />` : '',
     ...hreflangLinks(r.path),
     ...ogLocales(r.path),
     ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
@@ -160,7 +178,7 @@ if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and
 if (site && indexing) {
   const today = new Date().toISOString().slice(0, 10);
   // Each page lists its language versions too (the sitemap form of hreflang).
-  const urls = STATIC_ROUTES.map((r) => {
+  const urls = STATIC_ROUTES.filter((r) => !r.canonical).map((r) => {
     const alt = hreflangLinks(r.path).map((l) => '\n    ' + l.replace('<link rel="alternate"', '<xhtml:link rel="alternate"'));
     return `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod>${alt.join('')}${alt.length ? '\n  ' : ''}</url>`;
   }).join('\n');

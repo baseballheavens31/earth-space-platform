@@ -90,6 +90,7 @@ export const EARTH_LINKS: MenuLink[] = [
 
 export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/night-sky', label: "Night sky this month", hint: "Planets, Moon and meteors" },
+  { group: 'Tonight’s sky', to: '/month', label: 'Month by month', hint: 'Sky events, big quakes and temperature' },
   { group: 'Tonight’s sky', to: '/sky', label: 'Sun, Moon and planets', hint: 'Moon phase, sunrise, planets tonight' },
   { group: 'Tonight’s sky', to: '/sky-chart', label: "Star chart", hint: "The whole sky above you, any time" },
   { group: 'Tonight’s sky', to: '/stargazing', label: "Stargazing forecast", hint: "Best night this week to see stars" },

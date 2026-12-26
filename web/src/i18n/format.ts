@@ -42,7 +42,8 @@ export function formats(locale: Locale): Formats {
         locale === 'en'
           ? new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d)
           : dtf(locale, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
-      return s.charAt(0).toUpperCase() + s.slice(1);
+      const out = locale === 'fr' ? s.replace(/(^|\s)1 /, '$11er ') : s;
+      return out.charAt(0).toUpperCase() + out.slice(1);
     },
     utcTime: (d) => dtf(locale, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d) + ' UTC',
     time: (d, tz) => dtf(locale, { ...tzOpt(tz), hour: 'numeric', minute: '2-digit', ...h24(locale) }).format(d),

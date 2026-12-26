@@ -1,3 +1,4 @@
+import { GLOBAL_TEMP_URL } from './config';
 /**
  * Batch 13 tools: global temperature (NOAA NCEI Climate at a Glance), Yellowstone (USGS volcano and earthquake data),
  * plus snow and smoke maps. Logic here so the Spanish pages can reuse it.
@@ -159,3 +160,16 @@ export const PM25_LEVELS: { max: number; label: string; color: string }[] = [
   { max: Infinity, label: 'Hazardous', color: '#4a0e0e' },
 ];
 export const pm25Level = (ugm3: number) => PM25_LEVELS.find((l) => ugm3 <= l.max)!;
+
+/** NOAA's global series, every month since 1850. */
+export async function loadGlobalTemp(signal: AbortSignal) {
+  // The address names a final year. NCEI answers 404 for a year that has not started, and possibly early in a
+  // year with no months yet, so ask for this year and fall back to last year.
+  const year = new Date().getUTCFullYear();
+  let r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year}`), { signal });
+  if (r.status === 404) r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year - 1}`), { signal });
+  if (!r.ok) throw new Error(`NOAA’s temperature record did not load (HTTP ${r.status}).`);
+  const months = parseCag(await r.json());
+  if (months.length < 1200) throw new Error('NOAA’s temperature record came back incomplete.');
+  return months;
+}

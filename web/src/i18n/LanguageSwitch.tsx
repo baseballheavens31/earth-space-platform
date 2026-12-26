@@ -3,7 +3,7 @@ import { LOCALE_LIST, LOCALES, type Locale } from './locales';
 import { twinFor } from './twins';
 import { useI18n } from './useLocale';
 
-const SHORT: Record<Locale, string> = { en: 'EN', es: 'ES', pt: 'PT' };
+const SHORT: Record<Locale, string> = { en: 'EN', es: 'ES', pt: 'PT', de: 'DE', fr: 'FR' };
 
 /**
  * Links to this page in the other languages, or to that language's home when the page is not translated yet.
