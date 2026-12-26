@@ -69,11 +69,22 @@ for (const [path, html] of pages) {
 }
 
 const sitemapFile = join(dist, 'sitemap.xml');
+const noindex = (html) => /<meta name="robots" content="noindex/.test(html);
+// A search-visible page never points search engines at a hidden one.
+for (const [path, html] of pages) {
+  if (noindex(html)) continue;
+  for (const x of alts(html)) {
+    const t = site ? x.href.slice(site.length) || '/' : null;
+    if (t && pages.has(t) && noindex(pages.get(t))) problems.push(`${path}: hreflang ${x.lang} points to ${t}, which is noindex`);
+  }
+}
 if (existsSync(sitemapFile)) {
   const xml = readFileSync(sitemapFile, 'utf8');
+  for (const [path, html] of pages)
+    if (noindex(html) && xml.includes(`<loc>${site}${path === '/' ? '/' : path}</loc>`)) problems.push(`sitemap: lists ${path}, which is noindex`);
   for (const [path, html] of pages) {
     const n = alts(html).length;
-    if (!n) continue;
+    if (!n || noindex(html)) continue;
     const entry = new RegExp(`<url><loc>${(site + (path === '/' ? '/' : path)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>[\\s\\S]*?</url>`).exec(xml)?.[0];
     if (!entry) problems.push(`sitemap: ${path} missing`);
     else if ((entry.match(/<xhtml:link /g)?.length ?? 0) !== n) problems.push(`sitemap: ${path} has a different set of alternates from its page`);
