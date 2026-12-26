@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { describeAurora, parseAuroraAt } from '@esi/core';
-import { moonState } from '@esi/core/sky';
+import { moonState, sunDay } from '@esi/core/sky';
+import { localSolarEclipses } from '@esi/core/eclipses';
+import { upcomingShowerPeaks } from '@esi/core/meteors';
 import { useEarthquakeFeed } from '../hooks/useEarthquakeFeed';
 import { usePolled } from '../hooks/usePolled';
 import { fetchAuroraAt } from '../lib/cache';
@@ -98,6 +100,70 @@ function Quakes() {
   );
 }
 
+const dayFmt = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const timeFmt = (d: Date | null) => (d ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '—');
+
+function useToday(): Date | null {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  return now;
+}
+
+function SunTimes({ lat, lon, name }: { lat: number; lon: number; name: string }) {
+  const now = useToday();
+  const d = useMemo(() => {
+    if (!now) return null;
+    const start = new Date(now); start.setHours(0, 0, 0, 0);
+    return sunDay(lat, lon, start);
+  }, [now, lat, lon]);
+  const mins = d?.sunrise && d?.sunset ? Math.round((d.sunset.getTime() - d.sunrise.getTime()) / 60_000) : null;
+  return (
+    <Frame title={`Sunrise and sunset · ${name}`} href={`${SITE}/sunrise-sunset?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}`}>
+      {d && (
+        <>
+          <p className="mt-1 font-display text-2xl leading-snug">{timeFmt(d.sunrise)} – {timeFmt(d.sunset)}</p>
+          <p className="mt-1 text-sm">{mins !== null ? `${Math.floor(mins / 60)} h ${mins % 60} min of daylight today` : 'The Sun does not both rise and set today'}</p>
+          <p className="text-xs text-muted">Times in your device’s time zone</p>
+        </>
+      )}
+    </Frame>
+  );
+}
+
+function NextEclipse({ lat, lon, name }: { lat: number; lon: number; name: string }) {
+  const now = useToday();
+  const e = useMemo(() => (now ? localSolarEclipses(now, lat, lon, 1)[0] ?? null : null), [now, lat, lon]);
+  return (
+    <Frame title={`Next solar eclipse · ${name}`} href={`${SITE}/eclipses${e ? `/${e.peak.time.toISOString().slice(0, 10)}` : ''}`}>
+      {now && (e ? (
+        <>
+          <p className="mt-1 font-display text-2xl leading-snug">{e.peak.time.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+          <p className="mt-1 text-sm">{e.central ? `${e.kind === 'total' ? 'Total' : 'Annular'} here` : `Partial: ${Math.round(e.obscuration * 100)}% of the Sun covered`}, peak {timeFmt(e.peak.time)}</p>
+          <p className="text-xs text-muted">Never look at the Sun without eclipse glasses</p>
+        </>
+      ) : (
+        <p className="mt-2 text-sm">No solar eclipse visible here in the next 25 years.</p>
+      ))}
+    </Frame>
+  );
+}
+
+function NextShower() {
+  const now = useToday();
+  const p = useMemo(() => (now ? upcomingShowerPeaks(now)[0] ?? null : null), [now]);
+  return (
+    <Frame title="Next meteor shower" href={`${SITE}/meteor-showers`}>
+      {p && (
+        <>
+          <p className="mt-1 font-display text-2xl leading-snug">{p.shower.name}</p>
+          <p className="mt-1 text-sm">Peaks {dayFmt(p.peak)}; up to {p.shower.zhr} an hour under ideal skies</p>
+          <p className="text-xs text-muted">Moonlight: {p.moonInterference === 'little' ? 'little' : p.moonInterference === 'some' ? 'some' : 'strong'} interference</p>
+        </>
+      )}
+    </Frame>
+  );
+}
+
 export default function EmbedPage() {
   const { widget = '' } = useParams();
   const [sp] = useSearchParams();
@@ -116,8 +182,14 @@ export default function EmbedPage() {
         <Moon />
       ) : widget === 'earthquakes' ? (
         <Quakes />
+      ) : widget === 'sun' ? (
+        <SunTimes lat={okPlace ? lat : 40.71} lon={okPlace ? lon : -74.01} name={(sp.get('name') ?? (okPlace ? 'Your place' : 'New York')).slice(0, 40)} />
+      ) : widget === 'eclipse' ? (
+        <NextEclipse lat={okPlace ? lat : 40.71} lon={okPlace ? lon : -74.01} name={(sp.get('name') ?? (okPlace ? 'Your place' : 'New York')).slice(0, 40)} />
+      ) : widget === 'meteors' ? (
+        <NextShower />
       ) : (
-        <p className="p-4">Unknown widget. Try /embed/aurora, /embed/moon or /embed/earthquakes.</p>
+        <p className="p-4">Unknown widget. Try /embed/aurora, /embed/moon, /embed/earthquakes, /embed/sun, /embed/eclipse or /embed/meteors.</p>
       )}
     </main>
   );

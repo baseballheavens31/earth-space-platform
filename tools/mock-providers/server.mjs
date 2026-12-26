@@ -1565,6 +1565,52 @@ const server = http.createServer((req, res) => {
       coordinates,
     });
   }
+  // SYNTHETIC global temperature anomalies (°C vs 1901–2000) in NCEI Climate at a Glance's shape: a gentle warming
+  // curve, so the warmest years are the latest ones.
+  if (url.pathname.startsWith('/ncei-cag/')) {
+    if (!/\/1850-\d{4}\/data\.json$/.test(url.pathname)) return send(res, 400, { error: 'expected 1850-YYYY/data.json' });
+    const data = {};
+    const last = new Date(NOW);
+    for (let y = 1850; y <= last.getUTCFullYear(); y++) {
+      for (let m = 1; m <= 12; m++) {
+        if (y === last.getUTCFullYear() && m >= last.getUTCMonth() + 1) break;
+        const t = (y - 1850) / 176;
+        data[`${y}${String(m).padStart(2, '0')}`] = { anomaly: Math.round((-0.3 + 1.6 * t ** 3 + 0.05 * Math.sin(m + y)) * 100) / 100 };
+      }
+    }
+    return send(res, 200, { description: { title: 'TEST Global Land and Ocean', units: 'Degrees Celsius' }, data });
+  }
+  // SYNTHETIC NOHRSC snow analysis: deep snow north of 42°N in the West, none elsewhere.
+  if (url.pathname === '/noaamaps/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer/identify') {
+    const [x, y] = (url.searchParams.get('geometry') ?? '').split(',').map(Number);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return send(res, 400, { error: { message: 'geometry' } });
+    if (!/^all:/.test(url.searchParams.get('layers') ?? '')) return send(res, 400, { error: { message: 'layers' } });
+    const snowy = y > 42 && x < -100;
+    const r = (layerId, value, extra = {}) => ({ layerId, attributes: { 'Service Pixel Value': value, ...extra } });
+    return send(res, 200, {
+      results: [
+        r(2, '0', { idp_validtime: new Date(NOW - 6 * 3_600_000).toISOString().slice(0, 19).replace('T', ' ') }),
+        r(3, snowy ? '0.61' : '0'),
+        r(7, snowy ? '0.15' : '0'),
+      ],
+    });
+  }
+  // SYNTHETIC smoke forecast: 48 hourly values in kg/m³, a smoky afternoon west of 110°W.
+  if (url.pathname === '/noaamaps/raster/rest/services/air_quality/ndgd_smoke_sfc_1hr_avg_time/ImageServer/identify') {
+    const g = JSON.parse(url.searchParams.get('geometry') ?? 'null');
+    if (!g || !Number.isFinite(g.x) || !Number.isFinite(g.y)) return send(res, 400, { error: { message: 'geometry' } });
+    if (url.searchParams.get('returnCatalogItems') !== 'true') return send(res, 400, { error: { message: 'catalog' } });
+    const smoky = g.x < -110;
+    const start = Math.floor(NOW / 3_600_000) * 3_600_000;
+    const features = [];
+    const values = [];
+    for (let h = 0; h < 48; h++) {
+      features.push({ attributes: { idp_validtime: start + h * 3_600_000 } });
+      values.push(String((smoky ? 20 + 25 * Math.sin((h / 24) * Math.PI) ** 2 : 1.5) * 1e-9));
+    }
+    return send(res, 200, { value: values[0], properties: { Values: values }, catalogItems: { features } });
+  }
+  if (/^\/noaamaps\/raster\/rest\/services\/(snow|air_quality)\/.+\/(export|exportImage)$/.test(url.pathname)) return sendPng(res);
   if (url.pathname === '/hans/volcano/getMonitoredVolcanoes') {
     // SYNTHETIC volcano names; the shape matches USGS HANS.
     const v = (vnum, name, obs, alert, color, daysAgo) => ({
@@ -1581,6 +1627,7 @@ const server = http.createServer((req, res) => {
       v('900002', 'Mock Mountain', 'Test Volcano Observatory', 'ADVISORY', 'YELLOW', 5),
       v('900003', 'Quiet Cone', 'Test Volcano Observatory', 'NORMAL', 'GREEN', 400),
       v('900004', 'Sleepy Dome', 'Other Test Observatory', 'NORMAL', 'GREEN', 900),
+      v('325010', 'Test Caldera', 'Test Volcano Observatory', 'NORMAL', 'GREEN', 20),
       {
         vnum: null,
         volcano_name: 'Test Volcanoes (group)',

@@ -23,6 +23,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Earthquakes and volcanoes', to: '/earthquake-risk', label: "Earthquake risk", hint: "Hazard and history where you live" },
   { group: 'Earthquakes and volcanoes', to: '/earth-layers', label: "Earth\u2019s layers", hint: "Crust, mantle and core" },
   { group: 'Earthquakes and volcanoes', to: '/volcano-vei', label: "Eruption sizes (VEI)", hint: "The 0 to 8 eruption scale" },
+  { group: 'Earthquakes and volcanoes', to: '/yellowstone', label: "Yellowstone today", hint: "Alert level, quakes and geysers" },
   { group: 'Storms and hazards', to: '/alerts', label: "Alerts", hint: "Aurora, quakes and warnings, sent to you" },
   { group: 'Storms and hazards', to: '/severe-storms', label: 'Tornadoes and storms', hint: 'Warnings now and today’s storm reports' },
   { group: 'Storms and hazards', to: '/hurricanes', label: 'Hurricanes', hint: 'Storms being tracked now' },
@@ -35,6 +36,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Storms and hazards', to: '/tornado-history', label: "Tornado history", hint: "Every tornado near you since 1950" },
   { group: 'Storms and hazards', to: '/hail-history', label: "Hail history", hint: "The biggest hail near you since 1955" },
   { group: 'Storms and hazards', to: '/hurricane-seasons', label: "Hurricane seasons compared", hint: "Any season against the average" },
+  { group: 'Storms and hazards', to: '/smoke-forecast', label: "Smoke forecast", hint: "Wildfire smoke, next 48 hours" },
   { group: 'Weather', to: '/weather', label: "Weather forecast", hint: "Now, hourly and 7 days (US)" },
   { group: 'Weather', to: '/radar', label: "Weather radar", hint: "Rain and storms, last hour" },
   { group: 'Weather', to: '/rainfall-totals', label: "Rainfall totals", hint: "How much rain fell, vs normal" },
@@ -50,6 +52,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Weather', to: '/wind-forecast', label: "Wind forecast", hint: "Speed and gusts by hour" },
   { group: 'Weather', to: '/fog-visibility', label: "Fog and visibility", hint: "How far you can see" },
   { group: 'Weather', to: '/cloud-types', label: "Cloud types", hint: "Guide and quiz" },
+  { group: 'Weather', to: '/snow-depth', label: "Snow depth", hint: "How much snow is on the ground" },
   { group: 'Water and oceans', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { group: 'Water and oceans', to: '/ocean-buoys', label: "Ocean buoys", hint: "Waves and water temperature offshore" },
   { group: 'Water and oceans', to: '/tides', label: "Tides", hint: "High and low tides near you" },
@@ -82,6 +85,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/carbon-cycle', label: "The carbon cycle", hint: "Where our CO\u2082 goes" },
   { group: 'Land, garden and climate', to: '/methane', label: "Methane", hint: "The global methane record" },
   { group: 'Land, garden and climate', to: '/greenland-melt', label: "Greenland melt", hint: "Ice sheet melt this year" },
+  { group: 'Land, garden and climate', to: '/global-temperature', label: "Global temperature", hint: "How warm the world is this year" },
 ];
 
 export const SPACE_LINKS: MenuLink[] = [

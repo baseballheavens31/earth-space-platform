@@ -642,3 +642,15 @@ Loaded all 146 linked pages, the Spanish pages and sample city, constellation, e
 - `/did-you-feel-it`: the worldwide list asked USGS for `orderby=felt`, which it rejects (HTTP 400) and which blanked the page. Now fetched by time and sorted by felt reports in the page; a failure there no longer hides the local results. The stand-in server now rejects sort orders USGS does not accept.
 - `/light-pollution`: tile URLs repeated `wmts/epsg3857/best` (already part of `GIBS_BASE`), so every night-lights tile was HTTP 400. Fixed; the stand-in now rejects the doubled path.
 Checks: 167 unit tests, 139 click-through steps, 588 pages.
+
+## Round 59 (2026-12-26): four new pages, three widgets, eclipse and meteor alerts
+
+- `/global-temperature`: NOAA NCEI Climate at a Glance global land and ocean series (1850 on, CORS open). Year-to-date headline against the 1850–1900 average (on NOAA's 1901–2000 scale), a yearly bar chart with the pre-industrial line, and the ten warmest years.
+- `/yellowstone`: the volcano's official alert level from USGS HANS (vnum 325010), every earthquake in the park box in the last 30 days from the USGS catalog, on a map with the latest list. Old Faithful links to the Park Service's geyser predictions (GeyserTimes left out: terms could not be checked).
+- `/snow-depth`: NOAA NOHRSC snow analysis (SNODAS) depth and water content at a point in the lower 48, with the national map layer.
+- `/smoke-forecast`: NOAA NWS surface smoke guidance, 48 hourly values at a point in EPA PM2.5 categories (2024 breakpoints; smoke only, so a lower bound), with a slider (not 48 tiny buttons, which failed the touch-target check on phones) to pick the hour on the map.
+- Widgets: sunrise and sunset, next solar eclipse, next meteor shower, added to `/widgets` and `/embed/*` (computed in the browser, no feed).
+- Phone alerts: a new "Eclipses and meteor showers" option. `ops.sky_events` holds 34 events to the end of 2029 (13 eclipses with a 3° visibility grid: solar where at least 10% of the Sun is covered, lunar where the Moon is up during the umbral phase; penumbral lunar eclipses left out; 21 peaks of the seven main showers), built by `npx tsx tools/build-sky-events.ts 2029`. `ops_alerts_due()` returns them as kind `sky`, once each, only where visible and only between 8 a.m. and 9 p.m. local sun time, so the `send-alerts` function did not change. Rerun the script and load `supabase/seed/sky_events.sql` before the end of 2029. Migration `20261226000300_sky_alerts.sql` applied.
+- Email alerts are not built: they need an email-sending account (for example Resend: an API key and a verified sending domain, which needs the site's own domain first).
+- Stand-in server: routes for the four new sources, Yellowstone added to the volcano list.
+Checks: 172 unit tests, 144 click-through steps, 592 pages with no broken links, accessibility scan clean in dark and light.

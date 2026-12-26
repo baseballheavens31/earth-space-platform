@@ -129,3 +129,6 @@ export const CLIMATE_CH4_URL: string = CLIMATE_BASE ? `${CLIMATE_BASE}/climate/c
 
 /** ESA/Webb images RSS (CORS open; images CC BY 4.0, credit ESA/Webb, NASA & CSA). */
 export const WEBB_FEED_URL: string = import.meta.env.VITE_WEBB_FEED_URL ?? 'https://esawebb.org/images/feed/';
+
+/** NOAA NCEI Climate at a Glance, global land and ocean monthly anomalies (CORS open, public domain). */
+export const GLOBAL_TEMP_URL: string = import.meta.env.VITE_GLOBAL_TEMP_URL ?? 'https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1/0/1850-2026/data.json';

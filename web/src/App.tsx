@@ -127,6 +127,10 @@ const GravitationalWavesPage = lazyPage(() => import('./pages/GravitationalWaves
 const LaunchHistoryPage = lazyPage(() => import('./pages/LaunchHistoryPage'));
 const SpaceJunkPage = lazyPage(() => import('./pages/SpaceJunkPage'));
 const DarkSkyPlacesPage = lazyPage(() => import('./pages/DarkSkyPlacesPage'));
+const GlobalTemperaturePage = lazyPage(() => import('./pages/GlobalTemperaturePage'));
+const YellowstonePage = lazyPage(() => import('./pages/YellowstonePage'));
+const SnowDepthPage = lazyPage(() => import('./pages/SnowDepthPage'));
+const SmokeForecastPage = lazyPage(() => import('./pages/SmokeForecastPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -177,6 +181,10 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['smoke-forecast', SmokeForecastPage],
+  ['snow-depth', SnowDepthPage],
+  ['yellowstone', YellowstonePage],
+  ['global-temperature', GlobalTemperaturePage],
   ['dark-sky-places', DarkSkyPlacesPage],
   ['space-junk', SpaceJunkPage],
   ['launch-history', LaunchHistoryPage],

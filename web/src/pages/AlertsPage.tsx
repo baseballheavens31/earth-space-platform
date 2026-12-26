@@ -15,6 +15,7 @@ interface Prefs {
   quakeMin: number | null;
   quakeKm: number;
   warnings: boolean;
+  sky: boolean;
 }
 
 const b64ToBytes = (b64: string) => {
@@ -44,7 +45,7 @@ export default function AlertsPage() {
   const { place, setPlace } = usePlace();
   const [status, setStatus] = useState<Status>('checking');
   const [saved, setSaved] = useState<{ place_name: string } | null>(null);
-  const [prefs, setPrefs] = useState<Prefs>({ aurora: true, quakeMin: 6, quakeKm: 500, warnings: true });
+  const [prefs, setPrefs] = useState<Prefs>({ aurora: true, quakeMin: 6, quakeKm: 500, warnings: true, sky: true });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -63,14 +64,14 @@ export default function AlertsPage() {
         setStatus('off');
         return;
       }
-      const rows = await rpc<{ place_name: string; aurora: boolean; quake_min: number | null; quake_km: number; warnings: boolean }[]>(
+      const rows = await rpc<{ place_name: string; aurora: boolean; quake_min: number | null; quake_km: number; warnings: boolean; sky?: boolean }[]>(
         'alerts_settings',
         { p_endpoint: sub.endpoint },
       ).catch(() => []);
       const r = rows[0];
       if (r) {
         setSaved({ place_name: r.place_name });
-        setPrefs({ aurora: r.aurora, quakeMin: r.quake_min, quakeKm: r.quake_km, warnings: r.warnings });
+        setPrefs({ aurora: r.aurora, quakeMin: r.quake_min, quakeKm: r.quake_km, warnings: r.warnings, sky: r.sky ?? false });
         setStatus('on');
       } else setStatus('off');
     })();
@@ -103,6 +104,7 @@ export default function AlertsPage() {
         p_quake_min: prefs.quakeMin,
         p_quake_km: prefs.quakeKm,
         p_warnings: prefs.warnings,
+        p_sky: prefs.sky,
       });
       setSaved({ place_name: place.name });
       setStatus('on');
@@ -229,6 +231,13 @@ export default function AlertsPage() {
               <strong className="font-medium">Weather warnings</strong> (US only): tornado, severe thunderstorm, flash flood, hurricane,
               tropical storm, storm surge, tsunami, extreme wind, blizzard and extreme heat warnings covering your place.
               {!usLike && prefs.warnings && <span className="block text-sm text-muted">Your place is outside the US, so this one will not send anything.</span>}
+            </span>
+          </label>
+          <label className="flex items-start gap-3">
+            <input type="checkbox" className="mt-1.5" checked={prefs.sky} onChange={(e) => setPrefs({ ...prefs, sky: e.target.checked })} />
+            <span>
+              <strong className="font-medium">Eclipses and meteor showers</strong>: a reminder the day before a solar or lunar eclipse
+              that can be seen from your place, and on the day of the year’s main meteor shower peaks.
             </span>
           </label>
         </fieldset>

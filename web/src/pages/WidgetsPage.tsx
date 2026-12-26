@@ -8,6 +8,9 @@ const WIDGETS = [
   { id: 'aurora', name: 'Aurora chance', note: 'The aurora outlook for a place you choose, updated every 10 minutes.', place: true },
   { id: 'moon', name: 'Moon tonight', note: 'Today’s Moon phase and how much is lit.', place: false },
   { id: 'earthquakes', name: 'Earthquakes today', note: 'The latest magnitude 4.5+ earthquakes worldwide, from USGS.', place: false },
+  { id: 'sun', name: 'Sunrise and sunset', note: 'Today’s sunrise, sunset and hours of daylight for a place you choose.', place: true },
+  { id: 'eclipse', name: 'Next solar eclipse', note: 'The next solar eclipse visible from a place you choose, and how much of the Sun it covers.', place: true },
+  { id: 'meteors', name: 'Next meteor shower', note: 'The next meteor shower peak and how much moonlight will interfere.', place: false },
 ] as const;
 
 export default function WidgetsPage() {

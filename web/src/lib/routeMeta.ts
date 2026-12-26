@@ -728,6 +728,26 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "The nearest certified International Dark Sky Places to you: dark sky parks, reserves, sanctuaries and communities, with distances, directions and a world map.",
   },
   {
+    path: '/global-temperature',
+    title: "Global temperature: how warm is the world this year?",
+    description: "How much warmer the whole planet is this year than before the industrial age, month by month since 1850, with the warmest years on record, from NOAA.",
+  },
+  {
+    path: '/yellowstone',
+    title: "Yellowstone volcano today: alert level and earthquakes",
+    description: "The Yellowstone volcano alert level, every earthquake under the park in the last 30 days on a map, and Old Faithful basics, from the USGS and the Park Service.",
+  },
+  {
+    path: '/snow-depth',
+    title: "Snow depth near me: how much snow is on the ground",
+    description: "How deep the snow is on the ground near you and how much water it holds, with a national snow depth map, from NOAA\u2019s daily snow analysis (SNODAS).",
+  },
+  {
+    path: '/smoke-forecast',
+    title: "Wildfire smoke forecast near me: the next 48 hours",
+    description: "How much wildfire smoke NOAA expects at ground level near you, hour by hour for two days, with a smoke map and what the levels mean for your health.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

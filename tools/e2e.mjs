@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 128 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 132 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 71 : 57), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 75 : 57), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -522,7 +522,7 @@ await step('volcanoes: elevated volcano with level, synopsis and every monitored
     () => {
       const t = document.querySelector('main')?.textContent ?? '';
       return (
-        /2 of 4 monitored US volcanoes are above normal/.test(t) &&
+        /2 of 5 monitored US volcanoes are above normal/.test(t) &&
         /slow lava extrusion/.test(t) &&
         /Sleepy Dome/.test(t) &&
         !/group/.test(t)
@@ -533,6 +533,7 @@ await step('volcanoes: elevated volcano with level, synopsis and every monitored
 });
 
 const mainText = () => page.evaluate(() => document.querySelector('main')?.textContent ?? '');
+const waitBody = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.body?.textContent ?? ''), { timeout }, re.source);
 const waitMain = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source);
 
 await step('weather: now, hourly chart and 7 days for New York', async () => {
@@ -1251,6 +1252,50 @@ await step('dark sky places: nearest to Moab and the sanctuary filter', async ()
   await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => /Sanctuaries/.test(b.textContent ?? ''))?.click());
   await waitMain(/Closest to .*: sanctuaries/);
   expect(page.url().includes('type=Sanctuary'), 'kind in the address');
+});
+
+await step('global temperature: headline, chart and warmest years', async () => {
+  await go('/global-temperature');
+  await waitMain(/January to November 2026: \+1\.59 °C warmer than before the industrial age/);
+  await waitMain(/2025: \+1\.56 °C above pre-industrial/);
+  expect((await page.$$('main ol.list-decimal li')).length === 10, 'ten warmest years');
+});
+
+await step('yellowstone: alert level and earthquakes', async () => {
+  await go('/yellowstone');
+  await waitMain(/Alert level: normal, aviation code green/);
+  await waitMain(/earthquakes in the last 30 days/);
+  await waitMain(/Latest earthquakes/);
+});
+
+await step('snow depth: deep snow in the West, none in the East, outside the US', async () => {
+  await go('/snow-depth?lat=44.5&lon=-110.5&name=West');
+  await waitMain(/Deep snow: about 24 inches \(61 cm\) near West/);
+  await waitMain(/5\.9 inches \(150 mm\) of water/);
+  await go('/snow-depth?lat=40.71&lon=-74.01&name=East');
+  await waitMain(/No snow on the ground near East/);
+  await go('/snow-depth?lat=51.5&lon=-0.13&name=London');
+  await waitMain(/covers the lower 48 states only/);
+});
+
+await step('smoke forecast: peak, scale and hour buttons', async () => {
+  await go('/smoke-forecast?lat=45.5&lon=-122.7&name=Portland');
+  await waitMain(/Smoke peaks .* near Portland: unhealthy for sensitive groups/);
+  await waitMain(/Moderate: 9\.1 to 35\.4 µg\/m³/);
+  expect((await page.$eval('main input[type=range]', (el) => el.max)) === '47', 'hour slider covers 48 hours');
+  await page.$eval('main input[type=range]', (el) => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, '12'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await waitMain(/Hour shown on the map: .*, 4[0-9]\.[0-9] µg\/m³ \(unhealthy for sensitive groups\)/);
+  await go('/smoke-forecast?lat=40.71&lon=-74.01&name=East');
+  await waitMain(/Little wildfire smoke expected near East: good/);
+});
+
+await step('widgets: sun, eclipse and meteors embeds', async () => {
+  await go('/embed/sun?lat=40.71&lon=-74.01&name=New+York');
+  await waitBody(/daylight today/);
+  await go('/embed/eclipse?lat=40.71&lon=-74.01&name=New+York');
+  await waitBody(/[Ee]clipse glasses/);
+  await go('/embed/meteors?lat=40.71&lon=-74.01&name=New+York');
+  await waitBody(/Quadrantids|Lyrids|Perseids|Geminids/);
 });
 
 await step('methane: latest level and yearly table', async () => {
