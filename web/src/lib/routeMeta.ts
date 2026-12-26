@@ -400,6 +400,30 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Tous les séismes de magnitude 4,5 ou plus des dernières 24 heures et des 7 derniers jours, avec heure, lieu et profondeur, d’après l’USGS.',
   },
   {
+    path: '/es/amanecer-y-atardecer',
+    lang: 'es',
+    title: 'Hora de salida y puesta del sol en tu ciudad',
+    description: 'A qué hora sale y se pone el sol cada día del mes en tu ciudad, con primera y última luz, mediodía solar y duración del día, lista para imprimir.',
+  },
+  {
+    path: '/pt/nascer-e-por-do-sol',
+    lang: 'pt',
+    title: 'Horário do nascer e do pôr do sol na sua cidade',
+    description: 'Que horas o sol nasce e se põe em cada dia do mês na sua cidade, com primeira e última luz, meio-dia solar e duração do dia, pronto para imprimir.',
+  },
+  {
+    path: '/de/sonnenaufgang',
+    lang: 'de',
+    title: 'Sonnenaufgang und Sonnenuntergang heute an deinem Ort',
+    description: 'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, mit Dämmerung, Sonnenhöchststand und Tageslänge, zum Ausdrucken.',
+  },
+  {
+    path: '/fr/lever-et-coucher-du-soleil',
+    lang: 'fr',
+    title: 'Heure du lever et du coucher du soleil chez vous',
+    description: 'À quelle heure le soleil se lève et se couche chaque jour du mois chez vous, avec aube, crépuscule, midi solaire et durée du jour, prêt à imprimer.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",

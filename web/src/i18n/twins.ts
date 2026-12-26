@@ -20,6 +20,7 @@ export const TWINS: Twin[] = [
   ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes' },
   { en: '/space-weather', es: '/es/auroras', pt: '/pt/auroras', de: '/de/polarlicht', fr: '/fr/aurores' },
+  { en: '/sunrise-sunset', es: '/es/amanecer-y-atardecer', pt: '/pt/nascer-e-por-do-sol', de: '/de/sonnenaufgang', fr: '/fr/lever-et-coucher-du-soleil' },
   { en: '/meteor-showers', es: '/es/lluvias-de-estrellas', pt: '/pt/chuvas-de-meteoros', de: '/de/sternschnuppen', fr: '/fr/etoiles-filantes' },
 ];
 

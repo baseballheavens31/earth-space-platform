@@ -14,18 +14,36 @@ export function useMonthParam(fallback: { year: number; month: number }) {
   return { ...chosen, go };
 }
 
-export function MonthNav({ year, month, go, label }: { year: number; month: number; go: (by: number) => void; label: string }) {
-  const name = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 15)));
+export function MonthNav({
+  year,
+  month,
+  go,
+  label,
+  prevLabel = 'Previous month',
+  nextLabel = 'Next month',
+  intl = 'en-US',
+}: {
+  year: number;
+  month: number;
+  go: (by: number) => void;
+  label: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  intl?: string;
+}) {
+  const name = new Intl.DateTimeFormat(intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(year, month - 1, 15)),
+  );
   return (
     <div className="flex flex-wrap items-center gap-3" role="group" aria-label={label}>
       <button type="button" onClick={() => go(-1)} className="rounded-lg border border-border px-3 py-2 hover:border-accent">
-        Previous month
+        {prevLabel}
       </button>
       <p className="min-w-[10rem] text-center font-display text-2xl" aria-live="polite">
         {name}
       </p>
       <button type="button" onClick={() => go(1)} className="rounded-lg border border-border px-3 py-2 hover:border-accent">
-        Next month
+        {nextLabel}
       </button>
     </div>
   );
