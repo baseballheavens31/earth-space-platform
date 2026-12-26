@@ -734,3 +734,8 @@ Checks: 187 unit tests, 159 click-through steps, 795 pages with no broken links,
 ## Round 74 (2026-12-26): languages go public one at a time
 
 New `SITE_LANGS` setting (default `en`): when the site goes public, only the listed languages are indexable. The others stay online but are noindex, out of the sitemap and out of hreflang, and no public page points search engines at them; the HTML check fails the build otherwise. Tested in three modes (en; en,es; all five). Launch steps written in docs/09-deploying.md, "Going public".
+
+## Round 75 (2026-12-26): real 404s and security headers
+
+- Unknown addresses now return a real 404 (dist/404.html, noindex) instead of the app shell with status 200, which search engines treat as "soft 404s". Only the dynamic routes are rewritten to the app shell: /embed/*, /earthquakes/:id, eclipse dates and month pages in every language. The not-found page adds noindex when an unknown ID reaches it through the shell. Trailing slashes redirect to the address without one.
+- Headers on every page: Referrer-Policy strict-origin-when-cross-origin, X-Content-Type-Options nosniff, Permissions-Policy (location for this site only; camera, microphone, payment and USB off). Pages cannot be framed by other sites (frame-ancestors 'self', X-Frame-Options SAMEORIGIN), except /embed/*, which the widgets need. HSTS was already on (Vercel).

@@ -1,8 +1,18 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function NotFound() {
   usePageTitle('Page not found');
+  // Dynamic addresses (an unknown earthquake ID, say) reach this page through the app shell with status 200:
+  // tell search engines not to index it.
+  useEffect(() => {
+    const m = document.createElement('meta');
+    m.name = 'robots';
+    m.content = 'noindex';
+    document.head.appendChild(m);
+    return () => m.remove();
+  }, []);
   return (
     <div className="max-w-3xl pt-6">
       <div className="paper relative h-28" aria-hidden="true">

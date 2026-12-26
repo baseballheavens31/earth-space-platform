@@ -14,7 +14,7 @@ const files = [];
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
-    else if (f.endsWith('.html') && f !== 'app-shell.html') files.push(p);
+    else if (f.endsWith('.html') && f !== 'app-shell.html' && f !== '404.html') files.push(p);
   }
 })(dist);
 

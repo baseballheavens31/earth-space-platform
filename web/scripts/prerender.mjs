@@ -240,6 +240,18 @@ for (const r of STATIC_ROUTES) {
   console.log(`prerendered ${r.path} -> ${file.replace(dist, 'dist')} (${body.length} chars of HTML)`);
 }
 
+// Real 404s: Vercel serves dist/404.html, with status 404, for any address that is neither a built page nor one
+// of the dynamic routes rewritten to the app shell in vercel.json. Never indexed, no canonical.
+{
+  const body = await render('/__no-such-page__');
+  const html = template
+    .replace(/<title>[\s\S]*?<\/title>/, '')
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
+    .replace('</head>', `    <meta name="robots" content="noindex" />\n    <title>${esc(`Page not found | ${SITE_NAME}`)}</title>\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  writeFileSync(resolve(dist, '404.html'), html);
+}
+
 // Crawling stays allowed so search engines can read the noindex tags; a robots.txt block would hide them.
 writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site && indexing ? `Sitemap: ${site}/sitemap.xml\n` : ''}`);
 if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and no sitemap is written.');
