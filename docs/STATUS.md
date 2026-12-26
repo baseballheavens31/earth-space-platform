@@ -714,3 +714,8 @@ Checks: 186 unit tests, 155 click-through steps, 731 pages with no broken links,
 
 /es/calendario-lunar, /pt/calendario-lunar, /de/mondkalender and /fr/calendrier-lunaire: the monthly Moon calendar with the day's phase and exact quarter times, weekday names in each language and weeks starting on Monday (Spanish, German, French) or Sunday (Brazil). Translated menus now show five pages and put the rest under "More" (Más, Mais, Mehr, Plus), so they keep fitting as pages are added.
 Checks: 186 unit tests, 156 click-through steps, 735 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 71 (2026-12-26): month by month in four more languages
+
+/es/mes/2026-12, /pt/mes/…, /de/monat/…, /fr/mois/…: the monthly page on Earth and in the sky, for the same 14 months as English (last 12, this one and the next). Sky events now carry their facts (planet, shower, eclipse type, season), so each language words them itself; solstice lines name both hemispheres. Strongest earthquakes use translated place descriptions; links go to the page in the same language where one exists, and are marked "(in English)" otherwise. Each language home links to this month's page.
+Checks: 187 unit tests, 157 click-through steps, 791 pages with no broken links, translated pages pass the HTML check, accessibility clean.

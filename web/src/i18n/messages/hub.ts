@@ -2,27 +2,62 @@
  * Home page and eclipse list for languages that have no hand-written pages (Portuguese, German, French).
  * Notes are hand-checked against the site's own eclipse calculation (coverage = share of the Sun's disc covered).
  */
+import { monthOfDate, monthPath } from '../../lib/monthRoundup';
+
 type HubLocale = 'pt' | 'de' | 'fr';
+/** This month's page; the build runs at least monthly, so the link stays inside the prerendered months. */
+const thisMonth = (l: HubLocale) => monthPath(monthOfDate(new Date()), l);
 
 const pt = {
   homeTitle: 'A Terra e o espaço, ao vivo',
   homeLede: 'Terremotos, a Lua, eclipses, chuvas de meteoros e auroras com dados oficiais e cálculos próprios, explicados em português.',
   pages: [
-    { to: '/pt/terremotos', title: 'Terremotos hoje', text: 'Os terremotos de magnitude 4,5 ou mais no mundo nas últimas 24 horas e nos últimos 7 dias, ao vivo.' },
-    { to: '/pt/fases-da-lua', title: 'Fase da Lua e luas cheias', text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.' },
-    { to: '/pt/calendario-lunar', title: 'Calendário lunar', text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.' },
-    { to: '/pt/eclipses', title: 'Próximos eclipses', text: 'Todos os eclipses do Sol e da Lua dos próximos cinco anos, com horários para cidades do Brasil e para a sua localização.' },
-    { to: '/pt/chuvas-de-meteoros', title: 'Chuvas de meteoros', text: 'Quando cada chuva de meteoros atinge o máximo e a que horas olhar de onde você está.' },
-    { to: '/pt/nascer-e-por-do-sol', title: 'Nascer e pôr do sol', text: 'Os horários do nascer e do pôr do sol e a duração do dia para cada dia do mês na sua cidade.' },
+    {
+      to: '/pt/terremotos',
+      title: 'Terremotos hoje',
+      text: 'Os terremotos de magnitude 4,5 ou mais no mundo nas últimas 24 horas e nos últimos 7 dias, ao vivo.',
+    },
+    {
+      to: '/pt/fases-da-lua',
+      title: 'Fase da Lua e luas cheias',
+      text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
+    },
+    {
+      to: '/pt/calendario-lunar',
+      title: 'Calendário lunar',
+      text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
+    },
+    {
+      to: thisMonth('pt'),
+      title: 'Este mês na Terra e no céu',
+      text: 'Fases da Lua, chuvas de meteoros e eclipses do mês, com os terremotos mais fortes e a temperatura do planeta.',
+    },
+    {
+      to: '/pt/eclipses',
+      title: 'Próximos eclipses',
+      text: 'Todos os eclipses do Sol e da Lua dos próximos cinco anos, com horários para cidades do Brasil e para a sua localização.',
+    },
+    {
+      to: '/pt/chuvas-de-meteoros',
+      title: 'Chuvas de meteoros',
+      text: 'Quando cada chuva de meteoros atinge o máximo e a que horas olhar de onde você está.',
+    },
+    {
+      to: '/pt/nascer-e-por-do-sol',
+      title: 'Nascer e pôr do sol',
+      text: 'Os horários do nascer e do pôr do sol e a duração do dia para cada dia do mês na sua cidade.',
+    },
     { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
-  listLede: 'Todos os eclipses dos próximos cinco anos, com a data e o horário do máximo e uma página para cada um com o mapa e os horários para a sua cidade.',
+  listLede:
+    'Todos os eclipses dos próximos cinco anos, com a data e o horário do máximo e uma página para cada um com o mapa e os horários para a sua cidade.',
   peakAt: (date: string, time: string) => `${date}, máximo às ${time}`,
   notes: {
     '2027-02-06':
       'Cai no sábado de Carnaval. A faixa do anel de fogo cruza o sul do Chile e da Argentina e o litoral do Uruguai, e toca o extremo sul do Brasil. No resto do país o eclipse é parcial: cerca de 84% do Sol coberto no Rio de Janeiro, 78% em São Paulo e 83% em Porto Alegre.',
-    '2027-08-02': 'O eclipse total mais longo do século em terra firme, sobre o sul da Espanha, o norte da África e o Egito. Não é visível do Brasil.',
+    '2027-08-02':
+      'O eclipse total mais longo do século em terra firme, sobre o sul da Espanha, o norte da África e o Egito. Não é visível do Brasil.',
   } as Record<string, string>,
   safetyHeading: 'Como observar um eclipse com segurança',
   safety: [
@@ -36,18 +71,53 @@ export type HubMessages = typeof pt;
 
 const de: HubMessages = {
   homeTitle: 'Erde und Weltraum, live',
-  homeLede: 'Erdbeben, Mond, Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen, auf Deutsch erklärt.',
+  homeLede:
+    'Erdbeben, Mond, Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen, auf Deutsch erklärt.',
   pages: [
-    { to: '/de/erdbeben', title: 'Erdbeben heute', text: 'Alle Erdbeben der Stärke 4,5 oder mehr weltweit in den letzten 24 Stunden und 7 Tagen, laufend aktualisiert.' },
-    { to: '/de/mondphasen', title: 'Mondphase und Vollmonde', text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.' },
-    { to: '/de/mondkalender', title: 'Mondkalender', text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.' },
-    { to: '/de/finsternisse', title: 'Kommende Finsternisse', text: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für deinen Ort.' },
-    { to: '/de/sternschnuppen', title: 'Sternschnuppen', text: 'Wann die großen Meteorströme ihr Maximum erreichen und wann du am besten schaust.' },
-    { to: '/de/sonnenaufgang', title: 'Sonnenaufgang und -untergang', text: 'Sonnenauf- und -untergang und Tageslänge für jeden Tag des Monats an deinem Ort.' },
-    { to: '/de/polarlicht', title: 'Polarlicht', text: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist und wie unruhig das Erdmagnetfeld ist.' },
+    {
+      to: '/de/erdbeben',
+      title: 'Erdbeben heute',
+      text: 'Alle Erdbeben der Stärke 4,5 oder mehr weltweit in den letzten 24 Stunden und 7 Tagen, laufend aktualisiert.',
+    },
+    {
+      to: '/de/mondphasen',
+      title: 'Mondphase und Vollmonde',
+      text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
+    },
+    {
+      to: '/de/mondkalender',
+      title: 'Mondkalender',
+      text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: thisMonth('de'),
+      title: 'Dieser Monat auf der Erde und am Himmel',
+      text: 'Mondphasen, Sternschnuppen und Finsternisse des Monats, dazu die stärksten Erdbeben und die globale Temperatur.',
+    },
+    {
+      to: '/de/finsternisse',
+      title: 'Kommende Finsternisse',
+      text: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für deinen Ort.',
+    },
+    {
+      to: '/de/sternschnuppen',
+      title: 'Sternschnuppen',
+      text: 'Wann die großen Meteorströme ihr Maximum erreichen und wann du am besten schaust.',
+    },
+    {
+      to: '/de/sonnenaufgang',
+      title: 'Sonnenaufgang und -untergang',
+      text: 'Sonnenauf- und -untergang und Tageslänge für jeden Tag des Monats an deinem Ort.',
+    },
+    {
+      to: '/de/polarlicht',
+      title: 'Polarlicht',
+      text: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist und wie unruhig das Erdmagnetfeld ist.',
+    },
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
-  listLede: 'Alle Finsternisse der nächsten fünf Jahre mit Datum und Zeitpunkt des Maximums, und zu jeder eine Seite mit Karte und Uhrzeiten für deine Stadt.',
+  listLede:
+    'Alle Finsternisse der nächsten fünf Jahre mit Datum und Zeitpunkt des Maximums, und zu jeder eine Seite mit Karte und Uhrzeiten für deine Stadt.',
   peakAt: (date, time) => `${date}, Maximum um ${time}`,
   notes: {
     '2027-08-02':
@@ -63,18 +133,49 @@ const de: HubMessages = {
 
 const fr: HubMessages = {
   homeTitle: 'La Terre et l’espace, en direct',
-  homeLede: 'Séismes, Lune, éclipses, étoiles filantes et aurores, avec des données officielles et nos propres calculs, expliqués en français.',
+  homeLede:
+    'Séismes, Lune, éclipses, étoiles filantes et aurores, avec des données officielles et nos propres calculs, expliqués en français.',
   pages: [
-    { to: '/fr/seismes', title: 'Séismes aujourd’hui', text: 'Tous les séismes de magnitude 4,5 ou plus dans le monde ces dernières 24 heures et ces 7 derniers jours, en direct.' },
-    { to: '/fr/phases-de-la-lune', title: 'Phase de la Lune et pleines lunes', text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.' },
-    { to: '/fr/calendrier-lunaire', title: 'Calendrier lunaire', text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.' },
-    { to: '/fr/eclipses', title: 'Prochaines éclipses', text: 'Toutes les éclipses de Soleil et de Lune des cinq prochaines années, avec les horaires pour les villes francophones et pour votre lieu.' },
-    { to: '/fr/etoiles-filantes', title: 'Étoiles filantes', text: 'Quand chaque pluie d’étoiles filantes atteint son maximum et quand regarder depuis chez vous.' },
-    { to: '/fr/lever-et-coucher-du-soleil', title: 'Lever et coucher du soleil', text: 'Les heures de lever et de coucher du soleil et la durée du jour pour chaque jour du mois chez vous.' },
+    {
+      to: '/fr/seismes',
+      title: 'Séismes aujourd’hui',
+      text: 'Tous les séismes de magnitude 4,5 ou plus dans le monde ces dernières 24 heures et ces 7 derniers jours, en direct.',
+    },
+    {
+      to: '/fr/phases-de-la-lune',
+      title: 'Phase de la Lune et pleines lunes',
+      text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/calendrier-lunaire',
+      title: 'Calendrier lunaire',
+      text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: thisMonth('fr'),
+      title: 'Ce mois-ci sur Terre et dans le ciel',
+      text: 'Phases de la Lune, étoiles filantes et éclipses du mois, avec les plus forts séismes et la température mondiale.',
+    },
+    {
+      to: '/fr/eclipses',
+      title: 'Prochaines éclipses',
+      text: 'Toutes les éclipses de Soleil et de Lune des cinq prochaines années, avec les horaires pour les villes francophones et pour votre lieu.',
+    },
+    {
+      to: '/fr/etoiles-filantes',
+      title: 'Étoiles filantes',
+      text: 'Quand chaque pluie d’étoiles filantes atteint son maximum et quand regarder depuis chez vous.',
+    },
+    {
+      to: '/fr/lever-et-coucher-du-soleil',
+      title: 'Lever et coucher du soleil',
+      text: 'Les heures de lever et de coucher du soleil et la durée du jour pour chaque jour du mois chez vous.',
+    },
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
-  listLede: 'Toutes les éclipses des cinq prochaines années, avec la date et l’heure du maximum, et pour chacune une page avec la carte et les horaires pour votre ville.',
+  listLede:
+    'Toutes les éclipses des cinq prochaines années, avec la date et l’heure du maximum, et pour chacune une page avec la carte et les horaires pour votre ville.',
   peakAt: (date, time) => `${date}, maximum à ${time}`,
   notes: {
     '2027-02-06':

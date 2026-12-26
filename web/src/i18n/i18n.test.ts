@@ -10,9 +10,12 @@ import { METEOR_MESSAGES } from './messages/meteors';
 import { SUN_MESSAGES } from './messages/sun';
 import { MOON_CALENDAR_MESSAGES } from './messages/moonCalendar';
 import { formats } from './format';
+import { MONTH_MESSAGES } from './messages/month';
+import { monthRoutes } from '../lib/monthRoundup';
+import { nightSkyMonth } from '@esi/core/month';
 
 const from = new Date('2026-12-26T00:00:00Z');
-const ROUTES = [...BASE_ROUTES, ...LOCALE_LIST.flatMap((l) => eclipseRoutes(from, 5, l))];
+const ROUTES = [...BASE_ROUTES, ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l)])];
 const PATHS = new Set(ROUTES.map((r) => r.path));
 
 describe('translated pages', () => {
@@ -63,7 +66,8 @@ describe('translated pages', () => {
       if (typeof en === 'string' && typeof other === 'string') {
         if (en.length > 20 && en === other && !NAMES.has(en)) leftovers.push(`${loc}.${key}`);
       } else if (en && typeof en === 'object' && other && typeof other === 'object') {
-        for (const k of Object.keys(en)) walk((en as Record<string, unknown>)[k], (other as Record<string, unknown>)[k], `${key}.${k}`, loc);
+        for (const k of Object.keys(en))
+          walk((en as Record<string, unknown>)[k], (other as Record<string, unknown>)[k], `${key}.${k}`, loc);
       }
     };
     for (const loc of ['es', 'pt', 'de', 'fr'] as const) {
@@ -77,12 +81,34 @@ describe('translated pages', () => {
       expect(Object.keys(WIDGET_MESSAGES[loc].showers)).toHaveLength(10);
       expect(Object.keys(WIDGET_MESSAGES[loc].phases)).toEqual(Object.keys(WIDGET_MESSAGES.en.phases));
       // Function messages: compare their output for sample arguments.
-      const sample = (m: typeof ECLIPSE_MESSAGES.en) => [m.fromPlace('X'), m.localTimes('1', '2', '3', '4'), m.notVisible('X'), m.mapCentral(true)];
+      const sample = (m: typeof ECLIPSE_MESSAGES.en) => [
+        m.fromPlace('X'),
+        m.localTimes('1', '2', '3', '4'),
+        m.notVisible('X'),
+        m.mapCentral(true),
+      ];
       sample(ECLIPSE_MESSAGES[loc]).forEach((s, i) => {
         if (s === sample(ECLIPSE_MESSAGES.en)[i]) leftovers.push(`${loc}.eclipse fn ${i}`);
       });
     }
     expect(leftovers).toEqual([]);
+  });
+
+  it('each month page exists in every language, with every sky event worded', () => {
+    for (const r of monthRoutes(from, 'en').filter((x) => x.path !== '/month'))
+      expect(Object.keys(alternates(r.path)).sort()).toEqual(['de', 'en', 'es', 'fr', 'pt']);
+    // A year of events covers every kind: quarters, showers, eclipses, oppositions, elongations, seasons.
+    const events = nightSkyMonth(0, 0, new Date('2027-01-01T00:00Z'), new Date('2028-01-01T00:00Z')).events;
+    expect(new Set(events.map((e) => e.kind)).size).toBeGreaterThanOrEqual(7);
+    const f = formats('de');
+    for (const loc of ['es', 'pt', 'de', 'fr'] as const)
+      for (const e of events) {
+        const w = MONTH_MESSAGES[loc].event(e.info, f.pct, f.num);
+        expect(w, `${loc} ${e.title}`).not.toBeNull();
+        expect(w!.title, `${loc} ${e.title}`).not.toMatch(
+          /undefined|Quadrantids|Perseids|Geminids|Mercury| at | peaks|solar eclipse|lunar eclipse|solstice:/,
+        );
+      }
   });
 
   it('formats dates, times and numbers in each language', () => {
@@ -101,11 +127,17 @@ describe('translated pages', () => {
     expect(formats('de').time(d, 'Europe/Berlin')).toBe('16:59');
     expect(formats('fr').time(d, 'Europe/Paris')).toBe('16:59');
     expect(eclipseRoutes(from, 5, 'fr').some((r) => r.title.startsWith('Éclipse solaire annulaire du 6 février 2027'))).toBe(true);
-    expect(eclipseRoutes(from, 5, 'de').some((r) => r.path === '/de/finsternisse/2027-08-02' && r.title.startsWith('Totale Sonnenfinsternis am 2. August 2027'))).toBe(true);
+    expect(
+      eclipseRoutes(from, 5, 'de').some(
+        (r) => r.path === '/de/finsternisse/2027-08-02' && r.title.startsWith('Totale Sonnenfinsternis am 2. August 2027'),
+      ),
+    ).toBe(true);
   });
 
   it('every translated fixed page has a menu label in its language', () => {
-    const missing = TWINS.flatMap((t) => (['es', 'pt', 'de', 'fr'] as const).filter((l) => t[l] && !COMMON_MESSAGES[l].chrome.nav[t[l]!]).map((l) => t[l]));
+    const missing = TWINS.flatMap((t) =>
+      (['es', 'pt', 'de', 'fr'] as const).filter((l) => t[l] && !COMMON_MESSAGES[l].chrome.nav[t[l]!]).map((l) => t[l]),
+    );
     expect(missing).toEqual([]);
   });
 
@@ -113,8 +145,11 @@ describe('translated pages', () => {
     const { HUB_MESSAGES } = await import('./messages/hub');
     for (const l of ['pt', 'de', 'fr'] as const) {
       const listed = HUB_MESSAGES[l].pages.map((p) => p.to).sort();
-      const all = Object.keys(COMMON_MESSAGES[l].chrome.nav).filter((p) => p !== LOCALES[l].prefix).sort();
-      expect(listed).toEqual(all);
+      const all = Object.keys(COMMON_MESSAGES[l].chrome.nav)
+        .filter((p) => p !== LOCALES[l].prefix)
+        .sort();
+      // Every menu page is on the home page; the home page may list more (this month's page).
+      expect(all.filter((p) => !listed.includes(p))).toEqual([]);
     }
   });
 

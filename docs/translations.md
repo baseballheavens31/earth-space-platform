@@ -14,6 +14,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - `tools/check-i18n-html.mjs` runs at the end of `npm run build`: on the built HTML, lang, self canonical, real Spanish or Portuguese text in the prerendered body, reciprocal full-URL hreflang with x-default to English, and matching sitemap alternates. The build fails on any problem.
 
 ## Translated so far
+- Month by month: /es/mes/YYYY-MM, /pt/mes/YYYY-MM, /de/monat/YYYY-MM, /fr/mois/YYYY-MM (same months as English; no undated twin of /month).
 - Moon calendar: /es/calendario-lunar, /pt/calendario-lunar, /de/mondkalender, /fr/calendrier-lunaire.
 - Sunrise and sunset: /es/amanecer-y-atardecer, /pt/nascer-e-por-do-sol, /de/sonnenaufgang, /fr/lever-et-coucher-du-soleil.
 - Earthquakes today: /pt/terremotos, /de/erdbeben, /fr/seismes (and the hand-written /es/terremotos).
