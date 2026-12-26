@@ -627,3 +627,7 @@ Still without a source: meteorite landings (NASA's file moved to data.nasa.gov/d
 ## Round 55 (2026-12-25): both migrations applied, six tools live
 
 Applied `batch3_fireballs_greenland` and `more_server_copies` (division slugs corrected to the database's list: asteroids, polar, astronomy, missions, satellites). First copies: 1,074 fireballs (newest 4 Oct 2026); Greenland median plus 2012 and 2025 (NSIDC's API returns nothing for 2026 and 2025 ends 24 Sept, so the page says it shows the latest published season); 6,488 exoplanets (TAP timed out once at 60 s, then succeeded); 300 GraceDB alerts (newest S251118cm, end of O4); 100 launches (303 attempts in 2026); 35,468 objects in orbit, 17,664 working. Merged `server-copy-tools`. Checks: 164 unit tests, 138 click-through steps, 587 pages, axe 0 both themes. 78 of 80 tools live.
+
+## Round 56 (2026-12-25): smaller copies for exoplanets and gravitational waves
+
+Applied `trim_gracedb_exoplanets`: `ops.refresh_gracedb()` keeps only the fields the page uses (736 KB → 57 KB; 300 alerts, 13 significant) and `ops.refresh_exoplanets()` stores a compact `{ fields, rows }` form with rounded numbers (1.46 MB → 544 KB; 6,488 planets) and allows the archive 120 s. The exoplanet page reads both shapes (deployed before the change). Cron jobs now call the new functions.
