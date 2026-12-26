@@ -688,3 +688,9 @@ Checks: 184 unit tests, 150 click-through steps, 717 pages with no broken links,
 
 /pt/fases-da-lua, /de/mondphasen and /fr/phases-de-la-lune (addresses chosen for "fase da lua hoje", "Mondphase heute", "phase de la lune aujourd'hui"): today's phase and how much is lit, the next 13 full Moons with supermoons and lunar eclipses, and why the Moon changes, with the Southern Hemisphere note leading for Brazil. Shared page `pages/intl/IntlMoonPage.tsx`, text in `i18n/messages/moon.ts`; twins with /full-moons and /es/luna, so the language switch moves between all five.
 Checks: 184 unit tests, 151 click-through steps, 720 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 66 (2026-12-26): aurora pages; translated menus fit
+
+- Aurora forecast in Spanish, Portuguese, German and French (/es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores), paired with /space-weather: NOAA's aurora chance for your place, the latest Kp with NOAA's three-day peak, what Kp means for that audience (northern Germany, northern France; for Brazil, that auroras are essentially never visible there), and viewing tips. Text in `i18n/messages/aurora.ts`. Aurora widgets in those languages now link here.
+- Translated menus grew past the header width (Spanish has seven pages), so the translated desktop menu shows from 1280 px and the Menu button below that; "full site in English" moved to the footer and the Menu panel (the EN switch also leads there).
+Checks: 184 unit tests, 152 click-through steps, 724 pages with no broken links, translated pages pass the HTML check, accessibility clean.

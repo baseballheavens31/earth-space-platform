@@ -14,6 +14,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - `tools/check-i18n-html.mjs` runs at the end of `npm run build`: on the built HTML, lang, self canonical, real Spanish or Portuguese text in the prerendered body, reciprocal full-URL hreflang with x-default to English, and matching sitemap alternates. The build fails on any problem.
 
 ## Translated so far
+- Aurora forecast: /es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores.
 - Moon pages: /pt/fases-da-lua, /de/mondphasen, /fr/phases-de-la-lune (and the hand-written /es/luna).
 - Meteor showers page in all four languages (/es/lluvias-de-estrellas, /pt/chuvas-de-meteoros, /de/sternschnuppen, /fr/etoiles-filantes).
 - All six widgets (?lang=es|pt|de|fr).
@@ -28,6 +29,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Portuguese sentences that put a place name after a preposition were rewritten as "Name: …" to avoid article errors ("no Rio", "em São Paulo"); a reviewer may prefer natural phrasing per city.
 
 - Moon page text (`messages/moon.ts`).
+- Aurora page text (`messages/aurora.ts`), especially the regional visibility notes.
 - Meteor showers page (`messages/meteors.ts`): shower and comet names, how-to-watch tips.
 - Widget text (`messages/widgets.ts`): meteor shower and Moon phase names, aurora wording.
 - German and French eclipse safety text, hub notes and picker text.

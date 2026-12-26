@@ -39,6 +39,7 @@ const EsHuracanesPage = lazyPage(() => import('./pages/es/EsHuracanesPage'));
 const IntlHomePage = lazyPage(() => import('./pages/intl/IntlHomePage'));
 const IntlEclipsesPage = lazyPage(() => import('./pages/intl/IntlEclipsesPage'));
 const IntlMoonPage = lazyPage(() => import('./pages/intl/IntlMoonPage'));
+const IntlAuroraPage = lazyPage(() => import('./pages/intl/IntlAuroraPage'));
 const MoonCalendarPage = lazyPage(() => import('./pages/MoonCalendarPage'));
 const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
@@ -294,6 +295,10 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt', IntlHomePage],
   ['pt/eclipses', IntlEclipsesPage],
   ['pt/fases-da-lua', IntlMoonPage],
+  ['es/auroras', IntlAuroraPage],
+  ['pt/auroras', IntlAuroraPage],
+  ['de/polarlicht', IntlAuroraPage],
+  ['fr/aurores', IntlAuroraPage],
   ['de/mondphasen', IntlMoonPage],
   ['fr/phases-de-la-lune', IntlMoonPage],
   ['pt/eclipses/:date', EclipseEventPage],
