@@ -316,6 +316,30 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Toutes les éclipses solaires et lunaires des cinq prochaines années, avec date et heure, où les voir et comment les observer sans danger.',
   },
   {
+    path: '/es/lluvias-de-estrellas',
+    lang: 'es',
+    title: 'Lluvias de estrellas: calendario y cuándo verlas',
+    description: 'Cuándo llegan al máximo las Perseidas, las Gemínidas y las demás lluvias de estrellas, cuánto molestará la Luna y a qué hora mirar desde tu ciudad.',
+  },
+  {
+    path: '/pt/chuvas-de-meteoros',
+    lang: 'pt',
+    title: 'Chuvas de meteoros: calendário e quando ver',
+    description: 'Quando as Perseidas, as Geminídeas e as outras chuvas de meteoros atingem o máximo, quanto a Lua vai atrapalhar e a que horas olhar da sua cidade.',
+  },
+  {
+    path: '/de/sternschnuppen',
+    lang: 'de',
+    title: 'Sternschnuppen: Kalender der Meteorströme und beste Zeiten',
+    description: 'Wann Perseiden, Geminiden und die anderen Meteorströme ihr Maximum erreichen, wie stark der Mond stört und wann du von deinem Ort aus schauen solltest.',
+  },
+  {
+    path: '/fr/etoiles-filantes',
+    lang: 'fr',
+    title: 'Étoiles filantes : calendrier des pluies et meilleures heures',
+    description: 'Quand les Perséides, les Géminides et les autres pluies d’étoiles filantes atteignent leur maximum, la gêne due à la Lune et l’heure où regarder chez vous.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",

@@ -678,3 +678,8 @@ Checks: 184 unit tests, 148 click-through steps, 713 pages with no broken links,
 
 All six widgets take ?lang=es|pt|de|fr (text in `i18n/messages/widgets.ts`, including Moon phase and meteor shower names), use local number, date and time formats, set the widget's language, and link back to the translated page where one exists (eclipse pages in every language; Spanish Moon and earthquake pages). The widgets page has a Language choice that adds the parameter to the copied code. The site address in embed code now comes from one setting, `PUBLIC_SITE_URL` in `web/src/lib/config.ts` (or VITE_PUBLIC_SITE_URL), so moving to the new domain is one change. Shower and phase names are on the native-review list.
 Checks: 184 unit tests, 149 click-through steps, 713 pages, accessibility clean on the translated widgets.
+
+## Round 64 (2026-12-26): meteor showers in four more languages
+
+The meteor showers page now reads its text for the page's language: /es/lluvias-de-estrellas, /pt/chuvas-de-meteoros, /de/sternschnuppen, /fr/etoiles-filantes (addresses chosen for what people search). Shower and parent-body names translated (`i18n/messages/meteors.ts`), shared with the widgets; hemisphere notes, how-to-watch tips and the calendar table in every language; local date and time formats; each language's menu lists the page. Test checks: no English left in translated text (organisation names allowed), all 10 showers and 9 parent bodies named.
+Checks: 184 unit tests, 150 click-through steps, 717 pages with no broken links, 115 translated pages pass the HTML check, accessibility clean.

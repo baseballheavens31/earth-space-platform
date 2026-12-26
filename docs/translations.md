@@ -14,6 +14,9 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - `tools/check-i18n-html.mjs` runs at the end of `npm run build`: on the built HTML, lang, self canonical, real Spanish or Portuguese text in the prerendered body, reciprocal full-URL hreflang with x-default to English, and matching sitemap alternates. The build fails on any problem.
 
 ## Translated so far
+- Meteor showers page in all four languages (/es/lluvias-de-estrellas, /pt/chuvas-de-meteoros, /de/sternschnuppen, /fr/etoiles-filantes).
+- All six widgets (?lang=es|pt|de|fr).
+- Header menu, footer and theme controls on translated pages.
 - Eclipse event pages (every eclipse in the next five years): /es/eclipses/<date>, /pt/eclipses/<date>, with Brazilian and Latin American cities and local formats.
 - /pt home and /pt/eclipses list (new); the five hand-written Spanish pages (unchanged, now driven by the same table).
 - Shared: place picker, skip link, language switch.
@@ -23,6 +26,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Place-picker privacy sentence.
 - Portuguese sentences that put a place name after a preposition were rewritten as "Name: …" to avoid article errors ("no Rio", "em São Paulo"); a reviewer may prefer natural phrasing per city.
 
+- Meteor showers page (`messages/meteors.ts`): shower and comet names, how-to-watch tips.
 - Widget text (`messages/widgets.ts`): meteor shower and Moon phase names, aurora wording.
 - German and French eclipse safety text, hub notes and picker text.
 
