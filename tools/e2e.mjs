@@ -1315,7 +1315,7 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   await page.click('header nav[aria-label="Idioma"] a[lang="en"]');
   await page.waitForFunction(() => location.pathname === '/eclipses/2027-02-06');
   await waitMain(/Annular solar eclipse of 6 February 2027/);
-  expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'html lang back to en');
+  await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 10000 });
   await go('/pt/eclipses');
   await waitMain(/Cai no sábado de Carnaval/);
   await go('/es/eclipses');
@@ -1360,6 +1360,22 @@ await step('month by month: sky events, earthquakes, temperature and the redirec
   await waitMain(/Perseids/);
   await waitMain(/fills in once August 2027 begins/);
   expect(!(await page.$('nav[aria-label="Other months"] a[href="/month/2027-09"]')), 'no link past the built months');
+});
+
+await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {
+  await go('/es/eclipses/2027-08-02');
+  const nav = await page.$$eval('header nav[aria-label="Principal"] a', (as) => as.map((a) => a.textContent.trim()));
+  expect(nav.includes('Terremotos') && nav.includes('Eclipses') && nav.includes('Sitio completo en inglés'), 'Spanish menu: ' + nav.join(', '));
+  expect(!(await page.$('header input[data-global-search]')), 'no English search box on Spanish pages');
+  await waitBody(/Créditos de los datos/);
+  await waitBody(/No es un sistema oficial de alertas/);
+  await waitBody(/Apariencia/);
+  await page.click('header nav[aria-label="Principal"] a[lang="en"]');
+  await page.waitForFunction(() => location.pathname === '/' && document.documentElement.lang === 'en', { timeout: 10000 });
+  await go('/fr/eclipses');
+  const fr = await page.$$eval('header nav[aria-label="Navigation principale"] a', (as) => as.map((a) => a.textContent.trim()));
+  expect(fr.includes('Accueil') && fr.includes('Éclipses'), 'French menu: ' + fr.join(', '));
+  await waitBody(/Sources des données/);
 });
 
 await step('methane: latest level and yearly table', async () => {

@@ -667,3 +667,9 @@ Checks: 179 unit tests, 145 click-through steps, 644 pages with no broken links,
 - Eclipse pages carry WebPage structured data (what the page is about, language, date). Not Event markup: Google's event results are only for bookable events at a venue.
 - Month by month (/month/YYYY-MM, last 12 months, this one and the next; /month shows the current month with its dated page as canonical): global sky events, the month's M6+ earthquakes from USGS, and NOAA's global temperature with its rank among the same month. In the Space menu under Tonight's sky.
 Checks: 183 unit tests, 147 click-through steps, 713 pages with no broken links, 111 translated pages pass the HTML check, accessibility clean.
+
+## Round 62 (2026-12-26): translated page furniture; widget outreach kit
+
+- Translated pages (es, pt, de, fr) now have their own header menu listing the pages that exist in that language plus "full site in English", no English search box, and a translated footer (disclaimer, appearance control, page list, data-credit heading; source names stay in English, marked lang="en"). The theme toggle and install button speak the page's language. Every translated fixed page must have a menu label (test).
+- Widget outreach kit drafted as a Claude Doc (https://claude.ai/artifact/M23qYtKr5CFcS1ybRzf9kP): who to contact (Night Sky Network clubs, Astronomical League, UK Federation of Astronomical Societies, planetarium associations, Spanish, French-speaking and German-speaking clubs, newsrooms, teachers), four message drafts, timing around the 6 Feb and 2 Aug 2027 eclipses. Nothing sent; needs the domain, the site public, and translated widgets first.
+Checks: 184 unit tests, 148 click-through steps, 713 pages with no broken links, accessibility clean.
