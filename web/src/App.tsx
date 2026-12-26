@@ -32,6 +32,9 @@ const HurricaneHistoryPage = lazyPage(() => import('./pages/HurricaneHistoryPage
 const SpacecraftPage = lazyPage(() => import('./pages/SpacecraftPage'));
 const LearnPage = lazyPage(() => import('./pages/LearnPage'));
 const IntlHurricanesPage = lazyPage(() => import('./pages/intl/IntlHurricanesPage'));
+const AboutPage = lazyPage(() => import('./pages/legal/AboutPage'));
+const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
+const TermsPage = lazyPage(() => import('./pages/legal/TermsPage'));
 const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
 const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
@@ -280,6 +283,9 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
   ['night-sky', NightSkyMonthPage],
+  ['about', AboutPage],
+  ['privacy', PrivacyPage],
+  ['terms', TermsPage],
   ['month', MonthRoundupPage],
   ['month/:ym', MonthRoundupPage],
   ['es/mes/:ym', MonthRoundupPage],

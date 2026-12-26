@@ -1396,6 +1396,19 @@ await step('hurricanes in French, for the Antilles', async () => {
   expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
 });
 
+await step('privacy, terms and about pages, linked from every footer', async () => {
+  await go('/privacy');
+  await waitMain(/no accounts, no ads and no tracking/);
+  await waitMain(/rounded to about 1 km/);
+  await go('/terms');
+  await waitMain(/Not an official warning service/);
+  await go('/about');
+  await waitMain(/The site is independent/);
+  expect(await page.$('footer a[href="/privacy"]') && await page.$('footer a[href="/terms"]'), 'English footer links');
+  await go('/fr/ouragans');
+  expect(await page.$('footer a[href="/privacy"]'), 'translated footer links to privacy');
+});
+
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {
   await go('/es/eclipses/2027-08-02');
   const nav = await page.$$eval('header nav[aria-label="Principal"] a', (as) => as.map((a) => a.textContent.trim()));

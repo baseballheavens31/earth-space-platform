@@ -179,6 +179,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
+                <li>
+                  <Link to="/privacy" hrefLang="en">
+                    {common.chrome.legal}
+                  </Link>
+                </li>
               </ul>
             ) : (
               <>
@@ -255,6 +260,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
+                <li>
+                  <Link to="/privacy" hrefLang="en">
+                    {common.chrome.legal}
+                  </Link>
+                </li>
               </ul>
             </nav>
           ) : (
@@ -268,6 +278,14 @@ export function Layout() {
                     { to: '/learn/magnitude', label: 'Magnitude explained' },
                     { to: '/coverage', label: 'What is covered' },
                     { to: '/methodology', label: 'Sources and methodology' },
+                  ],
+                },
+                {
+                  title: 'This site',
+                  links: [
+                    { to: '/about', label: 'About' },
+                    { to: '/privacy', label: 'Privacy' },
+                    { to: '/terms', label: 'Terms of use' },
                   ],
                 },
               ].map((col) => (
