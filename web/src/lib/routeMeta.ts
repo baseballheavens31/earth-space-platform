@@ -340,6 +340,24 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Quand les Perséides, les Géminides et les autres pluies d’étoiles filantes atteignent leur maximum, la gêne due à la Lune et l’heure où regarder chez vous.',
   },
   {
+    path: '/pt/fases-da-lua',
+    lang: 'pt',
+    title: 'Fase da Lua hoje e próximas luas cheias',
+    description: 'Qual é a fase da Lua hoje, quanto ela está iluminada e as datas e horários das luas cheias dos próximos 12 meses, com superluas e eclipses lunares.',
+  },
+  {
+    path: '/de/mondphasen',
+    lang: 'de',
+    title: 'Mondphase heute und nächste Vollmonde',
+    description: 'Welche Mondphase heute ist, wie viel vom Mond beleuchtet ist und wann die Vollmonde der nächsten 12 Monate sind, mit Supermonden und Mondfinsternissen.',
+  },
+  {
+    path: '/fr/phases-de-la-lune',
+    lang: 'fr',
+    title: 'Phase de la Lune aujourd’hui et prochaines pleines lunes',
+    description: 'La phase de la Lune aujourd’hui, sa part éclairée, et les dates et heures des pleines lunes des 12 prochains mois, avec super-lunes et éclipses de Lune.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",
