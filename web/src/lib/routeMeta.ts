@@ -358,6 +358,30 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'La phase de la Lune aujourd’hui, sa part éclairée, et les dates et heures des pleines lunes des 12 prochains mois, avec super-lunes et éclipses de Lune.',
   },
   {
+    path: '/es/auroras',
+    lang: 'es',
+    title: 'Auroras hoy: probabilidad de verlas desde tu ubicación',
+    description: 'La probabilidad de ver auroras boreales o australes esta noche donde estás, según el modelo de la NOAA, y el índice Kp ahora y en los próximos tres días.',
+  },
+  {
+    path: '/pt/auroras',
+    lang: 'pt',
+    title: 'Auroras hoje: chance de ver da sua localização',
+    description: 'A chance de ver auroras boreais ou austrais esta noite onde você está, pelo modelo da NOAA, e o índice Kp agora e nos próximos três dias.',
+  },
+  {
+    path: '/de/polarlicht',
+    lang: 'de',
+    title: 'Polarlicht-Vorhersage: Chance für deinen Ort heute',
+    description: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist, nach dem Modell der NOAA, und der Kp-Index jetzt und für die nächsten drei Tage.',
+  },
+  {
+    path: '/fr/aurores',
+    lang: 'fr',
+    title: 'Aurores boréales : probabilité ce soir chez vous',
+    description: 'La probabilité de voir une aurore boréale ou australe ce soir là où vous êtes, d’après le modèle de la NOAA, et l’indice Kp maintenant et sur trois jours.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",

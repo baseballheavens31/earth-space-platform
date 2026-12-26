@@ -19,6 +19,7 @@ export const TWINS: Twin[] = [
   { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
   ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes' },
+  { en: '/space-weather', es: '/es/auroras', pt: '/pt/auroras', de: '/de/polarlicht', fr: '/fr/aurores' },
   { en: '/meteor-showers', es: '/es/lluvias-de-estrellas', pt: '/pt/chuvas-de-meteoros', de: '/de/sternschnuppen', fr: '/fr/etoiles-filantes' },
 ];
 

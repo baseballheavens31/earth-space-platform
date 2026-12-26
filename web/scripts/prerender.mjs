@@ -76,6 +76,10 @@ const PARENT = {
   '/pt/fases-da-lua': '/pt',
   '/de/mondphasen': '/de',
   '/fr/phases-de-la-lune': '/fr',
+  '/es/auroras': '/es',
+  '/pt/auroras': '/pt',
+  '/de/polarlicht': '/de',
+  '/fr/aurores': '/fr',
 };
 const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.

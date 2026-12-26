@@ -96,20 +96,12 @@ export function Layout() {
           </Link>
 
           {translated ? (
-            <nav aria-label={common.chrome.primaryNav} className="ml-2 hidden items-center gap-1 lg:flex">
+            <nav aria-label={common.chrome.primaryNav} className="ml-2 hidden items-center gap-0.5 xl:flex">
               {localNav.map((n) => (
                 <NavLink key={n.to} to={n.to} end className={navLinkClass}>
                   {n.label}
                 </NavLink>
               ))}
-              <Link
-                to="/"
-                hrefLang="en"
-                lang="en"
-                className="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem] text-muted no-underline hover:text-text"
-              >
-                {common.chrome.fullSite}
-              </Link>
             </nav>
           ) : (
             <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
@@ -132,7 +124,7 @@ export function Layout() {
             <ThemeToggle />
             <button
               type="button"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm lg:hidden"
+              className={`inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm ${translated ? 'xl:hidden' : 'lg:hidden'}`}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
@@ -144,7 +136,11 @@ export function Layout() {
         </div>
 
         {menuOpen && (
-          <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
+          <nav
+            id="mobile-menu"
+            aria-label={translated ? common.chrome.primaryNav : 'Primary'}
+            className={`border-t border-border px-4 pb-3 ${translated ? 'xl:hidden' : 'lg:hidden'}`}
+          >
             <LanguageSwitch className="pt-2 sm:hidden" />
             {translated ? (
               <ul className="flex flex-col py-2">

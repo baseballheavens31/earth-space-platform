@@ -1365,12 +1365,12 @@ await step('month by month: sky events, earthquakes, temperature and the redirec
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {
   await go('/es/eclipses/2027-08-02');
   const nav = await page.$$eval('header nav[aria-label="Principal"] a', (as) => as.map((a) => a.textContent.trim()));
-  expect(nav.includes('Terremotos') && nav.includes('Eclipses') && nav.includes('Sitio completo en inglés'), 'Spanish menu: ' + nav.join(', '));
+  expect(nav.includes('Terremotos') && nav.includes('Eclipses') && nav.includes('Auroras'), 'Spanish menu: ' + nav.join(', '));
   expect(!(await page.$('header input[data-global-search]')), 'no English search box on Spanish pages');
   await waitBody(/Créditos de los datos/);
   await waitBody(/No es un sistema oficial de alertas/);
   await waitBody(/Apariencia/);
-  await page.click('header nav[aria-label="Principal"] a[lang="en"]');
+  await page.click('footer nav[aria-label="Footer"] a[lang="en"]');
   await page.waitForFunction(() => location.pathname === '/' && document.documentElement.lang === 'en', { timeout: 10000 });
   await go('/fr/eclipses');
   const fr = await page.$$eval('header nav[aria-label="Navigation principale"] a', (as) => as.map((a) => a.textContent.trim()));
@@ -1437,6 +1437,22 @@ await step('Moon pages in Portuguese, German and French', async () => {
   await page.click('header nav[aria-label="Langue"] a[lang="es"]');
   await page.waitForFunction(() => location.pathname === '/es/luna');
   await waitMain(/Lunas llenas de los próximos 12 meses/);
+});
+
+await step('aurora pages in Spanish, Portuguese, German and French', async () => {
+  await go('/de/polarlicht?place=tromso');
+  await waitMain(/Polarlicht-Chance: Tromsø/);
+  await waitMain(/(Gute Chance|Etwas Chance|Möglich, tief|Unwahrscheinlich)/);
+  await waitMain(/Der neueste Kp-Index ist/);
+  await go('/es/auroras?place=reykjavik');
+  await waitMain(/Probabilidad de aurora: Reykjavík/);
+  await waitMain(/índice Kp más reciente/);
+  await go('/fr/aurores');
+  await waitMain(/Comment voir une aurore/);
+  await go('/pt/auroras');
+  await waitMain(/No Brasil elas praticamente nunca são visíveis/);
+  await page.click('header nav[aria-label="Idioma"] a[lang="en"]');
+  await page.waitForFunction(() => location.pathname === '/space-weather');
 });
 
 await step('methane: latest level and yearly table', async () => {
