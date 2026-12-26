@@ -27,7 +27,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/',
     title: "Earthquakes, aurora, storms and tonight's sky",
-    description: 'Live earthquakes, the aurora forecast, storm and flood warnings, and the Moon, planets and eclipses for your place, from NASA, NOAA and USGS data, in plain language.',
+    description:
+      'Live earthquakes, the aurora forecast, storm and flood warnings, and the Moon, planets and eclipses for your place, from NASA, NOAA and USGS data, in plain language.',
   },
   {
     path: '/earthquakes',
@@ -38,7 +39,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/space-weather',
     title: 'Aurora forecast tonight and space weather now',
-    description: "Will the northern lights be visible tonight? The Kp index now, NOAA's 3-day aurora and geomagnetic storm forecast, solar wind and a live view of the Sun.",
+    description:
+      "Will the northern lights be visible tonight? The Kp index now, NOAA's 3-day aurora and geomagnetic storm forecast, solar wind and a live view of the Sun.",
   },
   {
     path: '/sky',
@@ -49,13 +51,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/place',
     title: 'Your place now: aurora, sky and hazards nearby',
-    description: 'One page for any place: aurora chances tonight, the next space station pass, the sky, and earthquakes, floods and fires nearby.',
+    description:
+      'One page for any place: aurora chances tonight, the next space station pass, the sky, and earthquakes, floods and fires nearby.',
   },
   {
     path: '/meteor-showers',
     title: `Meteor showers ${Y}: dates, peaks and best times`,
-    description:
-      `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,
+    description: `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,
   },
   {
     path: '/launches',
@@ -108,8 +110,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/floods',
     title: 'River flooding now: US flood gauge map',
-    description:
-      'Every US river, lake and coastal gauge in major, moderate or minor flood or near flood stage, on a map and by state.',
+    description: 'Every US river, lake and coastal gauge in major, moderate or minor flood or near flood stage, on a map and by state.',
   },
   {
     path: '/air-quality',
@@ -120,7 +121,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/volcanoes',
     title: 'Volcano alert levels and eruptions now',
-    description: "US volcanoes above normal alert level, the latest observatory notices, this week's eruptions worldwide, and what each alert level means.",
+    description:
+      "US volcanoes above normal alert level, the latest observatory notices, this week's eruptions worldwide, and what each alert level means.",
   },
   {
     path: '/wildlife',
@@ -155,7 +157,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/events',
     title: 'Wildfires, eruptions and storms active now',
-    description: "Wildfires, erupting volcanoes, tropical storms and large icebergs active now around the world, from NASA's Earth Observatory Natural Event Tracker.",
+    description:
+      "Wildfires, erupting volcanoes, tropical storms and large icebergs active now around the world, from NASA's Earth Observatory Natural Event Tracker.",
   },
   {
     path: '/asteroids',
@@ -166,7 +169,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/satellites',
     title: 'ISS tracker: live map and when to see it',
-    description: "When the International Space Station and China's Tiangong pass over your location in the next three days, and which passes you can see.",
+    description:
+      "When the International Space Station and China's Tiangong pass over your location in the next three days, and which passes you can see.",
   },
   {
     path: '/learn/magnitude',
@@ -177,745 +181,894 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/starlink',
     title: 'Starlink satellites tonight: passes, trains, launches',
-    description: 'When the newest Starlink satellites pass over your location and where to look, the next Starlink launch, and how many Starlink satellites are in orbit.',
+    description:
+      'When the newest Starlink satellites pass over your location and where to look, the next Starlink launch, and how many Starlink satellites are in orbit.',
   },
   {
     path: '/el-nino',
     title: 'El Niño now: strength, forecast and what it means',
-    description: "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
+    description:
+      "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
   },
   {
     path: '/tides',
-    title: "Tide times: high and low tides for the next 3 days",
-    description: "High and low tide times and heights for the next three days at the NOAA station nearest you, a tide chart, and why tides rise and fall.",
+    title: 'Tide times: high and low tides for the next 3 days',
+    description:
+      'High and low tide times and heights for the next three days at the NOAA station nearest you, a tide chart, and why tides rise and fall.',
   },
   {
     path: '/comets',
-    title: "Comets visible now: brightness and where to look",
-    description: "The brightest comets right now with predicted brightness, the best time and direction to look from your location, and comets expected to brighten this year.",
+    title: 'Comets visible now: brightness and where to look',
+    description:
+      'The brightest comets right now with predicted brightness, the best time and direction to look from your location, and comets expected to brighten this year.',
   },
   {
     path: '/ring-of-fire',
-    title: "Ring of Fire: map of this month\u2019s quakes and volcanoes",
-    description: "What the Ring of Fire is and why it has most of the world\u2019s earthquakes and volcanoes, with a live map of this month\u2019s earthquakes and this week\u2019s eruptions.",
+    title: 'Ring of Fire: map of this month\u2019s quakes and volcanoes',
+    description:
+      'What the Ring of Fire is and why it has most of the world\u2019s earthquakes and volcanoes, with a live map of this month\u2019s earthquakes and this week\u2019s eruptions.',
   },
   {
     path: '/alerts',
-    title: "Aurora, earthquake and storm alerts for your place",
-    description: "Free notifications on your phone or computer when the aurora may be visible from your place, a strong earthquake strikes nearby, or a US weather warning covers you.",
+    title: 'Aurora, earthquake and storm alerts for your place',
+    description:
+      'Free notifications on your phone or computer when the aurora may be visible from your place, a strong earthquake strikes nearby, or a US weather warning covers you.',
   },
   {
     path: '/cities',
     title: 'Sunrise, sunset and moon phase in 334 cities',
-    description: 'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
+    description:
+      'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
   },
   {
     path: '/weather',
-    title: "Weather forecast: hourly and 7-day for your place",
-    description: "The National Weather Service forecast for your place: conditions now, temperature and rain chance hour by hour for 48 hours, and the next seven days.",
+    title: 'Weather forecast: hourly and 7-day for your place',
+    description:
+      'The National Weather Service forecast for your place: conditions now, temperature and rain chance hour by hour for 48 hours, and the next seven days.',
   },
   {
     path: '/uv-index',
-    title: "UV index today: hour by hour for your place",
-    description: "How strong UV will be at your place through today, hour by hour, adjusted for the cloud forecast, with when you need sun protection.",
+    title: 'UV index today: hour by hour for your place',
+    description:
+      'How strong UV will be at your place through today, hour by hour, adjusted for the cloud forecast, with when you need sun protection.',
   },
   {
     path: '/stargazing',
-    title: "Stargazing forecast: the best night this week",
-    description: "Which night this week is best for seeing stars from your place, scored from the cloud forecast, moonlight and hours of true darkness.",
+    title: 'Stargazing forecast: the best night this week',
+    description:
+      'Which night this week is best for seeing stars from your place, scored from the cloud forecast, moonlight and hours of true darkness.',
   },
   {
     path: '/sky-chart',
-    title: "Star chart: the night sky above you, at any time",
-    description: "An interactive map of the whole sky above your place, with planets, the Moon, bright stars and constellations, for now or any time; point your phone to find them.",
+    title: 'Star chart: the night sky above you, at any time',
+    description:
+      'An interactive map of the whole sky above your place, with planets, the Moon, bright stars and constellations, for now or any time; point your phone to find them.',
   },
   {
     path: '/widgets',
     title: 'Free aurora, Moon, sky and earthquake widgets for your site',
-    description: 'Free widgets for your own website: aurora outlook, Moon phase, sunrise and sunset, the next eclipse and meteor shower, and today’s earthquakes. Copy and paste.',
+    description:
+      'Free widgets for your own website: aurora outlook, Moon phase, sunrise and sunset, the next eclipse and meteor shower, and today’s earthquakes. Copy and paste.',
   },
   {
     path: '/hurricane-history',
-    title: "Hurricane history near you: every storm since 1851",
-    description: "Every tropical storm and hurricane that passed near your town since 1851 (Atlantic) and 1949 (eastern Pacific): how often, how strong, the latest and the worst.",
+    title: 'Hurricane history near you: every storm since 1851',
+    description:
+      'Every tropical storm and hurricane that passed near your town since 1851 (Atlantic) and 1949 (eastern Pacific): how often, how strong, the latest and the worst.',
   },
   {
     path: '/spacecraft',
-    title: "Where is Voyager 1 now? Live spacecraft distances",
-    description: "Live distance of Voyager 1 and 2, New Horizons, the Webb telescope, Parker Solar Probe and 11 more spacecraft from Earth and the Sun, and their signal times.",
+    title: 'Where is Voyager 1 now? Live spacecraft distances',
+    description:
+      'Live distance of Voyager 1 and 2, New Horizons, the Webb telescope, Parker Solar Probe and 11 more spacecraft from Earth and the Sun, and their signal times.',
   },
   {
     path: '/learn',
-    title: "Earth and space quizzes and explainers",
-    description: "Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.",
+    title: 'Earth and space quizzes and explainers',
+    description:
+      'Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.',
   },
   {
     path: '/es',
     lang: 'es',
     title: 'La Tierra y el espacio, en directo',
-    description: 'Terremotos de hoy, fase lunar, próximos eclipses, huracanes, lluvias de estrellas y auroras, con datos oficiales actualizados y explicados en español.',
+    description:
+      'Terremotos de hoy, fase lunar, próximos eclipses, huracanes, lluvias de estrellas y auroras, con datos oficiales actualizados y explicados en español.',
   },
   {
     path: '/es/terremotos',
     lang: 'es',
     title: 'Terremotos hoy en el mundo: lista en directo',
-    description: 'Todos los terremotos de magnitud 4,5 o más de las últimas 24 horas y los últimos 7 días, con hora, lugar y profundidad, según el USGS.',
+    description:
+      'Todos los terremotos de magnitud 4,5 o más de las últimas 24 horas y los últimos 7 días, con hora, lugar y profundidad, según el USGS.',
   },
   {
     path: '/es/luna',
     lang: 'es',
     title: 'Fase lunar hoy y calendario de lunas llenas',
-    description: 'Cómo está la Luna hoy, cuánto está iluminada y las fechas y horas de las lunas llenas de los próximos 12 meses, con superlunas y eclipses.',
+    description:
+      'Cómo está la Luna hoy, cuánto está iluminada y las fechas y horas de las lunas llenas de los próximos 12 meses, con superlunas y eclipses.',
   },
   {
     path: '/es/eclipses',
     lang: 'es',
     title: 'Próximos eclipses de Sol y de Luna',
-    description: 'Todos los eclipses solares y lunares de los próximos cinco años, con fecha y hora, dónde se verán y cómo mirarlos sin peligro.',
+    description:
+      'Todos los eclipses solares y lunares de los próximos cinco años, con fecha y hora, dónde se verán y cómo mirarlos sin peligro.',
   },
   {
     path: '/es/huracanes',
     lang: 'es',
     title: 'Huracanes y tormentas tropicales activos hoy',
-    description: 'Los huracanes y tormentas tropicales que sigue el Centro Nacional de Huracanes en el Atlántico y el Pacífico: categoría, viento y movimiento.',
+    description:
+      'Los huracanes y tormentas tropicales que sigue el Centro Nacional de Huracanes en el Atlántico y el Pacífico: categoría, viento y movimiento.',
   },
   {
     path: '/pt',
     lang: 'pt',
     title: 'A Terra e o espaço, ao vivo',
-    description: 'Terremotos de hoje, fase da Lua, próximos eclipses, chuvas de meteoros e auroras, com dados oficiais e cálculos próprios explicados em português.',
+    description:
+      'Terremotos de hoje, fase da Lua, próximos eclipses, chuvas de meteoros e auroras, com dados oficiais e cálculos próprios explicados em português.',
   },
   {
     path: '/pt/eclipses',
     lang: 'pt',
     title: 'Próximos eclipses do Sol e da Lua: datas e horários',
-    description: 'Todos os eclipses solares e lunares dos próximos cinco anos, com data e horário, onde serão visíveis no Brasil e como observar com segurança.',
+    description:
+      'Todos os eclipses solares e lunares dos próximos cinco anos, com data e horário, onde serão visíveis no Brasil e como observar com segurança.',
   },
   {
     path: '/de',
     lang: 'de',
     title: 'Erde und Weltraum, live',
-    description: 'Erdbeben heute, Mondphase, kommende Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen auf Deutsch erklärt.',
+    description:
+      'Erdbeben heute, Mondphase, kommende Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen auf Deutsch erklärt.',
   },
   {
     path: '/de/finsternisse',
     lang: 'de',
     title: 'Kommende Sonnen- und Mondfinsternisse: Termine und Uhrzeiten',
-    description: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre mit Datum und Uhrzeit, wo sie zu sehen sind und wie man sie sicher beobachtet.',
+    description:
+      'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre mit Datum und Uhrzeit, wo sie zu sehen sind und wie man sie sicher beobachtet.',
   },
   {
     path: '/fr',
     lang: 'fr',
     title: 'La Terre et l’espace, en direct',
-    description: 'Séismes du jour, phase de la Lune, prochaines éclipses, étoiles filantes et aurores, avec des données officielles et nos calculs, expliqués en français.',
+    description:
+      'Séismes du jour, phase de la Lune, prochaines éclipses, étoiles filantes et aurores, avec des données officielles et nos calculs, expliqués en français.',
   },
   {
     path: '/fr/eclipses',
     lang: 'fr',
     title: 'Prochaines éclipses de Soleil et de Lune : dates et horaires',
-    description: 'Toutes les éclipses solaires et lunaires des cinq prochaines années, avec date et heure, où les voir et comment les observer sans danger.',
+    description:
+      'Toutes les éclipses solaires et lunaires des cinq prochaines années, avec date et heure, où les voir et comment les observer sans danger.',
   },
   {
     path: '/es/lluvias-de-estrellas',
     lang: 'es',
     title: 'Lluvias de estrellas: calendario y cuándo verlas',
-    description: 'Cuándo llegan al máximo las Perseidas, las Gemínidas y las demás lluvias de estrellas, cuánto molestará la Luna y a qué hora mirar desde tu ciudad.',
+    description:
+      'Cuándo llegan al máximo las Perseidas, las Gemínidas y las demás lluvias de estrellas, cuánto molestará la Luna y a qué hora mirar desde tu ciudad.',
   },
   {
     path: '/pt/chuvas-de-meteoros',
     lang: 'pt',
     title: 'Chuvas de meteoros: calendário e quando ver',
-    description: 'Quando as Perseidas, as Geminídeas e as outras chuvas de meteoros atingem o máximo, quanto a Lua vai atrapalhar e a que horas olhar da sua cidade.',
+    description:
+      'Quando as Perseidas, as Geminídeas e as outras chuvas de meteoros atingem o máximo, quanto a Lua vai atrapalhar e a que horas olhar da sua cidade.',
   },
   {
     path: '/de/sternschnuppen',
     lang: 'de',
     title: 'Sternschnuppen: Kalender der Meteorströme und beste Zeiten',
-    description: 'Wann Perseiden, Geminiden und die anderen Meteorströme ihr Maximum erreichen, wie stark der Mond stört und wann du von deinem Ort aus schauen solltest.',
+    description:
+      'Wann Perseiden, Geminiden und die anderen Meteorströme ihr Maximum erreichen, wie stark der Mond stört und wann du von deinem Ort aus schauen solltest.',
   },
   {
     path: '/fr/etoiles-filantes',
     lang: 'fr',
     title: 'Étoiles filantes : calendrier des pluies et meilleures heures',
-    description: 'Quand les Perséides, les Géminides et les autres pluies d’étoiles filantes atteignent leur maximum, la gêne due à la Lune et l’heure où regarder chez vous.',
+    description:
+      'Quand les Perséides, les Géminides et les autres pluies d’étoiles filantes atteignent leur maximum, la gêne due à la Lune et l’heure où regarder chez vous.',
   },
   {
     path: '/pt/fases-da-lua',
     lang: 'pt',
     title: 'Fase da Lua hoje e próximas luas cheias',
-    description: 'Qual é a fase da Lua hoje, quanto ela está iluminada e as datas e horários das luas cheias dos próximos 12 meses, com superluas e eclipses lunares.',
+    description:
+      'Qual é a fase da Lua hoje, quanto ela está iluminada e as datas e horários das luas cheias dos próximos 12 meses, com superluas e eclipses lunares.',
   },
   {
     path: '/de/mondphasen',
     lang: 'de',
     title: 'Mondphase heute und nächste Vollmonde',
-    description: 'Welche Mondphase heute ist, wie viel vom Mond beleuchtet ist und wann die Vollmonde der nächsten 12 Monate sind, mit Supermonden und Mondfinsternissen.',
+    description:
+      'Welche Mondphase heute ist, wie viel vom Mond beleuchtet ist und wann die Vollmonde der nächsten 12 Monate sind, mit Supermonden und Mondfinsternissen.',
   },
   {
     path: '/fr/phases-de-la-lune',
     lang: 'fr',
     title: 'Phase de la Lune aujourd’hui et prochaines pleines lunes',
-    description: 'La phase de la Lune aujourd’hui, sa part éclairée, et les dates et heures des pleines lunes des 12 prochains mois, avec super-lunes et éclipses de Lune.',
+    description:
+      'La phase de la Lune aujourd’hui, sa part éclairée, et les dates et heures des pleines lunes des 12 prochains mois, avec super-lunes et éclipses de Lune.',
   },
   {
     path: '/es/auroras',
     lang: 'es',
     title: 'Auroras hoy: probabilidad de verlas desde tu ubicación',
-    description: 'La probabilidad de ver auroras boreales o australes esta noche donde estás, según el modelo de la NOAA, y el índice Kp ahora y en los próximos tres días.',
+    description:
+      'La probabilidad de ver auroras boreales o australes esta noche donde estás, según el modelo de la NOAA, y el índice Kp ahora y en los próximos tres días.',
   },
   {
     path: '/pt/auroras',
     lang: 'pt',
     title: 'Auroras hoje: chance de ver da sua localização',
-    description: 'A chance de ver auroras boreais ou austrais esta noite onde você está, pelo modelo da NOAA, e o índice Kp agora e nos próximos três dias.',
+    description:
+      'A chance de ver auroras boreais ou austrais esta noite onde você está, pelo modelo da NOAA, e o índice Kp agora e nos próximos três dias.',
   },
   {
     path: '/de/polarlicht',
     lang: 'de',
     title: 'Polarlicht-Vorhersage: Chance für deinen Ort heute',
-    description: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist, nach dem Modell der NOAA, und der Kp-Index jetzt und für die nächsten drei Tage.',
+    description:
+      'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist, nach dem Modell der NOAA, und der Kp-Index jetzt und für die nächsten drei Tage.',
+  },
+  {
+    path: '/fr/ouragans',
+    lang: 'fr',
+    title: 'Ouragans et tempêtes tropicales en cours aujourd’hui',
+    description:
+      'Les ouragans et tempêtes tropicales suivis par le NHC dans l’Atlantique et les Caraïbes : catégorie, vent et déplacement, pour les Antilles.',
   },
   {
     path: '/fr/aurores',
     lang: 'fr',
     title: 'Aurores boréales : probabilité ce soir chez vous',
-    description: 'La probabilité de voir une aurore boréale ou australe ce soir là où vous êtes, d’après le modèle de la NOAA, et l’indice Kp maintenant et sur trois jours.',
+    description:
+      'La probabilité de voir une aurore boréale ou australe ce soir là où vous êtes, d’après le modèle de la NOAA, et l’indice Kp maintenant et sur trois jours.',
   },
   {
     path: '/pt/terremotos',
     lang: 'pt',
     title: 'Terremotos hoje no mundo: lista ao vivo',
-    description: 'Todos os terremotos de magnitude 4,5 ou mais das últimas 24 horas e dos últimos 7 dias, com horário, local e profundidade, segundo o USGS.',
+    description:
+      'Todos os terremotos de magnitude 4,5 ou mais das últimas 24 horas e dos últimos 7 dias, com horário, local e profundidade, segundo o USGS.',
   },
   {
     path: '/de/erdbeben',
     lang: 'de',
     title: 'Erdbeben heute weltweit: aktuelle Liste',
-    description: 'Alle Erdbeben der Stärke 4,5 oder mehr der letzten 24 Stunden und 7 Tage, mit Uhrzeit, Ort und Tiefe, nach Daten des US Geological Survey.',
+    description:
+      'Alle Erdbeben der Stärke 4,5 oder mehr der letzten 24 Stunden und 7 Tage, mit Uhrzeit, Ort und Tiefe, nach Daten des US Geological Survey.',
   },
   {
     path: '/fr/seismes',
     lang: 'fr',
     title: 'Séismes aujourd’hui dans le monde : liste en direct',
-    description: 'Tous les séismes de magnitude 4,5 ou plus des dernières 24 heures et des 7 derniers jours, avec heure, lieu et profondeur, d’après l’USGS.',
+    description:
+      'Tous les séismes de magnitude 4,5 ou plus des dernières 24 heures et des 7 derniers jours, avec heure, lieu et profondeur, d’après l’USGS.',
   },
   {
     path: '/es/amanecer-y-atardecer',
     lang: 'es',
     title: 'Hora de salida y puesta del sol en tu ciudad',
-    description: 'A qué hora sale y se pone el sol cada día del mes en tu ciudad, con primera y última luz, mediodía solar y duración del día, lista para imprimir.',
+    description:
+      'A qué hora sale y se pone el sol cada día del mes en tu ciudad, con primera y última luz, mediodía solar y duración del día, lista para imprimir.',
   },
   {
     path: '/pt/nascer-e-por-do-sol',
     lang: 'pt',
     title: 'Horário do nascer e do pôr do sol na sua cidade',
-    description: 'Que horas o sol nasce e se põe em cada dia do mês na sua cidade, com primeira e última luz, meio-dia solar e duração do dia, pronto para imprimir.',
+    description:
+      'Que horas o sol nasce e se põe em cada dia do mês na sua cidade, com primeira e última luz, meio-dia solar e duração do dia, pronto para imprimir.',
   },
   {
     path: '/de/sonnenaufgang',
     lang: 'de',
     title: 'Sonnenaufgang und Sonnenuntergang heute an deinem Ort',
-    description: 'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, mit Dämmerung, Sonnenhöchststand und Tageslänge, zum Ausdrucken.',
+    description:
+      'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, mit Dämmerung, Sonnenhöchststand und Tageslänge, zum Ausdrucken.',
   },
   {
     path: '/fr/lever-et-coucher-du-soleil',
     lang: 'fr',
     title: 'Heure du lever et du coucher du soleil chez vous',
-    description: 'À quelle heure le soleil se lève et se couche chaque jour du mois chez vous, avec aube, crépuscule, midi solaire et durée du jour, prêt à imprimer.',
+    description:
+      'À quelle heure le soleil se lève et se couche chaque jour du mois chez vous, avec aube, crépuscule, midi solaire et durée du jour, prêt à imprimer.',
   },
   {
     path: '/es/calendario-lunar',
     lang: 'es',
     title: 'Calendario lunar: fases de la Luna día a día',
-    description: 'El calendario lunar de cada mes con la fase de la Luna para cada día y la hora exacta de la luna nueva, llena y los cuartos en tu zona horaria.',
+    description:
+      'El calendario lunar de cada mes con la fase de la Luna para cada día y la hora exacta de la luna nueva, llena y los cuartos en tu zona horaria.',
   },
   {
     path: '/pt/calendario-lunar',
     lang: 'pt',
     title: 'Calendário lunar: fases da Lua dia a dia',
-    description: 'O calendário lunar de cada mês com a fase da Lua em cada dia e o horário exato da lua nova, da lua cheia e dos quartos no seu fuso horário.',
+    description:
+      'O calendário lunar de cada mês com a fase da Lua em cada dia e o horário exato da lua nova, da lua cheia e dos quartos no seu fuso horário.',
   },
   {
     path: '/de/mondkalender',
     lang: 'de',
     title: 'Mondkalender: Mondphasen Tag für Tag',
-    description: 'Der Mondkalender für jeden Monat mit der Mondphase an jedem Tag und den genauen Zeiten von Neumond, Vollmond und den Vierteln in deiner Zeitzone.',
+    description:
+      'Der Mondkalender für jeden Monat mit der Mondphase an jedem Tag und den genauen Zeiten von Neumond, Vollmond und den Vierteln in deiner Zeitzone.',
   },
   {
     path: '/fr/calendrier-lunaire',
     lang: 'fr',
     title: 'Calendrier lunaire : phases de la Lune jour par jour',
-    description: 'Le calendrier lunaire de chaque mois avec la phase de la Lune chaque jour et l’heure exacte de la nouvelle lune, de la pleine lune et des quartiers.',
+    description:
+      'Le calendrier lunaire de chaque mois avec la phase de la Lune chaque jour et l’heure exacte de la nouvelle lune, de la pleine lune et des quartiers.',
   },
   {
     path: '/moon-calendar',
-    title: "Moon calendar: phase for every day of the month",
-    description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",
+    title: 'Moon calendar: phase for every day of the month',
+    description:
+      'The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.',
   },
   {
     path: '/sunrise-sunset',
-    title: "Sunrise and sunset times for any place, by month",
-    description: "Sunrise, sunset, first and last light, solar noon and day length for every day of the month at your place, with how much daylight changes. Printable.",
+    title: 'Sunrise and sunset times for any place, by month',
+    description:
+      'Sunrise, sunset, first and last light, solar noon and day length for every day of the month at your place, with how much daylight changes. Printable.',
   },
   {
     path: '/night-sky',
-    title: "Night sky this month: planets, Moon and meteors",
-    description: "What to see in the night sky this month from your place: planets after dark and before dawn, Moon phases and close passes, meteor showers and eclipses.",
+    title: 'Night sky this month: planets, Moon and meteors',
+    description:
+      'What to see in the night sky this month from your place: planets after dark and before dawn, Moon phases and close passes, meteor showers and eclipses.',
   },
   {
     path: '/earthquake-history',
-    title: "Earthquake history near you: every big quake since 1900",
-    description: "Every magnitude 5, 6 or 7+ earthquake near your place since 1900 from the USGS catalogue: how often they happen, the biggest, the closest and the latest.",
+    title: 'Earthquake history near you: every big quake since 1900',
+    description:
+      'Every magnitude 5, 6 or 7+ earthquake near your place since 1900 from the USGS catalogue: how often they happen, the biggest, the closest and the latest.',
   },
   {
     path: '/wildfires',
-    title: "Wildfires near me: active US fire map and list",
-    description: "Every active US wildfire with its size, containment and start date, the fires nearest your place, and a map, from the National Interagency Fire Center.",
+    title: 'Wildfires near me: active US fire map and list',
+    description:
+      'Every active US wildfire with its size, containment and start date, the fires nearest your place, and a map, from the National Interagency Fire Center.',
   },
   {
     path: '/avalanche',
-    title: "Avalanche danger today: forecast map for every US zone",
-    description: "Today\u2019s avalanche danger, Low to Extreme, for every US backcountry forecast zone, on a map and by avalanche center, with what each level means.",
+    title: 'Avalanche danger today: forecast map for every US zone',
+    description:
+      'Today\u2019s avalanche danger, Low to Extreme, for every US backcountry forecast zone, on a map and by avalanche center, with what each level means.',
   },
   {
     path: '/rivers',
-    title: "River levels near me: live USGS gauges",
-    description: "Live water level and flow at the river and stream gauges nearest you, updated about every 15 minutes, with how each river changed over the past week.",
+    title: 'River levels near me: live USGS gauges',
+    description:
+      'Live water level and flow at the river and stream gauges nearest you, updated about every 15 minutes, with how each river changed over the past week.',
   },
   {
     path: '/sea-level',
-    title: "Sea level rise near me: the trend on every US coast",
-    description: "How fast the sea is rising or falling at the tide gauge nearest you, from NOAA records going back up to a century, with a map of every US gauge.",
+    title: 'Sea level rise near me: the trend on every US coast',
+    description:
+      'How fast the sea is rising or falling at the tide gauge nearest you, from NOAA records going back up to a century, with a map of every US gauge.',
   },
   {
     path: '/tectonic-plates',
-    title: "Tectonic plates map: boundaries, types and speeds",
-    description: "Map of all 52 tectonic plates and where they meet: pulling apart, pushing together or sliding past, how fast, and the plate under your feet.",
+    title: 'Tectonic plates map: boundaries, types and speeds',
+    description:
+      'Map of all 52 tectonic plates and where they meet: pulling apart, pushing together or sliding past, how fast, and the plate under your feet.',
   },
   {
     path: '/ozone-layer',
-    title: "Ozone hole: size every year since 1979",
-    description: "How big the Antarctic ozone hole has been each year since 1979 from NASA satellites, the record years, and why the ozone layer is slowly recovering.",
+    title: 'Ozone hole: size every year since 1979',
+    description:
+      'How big the Antarctic ozone hole has been each year since 1979 from NASA satellites, the record years, and why the ozone layer is slowly recovering.',
   },
   {
     path: '/radar',
-    title: "Weather radar near me: live US rain and storm radar",
-    description: "Live rain, snow and storm radar for the US over the last hour, from the National Weather Service radar mosaic, with a loop you can pause and step through.",
+    title: 'Weather radar near me: live US rain and storm radar',
+    description:
+      'Live rain, snow and storm radar for the US over the last hour, from the National Weather Service radar mosaic, with a loop you can pause and step through.',
   },
   {
     path: '/people-in-space',
-    title: "How many people are in space right now?",
-    description: "Everyone in orbit right now: who they are, their space agency, when they launched and how long each has spent in space, updated hourly.",
+    title: 'How many people are in space right now?',
+    description:
+      'Everyone in orbit right now: who they are, their space agency, when they launched and how long each has spent in space, updated hourly.',
   },
   {
     path: '/elevation',
-    title: "Elevation: how high above sea level am I?",
-    description: "Height above sea level for any spot in the US from USGS data, with what it means for air, boiling water and temperature, and how it compares.",
+    title: 'Elevation: how high above sea level am I?',
+    description:
+      'Height above sea level for any spot in the US from USGS data, with what it means for air, boiling water and temperature, and how it compares.',
   },
   {
     path: '/sea-level-rise-map',
-    title: "Sea level rise map: 1 to 10 feet on the US coast",
-    description: "See which US coastal land would flood at high tide with 1 to 10 feet of sea level rise, from NOAA data, with what NOAA expects by 2050 and 2100.",
+    title: 'Sea level rise map: 1 to 10 feet on the US coast',
+    description:
+      'See which US coastal land would flood at high tide with 1 to 10 feet of sea level rise, from NOAA data, with what NOAA expects by 2050 and 2100.',
   },
   {
     path: '/frost-dates',
-    title: "Frost dates near me: last spring and first fall frost",
-    description: "Average last spring frost, first fall frost, safe planting date and growing season length for your place, from NOAA 1991\u20132020 climate normals.",
+    title: 'Frost dates near me: last spring and first fall frost',
+    description:
+      'Average last spring frost, first fall frost, safe planting date and growing season length for your place, from NOAA 1991\u20132020 climate normals.',
   },
   {
     path: '/hardiness-zone',
-    title: "What is my plant hardiness zone? 2023 USDA map",
-    description: "Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, with the coldest winter night to expect and what it means for plants.",
+    title: 'What is my plant hardiness zone? 2023 USDA map',
+    description:
+      'Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, with the coldest winter night to expect and what it means for plants.',
   },
   {
     path: '/seismograph',
-    title: "Live seismograph near me: the last hour of ground motion",
-    description: "The last hour of ground motion at the nearest live seismic station, from EarthScope, with each recent earthquake marked where its waves arrive.",
+    title: 'Live seismograph near me: the last hour of ground motion',
+    description:
+      'The last hour of ground motion at the nearest live seismic station, from EarthScope, with each recent earthquake marked where its waves arrive.',
   },
   {
     path: '/did-you-feel-it',
-    title: "Did you feel that earthquake? Felt reports near you",
-    description: "Earthquakes people felt near you in the last 30 days, from the USGS \"Did You Feel It?\" reports: how strong the shaking was and how to add your report.",
+    title: 'Did you feel that earthquake? Felt reports near you',
+    description:
+      'Earthquakes people felt near you in the last 30 days, from the USGS "Did You Feel It?" reports: how strong the shaking was and how to add your report.',
   },
   {
     path: '/earthquake-size-comparer',
-    title: "Earthquake size comparer: how much bigger is one quake?",
-    description: "Compare any two earthquakes, from this month to the largest on record: how many times the energy, shaking and fault length, drawn to scale.",
+    title: 'Earthquake size comparer: how much bigger is one quake?',
+    description:
+      'Compare any two earthquakes, from this month to the largest on record: how many times the energy, shaking and fault length, drawn to scale.',
   },
   {
     path: '/ocean-buoys',
-    title: "Ocean buoys near me: waves, wind and water temperature",
-    description: "Live wave height, period, wind, water temperature and pressure from the NOAA buoys nearest you, plus the biggest waves reported anywhere now.",
+    title: 'Ocean buoys near me: waves, wind and water temperature',
+    description:
+      'Live wave height, period, wind, water temperature and pressure from the NOAA buoys nearest you, plus the biggest waves reported anywhere now.',
   },
   {
     path: '/great-lakes-water-levels',
-    title: "Great Lakes water levels now vs normal",
-    description: "This month's level on Lakes Superior, Michigan-Huron, Erie and Ontario against the 1991-2020 average, a year ago, and the highs and lows since 1991.",
+    title: 'Great Lakes water levels now vs normal',
+    description:
+      "This month's level on Lakes Superior, Michigan-Huron, Erie and Ontario against the 1991-2020 average, a year ago, and the highs and lows since 1991.",
   },
   {
     path: '/coral-bleaching',
-    title: "Coral bleaching alerts today: reef heat stress",
-    description: "Which coral reefs are hot enough to bleach today, from NOAA Coral Reef Watch satellites: alert levels 1 to 5, water temperature and heating weeks.",
+    title: 'Coral bleaching alerts today: reef heat stress',
+    description:
+      'Which coral reefs are hot enough to bleach today, from NOAA Coral Reef Watch satellites: alert levels 1 to 5, water temperature and heating weeks.',
   },
   {
     path: '/rainfall-totals',
-    title: "Rainfall totals near me: this week, month and year vs normal",
-    description: "How much rain fell at the nearest NOAA weather station: the latest day, 7 days, 30 days and year to date, each against the 1991-2020 normal.",
+    title: 'Rainfall totals near me: this week, month and year vs normal',
+    description:
+      'How much rain fell at the nearest NOAA weather station: the latest day, 7 days, 30 days and year to date, each against the 1991-2020 normal.',
   },
   {
     path: '/snowfall-totals',
-    title: "Snowfall totals and snow depth near me this winter",
-    description: "Snow on the ground and snow fallen this season at the nearest NOAA weather station, with the last 7 and 30 days and the 1991-2020 normal.",
+    title: 'Snowfall totals and snow depth near me this winter',
+    description:
+      'Snow on the ground and snow fallen this season at the nearest NOAA weather station, with the last 7 and 30 days and the 1991-2020 normal.',
   },
   {
     path: '/heat-risk',
-    title: "Heat risk forecast near me: NWS HeatRisk for 7 days",
-    description: "The National Weather Service HeatRisk for the next seven days where you are, from 0 to 4, with who is at risk at each level and what to do.",
+    title: 'Heat risk forecast near me: NWS HeatRisk for 7 days',
+    description:
+      'The National Weather Service HeatRisk for the next seven days where you are, from 0 to 4, with who is at risk at each level and what to do.',
   },
   {
     path: '/drought-outlook',
-    title: "Drought outlook near me: next month and next 3 months",
-    description: "Whether drought is expected to develop, persist, ease or end where you are, from NOAA's Climate Prediction Center monthly and seasonal outlooks.",
+    title: 'Drought outlook near me: next month and next 3 months',
+    description:
+      "Whether drought is expected to develop, persist, ease or end where you are, from NOAA's Climate Prediction Center monthly and seasonal outlooks.",
   },
   {
     path: '/solar-system-map',
-    title: "Where are the planets right now? Live solar system map",
-    description: "A top-down map of the eight planets in their orbits today, from their real orbits, with a slider to watch them move and each planet\u2019s distance from Earth.",
+    title: 'Where are the planets right now? Live solar system map',
+    description:
+      'A top-down map of the eight planets in their orbits today, from their real orbits, with a slider to watch them move and each planet\u2019s distance from Earth.',
   },
   {
     path: '/planet-weight-age',
-    title: "Your weight and age on other planets: calculator",
-    description: "What you would weigh on the Moon, Mars, Jupiter and every planet, your age in each planet\u2019s years and the date of your next birthday there.",
+    title: 'Your weight and age on other planets: calculator',
+    description:
+      'What you would weigh on the Moon, Mars, Jupiter and every planet, your age in each planet\u2019s years and the date of your next birthday there.',
   },
   {
     path: '/light-travel-time',
-    title: "How long does light take from the Sun, Moon and planets?",
-    description: "How long light takes to reach Earth from the Moon, the Sun and every planet right now, and from the nearest stars, the galactic centre and Andromeda.",
+    title: 'How long does light take from the Sun, Moon and planets?',
+    description:
+      'How long light takes to reach Earth from the Moon, the Sun and every planet right now, and from the nearest stars, the galactic centre and Andromeda.',
   },
   {
     path: '/cosmic-timeline',
-    title: "Cosmic timeline: the history of the universe in one year",
-    description: "The 13.8-billion-year history of the universe from the Big Bang to today, squeezed into one calendar year, with each milestone in years ago.",
+    title: 'Cosmic timeline: the history of the universe in one year',
+    description:
+      'The 13.8-billion-year history of the universe from the Big Bang to today, squeezed into one calendar year, with each milestone in years ago.',
   },
   {
     path: '/sun-today',
-    title: "The Sun today: live images in six ultraviolet colours",
-    description: "The Sun right now in six wavelengths of extreme ultraviolet light from NOAA\u2019s GOES satellite, with what each shows: flares, loops, coronal holes, prominences.",
+    title: 'The Sun today: live images in six ultraviolet colours',
+    description:
+      'The Sun right now in six wavelengths of extreme ultraviolet light from NOAA\u2019s GOES satellite, with what each shows: flares, loops, coronal holes, prominences.',
   },
   {
     path: '/solar-cycle',
-    title: "Solar cycle 25 tracker: sunspot number and forecast",
-    description: "This month\u2019s sunspot number, Solar Cycle 25\u2019s peak so far and NOAA\u2019s forecast, on a chart from 2008 to the end of the cycle.",
+    title: 'Solar cycle 25 tracker: sunspot number and forecast',
+    description:
+      'This month\u2019s sunspot number, Solar Cycle 25\u2019s peak so far and NOAA\u2019s forecast, on a chart from 2008 to the end of the cycle.',
   },
   {
     path: '/deep-sky-tonight',
-    title: "Deep-sky objects to see tonight: the Messier list for your sky",
-    description: "Which of the 110 Messier galaxies, star clusters and nebulae are well placed in your dark sky tonight, when and where to look, and what gear you need.",
+    title: 'Deep-sky objects to see tonight: the Messier list for your sky',
+    description:
+      'Which of the 110 Messier galaxies, star clusters and nebulae are well placed in your dark sky tonight, when and where to look, and what gear you need.',
   },
   {
     path: '/bright-satellites',
-    title: "Bright satellites to see tonight, including Hubble",
-    description: "Visible passes in the next 24 hours of the brightest satellites, including the Hubble Space Telescope and old rocket stages, for where you are.",
+    title: 'Bright satellites to see tonight, including Hubble',
+    description:
+      'Visible passes in the next 24 hours of the brightest satellites, including the Hubble Space Telescope and old rocket stages, for where you are.',
   },
   {
     path: '/astrophotography-calculator',
-    title: "500 rule and NPF rule calculator for star photos",
-    description: "The longest exposure for sharp stars without a tracker, from your sensor, lens and aperture, by the 500 rule and the more accurate NPF rule.",
+    title: '500 rule and NPF rule calculator for star photos',
+    description:
+      'The longest exposure for sharp stars without a tracker, from your sensor, lens and aperture, by the 500 rule and the more accurate NPF rule.',
   },
   {
     path: '/magnetic-declination',
-    title: "Magnetic declination near me: compass vs true north",
-    description: "How far a compass points from true north where you are, from the World Magnetic Model 2025, how fast it is changing and how to correct a bearing.",
+    title: 'Magnetic declination near me: compass vs true north',
+    description:
+      'How far a compass points from true north where you are, from the World Magnetic Model 2025, how fast it is changing and how to correct a bearing.',
   },
   {
     path: '/shadow-length',
-    title: "Shadow length calculator: how long is my shadow now?",
-    description: "The length and direction of the shadow cast by a person, pole or tree where you are, at any time today, from the Sun\u2019s exact height.",
+    title: 'Shadow length calculator: how long is my shadow now?',
+    description:
+      'The length and direction of the shadow cast by a person, pole or tree where you are, at any time today, from the Sun\u2019s exact height.',
   },
   {
     path: '/sun-path',
-    title: "Sun path chart and solar panel angle for your location",
-    description: "Where the Sun rises, how high it climbs and where it sets through the year at your location, with the best tilt for solar panels.",
+    title: 'Sun path chart and solar panel angle for your location',
+    description:
+      'Where the Sun rises, how high it climbs and where it sets through the year at your location, with the best tilt for solar panels.',
   },
   {
     path: '/rocks-under-me',
-    title: "What rocks are under me? Bedrock geology at your location",
-    description: "The bedrock beneath your feet, what it is made of and how old it is, from the Macrostrat geologic map compiled from state and national maps.",
+    title: 'What rocks are under me? Bedrock geology at your location',
+    description:
+      'The bedrock beneath your feet, what it is made of and how old it is, from the Macrostrat geologic map compiled from state and national maps.',
   },
   {
     path: '/fossils-near-me',
-    title: "Fossils found near me: what lived here and when",
-    description: "Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.",
+    title: 'Fossils found near me: what lived here and when',
+    description:
+      'Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.',
   },
   {
     path: '/where-does-my-rain-go',
-    title: "Where does my rain go? Trace your water to the sea",
-    description: "Follow a raindrop from where you are down the US river network to the sea: the rivers it passes through and how far it travels.",
+    title: 'Where does my rain go? Trace your water to the sea',
+    description:
+      'Follow a raindrop from where you are down the US river network to the sea: the rivers it passes through and how far it travels.',
   },
   {
     path: '/weather-records-today',
-    title: "Weather records for today\u2019s date near me",
-    description: "The hottest, coldest, wettest and snowiest this date has been at the nearest long-running NOAA weather station, with today\u2019s normal high and low.",
+    title: 'Weather records for today\u2019s date near me',
+    description:
+      'The hottest, coldest, wettest and snowiest this date has been at the nearest long-running NOAA weather station, with today\u2019s normal high and low.',
   },
   {
     path: '/climate-normals',
-    title: "Climate normals by month near me (1991\u20132020)",
-    description: "The typical high, low, rain and snow for every month at the nearest long-running weather station: NOAA\u2019s official 1991\u20132020 normals.",
+    title: 'Climate normals by month near me (1991\u20132020)',
+    description:
+      'The typical high, low, rain and snow for every month at the nearest long-running weather station: NOAA\u2019s official 1991\u20132020 normals.',
   },
   {
     path: '/this-year-vs-normal',
-    title: "This year vs normal: temperature and rain near me",
-    description: "Month by month, how much warmer or cooler and wetter or drier this year has been at the nearest weather station, against the 1991\u20132020 normals.",
+    title: 'This year vs normal: temperature and rain near me',
+    description:
+      'Month by month, how much warmer or cooler and wetter or drier this year has been at the nearest weather station, against the 1991\u20132020 normals.',
   },
   {
     path: '/moon-phase-on-my-birthday',
-    title: "What was the Moon phase on my birthday?",
-    description: "The Moon\u2019s phase on any date from 1700 to 2200, how much of it was lit, and the future birthdays when the same Moon returns.",
+    title: 'What was the Moon phase on my birthday?',
+    description:
+      'The Moon\u2019s phase on any date from 1700 to 2200, how much of it was lit, and the future birthdays when the same Moon returns.',
   },
   {
     path: '/earthquake-risk',
-    title: "Earthquake risk where I live: hazard and history",
-    description: "How strong the ground could shake where you are, from the USGS hazard model behind US building codes, and the biggest earthquakes within 100 miles since 1900.",
+    title: 'Earthquake risk where I live: hazard and history',
+    description:
+      'How strong the ground could shake where you are, from the USGS hazard model behind US building codes, and the biggest earthquakes within 100 miles since 1900.',
   },
   {
     path: '/disaster-declarations',
-    title: "Disasters declared in my county since 1953",
-    description: "Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, and the help approved.",
+    title: 'Disasters declared in my county since 1953',
+    description:
+      'Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, and the help approved.',
   },
   {
     path: '/barometer',
-    title: "Barometric pressure near me: now and the last 48 hours",
-    description: "Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.",
+    title: 'Barometric pressure near me: now and the last 48 hours',
+    description:
+      'Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.',
   },
   {
     path: '/dew-point',
-    title: "Humidity and dew point near me: how muggy will it feel?",
-    description: "The dew point and relative humidity now at the nearest station, what they feel like, and the comfort forecast for the next two days.",
+    title: 'Humidity and dew point near me: how muggy will it feel?',
+    description:
+      'The dew point and relative humidity now at the nearest station, what they feel like, and the comfort forecast for the next two days.',
   },
   {
     path: '/wind-forecast',
-    title: "Wind forecast near me: speed, gusts and direction by hour",
-    description: "Hour-by-hour wind speed, gusts and direction for the next two days from the National Weather Service, with the windiest time and what it feels like.",
+    title: 'Wind forecast near me: speed, gusts and direction by hour',
+    description:
+      'Hour-by-hour wind speed, gusts and direction for the next two days from the National Weather Service, with the windiest time and what it feels like.',
   },
   {
     path: '/fog-visibility',
-    title: "Fog and visibility near me: now and the next 48 hours",
-    description: "How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days.",
+    title: 'Fog and visibility near me: now and the next 48 hours',
+    description:
+      'How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days.',
   },
   {
     path: '/planet-conjunctions',
-    title: "Planet conjunctions calendar: when planets meet in the sky",
-    description: "When two bright planets pass close together in the sky over the next two years, how close they get and whether they can be seen.",
+    title: 'Planet conjunctions calendar: when planets meet in the sky',
+    description:
+      'When two bright planets pass close together in the sky over the next two years, how close they get and whether they can be seen.',
   },
   {
     path: '/retrograde',
-    title: "Planet retrograde dates and why planets seem to go backwards",
-    description: "When each planet appears to move backwards against the stars over the next two years, and the simple geometry behind it. Astronomy, not astrology.",
+    title: 'Planet retrograde dates and why planets seem to go backwards',
+    description:
+      'When each planet appears to move backwards against the stars over the next two years, and the simple geometry behind it. Astronomy, not astrology.',
   },
   {
     path: '/milky-way-calendar',
-    title: "Milky Way calendar: best nights to see the galactic core",
-    description: "The nights over the next year when the Milky Way\u2019s core is up in a fully dark sky where you are, with no bright Moon in the way.",
+    title: 'Milky Way calendar: best nights to see the galactic core',
+    description:
+      'The nights over the next year when the Milky Way\u2019s core is up in a fully dark sky where you are, with no bright Moon in the way.',
   },
   {
     path: '/moon-distance',
-    title: "How far away is the Moon right now? Distance and supermoons",
-    description: "The Moon\u2019s distance from Earth this minute, the next perigee and apogee, and which full moons in the year ahead are supermoons.",
+    title: 'How far away is the Moon right now? Distance and supermoons',
+    description:
+      'The Moon\u2019s distance from Earth this minute, the next perigee and apogee, and which full moons in the year ahead are supermoons.',
   },
   {
     path: '/sunrise-on-other-planets',
-    title: "What does sunrise look like on other planets?",
-    description: "How big and bright the Sun looks from each planet, how long a day lasts there, and the colour of the sky, from NASA data and mission images.",
+    title: 'What does sunrise look like on other planets?',
+    description:
+      'How big and bright the Sun looks from each planet, how long a day lasts there, and the colour of the sky, from NASA data and mission images.',
   },
   {
     path: '/telescope-calculator',
-    title: "Telescope calculator: magnification, field of view and limits",
-    description: "Magnification, true field of view, exit pupil, faintest stars and finest detail for your telescope and eyepiece, with what each means.",
+    title: 'Telescope calculator: magnification, field of view and limits',
+    description:
+      'Magnification, true field of view, exit pupil, faintest stars and finest detail for your telescope and eyepiece, with what each means.',
   },
   {
     path: '/asteroid-impact-calculator',
-    title: "Asteroid impact calculator: energy and crater size",
-    description: "Choose an asteroid\u2019s size, speed and type to see the energy it would release, whether it would explode in the air, and the crater it would leave.",
+    title: 'Asteroid impact calculator: energy and crater size',
+    description:
+      'Choose an asteroid\u2019s size, speed and type to see the energy it would release, whether it would explode in the air, and the crater it would leave.',
   },
   {
     path: '/day-night-map',
-    title: "Day and night world map: where the Sun is up right now",
-    description: "A live world map of where it is day and night right now, the point where the Sun is overhead, and whether your place is in daylight or twilight.",
+    title: 'Day and night world map: where the Sun is up right now',
+    description:
+      'A live world map of where it is day and night right now, the point where the Sun is overhead, and whether your place is in daylight or twilight.',
   },
   {
     path: '/fishing-times',
-    title: "Solunar fishing and hunting times for the week",
-    description: "The traditional best times to fish and hunt today and for the next week, from when the Moon is overhead, underfoot, rising and setting where you are.",
+    title: 'Solunar fishing and hunting times for the week',
+    description:
+      'The traditional best times to fish and hunt today and for the next week, from when the Moon is overhead, underfoot, rising and setting where you are.',
   },
   {
     path: '/earth-layers',
-    title: "Earth\u2019s layers: crust, mantle and core explained",
-    description: "An interactive cross-section of the Earth: how deep, hot and thick each layer is, what it is made of, and how we know without digging.",
+    title: 'Earth\u2019s layers: crust, mantle and core explained',
+    description:
+      'An interactive cross-section of the Earth: how deep, hot and thick each layer is, what it is made of, and how we know without digging.',
   },
   {
     path: '/volcano-vei',
-    title: "Volcanic Explosivity Index (VEI): eruption sizes compared",
-    description: "The 0 to 8 scale for volcanic eruptions: how much rock and ash each level throws out, how high the column rises, and famous examples.",
+    title: 'Volcanic Explosivity Index (VEI): eruption sizes compared',
+    description:
+      'The 0 to 8 scale for volcanic eruptions: how much rock and ash each level throws out, how high the column rises, and famous examples.',
   },
   {
     path: '/cloud-types',
-    title: "Cloud types guide and quiz: name the clouds in your sky",
-    description: "The ten main cloud types, how high each floats, how to recognize them and what weather they bring, with a quick quiz to test yourself.",
+    title: 'Cloud types guide and quiz: name the clouds in your sky',
+    description:
+      'The ten main cloud types, how high each floats, how to recognize them and what weather they bring, with a quick quiz to test yourself.',
   },
   {
     path: '/water-cycle',
-    title: "The water cycle explained: where Earth\u2019s water goes",
-    description: "Where Earth\u2019s water is stored, how it moves through evaporation, clouds, rain and rivers, and how little of it is usable fresh water.",
+    title: 'The water cycle explained: where Earth\u2019s water goes',
+    description:
+      'Where Earth\u2019s water is stored, how it moves through evaporation, clouds, rain and rivers, and how little of it is usable fresh water.',
   },
   {
     path: '/carbon-cycle',
-    title: "The carbon cycle explained: where our CO\u2082 goes",
-    description: "How much carbon the air, oceans, plants, soils and rocks hold, how it flows between them, and where the carbon from fossil fuels ends up.",
+    title: 'The carbon cycle explained: where our CO\u2082 goes',
+    description:
+      'How much carbon the air, oceans, plants, soils and rocks hold, how it flows between them, and where the carbon from fossil fuels ends up.',
   },
   {
     path: '/leap-seconds',
-    title: "Leap seconds and Earth\u2019s rotation: why they are ending",
-    description: "Every leap second since 1972, why Earth\u2019s day is not exactly 24 hours, and the 2026 decision to stop adding leap seconds from May 2027.",
+    title: 'Leap seconds and Earth\u2019s rotation: why they are ending',
+    description:
+      'Every leap second since 1972, why Earth\u2019s day is not exactly 24 hours, and the 2026 decision to stop adding leap seconds from May 2027.',
   },
   {
     path: '/constellations',
-    title: "All 88 constellations: when and where to see each one",
-    description: "Every IAU constellation with its brightest stars, the best month to see it in the evening and how far north or south it can be seen.",
+    title: 'All 88 constellations: when and where to see each one',
+    description:
+      'Every IAU constellation with its brightest stars, the best month to see it in the evening and how far north or south it can be seen.',
   },
   {
     path: '/brightest-stars',
-    title: "The brightest stars in the night sky, ranked",
-    description: "The 25 brightest stars you can see, ranked: how bright, what colour, how far away, and which constellation to find each in.",
+    title: 'The brightest stars in the night sky, ranked',
+    description:
+      'The 25 brightest stars you can see, ranked: how bright, what colour, how far away, and which constellation to find each in.',
   },
   {
     path: '/nearest-stars',
-    title: "The nearest stars to the Sun: map and list",
-    description: "The 20 closest star systems, all within 12 light years: a map of where they sit around us, how far they are and which you can see.",
+    title: 'The nearest stars to the Sun: map and list',
+    description:
+      'The 20 closest star systems, all within 12 light years: a map of where they sit around us, how far they are and which you can see.',
   },
   {
     path: '/night-sky-on-my-birthday',
-    title: "The night sky on your birthday: planets, Moon and stars",
-    description: "What was in the sky on any night from 1800 to 2100 where you choose: the Moon, the planets up and the constellations overhead, with a full star chart.",
+    title: 'The night sky on your birthday: planets, Moon and stars',
+    description:
+      'What was in the sky on any night from 1800 to 2100 where you choose: the Moon, the planets up and the constellations overhead, with a full star chart.',
   },
   {
     path: '/past-eclipses',
-    title: "Past eclipses seen from my city since 1950",
-    description: "Every solar eclipse that reached your location and every lunar eclipse visible from it since 1950, with how much of the Sun was covered.",
+    title: 'Past eclipses seen from my city since 1950',
+    description:
+      'Every solar eclipse that reached your location and every lunar eclipse visible from it since 1950, with how much of the Sun was covered.',
   },
   {
     path: '/moon-landing-sites',
-    title: "Moon landing sites map: Apollo and every lander",
-    description: "A map of where every crewed Apollo mission and the robotic landers from Luna 9 to Blue Ghost touched down on the Moon\u2019s near side.",
+    title: 'Moon landing sites map: Apollo and every lander',
+    description:
+      'A map of where every crewed Apollo mission and the robotic landers from Luna 9 to Blue Ghost touched down on the Moon\u2019s near side.',
   },
   {
     path: '/satellite-catalog',
-    title: "Satellite catalog search: look up any object in orbit",
-    description: "Search every tracked object in orbit by name or number: owner, launch date, orbit, and whether it is still up, from the US Space Force catalog via CelesTrak.",
+    title: 'Satellite catalog search: look up any object in orbit',
+    description:
+      'Search every tracked object in orbit by name or number: owner, launch date, orbit, and whether it is still up, from the US Space Force catalog via CelesTrak.',
   },
   {
     path: '/mars-rover-photos',
-    title: "Latest Mars rover photos from Perseverance and Curiosity",
-    description: "The newest raw pictures from NASA\u2019s Perseverance and Curiosity rovers on Mars, usually within a day or two of being taken.",
+    title: 'Latest Mars rover photos from Perseverance and Curiosity',
+    description:
+      'The newest raw pictures from NASA\u2019s Perseverance and Curiosity rovers on Mars, usually within a day or two of being taken.',
   },
   {
     path: '/radio-blackout',
-    title: "Radio blackout and GPS impact from solar flares right now",
-    description: "Whether a solar flare is causing a radio blackout now, the R1 to R5 level, a map of where shortwave radio is absorbed, and what it means for GPS.",
+    title: 'Radio blackout and GPS impact from solar flares right now',
+    description:
+      'Whether a solar flare is causing a radio blackout now, the R1 to R5 level, a map of where shortwave radio is absorbed, and what it means for GPS.',
   },
   {
     path: '/moon-map-tonight',
-    title: "Moon map tonight: craters and seas to see on the terminator",
-    description: "Which seas and craters are sunlit on the Moon tonight, and which sit on the terminator, where long shadows make them easy to see in binoculars.",
+    title: 'Moon map tonight: craters and seas to see on the terminator',
+    description:
+      'Which seas and craters are sunlit on the Moon tonight, and which sit on the terminator, where long shadows make them easy to see in binoculars.',
   },
   {
     path: '/light-pollution',
-    title: "Light pollution near me: how dark is my sky?",
-    description: "Night lights around you seen from space in NASA\u2019s Black Marble images, with a rough Bortle-style guide to how many stars you can expect to see.",
+    title: 'Light pollution near me: how dark is my sky?',
+    description:
+      'Night lights around you seen from space in NASA\u2019s Black Marble images, with a rough Bortle-style guide to how many stars you can expect to see.',
   },
   {
     path: '/tornado-history',
-    title: "Tornado history near me: every tornado since 1950",
-    description: "Every tornado NOAA has recorded within 10, 25 or 50 miles of a US place since 1950, with tracks on a map, ratings, deaths and injuries, and the months they happen.",
+    title: 'Tornado history near me: every tornado since 1950',
+    description:
+      'Every tornado NOAA has recorded within 10, 25 or 50 miles of a US place since 1950, with tracks on a map, ratings, deaths and injuries, and the months they happen.',
   },
   {
     path: '/methane',
-    title: "Methane in the atmosphere: the global record from NOAA",
-    description: "Global methane in the air now, how fast it is rising each year, and why it matters for warming, from NOAA\u2019s worldwide air sampling since 1983.",
+    title: 'Methane in the atmosphere: the global record from NOAA',
+    description:
+      'Global methane in the air now, how fast it is rising each year, and why it matters for warming, from NOAA\u2019s worldwide air sampling since 1983.',
   },
   {
     path: '/iss-transits',
-    title: "ISS transits of the Sun and Moon near me",
-    description: "When the International Space Station will cross in front of the Sun or the Moon in the next week, and where to stand to see it, worked out from the latest orbit.",
+    title: 'ISS transits of the Sun and Moon near me',
+    description:
+      'When the International Space Station will cross in front of the Sun or the Moon in the next week, and where to stand to see it, worked out from the latest orbit.',
   },
   {
     path: '/hail-history',
-    title: "Hail history near me: hail reports since 1955",
-    description: "Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: the biggest stones, how often each size falls, and the months hail comes.",
+    title: 'Hail history near me: hail reports since 1955',
+    description:
+      'Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: the biggest stones, how often each size falls, and the months hail comes.',
   },
   {
     path: '/webb-images',
-    title: "Latest James Webb Space Telescope images",
-    description: "The newest pictures released from the James Webb Space Telescope, with what each one shows, straight from ESA/Webb\u2019s image releases.",
+    title: 'Latest James Webb Space Telescope images',
+    description:
+      'The newest pictures released from the James Webb Space Telescope, with what each one shows, straight from ESA/Webb\u2019s image releases.',
   },
   {
     path: '/hurricane-seasons',
-    title: "Hurricane seasons compared: any season vs the average",
-    description: "How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average: named storms, hurricanes, majors and storm energy (ACE).",
+    title: 'Hurricane seasons compared: any season vs the average',
+    description:
+      'How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average: named storms, hurricanes, majors and storm energy (ACE).',
   },
   {
     path: '/fireballs',
-    title: "Fireballs: big meteors seen by US government sensors",
-    description: "Bright fireballs detected by US government sensors since 1988: where and how high each one exploded, how fast it was going and how much energy it released.",
+    title: 'Fireballs: big meteors seen by US government sensors',
+    description:
+      'Bright fireballs detected by US government sensors since 1988: where and how high each one exploded, how fast it was going and how much energy it released.',
   },
   {
     path: '/greenland-melt',
-    title: "Greenland ice sheet melt: this year against the average",
-    description: "How much of the Greenland ice sheet is melting at the surface each day from April to October, against 2012\u2019s record and the 1981\u20132010 median, from NSIDC.",
+    title: 'Greenland ice sheet melt: this year against the average',
+    description:
+      'How much of the Greenland ice sheet is melting at the surface each day from April to October, against 2012\u2019s record and the 1981\u20132010 median, from NSIDC.',
   },
   {
     path: '/exoplanets',
-    title: "Exoplanets: every confirmed planet beyond the Solar System",
-    description: "How many planets have been found around other stars, how they were discovered, the nearest ones and the few rocky, temperate worlds, from NASA\u2019s Exoplanet Archive.",
+    title: 'Exoplanets: every confirmed planet beyond the Solar System',
+    description:
+      'How many planets have been found around other stars, how they were discovered, the nearest ones and the few rocky, temperate worlds, from NASA\u2019s Exoplanet Archive.',
   },
   {
     path: '/gravitational-waves',
-    title: "Gravitational waves: the latest LIGO, Virgo and KAGRA alerts",
-    description: "Public alerts from the LIGO, Virgo and KAGRA gravitational-wave detectors: when black holes or neutron stars merged and how sure scientists are it was real.",
+    title: 'Gravitational waves: the latest LIGO, Virgo and KAGRA alerts',
+    description:
+      'Public alerts from the LIGO, Virgo and KAGRA gravitational-wave detectors: when black holes or neutron stars merged and how sure scientists are it was real.',
   },
   {
     path: '/launch-history',
-    title: "Recent rocket launches worldwide and how they went",
-    description: "The last 100 orbital rocket launches around the world: rocket, launch company, site, mission and whether each one reached orbit, with this year\u2019s total.",
+    title: 'Recent rocket launches worldwide and how they went',
+    description:
+      'The last 100 orbital rocket launches around the world: rocket, launch company, site, mission and whether each one reached orbit, with this year\u2019s total.',
   },
   {
     path: '/space-junk',
-    title: "Space junk: how many objects are in orbit around Earth",
-    description: "How many tracked objects circle Earth today, how many are working satellites, dead satellites, rocket stages and debris, which orbits they use and who owns them.",
+    title: 'Space junk: how many objects are in orbit around Earth',
+    description:
+      'How many tracked objects circle Earth today, how many are working satellites, dead satellites, rocket stages and debris, which orbits they use and who owns them.',
   },
   {
     path: '/dark-sky-places',
-    title: "Dark sky places near me: certified parks and reserves",
-    description: "The nearest certified International Dark Sky Places to you: dark sky parks, reserves, sanctuaries and communities, with distances, directions and a world map.",
+    title: 'Dark sky places near me: certified parks and reserves',
+    description:
+      'The nearest certified International Dark Sky Places to you: dark sky parks, reserves, sanctuaries and communities, with distances, directions and a world map.',
   },
   {
     path: '/global-temperature',
-    title: "Global temperature: how warm is the world this year?",
-    description: "How much warmer the whole planet is this year than before the industrial age, month by month since 1850, with the warmest years on record, from NOAA.",
+    title: 'Global temperature: how warm is the world this year?',
+    description:
+      'How much warmer the whole planet is this year than before the industrial age, month by month since 1850, with the warmest years on record, from NOAA.',
   },
   {
     path: '/yellowstone',
-    title: "Yellowstone volcano today: alert level and earthquakes",
-    description: "The Yellowstone volcano alert level, every earthquake under the park in the last 30 days on a map, and Old Faithful basics, from the USGS and the Park Service.",
+    title: 'Yellowstone volcano today: alert level and earthquakes',
+    description:
+      'The Yellowstone volcano alert level, every earthquake under the park in the last 30 days on a map, and Old Faithful basics, from the USGS and the Park Service.',
   },
   {
     path: '/snow-depth',
-    title: "Snow depth near me: how much snow is on the ground",
-    description: "How deep the snow is on the ground near you and how much water it holds, with a national snow depth map, from NOAA\u2019s daily snow analysis (SNODAS).",
+    title: 'Snow depth near me: how much snow is on the ground',
+    description:
+      'How deep the snow is on the ground near you and how much water it holds, with a national snow depth map, from NOAA\u2019s daily snow analysis (SNODAS).',
   },
   {
     path: '/smoke-forecast',
-    title: "Wildfire smoke forecast near me: the next 48 hours",
-    description: "How much wildfire smoke NOAA expects at ground level near you, hour by hour for two days, with a smoke map and what the levels mean for your health.",
+    title: 'Wildfire smoke forecast near me: the next 48 hours',
+    description:
+      'How much wildfire smoke NOAA expects at ground level near you, hour by hour for two days, with a smoke map and what the levels mean for your health.',
   },
   {
     path: '/seasons',
