@@ -631,3 +631,7 @@ Applied `batch3_fireballs_greenland` and `more_server_copies` (division slugs co
 ## Round 56 (2026-12-25): smaller copies for exoplanets and gravitational waves
 
 Applied `trim_gracedb_exoplanets`: `ops.refresh_gracedb()` keeps only the fields the page uses (736 KB → 57 KB; 300 alerts, 13 significant) and `ops.refresh_exoplanets()` stores a compact `{ fields, rows }` form with rounded numbers (1.46 MB → 544 KB; 6,488 planets) and allows the archive 120 s. The exoplanet page reads both shapes (deployed before the change). Cron jobs now call the new functions.
+
+## Round 57 (2026-12-25): dark sky places
+
+`/dark-sky-places`: 283 certified International Dark Sky Places (144 parks, 27 reserves, 24 sanctuaries, 67 communities, 21 urban night sky places) from DarkSky International's public listing (its WordPress `darksky_place` data, read 25 Dec), excluding approved lodgings and resorts. Coordinates from OpenStreetMap Nominatim (one request a second, identified user agent), then checked: 27 wrong or missing matches fixed by hand from DarkSky's own descriptions (e.g. ARTIS Amsterdam, Great Barrier not Little Barrier, Elan Valley, Cranborne Chase, Rockport State Park in Utah, Stacy Park in Olivette), every point inside its country's bounds, 47 large areas marked approximate. Data in `web/src/data/dark-sky-places.json`; refresh by hand when DarkSky adds places. 79 of 80 tools live; meteorite landings still needs NASA's file.

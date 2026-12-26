@@ -120,3 +120,23 @@ describe('hurricane seasons', async () => {
     expect(saffirSimpson(50)).toBe('tropical storm');
   });
 });
+
+describe('dark sky places', async () => {
+  const { milesBetween, nearestDarkSky, parseDarkSky } = await import('./batch12');
+  const all = parseDarkSky(JSON.parse(readFileSync(resolve(__dirname, '../data/dark-sky-places.json'), 'utf8')));
+  it('has the certified places and no lodgings', () => {
+    expect(all.length).toBeGreaterThan(250);
+    expect(all.every((p) => ['Park', 'Reserve', 'Sanctuary', 'Community', 'Urban Night Sky Place'].includes(p.type))).toBe(true);
+    expect(all.some((p) => /Under Canvas/.test(p.name))).toBe(false);
+  });
+  it('finds Moab and Arches nearest to Moab, and filters by kind', () => {
+    const near = nearestDarkSky(all, 38.573, -109.55, null, 4).map((p) => p.name);
+    expect(near).toContain('The City of Moab, Utah');
+    expect(near).toContain('Arches National Park');
+    const res = nearestDarkSky(all, 38.573, -109.55, ['Sanctuary'], 3);
+    expect(res.every((p) => p.type === 'Sanctuary')).toBe(true);
+  });
+  it('measures distance', () => {
+    expect(milesBetween(40.7128, -74.006, 34.0522, -118.2437)).toBeCloseTo(2445, -1);
+  });
+});

@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 127 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 128 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 71 : 56), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 71 : 57), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1242,6 +1242,15 @@ await step('server copies: fireballs, Greenland, exoplanets, gravitational waves
   await go('/space-junk');
   await waitMain(/35,000 tracked objects in orbit/);
   await waitMain(/Dead satellites: 3,000/);
+});
+
+await step('dark sky places: nearest to Moab and the sanctuary filter', async () => {
+  await go('/dark-sky-places?lat=38.573&lon=-109.55');
+  await waitMain(/Nearest dark sky park, reserve or sanctuary: /);
+  await waitMain(/The City of Moab, Utah/);
+  await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => /Sanctuaries/.test(b.textContent ?? ''))?.click());
+  await waitMain(/Closest to .*: sanctuaries/);
+  expect(page.url().includes('type=Sanctuary'), 'kind in the address');
 });
 
 await step('methane: latest level and yearly table', async () => {

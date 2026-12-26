@@ -346,3 +346,45 @@ export function saffirSimpson(kt: number): string {
   if (kt >= 64) return 'Category 1';
   return 'tropical storm';
 }
+
+// ---------- Dark sky places ----------
+
+export type DarkSkyType = 'Park' | 'Reserve' | 'Sanctuary' | 'Community' | 'Urban Night Sky Place';
+
+export interface DarkSkyPlace {
+  name: string;
+  type: DarkSkyType;
+  country: string;
+  lat: number;
+  lon: number;
+  url: string;
+  approximate: boolean;
+  distanceMi?: number;
+}
+
+export function parseDarkSky(data: { places: (string | number)[][] }): DarkSkyPlace[] {
+  return data.places.map((r) => ({
+    name: String(r[0]),
+    type: String(r[1]) as DarkSkyType,
+    country: String(r[2]),
+    lat: Number(r[3]),
+    lon: Number(r[4]),
+    url: `https://darksky.org/places/${String(r[5])}/`,
+    approximate: r[6] === 1,
+  }));
+}
+
+/** Great-circle distance in miles. */
+export function milesBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const r = Math.PI / 180;
+  const h = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export function nearestDarkSky(list: DarkSkyPlace[], lat: number, lon: number, types: DarkSkyType[] | null, n = 12): DarkSkyPlace[] {
+  return list
+    .filter((p) => !types || types.includes(p.type))
+    .map((p) => ({ ...p, distanceMi: milesBetween(lat, lon, p.lat, p.lon) }))
+    .sort((a, b) => a.distanceMi! - b.distanceMi!)
+    .slice(0, n);
+}

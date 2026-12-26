@@ -123,6 +123,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/gravitational-waves': ["gravitational waves", "ligo", "black hole merger", "gracedb", "neutron star collision", "virgo kagra"],
   '/launch-history': ["launch history", "recent launches", "rocket launches this year", "launch failures", "spacex launches", "how many launches"],
   '/space-junk': ["space junk", "space debris", "how many satellites", "satellites in orbit", "orbital debris", "kessler"],
+  '/dark-sky-places': ["dark sky places", "dark sky park near me", "darksky international", "dark sky reserve", "best stargazing places", "dark sky sanctuary"],
   '/starlink': ['starlink', 'starlink train', 'spacex satellites', 'satellite train', 'lights in the sky'],
   '/el-nino': ['el nino', 'la nina', 'enso', 'el niño', 'la niña', 'oni', 'nino 3.4', 'pacific'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],

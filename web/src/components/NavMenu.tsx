@@ -106,6 +106,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/night-sky-on-my-birthday', label: "Sky on your birthday", hint: "The sky on any night" },
   { group: 'Tonight’s sky', to: '/moon-map-tonight', label: "Moon map tonight", hint: "Craters to look for tonight" },
   { group: 'Tonight’s sky', to: '/light-pollution', label: "Light pollution", hint: "How dark is your sky?" },
+  { group: 'Tonight’s sky', to: '/dark-sky-places', label: "Dark sky places", hint: "Certified dark skies near you" },
   { group: 'Sun and space weather', to: '/space-weather', label: 'Aurora and space weather', hint: 'Aurora forecast, geomagnetic storms, the Sun' },
   { group: 'Sun and space weather', to: '/sun-today', label: "The Sun today", hint: "Live in six colours of ultraviolet" },
   { group: 'Sun and space weather', to: '/solar-cycle', label: "Solar cycle", hint: "Sunspots now and the forecast" },

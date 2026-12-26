@@ -723,6 +723,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: "How many tracked objects circle Earth today, how many are working satellites, dead satellites, rocket stages and debris, which orbits they use and who owns them.",
   },
   {
+    path: '/dark-sky-places',
+    title: "Dark sky places near me: certified parks and reserves",
+    description: "The nearest certified International Dark Sky Places to you: dark sky parks, reserves, sanctuaries and communities, with distances, directions and a world map.",
+  },
+  {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,

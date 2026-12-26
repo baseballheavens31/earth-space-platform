@@ -126,6 +126,7 @@ const ExoplanetsPage = lazyPage(() => import('./pages/ExoplanetsPage'));
 const GravitationalWavesPage = lazyPage(() => import('./pages/GravitationalWavesPage'));
 const LaunchHistoryPage = lazyPage(() => import('./pages/LaunchHistoryPage'));
 const SpaceJunkPage = lazyPage(() => import('./pages/SpaceJunkPage'));
+const DarkSkyPlacesPage = lazyPage(() => import('./pages/DarkSkyPlacesPage'));
 const SolarSystemPage = lazyPage(() => import('./pages/SolarSystemPage'));
 const LaunchesPage = lazyPage(() => import('./pages/LaunchesPage'));
 const EarthFromSpacePage = lazyPage(() => import('./pages/EarthFromSpacePage'));
@@ -176,6 +177,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
+  ['dark-sky-places', DarkSkyPlacesPage],
   ['space-junk', SpaceJunkPage],
   ['launch-history', LaunchHistoryPage],
   ['gravitational-waves', GravitationalWavesPage],
