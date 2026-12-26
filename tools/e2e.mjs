@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 6, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 7, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
@@ -1476,6 +1476,22 @@ await step('language homes list every translated page', async () => {
     expect(await page.$(`main a[href="${href}"]`), `German home links ${href}`);
   await go('/es');
   expect(await page.$('main a[href="/es/auroras"]'), 'Spanish home links auroras');
+});
+
+await step('sunrise and sunset in Spanish, Portuguese, German and French', async () => {
+  await go('/de/sonnenaufgang?place=berlin');
+  await waitMain(/Sonnenaufgang und Sonnenuntergang/);
+  await waitMain(/Tageslänge/);
+  await waitMain(/in Berlin/);
+  await page.click('main [role="group"] button:last-child');
+  await waitMain(/Die Tage werden im Lauf des Monats/);
+  await go('/es/amanecer-y-atardecer?place=madrid');
+  await waitMain(/Mediodía solar/);
+  await go('/pt/nascer-e-por-do-sol?place=rio-de-janeiro');
+  await waitMain(/Meio-dia solar/);
+  await page.click('header nav[aria-label="Idioma"] a[lang="fr"]');
+  await page.waitForFunction(() => location.pathname === '/fr/lever-et-coucher-du-soleil');
+  await waitMain(/Midi solaire/);
 });
 
 await step('methane: latest level and yearly table', async () => {

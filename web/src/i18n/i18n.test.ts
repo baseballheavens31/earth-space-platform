@@ -7,6 +7,7 @@ import { COMMON_MESSAGES } from './messages/common';
 import { ECLIPSE_MESSAGES } from './messages/eclipse';
 import { WIDGET_MESSAGES } from './messages/widgets';
 import { METEOR_MESSAGES } from './messages/meteors';
+import { SUN_MESSAGES } from './messages/sun';
 import { formats } from './format';
 
 const from = new Date('2026-12-26T00:00:00Z');
@@ -69,6 +70,7 @@ describe('translated pages', () => {
       walk(ECLIPSE_MESSAGES.en, ECLIPSE_MESSAGES[loc], 'eclipse', loc);
       walk(WIDGET_MESSAGES.en, WIDGET_MESSAGES[loc], 'widgets', loc);
       walk(METEOR_MESSAGES.en, METEOR_MESSAGES[loc], 'meteors', loc);
+      walk(SUN_MESSAGES.en, SUN_MESSAGES[loc], 'sun', loc);
       expect(Object.keys(METEOR_MESSAGES[loc].parents)).toHaveLength(9);
       expect(Object.keys(WIDGET_MESSAGES[loc].showers)).toHaveLength(10);
       expect(Object.keys(WIDGET_MESSAGES[loc].phases)).toEqual(Object.keys(WIDGET_MESSAGES.en.phases));

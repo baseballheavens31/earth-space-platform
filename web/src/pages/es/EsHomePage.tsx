@@ -10,6 +10,7 @@ const PAGES = [
   { to: '/es/eclipses', title: 'Próximos eclipses', text: 'Todos los eclipses de Sol y de Luna de los próximos años y dónde se verán.' },
   { to: '/es/huracanes', title: 'Huracanes activos', text: 'Las tormentas tropicales y huracanes que sigue ahora el Centro Nacional de Huracanes de EE. UU.' },
   { to: '/es/lluvias-de-estrellas', title: 'Lluvias de estrellas', text: 'Cuándo llega al máximo cada lluvia de estrellas y a qué hora mirar desde donde estás.' },
+  { to: '/es/amanecer-y-atardecer', title: 'Salida y puesta del sol', text: 'La hora de salida y puesta del sol y la duración del día para cada día del mes en tu ciudad.' },
   { to: '/es/auroras', title: 'Auroras', text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.' },
 ];
 

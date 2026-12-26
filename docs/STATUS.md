@@ -704,3 +704,8 @@ Checks: 185 unit tests, 153 click-through steps, 727 pages with no broken links,
 
 The Portuguese, German and French homes now list all five translated pages with a line each (earthquakes, Moon, eclipses, meteor showers, aurora), and the Spanish home adds meteor showers and aurora; home descriptions for search updated to match. A test fails if a language's menu has a page its home does not list.
 Checks: 186 unit tests, 154 click-through steps, 727 pages with no broken links.
+
+## Round 69 (2026-12-26): sunrise and sunset in four more languages
+
+/es/amanecer-y-atardecer, /pt/nascer-e-por-do-sol, /de/sonnenaufgang and /fr/lever-et-coucher-du-soleil: the monthly sunrise and sunset table (first and last light, solar noon, day length and its change) in each language with local 24-hour times and month names; the month buttons are translated too (MonthNav takes labels and a locale). Listed on each language home; menu label kept short ("Sol", "Sonne", "Soleil") so the Spanish menu, now eight pages, still fits at 1280 px.
+Checks: 186 unit tests, 155 click-through steps, 731 pages with no broken links, translated pages pass the HTML check, accessibility clean.
