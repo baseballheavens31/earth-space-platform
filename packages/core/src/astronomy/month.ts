@@ -22,11 +22,21 @@ export interface PlanetMonth {
 }
 
 export type MonthEventKind = 'quarter' | 'moon-near' | 'meteors' | 'opposition' | 'elongation' | 'solar-eclipse' | 'lunar-eclipse' | 'season';
+/** The facts behind an event's English title and detail, so other languages can word it themselves. */
+export type MonthEventInfo =
+  | { kind: 'quarter'; quarter: QuarterName }
+  | { kind: 'moon-near'; planet: PlanetName; degrees: number }
+  | { kind: 'meteors'; shower: string; moonInterference: 'little' | 'some' | 'strong'; moonPercent: number }
+  | { kind: 'opposition'; planet: PlanetName }
+  | { kind: 'elongation'; planet: PlanetName; side: 'evening' | 'morning'; degrees: number }
+  | { kind: 'solar-eclipse' | 'lunar-eclipse'; eclipseKind: string }
+  | { kind: 'season'; season: 'march-equinox' | 'june-solstice' | 'september-equinox' | 'december-solstice'; north: boolean };
 export interface MonthEvent {
   time: Date;
   kind: MonthEventKind;
   title: string;
   detail: string;
+  info: MonthEventInfo;
 }
 
 export interface NightSkyMonth {
@@ -83,7 +93,7 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
   const events: MonthEvent[] = [];
 
   for (const q of nextQuarters(new Date(start.getTime() - 1), 6).filter((x) => inMonth(x.time)))
-    events.push({ time: q.time, kind: 'quarter', title: QUARTER_WORDS[q.quarter], detail: q.quarter === 'new' ? 'Darkest nights of the month.' : '' });
+    events.push({ time: q.time, kind: 'quarter', title: QUARTER_WORDS[q.quarter], detail: q.quarter === 'new' ? 'Darkest nights of the month.' : '', info: { kind: 'quarter', quarter: q.quarter } });
 
   // Moon passing within 4° of a bright planet: scan every 2 hours for the closest approach.
   for (const name of BRIGHT) {
@@ -93,11 +103,11 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
       const d = separation(A.Equator(A.Body.Moon, new Date(t), obs, true, true), A.Equator(body, new Date(t), obs, true, true));
       if (d < 4 && (!best || d < best.d)) best = { t: new Date(t), d };
       if (best && d > 6) {
-        if (A.AngleFromSun(body, best.t) >= 15) events.push({ time: best.t, kind: 'moon-near', title: `Moon near ${name}`, detail: `About ${best.d.toFixed(1)}° apart at the closest.` });
+        if (A.AngleFromSun(body, best.t) >= 15) events.push({ time: best.t, kind: 'moon-near', title: `Moon near ${name}`, detail: `About ${best.d.toFixed(1)}° apart at the closest.`, info: { kind: 'moon-near', planet: name, degrees: best.d } });
         best = null;
       }
     }
-    if (best && A.AngleFromSun(body, best.t) >= 15) events.push({ time: best.t, kind: 'moon-near', title: `Moon near ${name}`, detail: `About ${best.d.toFixed(1)}° apart at the closest.` });
+    if (best && A.AngleFromSun(body, best.t) >= 15) events.push({ time: best.t, kind: 'moon-near', title: `Moon near ${name}`, detail: `About ${best.d.toFixed(1)}° apart at the closest.`, info: { kind: 'moon-near', planet: name, degrees: best.d } });
   }
 
   for (const p of upcomingShowerPeaks(new Date(start.getTime() - 40 * 86_400_000)).filter((x) => inMonth(x.peak)))
@@ -106,6 +116,7 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
       kind: 'meteors',
       title: `${p.shower.name} meteor shower peaks`,
       detail: `Moonlight interference: ${p.moonInterference} (${Math.round(p.moonFraction * 100)}% lit).`,
+      info: { kind: 'meteors', shower: p.shower.name, moonInterference: p.moonInterference, moonPercent: Math.round(p.moonFraction * 100) },
     });
 
   for (const name of ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'] as PlanetName[]) {
@@ -113,31 +124,33 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
     if (!inMonth(v.time)) continue;
     events.push(
       v.kind === 'opposition'
-        ? { time: v.time, kind: 'opposition', title: `${name} at opposition`, detail: 'Opposite the Sun: up all night and at its brightest for the year.' }
+        ? { time: v.time, kind: 'opposition', title: `${name} at opposition`, detail: 'Opposite the Sun: up all night and at its brightest for the year.', info: { kind: 'opposition', planet: name } }
         : {
             time: v.time,
             kind: 'elongation',
             title: `${name} at greatest ${v.kind === 'evening elongation' ? 'evening' : 'morning'} elongation`,
             detail: `${Math.round(v.elongation ?? 0)}° from the Sun: best seen ${v.kind === 'evening elongation' ? 'after sunset' : 'before sunrise'}.`,
+            info: { kind: 'elongation', planet: name, side: v.kind === 'evening elongation' ? 'evening' : 'morning', degrees: Math.round(v.elongation ?? 0) },
           },
     );
   }
 
   for (const e of upcomingSolarEclipses(new Date(start.getTime() - 1), 3).filter((x) => inMonth(x.peak)))
-    events.push({ time: e.peak, kind: 'solar-eclipse', title: `${e.kind[0]!.toUpperCase()}${e.kind.slice(1)} solar eclipse`, detail: '' });
+    events.push({ time: e.peak, kind: 'solar-eclipse', title: `${e.kind[0]!.toUpperCase()}${e.kind.slice(1)} solar eclipse`, detail: '', info: { kind: 'solar-eclipse', eclipseKind: e.kind } });
   for (const e of upcomingLunarEclipses(new Date(start.getTime() - 1), 3).filter((x) => inMonth(x.peak)))
-    events.push({ time: e.peak, kind: 'lunar-eclipse', title: `${e.kind[0]!.toUpperCase()}${e.kind.slice(1)} lunar eclipse`, detail: '' });
+    events.push({ time: e.peak, kind: 'lunar-eclipse', title: `${e.kind[0]!.toUpperCase()}${e.kind.slice(1)} lunar eclipse`, detail: '', info: { kind: 'lunar-eclipse', eclipseKind: e.kind } });
 
   const yr = new Date(mid).getUTCFullYear();
   const s = seasonsOf(yr);
   const north = lat >= 0;
-  for (const [t, nm] of [
-    [s.marchEquinox, 'March equinox'],
-    [s.juneSolstice, `June solstice: ${north ? 'longest' : 'shortest'} day`],
-    [s.septemberEquinox, 'September equinox'],
-    [s.decemberSolstice, `December solstice: ${north ? 'shortest' : 'longest'} day`],
-  ] as [Date, string][])
-    if (inMonth(t)) events.push({ time: t, kind: 'season', title: nm, detail: '' });
+  type Season = 'march-equinox' | 'june-solstice' | 'september-equinox' | 'december-solstice';
+  for (const [t, nm, season] of [
+    [s.marchEquinox, 'March equinox', 'march-equinox'],
+    [s.juneSolstice, `June solstice: ${north ? 'longest' : 'shortest'} day`, 'june-solstice'],
+    [s.septemberEquinox, 'September equinox', 'september-equinox'],
+    [s.decemberSolstice, `December solstice: ${north ? 'shortest' : 'longest'} day`, 'december-solstice'],
+  ] as [Date, string, Season][])
+    if (inMonth(t)) events.push({ time: t, kind: 'season', title: nm, detail: '', info: { kind: 'season', season, north } });
 
   events.sort((a, b) => a.time.getTime() - b.time.getTime());
   return { planets, events };

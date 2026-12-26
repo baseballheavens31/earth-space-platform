@@ -628,9 +628,10 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 8, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 9, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
+  await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
   expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
 });
 
@@ -1360,6 +1361,31 @@ await step('month by month: sky events, earthquakes, temperature and the redirec
   await waitMain(/Perseids/);
   await waitMain(/fills in once August 2027 begins/);
   expect(!(await page.$('nav[aria-label="Other months"] a[href="/month/2027-09"]')), 'no link past the built months');
+});
+
+await step('month by month in four languages', async () => {
+  await go('/es/mes/2027-08');
+  await waitMain(/Agosto de 2027 en la Tierra y en el cielo/);
+  await waitMain(/Eclipse solar total/);
+  await waitMain(/Máximo de las Perseidas/);
+  await waitMain(/Cuarto creciente/);
+  expect(await page.$('main a[href="/es/eclipses/2027-08-02"]'), 'Spanish month links to the Spanish eclipse page');
+  await go('/pt/mes/2027-08');
+  await waitMain(/Eclipse solar total/);
+  await waitMain(/Pico das Perseidas/);
+  await go('/de/monat/2027-08');
+  await waitMain(/Totale Sonnenfinsternis/);
+  await waitMain(/Höhepunkt der Perseiden/);
+  await go('/fr/mois/2027-08');
+  await waitMain(/Éclipse solaire totale/);
+  await waitMain(/Maximum des Perséides/);
+  const now = new Date();
+  const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  const ym = `${prev.getUTCFullYear()}-${String(prev.getUTCMonth() + 1).padStart(2, '0')}`;
+  await go(`/de/monat/${ym}`);
+  await waitMain(/(Erdbeben der Stärke 6 oder mehr)/);
+  await waitMain(/(gegenüber dem späten 19\. Jahrhundert|veröffentlicht die globale Temperatur)/);
+  expect((await page.$eval('html', (h) => h.lang)) === 'de', 'German month page has lang de');
 });
 
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {

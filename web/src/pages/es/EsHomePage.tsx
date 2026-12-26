@@ -3,16 +3,50 @@ import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { monthOfDate, monthPath } from '../../lib/monthRoundup';
 
 const PAGES = [
-  { to: '/es/terremotos', title: 'Terremotos hoy', text: 'Los sismos de magnitud 4,5 o más en el mundo en las últimas 24 horas y la última semana, en directo.' },
-  { to: '/es/luna', title: 'Fase lunar y luna llena', text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.' },
-  { to: '/es/calendario-lunar', title: 'Calendario lunar', text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.' },
+  {
+    to: '/es/terremotos',
+    title: 'Terremotos hoy',
+    text: 'Los sismos de magnitud 4,5 o más en el mundo en las últimas 24 horas y la última semana, en directo.',
+  },
+  {
+    to: '/es/luna',
+    title: 'Fase lunar y luna llena',
+    text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
+  },
+  {
+    to: '/es/calendario-lunar',
+    title: 'Calendario lunar',
+    text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
+  },
+  {
+    to: monthPath(monthOfDate(new Date()), 'es'),
+    title: 'Este mes en la Tierra y en el cielo',
+    text: 'Fases de la Luna, lluvias de estrellas y eclipses del mes, con los terremotos más fuertes y la temperatura del planeta.',
+  },
   { to: '/es/eclipses', title: 'Próximos eclipses', text: 'Todos los eclipses de Sol y de Luna de los próximos años y dónde se verán.' },
-  { to: '/es/huracanes', title: 'Huracanes activos', text: 'Las tormentas tropicales y huracanes que sigue ahora el Centro Nacional de Huracanes de EE. UU.' },
-  { to: '/es/lluvias-de-estrellas', title: 'Lluvias de estrellas', text: 'Cuándo llega al máximo cada lluvia de estrellas y a qué hora mirar desde donde estás.' },
-  { to: '/es/amanecer-y-atardecer', title: 'Salida y puesta del sol', text: 'La hora de salida y puesta del sol y la duración del día para cada día del mes en tu ciudad.' },
-  { to: '/es/auroras', title: 'Auroras', text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.' },
+  {
+    to: '/es/huracanes',
+    title: 'Huracanes activos',
+    text: 'Las tormentas tropicales y huracanes que sigue ahora el Centro Nacional de Huracanes de EE. UU.',
+  },
+  {
+    to: '/es/lluvias-de-estrellas',
+    title: 'Lluvias de estrellas',
+    text: 'Cuándo llega al máximo cada lluvia de estrellas y a qué hora mirar desde donde estás.',
+  },
+  {
+    to: '/es/amanecer-y-atardecer',
+    title: 'Salida y puesta del sol',
+    text: 'La hora de salida y puesta del sol y la duración del día para cada día del mes en tu ciudad.',
+  },
+  {
+    to: '/es/auroras',
+    title: 'Auroras',
+    text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.',
+  },
 ];
 
 export default function EsHomePage() {

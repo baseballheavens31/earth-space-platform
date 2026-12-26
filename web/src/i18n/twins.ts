@@ -26,8 +26,10 @@ export const TWINS: Twin[] = [
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
+export const MONTHS: Twin = { en: '/month', es: '/es/mes', pt: '/pt/mes', de: '/de/monat', fr: '/fr/mois' };
 export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
   { base: ECLIPSES, slug: /^\d{4}-\d{2}-\d{2}$/ },
+  { base: MONTHS, slug: /^\d{4}-\d{2}$/ },
 ];
 
 /** Every language version of a page, itself included; just the page itself when it has no translation. */

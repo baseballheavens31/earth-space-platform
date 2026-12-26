@@ -17,28 +17,53 @@ import {
   monthOfDate,
   monthStatus,
   monthTemperature,
+  monthLabelIn,
+  monthNameIn,
+  monthPath,
   monthTitle,
-  ordinal,
   parseYm,
   shiftMonth,
   ymOf,
-  MONTH_NAMES,
   type MonthRef,
 } from '../lib/monthRoundup';
 import NotFound from './NotFound';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { eclipseBase, twinFor } from '../i18n/twins';
+import { MONTH_MESSAGES } from '../i18n/messages/month';
+import { QUAKE_MESSAGES, quakePlace } from '../i18n/messages/quakes';
+import { placeEs } from '../lib/es';
+import type { Locale } from '../i18n/locales';
 
-const dayFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+const dayFmts = new Map<string, Intl.DateTimeFormat>();
+const dayFmt = (intl: string) => {
+  let f = dayFmts.get(intl);
+  if (!f) dayFmts.set(intl, (f = new Intl.DateTimeFormat(intl, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })));
+  return f;
+};
 const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+/** The page in this language when it has been translated, otherwise the English one. */
+const local = (path: string, locale: Locale) => (locale === 'en' ? path : (twinFor(path, locale) ?? path));
 
 /** Sky events that are the same for everyone (planet-near-Moon passes depend on where you are, so they stay on the night-sky page). */
-const GLOBAL_KINDS = new Set<MonthEvent['kind']>(['quarter', 'meteors', 'opposition', 'elongation', 'solar-eclipse', 'lunar-eclipse', 'season']);
+const GLOBAL_KINDS = new Set<MonthEvent['kind']>([
+  'quarter',
+  'meteors',
+  'opposition',
+  'elongation',
+  'solar-eclipse',
+  'lunar-eclipse',
+  'season',
+]);
 
-function linkFor(e: MonthEvent): string | null {
+function linkFor(e: MonthEvent, locale: Locale): string | null {
   // Eclipse pages exist for eclipses still to come; past ones are on the past-eclipses page.
-  if (e.kind === 'solar-eclipse' || e.kind === 'lunar-eclipse') return e.time.getTime() > Date.now() ? `/eclipses/${eclipseSlug(e.time)}` : '/past-eclipses';
-  if (e.kind === 'meteors') return '/meteor-showers';
+  if (e.kind === 'solar-eclipse' || e.kind === 'lunar-eclipse')
+    return e.time.getTime() > Date.now() ? `${eclipseBase(locale)}/${eclipseSlug(e.time)}` : '/past-eclipses';
+  if (e.kind === 'meteors') return local('/meteor-showers', locale);
   if (e.kind === 'season') return '/seasons';
-  if (e.kind === 'quarter') return '/moon-calendar';
+  if (e.kind === 'quarter') return local('/moon-calendar', locale);
   return '/planets';
 }
 
@@ -63,12 +88,20 @@ async function loadQuakes(r: MonthRef, signal: AbortSignal) {
 
 export default function MonthRoundupPage() {
   const params = useParams();
+  const { locale, f } = useI18n();
+  const m = MONTH_MESSAGES[locale];
+  const intl = locale === 'en' ? 'en-GB' : LOCALES[locale].intl;
+  const days = dayFmt(intl);
+  const word = (e: MonthEvent) => m.event(e.info, f.pct, f.num) ?? { title: e.title, detail: e.detail };
+  const place = (p: string | null, fallback: string) =>
+    locale === 'en' ? (p ?? fallback) : locale === 'es' ? placeEs(p) : quakePlace(p, QUAKE_MESSAGES[locale]);
+  const enOnly = (to: string) => (locale !== 'en' && !to.startsWith(`/${locale}`) ? m.inEnglish : '');
   // /month on its own shows the current month (its canonical address is the dated one).
   const ym = params.ym ?? ymOf(monthOfDate(new Date()));
   const ref = parseYm(ym);
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  usePageTitle(ref ? monthTitle(ref) : 'Page not found');
+  usePageTitle(ref ? monthTitle(ref, locale) : 'Page not found');
 
   const sky = useMemo(() => {
     if (!ref) return null;
@@ -99,126 +132,126 @@ export default function MonthRoundupPage() {
   const m7 = list.filter((e) => (e.ext.magnitude ?? 0) >= 7).length;
   const highlights = sky.filter((e) => e.kind !== 'quarter');
   const quarters = sky.filter((e) => e.kind === 'quarter');
-  const label = monthLabel(ref);
+  const label = monthLabelIn(ref, locale);
+  const inRange = (r: MonthRef) => ymOf(r) >= ymOf(shiftMonth(monthOfDate(now), -12)) && ymOf(r) <= ymOf(shiftMonth(monthOfDate(now), 1));
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
   return (
     <article>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Month by month' }, { label }]}
-        title={`${label} on Earth and in the sky`}
-        lede={
-          status === 'future'
-            ? `What to look out for in ${label}: the Moon’s phases, meteor showers, eclipses and planets. The Earth half fills in once the month starts.`
-            : status === 'current'
-              ? `${label} so far: the sky events of the month, the strongest earthquakes until now, and how warm the world is running.`
-              : `Looking back at ${label}: what happened in the sky, the strongest earthquakes, and how warm the world was.`
-        }
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.crumb }, { label: cap(label) }]}
+        title={m.heading(label)}
+        lede={m.lede(label, status)}
       />
 
       <section aria-labelledby="sky-heading">
         <h2 id="sky-heading" className="text-3xl">
-          In the sky
+          {m.skyHeading}
         </h2>
         {highlights.length > 0 ? (
           <ul className="mt-4 list-none divide-y divide-border p-0">
             {highlights.map((e) => {
-              const to = linkFor(e);
+              const to = linkFor(e, locale);
+              const w = word(e);
               return (
                 <li key={`${e.kind}${e.time.getTime()}`} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
-                  <span className="tabular-nums text-muted">{dayFmt.format(e.time)}</span>
+                  <span className="tabular-nums text-muted">{days.format(e.time)}</span>
                   <span>
-                    {to ? <Link to={to}>{e.title}</Link> : e.title}
-                    {e.detail && <span className="block text-sm text-muted">{e.detail}</span>}
+                    {to ? <Link to={to}>{w.title}</Link> : w.title}
+                    {to && enOnly(to) && <span className="text-sm text-muted">{enOnly(to)}</span>}
+                    {w.detail && <span className="block text-sm text-muted">{w.detail}</span>}
                   </span>
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p className="mt-3">No eclipses, major meteor showers, solstices or planet oppositions this month.</p>
+          <p className="mt-3">{m.noHighlights}</p>
         )}
-        <h3 className="mt-8 font-display text-xl">The Moon’s phases</h3>
+        <h3 className="mt-8 font-display text-xl">{m.phasesHeading}</h3>
         <ul className="mt-3 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
           {quarters.map((q) => (
             <li key={q.time.getTime()} className="flex justify-between gap-4 border-t border-border pt-2">
-              <span>{q.title}</span>
+              <span>{word(q).title}</span>
               <span className="tabular-nums text-muted">
-                {dayFmt.format(q.time)}, {timeFmt.format(q.time)} UTC
+                {days.format(q.time)}, {timeFmt.format(q.time)} UTC
               </span>
             </li>
           ))}
         </ul>
         <p className="mt-3 text-sm text-muted">
-          Times in UTC. For which planets are up and when the Moon passes them from where you are, see{' '}
-          <Link to={`/night-sky?month=${ymOf(ref)}`}>the night sky this month</Link>.
+          {m.utcNote} <Link to={`/night-sky?month=${ymOf(ref)}`}>{m.nightSkyLink}</Link>
+          {m.inEnglish}.
         </p>
       </section>
 
       <section aria-labelledby="earth-heading" className="mt-14">
         <h2 id="earth-heading" className="text-3xl">
-          On Earth
+          {m.earthHeading}
         </h2>
         {status === 'future' ? (
-          <p className="mt-3">This part fills in once {label} begins: the strongest earthquakes and the month’s global temperature.</p>
+          <p className="mt-3">{m.earthLater(label)}</p>
         ) : (
           <>
-            <h3 className="mt-6 font-display text-xl">Strongest earthquakes</h3>
+            <h3 className="mt-6 font-display text-xl">{m.quakesHeading}</h3>
             {quakes.loading && !quakes.data ? (
-              <LoadingBlock label="Loading earthquakes…" />
+              <LoadingBlock label={m.quakesLoading} />
             ) : quakes.error && !quakes.data ? (
-              <ErrorState title="Earthquakes are unavailable" message={quakes.error.message} onRetry={quakes.refresh} />
+              <ErrorState title={m.quakesUnavailable} message={quakes.error.message} onRetry={quakes.refresh} />
             ) : list.length === 0 ? (
-              <p className="mt-2">No earthquakes of magnitude 6 or more {status === 'current' ? 'so far this month' : `in ${label}`}.</p>
+              <p className="mt-2">{m.noQuakes(label, status)}</p>
             ) : (
               <>
-                <p className="mt-2">
-                  {list.length} earthquake{list.length === 1 ? '' : 's'} of magnitude 6 or more{m7 ? `, ${m7} of them 7 or more` : ''}
-                  {status === 'current' ? ' so far' : ''}. The world averages about 12 to 13 a month.
-                </p>
+                <p className="mt-2">{m.quakeCount(list.length, m7, status)}</p>
                 <ol className="mt-3 list-none divide-y divide-border p-0">
                   {list.slice(0, 8).map((e) => (
                     <li key={e.providerEventId} className="grid gap-1 py-2 sm:grid-cols-[5rem_1fr_8rem]">
-                      <span className="font-display text-lg tabular-nums">M{formatMag(e.ext.magnitude)}</span>
-                      <Link to={`/earthquakes/${e.providerEventId}`}>{e.place ?? e.title}</Link>
-                      <span className="tabular-nums text-muted">{dayFmt.format(new Date(e.occurredAt))}</span>
+                      <span className="font-display text-lg tabular-nums">
+                        M{locale === 'en' ? formatMag(e.ext.magnitude) : f.num(e.ext.magnitude ?? 0, 1)}
+                      </span>
+                      <Link to={`/earthquakes/${e.providerEventId}`}>{place(e.place, e.title)}</Link>
+                      <span className="tabular-nums text-muted">{days.format(new Date(e.occurredAt))}</span>
                     </li>
                   ))}
                 </ol>
               </>
             )}
 
-            <h3 className="mt-8 font-display text-xl">Global temperature</h3>
+            <h3 className="mt-8 font-display text-xl">{m.tempHeading}</h3>
             {temps.loading && !temps.data ? (
-              <LoadingBlock label="Loading the temperature record…" />
+              <LoadingBlock label={m.tempLoading} />
             ) : temps.error && !temps.data ? (
-              <ErrorState title="The temperature record is unavailable" message={temps.error.message} onRetry={temps.refresh} />
+              <ErrorState title={m.tempUnavailable} message={temps.error.message} onRetry={temps.refresh} />
             ) : temp ? (
               <p className="mt-2">
-                {label} was {temp.vsPreindustrial >= 0 ? '+' : '−'}
-                {Math.abs(temp.vsPreindustrial).toFixed(2)} °C compared with the late 1800s,
-                {temp.rank === 1 ? ` the warmest ${MONTH_NAMES[ref.month - 1]} on record` : ` the ${ordinal(temp.rank)} warmest ${MONTH_NAMES[ref.month - 1]}`} in {temp.of} years of
-                NOAA’s record. <Link to="/global-temperature">The full record</Link>.
+                {m.temp(
+                  label,
+                  `${temp.vsPreindustrial >= 0 ? '+' : '−'}${locale === 'en' ? Math.abs(temp.vsPreindustrial).toFixed(2) : f.num(Math.abs(temp.vsPreindustrial), 2)} °C`,
+                  monthNameIn(ref.month, locale),
+                  temp.rank,
+                  temp.of,
+                )}{' '}
+                <Link to="/global-temperature">{m.tempLink}</Link>
+                {m.inEnglish}.
               </p>
             ) : (
               <p className="mt-2">
-                NOAA publishes each month’s global temperature around the middle of the next month; it will appear here then.{' '}
-                <Link to="/global-temperature">The record so far</Link>.
+                {m.tempPending} <Link to="/global-temperature">{m.tempSoFar}</Link>
+                {m.inEnglish}.
               </p>
             )}
           </>
         )}
       </section>
 
-      <nav aria-label="Other months" className="mt-14 flex flex-wrap justify-between gap-4 border-t border-border pt-6">
+      <nav aria-label={m.otherMonths} className="mt-14 flex flex-wrap justify-between gap-4 border-t border-border pt-6">
         {/* Links stay within the months that have pages: the last 12, this one and the next. */}
-        {ymOf(prev) >= ymOf(shiftMonth(monthOfDate(now), -12)) ? <Link to={`/month/${ymOf(prev)}`}>← {monthLabel(prev)}</Link> : <span />}
-        {ymOf(next) <= ymOf(shiftMonth(monthOfDate(now), 1)) ? <Link to={`/month/${ymOf(next)}`}>{monthLabel(next)} →</Link> : <span />}
+        {inRange(prev) ? <Link to={monthPath(prev, locale)}>← {cap(monthLabelIn(prev, locale))}</Link> : <span />}
+        {inRange(next) ? <Link to={monthPath(next, locale)}>{cap(monthLabelIn(next, locale))} →</Link> : <span />}
       </nav>
 
-      <p className="mt-10 max-w-3xl text-sm text-muted">
-        Sky events calculated with astronomy-engine. Earthquakes: USGS ComCat, magnitude 6 and above. Temperature: NOAA NCEI global land and ocean
-        record, compared with its 1850–1900 average.
-      </p>
+      <p className="mt-10 max-w-3xl text-sm text-muted">{m.sources}</p>
+      <LocaleNote />
     </article>
   );
 }

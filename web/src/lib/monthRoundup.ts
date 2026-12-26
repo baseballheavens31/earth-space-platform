@@ -5,8 +5,23 @@
  */
 import { preindustrialOffset, type TempMonth } from './batch13';
 import type { RouteMeta } from './routeMeta';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { MONTH_MESSAGES } from '../i18n/messages/month';
 
-export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 export interface MonthRef {
   year: number;
@@ -29,7 +44,10 @@ export const shiftMonth = (r: MonthRef, by: number): MonthRef => {
 };
 export const monthOfDate = (d: Date): MonthRef => ({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 });
 /** Start (inclusive) and end (exclusive) of the month, UTC. */
-export const monthBounds = (r: MonthRef): [Date, Date] => [new Date(Date.UTC(r.year, r.month - 1, 1)), new Date(Date.UTC(r.year, r.month, 1))];
+export const monthBounds = (r: MonthRef): [Date, Date] => [
+  new Date(Date.UTC(r.year, r.month - 1, 1)),
+  new Date(Date.UTC(r.year, r.month, 1)),
+];
 
 export type MonthStatus = 'past' | 'current' | 'future';
 export function monthStatus(r: MonthRef, now: Date): MonthStatus {
@@ -37,22 +55,37 @@ export function monthStatus(r: MonthRef, now: Date): MonthStatus {
   return now < start ? 'future' : now >= end ? 'past' : 'current';
 }
 
-export const monthTitle = (r: MonthRef) => `${monthLabel(r)}: the month on Earth and in the sky`;
-export const monthDescription = (r: MonthRef) =>
-  `Moon phases, meteor showers, eclipses and planets in ${monthLabel(r)}, with the month’s strongest earthquakes and how warm the world was, on one page.`;
+/** "February 2027", "febrero de 2027", "Februar 2027": lower case where the language writes it so mid-sentence. */
+export function monthLabelIn(r: MonthRef, locale: Locale): string {
+  if (locale === 'en') return monthLabel(r);
+  return new Intl.DateTimeFormat(LOCALES[locale].intl, { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(
+    Date.UTC(r.year, r.month - 1, 15),
+  );
+}
+/** The month's name alone, in the page's language. */
+export function monthNameIn(month: number, locale: Locale): string {
+  if (locale === 'en') return MONTH_NAMES[month - 1]!;
+  return new Intl.DateTimeFormat(LOCALES[locale].intl, { timeZone: 'UTC', month: 'long' }).format(Date.UTC(2001, month - 1, 15));
+}
+export const monthPath = (r: MonthRef, locale: Locale = 'en') => `${MONTH_MESSAGES[locale].base}/${ymOf(r)}`;
+export const monthTitle = (r: MonthRef, locale: Locale = 'en') => MONTH_MESSAGES[locale].title(monthLabelIn(r, locale));
+export const monthDescription = (r: MonthRef, locale: Locale = 'en') => MONTH_MESSAGES[locale].description(monthLabelIn(r, locale));
 
-/** Prerendered months: the last 12, this one and the next, plus /month for the current one. */
-export function monthRoutes(now = new Date()): RouteMeta[] {
+/**
+ * Prerendered months: the last 12, this one and the next, plus /month for the current one (English only; the
+ * other languages link straight to the dated page).
+ */
+export function monthRoutes(now = new Date(), locale: Locale = 'en'): RouteMeta[] {
   const here = monthOfDate(now);
-  return [
-    ...Array.from({ length: 14 }, (_, i) => shiftMonth(here, i - 12)).map((r) => ({
-      path: `/month/${ymOf(r)}`,
-      title: monthTitle(r),
-      description: monthDescription(r),
-    })),
-    // The menu's "Month by month" link: the current month, pointing search engines at its dated page.
-    { path: '/month', title: monthTitle(here), description: monthDescription(here), canonical: `/month/${ymOf(here)}` },
-  ];
+  const dated = Array.from({ length: 14 }, (_, i) => shiftMonth(here, i - 12)).map((r) => ({
+    path: monthPath(r, locale),
+    title: monthTitle(r, locale),
+    description: monthDescription(r, locale),
+    ...(locale === 'en' ? {} : { lang: locale }),
+  }));
+  if (locale !== 'en') return dated;
+  // The menu's "Month by month" link: the current month, pointing search engines at its dated page.
+  return [...dated, { path: '/month', title: monthTitle(here), description: monthDescription(here), canonical: `/month/${ymOf(here)}` }];
 }
 
 export interface MonthTemp {

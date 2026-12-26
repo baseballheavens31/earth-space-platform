@@ -19,6 +19,10 @@ export const STATIC_ROUTES = [
   ...eclipseRoutes(undefined, undefined, 'de'),
   ...eclipseRoutes(undefined, undefined, 'fr'),
   ...monthRoutes(),
+  ...monthRoutes(undefined, 'es'),
+  ...monthRoutes(undefined, 'pt'),
+  ...monthRoutes(undefined, 'de'),
+  ...monthRoutes(undefined, 'fr'),
   ...cityRoutes(),
   ...constellationRoutes(),
 ];
