@@ -253,7 +253,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/es',
     lang: 'es',
     title: 'La Tierra y el espacio, en directo',
-    description: 'Terremotos de hoy, fase lunar, próximos eclipses y huracanes activos, con datos oficiales actualizados y explicados en español.',
+    description: 'Terremotos de hoy, fase lunar, próximos eclipses, huracanes, lluvias de estrellas y auroras, con datos oficiales actualizados y explicados en español.',
   },
   {
     path: '/es/terremotos',
@@ -283,7 +283,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/pt',
     lang: 'pt',
     title: 'A Terra e o espaço, ao vivo',
-    description: 'Próximos eclipses do Sol e da Lua com horários para cidades do Brasil e para a sua localização, com cálculos próprios explicados em português.',
+    description: 'Terremotos de hoje, fase da Lua, próximos eclipses, chuvas de meteoros e auroras, com dados oficiais e cálculos próprios explicados em português.',
   },
   {
     path: '/pt/eclipses',
@@ -295,7 +295,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/de',
     lang: 'de',
     title: 'Erde und Weltraum, live',
-    description: 'Kommende Sonnen- und Mondfinsternisse mit Uhrzeiten für deutschsprachige Städte und für deinen Ort, selbst berechnet und auf Deutsch erklärt.',
+    description: 'Erdbeben heute, Mondphase, kommende Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen auf Deutsch erklärt.',
   },
   {
     path: '/de/finsternisse',
@@ -307,7 +307,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/fr',
     lang: 'fr',
     title: 'La Terre et l’espace, en direct',
-    description: 'Prochaines éclipses de Soleil et de Lune avec les horaires pour les villes francophones et pour votre lieu, calculées par nos soins et expliquées en français.',
+    description: 'Séismes du jour, phase de la Lune, prochaines éclipses, étoiles filantes et aurores, avec des données officielles et nos calculs, expliqués en français.',
   },
   {
     path: '/fr/eclipses',

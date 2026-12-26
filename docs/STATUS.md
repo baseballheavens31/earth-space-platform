@@ -699,3 +699,8 @@ Checks: 184 unit tests, 152 click-through steps, 724 pages with no broken links,
 
 /pt/terremotos, /de/erdbeben and /fr/seismes: every M4.5+ earthquake of the last day or week from USGS, the count and the strongest, USGS place descriptions turned into each language ("12 km SSW von …", "à 30 km O de …"), local number and time formats, and a short guide to magnitude ending with "follow civil protection advice". Shared page `pages/intl/IntlEarthquakesPage.tsx`, text in `i18n/messages/quakes.ts`; twins with /earthquakes and /es/terremotos.
 Checks: 185 unit tests, 153 click-through steps, 727 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 68 (2026-12-26): language homes list every page
+
+The Portuguese, German and French homes now list all five translated pages with a line each (earthquakes, Moon, eclipses, meteor showers, aurora), and the Spanish home adds meteor showers and aurora; home descriptions for search updated to match. A test fails if a language's menu has a page its home does not list.
+Checks: 186 unit tests, 154 click-through steps, 727 pages with no broken links.

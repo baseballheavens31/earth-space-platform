@@ -9,6 +9,8 @@ const PAGES = [
   { to: '/es/luna', title: 'Fase lunar y luna llena', text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.' },
   { to: '/es/eclipses', title: 'Próximos eclipses', text: 'Todos los eclipses de Sol y de Luna de los próximos años y dónde se verán.' },
   { to: '/es/huracanes', title: 'Huracanes activos', text: 'Las tormentas tropicales y huracanes que sigue ahora el Centro Nacional de Huracanes de EE. UU.' },
+  { to: '/es/lluvias-de-estrellas', title: 'Lluvias de estrellas', text: 'Cuándo llega al máximo cada lluvia de estrellas y a qué hora mirar desde donde estás.' },
+  { to: '/es/auroras', title: 'Auroras', text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.' },
 ];
 
 export default function EsHomePage() {
@@ -19,7 +21,7 @@ export default function EsHomePage() {
       <PageHeader
         crumbs={[{ label: 'Inicio', to: '/es' }]}
         title="La Tierra y el espacio, en directo"
-        lede="Terremotos, la Luna, eclipses y huracanes con datos oficiales y actualizados, explicados en español."
+        lede="Terremotos, la Luna, eclipses, huracanes, lluvias de estrellas y auroras con datos oficiales y actualizados, explicados en español."
       />
       <ul className="grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
         {PAGES.map((p) => (

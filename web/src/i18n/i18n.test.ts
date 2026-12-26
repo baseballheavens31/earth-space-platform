@@ -105,6 +105,15 @@ describe('translated pages', () => {
     expect(missing).toEqual([]);
   });
 
+  it('each language home lists every page in that language', async () => {
+    const { HUB_MESSAGES } = await import('./messages/hub');
+    for (const l of ['pt', 'de', 'fr'] as const) {
+      const listed = HUB_MESSAGES[l].pages.map((p) => p.to).sort();
+      const all = Object.keys(COMMON_MESSAGES[l].chrome.nav).filter((p) => p !== LOCALES[l].prefix).sort();
+      expect(listed).toEqual(all);
+    }
+  });
+
   it('translates USGS place descriptions', async () => {
     const { QUAKE_MESSAGES, quakePlace } = await import('./messages/quakes');
     expect(quakePlace('12 km SSW of Ojai, CA', QUAKE_MESSAGES.de)).toBe('12 km SSW von Ojai, CA');
