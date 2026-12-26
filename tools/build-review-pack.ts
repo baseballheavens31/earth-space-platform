@@ -10,22 +10,63 @@ import { AURORA_MESSAGES } from '../web/src/i18n/messages/aurora';
 import { QUAKE_MESSAGES } from '../web/src/i18n/messages/quakes';
 import { HUB_MESSAGES } from '../web/src/i18n/messages/hub';
 import { WIDGET_MESSAGES } from '../web/src/i18n/messages/widgets';
+import { HURRICANE_MESSAGES } from '../web/src/i18n/messages/hurricanes';
 
-const LANGS = [['es', 'Spanish'], ['pt', 'Brazilian Portuguese'], ['de', 'German'], ['fr', 'French']] as const;
+const LANGS = [
+  ['es', 'Spanish'],
+  ['pt', 'Brazilian Portuguese'],
+  ['de', 'German'],
+  ['fr', 'French'],
+] as const;
 type Item = { what: string; en: string | null; get: (l: (typeof LANGS)[number][0]) => string | null };
 
 const items: Item[] = [
   { what: 'Eclipse: never look at the Sun', en: ECLIPSE_MESSAGES.en.safety1, get: (l) => ECLIPSE_MESSAGES[l].safety1 },
   { what: 'Eclipse: only during totality', en: ECLIPSE_MESSAGES.en.safetyTotal, get: (l) => ECLIPSE_MESSAGES[l].safetyTotal },
-  { what: 'Eclipse: no safe moment (annular)', en: ECLIPSE_MESSAGES.en.safetyNoSafeMoment, get: (l) => ECLIPSE_MESSAGES[l].safetyNoSafeMoment },
+  {
+    what: 'Eclipse: no safe moment (annular)',
+    en: ECLIPSE_MESSAGES.en.safetyNoSafeMoment,
+    get: (l) => ECLIPSE_MESSAGES[l].safetyNoSafeMoment,
+  },
   { what: 'Eclipse: filters for optics', en: ECLIPSE_MESSAGES.en.safetyOptics, get: (l) => ECLIPSE_MESSAGES[l].safetyOptics },
   { what: 'Lunar eclipse: safe to watch', en: ECLIPSE_MESSAGES.en.lunarSafety, get: (l) => ECLIPSE_MESSAGES[l].lunarSafety },
-  { what: 'Eclipse list pages: safety paragraph', en: null, get: (l) => (l === 'es' ? '(hand-written in web/src/pages/es/EsEclipsesPage.tsx)' : HUB_MESSAGES[l].safety.join(' ')) },
+  {
+    what: 'Eclipse list pages: safety paragraph',
+    en: null,
+    get: (l) => (l === 'es' ? '(hand-written in web/src/pages/es/EsEclipsesPage.tsx)' : HUB_MESSAGES[l].safety.join(' ')),
+  },
   { what: 'Widget: eclipse glasses line', en: WIDGET_MESSAGES.en.glasses, get: (l) => WIDGET_MESSAGES[l].glasses },
-  { what: 'Earthquakes: what to do (civil protection)', en: null, get: (l) => (l === 'es' ? '(hand-written in web/src/pages/es/EsTerremotosPage.tsx)' : QUAKE_MESSAGES[l].read[1]!) },
-  { what: 'Earthquakes: tsunami note', en: null, get: (l) => (l === 'es' ? 'zona oceánica: consulta los avisos de tsunami oficiales' : QUAKE_MESSAGES[l].tsunami) },
+  {
+    what: 'Earthquakes: what to do (civil protection)',
+    en: null,
+    get: (l) => (l === 'es' ? '(hand-written in web/src/pages/es/EsTerremotosPage.tsx)' : QUAKE_MESSAGES[l].read[1]!),
+  },
+  {
+    what: 'Earthquakes: tsunami note',
+    en: null,
+    get: (l) => (l === 'es' ? 'zona oceánica: consulta los avisos de tsunami oficiales' : QUAKE_MESSAGES[l].tsunami),
+  },
+  {
+    what: 'Hurricanes: follow the authorities (French only; Spanish is hand-written in EsHuracanesPage.tsx)',
+    en: null,
+    get: (l) =>
+      l === 'fr'
+        ? HURRICANE_MESSAGES.fr.safety
+        : l === 'es'
+          ? '(hand-written in web/src/pages/es/EsHuracanesPage.tsx)'
+          : '(no hurricane page in this language)',
+  },
+  {
+    what: 'Hurricanes: season and categories (French)',
+    en: null,
+    get: (l) => (l === 'fr' ? `${HURRICANE_MESSAGES.fr.noneOutOfSeason} ${HURRICANE_MESSAGES.fr.categories}` : '—'),
+  },
   { what: 'Aurora: regional visibility', en: null, get: (l) => AURORA_MESSAGES[l].kpExplain },
-  { what: 'Site: not an official warning system', en: COMMON_MESSAGES.en.chrome.disclaimer, get: (l) => COMMON_MESSAGES[l].chrome.disclaimer },
+  {
+    what: 'Site: not an official warning system',
+    en: COMMON_MESSAGES.en.chrome.disclaimer,
+    get: (l) => COMMON_MESSAGES[l].chrome.disclaimer,
+  },
   { what: 'Place picker: privacy', en: COMMON_MESSAGES.en.picker.privacy, get: (l) => COMMON_MESSAGES[l].picker.privacy },
 ];
 

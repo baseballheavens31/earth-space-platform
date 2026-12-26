@@ -719,3 +719,8 @@ Checks: 186 unit tests, 156 click-through steps, 735 pages with no broken links,
 
 /es/mes/2026-12, /pt/mes/…, /de/monat/…, /fr/mois/…: the monthly page on Earth and in the sky, for the same 14 months as English (last 12, this one and the next). Sky events now carry their facts (planet, shower, eclipse type, season), so each language words them itself; solstice lines name both hemispheres. Strongest earthquakes use translated place descriptions; links go to the page in the same language where one exists, and are marked "(in English)" otherwise. Each language home links to this month's page.
 Checks: 187 unit tests, 157 click-through steps, 791 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 72 (2026-12-26): hurricanes in French, for the Antilles
+
+/fr/ouragans: active tropical storms from the NHC (category, wind in km/h, pressure, movement, position, NHC advisory link), with the season and Saffir-Simpson categories explained. The safety line sends readers to the prefecture and to Météo-France Antilles-Guyane's vigilance page, which runs vigilance and cyclone alerts there. Linked both ways with /hurricanes and /es/huracanes. Safety texts added to docs/native-review.md (now 14 texts).
+Checks: 187 unit tests, 158 click-through steps, 792 pages with no broken links, 190 translated pages pass the HTML check, accessibility clean.

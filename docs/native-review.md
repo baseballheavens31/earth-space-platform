@@ -97,6 +97,24 @@ For each language, check that the wording is natural, correct for the audience (
 | German | im Meer: amtliche Tsunami-Warnungen beachten | ☐ |
 | French | zone océanique : consultez les alertes officielles au tsunami | ☐ |
 
+## Hurricanes: follow the authorities (French only; Spanish is hand-written in EsHuracanesPage.tsx)
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | (hand-written in web/src/pages/es/EsHuracanesPage.tsx) | ☐ |
+| Brazilian Portuguese | (no hurricane page in this language) | ☐ |
+| German | (no hurricane page in this language) | ☐ |
+| French | En cas de consigne de la préfecture, suivez-la. Cette page résume les avis du NHC et peut avoir du retard : aux Antilles et en Guyane, la vigilance et l’alerte cyclonique sont celles de Météo-France et de la préfecture. | ☐ |
+
+## Hurricanes: season and categories (French)
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | — | ☐ |
+| Brazilian Portuguese | — | ☐ |
+| German | — | ☐ |
+| French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique est commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
+
 ## Aurora: regional visibility
 
 | Language | Text | Reviewed |

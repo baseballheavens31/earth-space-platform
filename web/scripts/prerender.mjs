@@ -66,6 +66,7 @@ const PARENT = {
   '/es/luna': '/es',
   '/es/eclipses': '/es',
   '/es/huracanes': '/es',
+  '/fr/ouragans': '/fr',
   '/pt/eclipses': '/pt',
   '/de/finsternisse': '/de',
   '/fr/eclipses': '/fr',

@@ -2,11 +2,11 @@
  * Home page and eclipse list for languages that have no hand-written pages (Portuguese, German, French).
  * Notes are hand-checked against the site's own eclipse calculation (coverage = share of the Sun's disc covered).
  */
-import { monthOfDate, monthPath } from '../../lib/monthRoundup';
+import { MONTH_MESSAGES } from './month';
 
 type HubLocale = 'pt' | 'de' | 'fr';
 /** This month's page; the build runs at least monthly, so the link stays inside the prerendered months. */
-const thisMonth = (l: HubLocale) => monthPath(monthOfDate(new Date()), l);
+const thisMonth = (l: HubLocale) => `${MONTH_MESSAGES[l].base}/${new Date().toISOString().slice(0, 7)}`;
 
 const pt = {
   homeTitle: 'A Terra e o espaço, ao vivo',
@@ -170,6 +170,11 @@ const fr: HubMessages = {
       to: '/fr/lever-et-coucher-du-soleil',
       title: 'Lever et coucher du soleil',
       text: 'Les heures de lever et de coucher du soleil et la durée du jour pour chaque jour du mois chez vous.',
+    },
+    {
+      to: '/fr/ouragans',
+      title: 'Ouragans en cours',
+      text: 'Les ouragans et tempêtes tropicales suivis par le NHC, avec leur catégorie, leur vent et leur déplacement.',
     },
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
   ],

@@ -1388,6 +1388,14 @@ await step('month by month in four languages', async () => {
   expect((await page.$eval('html', (h) => h.lang)) === 'de', 'German month page has lang de');
 });
 
+await step('hurricanes in French, for the Antilles', async () => {
+  await go('/fr/ouragans');
+  await waitMain(/Ouragans et tempêtes tropicales en cours/);
+  await waitMain(/(Tempête tropicale|Ouragan de catégorie|Dépression tropicale|Aucune tempête en cours)/);
+  expect(await page.$('main a[href="https://meteofrance.mq/fr/vigilance-meteo-antilles"]'), 'links to Météo-France vigilance');
+  expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
+});
+
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {
   await go('/es/eclipses/2027-08-02');
   const nav = await page.$$eval('header nav[aria-label="Principal"] a', (as) => as.map((a) => a.textContent.trim()));
