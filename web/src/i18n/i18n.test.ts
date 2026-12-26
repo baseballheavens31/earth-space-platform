@@ -91,6 +91,11 @@ describe('translated pages', () => {
     expect(eclipseRoutes(from, 5, 'de').some((r) => r.path === '/de/finsternisse/2027-08-02' && r.title.startsWith('Totale Sonnenfinsternis am 2. August 2027'))).toBe(true);
   });
 
+  it('every translated fixed page has a menu label in its language', () => {
+    const missing = TWINS.flatMap((t) => (['es', 'pt', 'de', 'fr'] as const).filter((l) => t[l] && !COMMON_MESSAGES[l].chrome.nav[t[l]!]).map((l) => t[l]));
+    expect(missing).toEqual([]);
+  });
+
   it('every language has its address prefix and tags', () => {
     expect(LOCALES.pt.hreflang).toEqual(['pt-BR', 'pt']);
     expect(localeOfPath('/pt/eclipses/2027-02-06')).toBe('pt');

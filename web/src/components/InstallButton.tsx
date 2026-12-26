@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n/useLocale';
 import { useEffect, useState } from 'react';
 
 interface InstallEvent extends Event {
@@ -8,6 +9,7 @@ interface InstallEvent extends Event {
 /** "Install the app" — shown only when the browser says the site can be installed (Chrome, Edge, Android). */
 export function InstallButton() {
   const [evt, setEvt] = useState<InstallEvent | null>(null);
+  const { common } = useI18n();
   useEffect(() => {
     const on = (e: Event) => {
       e.preventDefault();
@@ -28,7 +30,7 @@ export function InstallButton() {
       }}
       className="rounded-full border border-border px-3 py-1 text-sm"
     >
-      Install as an app
+      {common.chrome.install}
     </button>
   );
 }

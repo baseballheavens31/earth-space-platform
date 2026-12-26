@@ -10,6 +10,7 @@ import { SearchBox } from './SearchBox';
 import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
 import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { LOCALES } from '../i18n/locales';
+import { TWINS } from '../i18n/twins';
 import { useDocumentLang, useI18n } from '../i18n/useLocale';
 
 const NAV = [{ to: '/place', label: 'Your place' }];
@@ -22,6 +23,11 @@ export function Layout() {
   const isHome = pathname === '/';
   const { locale, common } = useI18n();
   useDocumentLang(locale);
+  // Translated pages get a menu of the pages that exist in their language, plus a link to the full English site.
+  const translated = locale !== 'en';
+  const localNav = TWINS.flatMap((t) =>
+    t[locale] && common.chrome.nav[t[locale]!] ? [{ to: t[locale]!, label: common.chrome.nav[t[locale]!]! }] : [],
+  );
 
   // Route changes: reset scroll, move focus to the page (keyboard and screen-reader users), honour #anchors.
   useEffect(() => {
@@ -89,21 +95,39 @@ export function Layout() {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={navLinkClass}>
-                {n.label}
+          {translated ? (
+            <nav aria-label={common.chrome.primaryNav} className="ml-2 hidden items-center gap-1 lg:flex">
+              {localNav.map((n) => (
+                <NavLink key={n.to} to={n.to} end className={navLinkClass}>
+                  {n.label}
+                </NavLink>
+              ))}
+              <Link
+                to="/"
+                hrefLang="en"
+                lang="en"
+                className="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem] text-muted no-underline hover:text-text"
+              >
+                {common.chrome.fullSite}
+              </Link>
+            </nav>
+          ) : (
+            <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
+              {NAV.map((n) => (
+                <NavLink key={n.to} to={n.to} className={navLinkClass}>
+                  {n.label}
+                </NavLink>
+              ))}
+              <NavMenu label="Earth" links={EARTH_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
+              <NavMenu label="Space" links={SPACE_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
+              <NavLink to="/coverage" className={navLinkClass}>
+                Coverage
               </NavLink>
-            ))}
-            <NavMenu label="Earth" links={EARTH_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
-            <NavMenu label="Space" links={SPACE_LINKS} linkClass="nav-link whitespace-nowrap px-2.5 py-2 text-[0.95rem]" />
-            <NavLink to="/coverage" className={navLinkClass}>
-              Coverage
-            </NavLink>
-          </nav>
+            </nav>
+          )}
 
           <div className="ml-auto flex min-w-0 items-center justify-end gap-2 xl:flex-1">
-            <div className="hidden w-full max-w-xs xl:block">{!isHome && <SearchBox />}</div>
+            <div className="hidden w-full max-w-xs xl:block">{!isHome && !translated && <SearchBox />}</div>
             <LanguageSwitch className="hidden sm:flex" />
             <ThemeToggle />
             <button
@@ -114,7 +138,7 @@ export function Layout() {
               onClick={() => setMenuOpen((v) => !v)}
             >
               {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-              Menu
+              {common.chrome.menu}
             </button>
           </div>
         </div>
@@ -122,23 +146,25 @@ export function Layout() {
         {menuOpen && (
           <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
             <LanguageSwitch className="pt-2 sm:hidden" />
-            <ul className="flex flex-col py-2">
-              {NAV.map((n) => (
-                <li key={n.to}>
-                  <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
-                    {n.label}
-                  </NavLink>
+            {translated ? (
+              <ul className="flex flex-col py-2">
+                {localNav.map((n) => (
+                  <li key={n.to}>
+                    <NavLink to={n.to} end className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                      {n.label}
+                    </NavLink>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/" hrefLang="en" lang="en" className="block rounded-lg px-3 py-3">
+                    {common.chrome.fullSite}
+                  </Link>
                 </li>
-              ))}
-            </ul>
-            {[
-              ['Earth', EARTH_LINKS],
-              ['Space', SPACE_LINKS],
-            ].map(([group, links]) => (
-              <div key={group as string} className="border-t border-border py-2">
-                <p className="px-3 pt-1 text-sm font-medium text-muted">{group as string}</p>
-                <ul className="flex flex-col">
-                  {(links as typeof EARTH_LINKS).map((n) => (
+              </ul>
+            ) : (
+              <>
+                <ul className="flex flex-col py-2">
+                  {NAV.map((n) => (
                     <li key={n.to}>
                       <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
                         {n.label}
@@ -146,18 +172,35 @@ export function Layout() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
-            <ul className="flex flex-col border-t border-border py-2">
-              <li>
-                <NavLink to="/coverage" className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
-                  Coverage
-                </NavLink>
-              </li>
-            </ul>
+                {[
+                  ['Earth', EARTH_LINKS],
+                  ['Space', SPACE_LINKS],
+                ].map(([group, links]) => (
+                  <div key={group as string} className="border-t border-border py-2">
+                    <p className="px-3 pt-1 text-sm font-medium text-muted">{group as string}</p>
+                    <ul className="flex flex-col">
+                      {(links as typeof EARTH_LINKS).map((n) => (
+                        <li key={n.to}>
+                          <NavLink to={n.to} className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                            {n.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <ul className="flex flex-col border-t border-border py-2">
+                  <li>
+                    <NavLink to="/coverage" className={({ isActive }) => `block rounded-lg px-3 py-3 ${isActive ? 'bg-surface-2' : ''}`}>
+                      Coverage
+                    </NavLink>
+                  </li>
+                </ul>
+              </>
+            )}
           </nav>
         )}
-        {!isHome && (
+        {!isHome && !translated && (
           <div className="px-4 pb-3 xl:hidden">
             <SearchBox />
           </div>
@@ -176,37 +219,56 @@ export function Layout() {
             <p className="flex items-center gap-2 font-display text-lg text-text">
               <LogoMark className="h-6 w-6" /> Earth &amp; Space Intelligence
             </p>
-            <p className="mt-1">Working title. Not an official warning system. In an emergency, follow your local authorities.</p>
+            <p className="mt-1">{common.chrome.disclaimer}</p>
             <ThemeChoice />
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4">
-            {[
-              { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, ...EARTH_LINKS] },
-              {
-                title: 'Space',
-                links: [
-                  ...SPACE_LINKS,
-                  { to: '/learn/magnitude', label: 'Magnitude explained' },
-                  { to: '/coverage', label: 'What is covered' },
-                  { to: '/methodology', label: 'Sources and methodology' },
-                ],
-              },
-            ].map((col) => (
-              <div key={col.title}>
-                <p className="font-semibold text-text">{col.title}</p>
-                <ul className="mt-1 space-y-1">
-                  {col.links.map((l) => (
-                    <li key={l.to}>
-                      <Link to={l.to}>{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+          {translated ? (
+            <nav aria-label="Footer">
+              <p className="font-semibold text-text">{common.chrome.pagesHeading}</p>
+              <ul className="mt-1 space-y-1">
+                {localNav.map((n) => (
+                  <li key={n.to}>
+                    <Link to={n.to}>{n.label}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/" hrefLang="en" lang="en">
+                    {common.chrome.fullSite}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          ) : (
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4">
+              {[
+                { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, ...EARTH_LINKS] },
+                {
+                  title: 'Space',
+                  links: [
+                    ...SPACE_LINKS,
+                    { to: '/learn/magnitude', label: 'Magnitude explained' },
+                    { to: '/coverage', label: 'What is covered' },
+                    { to: '/methodology', label: 'Sources and methodology' },
+                  ],
+                },
+              ].map((col) => (
+                <div key={col.title}>
+                  <p className="font-semibold text-text">{col.title}</p>
+                  <ul className="mt-1 space-y-1">
+                    {col.links.map((l) => (
+                      <li key={l.to}>
+                        <Link to={l.to}>{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          )}
           <div>
-            <p className="font-semibold text-text">Data credit</p>
-            <p className="mt-1">
+            <p className="font-semibold text-text">{common.chrome.dataCredit}</p>
+            {common.chrome.dataCreditNote && <p className="mt-1">{common.chrome.dataCreditNote}</p>}
+            <p className="mt-1" lang={translated ? 'en' : undefined}>
               Earthquake data from the{' '}
               <a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">
                 U.S. Geological Survey
@@ -269,16 +331,21 @@ export function Layout() {
               </a>
               . Launches from Launch Library 2 by The Space Devs. Wildfires from NIFC. Photos of the whole Earth from NASA's EPIC camera on
               NOAA's DSCOVR; Sun images from NOAA's GOES SUVI. Map data from OpenStreetMap contributors via the basemap provider shown on
-              the map. Comets from the NASA/JPL Small-Body Database; tides from NOAA Tides and Currents; El Niño data from the NOAA
-              Climate Prediction Center; city locations from{' '}
+              the map. Comets from the NASA/JPL Small-Body Database; tides from NOAA Tides and Currents; El Niño data from the NOAA Climate
+              Prediction Center; city locations from{' '}
               <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
                 GeoNames
               </a>{' '}
-              (CC BY 4.0). <Link to="/cities">Sun and Moon by city</Link> · <Link to="/widgets">Widgets for your site</Link> ·{' '}
-              <Link to="/es" hrefLang="es" lang="es">
-                En español
-              </Link>
-              .
+              (CC BY 4.0).{' '}
+              {!translated && (
+                <>
+                  <Link to="/cities">Sun and Moon by city</Link> · <Link to="/widgets">Widgets for your site</Link> ·{' '}
+                  <Link to="/es" hrefLang="es" lang="es">
+                    En español
+                  </Link>
+                  .
+                </>
+              )}
             </p>
             <p className="mt-3">
               <InstallButton />
