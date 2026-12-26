@@ -709,3 +709,8 @@ Checks: 186 unit tests, 154 click-through steps, 727 pages with no broken links.
 
 /es/amanecer-y-atardecer, /pt/nascer-e-por-do-sol, /de/sonnenaufgang and /fr/lever-et-coucher-du-soleil: the monthly sunrise and sunset table (first and last light, solar noon, day length and its change) in each language with local 24-hour times and month names; the month buttons are translated too (MonthNav takes labels and a locale). Listed on each language home; menu label kept short ("Sol", "Sonne", "Soleil") so the Spanish menu, now eight pages, still fits at 1280 px.
 Checks: 186 unit tests, 155 click-through steps, 731 pages with no broken links, translated pages pass the HTML check, accessibility clean.
+
+## Round 70 (2026-12-26): Moon calendar in four more languages; More menu
+
+/es/calendario-lunar, /pt/calendario-lunar, /de/mondkalender and /fr/calendrier-lunaire: the monthly Moon calendar with the day's phase and exact quarter times, weekday names in each language and weeks starting on Monday (Spanish, German, French) or Sunday (Brazil). Translated menus now show five pages and put the rest under "More" (Más, Mais, Mehr, Plus), so they keep fitting as pages are added.
+Checks: 186 unit tests, 156 click-through steps, 735 pages with no broken links, translated pages pass the HTML check, accessibility clean.
