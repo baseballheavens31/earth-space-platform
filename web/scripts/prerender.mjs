@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '../dist');
 const ssrDir = resolve(here, '../dist-ssr');
-const { render, STATIC_ROUTES, SITE_NAME, titleForRoute } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
+const { render, STATIC_ROUTES, SITE_NAME, titleForRoute, alternates, LOCALES, localeOfPath } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
 const rawSite =
   process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
@@ -66,10 +66,11 @@ const PARENT = {
   '/es/luna': '/es',
   '/es/eclipses': '/es',
   '/es/huracanes': '/es',
+  '/pt/eclipses': '/pt',
 };
-const parentOf = (path) => PARENT[path] ?? (path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
+const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt)\/eclipses\//.test(path) ? path.slice(0, 12) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/es': 'Inicio', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
+const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 const jsonLd = (r) => {
   if (!site) return '';
@@ -86,9 +87,9 @@ const jsonLd = (r) => {
       : {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
-          inLanguage: r.lang ?? 'en',
+          inLanguage: LOCALES[localeOfPath(r.path)].htmlLang,
           itemListElement: [
-            ...(r.path.startsWith('/es') ? [] : [{ name: 'Home', path: '/' }]),
+            ...(localeOfPath(r.path) !== 'en' ? [] : [{ name: 'Home', path: '/' }]),
             // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
             ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
               .filter((p) => p && titleOf(p))
@@ -99,18 +100,23 @@ const jsonLd = (r) => {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
 
-// English and Spanish twins point at each other (hreflang), with English as the default.
-const ES_PAIRS = { '/es': '/', '/es/terremotos': '/earthquakes', '/es/luna': '/full-moons', '/es/eclipses': '/eclipses', '/es/huracanes': '/hurricanes' };
-const EN_TO_ES = Object.fromEntries(Object.entries(ES_PAIRS).map(([es, en]) => [en, es]));
-const hreflang = (path) => {
-  const en = ES_PAIRS[path] ?? (EN_TO_ES[path] ? path : null);
-  const es = EN_TO_ES[path] ?? (ES_PAIRS[path] ? path : null);
-  if (!site || !en || !es) return [];
+// Language versions of a page point at each other (hreflang), English as the default, from the one table of
+// translations (web/src/i18n/twins.ts). Pages with no translation get no hreflang.
+const hreflangLinks = (path) => {
+  const alt = alternates(path);
+  if (!site || Object.keys(alt).length < 2 || !alt.en) return [];
   const u = (p) => `${site}${p}`;
+  const links = [];
+  for (const [loc, p] of Object.entries(alt)) for (const h of LOCALES[loc].hreflang) links.push(`<link rel="alternate" hreflang="${h}" href="${u(p)}" />`);
+  links.push(`<link rel="alternate" hreflang="x-default" href="${u(alt.en)}" />`);
+  return links;
+};
+const ogLocales = (path) => {
+  const alt = alternates(path);
+  const own = localeOfPath(path);
   return [
-    `<link rel="alternate" hreflang="en" href="${u(en)}" />`,
-    `<link rel="alternate" hreflang="es" href="${u(es)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${u(en)}" />`,
+    `<meta property="og:locale" content="${LOCALES[own].ogLocale}" />`,
+    ...Object.keys(alt).filter((l) => l !== own).map((l) => `<meta property="og:locale:alternate" content="${LOCALES[l].ogLocale}" />`),
   ];
 };
 
@@ -127,8 +133,8 @@ for (const r of STATIC_ROUTES) {
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
     site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
-    ...hreflang(r.path),
-    r.lang ? `<meta property="og:locale" content="es_ES" />` : '',
+    ...hreflangLinks(r.path),
+    ...ogLocales(r.path),
     ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
     jsonLd(r),
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
@@ -136,7 +142,8 @@ for (const r of STATIC_ROUTES) {
   ]
     .filter(Boolean)
     .join('\n    ');
-  let html = (r.lang ? template.replace('<html lang="en">', `<html lang="${r.lang}">`) : template)
+  const htmlLang = LOCALES[localeOfPath(r.path)].htmlLang;
+  let html = (htmlLang !== 'en' ? template.replace('<html lang="en">', `<html lang="${htmlLang}">`) : template)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
     .replace('</head>', `    ${head}\n  </head>`)
@@ -152,10 +159,14 @@ writeFileSync(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site && i
 if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and no sitemap is written.');
 if (site && indexing) {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = STATIC_ROUTES.map((r) => `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+  // Each page lists its language versions too (the sitemap form of hreflang).
+  const urls = STATIC_ROUTES.map((r) => {
+    const alt = hreflangLinks(r.path).map((l) => '\n    ' + l.replace('<link rel="alternate"', '<xhtml:link rel="alternate"'));
+    return `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod>${alt.join('')}${alt.length ? '\n  ' : ''}</url>`;
+  }).join('\n');
   writeFileSync(
     resolve(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
   );
   console.log(`sitemap.xml written for ${site}`);
 } else if (!site) {

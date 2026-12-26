@@ -36,6 +36,8 @@ const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
 const EsEclipsesPage = lazyPage(() => import('./pages/es/EsEclipsesPage'));
 const EsHuracanesPage = lazyPage(() => import('./pages/es/EsHuracanesPage'));
+const PtHomePage = lazyPage(() => import('./pages/pt/PtHomePage'));
+const PtEclipsesPage = lazyPage(() => import('./pages/pt/PtEclipsesPage'));
 const MoonCalendarPage = lazyPage(() => import('./pages/MoonCalendarPage'));
 const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
@@ -280,6 +282,10 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['es/luna', EsLunaPage],
   ['es/eclipses', EsEclipsesPage],
   ['es/huracanes', EsHuracanesPage],
+  ['es/eclipses/:date', EclipseEventPage],
+  ['pt', PtHomePage],
+  ['pt/eclipses', PtEclipsesPage],
+  ['pt/eclipses/:date', EclipseEventPage],
   ['learn', LearnPage],
   ['spacecraft', SpacecraftPage],
   ['hurricane-history', HurricaneHistoryPage],

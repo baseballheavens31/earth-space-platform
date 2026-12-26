@@ -1,0 +1,27 @@
+# Translations (Spanish and Brazilian Portuguese)
+
+Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs linked from STATUS.md).
+
+## How it works
+- `web/src/i18n/locales.ts`: languages, address prefixes (/es, /pt), html lang, hreflang (pt-BR and pt), og:locale, Intl tags.
+- `web/src/i18n/twins.ts`: the one table of which pages are translations of each other. It drives hreflang, the sitemap's alternates, the header language switch and the "English version" link. A page is listed only when its translation is complete; listing it makes it public in that language. Translated addresses are permanent.
+- `web/src/i18n/messages/*.ts`: text per language. The Spanish and Portuguese objects must match the English keys and signatures, so a missing string fails `tsc`.
+- `web/src/i18n/format.ts`: dates, times (24-hour outside English) and numbers per language. `places.ts`: city names and country names (from Intl.DisplayNames).
+- `useI18n()` gives a page its language (from the address), shared text and formats. The layout sets `<html lang>` and shows the language switch (EN · ES · PT); it never redirects.
+
+## Checks
+- `src/i18n/i18n.test.ts`: every listed translation is a prerendered page; versions point at each other both ways; every eclipse page exists in all three languages; translated titles up to 65 characters and descriptions 70 to 165; no English left in translated strings; formats.
+- `tools/check-i18n-html.mjs` runs at the end of `npm run build`: on the built HTML, lang, self canonical, real Spanish or Portuguese text in the prerendered body, reciprocal full-URL hreflang with x-default to English, and matching sitemap alternates. The build fails on any problem.
+
+## Translated so far
+- Eclipse event pages (every eclipse in the next five years): /es/eclipses/<date>, /pt/eclipses/<date>, with Brazilian and Latin American cities and local formats.
+- /pt home and /pt/eclipses list (new); the five hand-written Spanish pages (unchanged, now driven by the same table).
+- Shared: place picker, skip link, language switch.
+
+## Needs native review before going public
+- Eclipse eye-safety text (`safety1`, `safetyTotal`, `safetyNoSafeMoment`, `safetyOptics`, `lunarSafety`) in both languages, and the safety section of /pt/eclipses.
+- Place-picker privacy sentence.
+- Portuguese sentences that put a place name after a preposition were rewritten as "Name: …" to avoid article errors ("no Rio", "em São Paulo"); a reviewer may prefer natural phrasing per city.
+
+## Not yet translated
+The header menu, footer, search and every other tool (phases 2 to 6 of the Spanish plan).

@@ -1,26 +1,11 @@
-import { useEffect } from 'react';
+import { TWINS } from '../i18n/twins';
 
-/** Spanish pages: their English twins (used for hreflang and the language switch). */
-export const ES_PAIRS: Record<string, string> = {
-  '/es': '/',
-  '/es/terremotos': '/earthquakes',
-  '/es/luna': '/full-moons',
-  '/es/eclipses': '/eclipses',
-  '/es/huracanes': '/hurricanes',
-};
+/** Spanish pages and their English twins, from the shared table of translations. */
+export const ES_PAIRS: Record<string, string> = Object.fromEntries(TWINS.filter((t) => t.es).map((t) => [t.es!, t.en]));
 export const EN_TO_ES: Record<string, string> = Object.fromEntries(Object.entries(ES_PAIRS).map(([es, en]) => [en, es]));
 
-/** Mark the document as Spanish while a Spanish page is shown. */
-export function useSpanish(): void {
-  useEffect(() => {
-    const el = document.documentElement;
-    el.lang = 'es';
-    // The rest of the site is English, whatever the page this visit started on.
-    return () => {
-      el.lang = 'en';
-    };
-  }, []);
-}
+/** Kept for the hand-written Spanish pages; <html lang> now follows the address in the layout. */
+export function useSpanish(): void {}
 
 const DIRS: Record<string, string> = { N: 'N', S: 'S', E: 'E', W: 'O' };
 /** "12 km SSW of Ojai, CA" → "a 12 km al SSO de Ojai, CA". Other place names are left as USGS gives them. */

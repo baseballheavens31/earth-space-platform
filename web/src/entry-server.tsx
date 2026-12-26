@@ -10,7 +10,16 @@ import { constellationRoutes } from './lib/constellationRoutes';
 
 export { SITE_NAME, titleForRoute } from './lib/routeMeta';
 /** Every page to prerender: the fixed pages plus one per eclipse in the next five years. */
-export const STATIC_ROUTES = [...BASE_ROUTES, ...eclipseRoutes(), ...cityRoutes(), ...constellationRoutes()];
+export const STATIC_ROUTES = [
+  ...BASE_ROUTES,
+  ...eclipseRoutes(),
+  ...eclipseRoutes(undefined, undefined, 'es'),
+  ...eclipseRoutes(undefined, undefined, 'pt'),
+  ...cityRoutes(),
+  ...constellationRoutes(),
+];
+export { alternates } from './i18n/twins';
+export { LOCALES, localeOfPath } from './i18n/locales';
 
 /** Loads the page's code first, so code-split pages render in full rather than as a loading block. */
 export async function render(url: string): Promise<string> {
