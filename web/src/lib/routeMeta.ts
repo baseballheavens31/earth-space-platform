@@ -424,6 +424,30 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'À quelle heure le soleil se lève et se couche chaque jour du mois chez vous, avec aube, crépuscule, midi solaire et durée du jour, prêt à imprimer.',
   },
   {
+    path: '/es/calendario-lunar',
+    lang: 'es',
+    title: 'Calendario lunar: fases de la Luna día a día',
+    description: 'El calendario lunar de cada mes con la fase de la Luna para cada día y la hora exacta de la luna nueva, llena y los cuartos en tu zona horaria.',
+  },
+  {
+    path: '/pt/calendario-lunar',
+    lang: 'pt',
+    title: 'Calendário lunar: fases da Lua dia a dia',
+    description: 'O calendário lunar de cada mês com a fase da Lua em cada dia e o horário exato da lua nova, da lua cheia e dos quartos no seu fuso horário.',
+  },
+  {
+    path: '/de/mondkalender',
+    lang: 'de',
+    title: 'Mondkalender: Mondphasen Tag für Tag',
+    description: 'Der Mondkalender für jeden Monat mit der Mondphase an jedem Tag und den genauen Zeiten von Neumond, Vollmond und den Vierteln in deiner Zeitzone.',
+  },
+  {
+    path: '/fr/calendrier-lunaire',
+    lang: 'fr',
+    title: 'Calendrier lunaire : phases de la Lune jour par jour',
+    description: 'Le calendrier lunaire de chaque mois avec la phase de la Lune chaque jour et l’heure exacte de la nouvelle lune, de la pleine lune et des quartiers.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",

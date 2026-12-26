@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 7, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 8, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
@@ -1492,6 +1492,24 @@ await step('sunrise and sunset in Spanish, Portuguese, German and French', async
   await page.click('header nav[aria-label="Idioma"] a[lang="fr"]');
   await page.waitForFunction(() => location.pathname === '/fr/lever-et-coucher-du-soleil');
   await waitMain(/Midi solaire/);
+});
+
+await step('Moon calendar in four languages, and the More menu', async () => {
+  await go('/es/calendario-lunar?month=2027-02');
+  await waitMain(/Cuarto creciente/);
+  await waitMain(/Luna llena/);
+  const first = await page.$eval('main thead th', (th) => th.textContent.trim().toLowerCase());
+  expect(first.startsWith('lun'), 'Spanish calendar starts on Monday: ' + first);
+  await page.click('header nav[aria-label="Principal"] details summary');
+  await page.click('header nav[aria-label="Principal"] details a[href="/es/auroras"]');
+  await page.waitForFunction(() => location.pathname === '/es/auroras');
+  await go('/pt/calendario-lunar?month=2027-02');
+  const ptFirst = await page.$eval('main thead th', (th) => th.textContent.trim().toLowerCase());
+  expect(ptFirst.startsWith('dom'), 'Brazilian calendar starts on Sunday: ' + ptFirst);
+  await go('/de/mondkalender');
+  await waitMain(/Vollmond/);
+  await go('/fr/calendrier-lunaire');
+  await waitMain(/Pleine lune/);
 });
 
 await step('methane: latest level and yearly table', async () => {

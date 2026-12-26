@@ -97,11 +97,34 @@ export function Layout() {
 
           {translated ? (
             <nav aria-label={common.chrome.primaryNav} className="ml-2 hidden items-center gap-0.5 xl:flex">
-              {localNav.map((n) => (
+              {localNav.slice(0, 5).map((n) => (
                 <NavLink key={n.to} to={n.to} end className={navLinkClass}>
                   {n.label}
                 </NavLink>
               ))}
+              {localNav.length > 5 && (
+                <details className="relative">
+                  <summary className="nav-link cursor-pointer list-none whitespace-nowrap px-2.5 py-2 text-[0.95rem] text-muted hover:text-text">
+                    {common.chrome.more} <span aria-hidden="true">▾</span>
+                  </summary>
+                  <ul className="absolute left-0 top-full z-30 mt-1 min-w-[14rem] rounded-lg border border-border bg-surface p-1 shadow-lg">
+                    {localNav.slice(5).map((n) => (
+                      <li key={n.to}>
+                        <NavLink
+                          to={n.to}
+                          end
+                          onClick={(e) => (e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open')}
+                          className={({ isActive }) =>
+                            `block rounded-md px-3 py-2 no-underline ${isActive ? 'bg-surface-2 text-text' : 'text-text hover:bg-surface-2'}`
+                          }
+                        >
+                          {n.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </nav>
           ) : (
             <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
