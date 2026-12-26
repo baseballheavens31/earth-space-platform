@@ -7,6 +7,8 @@ export interface RouteMeta {
   lang?: 'es' | 'pt' | 'de' | 'fr';
   /** Canonical address when this page repeats another (e.g. /month shows the current month). */
   canonical?: string;
+  /** A real place the page is about (city pages), for structured data. */
+  place?: { name: string; lat: number; lon: number };
 }
 
 export const SITE_NAME = 'Earth & Space Intelligence';

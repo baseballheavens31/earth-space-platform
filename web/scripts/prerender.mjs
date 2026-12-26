@@ -93,52 +93,86 @@ const PARENT = {
   '/de/mondkalender': '/de',
   '/fr/calendrier-lunaire': '/fr',
 };
-const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
+const parentOf = (path) => PARENT[path] ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? '/cities' : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
 const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
+// Structured data (schema.org JSON-LD), one @graph per page, following Google's guidance:
+// - every page: a WebPage (AboutPage, CollectionPage where that is what it is) tied to the WebSite by @id,
+//   with its language, share image and breadcrumb trail (matching the on-page breadcrumbs);
+// - home page: the WebSite and the Organization that publishes it, with its logo;
+// - city pages: the Place they are about, with coordinates; eclipse pages: what they are about.
+// Deliberately absent: Event (Google's event results are for bookable events at a venue), FAQPage and HowTo
+// (Google shows these only for a few site types now), SearchAction (the sitelinks search box is retired), and
+// any rating, review or Dataset markup, which would claim things the pages do not offer.
+// tools/check-schema.mjs checks every page's markup at the end of the build.
+const COLLECTIONS = new Set(['/eclipses', '/es/eclipses', '/pt/eclipses', '/de/finsternisse', '/fr/eclipses', '/cities', '/constellations', '/coverage', '/widgets', '/past-eclipses']);
+const HOMES = new Set(['/', '/es', '/pt', '/de', '/fr']);
 const jsonLd = (r) => {
   if (!site) return '';
-  const data =
-    r.path === '/'
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: SITE_NAME,
-          url: `${site}/`,
-          description: r.description,
-          inLanguage: 'en',
-        }
-      : {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          inLanguage: LOCALES[localeOfPath(r.path)].htmlLang,
-          itemListElement: [
-            ...(localeOfPath(r.path) !== 'en' ? [] : [{ name: 'Home', path: '/' }]),
-            // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
-            ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
-              .filter((p) => p && titleOf(p))
-              .map((p) => ({ name: titleOf(p), path: p })),
-            { name: r.title.split(':')[0], path: r.path },
-          ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
-        };
-  const scripts = [data];
-  // Eclipse pages also say what they are about. Not Event markup: Google's event results are for bookable
-  // events at a venue, and marking a natural event that way breaks its structured-data rules.
-  if (/^\/((es|pt|fr)\/eclipses|de\/finsternisse|eclipses)\/\d{4}-\d{2}-\d{2}$/.test(r.path)) {
-    scripts.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: r.title,
-      description: r.description,
-      url: `${site}${r.path}`,
-      inLanguage: LOCALES[localeOfPath(r.path)].htmlLang,
-      dateModified: new Date().toISOString().slice(0, 10),
-      about: { '@type': 'Thing', name: r.title.split(/\s?:/)[0] },
-      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${site}/` },
-    });
+  const loc = localeOfPath(r.path);
+  const lang = LOCALES[loc].htmlLang;
+  const url = `${site}${r.canonical ?? r.path}`;
+  const orgId = `${site}/#organization`;
+  const siteId = `${site}/#website`;
+  const graph = [];
+  if (r.path === '/') {
+    graph.push(
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: SITE_NAME,
+        url: `${site}/`,
+        logo: { '@type': 'ImageObject', url: `${site}/icon-512.png`, width: 512, height: 512 },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': siteId,
+        name: SITE_NAME,
+        url: `${site}/`,
+        description: r.description,
+        inLanguage: ['en', 'es', 'pt-BR', 'de', 'fr'],
+        publisher: { '@id': orgId },
+      },
+    );
   }
-  return scripts.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n    ');
+  const crumbs = HOMES.has(r.path)
+    ? null
+    : {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          ...(loc !== 'en' ? [] : [{ name: 'Home', path: '/' }]),
+          // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
+          ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
+            .filter((p) => p && titleOf(p))
+            .map((p) => ({ name: titleOf(p), path: p })),
+          { name: r.title.split(/\s?:/)[0], path: r.canonical ?? r.path },
+        ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
+      };
+  const image = existsSync(resolve(dist, 'share', `${slugFor(r.path)}.png`))
+    ? { '@type': 'ImageObject', url: `${site}/share/${slugFor(r.path)}.png`, width: 1200, height: 630 }
+    : undefined;
+  const isEclipse = /^\/((es|pt|fr)\/eclipses|de\/finsternisse|eclipses)\/\d{4}-\d{2}-\d{2}$/.test(r.path);
+  graph.push({
+    '@type': r.path === '/about' ? 'AboutPage' : COLLECTIONS.has(r.path) ? 'CollectionPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: r.title,
+    description: r.description,
+    inLanguage: lang,
+    isPartOf: r.path === '/' ? { '@id': siteId } : { '@type': 'WebSite', '@id': siteId, name: SITE_NAME, url: `${site}/` },
+    ...(r.path === '/' ? { publisher: { '@id': orgId } } : {}),
+    ...(crumbs ? { breadcrumb: { '@id': crumbs['@id'] } } : {}),
+    ...(image ? { primaryImageOfPage: image } : {}),
+    ...(r.place
+      ? { about: { '@type': 'Place', name: r.place.name, geo: { '@type': 'GeoCoordinates', latitude: r.place.lat, longitude: r.place.lon } } }
+      : isEclipse
+        ? { about: { '@type': 'Thing', name: r.title.split(/\s?:/)[0] } }
+        : {}),
+  });
+  if (crumbs) graph.push(crumbs);
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 };
 
 // Language versions of a page point at each other (hreflang), English as the default, from the one table of
