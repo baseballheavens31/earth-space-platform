@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 4, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 6, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'lang not restored to en');
@@ -1468,6 +1468,14 @@ await step('earthquake pages in Portuguese, German and French', async () => {
   await page.click('header nav[aria-label="Idioma"] a[lang="fr"]');
   await page.waitForFunction(() => location.pathname === '/fr/seismes');
   await waitMain(/Séismes de magnitude 4,5 ou plus/);
+});
+
+await step('language homes list every translated page', async () => {
+  await go('/de');
+  for (const href of ['/de/erdbeben', '/de/mondphasen', '/de/finsternisse', '/de/sternschnuppen', '/de/polarlicht'])
+    expect(await page.$(`main a[href="${href}"]`), `German home links ${href}`);
+  await go('/es');
+  expect(await page.$('main a[href="/es/auroras"]'), 'Spanish home links auroras');
 });
 
 await step('methane: latest level and yearly table', async () => {

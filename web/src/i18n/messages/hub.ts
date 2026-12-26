@@ -6,9 +6,14 @@ type HubLocale = 'pt' | 'de' | 'fr';
 
 const pt = {
   homeTitle: 'A Terra e o espaço, ao vivo',
-  homeLede: 'Eclipses e o céu com cálculos próprios e dados oficiais, explicados em português.',
-  eclipsesLink: 'Próximos eclipses',
-  eclipsesBlurb: 'Todos os eclipses do Sol e da Lua dos próximos cinco anos, com horários para cidades do Brasil e para a sua localização.',
+  homeLede: 'Terremotos, a Lua, eclipses, chuvas de meteoros e auroras com dados oficiais e cálculos próprios, explicados em português.',
+  pages: [
+    { to: '/pt/terremotos', title: 'Terremotos hoje', text: 'Os terremotos de magnitude 4,5 ou mais no mundo nas últimas 24 horas e nos últimos 7 dias, ao vivo.' },
+    { to: '/pt/fases-da-lua', title: 'Fase da Lua e luas cheias', text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.' },
+    { to: '/pt/eclipses', title: 'Próximos eclipses', text: 'Todos os eclipses do Sol e da Lua dos próximos cinco anos, com horários para cidades do Brasil e para a sua localização.' },
+    { to: '/pt/chuvas-de-meteoros', title: 'Chuvas de meteoros', text: 'Quando cada chuva de meteoros atinge o máximo e a que horas olhar de onde você está.' },
+    { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
+  ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede: 'Todos os eclipses dos próximos cinco anos, com a data e o horário do máximo e uma página para cada um com o mapa e os horários para a sua cidade.',
   peakAt: (date: string, time: string) => `${date}, máximo às ${time}`,
@@ -29,9 +34,14 @@ export type HubMessages = typeof pt;
 
 const de: HubMessages = {
   homeTitle: 'Erde und Weltraum, live',
-  homeLede: 'Finsternisse und der Himmel, selbst berechnet und mit amtlichen Daten, auf Deutsch erklärt.',
-  eclipsesLink: 'Kommende Finsternisse',
-  eclipsesBlurb: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für deinen Ort.',
+  homeLede: 'Erdbeben, Mond, Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen, auf Deutsch erklärt.',
+  pages: [
+    { to: '/de/erdbeben', title: 'Erdbeben heute', text: 'Alle Erdbeben der Stärke 4,5 oder mehr weltweit in den letzten 24 Stunden und 7 Tagen, laufend aktualisiert.' },
+    { to: '/de/mondphasen', title: 'Mondphase und Vollmonde', text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.' },
+    { to: '/de/finsternisse', title: 'Kommende Finsternisse', text: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für deinen Ort.' },
+    { to: '/de/sternschnuppen', title: 'Sternschnuppen', text: 'Wann die großen Meteorströme ihr Maximum erreichen und wann du am besten schaust.' },
+    { to: '/de/polarlicht', title: 'Polarlicht', text: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist und wie unruhig das Erdmagnetfeld ist.' },
+  ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede: 'Alle Finsternisse der nächsten fünf Jahre mit Datum und Zeitpunkt des Maximums, und zu jeder eine Seite mit Karte und Uhrzeiten für deine Stadt.',
   peakAt: (date, time) => `${date}, Maximum um ${time}`,
@@ -49,9 +59,14 @@ const de: HubMessages = {
 
 const fr: HubMessages = {
   homeTitle: 'La Terre et l’espace, en direct',
-  homeLede: 'Les éclipses et le ciel, avec nos propres calculs et des données officielles, expliqués en français.',
-  eclipsesLink: 'Prochaines éclipses',
-  eclipsesBlurb: 'Toutes les éclipses de Soleil et de Lune des cinq prochaines années, avec les horaires pour les villes francophones et pour votre lieu.',
+  homeLede: 'Séismes, Lune, éclipses, étoiles filantes et aurores, avec des données officielles et nos propres calculs, expliqués en français.',
+  pages: [
+    { to: '/fr/seismes', title: 'Séismes aujourd’hui', text: 'Tous les séismes de magnitude 4,5 ou plus dans le monde ces dernières 24 heures et ces 7 derniers jours, en direct.' },
+    { to: '/fr/phases-de-la-lune', title: 'Phase de la Lune et pleines lunes', text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.' },
+    { to: '/fr/eclipses', title: 'Prochaines éclipses', text: 'Toutes les éclipses de Soleil et de Lune des cinq prochaines années, avec les horaires pour les villes francophones et pour votre lieu.' },
+    { to: '/fr/etoiles-filantes', title: 'Étoiles filantes', text: 'Quand chaque pluie d’étoiles filantes atteint son maximum et quand regarder depuis chez vous.' },
+    { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
+  ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede: 'Toutes les éclipses des cinq prochaines années, avec la date et l’heure du maximum, et pour chacune une page avec la carte et les horaires pour votre ville.',
   peakAt: (date, time) => `${date}, maximum à ${time}`,
