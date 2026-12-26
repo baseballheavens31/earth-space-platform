@@ -1298,6 +1298,31 @@ await step('widgets: sun, eclipse and meteors embeds', async () => {
   await waitBody(/Quadrantids|Lyrids|Perseids|Geminids/);
 });
 
+await step('translated eclipse pages: Spanish and Portuguese text, local formats, language switch', async () => {
+  await go('/pt/eclipses/2027-02-06?place=rio-de-janeiro');
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'pt-BR', 'html lang pt-BR');
+  await waitMain(/Eclipse solar anular de 6 de fevereiro de 2027/);
+  await waitMain(/Faixa do anel de fogo/);
+  await waitMain(/Local escolhido: Rio de Janeiro/);
+  await waitMain(/Parcial, com 8\d\s?% do Sol coberto/);
+  await waitMain(/Horários locais em 47 cidades/);
+  await waitMain(/Óculos de sol comuns não protegem/);
+  await page.click('header nav[aria-label="Idioma"] a[lang="es"]');
+  await page.waitForFunction(() => location.pathname === '/es/eclipses/2027-02-06');
+  await waitMain(/Eclipse solar anular del 6 de febrero de 2027/);
+  await waitMain(/Desde Río de Janeiro/);
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'es', 'html lang es');
+  await page.click('header nav[aria-label="Idioma"] a[lang="en"]');
+  await page.waitForFunction(() => location.pathname === '/eclipses/2027-02-06');
+  await waitMain(/Annular solar eclipse of 6 February 2027/);
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'en', 'html lang back to en');
+  await go('/pt/eclipses');
+  await waitMain(/Cai no sábado de Carnaval/);
+  await go('/es/eclipses');
+  await waitMain(/anillo de fuego cruza el sur de Chile/);
+  expect(await page.$('main a[href="/es/eclipses/2027-02-06"]'), 'Spanish list links to the Spanish eclipse page');
+});
+
 await step('methane: latest level and yearly table', async () => {
   await go('/methane');
   await waitMain(/parts per billion in August 2026/);

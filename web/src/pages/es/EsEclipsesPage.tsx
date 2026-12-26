@@ -11,6 +11,8 @@ const SOLAR = { partial: 'parcial de Sol', annular: 'anular de Sol', total: 'tot
 const LUNAR = { penumbral: 'penumbral de Luna', partial: 'parcial de Luna', total: 'total de Luna' } as const;
 /** Hand-checked notes for eclipses Spanish speakers will look for. */
 const NOTES: Record<string, string> = {
+  '2027-02-06':
+    'La franja del anillo de fuego cruza el sur de Chile y de Argentina y la costa de Uruguay. En el resto de Sudamérica se verá parcial: alrededor del 82 % del Sol cubierto en Buenos Aires, el 86 % en Montevideo y el 62 % en Santiago.',
   '2027-08-02':
     'La franja de totalidad cruza el sur de España (Cádiz y Málaga), el norte de Marruecos, Argelia, Túnez, Libia y Egipto, con más de seis minutos de totalidad cerca de Luxor. En el resto de España y gran parte de Europa y África se verá parcial.',
 };
@@ -50,8 +52,8 @@ export default function EsEclipsesPage() {
               </p>
               {NOTES[slug] && <p className="mt-2 max-w-prose">{NOTES[slug]}</p>}
               <p className="mt-1 text-sm">
-                <Link to={`/eclipses/${slug}`} hrefLang="en" className="underline underline-offset-4">
-                  Mapa, dónde se ve y horas locales (en inglés)
+                <Link to={`/es/eclipses/${slug}`} className="underline underline-offset-4">
+                  Mapa, dónde se ve y horas locales
                 </Link>
               </p>
             </li>

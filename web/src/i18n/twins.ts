@@ -1,0 +1,45 @@
+/**
+ * Which pages are translations of each other. This one table drives hreflang, canonical twins, the sitemap's
+ * alternates and the language switch, so they cannot disagree. A page is listed only once its translation is
+ * complete and reviewed: listing it is what makes it public in that language.
+ *
+ * Translated addresses are permanent once live (renaming one needs a permanent redirect).
+ */
+import { LOCALE_LIST, localeOfPath, type Locale } from './locales';
+
+type Twin = Partial<Record<Locale, string>> & { en: string };
+
+/** Fixed pages. */
+export const TWINS: Twin[] = [
+  { en: '/', es: '/es', pt: '/pt' },
+  { en: '/earthquakes', es: '/es/terremotos' },
+  { en: '/full-moons', es: '/es/luna' },
+  { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses' },
+  { en: '/hurricanes', es: '/es/huracanes' },
+];
+
+/** Families of generated pages: the same slug after a translated base. */
+export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
+  { base: { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses' }, slug: /^\d{4}-\d{2}-\d{2}$/ },
+];
+
+/** Every language version of a page, itself included; just the page itself when it has no translation. */
+export function alternates(path: string): Partial<Record<Locale, string>> {
+  const fixed = TWINS.find((t) => LOCALE_LIST.some((l) => t[l] === path));
+  if (fixed) return { ...fixed };
+  for (const { base, slug } of PATTERN_TWINS) {
+    for (const l of LOCALE_LIST) {
+      const b = base[l];
+      if (!b || !path.startsWith(`${b}/`)) continue;
+      const rest = path.slice(b.length + 1);
+      if (!slug.test(rest)) continue;
+      const out: Partial<Record<Locale, string>> = {};
+      for (const k of LOCALE_LIST) if (base[k]) out[k] = `${base[k]}/${rest}`;
+      return out;
+    }
+  }
+  return { [localeOfPath(path)]: path };
+}
+
+/** The page in another language, or null when it has not been translated. */
+export const twinFor = (path: string, locale: Locale): string | null => alternates(path)[locale] ?? null;

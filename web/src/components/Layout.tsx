@@ -8,6 +8,9 @@ import { ThemeChoice, ThemeToggle } from './ThemeControls';
 import { EARTH_LINKS, NavMenu, SPACE_LINKS } from './NavMenu';
 import { SearchBox } from './SearchBox';
 import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
+import { LanguageSwitch } from '../i18n/LanguageSwitch';
+import { LOCALES } from '../i18n/locales';
+import { useDocumentLang, useI18n } from '../i18n/useLocale';
 
 const NAV = [{ to: '/place', label: 'Your place' }];
 
@@ -17,6 +20,8 @@ export function Layout() {
   const firstRender = useRef(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const isHome = pathname === '/';
+  const { locale, common } = useI18n();
+  useDocumentLang(locale);
 
   // Route changes: reset scroll, move focus to the page (keyboard and screen-reader users), honour #anchors.
   useEffect(() => {
@@ -65,7 +70,7 @@ export function Layout() {
         href="#main"
         className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
-        Skip to main content
+        {common.skip}
       </a>
 
       {IS_NON_PRODUCTION_SOURCE && (
@@ -76,7 +81,7 @@ export function Layout() {
 
       <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-          <Link to="/" className="flex shrink-0 items-center gap-2 text-text no-underline hover:text-text">
+          <Link to={LOCALES[locale].prefix || '/'} className="flex shrink-0 items-center gap-2 text-text no-underline hover:text-text">
             <LogoMark className="h-8 w-8" />
             <span className="font-display text-lg leading-tight" style={{ fontVariationSettings: "'opsz' 36", fontWeight: 600 }}>
               Earth &amp; Space
@@ -99,6 +104,7 @@ export function Layout() {
 
           <div className="ml-auto flex min-w-0 items-center justify-end gap-2 xl:flex-1">
             <div className="hidden w-full max-w-xs xl:block">{!isHome && <SearchBox />}</div>
+            <LanguageSwitch className="hidden sm:flex" />
             <ThemeToggle />
             <button
               type="button"
@@ -115,6 +121,7 @@ export function Layout() {
 
         {menuOpen && (
           <nav id="mobile-menu" aria-label="Primary" className="border-t border-border px-4 pb-3 lg:hidden">
+            <LanguageSwitch className="pt-2 sm:hidden" />
             <ul className="flex flex-col py-2">
               {NAV.map((n) => (
                 <li key={n.to}>

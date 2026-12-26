@@ -4,7 +4,7 @@ export interface RouteMeta {
   title: string;
   description: string;
   /** Page language when not English (sets <html lang> and hreflang). */
-  lang?: 'es';
+  lang?: 'es' | 'pt';
 }
 
 export const SITE_NAME = 'Earth & Space Intelligence';
@@ -276,6 +276,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
     lang: 'es',
     title: 'Huracanes y tormentas tropicales activos hoy',
     description: 'Los huracanes y tormentas tropicales que sigue el Centro Nacional de Huracanes en el Atlántico y el Pacífico: categoría, viento y movimiento.',
+  },
+  {
+    path: '/pt',
+    lang: 'pt',
+    title: 'A Terra e o espaço, ao vivo',
+    description: 'Próximos eclipses do Sol e da Lua com horários para cidades do Brasil e para a sua localização, com cálculos próprios explicados em português.',
+  },
+  {
+    path: '/pt/eclipses',
+    lang: 'pt',
+    title: 'Próximos eclipses do Sol e da Lua: datas e horários',
+    description: 'Todos os eclipses solares e lunares dos próximos cinco anos, com data e horário, onde serão visíveis no Brasil e como observar com segurança.',
   },
   {
     path: '/moon-calendar',

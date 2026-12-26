@@ -18,77 +18,62 @@ import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { eclipseTitle } from '../lib/eclipseRoutes';
+import { ECLIPSE_MESSAGES, type EclipseMessages } from '../i18n/messages/eclipse';
+import type { Formats } from '../i18n/format';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { cityName, countryName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
 
 const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
 
-const fmtUtcDate = (d: Date) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
-const fmtUtcTime = (d: Date) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d) + ' UTC';
-const fmtTime = (d: Date, tz: string | null | undefined) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d);
-const fmtDay = (d: Date, tz: string | null | undefined) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, month: 'short', day: 'numeric' }).format(d);
-const pct = (f: number) => `${Math.round(f * 100)}%`;
-const dur = (a: Date, b: Date) => {
+type Ctx = { m: EclipseMessages; f: Formats; locale: Locale };
+
+const dur = (m: EclipseMessages, a: Date, b: Date) => {
   const s = Math.round((b.getTime() - a.getTime()) / 1000);
-  return s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min` : `${Math.floor(s / 60)} min ${s % 60} s`;
+  return m.duration(Math.floor(s / 3600), s >= 3600 ? Math.round((s % 3600) / 60) : Math.floor(s / 60), s % 60);
 };
-const coord = (lat: number, lon: number) =>
-  `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`;
 
-const SOLAR_LEDE = {
-  total: 'The Moon covers the Sun completely along a narrow path. Inside it the sky darkens and the corona appears; outside it the eclipse is partial.',
-  annular: 'The Moon is too far from Earth to cover the Sun, so along a narrow path a bright ring is left. Outside the path the eclipse is partial.',
-  hybrid: 'Total along part of the path and annular along the rest, because the curve of the Earth brings some places closer to the Moon.',
-  partial: 'The Moon covers only part of the Sun everywhere: the centre of its shadow misses the Earth.',
-} as const;
-const LUNAR_LEDE = {
-  total: 'The whole Moon passes into Earth’s shadow and turns a coppery red. Anyone with the Moon above the horizon can see it, with no eye protection.',
-  partial: 'Part of the Moon passes into Earth’s dark shadow and looks bitten. Anyone with the Moon above the horizon can see it.',
-  penumbral: 'The Moon passes only through Earth’s faint outer shadow. The dimming is subtle and easy to miss.',
-} as const;
-
-function solarSummary(v: LocalSolarEclipse): string {
-  if (v.central) return `${v.kind === 'total' ? 'Total' : 'Annular'} for ${dur(v.central.start, v.central.end)}`;
-  return `Partial, ${pct(v.obscuration)} of the Sun covered`;
+function solarSummary({ m, f }: Ctx, v: LocalSolarEclipse): string {
+  if (v.central) return m.centralFor(v.kind === 'total', dur(m, v.central.start, v.central.end));
+  return m.partialCovered(f.pct(v.obscuration));
 }
 
-function SolarRow({ name, country, tz, v }: { name: string; country: string; tz: string; v: LocalSolarEclipse }) {
+function SolarRow({ ctx, name, country, tz, v }: { ctx: Ctx; name: string; country: string; tz: string; v: LocalSolarEclipse }) {
+  const { m, f } = ctx;
   return (
     <tr className="border-t border-border">
       <th scope="row" className="py-2 pr-4 text-left font-medium">
         {name}
         <span className="block text-sm font-normal text-muted">{country}</span>
       </th>
-      <td className="py-2 pr-4 tabular-nums">{v.start.sunAltitude > 0 ? fmtTime(v.start.time, tz) : 'Sun rises eclipsed'}</td>
-      <td className="py-2 pr-4 tabular-nums">{v.peak.sunAltitude > 0 ? fmtTime(v.peak.time, tz) : 'Sun down'}</td>
-      <td className="py-2 pr-4 tabular-nums">{v.end.sunAltitude > 0 ? fmtTime(v.end.time, tz) : 'Sun sets eclipsed'}</td>
-      <td className="py-2 pr-4 tabular-nums">{pct(v.obscuration)}</td>
-      <td className="py-2">{v.central ? `${v.kind === 'total' ? 'Total' : 'Ring'} ${dur(v.central.start, v.central.end)}` : '—'}</td>
+      <td className="py-2 pr-4 tabular-nums">{v.start.sunAltitude > 0 ? f.time(v.start.time, tz) : m.risesEclipsed}</td>
+      <td className="py-2 pr-4 tabular-nums">{v.peak.sunAltitude > 0 ? f.time(v.peak.time, tz) : m.sunDown}</td>
+      <td className="py-2 pr-4 tabular-nums">{v.end.sunAltitude > 0 ? f.time(v.end.time, tz) : m.setsEclipsed}</td>
+      <td className="py-2 pr-4 tabular-nums">{f.pct(v.obscuration)}</td>
+      <td className="py-2">{v.central ? m.ringFor(v.kind === 'total', dur(m, v.central.start, v.central.end)) : '—'}</td>
     </tr>
   );
 }
 
-function LunarTimes({ e, tz }: { e: LunarEclipse; tz: string | null | undefined }) {
+function LunarTimes({ ctx, e, tz }: { ctx: Ctx; e: LunarEclipse; tz: string | null | undefined }) {
+  const { m, f } = ctx;
+  const st = m.lunarStages;
   const rows: [string, Date][] = [
-    ['Penumbral eclipse begins', e.penumbral.start],
-    ...(e.partial ? ([['Partial eclipse begins', e.partial.start]] as [string, Date][]) : []),
-    ...(e.total ? ([['Totality begins', e.total.start]] as [string, Date][]) : []),
-    ['Greatest eclipse', e.peak],
-    ...(e.total ? ([['Totality ends', e.total.end]] as [string, Date][]) : []),
-    ...(e.partial ? ([['Partial eclipse ends', e.partial.end]] as [string, Date][]) : []),
-    ['Penumbral eclipse ends', e.penumbral.end],
+    [st.penStart, e.penumbral.start],
+    ...(e.partial ? ([[st.partStart, e.partial.start]] as [string, Date][]) : []),
+    ...(e.total ? ([[st.totStart, e.total.start]] as [string, Date][]) : []),
+    [st.greatest, e.peak],
+    ...(e.total ? ([[st.totEnd, e.total.end]] as [string, Date][]) : []),
+    ...(e.partial ? ([[st.partEnd, e.partial.end]] as [string, Date][]) : []),
+    [st.penEnd, e.penumbral.end],
   ];
   return (
     <ol className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2">
       {rows.map(([label, t]) => (
         <li key={label} className="flex justify-between gap-4 border-t border-border pt-2">
           <span>{label}</span>
-          <span className="tabular-nums">
-            {tz === 'UTC' ? fmtUtcTime(t) : `${fmtDay(t, tz)}, ${fmtTime(t, tz)}`}
-          </span>
+          <span className="tabular-nums">{tz === 'UTC' ? f.utcTime(t) : `${f.day(t, tz)}, ${f.time(t, tz)}`}</span>
         </li>
       ))}
     </ol>
@@ -97,12 +82,18 @@ function LunarTimes({ e, tz }: { e: LunarEclipse; tz: string | null | undefined 
 
 export default function EclipseEventPage() {
   const { date = '' } = useParams();
+  const { locale, f } = useI18n();
+  const m = ECLIPSE_MESSAGES[locale];
+  const ctx: Ctx = { m, f, locale };
+  const prefix = LOCALES[locale].prefix;
+  const eclipsesHome = `${prefix}/eclipses`;
   const found = useMemo(() => eclipseOnDate(date), [date]);
-  const title = found ? eclipseTitle(found.body, found.eclipse.kind, found.eclipse.peak) : null;
-  usePageTitle(title ? `${title}: when and where` : 'Page not found');
+  const title = found ? eclipseTitle(found.body, found.eclipse.kind, found.eclipse.peak, locale) : null;
+  usePageTitle(title ? `${title}${m.titleSuffix}` : 'Page not found');
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -128,84 +119,78 @@ export default function EclipseEventPage() {
     if (!found) return null;
     const p = found.eclipse.peak.getTime();
     const all = [
-      ...upcomingSolarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('solar', e.kind, e.peak) })),
-      ...upcomingLunarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('lunar', e.kind, e.peak) })),
+      ...upcomingSolarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('solar', e.kind, e.peak, locale) })),
+      ...upcomingLunarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('lunar', e.kind, e.peak, locale) })),
     ].sort((a, b) => a.peak.getTime() - b.peak.getTime());
     return {
       // Only eclipses still to come have pages (the site is rebuilt daily), so a past one gets no link.
       prev: [...all].reverse().find((e) => e.peak.getTime() < p - 86_400_000 && e.peak.getTime() > Date.now()),
       next: all.find((e) => e.peak.getTime() > p + 86_400_000),
     };
-  }, [found]);
+  }, [found, locale]);
 
   // The path takes about 30 ms, so it is worked out in the browser rather than shipped in the page.
   const path = useMemo(() => (mounted && found?.body === 'solar' ? solarEclipsePath(found.eclipse.peak) : null), [mounted, found]);
   const longest = useMemo(() => {
     if (!found || found.body !== 'solar' || found.eclipse.latitude === null || found.eclipse.longitude === null) return null;
     const v = solarEclipseAt(found.eclipse.peak, found.eclipse.latitude, found.eclipse.longitude);
-    return v?.central ? dur(v.central.start, v.central.end) : null;
-  }, [found]);
+    return v?.central ? dur(m, v.central.start, v.central.end) : null;
+  }, [found, m]);
 
   if (!found || !title || !cities) return <NotFound />;
   const e = found.eclipse;
   const past = e.peak.getTime() < now.getTime();
-  const local =
-    mounted && found.body === 'solar'
-      ? solarEclipseAt(e.peak, place.lat, place.lon)
-      : null;
+  const local = mounted && found.body === 'solar' ? solarEclipseAt(e.peak, place.lat, place.lon) : null;
   const localLunar = mounted && found.body === 'lunar' ? lunarEclipseView(e as LunarEclipse, place.lat, place.lon) : null;
+  const lunar = e as LunarEclipse;
+  const crumbs =
+    locale === 'en'
+      ? [{ label: m.crumbs.home, to: '/' }, { label: m.crumbs.sky, to: '/sky' }, { label: m.crumbs.eclipses, to: '/eclipses' }, { label: f.utcDate(e.peak) }]
+      : [{ label: m.crumbs.home, to: prefix }, { label: m.crumbs.eclipses, to: eclipsesHome }, { label: f.utcDate(e.peak) }];
 
   return (
     <article>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Eclipses', to: '/eclipses' }, { label: fmtUtcDate(e.peak) }]}
+        crumbs={crumbs}
         title={title}
-        lede={found.body === 'solar' ? SOLAR_LEDE[e.kind as keyof typeof SOLAR_LEDE] : LUNAR_LEDE[e.kind as keyof typeof LUNAR_LEDE]}
+        lede={found.body === 'solar' ? m.solarLede[e.kind as keyof typeof m.solarLede] : m.lunarLede[e.kind as keyof typeof m.lunarLede]}
       />
-      {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">This eclipse has happened. The times below are kept for reference.</p>}
+      {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">{m.past}</p>}
 
       <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="border-t border-border pt-3">
-          <dt className="text-sm text-muted">Date of greatest eclipse</dt>
-          <dd className="mt-1 font-display text-xl">{fmtUtcDate(e.peak)}</dd>
+          <dt className="text-sm text-muted">{m.dateOfGreatest}</dt>
+          <dd className="mt-1 font-display text-xl">{f.utcDate(e.peak)}</dd>
         </div>
         <div className="border-t border-border pt-3">
-          <dt className="text-sm text-muted">Time of greatest eclipse</dt>
-          <dd className="mt-1 font-display text-xl tabular-nums">{fmtUtcTime(e.peak)}</dd>
+          <dt className="text-sm text-muted">{m.timeOfGreatest}</dt>
+          <dd className="mt-1 font-display text-xl tabular-nums">{f.utcTime(e.peak)}</dd>
         </div>
         {found.body === 'solar' ? (
           <div className="border-t border-border pt-3">
-            <dt className="text-sm text-muted">Where it is greatest</dt>
+            <dt className="text-sm text-muted">{m.whereGreatest}</dt>
             <dd className="mt-1 font-display text-xl">
-              {found.eclipse.latitude !== null && found.eclipse.longitude !== null
-                ? coord(found.eclipse.latitude, found.eclipse.longitude)
-                : 'Near the edge of the Earth (partial only)'}
+              {found.eclipse.latitude !== null && found.eclipse.longitude !== null ? m.coord(found.eclipse.latitude, found.eclipse.longitude) : m.edgeOnly}
             </dd>
           </div>
         ) : (
           <div className="border-t border-border pt-3">
-            <dt className="text-sm text-muted">{e.kind === 'total' ? 'Totality lasts' : 'Moon in the dark shadow'}</dt>
+            <dt className="text-sm text-muted">{e.kind === 'total' ? m.totalityLasts : m.inDarkShadow}</dt>
             <dd className="mt-1 font-display text-xl">
-              {(e as LunarEclipse).total
-                ? dur((e as LunarEclipse).total!.start, (e as LunarEclipse).total!.end)
-                : (e as LunarEclipse).partial
-                  ? `${pct((e as LunarEclipse).obscuration)} at most`
-                  : 'None (penumbral only)'}
+              {lunar.total ? dur(m, lunar.total.start, lunar.total.end) : lunar.partial ? m.atMost(f.pct(lunar.obscuration)) : m.penumbralOnly}
             </dd>
           </div>
         )}
         {longest && (
           <div className="border-t border-border pt-3">
-            <dt className="text-sm text-muted">{e.kind === 'annular' ? 'Longest ring of fire' : 'Longest totality'}</dt>
+            <dt className="text-sm text-muted">{e.kind === 'annular' ? m.longestRing : m.longestTotality}</dt>
             <dd className="mt-1 font-display text-xl">{longest}</dd>
           </div>
         )}
         {path && (
           <div className="border-t border-border pt-3">
-            <dt className="text-sm text-muted">Path width at greatest eclipse</dt>
-            <dd className="mt-1 font-display text-xl">
-              {Math.round(path.widthKm)} km ({Math.round(path.widthKm * 0.621)} miles)
-            </dd>
+            <dt className="text-sm text-muted">{m.pathWidth}</dt>
+            <dd className="mt-1 font-display text-xl">{m.width(f.int(path.widthKm), f.int(path.widthKm * 0.621))}</dd>
           </div>
         )}
       </dl>
@@ -213,23 +198,19 @@ export default function EclipseEventPage() {
       {found.body === 'solar' && (
         <section aria-labelledby="map-heading" className="mt-14">
           <h2 id="map-heading" className="text-3xl">
-            {e.kind === 'partial' ? 'Where it can be seen' : e.kind === 'annular' ? 'Path of the ring of fire' : 'Path of totality'}
+            {e.kind === 'partial' ? m.mapHeading.partial : e.kind === 'annular' ? m.mapHeading.annular : m.mapHeading.other}
           </h2>
-          <p className="mt-2 max-w-3xl text-muted">
-            {e.kind === 'partial'
-              ? 'Cities are shaded by how much of the Sun is covered: pale for a small bite, red for most of it.'
-              : `Inside the ${e.kind === 'annular' ? 'amber' : 'violet'} band the eclipse is ${e.kind === 'annular' ? 'annular' : 'total'}; the dashed line is the centre, where it lasts longest. Outside the band it is partial. Cities are shaded by how much of the Sun is covered, and your place is the blue dot.`}
-          </p>
+          <p className="mt-2 max-w-3xl text-muted">{e.kind === 'partial' ? m.mapPartial : m.mapCentral(e.kind === 'annular')}</p>
           <div className="mt-5">
             {mounted ? (
-              <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+              <Suspense fallback={<LoadingBlock label={m.loadingMap} />}>
                 <EclipsePathMap
                   path={path}
                   kind={e.kind as 'total' | 'annular' | 'hybrid' | 'partial'}
                   cities={
                     cities.body === 'solar'
                       ? cities.seen.map(({ c, v }) => ({
-                          name: c.name,
+                          name: cityName(c.name, locale),
                           lat: c.lat,
                           lon: c.lon,
                           coverage: (v as LocalSolarEclipse).obscuration,
@@ -237,60 +218,44 @@ export default function EclipseEventPage() {
                         }))
                       : []
                   }
-                  place={{ lat: place.lat, lon: place.lon, name: place.name }}
-                  greatest={
-                    found.eclipse.latitude !== null && found.eclipse.longitude !== null
-                      ? [found.eclipse.latitude, found.eclipse.longitude]
-                      : null
-                  }
-                  ariaLabel={`Map of the ${e.kind} solar eclipse of ${fmtUtcDate(e.peak)}. The table of city times below has the same information.`}
+                  place={{ lat: place.lat, lon: place.lon, name: placeName }}
+                  greatest={found.eclipse.latitude !== null && found.eclipse.longitude !== null ? [found.eclipse.latitude, found.eclipse.longitude] : null}
+                  ariaLabel={m.mapLabel(e.kind, f.utcDate(e.peak))}
                 />
               </Suspense>
             ) : (
-              <LoadingBlock label="Loading the map…" />
+              <LoadingBlock label={m.loadingMap} />
             )}
           </div>
-          {path && (
-            <p className="mt-3 text-sm text-muted">
-              The shadow touches the Earth from {fmtUtcTime(path.start)} to {fmtUtcTime(path.end)}. Path calculated from the geometry of the
-              Moon’s shadow; near the edges, check the times for your exact spot with the place picker below.
-            </p>
-          )}
+          {path && <p className="mt-3 text-sm text-muted">{m.shadowTouches(f.utcTime(path.start), f.utcTime(path.end))}</p>}
         </section>
       )}
 
       <section aria-labelledby="yours-heading" className="mt-14">
         <h2 id="yours-heading" className="text-3xl">
-          From {mounted ? place.name : 'your place'}
+          {m.fromPlace(mounted ? placeName : m.yourPlace)}
         </h2>
         <PlacePicker place={place} setPlace={setPlace} now={now} />
         {!mounted ? (
-          <p className="mt-2 text-muted">Calculating for your place…</p>
+          <p className="mt-2 text-muted">{m.calculating}</p>
         ) : found.body === 'solar' ? (
           local ? (
             <div className="mt-4 border-l-4 border-trace bg-surface px-5 py-4">
-              <p className="font-display text-2xl">{solarSummary(local)}</p>
+              <p className="font-display text-2xl">{solarSummary(ctx, local)}</p>
               <p className="mt-2">
-                Begins {fmtTime(local.start.time, place.tz)}, greatest at {fmtTime(local.peak.time, place.tz)}, ends{' '}
-                {fmtTime(local.end.time, place.tz)} ({fmtDay(local.peak.time, place.tz)}, local time).
-                {local.visibility === 'part' ? ' The Sun is below the horizon for part of it.' : ''}
+                {m.localTimes(f.time(local.start.time, place.tz), f.time(local.peak.time, place.tz), f.time(local.end.time, place.tz), f.day(local.peak.time, place.tz))}
+                {local.visibility === 'part' ? m.sunDownPart : ''}
               </p>
             </div>
           ) : (
-            <p className="mt-4">
-              Not visible from {place.name}: the Moon’s shadow misses it, or the Sun is down. Pick another place to check it.
-            </p>
+            <p className="mt-4">{m.notVisible(placeName)}</p>
           )
         ) : (
           <div className="mt-4">
             <p className="font-medium">
-              {localLunar?.visibility === 'all'
-                ? `The Moon is up for the whole eclipse in ${place.name}.`
-                : localLunar?.visibility === 'part'
-                  ? `The Moon is up for part of the eclipse in ${place.name}.`
-                  : `The Moon is below the horizon in ${place.name} during the eclipse.`}
+              {localLunar?.visibility === 'all' ? m.moonWhole(placeName) : localLunar?.visibility === 'part' ? m.moonPart(placeName) : m.moonDown(placeName)}
             </p>
-            {localLunar?.visibility !== 'none' && <LunarTimes e={e as LunarEclipse} tz={place.tz} />}
+            {localLunar?.visibility !== 'none' && <LunarTimes ctx={ctx} e={lunar} tz={place.tz} />}
           </div>
         )}
       </section>
@@ -298,34 +263,34 @@ export default function EclipseEventPage() {
       {found.body === 'lunar' && (
         <section aria-labelledby="phases-heading" className="mt-14">
           <h2 id="phases-heading" className="text-3xl">
-            Times for everyone (UTC)
+            {m.everyoneHeading}
           </h2>
-          <p className="mt-2 max-w-2xl text-muted">A lunar eclipse happens at the same moment for everyone who can see the Moon.</p>
-          <LunarTimes e={e as LunarEclipse} tz="UTC" />
+          <p className="mt-2 max-w-2xl text-muted">{m.everyoneNote}</p>
+          <LunarTimes ctx={ctx} e={lunar} tz="UTC" />
         </section>
       )}
 
       <section aria-labelledby="cities-heading" className="mt-14">
         <h2 id="cities-heading" className="text-3xl">
-          {found.body === 'solar' ? 'Local times in 44 cities' : 'Where the Moon is up for it'}
+          {m.citiesHeading(found.body, ECLIPSE_CITIES.length)}
         </h2>
         {cities.body === 'solar' ? (
-          <div className="mt-6 overflow-x-auto" role="region" aria-label="City eclipse times, scrolls sideways on small screens" tabIndex={0}>
+          <div className="mt-6 overflow-x-auto" role="region" aria-label={m.tableRegion} tabIndex={0}>
             <table className="w-full min-w-[40rem] text-left">
-              <caption className="sr-only">Local start, greatest and end times, Sun covered, and length of the total or ring phase</caption>
+              <caption className="sr-only">{m.tableCaption}</caption>
               <thead className="text-sm text-muted">
                 <tr>
-                  <th scope="col" className="py-2 pr-4 font-medium">City</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">Begins</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">Greatest</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">Ends</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">Sun covered</th>
-                  <th scope="col" className="py-2 font-medium">{e.kind === 'annular' ? 'Ring of fire' : 'Totality'}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.city}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.begins}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.greatest}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.ends}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.covered}</th>
+                  <th scope="col" className="py-2 font-medium">{e.kind === 'annular' ? m.cols.ring : m.cols.totality}</th>
                 </tr>
               </thead>
               <tbody>
                 {cities.seen.map(({ c, v }) => (
-                  <SolarRow key={c.name} name={c.name} country={c.country} tz={c.tz} v={v as LocalSolarEclipse} />
+                  <SolarRow key={c.name} ctx={ctx} name={cityName(c.name, locale)} country={countryName(c.country, locale)} tz={c.tz} v={v as LocalSolarEclipse} />
                 ))}
               </tbody>
             </table>
@@ -335,65 +300,49 @@ export default function EclipseEventPage() {
             {cities.seen.map(({ c, v }) => (
               <li key={c.name} className="flex justify-between gap-4 border-t border-border pt-2">
                 <span>
-                  {c.name}, {c.country}
+                  {cityName(c.name, locale)}, {countryName(c.country, locale)}
                 </span>
                 <span className="text-muted">
-                  {'visibility' in v && v.visibility === 'all' ? 'Whole eclipse' : 'Part of it'}, greatest {fmtTime(e.peak, c.tz)}
+                  {'visibility' in v && v.visibility === 'all' ? m.wholeEclipse : m.partOfIt}, {m.greatestAt(f.time(e.peak, c.tz))}
                 </span>
               </li>
             ))}
           </ul>
         )}
-        {cities.unseen.length > 0 && (
-          <p className="mt-4 text-sm text-muted">Not visible from: {cities.unseen.join(', ')}.</p>
-        )}
-        <p className="mt-2 text-sm text-muted">Times are local, rounded to the minute, for sea level at the city centre.</p>
+        {cities.unseen.length > 0 && <p className="mt-4 text-sm text-muted">{m.notVisibleFrom(cities.unseen.map((n) => cityName(n, locale)).join(', '))}</p>}
+        <p className="mt-2 text-sm text-muted">{m.timesNote}</p>
       </section>
 
       <section aria-labelledby="safety-heading" className="mt-14 max-w-3xl">
         <h2 id="safety-heading" className="text-3xl">
-          {found.body === 'solar' ? 'Watching safely' : 'How to watch'}
+          {m.safetyHeading(found.body === 'solar')}
         </h2>
         {found.body === 'solar' ? (
           <>
+            <p className="mt-3">{m.safety1}</p>
             <p className="mt-3">
-              Never look at the Sun without proper eye protection, even when most of it is covered: the uncovered part can burn the retina
-              without any pain. Use eclipse glasses or a handheld viewer that meets the ISO 12312-2 standard, or watch the Sun’s image
-              projected through a pinhole. Ordinary sunglasses are not safe.
-            </p>
-            <p className="mt-3">
-              {e.kind === 'total'
-                ? 'Only during totality, when the Sun is completely covered, is it safe to look without protection. Put the glasses back on as soon as the first bright point of sunlight returns.'
-                : 'There is no moment when it is safe to look without protection: even the ring of an annular eclipse is too bright.'}{' '}
-              Cameras, binoculars and telescopes need a proper solar filter over the front.
+              {e.kind === 'total' ? m.safetyTotal : m.safetyNoSafeMoment} {m.safetyOptics}
             </p>
           </>
         ) : (
-          <p className="mt-3">
-            A lunar eclipse is safe to watch with the naked eye, binoculars or a telescope. Find a spot with a clear view of the Moon; a dark
-            sky helps only a little, because the Moon is bright until the darkest part.
-          </p>
+          <p className="mt-3">{m.lunarSafety}</p>
         )}
       </section>
 
-      <nav aria-label="Other eclipses" className="mt-14 flex flex-wrap justify-between gap-4 border-t border-border pt-6">
-        {neighbours?.prev ? (
-          <Link to={`/eclipses/${eclipseSlug(neighbours.prev.peak)}`}>← {neighbours.prev.label}</Link>
-        ) : (
-          <span />
-        )}
-        <Link to="/eclipses">All eclipses</Link>
-        {neighbours?.next ? <Link to={`/eclipses/${eclipseSlug(neighbours.next.peak)}`}>{neighbours.next.label} →</Link> : <span />}
+      <nav aria-label={m.otherEclipses} className="mt-14 flex flex-wrap justify-between gap-4 border-t border-border pt-6">
+        {neighbours?.prev ? <Link to={`${eclipsesHome}/${eclipseSlug(neighbours.prev.peak)}`}>← {neighbours.prev.label}</Link> : <span />}
+        <Link to={eclipsesHome}>{m.allEclipses}</Link>
+        {neighbours?.next ? <Link to={`${eclipsesHome}/${eclipseSlug(neighbours.next.peak)}`}>{neighbours.next.label} →</Link> : <span />}
       </nav>
 
       <p className="mt-10 max-w-3xl text-sm text-muted">
-        Calculated with astronomy-engine and checked against{' '}
+        {m.creditCalc}{' '}
         <a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noreferrer">
-          NASA’s eclipse catalogue
+          {m.creditNasa}
         </a>
-        . Eye safety advice follows{' '}
+        . {m.creditSafety}{' '}
         <a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noreferrer">
-          NASA’s eclipse safety guidance
+          {m.creditSafetyLink}
         </a>
         .
       </p>
