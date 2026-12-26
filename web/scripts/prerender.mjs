@@ -8,7 +8,7 @@
  * dist/robots.txt, and dist/sitemap.xml when a site URL is known
  * (SITE_URL, or Vercel's VERCEL_PROJECT_PRODUCTION_URL).
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -32,7 +32,19 @@ const publicLangs = new Set((process.env.SITE_LANGS ?? 'en').split(',').map((x) 
 publicLangs.add('en');
 const isPublic = (path) => indexing && publicLangs.has(localeOfPath(path));
 const robotsFor = (path) => (isPublic(path) ? '' : '<meta name="robots" content="noindex, nofollow" />');
-const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
+// Speed on phones: the stylesheet (about 11 KB compressed) is inlined so the first paint does not wait for a
+// second download, and the two text fonts are fetched early instead of after the CSS is parsed.
+const template = (() => {
+  let t = readFileSync(resolve(dist, 'index.html'), 'utf8');
+  const link = /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/.exec(t);
+  if (link) {
+    const css = readFileSync(resolve(dist, link[1].slice(1)), 'utf8').replace(/<\/style/gi, '<\\/style');
+    t = t.replace(link[0], `<style>${css}</style>`);
+  }
+  const fonts = readdirSync(resolve(dist, 'assets')).filter((f) => /^(fraunces|atkinson-hyperlegible-next)-latin-wght-normal-.*\.woff2$/.test(f));
+  const preload = fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+  return preload ? t.replace('</head>', `    ${preload}\n  </head>`) : t;
+})();
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Untouched shell for every other URL (event pages, unknown paths): the host rewrites to it, so those
 // pages never inherit the home page's text or canonical link.

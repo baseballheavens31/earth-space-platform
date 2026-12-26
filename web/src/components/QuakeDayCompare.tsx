@@ -16,7 +16,10 @@ export function QuakeDayCompare() {
   );
   const events = feed.data?.events;
   const b = base.data;
-  if (!events || !b) return null;
+  // While loading, hold the box's place so the filters below do not jump when it arrives (layout shift).
+  const failed = (feed.error && !feed.data) || (base.error && !base.data);
+  if (!events || !b)
+    return failed ? null : <div aria-hidden="true" className="mb-8 min-h-[18rem] border-l-4 border-trace-soft bg-surface md:min-h-[13.5rem] lg:min-h-[9.5rem]" />;
   const count = (m: number) => events.filter((e) => (e.ext.magnitude ?? 0) >= m).length;
   const rows = ([4.5, 6] as const)
     .filter((m) => b.perYear[String(m)] != null)

@@ -739,3 +739,12 @@ New `SITE_LANGS` setting (default `en`): when the site goes public, only the lis
 
 - Unknown addresses now return a real 404 (dist/404.html, noindex) instead of the app shell with status 200, which search engines treat as "soft 404s". Only the dynamic routes are rewritten to the app shell: /embed/*, /earthquakes/:id, eclipse dates and month pages in every language. The not-found page adds noindex when an unknown ID reaches it through the shell. Trailing slashes redirect to the address without one.
 - Headers on every page: Referrer-Policy strict-origin-when-cross-origin, X-Content-Type-Options nosniff, Permissions-Policy (location for this site only; camera, microphone, payment and USB off). Pages cannot be framed by other sites (frame-ancestors 'self', X-Frame-Options SAMEORIGIN), except /embed/*, which the widgets need. HSTS was already on (Vercel).
+
+## Round 76 (2026-12-26): faster on phones
+
+Lighthouse, simulated mid-range phone on slow 4G, before → after:
+- Largest content paint: 2.9–3.3 s → 2.2 s on every page tested (Google's "good" is under 2.5 s). The stylesheet (11 KB compressed) is now inlined in each page and the two text fonts are preloaded, so the first paint no longer waits for them.
+- Main-thread blocking: home 1.38 s → 0.82 s, eclipse page 2.77 s → 1.9 s, London 1.22 s → 1.06 s. The first client render runs as a React transition, in short slices, with the prerendered page staying on screen until it is ready.
+- Layout shift on /earthquakes: 0.14 → 0 ("Is today normal?" box holds its place while loading).
+- Scores: performance 65 → 75–94; accessibility and best practices 100; SEO 100 once indexing is on (its only failure now is the deliberate noindex).
+Left for later: the remaining main-thread time is the full client render over prerendered HTML. Real hydration (hydrateRoot) would remove most of it, but needs every time-dependent value to match between build and visit; worth a dedicated pass after launch.

@@ -3,7 +3,7 @@ dist = sys.argv[1]
 pages = {}
 for root, _, files in os.walk(dist):
     for f in files:
-        if f.endswith('.html'):
+        if f.endswith('.html') and f != '404.html':
             rel = os.path.relpath(os.path.join(root, f), dist)
             path = '/' + rel[:-5]
             if path.endswith('/index'): path = path[:-6] or '/'
