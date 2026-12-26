@@ -5,11 +5,85 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!assets/|share/|.*\\.(?:js|css|map|png|jpg|jpeg|svg|webp|ico|woff2?|txt|xml|json)$).*)",
+      "source": "/embed/:widget",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/earthquakes/:id",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/eclipses/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/es/eclipses/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/pt/eclipses/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/fr/eclipses/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/de/finsternisse/:date(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/month/:ym(\\d{4}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/es/mes/:ym(\\d{4}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/pt/mes/:ym(\\d{4}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/de/monat/:ym(\\d{4}-\\d{2})",
+      "destination": "/app-shell"
+    },
+    {
+      "source": "/fr/mois/:ym(\\d{4}-\\d{2})",
       "destination": "/app-shell"
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!embed/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -28,5 +102,6 @@
         }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }
