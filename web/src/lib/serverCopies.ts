@@ -96,7 +96,13 @@ export interface Planet {
   tempK: number | null;
 }
 
+/** Accepts the archive's array of objects, or the server's compact { fields, rows } form. */
 export function parsePlanets(body: unknown): Planet[] {
+  const compact = body as { fields?: string[]; rows?: unknown[][] };
+  if (!Array.isArray(body) && Array.isArray(compact?.fields) && Array.isArray(compact?.rows)) {
+    const f = compact.fields;
+    body = compact.rows.map((r) => Object.fromEntries(f.map((k, i) => [k, r[i]])));
+  }
   if (!Array.isArray(body)) return [];
   const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
   return (body as Record<string, unknown>[])

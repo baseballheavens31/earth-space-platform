@@ -33,6 +33,8 @@ describe('exoplanets', () => {
     expect(sizeClass(0.92)).toBe('Earth-size');
     expect(sizeClass(1.6)).toBe('super-Earth');
     expect(sizeClass(11)).toBe('gas giant');
+    const c = parsePlanets({ fields: ['pl_name', 'hostname', 'disc_year', 'discoverymethod', 'pl_rade', 'pl_bmasse', 'pl_orbper', 'sy_dist', 'pl_eqt'], rows: [['TRAPPIST-1 e', 'TRAPPIST-1', 2017, 'Transit', 0.92, 0.69, 6.1, 12.47, 250]] });
+    expect(c[0]).toEqual(p[0]);
   });
 });
 
