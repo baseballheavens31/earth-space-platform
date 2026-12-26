@@ -382,6 +382,24 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'La probabilité de voir une aurore boréale ou australe ce soir là où vous êtes, d’après le modèle de la NOAA, et l’indice Kp maintenant et sur trois jours.',
   },
   {
+    path: '/pt/terremotos',
+    lang: 'pt',
+    title: 'Terremotos hoje no mundo: lista ao vivo',
+    description: 'Todos os terremotos de magnitude 4,5 ou mais das últimas 24 horas e dos últimos 7 dias, com horário, local e profundidade, segundo o USGS.',
+  },
+  {
+    path: '/de/erdbeben',
+    lang: 'de',
+    title: 'Erdbeben heute weltweit: aktuelle Liste',
+    description: 'Alle Erdbeben der Stärke 4,5 oder mehr der letzten 24 Stunden und 7 Tage, mit Uhrzeit, Ort und Tiefe, nach Daten des US Geological Survey.',
+  },
+  {
+    path: '/fr/seismes',
+    lang: 'fr',
+    title: 'Séismes aujourd’hui dans le monde : liste en direct',
+    description: 'Tous les séismes de magnitude 4,5 ou plus des dernières 24 heures et des 7 derniers jours, avec heure, lieu et profondeur, d’après l’USGS.',
+  },
+  {
     path: '/moon-calendar',
     title: "Moon calendar: phase for every day of the month",
     description: "The Moon\u2019s phase on every day of the month, with exact times of new Moon, first quarter, full Moon and last quarter in your own time zone.",
