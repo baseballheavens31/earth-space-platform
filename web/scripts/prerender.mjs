@@ -149,8 +149,8 @@ for (const r of STATIC_ROUTES) {
     `<meta property="og:description" content="${esc(r.description)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    site ? `<link rel="canonical" href="${site}${r.path === '/' ? '/' : r.path}" />` : '',
-    site ? `<meta property="og:url" content="${site}${r.path}" />` : '',
+    site ? `<link rel="canonical" href="${site}${r.canonical ?? (r.path === '/' ? '/' : r.path)}" />` : '',
+    site ? `<meta property="og:url" content="${site}${r.canonical ?? r.path}" />` : '',
     ...hreflangLinks(r.path),
     ...ogLocales(r.path),
     ...imageTags(r.path, `${r.title}: page title over a seismograph trace on chart paper`),
@@ -178,7 +178,7 @@ if (!indexing) console.log('SITE_INDEXING is not "on": every page is noindex and
 if (site && indexing) {
   const today = new Date().toISOString().slice(0, 10);
   // Each page lists its language versions too (the sitemap form of hreflang).
-  const urls = STATIC_ROUTES.map((r) => {
+  const urls = STATIC_ROUTES.filter((r) => !r.canonical).map((r) => {
     const alt = hreflangLinks(r.path).map((l) => '\n    ' + l.replace('<link rel="alternate"', '<xhtml:link rel="alternate"'));
     return `  <url><loc>${site}${r.path}</loc><lastmod>${today}</lastmod>${alt.join('')}${alt.length ? '\n  ' : ''}</url>`;
   }).join('\n');

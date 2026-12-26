@@ -41,6 +41,7 @@ const IntlEclipsesPage = lazyPage(() => import('./pages/intl/IntlEclipsesPage'))
 const MoonCalendarPage = lazyPage(() => import('./pages/MoonCalendarPage'));
 const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
+const MonthRoundupPage = lazyPage(() => import('./pages/MonthRoundupPage'));
 const EarthquakeHistoryPage = lazyPage(() => import('./pages/EarthquakeHistoryPage'));
 const WildfiresPage = lazyPage(() => import('./pages/WildfiresPage'));
 const AvalanchePage = lazyPage(() => import('./pages/AvalanchePage'));
@@ -275,6 +276,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
   ['night-sky', NightSkyMonthPage],
+  ['month', MonthRoundupPage],
+  ['month/:ym', MonthRoundupPage],
   ['sunrise-sunset', SunriseSunsetPage],
   ['moon-calendar', MoonCalendarPage],
   ['es', EsHomePage],

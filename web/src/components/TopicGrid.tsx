@@ -220,6 +220,7 @@ const ICONS: Record<string, ReactNode> = {
   '/wildfires': <Flame />,
   '/earthquake-history': <Activity />,
   '/night-sky': <Sparkles />,
+  '/month': <Sparkles />,
   '/sunrise-sunset': <Sunset />,
   '/moon-calendar': <CalendarDays />,
   '/learn': <GraduationCap />,

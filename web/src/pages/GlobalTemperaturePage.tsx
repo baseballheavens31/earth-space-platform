@@ -4,20 +4,8 @@ import { PageHeader } from '../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { MONTHS_LONG, parseCag, preindustrialOffset, yearToDate, yearlyMeans, type TempYear } from '../lib/batch13';
-import { GLOBAL_TEMP_URL } from '../lib/config';
+import { MONTHS_LONG, loadGlobalTemp, preindustrialOffset, yearToDate, yearlyMeans, type TempYear } from '../lib/batch13';
 
-async function load(signal: AbortSignal) {
-  // The address names a final year. NCEI answers 404 for a year that has not started, and possibly early in a
-  // year with no months yet, so ask for this year and fall back to last year.
-  const year = new Date().getUTCFullYear();
-  let r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year}`), { signal });
-  if (r.status === 404) r = await fetch(GLOBAL_TEMP_URL.replace(/1850-\d{4}/, `1850-${year - 1}`), { signal });
-  if (!r.ok) throw new Error(`NOAA’s temperature record did not load (HTTP ${r.status}).`);
-  const months = parseCag(await r.json());
-  if (months.length < 1200) throw new Error('NOAA’s temperature record came back incomplete.');
-  return months;
-}
 
 const fmt = (c: number) => `${c >= 0 ? '+' : '−'}${Math.abs(c).toFixed(2)} °C`;
 const fmtF = (c: number) => `${c >= 0 ? '+' : '−'}${Math.abs(c * 1.8).toFixed(1)} °F`;
@@ -56,7 +44,7 @@ function Chart({ years, offset }: { years: TempYear[]; offset: number }) {
 
 export default function GlobalTemperaturePage() {
   usePageTitle('Global temperature: how warm is the world this year?');
-  const q = usePolled(useCallback((s: AbortSignal) => load(s), []), 24 * 3_600_000, 'temperature record');
+  const q = usePolled(useCallback((s: AbortSignal) => loadGlobalTemp(s), []), 24 * 3_600_000, 'temperature record');
   const months = q.data;
   const stats = useMemo(() => {
     if (!months) return null;

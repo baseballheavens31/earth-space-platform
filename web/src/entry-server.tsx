@@ -6,6 +6,7 @@ import App, { preloadRoute } from './App';
 import { STATIC_ROUTES as BASE_ROUTES } from './lib/routeMeta';
 import { cityRoutes } from './lib/cityRoutes';
 import { eclipseRoutes } from './lib/eclipseRoutes';
+import { monthRoutes } from './lib/monthRoundup';
 import { constellationRoutes } from './lib/constellationRoutes';
 
 export { SITE_NAME, titleForRoute } from './lib/routeMeta';
@@ -17,6 +18,7 @@ export const STATIC_ROUTES = [
   ...eclipseRoutes(undefined, undefined, 'pt'),
   ...eclipseRoutes(undefined, undefined, 'de'),
   ...eclipseRoutes(undefined, undefined, 'fr'),
+  ...monthRoutes(),
   ...cityRoutes(),
   ...constellationRoutes(),
 ];

@@ -35,15 +35,15 @@ const WORDS = {
 };
 const LANG_OF = { es: 'es', pt: 'pt-BR', de: 'de', fr: 'fr' };
 
-let site = null;
+// The site address, from the home page's canonical link (null when built without a site URL).
+let site = /<link rel="canonical" href="([^"]+?)\/?" \/>/.exec(pages.get('/') ?? '')?.[1] ?? null;
 for (const [path, html] of pages) {
   const lang = /<html lang="([^"]+)"/.exec(html)?.[1];
   const translated = LANG_OF[/^\/(es|pt|de|fr)(\/|$)/.exec(path)?.[1]] ?? null;
   if (translated && lang !== translated) problems.push(`${path}: <html lang="${lang}">, expected ${translated}`);
   const canon = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
   if (canon) {
-    site ??= canon.replace(path === '/' ? /\/$/ : new RegExp(`${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
-    if (canon !== `${site}${path === '/' ? '/' : path}`) problems.push(`${path}: canonical ${canon} is not its own address`);
+    if ((translated || alts(html).length) && canon !== `${site}${path === '/' ? '/' : path}`) problems.push(`${path}: canonical ${canon} is not its own address`);
   }
   if (translated) {
     const body = /<div id="root">([\s\S]*)<\/div>/.exec(html)?.[1].replace(/<[^>]+>/g, ' ') ?? '';

@@ -5,6 +5,8 @@ export interface RouteMeta {
   description: string;
   /** Page language when not English (sets <html lang> and hreflang). */
   lang?: 'es' | 'pt' | 'de' | 'fr';
+  /** Canonical address when this page repeats another (e.g. /month shows the current month). */
+  canonical?: string;
 }
 
 export const SITE_NAME = 'Earth & Space Intelligence';

@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 132 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 133 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 75 : 57), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 75 : 58), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1341,6 +1341,25 @@ await step('German and French eclipse pages: own addresses, text, cities and swi
   await go('/de/finsternisse');
   await waitMain(/In Berlin ist etwa 34/);
   expect(await page.$('main a[href="/de/finsternisse/2027-08-02"]'), 'German list links to the German page');
+});
+
+await step('month by month: sky events, earthquakes, temperature and the redirect', async () => {
+  const now = new Date();
+  await go('/month');
+  await waitMain(new RegExp(`${['January','February','March','April','May','June','July','August','September','October','November','December'][now.getUTCMonth()]} ${now.getUTCFullYear()} on Earth and in the sky`));
+  const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  const ym = `${prev.getUTCFullYear()}-${String(prev.getUTCMonth() + 1).padStart(2, '0')}`;
+  await go(`/month/${ym}`);
+  await waitMain(/on Earth and in the sky/);
+  await waitMain(/The Moon’s phases/);
+  await waitMain(/Full Moon/);
+  await waitMain(/(earthquakes? of magnitude 6 or more|No earthquakes of magnitude 6 or more)/);
+  await waitMain(/(compared with the late 1800s|publishes each month’s global temperature)/);
+  await go('/month/2027-08');
+  await waitMain(/Total solar eclipse/);
+  await waitMain(/Perseids/);
+  await waitMain(/fills in once August 2027 begins/);
+  expect(!(await page.$('nav[aria-label="Other months"] a[href="/month/2027-09"]')), 'no link past the built months');
 });
 
 await step('methane: latest level and yearly table', async () => {
