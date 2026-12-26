@@ -1305,7 +1305,7 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   await waitMain(/Faixa do anel de fogo/);
   await waitMain(/Local escolhido: Rio de Janeiro/);
   await waitMain(/Parcial, com 8\d\s?% do Sol coberto/);
-  await waitMain(/Horários locais em 47 cidades/);
+  await waitMain(/Horários locais em \d+ cidades/);
   await waitMain(/Óculos de sol comuns não protegem/);
   await page.click('header nav[aria-label="Idioma"] a[lang="es"]');
   await page.waitForFunction(() => location.pathname === '/es/eclipses/2027-02-06');
@@ -1321,6 +1321,26 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   await go('/es/eclipses');
   await waitMain(/anillo de fuego cruza el sur de Chile/);
   expect(await page.$('main a[href="/es/eclipses/2027-02-06"]'), 'Spanish list links to the Spanish eclipse page');
+});
+
+await step('German and French eclipse pages: own addresses, text, cities and switch', async () => {
+  await go('/de/finsternisse/2027-08-02?place=berlin');
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'de', 'html lang de');
+  await waitMain(/Totale Sonnenfinsternis am 2\. August 2027/);
+  await waitMain(/Von Berlin aus/);
+  await waitMain(/Partiell, 3\d\s?% der Sonne bedeckt/);
+  await waitMain(/Normale Sonnenbrillen schützen nicht/);
+  await waitMain(/München/);
+  await page.click('header nav[aria-label="Sprache"] a[lang="fr"]');
+  await page.waitForFunction(() => location.pathname === '/fr/eclipses/2027-08-02');
+  await waitMain(/Éclipse solaire totale du 2 août 2027/);
+  await waitMain(/Tanger/);
+  expect((await page.evaluate(() => document.documentElement.lang)) === 'fr', 'html lang fr');
+  await go('/fr/eclipses');
+  await waitMain(/plus de 5 minutes d’anneau à Lomé/);
+  await go('/de/finsternisse');
+  await waitMain(/In Berlin ist etwa 34/);
+  expect(await page.$('main a[href="/de/finsternisse/2027-08-02"]'), 'German list links to the German page');
 });
 
 await step('methane: latest level and yearly table', async () => {

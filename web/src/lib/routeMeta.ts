@@ -4,7 +4,7 @@ export interface RouteMeta {
   title: string;
   description: string;
   /** Page language when not English (sets <html lang> and hreflang). */
-  lang?: 'es' | 'pt';
+  lang?: 'es' | 'pt' | 'de' | 'fr';
 }
 
 export const SITE_NAME = 'Earth & Space Intelligence';
@@ -288,6 +288,30 @@ export const STATIC_ROUTES: RouteMeta[] = [
     lang: 'pt',
     title: 'Próximos eclipses do Sol e da Lua: datas e horários',
     description: 'Todos os eclipses solares e lunares dos próximos cinco anos, com data e horário, onde serão visíveis no Brasil e como observar com segurança.',
+  },
+  {
+    path: '/de',
+    lang: 'de',
+    title: 'Erde und Weltraum, live',
+    description: 'Kommende Sonnen- und Mondfinsternisse mit Uhrzeiten für deutschsprachige Städte und für deinen Ort, selbst berechnet und auf Deutsch erklärt.',
+  },
+  {
+    path: '/de/finsternisse',
+    lang: 'de',
+    title: 'Kommende Sonnen- und Mondfinsternisse: Termine und Uhrzeiten',
+    description: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre mit Datum und Uhrzeit, wo sie zu sehen sind und wie man sie sicher beobachtet.',
+  },
+  {
+    path: '/fr',
+    lang: 'fr',
+    title: 'La Terre et l’espace, en direct',
+    description: 'Prochaines éclipses de Soleil et de Lune avec les horaires pour les villes francophones et pour votre lieu, calculées par nos soins et expliquées en français.',
+  },
+  {
+    path: '/fr/eclipses',
+    lang: 'fr',
+    title: 'Prochaines éclipses de Soleil et de Lune : dates et horaires',
+    description: 'Toutes les éclipses solaires et lunaires des cinq prochaines années, avec date et heure, où les voir et comment les observer sans danger.',
   },
   {
     path: '/moon-calendar',

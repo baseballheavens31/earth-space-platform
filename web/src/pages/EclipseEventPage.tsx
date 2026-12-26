@@ -23,6 +23,7 @@ import type { Formats } from '../i18n/format';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { cityName, countryName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
+import { eclipseBase } from '../i18n/twins';
 import NotFound from './NotFound';
 
 const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
@@ -86,7 +87,7 @@ export default function EclipseEventPage() {
   const m = ECLIPSE_MESSAGES[locale];
   const ctx: Ctx = { m, f, locale };
   const prefix = LOCALES[locale].prefix;
-  const eclipsesHome = `${prefix}/eclipses`;
+  const eclipsesHome = eclipseBase(locale);
   const found = useMemo(() => eclipseOnDate(date), [date]);
   const title = found ? eclipseTitle(found.body, found.eclipse.kind, found.eclipse.peak, locale) : null;
   usePageTitle(title ? `${title}${m.titleSuffix}` : 'Page not found');
