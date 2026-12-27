@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 146 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 147 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 85 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 86 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 25, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 26, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,24 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('white Christmas odds from 30 years of snow, in five languages', async () => {
+  await go('/white-christmas-odds?place=chicago');
+  await page.waitForFunction(() => /snow on the ground on the morning of December 25 in 12 of the last 30 years/.test(document.querySelector('#snow-odds')?.textContent ?? ''), { timeout: 30000 });
+  await waitMain(/Snow fell during the day in 6 of 30 years\. The most recent was 2023\./);
+  expect((await page.$$('main tbody tr')).length === 30, 'thirty years listed');
+  await page.select('main fieldset select:nth-of-type(2)', '1');
+  await page.waitForFunction(() => location.search.includes('date=01-25'));
+  await page.waitForFunction(() => /January 25/.test(document.querySelector('#snow-odds')?.textContent ?? ''), { timeout: 30000 });
+  await go('/es/probabilidad-de-nieve-en-navidad?place=madrid');
+  await page.waitForFunction(() => /12 de los últimos 30 años/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
+  await go('/de/weisse-weihnachten-wahrscheinlichkeit?place=berlin');
+  await page.waitForFunction(() => /in 12 der letzten 30 Jahre/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
+  await go('/fr/noel-blanc-probabilite?place=paris');
+  await page.waitForFunction(() => /12 années sur les 30/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
+  await go('/pt/chance-de-neve-no-natal?place=sao-paulo');
+  await page.waitForFunction(() => /12 dos últimos 30 anos/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
 });
 
 await step('rainbow forecast: low sun with showers, in five languages', async () => {

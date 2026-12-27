@@ -22,6 +22,7 @@ export const TWINS: Twin[] = [
   { en: '/frost-dates', es: '/es/heladas', pt: '/pt/geadas', de: '/de/frosttermine', fr: '/fr/gelees' },
   { en: '/daylight-saving-time', es: '/es/cambio-de-hora', pt: '/pt/horario-de-verao', de: '/de/zeitumstellung', fr: '/fr/changement-heure' },
   { en: '/pollen', es: '/es/polen', pt: '/pt/polen', de: '/de/pollenflug', fr: '/fr/pollens' },
+  { en: '/white-christmas-odds', es: '/es/probabilidad-de-nieve-en-navidad', pt: '/pt/chance-de-neve-no-natal', de: '/de/weisse-weihnachten-wahrscheinlichkeit', fr: '/fr/noel-blanc-probabilite' },
   { en: '/rainbow-forecast', es: '/es/prevision-arcoiris', pt: '/pt/previsao-arco-iris', de: '/de/regenbogen-vorhersage', fr: '/fr/prevision-arc-en-ciel' },
   { en: '/thunder-distance', es: '/es/distancia-de-una-tormenta', pt: '/pt/distancia-do-trovao', de: '/de/gewitter-entfernung', fr: '/fr/distance-orage' },
   { en: '/feels-like-temperature', es: '/es/sensacion-termica', pt: '/pt/sensacao-termica', de: '/de/gefuehlte-temperatur', fr: '/fr/temperature-ressentie' },

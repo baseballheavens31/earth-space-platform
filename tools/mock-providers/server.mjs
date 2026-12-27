@@ -931,6 +931,14 @@ const server = http.createServer((req, res) => {
     return send(res, 200, JSON.stringify({ hourly: { time, ...hourly } }));
   }
   if (url.pathname === '/openmeteo/v1/archive') {
+    if ((url.searchParams.get('hourly') ?? '').includes('snow_depth')) {
+      // Snow: on the ground in years ending in 0, 1, 3 or 9 (12 of 30), snowfall in years ending in 0 or 5.
+      const d = url.searchParams.get('start_date');
+      const y = Number(d.slice(0, 4));
+      const white = [0, 1, 3, 9].includes(y % 10);
+      const time = Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, '0')}:00`);
+      return send(res, 200, JSON.stringify({ hourly: { time, snow_depth: time.map(() => (white ? 0.06 : 0.005)) }, daily: { time: [d], snowfall_sum: [y % 5 === 0 ? 1.8 : 0] } }));
+    }
     // 30 years of daily minimum temperatures with a plain seasonal cycle (frosts from about November to mid-April).
     const lat = Number(url.searchParams.get('latitude') ?? 40);
     const start = Date.parse(`${url.searchParams.get('start_date')}T00:00:00Z`);

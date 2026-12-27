@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/probabilidad-de-nieve-en-navidad',
+    title: '¿Nieve en Navidad?',
+    text: 'Cuántas veces hubo nieve en el suelo en Navidad, o en cualquier fecha, en los últimos 30 años.',
+  },
+  {
     to: '/es/prevision-arcoiris',
     title: 'Previsión de arcoíris',
     text: 'Las horas de esta semana en que es posible ver un arcoíris, y hacia dónde mirar.',
