@@ -831,3 +831,8 @@ Checks: 206 web unit tests, 172 click-through steps, 2,557 pages with no broken 
 
 /laundry-drying-forecast, /es/tender-la-ropa, /pt/secar-roupa-no-varal, /de/waesche-trocknen-wetter, /fr/secher-le-linge-dehors: for the next seven days, whether to hang washing outside (keep it indoors, poor, fair, good, great), the best dry daytime hours, and the temperature, humidity and wind in that window. Rated from the longest daytime stretch (8 am to 7 pm) without rain or a 50% chance of it, using the vapour pressure deficit and wind from Open-Meteo; the rule is explained on the page. Rule in web/src/lib/laundry.ts with unit tests.
 Checks: 209 web unit tests, 173 click-through steps, 2,562 pages with no broken links, translated pages and structured data pass, accessibility clean (the "great" badge green was darkened for contrast).
+
+## Round 93 (2026-12-27): feels-like temperature calculator, in five languages
+
+/feels-like-temperature, /es/sensacion-termica, /pt/sensacao-termica, /de/gefuehlte-temperatur, /fr/temperature-ressentie: enter temperature, wind and humidity (°C and km/h or °F and mph, converting the inputs when switched) to get the wind chill (NWS/Environment Canada 2001 formula, at 10 °C or colder with wind over 4.8 km/h) or heat index (NWS Rothfusz regression with its adjustments, from 27 °C), with NWS heat bands and Environment Canada frostbite times. Says plainly when neither applies, and refuses values outside -60 to 50 °C. Formulas in web/src/lib/feelsLike.ts, tested against the NWS charts (0 °F at 15 mph is -19 °F; 90 °F at 70% is 106 °F).
+Checks: 212 web unit tests, 174 click-through steps, 2,567 pages with no broken links, translated pages and structured data pass, accessibility clean.
