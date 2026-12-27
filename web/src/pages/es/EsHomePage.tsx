@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/polen',
+    title: 'Previsión de polen',
+    text: 'El polen de árboles, gramíneas y malezas previsto para los próximos cuatro días, en toda Europa.',
+  },
+  {
     to: '/es/cambio-de-hora',
     title: 'Cambio de hora',
     text: 'Cuándo se adelantan y se atrasan los relojes en cada país, este año y el próximo.',

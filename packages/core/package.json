@@ -19,6 +19,7 @@
     "./month": "./src/astronomy/month.ts",
     "./frost": "./src/climate/frost.ts",
     "./dst": "./src/time/dst.ts",
+    "./trend": "./src/climate/trend.ts",
     "./eclipse-path": "./src/astronomy/eclipsePath.ts",
     "./starlink": "./src/astronomy/starlink.ts",
     "./comets": "./src/astronomy/comets.ts",

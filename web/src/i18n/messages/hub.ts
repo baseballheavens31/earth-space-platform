@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/polen',
+      title: 'Previsão de pólen',
+      text: 'O pólen de árvores, gramíneas e ervas previsto para os próximos quatro dias, na Europa.',
+    },
+    {
       to: '/pt/horario-de-verao',
       title: 'Horário de verão',
       text: 'Quando os relógios adiantam e atrasam em cada país, este ano e no próximo.',
@@ -110,6 +115,7 @@ const de: HubMessages = {
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
     },
+    { to: '/de/pollenflug', title: 'Pollenflug', text: 'Baum-, Gräser- und Kräuterpollen für die nächsten vier Tage, überall in Europa.' },
     {
       to: '/de/zeitumstellung',
       title: 'Zeitumstellung',
@@ -196,6 +202,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/pollens',
+      title: 'Prévision des pollens',
+      text: 'Les pollens d’arbres, de graminées et d’herbacées prévus ces quatre prochains jours, partout en Europe.',
     },
     {
       to: '/fr/changement-heure',
