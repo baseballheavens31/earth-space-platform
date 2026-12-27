@@ -157,3 +157,5 @@ export const TIP_URL: string | null = import.meta.env.VITE_TIP_URL || null;
 
 /** Open-Meteo air quality API (CAMS European ensemble, for pollen). Free for this non-commercial site. */
 export const OPEN_METEO_AQ_BASE: string = import.meta.env.VITE_OPEN_METEO_AQ_BASE ?? 'https://air-quality-api.open-meteo.com';
+/** Open-Meteo forecast API (free for non-commercial sites, CC BY 4.0), CORS open. */
+export const OPEN_METEO_FORECAST_BASE: string = import.meta.env.VITE_OPEN_METEO_FORECAST_BASE ?? 'https://api.open-meteo.com';

@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const SunsetForecastPage = lazyPage(() => import('./pages/SunsetForecastPage'));
 const HazardRiskPage = lazyPage(() => import('./pages/HazardRiskPage'));
 const LocalClimatePage = lazyPage(() => import('./pages/LocalClimatePage'));
 const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
@@ -352,6 +353,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['sunset-forecast', SunsetForecastPage],
+  ['es/prevision-atardecer', SunsetForecastPage],
+  ['pt/previsao-por-do-sol', SunsetForecastPage],
+  ['de/sonnenuntergang-vorhersage', SunsetForecastPage],
+  ['fr/prevision-coucher-soleil', SunsetForecastPage],
   ['natural-hazard-risk', HazardRiskPage],
   ['es/riesgo-desastres-naturales', HazardRiskPage],
   ['pt/risco-desastres-naturais', HazardRiskPage],

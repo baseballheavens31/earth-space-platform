@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 138 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 139 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 79 : 59), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 80 : 59), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 17, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 18, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,23 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('sunset forecast for seven evenings, in five languages', async () => {
+  await go('/sunset-forecast?place=london');
+  await waitMain(/Broken clouds high up/);
+  const levels = await page.$$eval('main ol li p span', (s) => s.map((x) => x.textContent.trim()));
+  expect(levels.join(',') === 'Great,Poor,Poor,Fair,Great,Great,Great', 'levels: ' + levels.join(','));
+  await waitMain(/Rain is expected around sunset/);
+  await waitMain(/Sunset 6:41/);
+  await go('/es/prevision-atardecer?place=madrid');
+  await waitMain(/Excelente/);
+  await go('/de/sonnenuntergang-vorhersage?place=berlin');
+  await waitMain(/Sehr gut/);
+  await go('/fr/prevision-coucher-soleil?place=paris');
+  await waitMain(/Superbe/);
+  await go('/pt/previsao-por-do-sol?place=sao-paulo');
+  await waitMain(/Ótimo/);
 });
 
 await step('natural hazard risk for a US place, in five languages', async () => {

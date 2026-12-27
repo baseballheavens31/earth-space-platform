@@ -21,6 +21,7 @@ import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
 import { FROST_MESSAGES } from './messages/frost';
 import { DST_MESSAGES } from './messages/dst';
 import { POLLEN_MESSAGES } from './messages/pollen';
+import { SUNSET_MESSAGES } from './messages/sunset';
 import { HAZARD_RISK_MESSAGES } from './messages/hazardRisk';
 import { LOCAL_CLIMATE_MESSAGES } from './messages/localClimate';
 import { constellationListRoute, constellationRoutes } from '../lib/constellationRoutes';
@@ -102,6 +103,7 @@ describe('translated pages', () => {
       walk(FROST_MESSAGES.en, FROST_MESSAGES[loc], 'frost', loc);
       walk(DST_MESSAGES.en, DST_MESSAGES[loc], 'dst', loc);
       walk(POLLEN_MESSAGES.en, POLLEN_MESSAGES[loc], 'pollen', loc);
+      walk(SUNSET_MESSAGES.en, SUNSET_MESSAGES[loc], 'sunset', loc);
       walk(HAZARD_RISK_MESSAGES.en, HAZARD_RISK_MESSAGES[loc], 'hazardRisk', loc);
       walk(LOCAL_CLIMATE_MESSAGES.en, LOCAL_CLIMATE_MESSAGES[loc], 'localClimate', loc);
       walk(CONSTELLATION_MESSAGES.en, CONSTELLATION_MESSAGES[loc], 'constellation', loc);

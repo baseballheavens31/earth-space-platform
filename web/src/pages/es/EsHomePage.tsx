@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/prevision-atardecer',
+    title: 'Previsión del atardecer',
+    text: 'Si las nubes se teñirán de color al ponerse el sol, para las próximas siete tardes.',
+  },
+  {
     to: '/es/riesgo-desastres-naturales',
     title: 'Riesgo de desastres naturales',
     text: 'Cómo se compara el riesgo de terremotos, inundaciones, tornados y otras 15 amenazas en un lugar de EE. UU. con el resto del país.',
