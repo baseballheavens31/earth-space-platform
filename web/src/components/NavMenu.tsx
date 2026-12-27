@@ -55,6 +55,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Weather', to: '/snow-depth', label: "Snow depth", hint: "How much snow is on the ground" },
   { group: 'Water and oceans', to: '/oceans', label: 'Oceans', hint: 'Waves, wind and water temperature' },
   { group: 'Water and oceans', to: '/ocean-buoys', label: "Ocean buoys", hint: "Waves and water temperature offshore" },
+  { group: 'Water and oceans', to: '/sea-temperature', label: 'Sea temperature and waves', hint: 'Water temperature at any coast' },
   { group: 'Water and oceans', to: '/tides', label: "Tides", hint: "High and low tides near you" },
   { group: 'Water and oceans', to: '/rivers', label: "River levels", hint: "Live gauges near you" },
   { group: 'Water and oceans', to: '/great-lakes-water-levels', label: "Great Lakes levels", hint: "Each lake against normal" },
