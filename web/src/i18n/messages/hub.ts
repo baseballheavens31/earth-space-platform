@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/temperatura-do-mar',
+      title: 'Temperatura do mar',
+      text: 'Qual a temperatura da água hoje em qualquer litoral, e as ondas da semana.',
+    },
+    {
       to: '/pt/que-luz-e-essa-no-ceu',
       title: 'Que luz é essa no céu?',
       text: 'Planeta, estrela ou satélite: o que há de mais brilhante acima do seu horizonte agora, e para onde olhar.',
@@ -136,6 +141,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/wassertemperatur-meer',
+      title: 'Wassertemperatur im Meer',
+      text: 'Wie warm das Meer heute an jeder Küste ist, und die Wellen der Woche.',
+    },
+    {
       to: '/de/was-ist-das-licht-am-himmel',
       title: 'Was ist das Licht am Himmel?',
       text: 'Planet, Stern oder Satellit: das Hellste über Ihrem Horizont, und wohin Sie schauen müssen.',
@@ -247,6 +257,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/temperature-de-la-mer',
+      title: 'Température de la mer',
+      text: 'La température de l’eau aujourd’hui sur toutes les côtes, et les vagues de la semaine.',
     },
     {
       to: '/fr/quelle-est-cette-lumiere-dans-le-ciel',

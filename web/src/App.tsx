@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const SeaTemperaturePage = lazyPage(() => import('./pages/SeaTemperaturePage'));
 const BrightLightsPage = lazyPage(() => import('./pages/BrightLightsPage'));
 const MoonriseMoonsetPage = lazyPage(() => import('./pages/MoonriseMoonsetPage'));
 const SunsetForecastPage = lazyPage(() => import('./pages/SunsetForecastPage'));
@@ -355,6 +356,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['sea-temperature', SeaTemperaturePage],
+  ['es/temperatura-del-mar', SeaTemperaturePage],
+  ['pt/temperatura-do-mar', SeaTemperaturePage],
+  ['de/wassertemperatur-meer', SeaTemperaturePage],
+  ['fr/temperature-de-la-mer', SeaTemperaturePage],
   ['whats-that-light', BrightLightsPage],
   ['es/que-es-esa-luz-en-el-cielo', BrightLightsPage],
   ['pt/que-luz-e-essa-no-ceu', BrightLightsPage],

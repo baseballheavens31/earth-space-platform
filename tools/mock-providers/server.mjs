@@ -828,6 +828,23 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  if (url.pathname === '/openmeteo-marine/v1/marine') {
+    // Sea near coastal points (longitude east of -10 and lat under 45, or the US coasts); null inland (Madrid).
+    const lat = Number(url.searchParams.get('latitude')), lon = Number(url.searchParams.get('longitude'));
+    const inland = Math.abs(lat - 40.42) < 0.2 && Math.abs(lon + 3.7) < 0.2;
+    const v = (x) => (inland ? null : x);
+    const time = [], sst = [], daily = { time: [], wave_height_max: [], wave_direction_dominant: [], wave_period_max: [] };
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(Date.UTC(2027, 6, 10 + d)).toISOString().slice(0, 10);
+      daily.time.push(date);
+      daily.wave_height_max.push(v([0.6, 0.8, 1.4, 2.1, 1.1, 0.7, 0.5][d]));
+      daily.wave_direction_dominant.push(v(225));
+      daily.wave_period_max.push(v(7));
+      for (let h = 0; h < 24; h += 6) { time.push(`${date}T${String(h).padStart(2, '0')}:00`); sst.push(v(21 + d * 0.2)); }
+    }
+    return send(res, 200, JSON.stringify({ latitude: lat - 0.05, longitude: lon - 0.05, current: { sea_surface_temperature: v(21.4), wave_height: v(0.6), wave_direction: v(225), wave_period: v(6.5) }, hourly: { time, sea_surface_temperature: sst }, daily }));
+  }
+
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
     // Seven evenings, sunset 18:41: great, rain, low overcast, clear, then broken high cloud (great).
     const plan = [[5, 40, 50, 0], [30, 60, 60, 3], [95, 20, 10, 0], [0, 0, 0, 0], [20, 10, 30, 0], [20, 10, 30, 0], [20, 10, 30, 0]];

@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/temperatura-del-mar',
+    title: 'Temperatura del mar',
+    text: 'A qué temperatura está hoy el agua en cualquier costa, y las olas de la semana.',
+  },
+  {
     to: '/es/que-es-esa-luz-en-el-cielo',
     title: '¿Qué es esa luz en el cielo?',
     text: 'Planeta, estrella o satélite: lo más brillante sobre tu horizonte ahora y hacia dónde mirar.',
