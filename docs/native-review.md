@@ -115,6 +115,17 @@ For each language, check that the wording is natural, correct for the audience (
 | German | — | ☐ |
 | French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique est commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
 
+## 2027 eclipse: heat and travel advice
+
+**English:** In early August, Upper Egypt and Libya are often above 40 °C by midday. Totality comes in the morning, but carry water and shade. Parts of the path cross countries where governments advise against travel, including Libya, Yemen and Somalia. Check your own government’s travel advice before booking.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | A principios de agosto, el Alto Egipto y Libia superan a menudo los 40 °C a mediodía. La totalidad es por la mañana, pero lleva agua y busca sombra. Parte de la franja cruza países a los que los gobiernos desaconsejan viajar, como Libia, Yemen y Somalia. Consulta las recomendaciones de viaje de tu gobierno antes de reservar. | ☐ |
+| Brazilian Portuguese | No início de agosto, o Alto Egito e a Líbia passam muitas vezes dos 40 °C ao meio-dia. A totalidade é de manhã, mas leve água e procure sombra. Parte da faixa cruza países para os quais os governos desaconselham viagens, como Líbia, Iêmen e Somália. Consulte as recomendações de viagem do seu governo antes de reservar. | ☐ |
+| German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber nehmen Sie Wasser und Schatten mit. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
+| French | Début août, la Haute-Égypte et la Libye dépassent souvent 40 °C à midi. La totalité a lieu le matin, mais prévoyez de l’eau et de l’ombre. Une partie de la bande traverse des pays où les gouvernements déconseillent de se rendre, dont la Libye, le Yémen et la Somalie. Consultez les conseils aux voyageurs de votre pays avant de réserver. | ☐ |
+
 ## Aurora: regional visibility
 
 | Language | Text | Reviewed |

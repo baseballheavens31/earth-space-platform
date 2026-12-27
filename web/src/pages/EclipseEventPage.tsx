@@ -22,6 +22,7 @@ import { ECLIPSE_MESSAGES, type EclipseMessages } from '../i18n/messages/eclipse
 import type { Formats } from '../i18n/format';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { cityName, countryName } from '../i18n/places';
+import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { useI18n } from '../i18n/useLocale';
 import { eclipseBase } from '../i18n/twins';
 import NotFound from './NotFound';
@@ -111,7 +112,9 @@ export default function EclipseEventPage() {
     const rows = ECLIPSE_CITIES.map((c) => ({ c, v: lunarEclipseView(found.eclipse as LunarEclipse, c.lat, c.lon) }));
     return {
       body: 'lunar' as const,
-      seen: rows.filter((r) => r.v.visibility !== 'none').sort((a, b) => (a.v.visibility === 'all' ? -1 : 1) - (b.v.visibility === 'all' ? -1 : 1)),
+      seen: rows
+        .filter((r) => r.v.visibility !== 'none')
+        .sort((a, b) => (a.v.visibility === 'all' ? -1 : 1) - (b.v.visibility === 'all' ? -1 : 1)),
       unseen: rows.filter((r) => r.v.visibility === 'none').map((r) => r.c.name),
     };
   }, [found]);
@@ -120,8 +123,14 @@ export default function EclipseEventPage() {
     if (!found) return null;
     const p = found.eclipse.peak.getTime();
     const all = [
-      ...upcomingSolarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('solar', e.kind, e.peak, locale) })),
-      ...upcomingLunarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({ peak: e.peak, label: eclipseTitle('lunar', e.kind, e.peak, locale) })),
+      ...upcomingSolarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({
+        peak: e.peak,
+        label: eclipseTitle('solar', e.kind, e.peak, locale),
+      })),
+      ...upcomingLunarEclipses(new Date(p - 3 * 365 * 86_400_000), 8).map((e) => ({
+        peak: e.peak,
+        label: eclipseTitle('lunar', e.kind, e.peak, locale),
+      })),
     ].sort((a, b) => a.peak.getTime() - b.peak.getTime());
     return {
       // Only eclipses still to come have pages (the site is rebuilt daily), so a past one gets no link.
@@ -146,7 +155,12 @@ export default function EclipseEventPage() {
   const lunar = e as LunarEclipse;
   const crumbs =
     locale === 'en'
-      ? [{ label: m.crumbs.home, to: '/' }, { label: m.crumbs.sky, to: '/sky' }, { label: m.crumbs.eclipses, to: '/eclipses' }, { label: f.utcDate(e.peak) }]
+      ? [
+          { label: m.crumbs.home, to: '/' },
+          { label: m.crumbs.sky, to: '/sky' },
+          { label: m.crumbs.eclipses, to: '/eclipses' },
+          { label: f.utcDate(e.peak) },
+        ]
       : [{ label: m.crumbs.home, to: prefix }, { label: m.crumbs.eclipses, to: eclipsesHome }, { label: f.utcDate(e.peak) }];
 
   return (
@@ -171,14 +185,20 @@ export default function EclipseEventPage() {
           <div className="border-t border-border pt-3">
             <dt className="text-sm text-muted">{m.whereGreatest}</dt>
             <dd className="mt-1 font-display text-xl">
-              {found.eclipse.latitude !== null && found.eclipse.longitude !== null ? m.coord(found.eclipse.latitude, found.eclipse.longitude) : m.edgeOnly}
+              {found.eclipse.latitude !== null && found.eclipse.longitude !== null
+                ? m.coord(found.eclipse.latitude, found.eclipse.longitude)
+                : m.edgeOnly}
             </dd>
           </div>
         ) : (
           <div className="border-t border-border pt-3">
             <dt className="text-sm text-muted">{e.kind === 'total' ? m.totalityLasts : m.inDarkShadow}</dt>
             <dd className="mt-1 font-display text-xl">
-              {lunar.total ? dur(m, lunar.total.start, lunar.total.end) : lunar.partial ? m.atMost(f.pct(lunar.obscuration)) : m.penumbralOnly}
+              {lunar.total
+                ? dur(m, lunar.total.start, lunar.total.end)
+                : lunar.partial
+                  ? m.atMost(f.pct(lunar.obscuration))
+                  : m.penumbralOnly}
             </dd>
           </div>
         )}
@@ -195,6 +215,12 @@ export default function EclipseEventPage() {
           </div>
         )}
       </dl>
+
+      {date === '2027-08-02' && (
+        <p className="mt-6 max-w-prose rounded-lg border border-border bg-surface px-4 py-3">
+          <Link to={ECLIPSE_2027_MESSAGES[locale].path}>{ECLIPSE_2027_MESSAGES[locale].hubLink}</Link>
+        </p>
+      )}
 
       {found.body === 'solar' && (
         <section aria-labelledby="map-heading" className="mt-14">
@@ -220,7 +246,11 @@ export default function EclipseEventPage() {
                       : []
                   }
                   place={{ lat: place.lat, lon: place.lon, name: placeName }}
-                  greatest={found.eclipse.latitude !== null && found.eclipse.longitude !== null ? [found.eclipse.latitude, found.eclipse.longitude] : null}
+                  greatest={
+                    found.eclipse.latitude !== null && found.eclipse.longitude !== null
+                      ? [found.eclipse.latitude, found.eclipse.longitude]
+                      : null
+                  }
                   ariaLabel={m.mapLabel(e.kind, f.utcDate(e.peak))}
                 />
               </Suspense>
@@ -244,7 +274,12 @@ export default function EclipseEventPage() {
             <div className="mt-4 border-l-4 border-trace bg-surface px-5 py-4">
               <p className="font-display text-2xl">{solarSummary(ctx, local)}</p>
               <p className="mt-2">
-                {m.localTimes(f.time(local.start.time, place.tz), f.time(local.peak.time, place.tz), f.time(local.end.time, place.tz), f.day(local.peak.time, place.tz))}
+                {m.localTimes(
+                  f.time(local.start.time, place.tz),
+                  f.time(local.peak.time, place.tz),
+                  f.time(local.end.time, place.tz),
+                  f.day(local.peak.time, place.tz),
+                )}
                 {local.visibility === 'part' ? m.sunDownPart : ''}
               </p>
             </div>
@@ -254,7 +289,11 @@ export default function EclipseEventPage() {
         ) : (
           <div className="mt-4">
             <p className="font-medium">
-              {localLunar?.visibility === 'all' ? m.moonWhole(placeName) : localLunar?.visibility === 'part' ? m.moonPart(placeName) : m.moonDown(placeName)}
+              {localLunar?.visibility === 'all'
+                ? m.moonWhole(placeName)
+                : localLunar?.visibility === 'part'
+                  ? m.moonPart(placeName)
+                  : m.moonDown(placeName)}
             </p>
             {localLunar?.visibility !== 'none' && <LunarTimes ctx={ctx} e={lunar} tz={place.tz} />}
           </div>
@@ -281,17 +320,36 @@ export default function EclipseEventPage() {
               <caption className="sr-only">{m.tableCaption}</caption>
               <thead className="text-sm text-muted">
                 <tr>
-                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.city}</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.begins}</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.greatest}</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.ends}</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">{m.cols.covered}</th>
-                  <th scope="col" className="py-2 font-medium">{e.kind === 'annular' ? m.cols.ring : m.cols.totality}</th>
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    {m.cols.city}
+                  </th>
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    {m.cols.begins}
+                  </th>
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    {m.cols.greatest}
+                  </th>
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    {m.cols.ends}
+                  </th>
+                  <th scope="col" className="py-2 pr-4 font-medium">
+                    {m.cols.covered}
+                  </th>
+                  <th scope="col" className="py-2 font-medium">
+                    {e.kind === 'annular' ? m.cols.ring : m.cols.totality}
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {cities.seen.map(({ c, v }) => (
-                  <SolarRow key={c.name} ctx={ctx} name={cityName(c.name, locale)} country={countryName(c.country, locale)} tz={c.tz} v={v as LocalSolarEclipse} />
+                  <SolarRow
+                    key={c.name}
+                    ctx={ctx}
+                    name={cityName(c.name, locale)}
+                    country={countryName(c.country, locale)}
+                    tz={c.tz}
+                    v={v as LocalSolarEclipse}
+                  />
                 ))}
               </tbody>
             </table>
@@ -310,7 +368,9 @@ export default function EclipseEventPage() {
             ))}
           </ul>
         )}
-        {cities.unseen.length > 0 && <p className="mt-4 text-sm text-muted">{m.notVisibleFrom(cities.unseen.map((n) => cityName(n, locale)).join(', '))}</p>}
+        {cities.unseen.length > 0 && (
+          <p className="mt-4 text-sm text-muted">{m.notVisibleFrom(cities.unseen.map((n) => cityName(n, locale)).join(', '))}</p>
+        )}
         <p className="mt-2 text-sm text-muted">{m.timesNote}</p>
       </section>
 

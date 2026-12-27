@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/eclipse-2027',
+      title: 'Eclipse total de 2027',
+      text: 'O eclipse de 2 de agosto de 2027: onde ver, quanto dura a totalidade e as chances de céu limpo.',
+    },
+    {
       to: '/pt/constelacoes',
       title: 'Constelações',
       text: 'As 88 constelações: quando ver cada uma, suas estrelas mais brilhantes e um mapa de cada desenho.',
@@ -94,6 +99,11 @@ const de: HubMessages = {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: '/de/sonnenfinsternis-2027',
+      title: 'Sonnenfinsternis 2027',
+      text: 'Die totale Finsternis am 2. August 2027: wo man sie sieht, wie lange sie dauert und wie oft es dort klar ist.',
     },
     {
       to: '/de/sternbilder',
@@ -166,6 +176,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/eclipse-2027',
+      title: 'Éclipse totale de 2027',
+      text: 'L’éclipse du 2 août 2027 : où la voir, la durée de la totalité et les chances de ciel dégagé.',
     },
     {
       to: '/fr/constellations',
