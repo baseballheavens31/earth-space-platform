@@ -14,6 +14,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - `tools/check-i18n-html.mjs` runs at the end of `npm run build`: on the built HTML, lang, self canonical, real Spanish or Portuguese text in the prerendered body, reciprocal full-URL hreflang with x-default to English, and matching sitemap alternates. The build fails on any problem.
 
 ## Translated so far
+- Constellations and the list of 88: /es/constelaciones/<slug>, /pt/constelacoes/<slug>, /de/sternbilder/<slug>, /fr/constellations/<slug> (Latin slugs kept).
 - City pages and the city list: /es/ciudades/<slug>, /pt/cidades/<slug>, /de/staedte/<slug>, /fr/villes/<slug> (English slugs kept).
 - Hurricanes (French only, for the Antilles and French Guiana): /fr/ouragans. Spanish has /es/huracanes; no Portuguese or German page (little hurricane risk for those audiences).
 - Month by month: /es/mes/YYYY-MM, /pt/mes/YYYY-MM, /de/monat/YYYY-MM, /fr/mois/YYYY-MM (same months as English; no undated twin of /month).

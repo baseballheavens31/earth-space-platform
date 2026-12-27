@@ -79,13 +79,14 @@ export function visibleLatitudes(c: Constellation): { north: number; south: numb
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** The month it is highest in the south (north, in the southern hemisphere) at about 9 pm local time. */
-export function bestMonth(ra: number): string {
+/** Month index (0 = January) when it is highest in the south (north, in the southern hemisphere) at about 9 pm. */
+export function bestMonthIndex(ra: number): number {
   // At 9 pm the meridian is about 135° of right ascension east of the Sun; the Sun is at RA 0 around 21 March.
   const sunRa = (((ra - 135) % 360) + 360) % 360;
   const days = (sunRa / 360) * 365.25;
-  const d = new Date(Date.UTC(2026, 2, 21) + days * 86_400_000);
-  return MONTHS[d.getUTCMonth()]!;
+  return new Date(Date.UTC(2026, 2, 21) + days * 86_400_000).getUTCMonth();
 }
+export const bestMonth = (ra: number): string => MONTHS[bestMonthIndex(ra)]!;
 
 /** Orthographic projection around the constellation's centre, for drawing a small chart. */
 export function projector(ra0: number, dec0: number, scale: number) {

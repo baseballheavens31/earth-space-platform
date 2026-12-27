@@ -21,6 +21,11 @@ const PAGES = [
     title: 'Calendario lunar',
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
+  {
+    to: '/es/constelaciones',
+    title: 'Constelaciones',
+    text: 'Las 88 constelaciones: cuándo ver cada una, sus estrellas más brillantes y un mapa de cada figura.',
+  },
   { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 334 ciudades del mundo.' },
   {
     to: monthPath(monthOfDate(new Date()), 'es'),

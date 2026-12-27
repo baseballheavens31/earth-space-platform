@@ -7,7 +7,7 @@ import { STATIC_ROUTES as BASE_ROUTES } from './lib/routeMeta';
 import { cityListRoute, cityRoutes } from './lib/cityRoutes';
 import { eclipseRoutes } from './lib/eclipseRoutes';
 import { monthRoutes } from './lib/monthRoundup';
-import { constellationRoutes } from './lib/constellationRoutes';
+import { constellationListRoute, constellationRoutes } from './lib/constellationRoutes';
 
 export { SITE_NAME, titleForRoute } from './lib/routeMeta';
 /** Every page to prerender: the fixed pages plus one per eclipse in the next five years. */
@@ -26,6 +26,7 @@ export const STATIC_ROUTES = [
   ...cityRoutes(),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l)]),
   ...constellationRoutes(),
+  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [constellationListRoute(l), ...constellationRoutes(l)]),
 ];
 export { alternates } from './i18n/twins';
 export { LOCALES, localeOfPath } from './i18n/locales';

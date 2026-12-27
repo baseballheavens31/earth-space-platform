@@ -27,6 +27,11 @@ const pt = {
       title: 'Calendário lunar',
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
+    {
+      to: '/pt/constelacoes',
+      title: 'Constelações',
+      text: 'As 88 constelações: quando ver cada uma, suas estrelas mais brilhantes e um mapa de cada desenho.',
+    },
     { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 334 cidades do mundo.' },
     {
       to: thisMonth('pt'),
@@ -89,6 +94,11 @@ const de: HubMessages = {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: '/de/sternbilder',
+      title: 'Sternbilder',
+      text: 'Alle 88 Sternbilder: wann man sie sieht, ihre hellsten Sterne und eine Karte jeder Figur.',
     },
     {
       to: '/de/staedte',
@@ -156,6 +166,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/constellations',
+      title: 'Constellations',
+      text: 'Les 88 constellations : quand voir chacune, leurs étoiles les plus brillantes et une carte de chaque figure.',
     },
     { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 334 villes du monde.' },
     {
