@@ -22,6 +22,7 @@ export const TWINS: Twin[] = [
   { en: '/frost-dates', es: '/es/heladas', pt: '/pt/geadas', de: '/de/frosttermine', fr: '/fr/gelees' },
   { en: '/daylight-saving-time', es: '/es/cambio-de-hora', pt: '/pt/horario-de-verao', de: '/de/zeitumstellung', fr: '/fr/changement-heure' },
   { en: '/pollen', es: '/es/polen', pt: '/pt/polen', de: '/de/pollenflug', fr: '/fr/pollens' },
+  { en: '/whats-that-light', es: '/es/que-es-esa-luz-en-el-cielo', pt: '/pt/que-luz-e-essa-no-ceu', de: '/de/was-ist-das-licht-am-himmel', fr: '/fr/quelle-est-cette-lumiere-dans-le-ciel' },
   { en: '/moonrise-moonset', es: '/es/salida-y-puesta-de-la-luna', pt: '/pt/nascer-e-por-da-lua', de: '/de/mondaufgang', fr: '/fr/lever-et-coucher-de-la-lune' },
   { en: '/sunset-forecast', es: '/es/prevision-atardecer', pt: '/pt/previsao-por-do-sol', de: '/de/sonnenuntergang-vorhersage', fr: '/fr/prevision-coucher-soleil' },
   { en: '/natural-hazard-risk', es: '/es/riesgo-desastres-naturales', pt: '/pt/risco-desastres-naturais', de: '/de/naturgefahren-usa', fr: '/fr/risques-naturels-usa' },

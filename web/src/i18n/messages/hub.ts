@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/que-luz-e-essa-no-ceu',
+      title: 'Que luz é essa no céu?',
+      text: 'Planeta, estrela ou satélite: o que há de mais brilhante acima do seu horizonte agora, e para onde olhar.',
+    },
+    {
       to: '/pt/nascer-e-por-da-lua',
       title: 'Nascer e pôr da Lua',
       text: 'A que horas a Lua nasce e se põe em cada dia do mês, e em que ponto do horizonte.',
@@ -131,6 +136,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/was-ist-das-licht-am-himmel',
+      title: 'Was ist das Licht am Himmel?',
+      text: 'Planet, Stern oder Satellit: das Hellste über Ihrem Horizont, und wohin Sie schauen müssen.',
+    },
+    {
       to: '/de/mondaufgang',
       title: 'Mondaufgang und Monduntergang',
       text: 'Wann der Mond an jedem Tag des Monats auf- und untergeht, und wo am Horizont.',
@@ -237,6 +247,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/quelle-est-cette-lumiere-dans-le-ciel',
+      title: 'Quelle est cette lumière dans le ciel ?',
+      text: 'Planète, étoile ou satellite : les astres les plus brillants au-dessus de votre horizon, et où regarder.',
     },
     {
       to: '/fr/lever-et-coucher-de-la-lune',

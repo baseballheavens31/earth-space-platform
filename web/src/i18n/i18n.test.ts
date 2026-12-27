@@ -21,6 +21,7 @@ import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
 import { FROST_MESSAGES } from './messages/frost';
 import { DST_MESSAGES } from './messages/dst';
 import { POLLEN_MESSAGES } from './messages/pollen';
+import { BRIGHT_LIGHTS_MESSAGES } from './messages/brightLights';
 import { MOON_TIMES_MESSAGES } from './messages/moonTimes';
 import { SUNSET_MESSAGES } from './messages/sunset';
 import { HAZARD_RISK_MESSAGES } from './messages/hazardRisk';
@@ -104,6 +105,7 @@ describe('translated pages', () => {
       walk(FROST_MESSAGES.en, FROST_MESSAGES[loc], 'frost', loc);
       walk(DST_MESSAGES.en, DST_MESSAGES[loc], 'dst', loc);
       walk(POLLEN_MESSAGES.en, POLLEN_MESSAGES[loc], 'pollen', loc);
+      walk(BRIGHT_LIGHTS_MESSAGES.en, BRIGHT_LIGHTS_MESSAGES[loc], 'brightLights', loc);
       walk(MOON_TIMES_MESSAGES.en, MOON_TIMES_MESSAGES[loc], 'moonTimes', loc);
       walk(SUNSET_MESSAGES.en, SUNSET_MESSAGES[loc], 'sunset', loc);
       walk(HAZARD_RISK_MESSAGES.en, HAZARD_RISK_MESSAGES[loc], 'hazardRisk', loc);
