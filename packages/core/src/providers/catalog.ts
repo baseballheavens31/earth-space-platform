@@ -173,6 +173,22 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
     verifiedAt: '2026-12-27',
     phase: 4,
   },
+  {
+    id: 'fema-nri',
+    name: 'FEMA National Risk Index',
+    homepageUrl: 'https://hazards.fema.gov/nri/',
+    requiresKey: false,
+    licenseSummary: 'US federal government data, public domain. Credit FEMA as the source.',
+    attributionText: 'Data: FEMA National Risk Index.',
+    commercialUse: 'permitted',
+    rateLimitNote: 'Served from FEMA’s ArcGIS Online feature services; no published limit. One query per place lookup.',
+    integrationNotes: [
+      'Census-tract layer National_Risk_Index_Census_Tracts, queried by point from the browser (CORS open). December 2025 release has 18 hazards; riverine flooding became inland flooding (IFLD).',
+      'Used by /natural-hazard-risk and its translations. A planning index, not a warning.',
+    ],
+    verifiedAt: '2026-12-27',
+    phase: 4,
+  },
 ];
 
 export function getProvider(id: string): ProviderInfo | undefined {
