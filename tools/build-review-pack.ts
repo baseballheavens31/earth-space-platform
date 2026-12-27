@@ -11,6 +11,7 @@ import { QUAKE_MESSAGES } from '../web/src/i18n/messages/quakes';
 import { HUB_MESSAGES } from '../web/src/i18n/messages/hub';
 import { WIDGET_MESSAGES } from '../web/src/i18n/messages/widgets';
 import { HURRICANE_MESSAGES } from '../web/src/i18n/messages/hurricanes';
+import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -80,5 +81,10 @@ for (const it of items) {
   md += '\n';
 }
 md += `## Also to review (not safety)\n\nMeteor shower and comet names (\`messages/meteors.ts\`), Moon phase names (\`messages/widgets.ts\`), Moon page text (\`messages/moon.ts\`), eclipse notes per country (\`messages/hub.ts\`), and the legal pages once written (privacy, terms), which need a lawyer as well.\n`;
+md += `\n## City names (not safety, but what people search for)\n\nCity names that differ from English, in \`web/src/i18n/cityNames.ts\`. Check that each is the name a reader would type into a search engine; names not listed stay as in English.\n\n`;
+for (const [l, name] of LANGS) {
+  const list = Object.entries(CITY_EXONYMS[l] ?? {}).map(([en, x]) => `${en} → ${x}`);
+  md += `**${name}** (${list.length}): ${list.join('; ')}\n\n`;
+}
 writeFileSync('docs/native-review.md', md);
 console.log(`docs/native-review.md: ${items.length} texts x ${LANGS.length} languages`);

@@ -15,6 +15,7 @@ export const ECLIPSES: Twin = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/ec
 /** Fixed pages. */
 export const TWINS: Twin[] = [
   { en: '/', es: '/es', pt: '/pt', de: '/de', fr: '/fr' },
+  { en: '/cities', es: '/es/ciudades', pt: '/pt/cidades', de: '/de/staedte', fr: '/fr/villes' },
   { en: '/earthquakes', es: '/es/terremotos', pt: '/pt/terremotos', de: '/de/erdbeben', fr: '/fr/seismes' },
   { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
   ECLIPSES,
@@ -26,10 +27,12 @@ export const TWINS: Twin[] = [
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
+export const CITY_PAGES: Twin = { en: '/cities', es: '/es/ciudades', pt: '/pt/cidades', de: '/de/staedte', fr: '/fr/villes' };
 export const MONTHS: Twin = { en: '/month', es: '/es/mes', pt: '/pt/mes', de: '/de/monat', fr: '/fr/mois' };
 export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
   { base: ECLIPSES, slug: /^\d{4}-\d{2}-\d{2}$/ },
   { base: MONTHS, slug: /^\d{4}-\d{2}$/ },
+  { base: CITY_PAGES, slug: /^[a-z0-9-]+$/ },
 ];
 
 /** Every language version of a page, itself included; just the page itself when it has no translation. */

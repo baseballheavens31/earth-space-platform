@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 9, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 10, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1407,6 +1407,28 @@ await step('privacy, terms and about pages, linked from every footer', async () 
   expect(await page.$('footer a[href="/privacy"]') && await page.$('footer a[href="/terms"]'), 'English footer links');
   await go('/fr/ouragans');
   expect(await page.$('footer a[href="/privacy"]'), 'translated footer links to privacy');
+});
+
+await step('city pages in four languages, with local city names and accent-free search', async () => {
+  await go('/es/ciudades/london');
+  await waitMain(/Londres: el Sol, la Luna y el cielo/);
+  await waitMain(/Amanecer/);
+  await waitMain(/Auroras boreales en Londres/);
+  expect(await page.$('main a[href^="/es/eclipses/"]'), 'Spanish city page links to Spanish eclipse pages');
+  await go('/es/ciudades');
+  await page.type('main input[type="search"]', 'bogota');
+  await waitMain(/Bogotá/);
+  await go('/pt/cidades/cairo');
+  await waitMain(/Cairo: o Sol, a Lua e o céu/);
+  await go('/de/staedte/beijing');
+  await waitMain(/Peking: Sonne, Mond und Himmel/);
+  await waitMain(/Sonnenaufgang/);
+  await go('/fr/villes/cairo');
+  await waitMain(/Le Caire : le Soleil, la Lune et le ciel/);
+  await go('/fr/villes');
+  await page.type('main input[type="search"]', 'pekin');
+  await waitMain(/Pékin/);
+  expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
 });
 
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {

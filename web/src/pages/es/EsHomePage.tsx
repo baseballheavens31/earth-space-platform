@@ -21,6 +21,7 @@ const PAGES = [
     title: 'Calendario lunar',
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
+  { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 334 ciudades del mundo.' },
   {
     to: monthPath(monthOfDate(new Date()), 'es'),
     title: 'Este mes en la Tierra y en el cielo',
