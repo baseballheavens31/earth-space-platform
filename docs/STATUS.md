@@ -836,3 +836,8 @@ Checks: 209 web unit tests, 173 click-through steps, 2,562 pages with no broken 
 
 /feels-like-temperature, /es/sensacion-termica, /pt/sensacao-termica, /de/gefuehlte-temperatur, /fr/temperature-ressentie: enter temperature, wind and humidity (°C and km/h or °F and mph, converting the inputs when switched) to get the wind chill (NWS/Environment Canada 2001 formula, at 10 °C or colder with wind over 4.8 km/h) or heat index (NWS Rothfusz regression with its adjustments, from 27 °C), with NWS heat bands and Environment Canada frostbite times. Says plainly when neither applies, and refuses values outside -60 to 50 °C. Formulas in web/src/lib/feelsLike.ts, tested against the NWS charts (0 °F at 15 mph is -19 °F; 90 °F at 70% is 106 °F).
 Checks: 212 web unit tests, 174 click-through steps, 2,567 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 94 (2026-12-27): how far away is the storm, in five languages
+
+/thunder-distance, /es/distancia-de-una-tormenta, /pt/distancia-do-trovao, /de/gewitter-entfernung, /fr/distance-orage: tap once at the flash and again at the thunder (or type the seconds) to get the distance to the strike in km and miles, using the speed of sound for the air temperature, with a NWS-based safety message (under 10 s very close, up to 30 s within striking distance) and "when thunder roars, go indoors" plus the 30-minute rule. Math in web/src/lib/thunder.ts with unit tests.
+Checks: 214 web unit tests, 175 click-through steps, 2,572 pages with no broken links, translated pages and structured data pass, accessibility clean.

@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/distancia-de-una-tormenta',
+    title: '¿A qué distancia está la tormenta?',
+    text: 'Cronometra del relámpago al trueno y sabrás a qué distancia cayó el rayo.',
+  },
+  {
     to: '/es/sensacion-termica',
     title: 'Sensación térmica',
     text: 'Calcula el enfriamiento por viento y el índice de calor, con avisos de congelación y de calor.',

@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 144 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 145 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 83 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 84 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 23, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 24, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,29 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('thunder distance: tap timer and typed seconds, in five languages', async () => {
+  await go('/thunder-distance');
+  await page.click('main section button');
+  await page.waitForFunction(() => /Counting: /.test(document.querySelector('main')?.textContent ?? ''));
+  await new Promise((r) => setTimeout(r, 1200));
+  await page.click('main section button');
+  await page.waitForFunction(() => /The lightning struck about 0\.\d km/.test(document.querySelector('#thunder-result')?.textContent ?? ''));
+  expect(/Very close/.test(await page.$eval('#thunder-result', (e) => e.textContent)), 'very close band');
+  const secs = (await page.$$('main form input'))[0];
+  await secs.evaluate((e) => e.select());
+  await secs.type('15');
+  await page.waitForFunction(() => /about 5\.1 km \(3\.2 miles\)/.test(document.querySelector('#thunder-result')?.textContent ?? ''));
+  await waitMain(/Within striking distance/);
+  await go('/es/distancia-de-una-tormenta');
+  await waitMain(/¡Relámpago!/);
+  await go('/de/gewitter-entfernung');
+  await waitMain(/Hören Sie Donner/);
+  await go('/fr/distance-orage');
+  await waitMain(/Quand le tonnerre gronde/);
+  await go('/pt/distancia-do-trovao');
+  await waitMain(/Ouviu trovão/);
 });
 
 await step('feels-like calculator: wind chill and heat index, in five languages', async () => {

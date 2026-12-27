@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/distancia-do-trovao',
+      title: 'A que distância está a tempestade?',
+      text: 'Cronometre do relâmpago ao trovão e saiba a que distância o raio caiu.',
+    },
+    {
       to: '/pt/sensacao-termica',
       title: 'Sensação térmica',
       text: 'Calcule o resfriamento pelo vento e o índice de calor, com alertas de congelamento e de calor.',
@@ -151,6 +156,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/gewitter-entfernung',
+      title: 'Wie weit ist das Gewitter?',
+      text: 'Stoppen Sie die Zeit von Blitz bis Donner und erfahren Sie, wie weit der Einschlag entfernt war.',
+    },
+    {
       to: '/de/gefuehlte-temperatur',
       title: 'Gefühlte Temperatur',
       text: 'Windchill und Hitzeindex berechnen, mit Hinweisen zu Erfrierung und Hitze.',
@@ -277,6 +287,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/distance-orage',
+      title: 'À quelle distance est l’orage ?',
+      text: 'Chronométrez de l’éclair au tonnerre pour savoir à quelle distance la foudre est tombée.',
     },
     {
       to: '/fr/temperature-ressentie',
