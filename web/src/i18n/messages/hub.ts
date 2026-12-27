@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/horario-de-verao',
+      title: 'Horário de verão',
+      text: 'Quando os relógios adiantam e atrasam em cada país, este ano e no próximo.',
+    },
+    {
       to: '/pt/geadas',
       title: 'Datas de geada',
       text: 'Quando costumam ocorrer a primeira e a última geada do ano onde você está, com 30 anos de dados.',
@@ -104,6 +109,11 @@ const de: HubMessages = {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: '/de/zeitumstellung',
+      title: 'Zeitumstellung',
+      text: 'Wann die Uhren in jedem Land vor- und zurückgestellt werden, dieses und nächstes Jahr.',
     },
     {
       to: '/de/frosttermine',
@@ -186,6 +196,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/changement-heure',
+      title: 'Changement d’heure',
+      text: 'Quand avancer et reculer les horloges dans chaque pays, cette année et l’an prochain.',
     },
     {
       to: '/fr/gelees',

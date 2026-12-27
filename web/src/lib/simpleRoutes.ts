@@ -2,6 +2,8 @@
 import { LOCALE_LIST, type Locale } from '../i18n/locales';
 import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { FROST_MESSAGES } from '../i18n/messages/frost';
+import { DST_MESSAGES } from '../i18n/messages/dst';
+import { SUPPORT_MESSAGES } from '../i18n/messages/support';
 import type { RouteMeta } from './routeMeta';
 
 type Meta = { path: string; metaTitle: string; description: string };
@@ -9,6 +11,9 @@ type Meta = { path: string; metaTitle: string; description: string };
 const PAGES: [Record<Locale, Meta>, boolean][] = [
   [ECLIPSE_2027_MESSAGES, false],
   [FROST_MESSAGES, true],
+  [DST_MESSAGES, false],
+  // The support page exists only once there is a tip link.
+  ...(import.meta.env.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
 ];
 
 export const simpleRoutes = (): RouteMeta[] =>

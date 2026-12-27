@@ -20,6 +20,7 @@ export const TWINS: Twin[] = [
   { en: '/about', es: '/es/acerca-de', pt: '/pt/sobre', de: '/de/ueber-uns', fr: '/fr/a-propos' },
   { en: '/eclipse-2027', es: '/es/eclipse-2027', pt: '/pt/eclipse-2027', de: '/de/sonnenfinsternis-2027', fr: '/fr/eclipse-2027' },
   { en: '/frost-dates', es: '/es/heladas', pt: '/pt/geadas', de: '/de/frosttermine', fr: '/fr/gelees' },
+  { en: '/daylight-saving-time', es: '/es/cambio-de-hora', pt: '/pt/horario-de-verao', de: '/de/zeitumstellung', fr: '/fr/changement-heure' },
   { en: '/cities', es: '/es/ciudades', pt: '/pt/cidades', de: '/de/staedte', fr: '/fr/villes' },
   { en: '/constellations', es: '/es/constelaciones', pt: '/pt/constelacoes', de: '/de/sternbilder', fr: '/fr/constellations' },
   { en: '/earthquakes', es: '/es/terremotos', pt: '/pt/terremotos', de: '/de/erdbeben', fr: '/fr/seismes' },

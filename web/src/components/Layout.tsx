@@ -7,12 +7,13 @@ import { LogoMark } from './LogoMark';
 import { ThemeChoice, ThemeToggle } from './ThemeControls';
 import { EARTH_LINKS, NavMenu, SPACE_LINKS } from './NavMenu';
 import { SearchBox } from './SearchBox';
-import { IS_NON_PRODUCTION_SOURCE } from '../lib/config';
+import { IS_NON_PRODUCTION_SOURCE, TIP_URL } from '../lib/config';
 import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { LOCALES } from '../i18n/locales';
 import { TWINS } from '../i18n/twins';
 import { useDocumentLang, useI18n } from '../i18n/useLocale';
 import { LEGAL_MESSAGES } from '../i18n/messages/legal';
+import { SUPPORT_MESSAGES } from '../i18n/messages/support';
 
 const NAV = [{ to: '/place', label: 'Your place' }];
 
@@ -180,6 +181,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
+                {TIP_URL && (
+                  <li>
+                    <Link to={SUPPORT_MESSAGES[locale].path}>{SUPPORT_MESSAGES[locale].footer}</Link>
+                  </li>
+                )}
                 {(['privacy', 'terms', 'about'] as const).map((k) => (
                   <li key={k}>
                     <Link to={LEGAL_MESSAGES[locale][k].path}>{LEGAL_MESSAGES[locale][k].crumb}</Link>
@@ -261,6 +267,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
+                {TIP_URL && (
+                  <li>
+                    <Link to={SUPPORT_MESSAGES[locale].path}>{SUPPORT_MESSAGES[locale].footer}</Link>
+                  </li>
+                )}
                 {(['privacy', 'terms', 'about'] as const).map((k) => (
                   <li key={k}>
                     <Link to={LEGAL_MESSAGES[locale][k].path}>{LEGAL_MESSAGES[locale][k].crumb}</Link>
@@ -285,6 +296,7 @@ export function Layout() {
                   title: 'This site',
                   links: [
                     { to: '/about', label: 'About' },
+                    ...(TIP_URL ? [{ to: '/support', label: 'Support the site' }] : []),
                     { to: '/privacy', label: 'Privacy' },
                     { to: '/terms', label: 'Terms of use' },
                   ],

@@ -144,3 +144,13 @@ export const CONTACT_EMAIL: string | null = import.meta.env.VITE_CONTACT_EMAIL |
 
 /** Open-Meteo historical archive (ERA5), CC BY 4.0, free for this non-commercial site. Fetched from the visitor's browser. */
 export const OPEN_METEO_ARCHIVE_BASE: string = import.meta.env.VITE_OPEN_METEO_ARCHIVE_BASE ?? 'https://archive-api.open-meteo.com';
+
+/**
+ * Optional ways to support the site, off until set (each needs the owner's own account):
+ * VITE_TIP_URL: a tip page (Ko-fi, Buy Me a Coffee, GitHub Sponsors…); adds /support and a footer link.
+ * Affiliate links live in src/data/affiliate.json and show only when that file has items.
+ */
+export const TIP_URL: string | null = import.meta.env.VITE_TIP_URL || null;
+
+/** Open-Meteo air quality API (CAMS European ensemble, for pollen). Free for this non-commercial site. */
+export const OPEN_METEO_AQ_BASE: string = import.meta.env.VITE_OPEN_METEO_AQ_BASE ?? 'https://air-quality-api.open-meteo.com';

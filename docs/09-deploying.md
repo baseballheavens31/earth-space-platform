@@ -32,3 +32,9 @@ Everything below is set in Vercel → Project → Settings → Environment Varia
 8. Check from outside: `node tools/launch-check.mjs https://<domain> --langs en` (add a language to --langs once it is in SITE_LANGS). It checks about 50 things: pages load and are indexable, canonicals and sitemap on the domain, hidden languages noindex, 404s, redirects, security headers, structured data, share image. From the cloud workspace this needs the domain allowed in its network settings; from any computer with Node it just runs.
 
 Alert subscriptions belong to the address they were made on: anyone who turned alerts on at vercel.app has to turn them on again at the domain (none have been made yet).
+
+## Optional: support without ads
+
+- Tip jar: create a page with Ko-fi, Buy Me a Coffee or GitHub Sponsors and set `VITE_TIP_URL` to its address. The site then gets /support (in all five languages) and a "Support the site" footer link; without it, neither exists. Open-Meteo's free terms allow tips and donations.
+- Affiliate links: join a programme, then add items to `web/src/data/affiliate.json` (topic, name, url with your tag, note). They appear with a commission disclosure on the matching pages (the eclipse pages use topic "eclipse"; eclipse viewers must come from the AAS list). Before switching them on, add a line to the privacy page that retailers may set their own cookies when a visitor follows such a link.
+- Ads: not supported as the site stands. They would need a cookie-consent banner for EU visitors, rewritten privacy and terms pages, and Open-Meteo's paid plan.

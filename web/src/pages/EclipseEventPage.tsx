@@ -22,6 +22,7 @@ import { ECLIPSE_MESSAGES, type EclipseMessages } from '../i18n/messages/eclipse
 import type { Formats } from '../i18n/format';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { cityName, countryName } from '../i18n/places';
+import { EclipseGlasses } from '../components/Support';
 import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { useI18n } from '../i18n/useLocale';
 import { eclipseBase } from '../i18n/twins';
@@ -384,6 +385,7 @@ export default function EclipseEventPage() {
             <p className="mt-3">
               {e.kind === 'total' ? m.safetyTotal : m.safetyNoSafeMoment} {m.safetyOptics}
             </p>
+            {found.body === 'solar' && <EclipseGlasses />}
           </>
         ) : (
           <p className="mt-3">{m.lunarSafety}</p>
