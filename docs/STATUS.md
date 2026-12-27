@@ -769,3 +769,8 @@ Checks: 187 unit tests, 160 click-through steps, 2,135 pages with no broken link
 
 /es/constelaciones, /pt/constelacoes, /de/sternbilder, /fr/constellations and one page per constellation in each (356 new pages): the star chart, best evening month, latitudes it can be seen from and its brightest stars. Each constellation goes by its usual name in the language (Osa Mayor, Ursa Maior, Großer Bär, Grande Ourse), with the IAU Latin name alongside; the 88 names are in web/src/i18n/constellationNames.ts and docs/native-review.md for checking. Sentences say "the constellation" instead of repeating the name, so no article or gender has to agree with it; French elides "d’octobre".
 Checks: 187 unit tests, 161 click-through steps, 2,491 pages with no broken links, 1,886 translated pages pass the HTML check, structured data valid on 2,490 pages, accessibility clean.
+
+## Round 81 (2026-12-26): privacy, terms and about in four more languages
+
+/es/privacidad, /es/condiciones, /es/acerca-de; /pt/privacidade, /pt/termos-de-uso, /pt/sobre; /de/datenschutz, /de/nutzungsbedingungen, /de/ueber-uns; /fr/confidentialite, /fr/conditions-utilisation, /fr/a-propos. All three pages now render from one text file per language (web/src/i18n/messages/legal.ts), so the English and the translations cannot drift apart in structure. Each translation says the English version applies where they differ, with a link to it. Every translated footer links to its own language's three pages. Listed in docs/native-review.md for a native speaker and a lawyer.
+Checks: 187 unit tests, 161 click-through steps, 2,503 pages with no broken links, translated pages and structured data checks pass, accessibility clean.

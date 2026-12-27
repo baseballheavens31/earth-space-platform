@@ -10,10 +10,12 @@ import { METEOR_MESSAGES } from './messages/meteors';
 import { SUN_MESSAGES } from './messages/sun';
 import { MOON_CALENDAR_MESSAGES } from './messages/moonCalendar';
 import { CITY_MESSAGES } from './messages/city';
+import { LEGAL_MESSAGES } from './messages/legal';
 import { formats } from './format';
 import { MONTH_MESSAGES } from './messages/month';
 import { monthRoutes } from '../lib/monthRoundup';
 import { cityListRoute, cityRoutes } from '../lib/cityRoutes';
+import { legalRoutes } from '../lib/legalRoutes';
 import { constellationListRoute, constellationRoutes } from '../lib/constellationRoutes';
 import { CONSTELLATION_MESSAGES } from './messages/constellation';
 import { CONSTELLATION_NAME_COUNT } from './constellationNames';
@@ -23,7 +25,7 @@ const from = new Date('2026-12-26T00:00:00Z');
 const ROUTES = [
   ...BASE_ROUTES,
   ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l), ...constellationRoutes(l)]),
-  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), constellationListRoute(l)]),
+  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), constellationListRoute(l), ...legalRoutes(l)]),
 ];
 const PATHS = new Set(ROUTES.map((r) => r.path));
 
@@ -87,6 +89,7 @@ describe('translated pages', () => {
       walk(SUN_MESSAGES.en, SUN_MESSAGES[loc], 'sun', loc);
       walk(MOON_CALENDAR_MESSAGES.en, MOON_CALENDAR_MESSAGES[loc], 'moonCalendar', loc);
       walk(CITY_MESSAGES.en, CITY_MESSAGES[loc], 'city', loc);
+      walk(LEGAL_MESSAGES.en, LEGAL_MESSAGES[loc], 'legal', loc);
       walk(CONSTELLATION_MESSAGES.en, CONSTELLATION_MESSAGES[loc], 'constellation', loc);
       expect(CONSTELLATION_NAME_COUNT).toBe(88);
       // City page sentences built from functions: none may come out in English.
@@ -158,7 +161,9 @@ describe('translated pages', () => {
   });
 
   it('every translated fixed page has a menu label in its language', () => {
-    const missing = TWINS.flatMap((t) =>
+    // Privacy, terms and about are linked from the footer, not the menu.
+    const FOOTER_ONLY = new Set(['/privacy', '/terms', '/about']);
+    const missing = TWINS.filter((t) => !FOOTER_ONLY.has(t.en!)).flatMap((t) =>
       (['es', 'pt', 'de', 'fr'] as const).filter((l) => t[l] && !COMMON_MESSAGES[l].chrome.nav[t[l]!]).map((l) => t[l]),
     );
     expect(missing).toEqual([]);

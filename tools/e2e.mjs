@@ -1406,7 +1406,17 @@ await step('privacy, terms and about pages, linked from every footer', async () 
   await waitMain(/The site is independent/);
   expect(await page.$('footer a[href="/privacy"]') && await page.$('footer a[href="/terms"]'), 'English footer links');
   await go('/fr/ouragans');
-  expect(await page.$('footer a[href="/privacy"]'), 'translated footer links to privacy');
+  expect(await page.$('footer a[href="/fr/confidentialite"]'), 'translated footer links to the French privacy page');
+  await go('/es/privacidad');
+  await waitMain(/no tiene cuentas, ni anuncios, ni rastreo/);
+  await waitMain(/se aplica la versión en inglés/);
+  expect(await page.$('main a[href="/privacy"][hreflang="en"]'), 'link to the English version');
+  await go('/de/nutzungsbedingungen');
+  await waitMain(/Kein offizieller Warndienst/);
+  await go('/pt/sobre');
+  await waitMain(/O site é independente/);
+  await go('/fr/a-propos');
+  await waitMain(/Le site est indépendant/);
 });
 
 await step('city pages in four languages, with local city names and accent-free search', async () => {

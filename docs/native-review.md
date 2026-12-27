@@ -148,7 +148,7 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Also to review (not safety)
 
-Meteor shower and comet names (`messages/meteors.ts`), Moon phase names (`messages/widgets.ts`), Moon page text (`messages/moon.ts`), eclipse notes per country (`messages/hub.ts`), and the legal pages once written (privacy, terms), which need a lawyer as well.
+Meteor shower and comet names (`messages/meteors.ts`), Moon phase names (`messages/widgets.ts`), Moon page text (`messages/moon.ts`), eclipse notes per country (`messages/hub.ts`), and the privacy, terms and about pages (`messages/legal.ts`), which need a lawyer as well; each translation says the English version applies.
 
 ## City names (not safety, but what people search for)
 

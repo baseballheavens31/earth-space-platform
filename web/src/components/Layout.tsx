@@ -12,6 +12,7 @@ import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { LOCALES } from '../i18n/locales';
 import { TWINS } from '../i18n/twins';
 import { useDocumentLang, useI18n } from '../i18n/useLocale';
+import { LEGAL_MESSAGES } from '../i18n/messages/legal';
 
 const NAV = [{ to: '/place', label: 'Your place' }];
 
@@ -179,11 +180,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
-                <li>
-                  <Link to="/privacy" hrefLang="en">
-                    {common.chrome.legal}
-                  </Link>
-                </li>
+                {(['privacy', 'terms', 'about'] as const).map((k) => (
+                  <li key={k}>
+                    <Link to={LEGAL_MESSAGES[locale][k].path}>{LEGAL_MESSAGES[locale][k].crumb}</Link>
+                  </li>
+                ))}
               </ul>
             ) : (
               <>
@@ -260,11 +261,11 @@ export function Layout() {
                     {common.chrome.fullSite}
                   </Link>
                 </li>
-                <li>
-                  <Link to="/privacy" hrefLang="en">
-                    {common.chrome.legal}
-                  </Link>
-                </li>
+                {(['privacy', 'terms', 'about'] as const).map((k) => (
+                  <li key={k}>
+                    <Link to={LEGAL_MESSAGES[locale][k].path}>{LEGAL_MESSAGES[locale][k].crumb}</Link>
+                  </li>
+                ))}
               </ul>
             </nav>
           ) : (
