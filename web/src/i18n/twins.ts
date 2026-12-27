@@ -16,23 +16,44 @@ export const ECLIPSES: Twin = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/ec
 export const TWINS: Twin[] = [
   { en: '/', es: '/es', pt: '/pt', de: '/de', fr: '/fr' },
   { en: '/cities', es: '/es/ciudades', pt: '/pt/cidades', de: '/de/staedte', fr: '/fr/villes' },
+  { en: '/constellations', es: '/es/constelaciones', pt: '/pt/constelacoes', de: '/de/sternbilder', fr: '/fr/constellations' },
   { en: '/earthquakes', es: '/es/terremotos', pt: '/pt/terremotos', de: '/de/erdbeben', fr: '/fr/seismes' },
   { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
   ECLIPSES,
   { en: '/hurricanes', es: '/es/huracanes', fr: '/fr/ouragans' },
   { en: '/space-weather', es: '/es/auroras', pt: '/pt/auroras', de: '/de/polarlicht', fr: '/fr/aurores' },
   { en: '/moon-calendar', es: '/es/calendario-lunar', pt: '/pt/calendario-lunar', de: '/de/mondkalender', fr: '/fr/calendrier-lunaire' },
-  { en: '/sunrise-sunset', es: '/es/amanecer-y-atardecer', pt: '/pt/nascer-e-por-do-sol', de: '/de/sonnenaufgang', fr: '/fr/lever-et-coucher-du-soleil' },
-  { en: '/meteor-showers', es: '/es/lluvias-de-estrellas', pt: '/pt/chuvas-de-meteoros', de: '/de/sternschnuppen', fr: '/fr/etoiles-filantes' },
+  {
+    en: '/sunrise-sunset',
+    es: '/es/amanecer-y-atardecer',
+    pt: '/pt/nascer-e-por-do-sol',
+    de: '/de/sonnenaufgang',
+    fr: '/fr/lever-et-coucher-du-soleil',
+  },
+  {
+    en: '/meteor-showers',
+    es: '/es/lluvias-de-estrellas',
+    pt: '/pt/chuvas-de-meteoros',
+    de: '/de/sternschnuppen',
+    fr: '/fr/etoiles-filantes',
+  },
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
 export const CITY_PAGES: Twin = { en: '/cities', es: '/es/ciudades', pt: '/pt/cidades', de: '/de/staedte', fr: '/fr/villes' };
+export const CONSTELLATION_PAGES: Twin = {
+  en: '/constellations',
+  es: '/es/constelaciones',
+  pt: '/pt/constelacoes',
+  de: '/de/sternbilder',
+  fr: '/fr/constellations',
+};
 export const MONTHS: Twin = { en: '/month', es: '/es/mes', pt: '/pt/mes', de: '/de/monat', fr: '/fr/mois' };
 export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
   { base: ECLIPSES, slug: /^\d{4}-\d{2}-\d{2}$/ },
   { base: MONTHS, slug: /^\d{4}-\d{2}$/ },
   { base: CITY_PAGES, slug: /^[a-z0-9-]+$/ },
+  { base: CONSTELLATION_PAGES, slug: /^[a-z0-9-]+$/ },
 ];
 
 /** Every language version of a page, itself included; just the page itself when it has no translation. */

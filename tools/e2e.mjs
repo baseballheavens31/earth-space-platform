@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 10, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 11, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1428,6 +1428,23 @@ await step('city pages in four languages, with local city names and accent-free 
   await go('/fr/villes');
   await page.type('main input[type="search"]', 'pekin');
   await waitMain(/Pékin/);
+  expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
+});
+
+await step('constellations in four languages', async () => {
+  await go('/es/constelaciones/ursa-major');
+  await waitMain(/Osa Mayor \(Ursa Major\)/);
+  await waitMain(/En resumen/);
+  await go('/es/constelaciones');
+  await waitMain(/Las 88 constelaciones/);
+  await page.click('main [role="group"] button:nth-child(4)');
+  await waitMain(/Escorpio/);
+  await go('/pt/constelacoes/orion');
+  await waitMain(/Órion \(Orion\)/);
+  await go('/de/sternbilder/ursa-major');
+  await waitMain(/Großer Bär \(Ursa Major\)/);
+  await go('/fr/constellations/ursa-major');
+  await waitMain(/Grande Ourse \(Ursa Major\)/);
   expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
 });
 

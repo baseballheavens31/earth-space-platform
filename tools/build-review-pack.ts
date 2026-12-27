@@ -12,6 +12,7 @@ import { HUB_MESSAGES } from '../web/src/i18n/messages/hub';
 import { WIDGET_MESSAGES } from '../web/src/i18n/messages/widgets';
 import { HURRICANE_MESSAGES } from '../web/src/i18n/messages/hurricanes';
 import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
+import { constellationName } from '../web/src/i18n/constellationNames';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -86,5 +87,8 @@ for (const [l, name] of LANGS) {
   const list = Object.entries(CITY_EXONYMS[l] ?? {}).map(([en, x]) => `${en} → ${x}`);
   md += `**${name}** (${list.length}): ${list.join('; ')}\n\n`;
 }
+const ABBR = 'And Ant Aps Aqr Aql Ara Ari Aur Boo Cae Cam Cnc CVn CMa CMi Cap Car Cas Cen Cep Cet Cha Cir Col Com CrA CrB Crv Crt Cru Cyg Del Dor Dra Equ Eri For Gem Gru Her Hor Hya Hyi Ind Lac Leo LMi Lep Lib Lup Lyn Lyr Men Mic Mon Mus Nor Oct Oph Ori Pav Peg Per Phe Pic Psc PsA Pup Pyx Ret Sge Sgr Sco Scl Sct Ser Sex Tau Tel Tri TrA Tuc UMa UMi Vel Vir Vol Vul'.split(' ');
+md += `## Constellation names\n\nThe usual name of each of the 88 constellations, in \`web/src/i18n/constellationNames.ts\` (IAU abbreviation → name).\n\n`;
+for (const [l, name] of LANGS) md += `**${name}:** ${ABBR.map((a) => `${a} ${constellationName(a, l)}`).join('; ')}\n\n`;
 writeFileSync('docs/native-review.md', md);
 console.log(`docs/native-review.md: ${items.length} texts x ${LANGS.length} languages`);

@@ -14,13 +14,16 @@ import { formats } from './format';
 import { MONTH_MESSAGES } from './messages/month';
 import { monthRoutes } from '../lib/monthRoundup';
 import { cityListRoute, cityRoutes } from '../lib/cityRoutes';
+import { constellationListRoute, constellationRoutes } from '../lib/constellationRoutes';
+import { CONSTELLATION_MESSAGES } from './messages/constellation';
+import { CONSTELLATION_NAME_COUNT } from './constellationNames';
 import { nightSkyMonth } from '@esi/core/month';
 
 const from = new Date('2026-12-26T00:00:00Z');
 const ROUTES = [
   ...BASE_ROUTES,
-  ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l)]),
-  ...(['es', 'pt', 'de', 'fr'] as const).map((l) => cityListRoute(l)),
+  ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l), ...constellationRoutes(l)]),
+  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), constellationListRoute(l)]),
 ];
 const PATHS = new Set(ROUTES.map((r) => r.path));
 
@@ -84,6 +87,8 @@ describe('translated pages', () => {
       walk(SUN_MESSAGES.en, SUN_MESSAGES[loc], 'sun', loc);
       walk(MOON_CALENDAR_MESSAGES.en, MOON_CALENDAR_MESSAGES[loc], 'moonCalendar', loc);
       walk(CITY_MESSAGES.en, CITY_MESSAGES[loc], 'city', loc);
+      walk(CONSTELLATION_MESSAGES.en, CONSTELLATION_MESSAGES[loc], 'constellation', loc);
+      expect(CONSTELLATION_NAME_COUNT).toBe(88);
       // City page sentences built from functions: none may come out in English.
       const c = CITY_MESSAGES[loc];
       for (const [k, out] of Object.entries({

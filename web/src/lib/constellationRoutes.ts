@@ -1,11 +1,21 @@
-/** One prerendered page per constellation (/constellations/orion and so on). Built only into the build-time renderer. */
-import { bestMonth, constellations } from './constellations';
+/** One prerendered page per constellation (/constellations/orion, /es/constelaciones/orion …). Build-time only. */
+import { constellations } from './constellations';
 import type { RouteMeta } from './routeMeta';
+import type { Locale } from '../i18n/locales';
+import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
+import { conMonth, conName, conPath, conTitle } from '../i18n/constellationLocale';
 
-export function constellationRoutes(): RouteMeta[] {
+export function constellationRoutes(locale: Locale = 'en'): RouteMeta[] {
+  const m = CONSTELLATION_MESSAGES[locale];
   return constellations().map((c) => ({
-    path: `/constellations/${c.slug}`,
-    title: `${c.latin} constellation: how to find it and its brightest stars`,
-    description: `Where and when to see ${c.latin}${c.english !== c.latin ? `, the ${c.english}` : ''}: best in ${bestMonth(c.ra)} evenings, its brightest stars and a star chart of its shape.`,
+    path: conPath(c.slug, locale),
+    title: locale === 'en' ? `${c.latin} constellation: how to find it and its brightest stars` : conTitle(c, locale),
+    description: m.description(conName(c, locale), c.latin, conMonth(c, locale)),
+    ...(locale === 'en' ? {} : { lang: locale }),
   }));
+}
+
+export function constellationListRoute(locale: Exclude<Locale, 'en'>): RouteMeta {
+  const m = CONSTELLATION_MESSAGES[locale];
+  return { path: m.base, lang: locale, title: m.listTitle, description: m.listDescription };
 }
