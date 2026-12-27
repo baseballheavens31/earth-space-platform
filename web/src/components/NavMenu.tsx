@@ -116,6 +116,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Sun and space weather', to: '/sun-today', label: "The Sun today", hint: "Live in six colours of ultraviolet" },
   { group: 'Sun and space weather', to: '/solar-cycle', label: "Solar cycle", hint: "Sunspots now and the forecast" },
   { group: 'Sun and space weather', to: '/eclipses', label: 'Eclipses', hint: 'Solar and lunar, and what you will see' },
+  { group: 'Sun and space weather', to: '/eclipse-2027', label: 'Eclipse of 2 August 2027', hint: 'Where to see it and the odds of clear sky' },
   { group: 'Sun and space weather', to: '/seasons', label: 'Solstices and equinoxes', hint: 'When the seasons turn, and day length' },
   { group: 'Sun and space weather', to: '/leap-seconds', label: "Leap seconds", hint: "Earth\u2019s spin and our clocks" },
   { group: 'Sun and space weather', to: '/past-eclipses', label: "Past eclipses here", hint: "Every eclipse since 1950" },

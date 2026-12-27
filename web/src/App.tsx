@@ -35,6 +35,7 @@ const IntlHurricanesPage = lazyPage(() => import('./pages/intl/IntlHurricanesPag
 const AboutPage = lazyPage(() => import('./pages/legal/AboutPage'));
 const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
 const TermsPage = lazyPage(() => import('./pages/legal/TermsPage'));
+const Eclipse2027Page = lazyPage(() => import('./pages/Eclipse2027Page'));
 const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
 const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
@@ -321,6 +322,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/sobre', AboutPage],
   ['de/ueber-uns', AboutPage],
   ['fr/a-propos', AboutPage],
+  ['eclipse-2027', Eclipse2027Page],
+  ['es/eclipse-2027', Eclipse2027Page],
+  ['pt/eclipse-2027', Eclipse2027Page],
+  ['de/sonnenfinsternis-2027', Eclipse2027Page],
+  ['fr/eclipse-2027', Eclipse2027Page],
   ['sunrise-sunset', SunriseSunsetPage],
   ['moon-calendar', MoonCalendarPage],
   ['es', EsHomePage],

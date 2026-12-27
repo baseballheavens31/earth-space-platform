@@ -166,11 +166,11 @@ export const PROVIDER_CATALOG: ProviderInfo[] = [
     commercialUse: 'restricted',
     rateLimitNote: 'Free tier: under 10,000 calls/day, 5,000/hour, 600/minute. Commercial use needs a paid plan.',
     integrationNotes: [
-      'Conflicts with the Free (ads) and paid tiers of this product unless a commercial plan is purchased.',
-      'Historical, climate and ensemble data need higher paid plans.',
+      'Terms checked 27 Dec 2026: free use is allowed for non-profit sites without ads or subscriptions, which this site is. Adding ads or subscriptions would need a paid plan.',
+      'Used for the 2027 eclipse cloud statistics (ERA5 via the archive API, precomputed once into web/src/data/eclipse-2027-clouds.json) and for per-visitor climate lookups.',
       'Alternative: NOAA GFS/NWS data directly (public) or another licensed provider.',
     ],
-    verifiedAt: null,
+    verifiedAt: '2026-12-27',
     phase: 4,
   },
 ];

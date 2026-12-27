@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 133 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 134 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 75 : 58), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 75 : 59), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 11, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 12, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1456,6 +1456,27 @@ await step('constellations in four languages', async () => {
   await go('/fr/constellations/ursa-major');
   await waitMain(/Grande Ourse \(Ursa Major\)/);
   expect((await page.$eval('html', (h) => h.lang)) === 'fr', 'lang fr');
+});
+
+await step('2027 eclipse hub: places, sorting, five languages', async () => {
+  await go('/eclipse-2027');
+  await waitMain(/The total solar eclipse of 2 August 2027/);
+  await waitMain(/Luxor/);
+  await page.click('main [role="group"] button:nth-child(2)');
+  const first = await page.$eval('main tbody tr th', (th) => th.textContent.trim());
+  expect(['Sohag', 'Luxor'].includes(first), 'longest totality first: ' + first);
+  await page.click('main [role="group"] button:nth-child(3)');
+  const clear = await page.$eval('main tbody tr th', (th) => th.textContent.trim());
+  expect(clear === 'Asyut', 'clearest first: ' + clear);
+  await go('/eclipses/2027-08-02');
+  expect(await page.$('main a[href="/eclipse-2027"]'), 'eclipse page links to the hub');
+  await go('/es/eclipse-2027');
+  await waitMain(/El eclipse total de Sol del 2 de agosto de 2027/);
+  await waitMain(/Cádiz/);
+  await go('/de/sonnenfinsternis-2027');
+  await waitMain(/Kairo|Luxor/);
+  await go('/fr/eclipse-2027');
+  await waitMain(/Louxor|Luxor/);
 });
 
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {

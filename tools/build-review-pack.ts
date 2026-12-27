@@ -12,6 +12,7 @@ import { HUB_MESSAGES } from '../web/src/i18n/messages/hub';
 import { WIDGET_MESSAGES } from '../web/src/i18n/messages/widgets';
 import { HURRICANE_MESSAGES } from '../web/src/i18n/messages/hurricanes';
 import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
+import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
 import { constellationName } from '../web/src/i18n/constellationNames';
 
 const LANGS = [
@@ -63,6 +64,7 @@ const items: Item[] = [
     en: null,
     get: (l) => (l === 'fr' ? `${HURRICANE_MESSAGES.fr.noneOutOfSeason} ${HURRICANE_MESSAGES.fr.categories}` : '—'),
   },
+  { what: '2027 eclipse: heat and travel advice', en: ECLIPSE_2027_MESSAGES.en.cautions.join(' '), get: (l) => ECLIPSE_2027_MESSAGES[l].cautions.join(' ') },
   { what: 'Aurora: regional visibility', en: null, get: (l) => AURORA_MESSAGES[l].kpExplain },
   {
     what: 'Site: not an official warning system',

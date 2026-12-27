@@ -1,0 +1,31 @@
+{
+  "about": "Cloud cover at the time of totality at places inside the path of the 2 August 2027 total solar eclipse: ERA5 hourly reanalysis (Copernicus Climate Change Service) via the Open-Meteo archive API, CC BY 4.0. Each place: the cloud cover interpolated to the local totality time, on 26 July to 9 August of 1996-2025 (450 days). clear = share of those days at 30% cover or less; cloudy = share at 70% or more. Computed 27 December 2026.",
+  "window": { "from": "07-26", "to": "08-09", "years": [1996, 2025], "days": 450, "clearAt": 30, "cloudyAt": 70 },
+  "places": [
+    { "name": "Cádiz", "country": "ES", "lat": 36.527, "lon": -6.2886, "mean": 13, "clear": 83, "cloudy": 8 },
+    { "name": "Tarifa", "country": "ES", "lat": 36.01, "lon": -5.6, "mean": 21, "clear": 72, "cloudy": 10 },
+    { "name": "Gibraltar", "country": "GI", "lat": 36.14, "lon": -5.35, "mean": 18, "clear": 76, "cloudy": 8 },
+    { "name": "Málaga", "country": "ES", "lat": 36.7213, "lon": -4.4214, "mean": 14, "clear": 80, "cloudy": 6 },
+    { "name": "Tangier", "country": "MA", "lat": 35.7595, "lon": -5.834, "mean": 22, "clear": 71, "cloudy": 9 },
+    { "name": "Tétouan", "country": "MA", "lat": 35.57, "lon": -5.37, "mean": 23, "clear": 69, "cloudy": 11 },
+    { "name": "Al Hoceima", "country": "MA", "lat": 35.25, "lon": -3.93, "mean": 18, "clear": 78, "cloudy": 9 },
+    { "name": "Tlemcen", "country": "DZ", "lat": 34.88, "lon": -1.31, "mean": 11, "clear": 86, "cloudy": 4 },
+    { "name": "Oran", "country": "DZ", "lat": 35.7, "lon": -0.63, "mean": 17, "clear": 77, "cloudy": 7 },
+    { "name": "Gabès", "country": "TN", "lat": 33.88, "lon": 10.1, "mean": 5, "clear": 96, "cloudy": 1 },
+    { "name": "Sfax", "country": "TN", "lat": 34.74, "lon": 10.76, "mean": 6, "clear": 95, "cloudy": 2 },
+    { "name": "Djerba", "country": "TN", "lat": 33.81, "lon": 10.85, "mean": 4, "clear": 97, "cloudy": 1 },
+    { "name": "Tripoli", "country": "LY", "lat": 32.8874, "lon": 13.1873, "mean": 6, "clear": 93, "cloudy": 1 },
+    { "name": "Benghazi", "country": "LY", "lat": 32.1167, "lon": 20.0667, "mean": 7, "clear": 93, "cloudy": 0 },
+    { "name": "Asyut", "country": "EG", "lat": 27.18, "lon": 31.18, "mean": 2, "clear": 98, "cloudy": 1 },
+    { "name": "Sohag", "country": "EG", "lat": 26.56, "lon": 31.69, "mean": 2, "clear": 97, "cloudy": 1 },
+    { "name": "Qena", "country": "EG", "lat": 26.16, "lon": 32.72, "mean": 3, "clear": 96, "cloudy": 2 },
+    { "name": "Luxor", "country": "EG", "lat": 25.6872, "lon": 32.6396, "mean": 4, "clear": 95, "cloudy": 2 },
+    { "name": "Marsa Alam", "country": "EG", "lat": 25.07, "lon": 34.89, "mean": 8, "clear": 90, "cloudy": 3 },
+    { "name": "Jeddah", "country": "SA", "lat": 21.4858, "lon": 39.1925, "mean": 26, "clear": 66, "cloudy": 14 },
+    { "name": "Mecca", "country": "SA", "lat": 21.42, "lon": 39.83, "mean": 31, "clear": 59, "cloudy": 16 },
+    { "name": "Taif", "country": "SA", "lat": 21.27, "lon": 40.42, "mean": 44, "clear": 38, "cloudy": 26 },
+    { "name": "Abha", "country": "SA", "lat": 18.22, "lon": 42.51, "mean": 67, "clear": 6, "cloudy": 48 },
+    { "name": "Sanaa", "country": "YE", "lat": 15.3547, "lon": 44.2067, "mean": 75, "clear": 1, "cloudy": 66 },
+    { "name": "Bosaso", "country": "SO", "lat": 11.28, "lon": 49.18, "mean": 35, "clear": 58, "cloudy": 25 }
+  ]
+}
