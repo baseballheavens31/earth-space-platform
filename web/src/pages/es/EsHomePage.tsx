@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/salida-y-puesta-de-la-luna',
+    title: 'Salida y puesta de la Luna',
+    text: 'A qué hora sale y se pone la Luna cada día del mes, y por qué punto del horizonte.',
+  },
+  {
     to: '/es/calendario-lunar',
     title: 'Calendario lunar',
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',

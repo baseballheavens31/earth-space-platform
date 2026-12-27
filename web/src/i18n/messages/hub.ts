@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/nascer-e-por-da-lua',
+      title: 'Nascer e pôr da Lua',
+      text: 'A que horas a Lua nasce e se põe em cada dia do mês, e em que ponto do horizonte.',
+    },
+    {
       to: '/pt/calendario-lunar',
       title: 'Calendário lunar',
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
@@ -126,6 +131,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/mondaufgang',
+      title: 'Mondaufgang und Monduntergang',
+      text: 'Wann der Mond an jedem Tag des Monats auf- und untergeht, und wo am Horizont.',
+    },
+    {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
@@ -227,6 +237,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/lever-et-coucher-de-la-lune',
+      title: 'Lever et coucher de la Lune',
+      text: 'À quelle heure la Lune se lève et se couche chaque jour du mois, et de quel côté.',
     },
     {
       to: '/fr/calendrier-lunaire',
