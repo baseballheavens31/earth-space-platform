@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 143 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 144 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 82 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 83 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 22, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 23, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,37 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('feels-like calculator: wind chill and heat index, in five languages', async () => {
+  await go('/feels-like-temperature');
+  const res = async () => page.$eval('#feels-result', (e) => e.textContent.trim());
+  const set = async (label, v) => {
+    const inputs = await page.$$('main form input');
+    const i = { temp: 0, wind: 1, rh: 2 }[label];
+    await inputs[i].evaluate((e) => e.select());
+    await inputs[i].type(String(v));
+  };
+  await set('temp', 0);
+  await page.waitForFunction(() => /Feels like -19 °F/.test(document.querySelector('#feels-result')?.textContent ?? ''));
+  await set('temp', 90);
+  await set('rh', 70);
+  await page.waitForFunction(() => /Feels like 106 °F/.test(document.querySelector('#feels-result')?.textContent ?? ''));
+  expect(/Danger/.test(await res()), 'heat danger band: ' + (await res()));
+  await set('temp', 200);
+  await page.waitForFunction(() => /formulas are not meant/.test(document.querySelector('#feels-result')?.textContent ?? ''));
+  await set('temp', 65);
+  await page.waitForFunction(() => /neither wind chill nor heat index/.test(document.querySelector('#feels-result')?.textContent ?? ''));
+  await page.click('main fieldset button:nth-of-type(1)');
+  expect((await page.$eval('main form input', (i) => i.value)) === '18', 'switched to °C');
+  await go('/es/sensacion-termica');
+  await waitMain(/Sensación de -\d+ °C/);
+  await go('/de/gefuehlte-temperatur');
+  await waitMain(/Gefühlt -\d+ °C/);
+  await go('/fr/temperature-ressentie');
+  await waitMain(/Ressenti -\d+ °C/);
+  await go('/pt/sensacao-termica');
+  await waitMain(/Sensação de -\d+ °C/);
 });
 
 await step('laundry drying forecast for a week, in five languages', async () => {

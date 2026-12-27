@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/sensacion-termica',
+    title: 'Sensación térmica',
+    text: 'Calcula el enfriamiento por viento y el índice de calor, con avisos de congelación y de calor.',
+  },
+  {
     to: '/es/tender-la-ropa',
     title: 'Previsión para tender la ropa',
     text: 'Si hoy es buen día para tender fuera, y las mejores horas sin lluvia.',

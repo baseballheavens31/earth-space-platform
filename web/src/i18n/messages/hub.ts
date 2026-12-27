@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/sensacao-termica',
+      title: 'Sensação térmica',
+      text: 'Calcule o resfriamento pelo vento e o índice de calor, com alertas de congelamento e de calor.',
+    },
+    {
       to: '/pt/secar-roupa-no-varal',
       title: 'Previsão para secar roupa',
       text: 'Se hoje é dia de estender roupa no varal, e as melhores horas sem chuva.',
@@ -146,6 +151,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/gefuehlte-temperatur',
+      title: 'Gefühlte Temperatur',
+      text: 'Windchill und Hitzeindex berechnen, mit Hinweisen zu Erfrierung und Hitze.',
+    },
+    {
       to: '/de/waesche-trocknen-wetter',
       title: 'Wäschetrocken-Wetter',
       text: 'Ob die Wäsche heute raus kann, und die besten trockenen Stunden.',
@@ -267,6 +277,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/temperature-ressentie',
+      title: 'Température ressentie',
+      text: 'Calculez le refroidissement éolien et l’indice de chaleur, avec les risques de gelure et de chaleur.',
     },
     {
       to: '/fr/secher-le-linge-dehors',

@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const FeelsLikePage = lazyPage(() => import('./pages/FeelsLikePage'));
 const LaundryDryingPage = lazyPage(() => import('./pages/LaundryDryingPage'));
 const SeaTemperaturePage = lazyPage(() => import('./pages/SeaTemperaturePage'));
 const BrightLightsPage = lazyPage(() => import('./pages/BrightLightsPage'));
@@ -357,6 +358,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['feels-like-temperature', FeelsLikePage],
+  ['es/sensacion-termica', FeelsLikePage],
+  ['pt/sensacao-termica', FeelsLikePage],
+  ['de/gefuehlte-temperatur', FeelsLikePage],
+  ['fr/temperature-ressentie', FeelsLikePage],
   ['laundry-drying-forecast', LaundryDryingPage],
   ['es/tender-la-ropa', LaundryDryingPage],
   ['pt/secar-roupa-no-varal', LaundryDryingPage],
