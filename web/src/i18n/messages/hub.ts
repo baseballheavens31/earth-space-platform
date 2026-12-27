@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/secar-roupa-no-varal',
+      title: 'Previsão para secar roupa',
+      text: 'Se hoje é dia de estender roupa no varal, e as melhores horas sem chuva.',
+    },
+    {
       to: '/pt/temperatura-do-mar',
       title: 'Temperatura do mar',
       text: 'Qual a temperatura da água hoje em qualquer litoral, e as ondas da semana.',
@@ -141,6 +146,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/waesche-trocknen-wetter',
+      title: 'Wäschetrocken-Wetter',
+      text: 'Ob die Wäsche heute raus kann, und die besten trockenen Stunden.',
+    },
+    {
       to: '/de/wassertemperatur-meer',
       title: 'Wassertemperatur im Meer',
       text: 'Wie warm das Meer heute an jeder Küste ist, und die Wellen der Woche.',
@@ -257,6 +267,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/secher-le-linge-dehors',
+      title: 'Météo pour sécher le linge',
+      text: 'Si le linge peut sécher dehors aujourd’hui, et les meilleures heures sans pluie.',
     },
     {
       to: '/fr/temperature-de-la-mer',

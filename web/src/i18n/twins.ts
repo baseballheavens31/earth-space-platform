@@ -22,6 +22,7 @@ export const TWINS: Twin[] = [
   { en: '/frost-dates', es: '/es/heladas', pt: '/pt/geadas', de: '/de/frosttermine', fr: '/fr/gelees' },
   { en: '/daylight-saving-time', es: '/es/cambio-de-hora', pt: '/pt/horario-de-verao', de: '/de/zeitumstellung', fr: '/fr/changement-heure' },
   { en: '/pollen', es: '/es/polen', pt: '/pt/polen', de: '/de/pollenflug', fr: '/fr/pollens' },
+  { en: '/laundry-drying-forecast', es: '/es/tender-la-ropa', pt: '/pt/secar-roupa-no-varal', de: '/de/waesche-trocknen-wetter', fr: '/fr/secher-le-linge-dehors' },
   { en: '/sea-temperature', es: '/es/temperatura-del-mar', pt: '/pt/temperatura-do-mar', de: '/de/wassertemperatur-meer', fr: '/fr/temperature-de-la-mer' },
   { en: '/whats-that-light', es: '/es/que-es-esa-luz-en-el-cielo', pt: '/pt/que-luz-e-essa-no-ceu', de: '/de/was-ist-das-licht-am-himmel', fr: '/fr/quelle-est-cette-lumiere-dans-le-ciel' },
   { en: '/moonrise-moonset', es: '/es/salida-y-puesta-de-la-luna', pt: '/pt/nascer-e-por-da-lua', de: '/de/mondaufgang', fr: '/fr/lever-et-coucher-de-la-lune' },

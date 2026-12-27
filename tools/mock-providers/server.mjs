@@ -846,6 +846,25 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if ((url.searchParams.get('hourly') ?? '').includes('vapour_pressure_deficit')) {
+      // Laundry: day 1 dry and breezy, day 2 rain all day, day 3 shower at noon, then damp and still.
+      const hourly = { time: [], temperature_2m: [], relative_humidity_2m: [], vapour_pressure_deficit: [], wind_speed_10m: [], precipitation: [], precipitation_probability: [], is_day: [] };
+      for (let d = 0; d < 7; d++) {
+        const date = new Date(Date.UTC(2027, 5, 1 + d)).toISOString().slice(0, 10);
+        for (let h = 0; h < 24; h++) {
+          const rain = d === 1 || (d === 2 && h === 12) ? 1.5 : 0;
+          hourly.time.push(`${date}T${String(h).padStart(2, '0')}:00`);
+          hourly.temperature_2m.push(d < 3 ? 22 : 9);
+          hourly.relative_humidity_2m.push(d < 3 ? 45 : 92);
+          hourly.vapour_pressure_deficit.push(d === 0 ? 1.4 : d === 2 ? 0.7 : 0.08);
+          hourly.wind_speed_10m.push(d === 0 ? 18 : d === 2 ? 10 : 3);
+          hourly.precipitation.push(rain);
+          hourly.precipitation_probability.push(rain ? 90 : 5);
+          hourly.is_day.push(h >= 5 && h < 21 ? 1 : 0);
+        }
+      }
+      return send(res, 200, JSON.stringify({ hourly }));
+    }
     // Seven evenings, sunset 18:41: great, rain, low overcast, clear, then broken high cloud (great).
     const plan = [[5, 40, 50, 0], [30, 60, 60, 3], [95, 20, 10, 0], [0, 0, 0, 0], [20, 10, 30, 0], [20, 10, 30, 0], [20, 10, 30, 0]];
     const daily = { time: [], sunset: [] }, hourly = { time: [], cloud_cover_low: [], cloud_cover_mid: [], cloud_cover_high: [], precipitation: [] };

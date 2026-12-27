@@ -76,6 +76,10 @@ writeFileSync(
 // other page. Needs absolute URLs, so only written when the site URL is known. "<" is escaped so the
 // JSON can never close the script element.
 const PARENT = {
+  '/es/tender-la-ropa': '/es',
+  '/pt/secar-roupa-no-varal': '/pt',
+  '/de/waesche-trocknen-wetter': '/de',
+  '/fr/secher-le-linge-dehors': '/fr',
   '/es/temperatura-del-mar': '/es',
   '/pt/temperatura-do-mar': '/pt',
   '/de/wassertemperatur-meer': '/de',
