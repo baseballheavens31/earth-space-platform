@@ -828,6 +828,21 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  if (url.pathname === '/nri/National_Risk_Index_Census_Tracts/FeatureServer/0/query') {
+    // One Cook County tract for points in the lower 48, nothing elsewhere.
+    const [lon, lat] = (url.searchParams.get('geometry') ?? '0,0').split(',').map(Number);
+    if (!(lat > 24 && lat < 50 && lon > -125 && lon < -66)) return send(res, 200, JSON.stringify({ features: [] }));
+    const a = { STATE: 'Illinois', STATEABBRV: 'IL', COUNTY: 'Cook', TRACTFIPS: '17031839100', NRI_VER: 'December 2025', RISK_RATNG: 'Relatively Moderate', RISK_SCORE: 78.4 };
+    const codes = ['AVLN', 'CFLD', 'CWAV', 'DRGT', 'ERQK', 'HAIL', 'HWAV', 'HRCN', 'ISTM', 'IFLD', 'LNDS', 'LTNG', 'SWND', 'TRND', 'TSUN', 'VLCN', 'WFIR', 'WNTW'];
+    const rated = { CWAV: ['Very High', 97.2], TRND: ['Very High', 95.1], HWAV: ['Relatively High', 88.0], IFLD: ['Relatively Moderate', 71.3], ERQK: ['Relatively Moderate', 66.0], HAIL: ['Relatively Moderate', 60.2], WNTW: ['Relatively Moderate', 58.9], ISTM: ['Relatively Low', 40.5], SWND: ['Relatively Low', 33.0], CFLD: ['Very Low', 12.0], LNDS: ['Very Low', 9.1], LTNG: ['Very Low', 7.7], HRCN: ['Very Low', 4.0] };
+    for (const c of codes) {
+      const [r, sc] = rated[c] ?? [c === 'TSUN' ? 'Insufficient Data' : c === 'DRGT' || c === 'WFIR' ? 'No Rating' : 'Not Applicable', null];
+      a[`${c}_RISKR`] = r;
+      a[`${c}_RISKS`] = sc;
+    }
+    return send(res, 200, JSON.stringify({ features: [{ attributes: a }] }));
+  }
+
   if (url.pathname === '/openmeteo-aq/v1/air-quality') {
     // Four days of hourly pollen with a spring-like grass and birch pattern.
     const time = [], hourly = { birch_pollen: [], grass_pollen: [], alder_pollen: [], olive_pollen: [], mugwort_pollen: [], ragweed_pollen: [] };

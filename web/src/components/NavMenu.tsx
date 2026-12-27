@@ -70,6 +70,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/ozone-layer', label: "Ozone layer", hint: "The ozone hole by year" },
   { group: 'Weather', to: '/pollen', label: 'Pollen forecast', hint: 'Trees, grass and weeds, Europe' },
   { group: 'Weather', to: '/daylight-saving-time', label: 'When the clocks change', hint: 'Daylight saving time dates, every country' },
+  { group: 'Land, garden and climate', to: '/natural-hazard-risk', label: 'Natural hazard risk', hint: '18 hazards for any US place' },
   { group: 'Land, garden and climate', to: '/how-has-my-climate-changed', label: 'How my climate has changed', hint: 'Warming since 1950 where you live' },
   { group: 'Land, garden and climate', to: '/frost-dates', label: "Frost dates", hint: "Last and first frost" },
   { group: 'Land, garden and climate', to: '/hardiness-zone', label: "Hardiness zone", hint: "USDA zone by ZIP" },

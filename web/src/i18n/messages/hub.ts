@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/risco-desastres-naturais',
+      title: 'Risco de desastres naturais',
+      text: 'Como o risco de terremotos, enchentes, tornados e mais 15 ameaças num lugar dos EUA se compara ao resto do país.',
+    },
+    {
       to: '/pt/mudanca-climatica-local',
       title: 'Como mudou o meu clima',
       text: 'Quanto o seu lugar esquentou desde 1950, ano a ano, e como mudaram os dias de calor e de geada.',
@@ -121,6 +126,11 @@ const de: HubMessages = {
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
     },
     {
+      to: '/de/naturgefahren-usa',
+      title: 'Naturgefahren in den USA',
+      text: 'Wie das Risiko durch Erdbeben, Hochwasser, Tornados und 15 weitere Gefahren an einem Ort in den USA im Landesvergleich dasteht.',
+    },
+    {
       to: '/de/klimawandel-vor-ort',
       title: 'Klimawandel vor Ort',
       text: 'Wie viel wärmer Ihr Ort seit 1950 geworden ist, Jahr für Jahr, und wie sich heiße Tage und Frosttage verändert haben.',
@@ -212,6 +222,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/risques-naturels-usa',
+      title: 'Risques naturels aux États-Unis',
+      text: 'Comment le risque de séisme, d’inondation, de tornade et de 15 autres aléas se situe dans un lieu des États-Unis.',
     },
     {
       to: '/fr/climat-local',

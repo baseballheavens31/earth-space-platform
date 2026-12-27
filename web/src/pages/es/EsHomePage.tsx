@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/riesgo-desastres-naturales',
+    title: 'Riesgo de desastres naturales',
+    text: 'Cómo se compara el riesgo de terremotos, inundaciones, tornados y otras 15 amenazas en un lugar de EE. UU. con el resto del país.',
+  },
+  {
     to: '/es/cambio-climatico-local',
     title: 'Cómo ha cambiado mi clima',
     text: 'Cuánto se ha calentado tu lugar desde 1950, año a año, y cómo han cambiado los días de calor y de helada.',

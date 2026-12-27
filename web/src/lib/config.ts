@@ -120,6 +120,9 @@ export const NLDI_BASE: string = import.meta.env.VITE_NLDI_BASE ?? 'https://api.
 export const FEMA_BASE: string = import.meta.env.VITE_FEMA_BASE ?? 'https://www.fema.gov';
 /** US Census Bureau TIGERweb map services, CORS open. */
 export const TIGERWEB_BASE: string = import.meta.env.VITE_TIGERWEB_BASE ?? 'https://tigerweb.geo.census.gov/arcgis/rest/services';
+/** FEMA National Risk Index feature services (ArcGIS Online), CORS open. */
+export const NRI_BASE: string =
+  import.meta.env.VITE_NRI_BASE ?? 'https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services';
 
 /** NASA/JPL Mars raw image feeds (Perseverance and Curiosity), CORS open. */
 export const MARS_RAW_BASE: string = import.meta.env.VITE_MARS_RAW_BASE ?? 'https://mars.nasa.gov';
