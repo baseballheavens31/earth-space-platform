@@ -7,8 +7,8 @@ Done (rounds 82-90): 2027 eclipse hub, frost dates, support page, clock changes,
 Waiting on the owner: solar panel output (needs a free NREL API key), email alerts (needs an email provider), meteorite falls (needs NASA's meteorite CSV). Not built for lack of licensed data: lightning, Statcast-style feeds, commercial pollen outside Europe.
 
 Next, in order (each in five languages, from data already licensed for the site):
-1. Sea temperature and waves at any coast (Open-Meteo marine).
-2. Laundry drying forecast (temperature, humidity, wind, rain).
+Done since: sea temperature and waves (round 91), laundry drying forecast (round 92).
+
 3. Wind chill and heat index calculator ("feels like").
 4. Thunder distance calculator (flash to bang).
 5. Rainbow chance (low sun plus showers) - only if the rule can be stated honestly.

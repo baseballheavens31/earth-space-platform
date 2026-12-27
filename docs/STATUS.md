@@ -826,3 +826,8 @@ Checks: 203 web unit tests, 171 click-through steps, 2,552 pages with no broken 
 
 /sea-temperature, /es/temperatura-del-mar, /pt/temperatura-do-mar, /de/wassertemperatur-meer, /fr/temperature-de-la-mer: water temperature now at any coast (°C and °F) with how it feels for a swim, current waves (height, direction they come from, period) and a seven-day table, from the Open-Meteo marine API (nearest sea grid cell; says how far offshore it is, and says plainly when a place has no sea). A "before you swim" note says these are open-sea values, not a beach safety report. The ranked idea list is now kept in docs/ideas.md (the original lived only in chat).
 Checks: 206 web unit tests, 172 click-through steps, 2,557 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 92 (2026-12-27): laundry drying forecast, in five languages
+
+/laundry-drying-forecast, /es/tender-la-ropa, /pt/secar-roupa-no-varal, /de/waesche-trocknen-wetter, /fr/secher-le-linge-dehors: for the next seven days, whether to hang washing outside (keep it indoors, poor, fair, good, great), the best dry daytime hours, and the temperature, humidity and wind in that window. Rated from the longest daytime stretch (8 am to 7 pm) without rain or a 50% chance of it, using the vapour pressure deficit and wind from Open-Meteo; the rule is explained on the page. Rule in web/src/lib/laundry.ts with unit tests.
+Checks: 209 web unit tests, 173 click-through steps, 2,562 pages with no broken links, translated pages and structured data pass, accessibility clean (the "great" badge green was darkened for contrast).
