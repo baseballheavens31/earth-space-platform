@@ -796,3 +796,8 @@ Checks: 194 unit tests (plus 8 in core), 165 click-through steps, 2,522 pages wi
 
 /pollen, /es/polen, /pt/polen, /de/pollenflug, /fr/pollens: the next four days for alder, birch, olive, grass, mugwort and ragweed anywhere in the CAMS European domain (30–72° N, 25° W–45° E), from the CAMS European air quality ensemble via Open-Meteo. Levels use the EAACI thresholds the EU's Climate-ADAPT pollen viewer uses (season ≥10 grains/m³ and peak ≥100 for trees and mugwort; ≥3 and ≥50 for grass and ragweed), on the highest hour of each day. Outside Europe the page says plainly that there is no free, openly licensed pollen forecast yet; off-season it says no pollen is expected. Logic in web/src/lib/pollen.ts with unit tests; mock endpoint for offline tests.
 Checks: 197 unit tests, 166 click-through steps, 2,527 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 86 (2026-12-27): how my climate has changed, in five languages
+
+/how-has-my-climate-changed, /es/cambio-climatico-local, /pt/mudanca-climatica-local, /de/klimawandel-vor-ort, /fr/climat-local: for any place, the last 10 years (2016-2025) against 1951-1980 in °C and °F, the trend per decade since 1950, warming stripes for every year since 1950, and hot days (≥30 °C) and frost nights (≤0 °C) per year by decade, from ERA5 daily highs and lows via Open-Meteo (fetched from the visitor's browser). Context: world about 1.2 °C warmer than the late 1800s over the last decade; one place varies year to year. Calculation in packages/core/src/climate/trend.ts with unit tests (recovers a known trend).
+Checks: 194 web + 15 core unit tests, 167 click-through steps, 2,532 pages with no broken links, translated pages and structured data pass, accessibility clean.

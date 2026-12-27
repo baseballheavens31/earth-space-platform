@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/cambio-climatico-local',
+    title: 'Cómo ha cambiado mi clima',
+    text: 'Cuánto se ha calentado tu lugar desde 1950, año a año, y cómo han cambiado los días de calor y de helada.',
+  },
+  {
     to: '/es/polen',
     title: 'Previsión de polen',
     text: 'El polen de árboles, gramíneas y malezas previsto para los próximos cuatro días, en toda Europa.',

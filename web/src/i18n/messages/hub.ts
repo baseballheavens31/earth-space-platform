@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/mudanca-climatica-local',
+      title: 'Como mudou o meu clima',
+      text: 'Quanto o seu lugar esquentou desde 1950, ano a ano, e como mudaram os dias de calor e de geada.',
+    },
+    {
       to: '/pt/polen',
       title: 'Previsão de pólen',
       text: 'O pólen de árvores, gramíneas e ervas previsto para os próximos quatro dias, na Europa.',
@@ -114,6 +119,11 @@ const de: HubMessages = {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: '/de/klimawandel-vor-ort',
+      title: 'Klimawandel vor Ort',
+      text: 'Wie viel wärmer Ihr Ort seit 1950 geworden ist, Jahr für Jahr, und wie sich heiße Tage und Frosttage verändert haben.',
     },
     { to: '/de/pollenflug', title: 'Pollenflug', text: 'Baum-, Gräser- und Kräuterpollen für die nächsten vier Tage, überall in Europa.' },
     {
@@ -202,6 +212,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/climat-local',
+      title: 'Mon climat a-t-il changé ?',
+      text: 'De combien votre lieu s’est réchauffé depuis 1950, année par année, et l’évolution des jours de chaleur et de gel.',
     },
     {
       to: '/fr/pollens',
