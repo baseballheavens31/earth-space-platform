@@ -126,6 +126,17 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber nehmen Sie Wasser und Schatten mit. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
 | French | Début août, la Haute-Égypte et la Libye dépassent souvent 40 °C à midi. La totalité a lieu le matin, mais prévoyez de l’eau et de l’ombre. Une partie de la bande traverse des pays où les gouvernements déconseillent de se rendre, dont la Libye, le Yémen et la Somalie. Consultez les conseils aux voyageurs de votre pays avant de réserver. | ☐ |
 
+## Eclipse: where to buy safe glasses
+
+**English:** Buy eclipse glasses and solar viewers only from suppliers that astronomers have vetted, not from whatever appears first in ads or search results. The American Astronomical Society keeps a list of suppliers whose products meet the ISO 12312-2 standard:
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Compra gafas y visores de eclipse solo a proveedores revisados por astrónomos, no lo primero que aparezca en anuncios o buscadores. La Sociedad Astronómica Americana mantiene una lista de proveedores cuyos productos cumplen la norma ISO 12312-2: | ☐ |
+| Brazilian Portuguese | Compre óculos e visores de eclipse apenas de fornecedores verificados por astrônomos, não o que aparecer primeiro em anúncios ou buscadores. A Sociedade Astronômica Americana mantém uma lista de fornecedores cujos produtos atendem à norma ISO 12312-2: | ☐ |
+| German | Kaufen Sie Finsternisbrillen und Sonnenfilter nur bei Anbietern, die Astronomen geprüft haben, nicht das, was zuerst in Werbung oder Suchergebnissen erscheint. Die Amerikanische Astronomische Gesellschaft führt eine Liste von Anbietern, deren Produkte die Norm ISO 12312-2 erfüllen: | ☐ |
+| French | N’achetez des lunettes et visionneuses d’éclipse qu’auprès de fournisseurs vérifiés par des astronomes, pas ce qui apparaît en premier dans les publicités ou les résultats de recherche. La Société astronomique américaine tient une liste de fournisseurs dont les produits respectent la norme ISO 12312-2 : | ☐ |
+
 ## Aurora: regional visibility
 
 | Language | Text | Reviewed |

@@ -13,6 +13,7 @@ import { WIDGET_MESSAGES } from '../web/src/i18n/messages/widgets';
 import { HURRICANE_MESSAGES } from '../web/src/i18n/messages/hurricanes';
 import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
 import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
+import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
 
 const LANGS = [
@@ -65,6 +66,7 @@ const items: Item[] = [
     get: (l) => (l === 'fr' ? `${HURRICANE_MESSAGES.fr.noneOutOfSeason} ${HURRICANE_MESSAGES.fr.categories}` : '—'),
   },
   { what: '2027 eclipse: heat and travel advice', en: ECLIPSE_2027_MESSAGES.en.cautions.join(' '), get: (l) => ECLIPSE_2027_MESSAGES[l].cautions.join(' ') },
+  { what: 'Eclipse: where to buy safe glasses', en: SUPPORT_MESSAGES.en.glasses, get: (l) => SUPPORT_MESSAGES[l].glasses },
   { what: 'Aurora: regional visibility', en: null, get: (l) => AURORA_MESSAGES[l].kpExplain },
   {
     what: 'Site: not an official warning system',

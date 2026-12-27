@@ -12,6 +12,7 @@ import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { cityName } from '../i18n/places';
 import { countryIn } from '../i18n/cityLocale';
 import { eclipseBase } from '../i18n/twins';
+import { EclipseGlasses, GearPicks } from '../components/Support';
 
 type Sort = 'path' | 'length' | 'clear';
 const TZ: Record<string, string> = {
@@ -179,6 +180,8 @@ export default function Eclipse2027Page() {
         <p className="mt-3">{em.safety1}</p>
         <p className="mt-3">{em.safetyTotal}</p>
         <p className="mt-3">{em.safetyOptics}</p>
+        <EclipseGlasses />
+        <GearPicks topic="eclipse" />
       </section>
 
       <section aria-labelledby="method" className="mt-12 max-w-prose">

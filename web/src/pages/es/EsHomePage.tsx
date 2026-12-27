@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/cambio-de-hora',
+    title: 'Cambio de hora',
+    text: 'Cuándo se adelantan y se atrasan los relojes en cada país, este año y el próximo.',
+  },
+  {
     to: '/es/heladas',
     title: 'Fechas de heladas',
     text: 'Cuándo suele llegar la última helada de primavera y la primera de otoño donde estás, con 30 años de datos.',

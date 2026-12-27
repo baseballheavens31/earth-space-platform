@@ -37,6 +37,8 @@ const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
 const TermsPage = lazyPage(() => import('./pages/legal/TermsPage'));
 const Eclipse2027Page = lazyPage(() => import('./pages/Eclipse2027Page'));
 const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage'));
+const SupportPage = lazyPage(() => import('./pages/SupportPage'));
+const DstPage = lazyPage(() => import('./pages/DstPage'));
 const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
 const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
@@ -332,6 +334,16 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/geadas', FrostDatesGlobalPage],
   ['de/frosttermine', FrostDatesGlobalPage],
   ['fr/gelees', FrostDatesGlobalPage],
+  ['support', SupportPage],
+  ['es/apoyar', SupportPage],
+  ['pt/apoiar', SupportPage],
+  ['de/unterstuetzen', SupportPage],
+  ['fr/soutenir', SupportPage],
+  ['daylight-saving-time', DstPage],
+  ['es/cambio-de-hora', DstPage],
+  ['pt/horario-de-verao', DstPage],
+  ['de/zeitumstellung', DstPage],
+  ['fr/changement-heure', DstPage],
   ['sunrise-sunset', SunriseSunsetPage],
   ['moon-calendar', MoonCalendarPage],
   ['es', EsHomePage],
