@@ -21,6 +21,7 @@ import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
 import { FROST_MESSAGES } from './messages/frost';
 import { DST_MESSAGES } from './messages/dst';
 import { POLLEN_MESSAGES } from './messages/pollen';
+import { THUNDER_MESSAGES } from './messages/thunder';
 import { FEELS_LIKE_MESSAGES } from './messages/feelsLike';
 import { LAUNDRY_MESSAGES } from './messages/laundry';
 import { SEA_TEMP_MESSAGES } from './messages/seaTemp';
@@ -108,6 +109,7 @@ describe('translated pages', () => {
       walk(FROST_MESSAGES.en, FROST_MESSAGES[loc], 'frost', loc);
       walk(DST_MESSAGES.en, DST_MESSAGES[loc], 'dst', loc);
       walk(POLLEN_MESSAGES.en, POLLEN_MESSAGES[loc], 'pollen', loc);
+      walk(THUNDER_MESSAGES.en, THUNDER_MESSAGES[loc], 'thunder', loc);
       walk(FEELS_LIKE_MESSAGES.en, FEELS_LIKE_MESSAGES[loc], 'feelsLike', loc);
       walk(LAUNDRY_MESSAGES.en, LAUNDRY_MESSAGES[loc], 'laundry', loc);
       walk(SEA_TEMP_MESSAGES.en, SEA_TEMP_MESSAGES[loc], 'seaTemp', loc);

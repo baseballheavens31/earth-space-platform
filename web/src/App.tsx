@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const ThunderDistancePage = lazyPage(() => import('./pages/ThunderDistancePage'));
 const FeelsLikePage = lazyPage(() => import('./pages/FeelsLikePage'));
 const LaundryDryingPage = lazyPage(() => import('./pages/LaundryDryingPage'));
 const SeaTemperaturePage = lazyPage(() => import('./pages/SeaTemperaturePage'));
@@ -358,6 +359,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['thunder-distance', ThunderDistancePage],
+  ['es/distancia-de-una-tormenta', ThunderDistancePage],
+  ['pt/distancia-do-trovao', ThunderDistancePage],
+  ['de/gewitter-entfernung', ThunderDistancePage],
+  ['fr/distance-orage', ThunderDistancePage],
   ['feels-like-temperature', FeelsLikePage],
   ['es/sensacion-termica', FeelsLikePage],
   ['pt/sensacao-termica', FeelsLikePage],
