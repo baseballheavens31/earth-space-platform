@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/que-es-esa-luz-en-el-cielo',
+    title: '¿Qué es esa luz en el cielo?',
+    text: 'Planeta, estrella o satélite: lo más brillante sobre tu horizonte ahora y hacia dónde mirar.',
+  },
+  {
     to: '/es/salida-y-puesta-de-la-luna',
     title: 'Salida y puesta de la Luna',
     text: 'A qué hora sale y se pone la Luna cada día del mes, y por qué punto del horizonte.',
