@@ -828,6 +828,26 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    // Seven evenings, sunset 18:41: great, rain, low overcast, clear, then broken high cloud (great).
+    const plan = [[5, 40, 50, 0], [30, 60, 60, 3], [95, 20, 10, 0], [0, 0, 0, 0], [20, 10, 30, 0], [20, 10, 30, 0], [20, 10, 30, 0]];
+    const daily = { time: [], sunset: [] }, hourly = { time: [], cloud_cover_low: [], cloud_cover_mid: [], cloud_cover_high: [], precipitation: [] };
+    plan.forEach(([lo, mi, hi, rain], i) => {
+      const date = new Date(Date.UTC(2027, 3, 20 + i)).toISOString().slice(0, 10);
+      daily.time.push(date);
+      daily.sunset.push(`${date}T18:41`);
+      for (let h = 0; h < 24; h++) {
+        const at = h === 19;
+        hourly.time.push(`${date}T${String(h).padStart(2, '0')}:00`);
+        hourly.cloud_cover_low.push(at ? lo : 100);
+        hourly.cloud_cover_mid.push(at ? mi : 0);
+        hourly.cloud_cover_high.push(at ? hi : 0);
+        hourly.precipitation.push(at ? rain : 0);
+      }
+    });
+    return send(res, 200, JSON.stringify({ daily, hourly }));
+  }
+
   if (url.pathname === '/nri/National_Risk_Index_Census_Tracts/FeatureServer/0/query') {
     // One Cook County tract for points in the lower 48, nothing elsewhere.
     const [lon, lat] = (url.searchParams.get('geometry') ?? '0,0').split(',').map(Number);

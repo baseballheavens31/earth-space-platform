@@ -1,0 +1,188 @@
+/** Sunset colour forecast (/sunset-forecast and twins): Open-Meteo cloud layers at sunset. */
+import type { Locale } from '../locales';
+import type { SunsetLevel, SunsetReason } from '../../lib/sunsetQuality';
+
+export interface SunsetMessages {
+  path: string;
+  home: string;
+  crumb: string;
+  metaTitle: string;
+  description: string;
+  title: string;
+  lede: string;
+  loading: string;
+  unavailable: string;
+  retry: string;
+  noSunset: string;
+  sunsetAt: (time: string) => string;
+  levels: Record<SunsetLevel, string>;
+  reasons: Record<SunsetReason, string>;
+  clouds: (low: string, mid: string, high: string) => string;
+  today: string;
+  howHeading: string;
+  how: string;
+  limits: string;
+  credit: string;
+}
+
+const en: SunsetMessages = {
+  path: '/sunset-forecast',
+  home: 'Home',
+  crumb: 'Sunset forecast',
+  metaTitle: 'Sunset forecast: will tonight’s sunset be colorful?',
+  description:
+    'Will the sunset be colorful? A seven-day sunset forecast for any place, from the low, middle and high clouds expected at sunset time.',
+  title: 'Sunset forecast',
+  lede: 'Whether the clouds at sunset are likely to light up in color, for the next seven evenings.',
+  loading: 'Loading the cloud forecast…',
+  unavailable: 'The cloud forecast is unavailable',
+  retry: 'Try again in a few minutes.',
+  noSunset: 'The sun does not set here in the coming week (midnight sun or polar night).',
+  sunsetAt: (t) => `Sunset ${t}`,
+  levels: { poor: 'Poor', fair: 'Fair', good: 'Good', great: 'Great' },
+  reasons: {
+    rain: 'Rain is expected around sunset.',
+    lowDeck: 'A thick layer of low cloud will probably block the sun.',
+    clear: 'Clear sky: a clean sunset, but no clouds to catch the color.',
+    canvas: 'Broken clouds high up and a mostly open horizon: the best setup for color.',
+    someCloud: 'Some high or middle cloud to catch the light.',
+    mixed: 'Mostly low cloud with little above it.',
+  },
+  clouds: (l, m, h) => `Cloud cover: low ${l}, middle ${m}, high ${h}`,
+  today: 'Today',
+  howHeading: 'How the forecast works',
+  how: 'The best sunsets need two things: sunlight that can reach you under the clouds, and clouds high enough to catch it after the sun has set. So the forecast looks at the hour of sunset. Thick low cloud or rain makes it poor. Clouds 2 to 12 km up covering a fifth to four fifths of the sky, with little low cloud, make it great. A cloudless sky is fair: a clean orange glow, but nothing to light up.',
+  limits:
+    'This is a rule of thumb, not a guarantee. The forecast is for the sky overhead; it cannot see a cloud bank on the western horizon, and dust or smoke can add color it does not count.',
+  credit: 'Cloud forecast: Open-Meteo (national weather service models), CC BY 4.0.',
+};
+
+const es: SunsetMessages = {
+  path: '/es/prevision-atardecer',
+  home: 'Inicio',
+  crumb: 'Previsión del atardecer',
+  metaTitle: 'Previsión del atardecer: ¿habrá colores esta tarde?',
+  description:
+    '¿Tendrá color el atardecer? Previsión de puestas de sol para siete días en cualquier lugar, según las nubes bajas, medias y altas previstas a esa hora.',
+  title: 'Previsión del atardecer',
+  lede: 'Si es probable que las nubes se tiñan de color al ponerse el sol, para las próximas siete tardes.',
+  loading: 'Cargando la previsión de nubes…',
+  unavailable: 'La previsión de nubes no está disponible',
+  retry: 'Vuelve a intentarlo en unos minutos.',
+  noSunset: 'Aquí el sol no se pone en la próxima semana (sol de medianoche o noche polar).',
+  sunsetAt: (t) => `Puesta de sol ${t}`,
+  levels: { poor: 'Malo', fair: 'Regular', good: 'Bueno', great: 'Excelente' },
+  reasons: {
+    rain: 'Se espera lluvia cerca de la puesta de sol.',
+    lowDeck: 'Una capa gruesa de nubes bajas probablemente tapará el sol.',
+    clear: 'Cielo despejado: una puesta limpia, pero sin nubes que recojan el color.',
+    canvas: 'Nubes altas dispersas y el horizonte casi despejado: lo mejor para el color.',
+    someCloud: 'Algunas nubes altas o medias que recogerán la luz.',
+    mixed: 'Sobre todo nubes bajas, con poco por encima.',
+  },
+  clouds: (l, m, h) => `Nubosidad: baja ${l}, media ${m}, alta ${h}`,
+  today: 'Hoy',
+  howHeading: 'Cómo funciona la previsión',
+  how: 'Los mejores atardeceres necesitan dos cosas: que la luz del sol pueda llegar por debajo de las nubes y que haya nubes lo bastante altas para recogerla cuando el sol ya se ha puesto. Por eso la previsión mira la hora de la puesta. Las nubes bajas espesas o la lluvia lo hacen malo. Las nubes entre 2 y 12 km de altura que cubren entre un quinto y cuatro quintos del cielo, con pocas nubes bajas, lo hacen excelente. Un cielo sin nubes es regular: un brillo anaranjado limpio, pero nada que se ilumine.',
+  limits:
+    'Es una regla práctica, no una garantía. La previsión es para el cielo sobre tu cabeza; no ve un banco de nubes en el horizonte oeste, y el polvo o el humo pueden añadir un color que no tiene en cuenta.',
+  credit: 'Previsión de nubes: Open-Meteo (modelos de los servicios meteorológicos nacionales), CC BY 4.0.',
+};
+
+const pt: SunsetMessages = {
+  path: '/pt/previsao-por-do-sol',
+  home: 'Início',
+  crumb: 'Previsão do pôr do sol',
+  metaTitle: 'Previsão do pôr do sol: o céu vai ficar colorido hoje?',
+  description:
+    'O pôr do sol vai ter cor? Previsão do pôr do sol para sete dias em qualquer lugar, pelas nuvens baixas, médias e altas previstas para essa hora.',
+  title: 'Previsão do pôr do sol',
+  lede: 'Se as nuvens devem se acender em cores na hora do pôr do sol, nas próximas sete tardes.',
+  loading: 'Carregando a previsão de nuvens…',
+  unavailable: 'A previsão de nuvens não está disponível',
+  retry: 'Tente de novo em alguns minutos.',
+  noSunset: 'Aqui o sol não se põe na próxima semana (sol da meia-noite ou noite polar).',
+  sunsetAt: (t) => `Pôr do sol ${t}`,
+  levels: { poor: 'Ruim', fair: 'Regular', good: 'Bom', great: 'Ótimo' },
+  reasons: {
+    rain: 'Há previsão de chuva perto do pôr do sol.',
+    lowDeck: 'Uma camada grossa de nuvens baixas deve encobrir o sol.',
+    clear: 'Céu limpo: um pôr do sol bonito, mas sem nuvens para pegar a cor.',
+    canvas: 'Nuvens altas esparsas e o horizonte quase aberto: o melhor cenário para cores.',
+    someCloud: 'Algumas nuvens altas ou médias para pegar a luz.',
+    mixed: 'Principalmente nuvens baixas, com pouca coisa acima.',
+  },
+  clouds: (l, m, h) => `Nebulosidade: baixa ${l}, média ${m}, alta ${h}`,
+  today: 'Hoje',
+  howHeading: 'Como a previsão funciona',
+  how: 'Os melhores pores do sol precisam de duas coisas: luz do sol que consiga passar por baixo das nuvens e nuvens altas o bastante para recebê-la depois que o sol se pôs. Por isso a previsão olha a hora do pôr do sol. Nuvens baixas espessas ou chuva o tornam ruim. Nuvens entre 2 e 12 km de altura cobrindo de um quinto a quatro quintos do céu, com poucas nuvens baixas, o tornam ótimo. Céu sem nuvens é regular: um brilho alaranjado limpo, mas nada para se acender.',
+  limits:
+    'É uma regra prática, não uma garantia. A previsão é para o céu acima de você; ela não enxerga uma barreira de nuvens no horizonte a oeste, e poeira ou fumaça podem dar uma cor que ela não leva em conta.',
+  credit: 'Previsão de nuvens: Open-Meteo (modelos dos serviços meteorológicos nacionais), CC BY 4.0.',
+};
+
+const de: SunsetMessages = {
+  path: '/de/sonnenuntergang-vorhersage',
+  home: 'Startseite',
+  crumb: 'Sonnenuntergang-Vorhersage',
+  metaTitle: 'Sonnenuntergang-Vorhersage: Wird der Himmel heute bunt?',
+  description:
+    'Wird der Sonnenuntergang farbig? Vorhersage für sieben Abende an jedem Ort, aus den tiefen, mittleren und hohen Wolken zur Zeit des Sonnenuntergangs.',
+  title: 'Sonnenuntergang-Vorhersage',
+  lede: 'Ob die Wolken beim Sonnenuntergang wahrscheinlich in Farbe aufleuchten, für die nächsten sieben Abende.',
+  loading: 'Wolkenvorhersage wird geladen…',
+  unavailable: 'Die Wolkenvorhersage ist nicht erreichbar',
+  retry: 'Versuchen Sie es in ein paar Minuten noch einmal.',
+  noSunset: 'Hier geht die Sonne in der kommenden Woche nicht unter (Mitternachtssonne oder Polarnacht).',
+  sunsetAt: (t) => `Sonnenuntergang ${t}`,
+  levels: { poor: 'Schlecht', fair: 'Mäßig', good: 'Gut', great: 'Sehr gut' },
+  reasons: {
+    rain: 'Um den Sonnenuntergang wird Regen erwartet.',
+    lowDeck: 'Eine dichte Schicht tiefer Wolken verdeckt wahrscheinlich die Sonne.',
+    clear: 'Klarer Himmel: ein sauberer Sonnenuntergang, aber keine Wolken, die die Farbe auffangen.',
+    canvas: 'Aufgelockerte hohe Wolken und ein weitgehend freier Horizont: die beste Lage für Farben.',
+    someCloud: 'Einige hohe oder mittelhohe Wolken, die das Licht auffangen.',
+    mixed: 'Vor allem tiefe Wolken, darüber wenig.',
+  },
+  clouds: (l, m, h) => `Bewölkung: tief ${l}, mittel ${m}, hoch ${h}`,
+  today: 'Heute',
+  howHeading: 'So funktioniert die Vorhersage',
+  how: 'Die schönsten Sonnenuntergänge brauchen zweierlei: Sonnenlicht, das unter den Wolken hindurch bis zu Ihnen kommt, und Wolken, die hoch genug sind, um es nach Sonnenuntergang noch aufzufangen. Deshalb betrachtet die Vorhersage die Stunde des Sonnenuntergangs. Dichte tiefe Wolken oder Regen machen ihn schlecht. Wolken in 2 bis 12 km Höhe, die ein Fünftel bis vier Fünftel des Himmels bedecken, bei wenig tiefen Wolken, machen ihn sehr gut. Ein wolkenloser Himmel ist mäßig: ein klares orangefarbenes Leuchten, aber nichts, das aufleuchtet.',
+  limits:
+    'Das ist eine Faustregel, keine Garantie. Die Vorhersage gilt für den Himmel über Ihnen; eine Wolkenbank am westlichen Horizont sieht sie nicht, und Staub oder Rauch können Farben bringen, die sie nicht berücksichtigt.',
+  credit: 'Wolkenvorhersage: Open-Meteo (Modelle nationaler Wetterdienste), CC BY 4.0.',
+};
+
+const fr: SunsetMessages = {
+  path: '/fr/prevision-coucher-soleil',
+  home: 'Accueil',
+  crumb: 'Prévision du coucher de soleil',
+  metaTitle: 'Prévision du coucher de soleil : le ciel sera-t-il coloré ?',
+  description:
+    'Le coucher de soleil sera-t-il coloré ? Prévision sur sept jours pour tout lieu, d’après les nuages bas, moyens et hauts attendus à l’heure du coucher.',
+  title: 'Prévision du coucher de soleil',
+  lede: 'Si les nuages ont des chances de s’embraser au coucher du soleil, pour les sept prochaines soirées.',
+  loading: 'Chargement de la prévision des nuages…',
+  unavailable: 'La prévision des nuages est indisponible',
+  retry: 'Réessayez dans quelques minutes.',
+  noSunset: 'Ici, le soleil ne se couche pas la semaine prochaine (soleil de minuit ou nuit polaire).',
+  sunsetAt: (t) => `Coucher du soleil ${t}`,
+  levels: { poor: 'Médiocre', fair: 'Moyen', good: 'Bon', great: 'Superbe' },
+  reasons: {
+    rain: 'De la pluie est attendue vers le coucher du soleil.',
+    lowDeck: 'Une épaisse couche de nuages bas devrait masquer le soleil.',
+    clear: 'Ciel dégagé : un coucher net, mais aucun nuage pour prendre la couleur.',
+    canvas: 'Des nuages élevés épars et un horizon presque dégagé : la meilleure configuration pour les couleurs.',
+    someCloud: 'Quelques nuages moyens ou élevés pour accrocher la lumière.',
+    mixed: 'Surtout des nuages bas, peu de chose au-dessus.',
+  },
+  clouds: (l, m, h) => `Couverture nuageuse : basse ${l}, moyenne ${m}, haute ${h}`,
+  today: 'Aujourd’hui',
+  howHeading: 'Comment fonctionne la prévision',
+  how: 'Les plus beaux couchers de soleil demandent deux choses : une lumière du soleil qui passe sous les nuages jusqu’à vous, et des nuages assez hauts pour la recevoir une fois le soleil couché. La prévision regarde donc l’heure du coucher. Des nuages bas épais ou la pluie le rendent médiocre. Des nuages entre 2 et 12 km d’altitude couvrant d’un cinquième à quatre cinquièmes du ciel, avec peu de nuages bas, le rendent superbe. Un ciel sans nuages est moyen : une lueur orangée nette, mais rien à embraser.',
+  limits:
+    'C’est une règle empirique, pas une garantie. La prévision vaut pour le ciel au-dessus de vous ; elle ne voit pas un banc de nuages sur l’horizon ouest, et la poussière ou la fumée peuvent ajouter des couleurs qu’elle ne compte pas.',
+  credit: 'Prévision des nuages : Open-Meteo (modèles des services météorologiques nationaux), CC BY 4.0.',
+};
+
+export const SUNSET_MESSAGES: Record<Locale, SunsetMessages> = { en, es, pt, de, fr };

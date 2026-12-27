@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/previsao-por-do-sol',
+      title: 'Previsão do pôr do sol',
+      text: 'Se as nuvens devem se acender em cores no pôr do sol, nas próximas sete tardes.',
+    },
+    {
       to: '/pt/risco-desastres-naturais',
       title: 'Risco de desastres naturais',
       text: 'Como o risco de terremotos, enchentes, tornados e mais 15 ameaças num lugar dos EUA se compara ao resto do país.',
@@ -126,6 +131,11 @@ const de: HubMessages = {
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
     },
     {
+      to: '/de/sonnenuntergang-vorhersage',
+      title: 'Sonnenuntergang-Vorhersage',
+      text: 'Ob die Wolken beim Sonnenuntergang in Farbe aufleuchten, für die nächsten sieben Abende.',
+    },
+    {
       to: '/de/naturgefahren-usa',
       title: 'Naturgefahren in den USA',
       text: 'Wie das Risiko durch Erdbeben, Hochwasser, Tornados und 15 weitere Gefahren an einem Ort in den USA im Landesvergleich dasteht.',
@@ -222,6 +232,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/prevision-coucher-soleil',
+      title: 'Prévision du coucher de soleil',
+      text: 'Si les nuages vont s’embraser au coucher du soleil, pour les sept prochaines soirées.',
     },
     {
       to: '/fr/risques-naturels-usa',
