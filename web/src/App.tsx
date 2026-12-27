@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const RainbowForecastPage = lazyPage(() => import('./pages/RainbowForecastPage'));
 const ThunderDistancePage = lazyPage(() => import('./pages/ThunderDistancePage'));
 const FeelsLikePage = lazyPage(() => import('./pages/FeelsLikePage'));
 const LaundryDryingPage = lazyPage(() => import('./pages/LaundryDryingPage'));
@@ -359,6 +360,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['rainbow-forecast', RainbowForecastPage],
+  ['es/prevision-arcoiris', RainbowForecastPage],
+  ['pt/previsao-arco-iris', RainbowForecastPage],
+  ['de/regenbogen-vorhersage', RainbowForecastPage],
+  ['fr/prevision-arc-en-ciel', RainbowForecastPage],
   ['thunder-distance', ThunderDistancePage],
   ['es/distancia-de-una-tormenta', ThunderDistancePage],
   ['pt/distancia-do-trovao', ThunderDistancePage],

@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/prevision-arcoiris',
+    title: 'Previsión de arcoíris',
+    text: 'Las horas de esta semana en que es posible ver un arcoíris, y hacia dónde mirar.',
+  },
+  {
     to: '/es/distancia-de-una-tormenta',
     title: '¿A qué distancia está la tormenta?',
     text: 'Cronometra del relámpago al trueno y sabrás a qué distancia cayó el rayo.',

@@ -841,3 +841,8 @@ Checks: 212 web unit tests, 174 click-through steps, 2,567 pages with no broken 
 
 /thunder-distance, /es/distancia-de-una-tormenta, /pt/distancia-do-trovao, /de/gewitter-entfernung, /fr/distance-orage: tap once at the flash and again at the thunder (or type the seconds) to get the distance to the strike in km and miles, using the speed of sound for the air temperature, with a NWS-based safety message (under 10 s very close, up to 30 s within striking distance) and "when thunder roars, go indoors" plus the 30-minute rule. Math in web/src/lib/thunder.ts with unit tests.
 Checks: 214 web unit tests, 175 click-through steps, 2,572 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 95 (2026-12-27): rainbow forecast, in five languages
+
+/rainbow-forecast, /es/prevision-arcoiris, /pt/previsao-arco-iris, /de/regenbogen-vorhersage, /fr/prevision-arc-en-ciel: the spells in the next seven days when a rainbow is possible (sun 2-42° up, direct sunshine of at least 120 W/m² where you are, under 1 mm of rain there, and showers or a 30% shower chance around), marked "good chance" when showers are likely and more than light, with which way to look (opposite the sun). The page explains the 42° geometry and says plainly the forecast cannot know the showers are on the far side. Rule in web/src/lib/rainbow.ts with unit tests (no midday or night hours at London in April; no sun or a downpour means no rainbow).
+Checks: 217 web unit tests, 176 click-through steps, 2,577 pages with no broken links, translated pages and structured data pass, accessibility clean.
