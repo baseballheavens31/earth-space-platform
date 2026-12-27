@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/chance-de-neve-no-natal',
+      title: 'Neve no Natal?',
+      text: 'Quantas vezes houve neve no chão no Natal, ou em qualquer data, nos últimos 30 anos.',
+    },
+    {
       to: '/pt/previsao-arco-iris',
       title: 'Previsão de arco-íris',
       text: 'As horas desta semana em que um arco-íris é possível, e para onde olhar.',
@@ -161,6 +166,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/weisse-weihnachten-wahrscheinlichkeit',
+      title: 'Weiße Weihnachten?',
+      text: 'Wie oft in den letzten 30 Jahren an Weihnachten, oder an jedem anderen Tag, Schnee lag.',
+    },
+    {
       to: '/de/regenbogen-vorhersage',
       title: 'Regenbogen-Vorhersage',
       text: 'Die Stunden dieser Woche, in denen ein Regenbogen möglich ist, und wohin Sie schauen müssen.',
@@ -297,6 +307,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/noel-blanc-probabilite',
+      title: 'Noël blanc ?',
+      text: 'Combien de fois il y avait de la neige au sol à Noël, ou à toute autre date, en 30 ans.',
     },
     {
       to: '/fr/prevision-arc-en-ciel',

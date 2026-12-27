@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const SnowChancePage = lazyPage(() => import('./pages/SnowChancePage'));
 const RainbowForecastPage = lazyPage(() => import('./pages/RainbowForecastPage'));
 const ThunderDistancePage = lazyPage(() => import('./pages/ThunderDistancePage'));
 const FeelsLikePage = lazyPage(() => import('./pages/FeelsLikePage'));
@@ -360,6 +361,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['white-christmas-odds', SnowChancePage],
+  ['es/probabilidad-de-nieve-en-navidad', SnowChancePage],
+  ['pt/chance-de-neve-no-natal', SnowChancePage],
+  ['de/weisse-weihnachten-wahrscheinlichkeit', SnowChancePage],
+  ['fr/noel-blanc-probabilite', SnowChancePage],
   ['rainbow-forecast', RainbowForecastPage],
   ['es/prevision-arcoiris', RainbowForecastPage],
   ['pt/previsao-arco-iris', RainbowForecastPage],
