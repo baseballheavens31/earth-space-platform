@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/previsao-arco-iris',
+      title: 'Previsão de arco-íris',
+      text: 'As horas desta semana em que um arco-íris é possível, e para onde olhar.',
+    },
+    {
       to: '/pt/distancia-do-trovao',
       title: 'A que distância está a tempestade?',
       text: 'Cronometre do relâmpago ao trovão e saiba a que distância o raio caiu.',
@@ -156,6 +161,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/regenbogen-vorhersage',
+      title: 'Regenbogen-Vorhersage',
+      text: 'Die Stunden dieser Woche, in denen ein Regenbogen möglich ist, und wohin Sie schauen müssen.',
+    },
+    {
       to: '/de/gewitter-entfernung',
       title: 'Wie weit ist das Gewitter?',
       text: 'Stoppen Sie die Zeit von Blitz bis Donner und erfahren Sie, wie weit der Einschlag entfernt war.',
@@ -287,6 +297,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/prevision-arc-en-ciel',
+      title: 'Prévision d’arc-en-ciel',
+      text: 'Les heures de la semaine où un arc-en-ciel est possible, et de quel côté regarder.',
     },
     {
       to: '/fr/distance-orage',

@@ -846,6 +846,21 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if ((url.searchParams.get('hourly') ?? '').includes('direct_radiation')) {
+      // Rainbow: London in April (UTC+1); day 0 sunny showers all day, day 1 dull, then dry and sunny.
+      const hourly = { time: [], showers: [], precipitation: [], precipitation_probability: [], direct_radiation: [] };
+      for (let d = 0; d < 7; d++) {
+        const date = new Date(Date.UTC(2027, 3, 20 + d)).toISOString().slice(0, 10);
+        for (let h = 0; h < 24; h++) {
+          hourly.time.push(`${date}T${String(h).padStart(2, '0')}:00`);
+          hourly.showers.push(d === 0 ? 0.4 : d === 1 ? 0.5 : 0);
+          hourly.precipitation.push(d === 0 ? 0.2 : d === 1 ? 0.5 : 0);
+          hourly.precipitation_probability.push(d === 0 ? 55 : d === 1 ? 80 : 5);
+          hourly.direct_radiation.push(d === 1 ? 10 : 400);
+        }
+      }
+      return send(res, 200, JSON.stringify({ utc_offset_seconds: 3600, hourly }));
+    }
     if ((url.searchParams.get('hourly') ?? '').includes('vapour_pressure_deficit')) {
       // Laundry: day 1 dry and breezy, day 2 rain all day, day 3 shower at noon, then damp and still.
       const hourly = { time: [], temperature_2m: [], relative_humidity_2m: [], vapour_pressure_deficit: [], wind_speed_10m: [], precipitation: [], precipitation_probability: [], is_day: [] };
