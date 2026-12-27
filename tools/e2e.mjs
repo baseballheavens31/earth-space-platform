@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 12, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 13, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1477,6 +1477,24 @@ await step('2027 eclipse hub: places, sorting, five languages', async () => {
   await waitMain(/Kairo|Luxor/);
   await go('/fr/eclipse-2027');
   await waitMain(/Louxor|Luxor/);
+});
+
+await step('frost dates: NOAA in the US, 30-year reanalysis elsewhere and in four languages', async () => {
+  await go('/frost-dates?place=london');
+  await waitMain(/NOAA’s station normals cover the US/);
+  await waitMain(/Last frost in spring/);
+  await waitMain(/Usually around (March|April|May) \d+/);
+  await page.click('main [role="group"] button:nth-child(2)');
+  await waitMain(/Last frost in spring/);
+  await go('/es/heladas?place=madrid');
+  await waitMain(/Última helada de primavera/);
+  await waitMain(/Suele ser hacia el \d+ de/);
+  await go('/de/frosttermine?place=berlin');
+  await waitMain(/Letzter Frost im Frühjahr/);
+  await go('/fr/gelees?place=paris');
+  await waitMain(/Dernière gelée de printemps/);
+  await go('/pt/geadas?place=buenos-aires');
+  await waitMain(/(Última geada|A geada é rara|Nenhuma geada)/);
 });
 
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {

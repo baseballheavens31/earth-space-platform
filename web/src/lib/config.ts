@@ -141,3 +141,6 @@ export const PUBLIC_SITE_URL: string = (import.meta.env.VITE_PUBLIC_SITE_URL ?? 
 
 /** Where readers write to the site (privacy requests, corrections). Unset until the domain has a mailbox; the pages then leave the line out. */
 export const CONTACT_EMAIL: string | null = import.meta.env.VITE_CONTACT_EMAIL || null;
+
+/** Open-Meteo historical archive (ERA5), CC BY 4.0, free for this non-commercial site. Fetched from the visitor's browser. */
+export const OPEN_METEO_ARCHIVE_BASE: string = import.meta.env.VITE_OPEN_METEO_ARCHIVE_BASE ?? 'https://archive-api.open-meteo.com';

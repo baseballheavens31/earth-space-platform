@@ -22,6 +22,11 @@ const PAGES = [
     text: 'La fase de la Luna para cada día del mes, con la hora exacta de las cuatro fases principales.',
   },
   {
+    to: '/es/heladas',
+    title: 'Fechas de heladas',
+    text: 'Cuándo suele llegar la última helada de primavera y la primera de otoño donde estás, con 30 años de datos.',
+  },
+  {
     to: '/es/eclipse-2027',
     title: 'Eclipse total de 2027',
     text: 'El eclipse del 2 de agosto de 2027: dónde verlo, cuánto dura la totalidad y las probabilidades de cielo despejado.',

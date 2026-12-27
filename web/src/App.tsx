@@ -36,6 +36,7 @@ const AboutPage = lazyPage(() => import('./pages/legal/AboutPage'));
 const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
 const TermsPage = lazyPage(() => import('./pages/legal/TermsPage'));
 const Eclipse2027Page = lazyPage(() => import('./pages/Eclipse2027Page'));
+const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage'));
 const EsHomePage = lazyPage(() => import('./pages/es/EsHomePage'));
 const EsTerremotosPage = lazyPage(() => import('./pages/es/EsTerremotosPage'));
 const EsLunaPage = lazyPage(() => import('./pages/es/EsLunaPage'));
@@ -327,6 +328,10 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/eclipse-2027', Eclipse2027Page],
   ['de/sonnenfinsternis-2027', Eclipse2027Page],
   ['fr/eclipse-2027', Eclipse2027Page],
+  ['es/heladas', FrostDatesGlobalPage],
+  ['pt/geadas', FrostDatesGlobalPage],
+  ['de/frosttermine', FrostDatesGlobalPage],
+  ['fr/gelees', FrostDatesGlobalPage],
   ['sunrise-sunset', SunriseSunsetPage],
   ['moon-calendar', MoonCalendarPage],
   ['es', EsHomePage],

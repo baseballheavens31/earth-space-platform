@@ -28,6 +28,11 @@ const pt = {
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
     {
+      to: '/pt/geadas',
+      title: 'Datas de geada',
+      text: 'Quando costumam ocorrer a primeira e a última geada do ano onde você está, com 30 anos de dados.',
+    },
+    {
       to: '/pt/eclipse-2027',
       title: 'Eclipse total de 2027',
       text: 'O eclipse de 2 de agosto de 2027: onde ver, quanto dura a totalidade e as chances de céu limpo.',
@@ -99,6 +104,11 @@ const de: HubMessages = {
       to: '/de/mondkalender',
       title: 'Mondkalender',
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
+    },
+    {
+      to: '/de/frosttermine',
+      title: 'Frosttermine',
+      text: 'Wann bei Ihnen meist der letzte Frühjahrs- und der erste Herbstfrost kommt, aus 30 Jahren Daten.',
     },
     {
       to: '/de/sonnenfinsternis-2027',
@@ -176,6 +186,11 @@ const fr: HubMessages = {
       to: '/fr/calendrier-lunaire',
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
+    },
+    {
+      to: '/fr/gelees',
+      title: 'Dates de gelée',
+      text: 'Quand arrivent en général la dernière gelée de printemps et la première d’automne chez vous.',
     },
     {
       to: '/fr/eclipse-2027',

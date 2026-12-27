@@ -828,6 +828,24 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  if (url.pathname === '/openmeteo/v1/archive') {
+    // 30 years of daily minimum temperatures with a plain seasonal cycle (frosts from about November to mid-April).
+    const lat = Number(url.searchParams.get('latitude') ?? 40);
+    const start = Date.parse(`${url.searchParams.get('start_date')}T00:00:00Z`);
+    const end = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
+    const time = [], tmin = [];
+    let seed = 7;
+    for (let t = start; t <= end; t += 86_400_000) {
+      const d = new Date(t);
+      const doy = (t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000;
+      seed = (seed * 16807) % 2147483647;
+      const noise = ((seed % 1000) / 1000 - 0.5) * 6;
+      const season = Math.cos((2 * Math.PI * (doy - 15)) / 365.25) * (lat < 0 ? -1 : 1);
+      time.push(d.toISOString().slice(0, 10));
+      tmin.push(Math.round((7 - 11 * season + noise) * 10) / 10);
+    }
+    return send(res, 200, JSON.stringify({ latitude: lat, daily: { time, temperature_2m_min: tmin } }));
+  }
   if (url.pathname === '/style.json') {
     return send(res, 200, {
       version: 8,

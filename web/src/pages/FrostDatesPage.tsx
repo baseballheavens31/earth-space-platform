@@ -10,9 +10,12 @@ import { usePolled } from '../hooks/usePolled';
 import { monthDay, parseNormals, type NormalsRow } from '../lib/batch1';
 import { callRpc } from '../lib/cache';
 import { NCEI_BASE } from '../lib/config';
+import { FrostDatesGlobal } from './FrostDatesGlobalPage';
 
 type Station = { id: string; name: string; state: string | null; km: number };
-const TYPES = ['10', '50', '90'].flatMap((p) => [`ANN-TMIN-PRBLST-T32FP${p}`, `ANN-TMIN-PRBFST-T32FP${p}`]).concat(['ANN-TMIN-PRBGSL-T32FP50', 'ANN-TMIN-PRBLST-T28FP50', 'ANN-TMIN-PRBFST-T28FP50']);
+const TYPES = ['10', '50', '90']
+  .flatMap((p) => [`ANN-TMIN-PRBLST-T32FP${p}`, `ANN-TMIN-PRBFST-T32FP${p}`])
+  .concat(['ANN-TMIN-PRBGSL-T32FP50', 'ANN-TMIN-PRBLST-T28FP50', 'ANN-TMIN-PRBFST-T28FP50']);
 
 export default function FrostDatesPage() {
   usePageTitle('Frost dates near me');
@@ -28,7 +31,10 @@ export default function FrostDatesPage() {
         if (!near.length) return { rows: [] as (NormalsRow & { km: number })[] };
         let res: Response;
         try {
-          res = await fetch(`${NCEI_BASE}?dataset=normals-annualseasonal-1991-2020&stations=${near.map((s) => s.id).join(',')}&dataTypes=${TYPES.join(',')}&format=json&includeStationName=true`, { signal });
+          res = await fetch(
+            `${NCEI_BASE}?dataset=normals-annualseasonal-1991-2020&stations=${near.map((s) => s.id).join(',')}&dataTypes=${TYPES.join(',')}&format=json&includeStationName=true`,
+            { signal },
+          );
         } catch {
           throw new ProviderError('network', 'Could not reach NOAA climate normals.');
         }
@@ -59,12 +65,21 @@ export default function FrostDatesPage() {
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {!covered && <p className="mt-8 text-muted">These normals cover the US. Choose a US place to see its frost dates.</p>}
+      {!covered && (
+        <>
+          <p className="mt-8 text-muted">
+            NOAA’s station normals cover the US. For this place, the dates below come from 30 years of reanalysis data instead.
+          </p>
+          <FrostDatesGlobal embedded />
+        </>
+      )}
       {covered && q.loading && !q.data && <LoadingBlock label="Finding the nearest weather stations…" />}
       {covered && q.error && !q.data && <ErrorState title="Frost dates are unavailable" message={q.error.message} onRetry={q.refresh} />}
       {covered && q.data && rows.length === 0 && (
         <div className="mt-8">
-          <EmptyState title={`No frost records near ${place.name}`}>Some places, like southern Florida and Hawaii, almost never see frost, or have no long-term station nearby.</EmptyState>
+          <EmptyState title={`No frost records near ${place.name}`}>
+            Some places, like southern Florida and Hawaii, almost never see frost, or have no long-term station nearby.
+          </EmptyState>
         </div>
       )}
 
@@ -78,12 +93,18 @@ export default function FrostDatesPage() {
               <div>
                 <p className="text-sm text-muted">Average last spring frost</p>
                 <p className="font-display text-3xl">{monthDay(best.lastSpring.p50) ?? 'None'}</p>
-                {best.lastSpring.p10 && <p className="text-sm">Safe to plant after about {monthDay(best.lastSpring.p10)} (only a 1 in 10 chance of a later frost)</p>}
+                {best.lastSpring.p10 && (
+                  <p className="text-sm">
+                    Safe to plant after about {monthDay(best.lastSpring.p10)} (only a 1 in 10 chance of a later frost)
+                  </p>
+                )}
               </div>
               <div>
                 <p className="text-sm text-muted">Average first fall frost</p>
                 <p className="font-display text-3xl">{monthDay(best.firstFall.p50) ?? 'None'}</p>
-                {best.firstFall.p90 && <p className="text-sm">Plan for frost by {monthDay(best.firstFall.p90)} (a 1 in 10 chance of one earlier)</p>}
+                {best.firstFall.p90 && (
+                  <p className="text-sm">Plan for frost by {monthDay(best.firstFall.p90)} (a 1 in 10 chance of one earlier)</p>
+                )}
               </div>
               <div>
                 <p className="text-sm text-muted">Typical growing season</p>
@@ -93,7 +114,8 @@ export default function FrostDatesPage() {
             </div>
             {(best.lastHard || best.firstHard) && (
               <p className="mt-4 text-sm">
-                Hard freezes (28°F, which kills most tender plants): last around {monthDay(best.lastHard) ?? '—'}, first around {monthDay(best.firstHard) ?? '—'}.
+                Hard freezes (28°F, which kills most tender plants): last around {monthDay(best.lastHard) ?? '—'}, first around{' '}
+                {monthDay(best.firstHard) ?? '—'}.
               </p>
             )}
           </section>
@@ -103,15 +125,30 @@ export default function FrostDatesPage() {
               <h2 id="others-heading" className="text-2xl">
                 Other stations nearby
               </h2>
-              <p className="mt-1 text-sm text-muted">Frost dates can differ by weeks over short distances: valleys and open country frost earlier than cities and coasts.</p>
-              <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Frost dates at nearby stations, scrolls sideways">
+              <p className="mt-1 text-sm text-muted">
+                Frost dates can differ by weeks over short distances: valleys and open country frost earlier than cities and coasts.
+              </p>
+              <div
+                className="mt-3 overflow-x-auto"
+                tabIndex={0}
+                role="region"
+                aria-label="Frost dates at nearby stations, scrolls sideways"
+              >
                 <table className="w-full min-w-[30rem] text-left text-sm">
                   <thead className="text-muted">
                     <tr className="border-b border-border">
-                      <th scope="col" className="py-2 pr-3 font-normal">Station</th>
-                      <th scope="col" className="py-2 pr-3 font-normal">Last spring frost</th>
-                      <th scope="col" className="py-2 pr-3 font-normal">First fall frost</th>
-                      <th scope="col" className="py-2 font-normal">Season</th>
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        Station
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        Last spring frost
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        First fall frost
+                      </th>
+                      <th scope="col" className="py-2 font-normal">
+                        Season
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -136,14 +173,16 @@ export default function FrostDatesPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Using frost dates</h2>
         <p className="mt-3">
-          The average last frost is the date with a 50% chance of a later one, so planting on it is a coin flip. Most gardeners wait for the date with a 10%
-          chance, shown as the safe date. A frost here means a night at or below 32°F at the station; on clear, still nights, low spots in a garden can frost
-          when the station doesn’t.
+          The average last frost is the date with a 50% chance of a later one, so planting on it is a coin flip. Most gardeners wait for the
+          date with a 10% chance, shown as the safe date. A frost here means a night at or below 32°F at the station; on clear, still
+          nights, low spots in a garden can frost when the station doesn’t.
         </p>
         <p className="mt-3">
           Pair this with your <Link to="/hardiness-zone">plant hardiness zone</Link> and the 7-day <Link to="/weather">forecast</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Source: NOAA National Centers for Environmental Information, US Climate Normals 1991–2020 (freeze probabilities).</p>
+        <p className="mt-3 text-sm text-muted">
+          Source: NOAA National Centers for Environmental Information, US Climate Normals 1991–2020 (freeze probabilities).
+        </p>
       </section>
     </div>
   );
