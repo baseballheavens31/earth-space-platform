@@ -811,3 +811,8 @@ Checks: 196 web + 274 core unit tests, 168 click-through steps (incl. a place ou
 
 /sunset-forecast, /es/prevision-atardecer, /pt/previsao-por-do-sol, /de/sonnenuntergang-vorhersage, /fr/prevision-coucher-soleil: for the next seven evenings, how colorful the sunset is likely to be (poor, fair, good, great), from Open-Meteo's low, middle and high cloud and rain forecast at the sunset hour, with the reason and cloud cover shown. The rule is stated on the page and labelled a rule of thumb (it cannot see the western horizon, dust or smoke). Polar day and night handled. Rule in web/src/lib/sunsetQuality.ts with unit tests; Open-Meteo forecast API address in config (VITE_OPEN_METEO_FORECAST_BASE), checked live.
 Checks: 198 web unit tests, 169 click-through steps, 2,542 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 89 (2026-12-27): moonrise and moonset, in five languages
+
+/moonrise-moonset, /es/salida-y-puesta-de-la-luna, /pt/nascer-e-por-da-lua, /de/mondaufgang, /fr/lever-et-coucher-de-la-lune: for any place and month, moonrise and moonset each day with the compass direction (localised letters, e.g. O for west in Spanish, L for east in Portuguese), the phase and the share lit, today's times highlighted, and days with no rise or set marked. Calculated in the browser with Astronomy Engine (web/src/lib/moonTimes.ts, unit tests check one rise and set a day, inside each local day, rising in the east). Existing full-moon and moon-calendar pages already cover supermoons and named moons, so idea #9 folds into those.
+Checks: 200 web unit tests, 170 click-through steps, 2,547 pages with no broken links, translated pages and structured data pass, accessibility clean.

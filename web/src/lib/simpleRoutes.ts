@@ -4,6 +4,7 @@ import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { FROST_MESSAGES } from '../i18n/messages/frost';
 import { DST_MESSAGES } from '../i18n/messages/dst';
 import { POLLEN_MESSAGES } from '../i18n/messages/pollen';
+import { MOON_TIMES_MESSAGES } from '../i18n/messages/moonTimes';
 import { SUNSET_MESSAGES } from '../i18n/messages/sunset';
 import { HAZARD_RISK_MESSAGES } from '../i18n/messages/hazardRisk';
 import { LOCAL_CLIMATE_MESSAGES } from '../i18n/messages/localClimate';
@@ -20,6 +21,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   [LOCAL_CLIMATE_MESSAGES, false],
   [HAZARD_RISK_MESSAGES, false],
   [SUNSET_MESSAGES, false],
+  [MOON_TIMES_MESSAGES, false],
   // The support page exists only once there is a tip link.
   ...(import.meta.env.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
 ];
