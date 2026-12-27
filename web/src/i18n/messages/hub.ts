@@ -27,6 +27,7 @@ const pt = {
       title: 'Calendário lunar',
       text: 'A fase da Lua em cada dia do mês, com os horários exatos das quatro fases principais.',
     },
+    { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 334 cidades do mundo.' },
     {
       to: thisMonth('pt'),
       title: 'Este mês na Terra e no céu',
@@ -90,6 +91,11 @@ const de: HubMessages = {
       text: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten der vier Hauptphasen.',
     },
     {
+      to: '/de/staedte',
+      title: 'Städte',
+      text: 'Sonnenaufgang, Sonnenuntergang, Mond und die nächsten Finsternisse für 334 Städte weltweit.',
+    },
+    {
       to: thisMonth('de'),
       title: 'Dieser Monat auf der Erde und am Himmel',
       text: 'Mondphasen, Sternschnuppen und Finsternisse des Monats, dazu die stärksten Erdbeben und die globale Temperatur.',
@@ -151,6 +157,7 @@ const fr: HubMessages = {
       title: 'Calendrier lunaire',
       text: 'La phase de la Lune chaque jour du mois, avec l’heure exacte des quatre phases principales.',
     },
+    { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 334 villes du monde.' },
     {
       to: thisMonth('fr'),
       title: 'Ce mois-ci sur Terre et dans le ciel',

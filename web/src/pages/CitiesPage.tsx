@@ -2,38 +2,54 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { CITIES, countryName } from '../lib/cities';
+import { CITIES } from '../lib/cities';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { CITY_MESSAGES } from '../i18n/messages/city';
+import { cityNameIn, cityPath, countryIn, fold } from '../i18n/cityLocale';
 
 export default function CitiesPage() {
-  usePageTitle('Sunrise, sunset and moon phase by city');
+  const { locale } = useI18n();
+  const m = CITY_MESSAGES[locale];
+  usePageTitle(locale === 'en' ? 'Sunrise, sunset and moon phase by city' : m.listTitle);
   const [q, setQ] = useState('');
   const groups = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    // Accents and case are ignored, and the English names match too ("bogota", "Mexico City").
+    const needle = fold(q.trim());
     const list = CITIES.filter(
-      (c) => !needle || c.name.toLowerCase().includes(needle) || countryName(c.country).toLowerCase().includes(needle) || (c.region ?? '').toLowerCase() === needle,
+      (c) =>
+        !needle ||
+        fold(cityNameIn(c, locale)).includes(needle) ||
+        fold(c.name).includes(needle) ||
+        fold(countryIn(c.country, locale)).includes(needle) ||
+        (c.region ?? '').toLowerCase() === needle,
     );
-    const m = new Map<string, typeof list>();
+    const byCountry = new Map<string, typeof list>();
     for (const c of list) {
-      const k = countryName(c.country);
-      m.set(k, [...(m.get(k) ?? []), c]);
+      const k = countryIn(c.country, locale);
+      byCountry.set(k, [...(byCountry.get(k) ?? []), c]);
     }
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [q]);
+    const collate = new Intl.Collator(locale === 'en' ? 'en' : LOCALES[locale].intl);
+    return [...byCountry.entries()]
+      .sort((a, b) => collate.compare(a[0], b[0]))
+      .map(([k, cs]) => [k, [...cs].sort((a, b) => collate.compare(cityNameIn(a, locale), cityNameIn(b, locale)))] as const);
+  }, [q, locale]);
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Cities' }]}
-        title="Sun, Moon and sky by city"
-        lede={`Sunrise, sunset, day length through the year, the Moon and the next eclipses for ${CITIES.length} cities. Not on the list? Every tool on this site also works for any place you choose.`}
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.crumb }]}
+        title={m.listHeading}
+        lede={m.listLede(CITIES.length)}
       />
       <label className="block max-w-sm text-sm">
-        <span className="text-muted">Find a city or country</span>
+        <span className="text-muted">{m.find}</span>
         <input
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-base"
-          placeholder="e.g. Chicago, Japan"
+          placeholder={m.findPlaceholder}
         />
       </label>
       <div className="mt-8 columns-1 gap-10 sm:columns-2 lg:columns-3">
@@ -41,23 +57,34 @@ export default function CitiesPage() {
           <section key={country} className="mb-6 break-inside-avoid">
             <h2 className="font-display text-xl">{country}</h2>
             <ul className="mt-1 list-none p-0">
-              {list
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .map((c) => (
-                  <li key={c.slug}>
-                    <Link to={`/cities/${c.slug}`}>{c.name}</Link>
-                    {c.region && <span className="text-sm text-muted">, {c.region}</span>}
-                  </li>
-                ))}
+              {list.map((c) => (
+                <li key={c.slug}>
+                  <Link to={cityPath(c.slug, locale)}>{cityNameIn(c, locale)}</Link>
+                  {c.region && <span className="text-sm text-muted">, {c.region}</span>}
+                </li>
+              ))}
             </ul>
           </section>
         ))}
-        {groups.length === 0 && <p>No city matches. Try a country name.</p>}
+        {groups.length === 0 && <p>{m.noMatch}</p>}
       </div>
       <p className="mt-10 text-sm text-muted">
-        City locations from <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (CC BY 4.0). Or{' '}
-        <Link to="/sky">use your own location</Link>.
+        {m.listCredit}{' '}
+        <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
+          GeoNames
+        </a>{' '}
+        (CC BY 4.0).{' '}
+        {locale === 'en' ? (
+          <>
+            Or <Link to="/sky">use your own location</Link>.
+          </>
+        ) : (
+          <>
+            <Link to={locale === 'es' ? '/es' : `/${locale}`}>{m.ownLocation}</Link>.
+          </>
+        )}
       </p>
+      <LocaleNote />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { CITY_EXONYMS } from './cityNames';
 /**
  * City and country names in each language. Countries come from the browser's own list (Intl.DisplayNames),
  * keyed by ISO code; cities need a hand list, and only those whose name changes are listed.
@@ -41,7 +42,7 @@ const CITIES: Partial<Record<Locale, Record<string, string>>> = {
   },
 };
 
-export const cityName = (name: string, locale: Locale): string => CITIES[locale]?.[name] ?? name;
+export const cityName = (name: string, locale: Locale): string => CITIES[locale]?.[name] ?? CITY_EXONYMS[locale]?.[name] ?? name;
 
 const regionNames = new Map<Locale, Intl.DisplayNames | null>();
 export function countryName(name: string, locale: Locale): string {

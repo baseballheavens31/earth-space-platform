@@ -8,10 +8,12 @@ const pick = all.filter((c) =>
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Drop duplicates of the same place (GeoNames sometimes lists a city and its district both large).
 const out = [];
+// Official names newer than the GeoNames data.
+const RENAMED = { 'Nur-Sultan': 'Astana' };
 for (const c of pick.sort((a, b) => b.population - a.population)) {
   const [lon, lat] = c.loc.coordinates;
   if (out.some((o) => o.country === c.country && Math.abs(o.lat - lat) < 0.15 && Math.abs(o.lon - lon) < 0.15)) continue;
-  out.push({ name: c.name, country: c.country, region: c.country === 'US' ? c.adminCode : null, lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz: tzlookup(lat, lon), pop: c.population, geonameId: c.cityId });
+  out.push({ name: RENAMED[c.name] ?? c.name, country: c.country, region: c.country === 'US' ? c.adminCode : null, lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz: tzlookup(lat, lon), pop: c.population, geonameId: c.cityId });
 }
 // Slugs: name, then name-region (US) or name-country when a name repeats.
 const counts = {};

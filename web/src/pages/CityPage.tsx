@@ -10,21 +10,36 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { CITIES, cityBySlug, cityLabel, cityQuery, cityTitle, nearestCities } from '../lib/cities';
 import { startOfLocalDay } from '../lib/places';
 import NotFound from './NotFound';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { CITY_MESSAGES } from '../i18n/messages/city';
+import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
+import { cityLabelIn, cityNameIn, cityPath, cityTitleIn } from '../i18n/cityLocale';
+import { eclipseBase, twinFor } from '../i18n/twins';
 
-const hm = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
+/** The page in this language where it has been translated, otherwise the English one. */
+const local = (path: string, locale: Locale) => (locale === 'en' ? path : (twinFor(path, locale) ?? path));
 
 export default function CityPage() {
   const { slug = '' } = useParams();
   const city = cityBySlug(slug);
-  usePageTitle(city ? cityTitle(city) : 'Page not found');
+  const { locale, f } = useI18n();
+  const m = CITY_MESSAGES[locale];
+  const w = WIDGET_MESSAGES[locale];
+  const hm = m.hm;
+  const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
+  usePageTitle(city ? (locale === 'en' ? cityTitle(city) : cityTitleIn(city, locale)) : 'Page not found');
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const tz = city?.tz ?? null;
-  const clock = (d: Date | null) => (d ? new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d) : '—');
-  const day = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, month: 'long', day: 'numeric', year: 'numeric' }).format(d);
+  const clock = (d: Date | null) =>
+    d ? new Intl.DateTimeFormat(intl, { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d) : '—';
+  const day = (d: Date) =>
+    new Intl.DateTimeFormat(intl, { timeZone: tz ?? undefined, month: 'long', day: 'numeric', year: 'numeric' }).format(d);
 
   // Today's Sun and Moon depend on the visitor's moment, so they are worked out after the page loads.
   const today = useMemo(() => {
@@ -64,85 +79,97 @@ export default function CityPage() {
 
   if (!city || !yearly || !eclipses) return <NotFound />;
   const q = cityQuery(city);
+  const name = cityNameIn(city, locale);
+  const en = (to: string) => (locale !== 'en' && !to.startsWith(`/${locale}`) ? m.inEnglish : '');
+  const go = (path: string) => `${local(path, locale)}?${q}`;
   const maxMin = Math.max(...yearly.months.map((m) => m.min), 1);
   const north = city.lat >= 0;
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Cities', to: '/cities' }, { label: city.name }]}
-        title={`${city.name}: Sun, Moon and sky`}
-        lede={`Sunrise, sunset and the Moon in ${cityLabel(city)} today, how the day length changes through the year, and the next eclipses you can see from there. Times are local (${city.tz.replace(/_/g, ' ')}).`}
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.crumb, to: m.base }, { label: name }]}
+        title={m.heading(name)}
+        lede={m.lede(locale === 'en' ? cityLabel(city) : cityLabelIn(city, locale), city.tz.replace(/_/g, ' '))}
       />
 
       <section aria-labelledby="today-heading">
         <h2 id="today-heading" className="text-3xl">
-          Today
+          {m.today}
         </h2>
         {!today ? (
-          <p className="mt-3 text-muted">Working out today’s times…</p>
+          <p className="mt-3 text-muted">{m.working}</p>
         ) : (
           <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Sunrise</dt>
+              <dt className="text-sm text-muted">{m.sunrise}</dt>
               <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunrise)}</dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Sunset</dt>
+              <dt className="text-sm text-muted">{m.sunset}</dt>
               <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunset)}</dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Day length</dt>
+              <dt className="text-sm text-muted">{m.dayLength}</dt>
               <dd className="mt-1 font-display text-3xl">
-                {today.sun.dayLengthMin !== null ? hm(today.sun.dayLengthMin) : today.sun.regime === 'polar-day' ? '24 h' : 'No sunrise'}
+                {today.sun.dayLengthMin !== null ? hm(today.sun.dayLengthMin) : today.sun.regime === 'polar-day' ? m.allDay : m.noSunrise}
               </dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Moon</dt>
+              <dt className="text-sm text-muted">{m.moon}</dt>
               <dd className="mt-1 font-display text-2xl leading-snug">
-                {today.moon.phaseName}, {Math.round(today.moon.illuminatedFraction * 100)}% lit
+                {w.phases[today.moon.phaseName] ?? today.moon.phaseName},{' '}
+                {m.lit(locale === 'en' ? `${Math.round(today.moon.illuminatedFraction * 100)}%` : f.pct(today.moon.illuminatedFraction))}
               </dd>
-              <dd className="text-sm text-muted">
-                Rises {clock(today.moonRS.moonrise)}, sets {clock(today.moonRS.moonset)}
-              </dd>
+              <dd className="text-sm text-muted">{m.moonRiseSet(clock(today.moonRS.moonrise), clock(today.moonRS.moonset))}</dd>
             </div>
           </dl>
         )}
         <p className="mt-4">
-          <Link to={`/sky?${q}`}>Twilight, planets tonight and the Moon in detail</Link> ·{' '}
-          <Link to={`/light?${q}`}>golden hour</Link>
+          <Link to={go('/sky')}>{m.skyLink}</Link>
+          {en('/sky')} · <Link to={go('/light')}>{m.lightLink}</Link>
+          {en('/light')}
         </p>
       </section>
 
       {today && (
         <CityAurora
-          name={city.name}
+          name={name}
           lat={city.lat}
           lon={city.lon}
           query={q}
-          daylight={today.sun.regime === 'polar-day' || (!!today.sun.sunrise && !!today.sun.sunset && nowMs > today.sun.sunrise.getTime() && nowMs < today.sun.sunset.getTime())}
+          daylight={
+            today.sun.regime === 'polar-day' ||
+            (!!today.sun.sunrise && !!today.sun.sunset && nowMs > today.sun.sunrise.getTime() && nowMs < today.sun.sunset.getTime())
+          }
         />
       )}
 
       <section aria-labelledby="year-heading" className="mt-14">
         <h2 id="year-heading" className="text-3xl">
-          Day length through {year}
+          {m.yearHeading(year)}
         </h2>
-        <div className="mt-5 flex h-40 max-w-3xl items-end gap-1" role="img" aria-label={`Bar chart of day length on the 15th of each month in ${city.name}, from ${hm(Math.min(...yearly.months.map((m) => m.min)))} to ${hm(maxMin)}.`}>
-          {yearly.months.map((m) => (
-            <div key={m.m} className="flex h-full flex-1 flex-col items-center gap-1" aria-hidden="true">
+        <div
+          className="mt-5 flex h-40 max-w-3xl items-end gap-1"
+          role="img"
+          aria-label={m.chartLabel(name, hm(Math.min(...yearly.months.map((x) => x.min))), hm(maxMin))}
+        >
+          {yearly.months.map((x) => (
+            <div key={x.m} className="flex h-full flex-1 flex-col items-center gap-1" aria-hidden="true">
               <div className="flex w-full flex-1 items-end">
-                <div className="w-full rounded-t bg-[#f2b134]" style={{ height: `${Math.max(2, (m.min / maxMin) * 100)}%` }} />
+                <div className="w-full rounded-t bg-[#f2b134]" style={{ height: `${Math.max(2, (x.min / maxMin) * 100)}%` }} />
               </div>
-              <span className="text-xs text-muted">{new Intl.DateTimeFormat('en-US', { month: 'narrow', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, m.m, 15)))}</span>
+              <span className="text-xs text-muted">
+                {new Intl.DateTimeFormat(intl, { month: 'narrow', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, x.m, 15)))}
+              </span>
             </div>
           ))}
         </div>
         <dl className="mt-6 grid max-w-3xl gap-x-10 gap-y-4 sm:grid-cols-2">
           {(
             [
-              [north ? 'Longest day' : 'Shortest day', yearly.ss.juneSolstice, yearly.jun],
-              [north ? 'Shortest day' : 'Longest day', yearly.ss.decemberSolstice, yearly.dec],
+              [north ? m.longest : m.shortest, yearly.ss.juneSolstice, yearly.jun],
+              [north ? m.shortest : m.longest, yearly.ss.decemberSolstice, yearly.dec],
             ] as const
           ).map(([label, date, s]) => (
             <div key={label} className="border-t border-border pt-3">
@@ -150,41 +177,49 @@ export default function CityPage() {
                 {label}: {day(date)}
               </dt>
               <dd className="mt-1">
-                {s.dayLengthMin !== null ? `${hm(s.dayLengthMin)} of daylight, sunrise ${clock(s.sunrise)}, sunset ${clock(s.sunset)}` : s.regime === 'polar-day' ? 'The Sun does not set' : 'The Sun does not rise'}
+                {s.dayLengthMin !== null
+                  ? m.solstice(hm(s.dayLengthMin), clock(s.sunrise), clock(s.sunset))
+                  : s.regime === 'polar-day'
+                    ? m.sunNeverSets
+                    : m.sunNeverRises}
               </dd>
             </div>
           ))}
         </dl>
         <p className="mt-3 text-sm text-muted">
-          <Link to={`/seasons?${q}`}>Solstices and equinoxes, and the earliest sunset</Link>
+          <Link to={go('/seasons')}>{m.seasonsLink}</Link>
+          {en('/seasons')}
         </p>
       </section>
 
       <section aria-labelledby="eclipse-heading" className="mt-14">
         <h2 id="eclipse-heading" className="text-3xl">
-          Next eclipses visible from {city.name}
+          {m.eclipseHeading(name)}
         </h2>
         <div className="mt-5 grid max-w-4xl gap-8 sm:grid-cols-2">
           <div>
-            <h3 className="font-display text-xl">Solar</h3>
+            <h3 className="font-display text-xl">{m.solar}</h3>
             <ul className="mt-2 list-none p-0">
-              {eclipses.solar.length === 0 && <li className="text-muted">None in the next few years.</li>}
+              {eclipses.solar.length === 0 && <li className="text-muted">{m.none}</li>}
               {eclipses.solar.map(({ e, v }) => (
                 <li key={e.peak.toISOString()} className="border-t border-border py-2">
-                  <Link to={`/eclipses/${eclipseSlug(e.peak)}?${q}`}>{day(v!.peak.time)}</Link>:{' '}
-                  {v!.central ? `${v!.kind === 'total' ? 'total' : 'annular'} here` : `partial, ${Math.round(v!.obscuration * 100)}% of the Sun covered`}
-                  , greatest at {clock(v!.peak.time)}
+                  <Link to={`${eclipseBase(locale)}/${eclipseSlug(e.peak)}?${q}`}>{day(v!.peak.time)}</Link>:{' '}
+                  {v!.central
+                    ? m.solarHere(v!.kind === 'total' ? 'total' : 'annular')
+                    : m.solarPartial(locale === 'en' ? `${Math.round(v!.obscuration * 100)}%` : f.pct(v!.obscuration))}
+                  , {m.greatestAt(clock(v!.peak.time))}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="font-display text-xl">Lunar</h3>
+            <h3 className="font-display text-xl">{m.lunar}</h3>
             <ul className="mt-2 list-none p-0">
-              {eclipses.lunar.length === 0 && <li className="text-muted">None in the next few years.</li>}
+              {eclipses.lunar.length === 0 && <li className="text-muted">{m.none}</li>}
               {eclipses.lunar.map(({ e, v }) => (
                 <li key={e.peak.toISOString()} className="border-t border-border py-2">
-                  <Link to={`/eclipses/${eclipseSlug(e.peak)}?${q}`}>{day(e.peak)}</Link>: {e.kind}, {v.visibility === 'all' ? 'the whole eclipse is visible' : 'part of it is visible'}
+                  <Link to={`${eclipseBase(locale)}/${eclipseSlug(e.peak)}?${q}`}>{day(e.peak)}</Link>: {m.lunarKind[e.kind] ?? e.kind},{' '}
+                  {v.visibility === 'all' ? m.lunarAll : m.lunarPart}
                 </li>
               ))}
             </ul>
@@ -194,43 +229,53 @@ export default function CityPage() {
 
       <section aria-labelledby="more-heading" className="mt-14">
         <h2 id="more-heading" className="text-3xl">
-          More for {city.name}
+          {m.moreHeading(name)}
         </h2>
         <ul className="mt-4 grid max-w-3xl list-none gap-2 p-0 sm:grid-cols-2">
-          <li><Link to={`/place?${q}`}>Everything for {city.name} on one page</Link></li>
-          <li><Link to={`/space-weather?${q}`}>Aurora chances tonight</Link></li>
-          <li><Link to={`/satellites?${q}`}>Space station passes</Link></li>
-          <li><Link to={`/full-moons?${q}`}>Full moon dates and moonrise</Link></li>
-          <li><Link to={`/meteor-showers?${q}`}>Meteor showers from here</Link></li>
-          <li><Link to={`/tides?${q}`}>Tides (US coasts)</Link></li>
-          <li><Link to={`/wildlife?${q}`}>Wildlife seen nearby</Link></li>
-          <li><Link to={`/alerts?${q}`}>Alerts for {city.name}</Link></li>
+          {(
+            [
+              ['/place', m.more.place(name)],
+              ['/space-weather', m.more.aurora],
+              ['/satellites', m.more.iss],
+              ['/full-moons', m.more.fullMoons],
+              ['/meteor-showers', m.more.meteors],
+              ['/tides', m.more.tides],
+              ['/wildlife', m.more.wildlife],
+              ['/alerts', m.more.alerts(name)],
+            ] as const
+          ).map(([to, label]) => (
+            <li key={to}>
+              <Link to={go(to)}>{label}</Link>
+              {en(to) && <span className="text-sm text-muted">{en(to)}</span>}
+            </li>
+          ))}
         </ul>
       </section>
 
       <nav aria-labelledby="near-heading" className="mt-14">
         <h2 id="near-heading" className="text-2xl">
-          Nearby cities
+          {m.nearHeading}
         </h2>
         <ul className="mt-3 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
           {nearestCities(city, 6).map((c) => (
             <li key={c.slug}>
-              <Link to={`/cities/${c.slug}`}>{c.name}</Link>
+              <Link to={cityPath(c.slug, locale)}>{cityNameIn(c, locale)}</Link>
             </li>
           ))}
           <li>
-            <Link to="/cities">All {CITIES.length} cities</Link>
+            <Link to={m.base}>{m.allCities(CITIES.length)}</Link>
           </li>
         </ul>
       </nav>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Calculated with astronomy-engine for {city.lat.toFixed(2)}°, {city.lon.toFixed(2)}°. City location and time zone from{' '}
+        {m.credit(locale === 'en' ? city.lat.toFixed(2) : f.num(city.lat, 2), locale === 'en' ? city.lon.toFixed(2) : f.num(city.lon, 2))}{' '}
         <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
           GeoNames
         </a>{' '}
         (CC BY 4.0).
       </p>
+      <LocaleNote />
     </div>
   );
 }

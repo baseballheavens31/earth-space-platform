@@ -9,13 +9,19 @@ import { WIDGET_MESSAGES } from './messages/widgets';
 import { METEOR_MESSAGES } from './messages/meteors';
 import { SUN_MESSAGES } from './messages/sun';
 import { MOON_CALENDAR_MESSAGES } from './messages/moonCalendar';
+import { CITY_MESSAGES } from './messages/city';
 import { formats } from './format';
 import { MONTH_MESSAGES } from './messages/month';
 import { monthRoutes } from '../lib/monthRoundup';
+import { cityListRoute, cityRoutes } from '../lib/cityRoutes';
 import { nightSkyMonth } from '@esi/core/month';
 
 const from = new Date('2026-12-26T00:00:00Z');
-const ROUTES = [...BASE_ROUTES, ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l)])];
+const ROUTES = [
+  ...BASE_ROUTES,
+  ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l)]),
+  ...(['es', 'pt', 'de', 'fr'] as const).map((l) => cityListRoute(l)),
+];
 const PATHS = new Set(ROUTES.map((r) => r.path));
 
 describe('translated pages', () => {
@@ -77,6 +83,18 @@ describe('translated pages', () => {
       walk(METEOR_MESSAGES.en, METEOR_MESSAGES[loc], 'meteors', loc);
       walk(SUN_MESSAGES.en, SUN_MESSAGES[loc], 'sun', loc);
       walk(MOON_CALENDAR_MESSAGES.en, MOON_CALENDAR_MESSAGES[loc], 'moonCalendar', loc);
+      walk(CITY_MESSAGES.en, CITY_MESSAGES[loc], 'city', loc);
+      // City page sentences built from functions: none may come out in English.
+      const c = CITY_MESSAGES[loc];
+      for (const [k, out] of Object.entries({
+        title: c.title('X', true),
+        lede: c.lede('X', 'Y'),
+        daylight: c.daylight('X'),
+        solstice: c.solstice('1', '2', '3'),
+        listLede: c.listLede(9),
+      }))
+        if (out === (CITY_MESSAGES.en as unknown as Record<string, (...a: unknown[]) => string>)[k]!('X', true, 'Y', '1', '2', '3'))
+          leftovers.push(`${loc}.city.${k}()`);
       expect(Object.keys(METEOR_MESSAGES[loc].parents)).toHaveLength(9);
       expect(Object.keys(WIDGET_MESSAGES[loc].showers)).toHaveLength(10);
       expect(Object.keys(WIDGET_MESSAGES[loc].phases)).toEqual(Object.keys(WIDGET_MESSAGES.en.phases));
