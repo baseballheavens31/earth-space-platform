@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 147 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 148 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 86 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 87 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 26, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 27, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,23 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('best time to visit: weather month by month, in five languages', async () => {
+  await go('/best-time-to-visit?place=lisbon');
+  await page.waitForFunction(() => /usually in May, June, and September\./.test(document.querySelector('#best-months')?.textContent ?? ''), { timeout: 20000 });
+  expect((await page.$$('main tbody tr')).length === 12, 'twelve months');
+  await page.click('main fieldset button:nth-of-type(2)');
+  await page.waitForFunction(() => /usually in June, July, August, and September\./.test(document.querySelector('#best-months')?.textContent ?? ''));
+  await waitMain(/31 °C \(88 °F\)/);
+  await go('/es/mejor-epoca-para-viajar?place=madrid');
+  await waitMain(/suele darse en mayo, junio y septiembre/);
+  await go('/de/beste-reisezeit?place=berlin');
+  await waitMain(/meist im Mai, Juni und September/);
+  await go('/fr/meilleure-periode-pour-partir?place=paris');
+  await waitMain(/en général en mai, juin et septembre/);
+  await go('/pt/melhor-epoca-para-viajar?place=sao-paulo');
+  await waitMain(/costuma ser em maio, junho e setembro/);
 });
 
 await step('white Christmas odds from 30 years of snow, in five languages', async () => {

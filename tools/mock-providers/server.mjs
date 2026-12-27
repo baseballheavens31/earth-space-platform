@@ -931,6 +931,21 @@ const server = http.createServer((req, res) => {
     return send(res, 200, JSON.stringify({ hourly: { time, ...hourly } }));
   }
   if (url.pathname === '/openmeteo/v1/archive') {
+    if ((url.searchParams.get('daily') ?? '').includes('sunshine_duration')) {
+      // Ten years with a Mediterranean pattern: June and September best for "mild", July and August for "warm".
+      const HI = [12, 13, 16, 19, 23, 25, 31, 31, 25, 20, 15, 12], WET = [8, 7, 6, 5, 4, 2, 1, 1, 3, 6, 8, 9], SUN = [4, 5, 6, 8, 9, 11, 12, 11, 9, 6, 4, 3];
+      const daily = { time: [], temperature_2m_max: [], temperature_2m_min: [], precipitation_sum: [], sunshine_duration: [] };
+      for (let y = 2016; y <= 2025; y++)
+        for (let mo = 0; mo < 12; mo++)
+          for (let d = 1; d <= 28; d++) {
+            daily.time.push(`${y}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+            daily.temperature_2m_max.push(HI[mo]);
+            daily.temperature_2m_min.push(HI[mo] - 9);
+            daily.precipitation_sum.push(d <= WET[mo] ? 4 : 0);
+            daily.sunshine_duration.push(SUN[mo] * 3600);
+          }
+      return send(res, 200, JSON.stringify({ daily }));
+    }
     if ((url.searchParams.get('hourly') ?? '').includes('snow_depth')) {
       // Snow: on the ground in years ending in 0, 1, 3 or 9 (12 of 30), snowfall in years ending in 0 or 5.
       const d = url.searchParams.get('start_date');

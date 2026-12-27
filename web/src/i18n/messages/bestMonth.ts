@@ -1,0 +1,166 @@
+/** Best month to visit (/best-time-to-visit and twins): ten years of ERA5 weather by month. */
+import type { Locale } from '../locales';
+import type { Taste } from '../../lib/bestMonth';
+
+export interface BestMonthMessages {
+  path: string;
+  home: string;
+  crumb: string;
+  metaTitle: string;
+  description: string;
+  title: string;
+  lede: string;
+  tasteLabel: string;
+  tastes: Record<Taste, string>;
+  loading: string;
+  unavailable: string;
+  retry: string;
+  best: (months: string, place: string) => string;
+  yourPlace: string;
+  tableHeading: string;
+  cols: { month: string; high: string; low: string; wet: string; sun: string; score: string };
+  bestBadge: string;
+  howHeading: string;
+  how: string;
+  limits: string;
+  credit: string;
+}
+
+const en: BestMonthMessages = {
+  path: '/best-time-to-visit',
+  home: 'Home',
+  crumb: 'Best time to visit',
+  metaTitle: 'Best time to visit anywhere: weather month by month',
+  description:
+    'The best months to visit any place for the weather: average highs and lows, rainy days and sunshine for every month, from ten years of records.',
+  title: 'Best time to visit',
+  lede: 'Which months usually have the most pleasant weather at a place, with the averages for every month of the year.',
+  tasteLabel: 'I like it',
+  tastes: { mild: 'Mild (highs 18–26 °C, 64–79 °F)', warm: 'Warm (highs 24–32 °C, 75–90 °F)' },
+  loading: 'Loading ten years of weather…',
+  unavailable: 'The weather records are unavailable',
+  retry: 'Try again in a few minutes.',
+  best: (mo, p) => `The best weather in ${p} is usually in ${mo}.`,
+  yourPlace: 'this place',
+  tableHeading: 'Month by month',
+  cols: { month: 'Month', high: 'Average high', low: 'Average low', wet: 'Rainy days', sun: 'Sunshine a day', score: 'Score' },
+  bestBadge: 'Best',
+  howHeading: 'How the months are scored',
+  how: 'Each month gets up to 10 points: up to 5 for highs in the range you chose (half a point less for every degree outside it), up to 2.5 for few days with 1 mm of rain or more, and up to 2.5 for sunshine (9 hours a day or more scores full marks). The averages come from the ERA5 reanalysis for 2016 to 2025, a reconstruction of past weather on a grid of about 25 km.',
+  limits:
+    'Weather is only part of the story: prices, crowds, festivals and things like hurricane or monsoon seasons matter too. A 25 km grid can blur the difference between a coast and the hills behind it.',
+  credit: 'Data: ERA5 (Copernicus Climate Change Service, ECMWF) via Open-Meteo, CC BY 4.0.',
+};
+
+const es: BestMonthMessages = {
+  path: '/es/mejor-epoca-para-viajar',
+  home: 'Inicio',
+  crumb: 'Mejor época para viajar',
+  metaTitle: 'Mejor época para viajar a cualquier lugar: el tiempo mes a mes',
+  description:
+    'Los mejores meses para viajar a cualquier lugar según el tiempo: máximas y mínimas medias, días de lluvia y horas de sol de cada mes, con diez años de datos.',
+  title: 'Mejor época para viajar',
+  lede: 'Qué meses suelen tener el tiempo más agradable en un lugar, con las medias de cada mes del año.',
+  tasteLabel: 'Me gusta',
+  tastes: { mild: 'Templado (máximas de 18 a 26 °C)', warm: 'Cálido (máximas de 24 a 32 °C)' },
+  loading: 'Cargando diez años de datos…',
+  unavailable: 'Los datos del tiempo no están disponibles',
+  retry: 'Vuelve a intentarlo en unos minutos.',
+  best: (mo, p) => `El mejor tiempo en ${p} suele darse en ${mo}.`,
+  yourPlace: 'este lugar',
+  tableHeading: 'Mes a mes',
+  cols: { month: 'Mes', high: 'Máxima media', low: 'Mínima media', wet: 'Días de lluvia', sun: 'Sol al día', score: 'Puntos' },
+  bestBadge: 'Mejor',
+  howHeading: 'Cómo se puntúan los meses',
+  how: 'Cada mes recibe hasta 10 puntos: hasta 5 por máximas dentro del rango elegido (medio punto menos por cada grado fuera), hasta 2,5 por tener pocos días con 1 mm de lluvia o más, y hasta 2,5 por el sol (9 horas al día o más da la puntuación completa). Las medias proceden del reanálisis ERA5 de 2016 a 2025, una reconstrucción del tiempo pasado en una malla de unos 25 km.',
+  limits:
+    'El tiempo es solo una parte: los precios, las aglomeraciones, las fiestas y temporadas como la de huracanes o el monzón también cuentan. Una malla de 25 km puede difuminar la diferencia entre la costa y el interior cercano.',
+  credit: 'Datos: ERA5 (Servicio de Cambio Climático de Copernicus, ECMWF) vía Open-Meteo, CC BY 4.0.',
+};
+
+const pt: BestMonthMessages = {
+  path: '/pt/melhor-epoca-para-viajar',
+  home: 'Início',
+  crumb: 'Melhor época para viajar',
+  metaTitle: 'Melhor época para viajar para qualquer lugar: o clima mês a mês',
+  description:
+    'Os melhores meses para viajar para qualquer lugar pelo clima: máximas e mínimas médias, dias de chuva e horas de sol de cada mês, com dez anos de dados.',
+  title: 'Melhor época para viajar',
+  lede: 'Quais meses costumam ter o tempo mais agradável num lugar, com as médias de cada mês do ano.',
+  tasteLabel: 'Eu prefiro',
+  tastes: { mild: 'Ameno (máximas de 18 a 26 °C)', warm: 'Quente (máximas de 24 a 32 °C)' },
+  loading: 'Carregando dez anos de dados…',
+  unavailable: 'Os dados do tempo não estão disponíveis',
+  retry: 'Tente de novo em alguns minutos.',
+  best: (mo, p) => `O melhor tempo em ${p} costuma ser em ${mo}.`,
+  yourPlace: 'este lugar',
+  tableHeading: 'Mês a mês',
+  cols: { month: 'Mês', high: 'Máxima média', low: 'Mínima média', wet: 'Dias de chuva', sun: 'Sol por dia', score: 'Pontos' },
+  bestBadge: 'Melhor',
+  howHeading: 'Como os meses são pontuados',
+  how: 'Cada mês recebe até 10 pontos: até 5 por máximas dentro da faixa escolhida (meio ponto a menos por grau fora dela), até 2,5 por ter poucos dias com 1 mm de chuva ou mais, e até 2,5 pelo sol (9 horas por dia ou mais vale a nota máxima). As médias vêm da reanálise ERA5 de 2016 a 2025, uma reconstrução do tempo passado numa grade de cerca de 25 km.',
+  limits:
+    'O tempo é só uma parte: preços, lotação, festas e estações como a de furacões ou de monções também contam. Uma grade de 25 km pode misturar o litoral com as serras logo atrás.',
+  credit: 'Dados: ERA5 (Serviço de Alterações Climáticas do Copernicus, ECMWF) via Open-Meteo, CC BY 4.0.',
+};
+
+const de: BestMonthMessages = {
+  path: '/de/beste-reisezeit',
+  home: 'Startseite',
+  crumb: 'Beste Reisezeit',
+  metaTitle: 'Beste Reisezeit für jeden Ort: das Wetter Monat für Monat',
+  description:
+    'Die besten Monate für eine Reise an jeden Ort nach dem Wetter: mittlere Höchst- und Tiefstwerte, Regentage und Sonnenstunden jedes Monats, aus zehn Jahren Daten.',
+  title: 'Beste Reisezeit',
+  lede: 'In welchen Monaten das Wetter an einem Ort meist am angenehmsten ist, mit den Mittelwerten für jeden Monat.',
+  tasteLabel: 'Ich mag es',
+  tastes: { mild: 'Mild (Höchstwerte 18 bis 26 °C)', warm: 'Warm (Höchstwerte 24 bis 32 °C)' },
+  loading: 'Zehn Jahre Wetterdaten werden geladen…',
+  unavailable: 'Die Wetterdaten sind nicht erreichbar',
+  retry: 'Versuchen Sie es in ein paar Minuten noch einmal.',
+  best: (mo, p) => `Das beste Wetter in ${p} gibt es meist im ${mo}.`,
+  yourPlace: 'diesem Ort',
+  tableHeading: 'Monat für Monat',
+  cols: { month: 'Monat', high: 'Mittleres Maximum', low: 'Mittleres Minimum', wet: 'Regentage', sun: 'Sonne pro Tag', score: 'Punkte' },
+  bestBadge: 'Beste',
+  howHeading: 'So werden die Monate bewertet',
+  how: 'Jeder Monat erhält bis zu 10 Punkte: bis zu 5 für Höchstwerte im gewählten Bereich (pro Grad außerhalb einen halben Punkt weniger), bis zu 2,5 für wenige Tage mit 1 mm Regen oder mehr und bis zu 2,5 für Sonne (ab 9 Stunden am Tag die volle Punktzahl). Die Mittelwerte stammen aus der Reanalyse ERA5 für 2016 bis 2025, einer Rekonstruktion des vergangenen Wetters auf einem Raster von etwa 25 km.',
+  limits:
+    'Das Wetter ist nur ein Teil: Preise, Andrang, Feste und Zeiten wie Hurrikan- oder Monsunsaison zählen auch. Ein 25-km-Raster kann den Unterschied zwischen Küste und Hinterland verwischen.',
+  credit: 'Daten: ERA5 (Copernicus-Dienst zum Klimawandel, EZMW) über Open-Meteo, CC BY 4.0.',
+};
+
+const fr: BestMonthMessages = {
+  path: '/fr/meilleure-periode-pour-partir',
+  home: 'Accueil',
+  crumb: 'Meilleure période pour partir',
+  metaTitle: 'Meilleure période pour partir : la météo mois par mois',
+  description:
+    'Les meilleurs mois pour partir n’importe où selon la météo : maximales et minimales moyennes, jours de pluie et ensoleillement de chaque mois, sur dix ans.',
+  title: 'Meilleure période pour partir',
+  lede: 'Les mois où le temps est en général le plus agréable dans un lieu, avec les moyennes de chaque mois de l’année.',
+  tasteLabel: 'J’aime quand il fait',
+  tastes: { mild: 'Doux (maximales de 18 à 26 °C)', warm: 'Chaud (maximales de 24 à 32 °C)' },
+  loading: 'Chargement de dix ans de météo…',
+  unavailable: 'Les données météo sont indisponibles',
+  retry: 'Réessayez dans quelques minutes.',
+  best: (mo, p) => `Le meilleur temps à ${p} est en général en ${mo}.`,
+  yourPlace: 'ce lieu',
+  tableHeading: 'Mois par mois',
+  cols: {
+    month: 'Mois',
+    high: 'Maximale moyenne',
+    low: 'Minimale moyenne',
+    wet: 'Jours de pluie',
+    sun: 'Soleil par jour',
+    score: 'Points',
+  },
+  bestBadge: 'Meilleur',
+  howHeading: 'Comment les mois sont notés',
+  how: 'Chaque mois reçoit jusqu’à 10 points : jusqu’à 5 pour des maximales dans la plage choisie (un demi-point de moins par degré en dehors), jusqu’à 2,5 pour peu de jours avec 1 mm de pluie ou plus, et jusqu’à 2,5 pour le soleil (9 heures par jour ou plus donne la note maximale). Les moyennes viennent de la réanalyse ERA5 pour 2016 à 2025, une reconstitution du temps passé sur une grille d’environ 25 km.',
+  limits:
+    'La météo n’est qu’une partie de l’histoire : prix, affluence, fêtes et saisons comme celle des ouragans ou de la mousson comptent aussi. Une grille de 25 km peut confondre la côte et l’arrière-pays.',
+  credit: 'Données : ERA5 (service Copernicus sur le changement climatique, CEPMMT) via Open-Meteo, CC BY 4.0.',
+};
+
+export const BEST_MONTH_MESSAGES: Record<Locale, BestMonthMessages> = { en, es, pt, de, fr };
