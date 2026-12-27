@@ -5,6 +5,7 @@ import App, { preloadRoute } from './App';
 
 import { STATIC_ROUTES as BASE_ROUTES } from './lib/routeMeta';
 import { cityListRoute, cityRoutes } from './lib/cityRoutes';
+import { legalRoutes } from './lib/legalRoutes';
 import { eclipseRoutes } from './lib/eclipseRoutes';
 import { monthRoutes } from './lib/monthRoundup';
 import { constellationListRoute, constellationRoutes } from './lib/constellationRoutes';
@@ -24,7 +25,7 @@ export const STATIC_ROUTES = [
   ...monthRoutes(undefined, 'de'),
   ...monthRoutes(undefined, 'fr'),
   ...cityRoutes(),
-  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l)]),
+  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l), ...legalRoutes(l)]),
   ...constellationRoutes(),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [constellationListRoute(l), ...constellationRoutes(l)]),
 ];

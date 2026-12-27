@@ -81,7 +81,7 @@ for (const it of items) {
   for (const [l, name] of LANGS) md += `| ${name} | ${esc(it.get(l) ?? '')} | ☐ |\n`;
   md += '\n';
 }
-md += `## Also to review (not safety)\n\nMeteor shower and comet names (\`messages/meteors.ts\`), Moon phase names (\`messages/widgets.ts\`), Moon page text (\`messages/moon.ts\`), eclipse notes per country (\`messages/hub.ts\`), and the legal pages once written (privacy, terms), which need a lawyer as well.\n`;
+md += `## Also to review (not safety)\n\nMeteor shower and comet names (\`messages/meteors.ts\`), Moon phase names (\`messages/widgets.ts\`), Moon page text (\`messages/moon.ts\`), eclipse notes per country (\`messages/hub.ts\`), and the privacy, terms and about pages (\`messages/legal.ts\`), which need a lawyer as well; each translation says the English version applies.\n`;
 md += `\n## City names (not safety, but what people search for)\n\nCity names that differ from English, in \`web/src/i18n/cityNames.ts\`. Check that each is the name a reader would type into a search engine; names not listed stay as in English.\n\n`;
 for (const [l, name] of LANGS) {
   const list = Object.entries(CITY_EXONYMS[l] ?? {}).map(([en, x]) => `${en} → ${x}`);
