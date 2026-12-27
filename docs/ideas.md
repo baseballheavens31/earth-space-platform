@@ -7,7 +7,6 @@ Done (rounds 82-90): 2027 eclipse hub, frost dates, support page, clock changes,
 Waiting on the owner: solar panel output (needs a free NREL API key), email alerts (needs an email provider), meteorite falls (needs NASA's meteorite CSV). Not built for lack of licensed data: lightning, Statcast-style feeds, commercial pollen outside Europe.
 
 Next, in order (each in five languages, from data already licensed for the site):
-Done since: sea temperature and waves (round 91), laundry drying forecast (round 92), feels-like calculator (round 93), thunder distance (round 94), rainbow forecast (round 95), white Christmas odds (round 96).
+Done since: sea temperature and waves (round 91), laundry drying forecast (round 92), feels-like calculator (round 93), thunder distance (round 94), rainbow forecast (round 95), white Christmas odds (round 96), best time to visit (round 97).
 
-7. Best weather month to visit a place (ERA5 1996-2025 by month).
 8. Translate the remaining English-only tools, starting with weather, air quality, ISS tracker, planets and tides.

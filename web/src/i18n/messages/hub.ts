@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/melhor-epoca-para-viajar',
+      title: 'Melhor época para viajar',
+      text: 'Os meses com o tempo mais agradável em qualquer lugar, com as médias de cada mês.',
+    },
+    {
       to: '/pt/chance-de-neve-no-natal',
       title: 'Neve no Natal?',
       text: 'Quantas vezes houve neve no chão no Natal, ou em qualquer data, nos últimos 30 anos.',
@@ -166,6 +171,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/beste-reisezeit',
+      title: 'Beste Reisezeit',
+      text: 'Die Monate mit dem angenehmsten Wetter an jedem Ort, mit den Mittelwerten jedes Monats.',
+    },
+    {
       to: '/de/weisse-weihnachten-wahrscheinlichkeit',
       title: 'Weiße Weihnachten?',
       text: 'Wie oft in den letzten 30 Jahren an Weihnachten, oder an jedem anderen Tag, Schnee lag.',
@@ -307,6 +317,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/meilleure-periode-pour-partir',
+      title: 'Meilleure période pour partir',
+      text: 'Les mois au temps le plus agréable partout dans le monde, avec les moyennes de chaque mois.',
     },
     {
       to: '/fr/noel-blanc-probabilite',

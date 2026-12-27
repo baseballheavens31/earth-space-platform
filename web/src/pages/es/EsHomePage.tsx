@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/mejor-epoca-para-viajar',
+    title: 'Mejor época para viajar',
+    text: 'Los meses con el tiempo más agradable en cualquier lugar, con las medias de cada mes.',
+  },
+  {
     to: '/es/probabilidad-de-nieve-en-navidad',
     title: '¿Nieve en Navidad?',
     text: 'Cuántas veces hubo nieve en el suelo en Navidad, o en cualquier fecha, en los últimos 30 años.',

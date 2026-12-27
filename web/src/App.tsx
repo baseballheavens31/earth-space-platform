@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const BestTimeToVisitPage = lazyPage(() => import('./pages/BestTimeToVisitPage'));
 const SnowChancePage = lazyPage(() => import('./pages/SnowChancePage'));
 const RainbowForecastPage = lazyPage(() => import('./pages/RainbowForecastPage'));
 const ThunderDistancePage = lazyPage(() => import('./pages/ThunderDistancePage'));
@@ -361,6 +362,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['best-time-to-visit', BestTimeToVisitPage],
+  ['es/mejor-epoca-para-viajar', BestTimeToVisitPage],
+  ['pt/melhor-epoca-para-viajar', BestTimeToVisitPage],
+  ['de/beste-reisezeit', BestTimeToVisitPage],
+  ['fr/meilleure-periode-pour-partir', BestTimeToVisitPage],
   ['white-christmas-odds', SnowChancePage],
   ['es/probabilidad-de-nieve-en-navidad', SnowChancePage],
   ['pt/chance-de-neve-no-natal', SnowChancePage],
