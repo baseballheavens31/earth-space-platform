@@ -20,6 +20,7 @@ import { simpleRoutes } from '../lib/simpleRoutes';
 import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
 import { FROST_MESSAGES } from './messages/frost';
 import { DST_MESSAGES } from './messages/dst';
+import { POLLEN_MESSAGES } from './messages/pollen';
 import { constellationListRoute, constellationRoutes } from '../lib/constellationRoutes';
 import { CONSTELLATION_MESSAGES } from './messages/constellation';
 import { CONSTELLATION_NAME_COUNT } from './constellationNames';
@@ -98,6 +99,7 @@ describe('translated pages', () => {
       walk(ECLIPSE_2027_MESSAGES.en, ECLIPSE_2027_MESSAGES[loc], 'eclipse2027', loc);
       walk(FROST_MESSAGES.en, FROST_MESSAGES[loc], 'frost', loc);
       walk(DST_MESSAGES.en, DST_MESSAGES[loc], 'dst', loc);
+      walk(POLLEN_MESSAGES.en, POLLEN_MESSAGES[loc], 'pollen', loc);
       walk(CONSTELLATION_MESSAGES.en, CONSTELLATION_MESSAGES[loc], 'constellation', loc);
       expect(CONSTELLATION_NAME_COUNT).toBe(88);
       // City page sentences built from functions: none may come out in English.

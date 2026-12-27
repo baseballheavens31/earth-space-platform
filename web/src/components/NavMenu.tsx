@@ -68,6 +68,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/drought', label: 'Drought', hint: 'Every state this week' },
   { group: 'Land, garden and climate', to: '/drought-outlook', label: "Drought outlook", hint: "Will drought start or end?" },
   { group: 'Land, garden and climate', to: '/ozone-layer', label: "Ozone layer", hint: "The ozone hole by year" },
+  { group: 'Weather', to: '/pollen', label: 'Pollen forecast', hint: 'Trees, grass and weeds, Europe' },
   { group: 'Weather', to: '/daylight-saving-time', label: 'When the clocks change', hint: 'Daylight saving time dates, every country' },
   { group: 'Land, garden and climate', to: '/frost-dates', label: "Frost dates", hint: "Last and first frost" },
   { group: 'Land, garden and climate', to: '/hardiness-zone', label: "Hardiness zone", hint: "USDA zone by ZIP" },

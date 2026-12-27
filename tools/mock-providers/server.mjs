@@ -828,12 +828,28 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  if (url.pathname === '/openmeteo-aq/v1/air-quality') {
+    // Four days of hourly pollen with a spring-like grass and birch pattern.
+    const time = [], hourly = { birch_pollen: [], grass_pollen: [], alder_pollen: [], olive_pollen: [], mugwort_pollen: [], ragweed_pollen: [] };
+    for (let h = 0; h < 96; h++) {
+      const d = new Date(Date.UTC(2027, 3, 20, h));
+      time.push(d.toISOString().slice(0, 16));
+      const day = Math.floor(h / 24), noon = Math.max(0, Math.sin(((h % 24) / 24) * Math.PI));
+      hourly.birch_pollen.push(Math.round([150, 60, 12, 4][day] * noon * 10) / 10);
+      hourly.grass_pollen.push(Math.round([2, 8, 30, 70][day] * noon * 10) / 10);
+      hourly.alder_pollen.push(0);
+      hourly.olive_pollen.push(null);
+      hourly.mugwort_pollen.push(0);
+      hourly.ragweed_pollen.push(0);
+    }
+    return send(res, 200, JSON.stringify({ hourly: { time, ...hourly } }));
+  }
   if (url.pathname === '/openmeteo/v1/archive') {
     // 30 years of daily minimum temperatures with a plain seasonal cycle (frosts from about November to mid-April).
     const lat = Number(url.searchParams.get('latitude') ?? 40);
     const start = Date.parse(`${url.searchParams.get('start_date')}T00:00:00Z`);
     const end = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
-    const time = [], tmin = [];
+    const time = [], tmin = [], tmax = [];
     let seed = 7;
     for (let t = start; t <= end; t += 86_400_000) {
       const d = new Date(t);
@@ -842,9 +858,14 @@ const server = http.createServer((req, res) => {
       const noise = ((seed % 1000) / 1000 - 0.5) * 6;
       const season = Math.cos((2 * Math.PI * (doy - 15)) / 365.25) * (lat < 0 ? -1 : 1);
       time.push(d.toISOString().slice(0, 10));
-      tmin.push(Math.round((7 - 11 * season + noise) * 10) / 10);
+      // A warming of about 0.3 °C per decade since 1950, so the climate-change page has something to find.
+      const warming = ((d.getUTCFullYear() - 1950) * 0.03);
+      tmin.push(Math.round((7 - 11 * season + noise + warming) * 10) / 10);
+      tmax.push(Math.round((17 - 12 * season + noise + warming) * 10) / 10);
     }
-    return send(res, 200, JSON.stringify({ latitude: lat, daily: { time, temperature_2m_min: tmin } }));
+    const wanted = url.searchParams.get('daily') ?? '';
+    const daily = { time, temperature_2m_min: tmin, ...(wanted.includes('temperature_2m_max') ? { temperature_2m_max: tmax } : {}) };
+    return send(res, 200, JSON.stringify({ latitude: lat, daily }));
   }
   if (url.pathname === '/style.json') {
     return send(res, 200, {

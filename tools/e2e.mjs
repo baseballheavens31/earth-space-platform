@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 135 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 136 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 76 : 59), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 77 : 59), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 14, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 15, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1525,6 +1525,22 @@ await step('clock changes by country in five languages', async () => {
   await waitMain(/não há horário de verão/);
   await go('/fr/changement-heure?country=fr');
   await waitMain(/On recule les horloges le dimanche 31 octobre 2027/);
+});
+
+await step('pollen forecast for Europe in five languages', async () => {
+  await go('/pollen?place=london');
+  await waitMain(/Birch/);
+  await waitMain(/High/);
+  await waitMain(/up to \d+ grains\/m³/);
+  await go('/pollen?place=new-york');
+  await waitMain(/covers Europe/);
+  await go('/es/polen?place=madrid');
+  await waitMain(/Gramíneas/);
+  await go('/de/pollenflug?place=berlin');
+  await waitMain(/Birke/);
+  await waitMain(/Stark/);
+  await go('/fr/pollens?place=paris');
+  await waitMain(/Bouleau/);
 });
 
 await step('translated pages: own menu, no English search, translated footer and theme controls', async () => {
