@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { HomeLink } from '../lib/pageLinks';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { InstallButton } from './InstallButton';
 import { PageErrorBoundary } from './PageErrorBoundary';
@@ -242,6 +243,7 @@ export function Layout() {
         <PageErrorBoundary resetKey={pathname}>
           <Outlet />
         </PageErrorBoundary>
+        <HomeLink />
       </main>
 
       <footer className="border-t border-border bg-surface">

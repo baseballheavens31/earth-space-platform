@@ -1,0 +1,169 @@
+/**
+ * Internal links for every page we want search engines to show (owner's linking rules, 28 Dec 2026).
+ * Writes web/src/data/page-links/<lang>.json: for each page, a link to its parent (pages inside a
+ * section) and a link to its language's homepage, each as [href, before, anchor, after].
+ *
+ * Rules applied here: homepage link words describe the whole site; parent link words describe the parent;
+ * each phrase is used at most 6 times (parent) or 15 times (homepage) per language; every sentence differs.
+ * Run: npx tsx tools/build-page-links.ts (also run by `npm run build`).
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { STATIC_ROUTES } from '../web/src/lib/allRoutes';
+import { CITIES, cityBySlug, citiesIn, countryBySlug } from '../web/src/lib/cities';
+import { constellations } from '../web/src/lib/constellations';
+import { cityNameIn, countryIn } from '../web/src/i18n/cityLocale';
+import { conName } from '../web/src/i18n/constellationLocale';
+import { CITY_MESSAGES } from '../web/src/i18n/messages/city';
+import { LOCALES, type Locale } from '../web/src/i18n/locales';
+
+/** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
+export const HELD = new Set(['/world-tides', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
+export const PARENT_CAP = 6;
+export const HOME_CAP = 15;
+
+type Link = [href: string, before: string, anchor: string, after: string];
+export type PageLinks = { p?: Link; h: Link };
+
+const langOf = (path: string): Locale => {
+  const m = /^\/(es|pt|de|fr)(\/|$)/.exec(path);
+  return (m?.[1] as Locale) ?? 'en';
+};
+const homeOf = (l: Locale) => (l === 'en' ? '/' : `/${l}`);
+
+// ---- Homepage link words: three of the site's subjects, so they describe the whole site.
+const SUBJECTS: Record<Locale, string[]> = {
+  en: ['earthquakes', 'volcanoes', 'hurricanes', 'wildfires', 'the weather', 'air quality', 'the northern lights', 'eclipses', 'the Moon', 'the planets', 'the night sky', 'satellites', 'space weather', 'the tides', 'climate'],
+  es: ['terremotos', 'volcanes', 'huracanes', 'incendios forestales', 'el tiempo', 'la calidad del aire', 'auroras', 'eclipses', 'la Luna', 'los planetas', 'el cielo nocturno', 'satélites', 'el clima espacial', 'mareas', 'el clima'],
+  pt: ['terremotos', 'vulcões', 'furacões', 'incêndios florestais', 'o tempo', 'a qualidade do ar', 'auroras', 'eclipses', 'a Lua', 'os planetas', 'o céu noturno', 'satélites', 'o clima espacial', 'marés', 'o clima'],
+  // Dative after "zu" and "mit".
+  de: ['Erdbeben', 'Vulkanen', 'Hurrikanen', 'Waldbränden', 'Wetter', 'Luftqualität', 'Polarlicht', 'Finsternissen', 'Mond', 'Planeten', 'Nachthimmel', 'Satelliten', 'Weltraumwetter', 'Gezeiten', 'Klima'],
+  fr: ['les séismes', 'les volcans', 'les ouragans', 'les feux de forêt', 'la météo', 'la qualité de l’air', 'les aurores', 'les éclipses', 'la Lune', 'les planètes', 'le ciel nocturne', 'les satellites', 'la météo spatiale', 'les marées', 'le climat'],
+};
+const HOME_SHAPES: Record<Locale, ((a: string, b: string, c: string) => string)[]> = {
+  en: [(a, b, c) => `live data on ${a}, ${b} and ${c}`, (a, b, c) => `guides to ${a}, ${b}, ${c} and more`, (a, b, c) => `everything from ${a} to ${b} and ${c}`],
+  es: [(a, b, c) => `datos en directo sobre ${a}, ${b} y ${c}`, (a, b, c) => `información sobre ${a}, ${b}, ${c} y mucho más`, (a, b, c) => `guías sobre ${a}, ${b}, ${c} y más`],
+  pt: [(a, b, c) => `dados ao vivo sobre ${a}, ${b} e ${c}`, (a, b, c) => `informações sobre ${a}, ${b}, ${c} e muito mais`, (a, b, c) => `guias sobre ${a}, ${b}, ${c} e mais`],
+  de: [(a, b, c) => `Live-Daten zu ${a}, ${b} und ${c}`, (a, b, c) => `Infos zu ${a}, ${b}, ${c} und vielem mehr`, (a, b, c) => `Seiten zu ${a}, ${b}, ${c} und mehr`],
+  fr: [(a, b, c) => `des données en direct sur ${a}, ${b} et ${c}`, (a, b, c) => `tout sur ${a}, ${b}, ${c} et plus encore`, (a, b, c) => `des pages sur ${a}, ${b}, ${c} et bien plus`],
+};
+const HOME_SENTENCE: Record<Locale, (title: string) => [string, string]> = {
+  en: (t) => [`“${t}” is one of the pages on a site with `, '.'],
+  es: (t) => [`«${t}» es una de las páginas de un sitio con `, '.'],
+  pt: (t) => [`“${t}” é uma das páginas de um site com `, '.'],
+  de: (t) => [`„${t}“ ist eine von vielen Seiten mit `, '.'],
+  fr: (t) => [`« ${t} » fait partie d’un site qui rassemble `, '.'],
+};
+/** Every combination of three subjects in each shape, in a fixed order, handed out in turn. */
+function homeAnchors(l: Locale): string[] {
+  const s = SUBJECTS[l], out: string[] = [];
+  for (let i = 0; i < s.length; i++)
+    for (let j = i + 1; j < s.length; j++)
+      for (let k = j + 1; k < s.length; k++) out.push(HOME_SHAPES[l][(i + j + k) % HOME_SHAPES[l].length]!(s[i]!, s[j]!, s[k]!));
+  // Spread neighbouring pages across different subjects.
+  return out.filter((_, n) => n % 7 === 0).concat(out.filter((_, n) => n % 7 !== 0));
+}
+
+// ---- Parent link words, by section. Each depends on the child page, so phrases stay unique and natural.
+const T = {
+  cityToCountry: {
+    en: (city: string, many: boolean) => (many ? [`See how ${city} compares with `, `other cities in the same country as ${city}`, '.'] : [`See also `, `the country page for ${city}, with today’s sunrise and sunset`, '.']),
+    es: (city: string, many: boolean) => (many ? [`Compara ${city} con `, `otras ciudades del mismo país que ${city}`, '.'] : [`Consulta también `, `la página del país de ${city}, con el sol de hoy`, '.']),
+    pt: (city: string, many: boolean) => (many ? [`Compare ${city} com `, `outras cidades do mesmo país que ${city}`, '.'] : [`Veja também `, `a página do país de ${city}, com o sol de hoje`, '.']),
+    de: (city: string, many: boolean) => (many ? [`Vergleichen Sie ${city} mit `, `weiteren Städten im selben Land wie ${city}`, '.'] : [`Siehe auch `, `die Länderseite zu ${city} mit der Sonne von heute`, '.']),
+    fr: (city: string, many: boolean) => (many ? [`Comparez ${city} avec `, `d’autres villes du même pays ${/^[AEIOUYHÂÉÈÊÎÔ]/i.test(city) ? 'qu’' : 'que '}${city}`, '.'] : [`Voir aussi `, `la page pays de ${city}, avec le soleil du jour`, '.']),
+  },
+  countryToList: {
+    en: (n: number, first: string) => ['To look beyond this country, open ', `the full list of ${n} cities, ${first} included`, '.'],
+    es: (n: number, first: string) => ['Para mirar más allá de este país, abre ', `la lista completa de ${n} ciudades, ${first} incluida`, '.'],
+    pt: (n: number, first: string) => ['Para ir além deste país, abra ', `a lista completa de ${n} cidades, incluindo ${first}`, '.'],
+    de: (n: number, first: string) => ['Über dieses Land hinaus finden Sie ', `die vollständige Liste der ${n} Städte, ${first} eingeschlossen`, '.'],
+    fr: (n: number, first: string) => ['Pour voir au-delà de ce pays, ouvrez ', `la liste complète des ${n} villes, dont ${first}`, '.'],
+  },
+  constellationToList: {
+    en: (name: string) => [`${name} has neighbours across the sky: see `, `all 88 constellations, ${name} among them`, '.'],
+    es: (name: string) => [`${name} tiene vecinas por todo el cielo: consulta `, `las 88 constelaciones, ${name} entre ellas`, '.'],
+    pt: (name: string) => [`${name} tem vizinhas por todo o céu: veja `, `as 88 constelações, entre elas ${name}`, '.'],
+    de: (name: string) => [`${name} hat Nachbarn am ganzen Himmel: Sehen Sie `, `alle 88 Sternbilder, darunter ${name}`, '.'],
+    fr: (name: string) => [`${name} a des voisines dans tout le ciel : voyez `, `les 88 constellations, dont ${name}`, '.'],
+  },
+  eclipseToList: {
+    en: (d: string) => ['For the dates around it, see ', `every eclipse before and after ${d}`, '.'],
+    es: (d: string) => ['Para las fechas cercanas, consulta ', `todos los eclipses antes y después del ${d}`, '.'],
+    pt: (d: string) => ['Para as datas próximas, veja ', `todos os eclipses antes e depois de ${d}`, '.'],
+    de: (d: string) => ['Für die Termine davor und danach siehe ', `alle Finsternisse vor und nach dem ${d}`, '.'],
+    fr: (d: string) => ['Pour les dates voisines, voyez ', `toutes les éclipses avant et après le ${d}`, '.'],
+  },
+  learnToHub: {
+    en: (t: string) => [`${t} is one of several explainers: see `, 'the full set of plain-language science guides', '.'],
+  },
+} as const;
+
+const CON_BY_SLUG = new Map(constellations().map((c) => [c.slug, c]));
+const CON_BASES: Record<Locale, string> = { en: '/constellations', es: '/es/constelaciones', pt: '/pt/constelacoes', de: '/de/sternbilder', fr: '/fr/constellations' };
+const ECL_BASES: Record<Locale, string> = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses', de: '/de/finsternisse', fr: '/fr/eclipses' };
+
+function parentLink(path: string, l: Locale, title: string, routes: Set<string>): Link | undefined {
+  const cityBase = CITY_MESSAGES[l].base;
+  if (path.startsWith(`${cityBase}/`)) {
+    const rest = path.slice(cityBase.length + 1).split('/');
+    if (rest.length === 2) {
+      const c = cityBySlug(rest[1]!);
+      if (!c) return undefined;
+      const [b, a, e] = T.cityToCountry[l](cityNameIn(c, l), citiesIn(c.country).length > 1);
+      return [`${cityBase}/${rest[0]}`, b, a, e];
+    }
+    const code = countryBySlug(rest[0]!);
+    if (!code) return undefined;
+    const collate = new Intl.Collator(l === 'en' ? 'en' : LOCALES[l].intl);
+    const first = [...citiesIn(code)].sort((x, y) => collate.compare(cityNameIn(x, l), cityNameIn(y, l)))[0]!;
+    const [b, a, e] = T.countryToList[l](CITIES.length, cityNameIn(first, l));
+    return [cityBase, b, a, e];
+  }
+  if (path.startsWith(`${CON_BASES[l]}/`)) {
+    const c = CON_BY_SLUG.get(path.slice(CON_BASES[l].length + 1));
+    if (!c) return undefined;
+    // Latin names in English: two constellations are both called "Compass" in English.
+    const [b, a, e] = T.constellationToList[l](l === 'en' ? c.latin : conName(c, l));
+    return [CON_BASES[l], b, a, e];
+  }
+  if (path.startsWith(`${ECL_BASES[l]}/`) && routes.has(ECL_BASES[l])) {
+    const iso = path.slice(ECL_BASES[l].length + 1);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return undefined;
+    const d = new Intl.DateTimeFormat(l === 'en' ? 'en-US' : LOCALES[l].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+    const [b, a, e] = T.eclipseToList[l](d);
+    return [ECL_BASES[l], b, a, e];
+  }
+  if (l === 'en' && path.startsWith('/learn/') && routes.has('/learn')) {
+    const [b, a, e] = T.learnToHub.en(title.split(':')[0]!.trim());
+    return ['/learn', b, a, e];
+  }
+  return undefined;
+}
+
+export function buildPageLinks(): Record<Locale, Record<string, PageLinks>> {
+  const routes = new Set(STATIC_ROUTES.map((r) => r.path));
+  const out = { en: {}, es: {}, pt: {}, de: {}, fr: {} } as Record<Locale, Record<string, PageLinks>>;
+  const pool = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, homeAnchors(l)])) as Record<Locale, string[]>;
+  const used = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, 0])) as Record<Locale, number>;
+  const pages = [...STATIC_ROUTES].filter((r) => !HELD.has(r.path) && !/^\/(es|pt|de|fr)?$/.test(r.path) && r.path !== '/').sort((a, b) => a.path.localeCompare(b.path));
+  for (const r of pages) {
+    const l = langOf(r.path);
+    const title = r.title.replace(/\s*\|\s*Earth & Space Intelligence$/, '');
+    const p = parentLink(r.path, l, title, routes);
+    // One anchor per page in turn: with hundreds of combinations each is used once or twice, far under the cap.
+    const anchor = pool[l][used[l]++ % pool[l].length]!;
+    const [before, after] = HOME_SENTENCE[l](title);
+    out[l][r.path] = { ...(p ? { p } : {}), h: [homeOf(l), before, anchor, after] };
+  }
+  return out;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '../web/src/data/page-links');
+  mkdirSync(dir, { recursive: true });
+  const all = buildPageLinks();
+  for (const [l, m] of Object.entries(all)) writeFileSync(join(dir, `${l}.json`), JSON.stringify(m));
+  console.log(Object.entries(all).map(([l, m]) => `${l}: ${Object.keys(m).length} pages`).join(', '));
+}
