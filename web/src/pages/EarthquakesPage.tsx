@@ -28,6 +28,7 @@ import {
 } from '../lib/feeds';
 import { formatRelative } from '../lib/format';
 import { strongest } from '../lib/stats';
+import { QuakeContext } from '../components/QuakeContext';
 
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const MagnitudeChart = lazy(() => import('../components/MagnitudeChart'));
@@ -290,6 +291,8 @@ export default function EarthquakesPage() {
           )}
         </>
       )}
+
+      <QuakeContext locale="en" nowMs={nowMs} detailHref={(id) => `/earthquakes/${id}`} />
 
       <section aria-labelledby="read-heading" className="mt-10">
         <h2 id="read-heading" className="text-2xl">
