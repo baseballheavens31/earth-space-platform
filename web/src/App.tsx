@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const WorldAirQualityPage = lazyPage(() => import('./pages/WorldAirQualityPage'));
 const WorldWeatherPage = lazyPage(() => import('./pages/WorldWeatherPage'));
 const BestTimeToVisitPage = lazyPage(() => import('./pages/BestTimeToVisitPage'));
 const SnowChancePage = lazyPage(() => import('./pages/SnowChancePage'));
@@ -363,6 +364,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['world-air-quality', WorldAirQualityPage],
+  ['es/calidad-del-aire', WorldAirQualityPage],
+  ['pt/qualidade-do-ar', WorldAirQualityPage],
+  ['de/luftqualitaet', WorldAirQualityPage],
+  ['fr/qualite-de-l-air', WorldAirQualityPage],
   ['world-weather', WorldWeatherPage],
   ['es/el-tiempo', WorldWeatherPage],
   ['pt/previsao-do-tempo', WorldWeatherPage],

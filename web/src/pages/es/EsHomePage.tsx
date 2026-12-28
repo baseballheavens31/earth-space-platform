@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/calidad-del-aire',
+    title: 'Calidad del aire',
+    text: 'El índice de calidad del aire ahora y en los próximos cuatro días en cualquier lugar del mundo.',
+  },
+  {
     to: '/es/el-tiempo',
     title: 'El tiempo',
     text: 'El tiempo ahora, hora a hora y para los próximos 7 días en cualquier lugar del mundo.',

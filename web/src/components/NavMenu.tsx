@@ -69,6 +69,7 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Land, garden and climate', to: '/drought', label: 'Drought', hint: 'Every state this week' },
   { group: 'Land, garden and climate', to: '/drought-outlook', label: "Drought outlook", hint: "Will drought start or end?" },
   { group: 'Land, garden and climate', to: '/ozone-layer', label: "Ozone layer", hint: "The ozone hole by year" },
+  { group: 'Weather', to: '/world-air-quality', label: 'Air quality, worldwide', hint: 'AQI now and 4-day forecast' },
   { group: 'Weather', to: '/world-weather', label: 'Weather forecast, worldwide', hint: '7 days for any place on Earth' },
   { group: 'Weather', to: '/best-time-to-visit', label: 'Best time to visit', hint: 'Weather month by month, anywhere' },
   { group: 'Weather', to: '/white-christmas-odds', label: 'White Christmas odds', hint: 'Snow on any date, 30 years' },

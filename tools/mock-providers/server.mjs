@@ -924,6 +924,14 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-aq/v1/air-quality') {
+    if ((url.searchParams.get('current') ?? '').includes('us_aqi')) {
+      // Air quality: moderate now, worse tomorrow afternoon.
+      const time = Array.from({ length: 96 }, (_, i) => `2027-01-${String(10 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`);
+      return send(res, 200, JSON.stringify({
+        current: { us_aqi: 62, european_aqi: 38, pm2_5: 14.2, pm10: 21.5, ozone: 58, nitrogen_dioxide: 24.1, sulphur_dioxide: 3.2, carbon_monoxide: 210 },
+        hourly: { time, us_aqi: time.map((_, i) => (i >= 36 && i <= 40 ? 128 : i < 24 ? 62 : 45)) },
+      }));
+    }
     // Four days of hourly pollen with a spring-like grass and birch pattern.
     const time = [], hourly = { birch_pollen: [], grass_pollen: [], alder_pollen: [], olive_pollen: [], mugwort_pollen: [], ragweed_pollen: [] };
     for (let h = 0; h < 96; h++) {

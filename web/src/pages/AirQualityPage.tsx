@@ -50,7 +50,11 @@ function AirNowReadings({ lat, lon, name }: { lat: number; lon: number; name: st
         <h2 id="aqi-heading" className="text-3xl">
           Air quality near {name}
         </h2>
-        <p className="mt-3 text-muted">No AirNow monitor has reported within about 50 miles of {name} in the last hour.</p>
+        <p className="mt-3 text-muted">
+          No AirNow monitor has reported within about 50 miles of {name} in the last hour. The{' '}
+          <Link to={`/world-air-quality?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}`}>worldwide air quality forecast</Link>{' '}
+          covers every place.
+        </p>
       </section>
     );
   const worst = d.readings[0]!;
