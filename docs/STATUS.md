@@ -882,3 +882,8 @@ Checks: 230 web unit tests, 182 click-through steps, 2,602 pages with no broken 
 
 /moon-phase-today, /es/fase-lunar-hoy, /pt/fase-da-lua-hoje, /de/mondphase-heute, /fr/phase-de-la-lune-aujourdhui: a page for one of the biggest sky searches, which the site lacked. Tonight's Moon drawn for the visitor's hemisphere, phase, share lit, age, waxing or waning, next full and new Moon with days to go, moonrise and moonset today and tomorrow with direction, distance compared with average, the next four phases, and why phases happen. Audit entry in docs/serp-audit.md.
 Checks: 230 web unit tests, 183 click-through steps, 2,607 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 103 (2026-12-28): aurora pages gain tonight's viewing conditions, five languages (audit)
+
+New AuroraTonight block on /space-weather and the four translated aurora pages: when it is fully dark tonight (astronomical, else nautical, else "not dark enough"), cloud cover in those hours from Open-Meteo and the clearest hour, the Moon's brightness, and a verdict combining OVATION chance, darkness and cloud. Logic in web/src/lib/darkSky.ts with unit tests (London in December gets dark near 18:00 UTC, Tromsø in June never does). The moon calendar now links to moon phase today.
+Checks: 232 web unit tests, 184 click-through steps, 2,607 pages with no broken links, translated pages and structured data pass, accessibility clean.

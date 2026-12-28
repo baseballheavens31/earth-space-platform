@@ -855,6 +855,12 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if (url.searchParams.get('hourly') === 'cloud_cover') {
+      // Aurora page: partly cloudy all night, clearest at 02:00 UTC.
+      const d0 = new Date(); d0.setUTCHours(0, 0, 0, 0); d0.setUTCDate(d0.getUTCDate() - 1);
+      const time = Array.from({ length: 96 }, (_, i) => new Date(d0.getTime() + i * 3600000).toISOString().slice(0, 16));
+      return send(res, 200, JSON.stringify({ hourly: { time, cloud_cover: time.map((t) => (t.endsWith('T02:00') ? 10 : 40)) } }));
+    }
     if (url.searchParams.has('current')) {
       // World weather: 13:15 now, light rain today, then clearing.
       const hours = Array.from({ length: 168 }, (_, i) => `2027-01-${String(10 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`);
