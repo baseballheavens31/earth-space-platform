@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/mareas',
+    title: 'Mareas',
+    text: 'Pleamares y bajamares estimadas para tres días en cualquier costa del mundo.',
+  },
+  {
     to: '/es/calidad-del-aire',
     title: 'Calidad del aire',
     text: 'El índice de calidad del aire ahora y en los próximos cuatro días en cualquier lugar del mundo.',

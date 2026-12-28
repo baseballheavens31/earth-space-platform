@@ -4,6 +4,7 @@ import { ECLIPSE_2027_MESSAGES } from '../i18n/messages/eclipse2027';
 import { FROST_MESSAGES } from '../i18n/messages/frost';
 import { DST_MESSAGES } from '../i18n/messages/dst';
 import { POLLEN_MESSAGES } from '../i18n/messages/pollen';
+import { WORLD_TIDES_MESSAGES } from '../i18n/messages/worldTides';
 import { WORLD_AIR_MESSAGES } from '../i18n/messages/worldAir';
 import { WORLD_WEATHER_MESSAGES } from '../i18n/messages/worldWeather';
 import { BEST_MONTH_MESSAGES } from '../i18n/messages/bestMonth';
@@ -42,6 +43,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   [BEST_MONTH_MESSAGES, false],
   [WORLD_WEATHER_MESSAGES, false],
   [WORLD_AIR_MESSAGES, false],
+  [WORLD_TIDES_MESSAGES, false],
   // The support page exists only once there is a tip link.
   ...(import.meta.env.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
 ];
