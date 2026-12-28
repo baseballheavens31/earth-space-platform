@@ -17,6 +17,7 @@ import { cityNameIn, countryIn } from '../web/src/i18n/cityLocale';
 import { conName } from '../web/src/i18n/constellationLocale';
 import { CITY_MESSAGES } from '../web/src/i18n/messages/city';
 import { LOCALES, type Locale } from '../web/src/i18n/locales';
+import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 
 /** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
 export const HELD = new Set(['/world-tides', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
@@ -143,11 +144,15 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
 }
 
 export function buildPageLinks(): Record<Locale, Record<string, PageLinks>> {
-  const routes = new Set(STATIC_ROUTES.map((r) => r.path));
+  // The support page is built only when VITE_TIP_URL is set, which this script cannot see; give it links anyway.
+  const all = [...STATIC_ROUTES];
+  for (const l of ['en', 'es', 'pt', 'de', 'fr'] as Locale[])
+    if (!all.some((r) => r.path === SUPPORT_MESSAGES[l].path)) all.push({ path: SUPPORT_MESSAGES[l].path, title: SUPPORT_MESSAGES[l].metaTitle, description: '' });
+  const routes = new Set(all.map((r) => r.path));
   const out = { en: {}, es: {}, pt: {}, de: {}, fr: {} } as Record<Locale, Record<string, PageLinks>>;
   const pool = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, homeAnchors(l)])) as Record<Locale, string[]>;
   const used = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, 0])) as Record<Locale, number>;
-  const pages = [...STATIC_ROUTES].filter((r) => !HELD.has(r.path) && !/^\/(es|pt|de|fr)?$/.test(r.path) && r.path !== '/').sort((a, b) => a.path.localeCompare(b.path));
+  const pages = all.filter((r) => !HELD.has(r.path) && !/^\/(es|pt|de|fr)?$/.test(r.path) && r.path !== '/').sort((a, b) => a.path.localeCompare(b.path));
   for (const r of pages) {
     const l = langOf(r.path);
     const title = r.title.replace(/\s*\|\s*Earth & Space Intelligence$/, '');
