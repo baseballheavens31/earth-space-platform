@@ -1543,6 +1543,16 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Bouleau/);
 });
 
+await step('aurora pages: tonight’s darkness, clouds and Moon, in two languages', async () => {
+  await go('/space-weather?place=london');
+  await page.waitForFunction(() => /(Fully dark from|never gets fully dark|does not get dark enough)/.test(document.querySelector('#aurora-tonight')?.textContent ?? ''));
+  await page.waitForFunction(() => /Partly cloudy in the dark hours \(\d+% cloud on average\)/.test(document.querySelector('#aurora-tonight')?.textContent ?? ''));
+  await waitMain(/The Moon is \d+% lit tonight/);
+  await go('/de/polarlicht?place=berlin');
+  await page.waitForFunction(() => /Sichtbedingungen heute Nacht/.test(document.querySelector('main')?.textContent ?? ''));
+  await page.waitForFunction(() => /teilweise bewölkt/.test(document.querySelector('#aurora-tonight')?.textContent ?? ''));
+});
+
 await step('moon phase today, in five languages', async () => {
   await go('/moon-phase-today?place=london');
   await page.waitForFunction(() => /\d+% lit/.test(document.querySelector('#moon-today')?.textContent ?? ''));

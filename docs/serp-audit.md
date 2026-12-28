@@ -22,6 +22,12 @@ What the top results give: today's phase name, share lit and age, the next full 
 
 Built in round 102: tonight's Moon drawn for the visitor's hemisphere (mirrored south of the equator, with a note), phase, share lit, age, waxing or waning, next full and new Moon with date, time and days to go in the visitor's time zone, moonrise and moonset today and tomorrow with direction, distance in km and miles and how it compares with average, the next four phases, why the Moon has phases, and links to the calendar, moonrise times, full Moons and the Moon map. Ahead of the leaders: full pages in five languages, hemisphere-correct drawing, no ads. The monthly calendar (/moon-calendar) already covers "moon phase calendar" and now links here.
 
+## Aurora (/space-weather, /es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores) — best after round 103
+
+Query checked: "aurora forecast tonight" (top results: space.com's live blog, NOAA SWPC's OVATION and viewline pages, local TV and the Met Office, aurora map apps). What they give: Kp tonight and next nights, the oval map, a chance for your area, and, from the best ones, tonight's cloud cover, the Moon and when it gets dark. Our pages had the Kp, NOAA's 3-day forecast, the OVATION chance for the place and a map (English), but no clouds, Moon or darkness window, and the translated pages were thinner.
+
+Added in round 103 to all five: "Tonight's viewing conditions" with when it is fully dark (or that it never gets dark, at high latitudes in summer), the cloud cover in those dark hours and the clearest hour, the Moon's brightness and whether it will wash out faint aurora, and a one-line verdict (worth a look, clouds are the problem, not dark enough, or aurora too far away). Ahead of the leaders: a verdict for the visitor's own place in five languages. Still behind NOAA on the experimental viewline map for North America; the OVATION map covers the same ground.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

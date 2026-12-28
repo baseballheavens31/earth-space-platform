@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchKp, fetchKpForecast, gScale, parseAuroraAt } from '@esi/core';
 import { PageHeader } from '../../components/PageHeader';
+import { AuroraTonight } from '../../components/AuroraTonight';
 import { PlacePicker, usePlace } from '../../components/PlacePicker';
 import { useNow } from '../../hooks/useNow';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -98,6 +99,10 @@ export default function IntlAuroraPage() {
           </div>
         ) : null}
       </section>
+
+      {mounted && (
+        <AuroraTonight lat={place.lat} lon={place.lon} tz={place.tz} locale={locale} nearChance={a ? a.chance : null} now={now} />
+      )}
 
       <section aria-labelledby="kp-heading" className="mt-12 max-w-3xl">
         <h2 id="kp-heading" className="text-3xl">

@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import { GLOSSARY, fetchKp, fetchKpForecast, fetchOvation, fetchSolarWind, gScale, ovationAt, ovationNear } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { AuroraCard } from '../components/AuroraCard';
+import { AuroraTonight } from '../components/AuroraTonight';
 import { usePlace } from '../components/PlacePicker';
 import { DataFreshness } from '../components/DataFreshness';
 import { KpChart } from '../components/KpChart';
@@ -210,8 +211,8 @@ export default function SpaceWeatherPage() {
 
         <h3 className="mt-12 font-display text-2xl">Aurora oval now</h3>
         <p className="mt-2 max-w-3xl text-muted">
-          Where NOAA's model expects aurora in the next 30 to 90 minutes. Green is a low chance overhead, yellow medium, red high. The shaded
-          half of the map is night, the only place aurora can be seen.
+          Where NOAA's model expects aurora in the next 30 to 90 minutes. Green is a low chance overhead, yellow medium, red high. The
+          shaded half of the map is night, the only place aurora can be seen.
         </p>
         {oval.error && !oval.data ? (
           <ErrorState title="The aurora forecast map is unavailable" message={oval.error.message} onRetry={oval.refresh} />
@@ -246,8 +247,10 @@ export default function SpaceWeatherPage() {
                   ) / r;
                 const near = ovationNear(oval.data, place.lat, place.lon);
                 if (alt > -6) return `It is daylight or twilight in ${place.name} now, so aurora cannot be seen there until it is dark.`;
-                if (near >= 30) return `It is dark in ${place.name} and the oval is close: look toward the ${place.lat >= 0 ? 'north' : 'south'} from somewhere away from lights.`;
-                if (near >= 10) return `It is dark in ${place.name}. Aurora may show low on the ${place.lat >= 0 ? 'northern' : 'southern'} horizon, often clearer in a phone photo than to the eye.`;
+                if (near >= 30)
+                  return `It is dark in ${place.name} and the oval is close: look toward the ${place.lat >= 0 ? 'north' : 'south'} from somewhere away from lights.`;
+                if (near >= 10)
+                  return `It is dark in ${place.name}. Aurora may show low on the ${place.lat >= 0 ? 'northern' : 'southern'} horizon, often clearer in a phone photo than to the eye.`;
                 return `It is dark in ${place.name}, but the oval is too far away for aurora there right now.`;
               })()}
             </p>
@@ -261,8 +264,8 @@ export default function SpaceWeatherPage() {
               </Suspense>
             </div>
             <p className="mt-3 text-sm text-muted">
-              Forecast for {formatUtc(oval.data.forecast)}, from solar wind measured at {formatUtc(oval.data.observed)}.
-              Updated every 5 minutes. Source:{' '}
+              Forecast for {formatUtc(oval.data.forecast)}, from solar wind measured at {formatUtc(oval.data.observed)}. Updated every 5
+              minutes. Source:{' '}
               <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noreferrer">
                 NOAA SWPC OVATION model
               </a>
@@ -271,6 +274,15 @@ export default function SpaceWeatherPage() {
           </>
         )}
       </section>
+
+      <AuroraTonight
+        lat={place.lat}
+        lon={place.lon}
+        tz={place.tz}
+        locale="en"
+        nearChance={oval.data ? ovationNear(oval.data, place.lat, place.lon) : null}
+        now={new Date(nowMs)}
+      />
 
       <section aria-labelledby="flares-heading" className="mt-16">
         <h2 id="flares-heading" className="text-3xl">

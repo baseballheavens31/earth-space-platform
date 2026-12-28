@@ -12,6 +12,8 @@ import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { COMMON_MESSAGES } from '../i18n/messages/common';
 import { MOON_CALENDAR_MESSAGES } from '../i18n/messages/moonCalendar';
+import { MOON_TODAY_MESSAGES } from '../i18n/messages/moonToday';
+import { alternates } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 
 export default function MoonCalendarPage() {
@@ -131,6 +133,9 @@ export default function MoonCalendarPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.readingHeading}</h2>
         <p className="mt-3">{m.reading}</p>
+        <p className="mt-3">
+          <Link to={alternates('/moon-phase-today')[locale] ?? '/moon-phase-today'}>{MOON_TODAY_MESSAGES[locale].title}</Link>
+        </p>
         {locale === 'en' && (
           <p className="mt-3">
             See the <Link to="/full-moons">full moon calendar</Link> for names, supermoons and moonrise times, or the{' '}
