@@ -457,28 +457,28 @@ export const STATIC_ROUTES: RouteMeta[] = [
     lang: 'es',
     title: 'Hora de salida y puesta del sol en tu ciudad',
     description:
-      'A qué hora sale y se pone el sol cada día del mes en tu ciudad, con primera y última luz, mediodía solar y duración del día, lista para imprimir.',
+      'A qué hora sale y se pone el sol cada día del mes en tu ciudad, por dónde sale, todos los crepúsculos, la duración del día y la luz de todo el año.',
   },
   {
     path: '/pt/nascer-e-por-do-sol',
     lang: 'pt',
     title: 'Horário do nascer e do pôr do sol na sua cidade',
     description:
-      'Que horas o sol nasce e se põe em cada dia do mês na sua cidade, com primeira e última luz, meio-dia solar e duração do dia, pronto para imprimir.',
+      'Que horas o sol nasce e se põe em cada dia do mês na sua cidade, de que lado nasce, todos os crepúsculos, a duração do dia e a luz do ano inteiro.',
   },
   {
     path: '/de/sonnenaufgang',
     lang: 'de',
     title: 'Sonnenaufgang und Sonnenuntergang heute an deinem Ort',
     description:
-      'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, mit Dämmerung, Sonnenhöchststand und Tageslänge, zum Ausdrucken.',
+      'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, in welcher Richtung, mit allen Dämmerungen, Tageslänge und dem Tageslicht im Jahr.',
   },
   {
     path: '/fr/lever-et-coucher-du-soleil',
     lang: 'fr',
     title: 'Heure du lever et du coucher du soleil chez vous',
     description:
-      'À quelle heure le soleil se lève et se couche chaque jour du mois chez vous, avec aube, crépuscule, midi solaire et durée du jour, prêt à imprimer.',
+      'L’heure du lever et du coucher du soleil chaque jour du mois chez vous, sa direction, tous les crépuscules, la durée du jour et la lumière de l’année.',
   },
   {
     path: '/es/calendario-lunar',
@@ -518,7 +518,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/sunrise-sunset',
     title: 'Sunrise and sunset times for any place, by month',
     description:
-      'Sunrise, sunset, first and last light, solar noon and day length for every day of the month at your place, with how much daylight changes. Printable.',
+      'Sunrise and sunset times for every day of the month at your place, with the direction the Sun rises and sets, all twilights, day length and the year’s daylight.',
   },
   {
     path: '/night-sky',

@@ -1543,6 +1543,23 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Bouleau/);
 });
 
+await step('sunrise page: today with directions, all twilights, the year curve', async () => {
+  await go('/sunrise-sunset?place=london');
+  await page.waitForFunction(() => /Sunrise \d+:\d\d [AP]M, (south-east|east|north-east) \(\d+°\)/.test(document.querySelector('#sun-today-box')?.textContent ?? ''));
+  await waitMain(/of daylight, \d+m \d\ds (longer|shorter) than yesterday/);
+  await waitMain(/This year the shortest day here has 7h \d\dm of daylight and the longest 16h \d\dm/);
+  await waitMain(/Next (March equinox|June solstice|September equinox|December solstice):/);
+  const before = (await page.$$('main thead th')).length;
+  await page.click('button[aria-pressed]');
+  await page.waitForFunction((n) => document.querySelectorAll('main thead th').length === n + 5, {}, before);
+  await waitMain(/Astronomical dawn/);
+  expect(await page.$('main svg[role="img"][aria-label^="Day length through the year"]'), 'year curve');
+  await go('/de/sonnenaufgang?place=berlin');
+  await waitMain(/Sonnenaufgang \d{1,2}:\d\d, (Südosten|Osten|Nordosten)/);
+  await go('/fr/lever-et-coucher-du-soleil?place=paris');
+  await waitMain(/Prochain (équinoxe|solstice)/);
+});
+
 await step('worldwide tide estimate, in five languages', async () => {
   await go('/world-tides?place=lisbon');
   await waitMain(/Not for navigation/);
