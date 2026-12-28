@@ -897,3 +897,7 @@ Checks: 232 web unit tests, 185 click-through steps, 3,362 pages with no broken 
 
 New QuakeContext block (components/QuakeContext.tsx, lib/quakeContext.ts with unit tests) on /earthquakes and the four translated earthquake pages, from the USGS M4.5+ 30-day feed: last 24 hours against the 30-day daily average with a verdict, top regions this month (USGS place names reduced to country or region, US states counted as the United States, country names translated), and M4.5+ within 1,000 km of a chosen place. Audit entry in docs/serp-audit.md. The internal-links branch is still waiting for review and is not part of this.
 Checks: 235 web unit tests, 186 click-through steps, 3,362 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 107 (2026-12-28): solar eclipse pages, local sky view, countdown and clear-sky odds, five languages (audit)
+
+New EclipseLocalExtras block (components/EclipseLocalExtras.tsx, lib/eclipseLocal.ts with unit tests) under "From <place>" on every solar eclipse page: days to go, the Sun and Moon at greatest eclipse drawn to scale from topocentric positions, the Sun's height and direction, and past cloud cover at the hour of the peak for the 7 days around the date in each of the last 10 years (ERA5 via Open-Meteo, credited). The mock server answers hourly cloud_cover on the archive path. Audit entry in docs/serp-audit.md. Not deployed yet: deploys are batched after Vercel switched the project off for a few hours on 28 Dec.

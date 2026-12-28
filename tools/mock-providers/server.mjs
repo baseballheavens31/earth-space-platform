@@ -978,6 +978,17 @@ const server = http.createServer((req, res) => {
           }
       return send(res, 200, JSON.stringify({ daily }));
     }
+    if (url.searchParams.get('hourly') === 'cloud_cover') {
+      // Seven days a year: clear on the first three, partly cloudy on the fourth, overcast on the rest (3/1/3 of 7).
+      const start = Date.parse(`${url.searchParams.get('start_date')}T00:00:00Z`);
+      const time = [], cloud_cover = [];
+      for (let d = 0; d < 7; d++)
+        for (let h = 0; h < 24; h++) {
+          time.push(new Date(start + d * 86_400_000 + h * 3_600_000).toISOString().slice(0, 16));
+          cloud_cover.push(d < 3 ? 5 : d === 3 ? 50 : 95);
+        }
+      return send(res, 200, JSON.stringify({ hourly: { time, cloud_cover } }));
+    }
     if ((url.searchParams.get('hourly') ?? '').includes('snow_depth')) {
       // Snow: on the ground in years ending in 0, 1, 3 or 9 (12 of 30), snowfall in years ending in 0 or 5.
       const d = url.searchParams.get('start_date');
