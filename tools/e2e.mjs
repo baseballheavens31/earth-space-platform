@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 148 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 149 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 87 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 88 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 27, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 28, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,28 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('worldwide weather forecast, in five languages', async () => {
+  await go('/world-weather?place=london');
+  await waitMain(/6 °C \(44 °F\)/);
+  await waitMain(/Light rain/);
+  await waitMain(/Wind 18 km\/h \(11 mph\) from the south-west, gusts 41 km\/h/);
+  expect((await page.$$('#forecast-days li')).length === 7, 'seven days');
+  expect((await page.$$('main ol[aria-labelledby="hours"] li')).length === 24, 'twenty-four hours');
+  await waitMain(/Light snow/);
+  await go('/world-weather?place=chicago');
+  await waitMain(/US forecast from the National Weather Service/);
+  await go('/weather?place=london');
+  await waitMain(/worldwide forecast/);
+  await go('/es/el-tiempo?place=madrid');
+  await waitMain(/Lluvia débil/);
+  await go('/de/wetter?place=berlin');
+  await waitMain(/Wind aus Südwesten/);
+  await go('/fr/meteo?place=paris');
+  await waitMain(/Vent du sud-ouest/);
+  await go('/pt/previsao-do-tempo?place=sao-paulo');
+  await waitMain(/Chuva fraca/);
 });
 
 await step('best time to visit: weather month by month, in five languages', async () => {

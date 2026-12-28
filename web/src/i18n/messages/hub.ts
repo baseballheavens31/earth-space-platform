@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/previsao-do-tempo',
+      title: 'Previsão do tempo',
+      text: 'O tempo agora, hora a hora e para os próximos 7 dias em qualquer lugar do mundo.',
+    },
+    {
       to: '/pt/melhor-epoca-para-viajar',
       title: 'Melhor época para viajar',
       text: 'Os meses com o tempo mais agradável em qualquer lugar, com as médias de cada mês.',
@@ -171,6 +176,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/wetter',
+      title: 'Wetter',
+      text: 'Das Wetter jetzt, stündlich und für die nächsten 7 Tage an jedem Ort der Welt.',
+    },
+    {
       to: '/de/beste-reisezeit',
       title: 'Beste Reisezeit',
       text: 'Die Monate mit dem angenehmsten Wetter an jedem Ort, mit den Mittelwerten jedes Monats.',
@@ -317,6 +327,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/meteo',
+      title: 'Météo',
+      text: 'Le temps qu’il fait, heure par heure et sur 7 jours, partout dans le monde.',
     },
     {
       to: '/fr/meilleure-periode-pour-partir',

@@ -23,18 +23,53 @@ function HourlyChart({ hours, tz }: { hours: ForecastPeriod[]; tz: string | null
   const x = (i: number) => (i / (h.length - 1)) * W;
   const y = (t: number) => H - 30 - ((t - lo) / (hi - lo)) * (H - 60);
   const line = h.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.temperature).toFixed(1)}`).join('');
-  const hourOf = (iso: string) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz ?? undefined, hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso)));
+  const hourOf = (iso: string) =>
+    Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz ?? undefined, hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso)));
   return (
     <figure className="m-0">
-      <div className="paper relative h-56 overflow-hidden" role="img" aria-label={`Chart of temperature and chance of rain for the next ${h.length} hours, from ${Math.min(...temps)} to ${Math.max(...temps)} degrees.`}>
+      <div
+        className="paper relative h-56 overflow-hidden"
+        role="img"
+        aria-label={`Chart of temperature and chance of rain for the next ${h.length} hours, from ${Math.min(...temps)} to ${Math.max(...temps)} degrees.`}
+      >
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          {h.map((p, i) => (p.precipChance ? <rect key={p.start} x={x(i) - W / h.length / 2} width={W / h.length} y={H - (p.precipChance / 100) * 60} height={(p.precipChance / 100) * 60} fill="#3b82c4" opacity="0.45" /> : null))}
-          {h.map((p, i) => (hourOf(p.start) === 0 ? <line key={`d${p.start}`} x1={x(i)} x2={x(i)} y1="0" y2={H} stroke="#0a1020" strokeOpacity="0.15" vectorEffect="non-scaling-stroke" /> : null))}
+          {h.map((p, i) =>
+            p.precipChance ? (
+              <rect
+                key={p.start}
+                x={x(i) - W / h.length / 2}
+                width={W / h.length}
+                y={H - (p.precipChance / 100) * 60}
+                height={(p.precipChance / 100) * 60}
+                fill="#3b82c4"
+                opacity="0.45"
+              />
+            ) : null,
+          )}
+          {h.map((p, i) =>
+            hourOf(p.start) === 0 ? (
+              <line
+                key={`d${p.start}`}
+                x1={x(i)}
+                x2={x(i)}
+                y1="0"
+                y2={H}
+                stroke="#0a1020"
+                strokeOpacity="0.15"
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : null,
+          )}
           <path d={line} fill="none" stroke="#e4572e" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
         </svg>
         {h.map((p, i) =>
           i % 6 === 0 ? (
-            <span key={`t${p.start}`} className="absolute -translate-x-1/2 text-[0.7rem] font-medium text-[#0a1020]" style={{ left: `${(x(i) / W) * 100}%`, top: `${(y(p.temperature) / H) * 100 - 12}%` }} aria-hidden="true">
+            <span
+              key={`t${p.start}`}
+              className="absolute -translate-x-1/2 text-[0.7rem] font-medium text-[#0a1020]"
+              style={{ left: `${(x(i) / W) * 100}%`, top: `${(y(p.temperature) / H) * 100 - 12}%` }}
+              aria-hidden="true"
+            >
               {p.temperature}°
             </span>
           ) : null,
@@ -50,8 +85,12 @@ function HourlyChart({ hours, tz }: { hours: ForecastPeriod[]; tz: string | null
         )}
       </div>
       <figcaption className="mt-2 flex gap-5 text-sm text-muted">
-        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 bg-[#e4572e]" aria-hidden="true" /> Temperature</span>
-        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 bg-[#3b82c4] opacity-60" aria-hidden="true" /> Chance of rain or snow</span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-0.5 w-4 bg-[#e4572e]" aria-hidden="true" /> Temperature
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-3 w-3 bg-[#3b82c4] opacity-60" aria-hidden="true" /> Chance of rain or snow
+        </span>
       </figcaption>
     </figure>
   );
@@ -71,7 +110,11 @@ export default function WeatherPage() {
     let best = { uvi: 0, t: now };
     for (let m = 0; m < 24 * 60; m += 20) {
       const t = new Date(nowMs + m * 60_000);
-      if (new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(t) !== new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(now)) continue;
+      if (
+        new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(t) !==
+        new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(now)
+      )
+        continue;
       const u = uvIndex(sunPosition(place.lat, place.lon, t).altitude, seriesAt(w.skyCover, t.getTime()));
       if (u > best.uvi) best = { uvi: u, t };
     }
@@ -99,7 +142,10 @@ export default function WeatherPage() {
       day = startOfLocalDay(new Date(day.getTime() + 36 * 3_600_000), tz);
     }
     const mm = amountByWindow(w.snowfall, starts);
-    const days = starts.slice(0, -1).map((t, i) => ({ t: new Date(t), mm: mm[i] ?? null })).filter((d) => d.mm !== null);
+    const days = starts
+      .slice(0, -1)
+      .map((t, i) => ({ t: new Date(t), mm: mm[i] ?? null }))
+      .filter((d) => d.mm !== null);
     const total = days.reduce((a, d) => a + (d.mm ?? 0), 0);
     return total >= 2.5 ? { days, total } : null; // at least about a tenth of an inch
   }, [w, now, tz]);
@@ -122,8 +168,14 @@ export default function WeatherPage() {
       )}
       {!q.loading && !q.error && w === null && (
         <p className="mt-8 max-w-3xl font-display text-2xl leading-snug">
-          The National Weather Service forecasts the US and its territories only, so there is no forecast here for {place.name}. Your national
-          weather service has one; this site’s <Link to={`/uv-index`}>UV index</Link> and <Link to="/stargazing">stargazing</Link> pages still work for any place.
+          The National Weather Service forecasts the US and its territories only, so there is no forecast here for {place.name}. The{' '}
+          <Link
+            to={`/world-weather${place.id === 'custom' ? `?lat=${place.lat}&lon=${place.lon}&name=${encodeURIComponent(place.name)}` : `?place=${encodeURIComponent(place.id)}`}`}
+          >
+            worldwide forecast
+          </Link>{' '}
+          covers it, and your national weather service has one too; this site’s <Link to={`/uv-index`}>UV index</Link> and{' '}
+          <Link to="/stargazing">stargazing</Link> pages still work for any place.
         </p>
       )}
 
@@ -165,17 +217,31 @@ export default function WeatherPage() {
                       <span className="flex h-24 w-full items-end justify-center rounded-sm bg-surface" aria-hidden="true">
                         <span className="w-3/5 rounded-t-sm bg-[#5aa9e6]" style={{ height: `${((d.mm ?? 0) / max) * 100}%` }} />
                       </span>
-                      <span className="mt-1 font-medium">{new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short' }).format(d.t)}</span>
-                      <span className="text-muted">{(d.mm ?? 0) < 0.5 ? '—' : (d.mm ?? 0) < 2.5 ? 'trace' : `${inches(d.mm ?? 0)} in`}</span>
+                      <span className="mt-1 font-medium">
+                        {new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short' }).format(d.t)}
+                      </span>
+                      <span className="text-muted">
+                        {(d.mm ?? 0) < 0.5 ? '—' : (d.mm ?? 0) < 2.5 ? 'trace' : `${inches(d.mm ?? 0)} in`}
+                      </span>
                     </li>
                   );
                 })}
               </ul>
-              <p className="mt-2 text-sm text-muted">New snow on the ground, from the forecast grid. Totals can change a lot from one update to the next; check the latest before you travel.</p>
+              <p className="mt-2 text-sm text-muted">
+                New snow on the ground, from the forecast grid. Totals can change a lot from one update to the next; check the latest before
+                you travel.
+              </p>
             </section>
           )}
           <div className="mt-4">
-            <DataFreshness fetchedAt={new Date(nowMs).toISOString()} generatedAt={w.updated} sourceName="National Weather Service" staleAfterMinutes={360} refreshing={q.refreshing} onRefresh={q.refresh} />
+            <DataFreshness
+              fetchedAt={new Date(nowMs).toISOString()}
+              generatedAt={w.updated}
+              sourceName="National Weather Service"
+              staleAfterMinutes={360}
+              refreshing={q.refreshing}
+              onRefresh={q.refresh}
+            />
           </div>
 
           {w.hourly.length > 6 && (
@@ -208,7 +274,8 @@ export default function WeatherPage() {
             </ul>
           </section>
           <p className="mt-6 text-sm text-muted">
-            Watches and warnings for this place are on <Link to="/place">Your place</Link>; get them on your phone with <Link to="/alerts">alerts</Link>.
+            Watches and warnings for this place are on <Link to="/place">Your place</Link>; get them on your phone with{' '}
+            <Link to="/alerts">alerts</Link>.
           </p>
         </>
       )}

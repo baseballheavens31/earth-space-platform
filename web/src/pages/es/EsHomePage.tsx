@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/el-tiempo',
+    title: 'El tiempo',
+    text: 'El tiempo ahora, hora a hora y para los próximos 7 días en cualquier lugar del mundo.',
+  },
+  {
     to: '/es/mejor-epoca-para-viajar',
     title: 'Mejor época para viajar',
     text: 'Los meses con el tiempo más agradable en cualquier lugar, con las medias de cada mes.',
