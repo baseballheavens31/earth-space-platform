@@ -47,7 +47,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   [WORLD_TIDES_MESSAGES, false],
   [MOON_TODAY_MESSAGES, false],
   // The support page exists only once there is a tip link.
-  ...(import.meta.env.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
+  ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
 ];
 
 export const simpleRoutes = (): RouteMeta[] =>
