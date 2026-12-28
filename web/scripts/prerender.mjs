@@ -265,10 +265,14 @@ const jsonLd = (r) => {
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           ...(loc !== 'en' ? [] : [{ name: 'Home', path: '/' }]),
-          // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
-          ...[parentOf(parentOf(r.path) ?? ''), parentOf(r.path)]
-            .filter((p) => p && titleOf(p))
-            .map((p) => ({ name: titleOf(p), path: p })),
+          ...(() => {
+            // A grandparent too (eclipse page -> eclipses -> sky), so the trail matches the on-page breadcrumbs.
+            const up = [parentOf(parentOf(r.path) ?? ''), parentOf(r.path)].filter((p) => p && titleOf(p));
+            // Other languages: start at that language's home when no listed parent leads there (support, legal).
+            const home = `/${loc}`;
+            if (loc !== 'en' && !up.includes(home) && titleOf(home)) up.unshift(home);
+            return up.map((p) => ({ name: titleOf(p), path: p }));
+          })(),
           { name: r.title.split(/\s?:/)[0], path: r.canonical ?? r.path },
         ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
       };

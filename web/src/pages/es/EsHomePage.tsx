@@ -1,3 +1,4 @@
+import { TodayHereBlock } from '../../components/TodayHere';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -165,7 +166,9 @@ export default function EsHomePage() {
         title="La Tierra y el espacio, en directo"
         lede="Terremotos, la Luna, eclipses, huracanes, lluvias de estrellas y auroras con datos oficiales y actualizados, explicados en español."
       />
-      <ul className="grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
+      <TodayHereBlock />
+      <h2 className="mt-14 text-2xl sm:text-3xl">Todas las páginas</h2>
+      <ul className="mt-6 grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
         {PAGES.map((p) => (
           <li key={p.to} className="border-t border-border pt-3">
             <Link to={p.to} className="font-display text-2xl underline-offset-4 hover:underline">

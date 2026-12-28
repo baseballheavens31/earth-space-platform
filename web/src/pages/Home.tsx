@@ -1,3 +1,4 @@
+import { TodayHereBlock } from '../components/TodayHere';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -58,7 +59,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="now-heading" className="mt-2">
+      <TodayHereBlock />
+
+      <section aria-labelledby="now-heading" className="mt-14">
         <h2 id="now-heading" className="text-2xl sm:text-3xl">
           Right now
         </h2>
@@ -85,8 +88,9 @@ export default function Home() {
           </Suspense>
         ) : (
           <p className="mt-4 text-muted">
-            The next <Link to="/eclipses">eclipses</Link>, <Link to="/meteor-showers">meteor showers</Link>, <Link to="/full-moons">full Moons</Link> and{' '}
-            <Link to="/seasons">solstices</Link>, and <Link to="/night-sky">what to see this month</Link>.
+            The next <Link to="/eclipses">eclipses</Link>, <Link to="/meteor-showers">meteor showers</Link>,{' '}
+            <Link to="/full-moons">full Moons</Link> and <Link to="/seasons">solstices</Link>, and{' '}
+            <Link to="/night-sky">what to see this month</Link>.
           </p>
         )}
       </section>

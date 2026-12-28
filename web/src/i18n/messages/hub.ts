@@ -10,6 +10,7 @@ const thisMonth = (l: HubLocale) => `${MONTH_MESSAGES[l].base}/${new Date().toIS
 
 const pt = {
   homeTitle: 'A Terra e o espaço, ao vivo',
+  pagesHeading: 'Todas as páginas',
   homeLede: 'Terremotos, a Lua, eclipses, chuvas de meteoros e auroras com dados oficiais e cálculos próprios, explicados em português.',
   pages: [
     {
@@ -177,6 +178,7 @@ export type HubMessages = typeof pt;
 
 const de: HubMessages = {
   homeTitle: 'Erde und Weltraum, live',
+  pagesHeading: 'Alle Seiten',
   homeLede:
     'Erdbeben, Mond, Finsternisse, Sternschnuppen und Polarlicht, mit amtlichen Daten und eigenen Berechnungen, auf Deutsch erklärt.',
   pages: [
@@ -345,6 +347,7 @@ const de: HubMessages = {
 
 const fr: HubMessages = {
   homeTitle: 'La Terre et l’espace, en direct',
+  pagesHeading: 'Toutes les pages',
   homeLede:
     'Séismes, Lune, éclipses, étoiles filantes et aurores, avec des données officielles et nos propres calculs, expliqués en français.',
   pages: [
