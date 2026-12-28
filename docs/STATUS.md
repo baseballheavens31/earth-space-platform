@@ -856,3 +856,8 @@ Checks: 220 web unit tests, 177 click-through steps, 2,582 pages with no broken 
 
 /best-time-to-visit, /es/mejor-epoca-para-viajar, /pt/melhor-epoca-para-viajar, /de/beste-reisezeit, /fr/meilleure-periode-pour-partir: for any place, the months with the most pleasant weather and a month-by-month table (average high and low, rainy days with 1 mm or more, sunshine hours a day, score out of 10), from ERA5 daily data for 2016-2025 in one archive request. A switch picks mild (highs 18-26 °C) or warm (24-32 °C) taste. The scoring rule is on the page, with a note that prices, crowds and hurricane or monsoon seasons matter too. Logic in web/src/lib/bestMonth.ts with unit tests.
 Checks: 222 web unit tests, 178 click-through steps, 2,587 pages with no broken links, translated pages and structured data pass, accessibility clean.
+
+## Round 98 (2026-12-28): worldwide weather forecast, in five languages
+
+/world-weather, /es/el-tiempo, /pt/previsao-do-tempo, /de/wetter, /fr/meteo: the weather now (temperature, feels like, humidity, wind and gusts with direction), the next 24 hours and seven days (sky, high and low, rain amount and chance, wind, UV) for any place on Earth, from the Open-Meteo forecast API, with WMO weather codes turned into plain words in each language. This is the translated weather page: the existing /weather page uses the US National Weather Service (English text, US only), so rather than translate it, the US page now links outside-US visitors to the worldwide forecast and the worldwide page links US places back to the NWS forecast. Parsing in web/src/lib/worldWeather.ts with unit tests.
+Checks: 224 web unit tests, 179 click-through steps, 2,592 pages with no broken links, translated pages and structured data pass, accessibility clean.

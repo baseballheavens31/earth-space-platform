@@ -846,6 +846,15 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if (url.searchParams.has('current')) {
+      // World weather: 13:15 now, light rain today, then clearing.
+      const hours = Array.from({ length: 168 }, (_, i) => `2027-01-${String(10 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`);
+      return send(res, 200, JSON.stringify({
+        current: { time: '2027-01-10T13:15', temperature_2m: 6.4, apparent_temperature: 2.9, relative_humidity_2m: 81, weather_code: 61, wind_speed_10m: 18, wind_gusts_10m: 41, wind_direction_10m: 240, is_day: 1 },
+        hourly: { time: hours, temperature_2m: hours.map((_, i) => 4 + (i % 24) / 6), precipitation_probability: hours.map((_, i) => (i < 30 ? 70 : 5)), weather_code: hours.map((_, i) => (i < 30 ? 61 : 1)) },
+        daily: { time: Array.from({ length: 7 }, (_, d) => `2027-01-${10 + d}`), weather_code: [61, 3, 2, 1, 0, 0, 71], temperature_2m_max: [8, 7, 9, 10, 11, 9, 2], temperature_2m_min: [2, 1, 3, 4, 3, 1, -2], precipitation_sum: [4.2, 0.4, 0, 0, 0, 0, 3], precipitation_probability_max: [80, 30, 10, 5, 5, 10, 70], wind_speed_10m_max: [35, 22, 15, 12, 10, 14, 28], uv_index_max: [1, 1.4, 2, 2, 2.2, 2, 1] },
+      }));
+    }
     if ((url.searchParams.get('hourly') ?? '').includes('direct_radiation')) {
       // Rainbow: London in April (UTC+1); day 0 sunny showers all day, day 1 dull, then dry and sunny.
       const hourly = { time: [], showers: [], precipitation: [], precipitation_probability: [], direct_radiation: [] };
