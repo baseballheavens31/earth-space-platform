@@ -81,6 +81,14 @@ export interface CityMessages {
   findPlaceholder: string;
   noMatch: string;
   listCredit: string;
+  countryTitle: (country: string, n: number) => string;
+  countryDescription: (country: string, n: number) => string;
+  countryTitleShort: (country: string) => string;
+  countryLede: (country: string, n: number) => string;
+  countryCols: { city: string; sunrise: string; sunset: string; length: string };
+  countryToday: string;
+  countryMoon: (phase: string, pct: string) => string;
+  countryOther: string;
   ownLocation: string;
 }
 
@@ -164,6 +172,16 @@ const en: CityMessages = {
   noMatch: 'No city matches. Try a country name.',
   listCredit: 'City locations from',
   ownLocation: 'use your own location',
+  countryTitle: (c, n) => `${c}: sunrise, sunset and Moon in ${n === 1 ? 'one city' : `${n} cities`}`,
+  countryDescription: (c, n) =>
+    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `all ${n} cities`} we cover in ${c}, with a Sun, Moon and sky page for each.`,
+  countryTitleShort: (c) => `${c}: sunrise, sunset and Moon by city`,
+  countryLede: (c, n) =>
+    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
+  countryCols: { city: 'City', sunrise: 'Sunrise', sunset: 'Sunset', length: 'Day length' },
+  countryToday: 'Times are for today, in each city’s own time zone.',
+  countryMoon: (p, pct) => `Tonight’s Moon, the same everywhere: ${p}, ${pct} lit.`,
+  countryOther: 'Other countries',
 };
 
 const es: CityMessages = {
@@ -244,6 +262,16 @@ const es: CityMessages = {
   noMatch: 'Ninguna ciudad coincide. Prueba con el nombre de un país.',
   listCredit: 'Ubicación de las ciudades:',
   ownLocation: 'usa tu propia ubicación',
+  countryTitle: (c, n) => `${c}: salida y puesta del sol y Luna en ${n === 1 ? 'una ciudad' : `${n} ciudades`}`,
+  countryDescription: (c, n) =>
+    `Salida y puesta del sol de hoy y duración del día en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} que cubrimos en ${c}, con una página de Sol, Luna y cielo para cada una.`,
+  countryTitleShort: (c) => `${c}: Sol y Luna por ciudad`,
+  countryLede: (c, n) =>
+    `La salida y la puesta del sol de hoy y la duración del día en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} de ${c} con página propia. Elige una para ver su mes de horarios, la fase lunar y el cielo nocturno.`,
+  countryCols: { city: 'Ciudad', sunrise: 'Salida', sunset: 'Puesta', length: 'Duración del día' },
+  countryToday: 'Horas de hoy, en la zona horaria de cada ciudad.',
+  countryMoon: (p, pct) => `La Luna de esta noche, igual en todas partes: ${p}, iluminada al ${pct}.`,
+  countryOther: 'Otros países',
 };
 
 const pt: CityMessages = {
@@ -324,6 +352,16 @@ const pt: CityMessages = {
   noMatch: 'Nenhuma cidade encontrada. Tente o nome de um país.',
   listCredit: 'Localização das cidades:',
   ownLocation: 'use a sua localização',
+  countryTitle: (c, n) => `${c}: nascer e pôr do sol e Lua em ${n === 1 ? 'uma cidade' : `${n} cidades`}`,
+  countryDescription: (c, n) =>
+    `Nascer e pôr do sol de hoje e duração do dia ${n === 1 ? 'na cidade' : `nas ${n} cidades`} que cobrimos (${c}), com uma página de Sol, Lua e céu para cada uma.`,
+  countryTitleShort: (c) => `${c}: Sol e Lua por cidade`,
+  countryLede: (c, n) =>
+    `O nascer e o pôr do sol de hoje e a duração do dia ${n === 1 ? 'na cidade' : `nas ${n} cidades`} de ${c} com página própria. Escolha uma para ver o mês de horários, a fase da Lua e o céu noturno.`,
+  countryCols: { city: 'Cidade', sunrise: 'Nascer do sol', sunset: 'Pôr do sol', length: 'Duração do dia' },
+  countryToday: 'Horários de hoje, no fuso horário de cada cidade.',
+  countryMoon: (p, pct) => `A Lua desta noite, igual em todo lugar: ${p}, ${pct} iluminada.`,
+  countryOther: 'Outros países',
 };
 
 const de: CityMessages = {
@@ -404,6 +442,16 @@ const de: CityMessages = {
   noMatch: 'Keine Stadt gefunden. Versuchen Sie es mit einem Land.',
   listCredit: 'Lage der Städte:',
   ownLocation: 'den eigenen Standort verwenden',
+  countryTitle: (c, n) => `${c}: Sonnenaufgang, Sonnenuntergang und Mond in ${n === 1 ? 'einer Stadt' : `${n} Städten`}`,
+  countryDescription: (c, n) =>
+    `Sonnenaufgang, -untergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `allen ${n} Städten`} in ${c}, mit eigener Seite zu Sonne, Mond und Himmel.`,
+  countryTitleShort: (c) => `${c}: Sonne und Mond nach Stadt`,
+  countryLede: (c, n) =>
+    `Sonnenaufgang, Sonnenuntergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `den ${n} Städten`} mit eigener Himmelsseite in ${c}. Wählen Sie eine Stadt für den ganzen Monat, die Mondphase und den Nachthimmel.`,
+  countryCols: { city: 'Stadt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', length: 'Tageslänge' },
+  countryToday: 'Zeiten für heute, in der Zeitzone der jeweiligen Stadt.',
+  countryMoon: (p, pct) => `Der Mond heute Nacht, überall gleich: ${p}, zu ${pct} beleuchtet.`,
+  countryOther: 'Andere Länder',
 };
 
 const fr: CityMessages = {
@@ -484,6 +532,16 @@ const fr: CityMessages = {
   noMatch: 'Aucune ville ne correspond. Essayez un nom de pays.',
   listCredit: 'Position des villes :',
   ownLocation: 'utiliser votre position',
+  countryTitle: (c, n) => `${c} : lever, coucher du soleil et Lune dans ${n === 1 ? 'une ville' : `${n} villes`}`,
+  countryDescription: (c, n) =>
+    `Lever et coucher du soleil d’aujourd’hui et durée du jour ${n === 1 ? 'dans la ville couverte' : `dans les ${n} villes couvertes`} (${c}), avec une page Soleil, Lune et ciel pour chacune.`,
+  countryTitleShort: (c) => `${c} : Soleil et Lune par ville`,
+  countryLede: (c, n) =>
+    `${c} : le lever et le coucher du soleil d’aujourd’hui et la durée du jour ${n === 1 ? 'dans la ville' : `dans les ${n} villes`} qui ont leur page. Choisissez-en une pour son mois d’horaires, la phase de la Lune et le ciel nocturne.`,
+  countryCols: { city: 'Ville', sunrise: 'Lever', sunset: 'Coucher', length: 'Durée du jour' },
+  countryToday: 'Horaires d’aujourd’hui, à l’heure locale de chaque ville.',
+  countryMoon: (p, pct) => `La Lune ce soir, la même partout : ${p}, éclairée à ${pct}.`,
+  countryOther: 'Autres pays',
 };
 
 export const CITY_MESSAGES: Record<Locale, CityMessages> = { en, es, pt, de, fr };

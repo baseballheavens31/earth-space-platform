@@ -14,7 +14,7 @@ import { LEGAL_MESSAGES } from './messages/legal';
 import { formats } from './format';
 import { MONTH_MESSAGES } from './messages/month';
 import { monthRoutes } from '../lib/monthRoundup';
-import { cityListRoute, cityRoutes } from '../lib/cityRoutes';
+import { cityListRoute, cityRoutes, countryRoutes } from '../lib/cityRoutes';
 import { legalRoutes } from '../lib/legalRoutes';
 import { simpleRoutes } from '../lib/simpleRoutes';
 import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
@@ -46,7 +46,7 @@ const from = new Date('2026-12-26T00:00:00Z');
 const ROUTES = [
   ...BASE_ROUTES,
   ...simpleRoutes(),
-  ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l), ...constellationRoutes(l)]),
+  ...LOCALE_LIST.flatMap((l) => [...eclipseRoutes(from, 5, l), ...monthRoutes(from, l), ...cityRoutes(l), ...countryRoutes(l), ...constellationRoutes(l)]),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), constellationListRoute(l), ...legalRoutes(l)]),
 ];
 const PATHS = new Set(ROUTES.map((r) => r.path));

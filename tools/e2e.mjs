@@ -686,7 +686,7 @@ await step('earthquakes: is today normal compares with the past year', async () 
 });
 
 await step('city page: aurora section for a northern city', async () => {
-  await go('/cities/oslo');
+  await go('/cities/norway/oslo');
   await page.waitForSelector('#aurora-heading', { timeout: 15000 });
   await waitMain(/Good chance|Some chance|Possible low|Unlikely/);
   expect(/aurora/.test(await page.title()), 'Oslo title should mention aurora: ' + (await page.title()));
@@ -1420,7 +1420,7 @@ await step('privacy, terms and about pages, linked from every footer', async () 
 });
 
 await step('city pages in four languages, with local city names and accent-free search', async () => {
-  await go('/es/ciudades/london');
+  await go('/es/ciudades/united-kingdom/london');
   await waitMain(/Londres: el Sol, la Luna y el cielo/);
   await waitMain(/Amanecer/);
   await waitMain(/Auroras boreales en Londres/);
@@ -1428,12 +1428,12 @@ await step('city pages in four languages, with local city names and accent-free 
   await go('/es/ciudades');
   await page.type('main input[type="search"]', 'bogota');
   await waitMain(/Bogotá/);
-  await go('/pt/cidades/cairo');
+  await go('/pt/cidades/egypt/cairo');
   await waitMain(/Cairo: o Sol, a Lua e o céu/);
-  await go('/de/staedte/beijing');
+  await go('/de/staedte/china/beijing');
   await waitMain(/Peking: Sonne, Mond und Himmel/);
   await waitMain(/Sonnenaufgang/);
-  await go('/fr/villes/cairo');
+  await go('/fr/villes/egypt/cairo');
   await waitMain(/Le Caire : le Soleil, la Lune et le ciel/);
   await go('/fr/villes');
   await page.type('main input[type="search"]', 'pekin');
@@ -1541,6 +1541,22 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('country pages list each country’s cities with today’s Sun', async () => {
+  await go('/cities/united-states');
+  await waitMain(/United States: sunrise, sunset and Moon in 62 cities/);
+  const rows = await page.$$eval('#country-cities tbody tr', (r) => r.length);
+  expect(rows === 62, 'US cities: ' + rows);
+  await page.waitForFunction(() => /\d+:\d\d [AP]M/.test(document.querySelector('#country-cities tbody td')?.textContent ?? ''));
+  await page.click('#country-cities a[href="/cities/united-states/chicago"]');
+  await page.waitForFunction(() => location.pathname === '/cities/united-states/chicago');
+  await go('/cities/france/chicago');
+  await waitMain(/Nothing recorded at this address/);
+  await go('/es/ciudades/japan');
+  await waitMain(/Japón: salida y puesta del sol y Luna/);
+  await go('/de/staedte/germany');
+  await waitMain(/Deutschland: Sonnenaufgang/);
 });
 
 await step('aurora pages: tonight’s darkness, clouds and Moon, in two languages', async () => {

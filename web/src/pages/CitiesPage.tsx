@@ -7,7 +7,7 @@ import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { CITY_MESSAGES } from '../i18n/messages/city';
-import { cityNameIn, cityPath, countryIn, fold } from '../i18n/cityLocale';
+import { cityNameIn, cityPath, countryIn, countryPath, fold } from '../i18n/cityLocale';
 
 export default function CitiesPage() {
   const { locale } = useI18n();
@@ -26,14 +26,16 @@ export default function CitiesPage() {
         (c.region ?? '').toLowerCase() === needle,
     );
     const byCountry = new Map<string, typeof list>();
+    const codes = new Map<string, string>();
     for (const c of list) {
       const k = countryIn(c.country, locale);
       byCountry.set(k, [...(byCountry.get(k) ?? []), c]);
+      codes.set(k, c.country);
     }
     const collate = new Intl.Collator(locale === 'en' ? 'en' : LOCALES[locale].intl);
     return [...byCountry.entries()]
       .sort((a, b) => collate.compare(a[0], b[0]))
-      .map(([k, cs]) => [k, [...cs].sort((a, b) => collate.compare(cityNameIn(a, locale), cityNameIn(b, locale)))] as const);
+      .map(([k, cs]) => [k, [...cs].sort((a, b) => collate.compare(cityNameIn(a, locale), cityNameIn(b, locale))), codes.get(k)!] as const);
   }, [q, locale]);
   return (
     <div>
@@ -53,9 +55,11 @@ export default function CitiesPage() {
         />
       </label>
       <div className="mt-8 columns-1 gap-10 sm:columns-2 lg:columns-3">
-        {groups.map(([country, list]) => (
+        {groups.map(([country, list, code]) => (
           <section key={country} className="mb-6 break-inside-avoid">
-            <h2 className="font-display text-xl">{country}</h2>
+            <h2 className="font-display text-xl">
+              <Link to={countryPath(code, locale)}>{country}</Link>
+            </h2>
             <ul className="mt-1 list-none p-0">
               {list.map((c) => (
                 <li key={c.slug}>

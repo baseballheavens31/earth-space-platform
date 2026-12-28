@@ -22,6 +22,7 @@ const RingOfFirePage = lazyPage(() => import('./pages/RingOfFirePage'));
 const AlertsPage = lazyPage(() => import('./pages/AlertsPage'));
 const CitiesPage = lazyPage(() => import('./pages/CitiesPage'));
 const CityPage = lazyPage(() => import('./pages/CityPage'));
+const CountryCitiesPage = lazyPage(() => import('./pages/CountryCitiesPage'));
 const WeatherPage = lazyPage(() => import('./pages/WeatherPage'));
 const UvIndexPage = lazyPage(() => import('./pages/UvIndexPage'));
 const StargazingPage = lazyPage(() => import('./pages/StargazingPage'));
@@ -315,13 +316,17 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fr/mois/:ym', MonthRoundupPage],
   ['fr/ouragans', IntlHurricanesPage],
   ['es/ciudades', CitiesPage],
-  ['es/ciudades/:slug', CityPage],
+  ['es/ciudades/:country', CountryCitiesPage],
+  ['es/ciudades/:country/:slug', CityPage],
   ['pt/cidades', CitiesPage],
-  ['pt/cidades/:slug', CityPage],
+  ['pt/cidades/:country', CountryCitiesPage],
+  ['pt/cidades/:country/:slug', CityPage],
   ['de/staedte', CitiesPage],
-  ['de/staedte/:slug', CityPage],
+  ['de/staedte/:country', CountryCitiesPage],
+  ['de/staedte/:country/:slug', CityPage],
   ['fr/villes', CitiesPage],
-  ['fr/villes/:slug', CityPage],
+  ['fr/villes/:country', CountryCitiesPage],
+  ['fr/villes/:country/:slug', CityPage],
   ['es/constelaciones', ConstellationsPage],
   ['es/constelaciones/:slug', ConstellationPage],
   ['pt/constelacoes', ConstellationsPage],
@@ -494,7 +499,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['uv-index', UvIndexPage],
   ['weather', WeatherPage],
   ['cities', CitiesPage],
-  ['cities/:slug', CityPage],
+  ['cities/:country', CountryCitiesPage],
+  ['cities/:country/:slug', CityPage],
   ['constellations/:slug', ConstellationPage],
   ['alerts', AlertsPage],
   ['ring-of-fire', RingOfFirePage],

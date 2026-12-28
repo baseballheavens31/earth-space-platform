@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import App, { preloadRoute } from './App';
 
 import { STATIC_ROUTES as BASE_ROUTES } from './lib/routeMeta';
-import { cityListRoute, cityRoutes } from './lib/cityRoutes';
+import { cityListRoute, cityRoutes, countryRoutes } from './lib/cityRoutes';
 import { legalRoutes } from './lib/legalRoutes';
 import { simpleRoutes } from './lib/simpleRoutes';
 import { eclipseRoutes } from './lib/eclipseRoutes';
@@ -26,8 +26,9 @@ export const STATIC_ROUTES = [
   ...monthRoutes(undefined, 'de'),
   ...monthRoutes(undefined, 'fr'),
   ...cityRoutes(),
+  ...countryRoutes(),
   ...simpleRoutes(),
-  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l), ...legalRoutes(l)]),
+  ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l), ...countryRoutes(l), ...legalRoutes(l)]),
   ...constellationRoutes(),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [constellationListRoute(l), ...constellationRoutes(l)]),
 ];
