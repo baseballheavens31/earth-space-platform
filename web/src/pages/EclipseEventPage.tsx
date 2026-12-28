@@ -28,6 +28,7 @@ import { useI18n } from '../i18n/useLocale';
 import { eclipseBase } from '../i18n/twins';
 import NotFound from './NotFound';
 
+import { EclipseLocalExtras } from '../components/EclipseLocalExtras';
 const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
 
 type Ctx = { m: EclipseMessages; f: Formats; locale: Locale };
@@ -272,18 +273,28 @@ export default function EclipseEventPage() {
           <p className="mt-2 text-muted">{m.calculating}</p>
         ) : found.body === 'solar' ? (
           local ? (
-            <div className="mt-4 border-l-4 border-trace bg-surface px-5 py-4">
-              <p className="font-display text-2xl">{solarSummary(ctx, local)}</p>
-              <p className="mt-2">
-                {m.localTimes(
-                  f.time(local.start.time, place.tz),
-                  f.time(local.peak.time, place.tz),
-                  f.time(local.end.time, place.tz),
-                  f.day(local.peak.time, place.tz),
-                )}
-                {local.visibility === 'part' ? m.sunDownPart : ''}
-              </p>
-            </div>
+            <>
+              <div className="mt-4 border-l-4 border-trace bg-surface px-5 py-4">
+                <p className="font-display text-2xl">{solarSummary(ctx, local)}</p>
+                <p className="mt-2">
+                  {m.localTimes(
+                    f.time(local.start.time, place.tz),
+                    f.time(local.peak.time, place.tz),
+                    f.time(local.end.time, place.tz),
+                    f.day(local.peak.time, place.tz),
+                  )}
+                  {local.visibility === 'part' ? m.sunDownPart : ''}
+                </p>
+              </div>
+              <EclipseLocalExtras
+                peak={local.peak.time}
+                lat={place.lat}
+                lon={place.lon}
+                tz={place.tz}
+                obscuration={local.obscuration}
+                now={now}
+              />
+            </>
           ) : (
             <p className="mt-4">{m.notVisible(placeName)}</p>
           )

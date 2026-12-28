@@ -1324,6 +1324,23 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   expect(await page.$('main a[href="/es/eclipses/2027-02-06"]'), 'Spanish list links to the Spanish eclipse page');
 });
 
+await step('solar eclipse page: countdown, Sun drawn to scale and clear-sky odds for your place', async () => {
+  await go('/eclipses/2027-08-02?place=cairo');
+  await waitMain(/In \d+ days\./);
+  await waitMain(/the Sun is \d+° above the horizon, in the (south|southeast|east|southwest)/);
+  expect(await page.$('#eclipse-local-extras svg[role="img"]'), 'sky drawing is there');
+  await waitMain(/mostly clear 43% of the time over the last 10 years/);
+  await waitMain(/Mostly cloudy\s*43%/);
+  expect(await page.$('#eclipse-clouds a[href="/world-weather"]'), 'links to the world forecast');
+  await go('/de/finsternisse/2027-08-02?place=berlin');
+  await waitMain(/In \d+ Tagen\./);
+  await waitMain(/zu 43\s?% überwiegend klar/);
+  await go('/es/eclipses/2027-08-02?place=madrid');
+  await waitMain(/mayormente despejado el 43\s?% de las veces/);
+  await go('/eclipses/2026-08-12?place=madrid');
+  await waitMain(/(Tomorrow|Today|In \d+ days)|has happened/);
+});
+
 await step('German and French eclipse pages: own addresses, text, cities and switch', async () => {
   await go('/de/finsternisse/2027-08-02?place=berlin');
   expect((await page.evaluate(() => document.documentElement.lang)) === 'de', 'html lang de');
