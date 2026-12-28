@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 150 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 151 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 89 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 61), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 29, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 30, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,27 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('worldwide tide estimate, in five languages', async () => {
+  await go('/world-tides?place=lisbon');
+  await waitMain(/Not for navigation/);
+  await page.waitForFunction(() => /The water is (rising|falling) now\. Next (high|low) tide: .*1\.8 m \(-?5\.9 ft\)/.test(document.querySelector('#tide-now')?.textContent ?? ''));
+  const rows = await page.$$eval('#tide-turns tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length >= 10 && rows.some((r) => /High/.test(r)) && rows.some((r) => /Low/.test(r)), 'highs and lows: ' + rows.length);
+  expect(await page.$('main svg[role="img"] path'), 'tide curve drawn');
+  await go('/world-tides?place=madrid');
+  await waitMain(/no sea at this spot/);
+  await go('/world-tides?place=new-york');
+  await waitMain(/NOAA tide predictions/);
+  await go('/es/mareas?place=lisbon');
+  await waitMain(/No apto para la navegación/);
+  await go('/de/gezeiten?place=lisbon');
+  await waitMain(/Hochwasser/);
+  await go('/fr/horaires-des-marees?place=lisbon');
+  await waitMain(/Pleine mer/);
+  await go('/pt/tabua-de-mares?place=lisbon');
+  await waitMain(/Maré|Alta/);
 });
 
 await step('worldwide air quality, in five languages', async () => {

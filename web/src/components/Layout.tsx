@@ -109,7 +109,7 @@ export function Layout() {
                   <summary className="nav-link cursor-pointer list-none whitespace-nowrap px-2.5 py-2 text-[0.95rem] text-muted hover:text-text">
                     {common.chrome.more} <span aria-hidden="true">▾</span>
                   </summary>
-                  <ul className="absolute left-0 top-full z-30 mt-1 min-w-[14rem] rounded-lg border border-border bg-surface p-1 shadow-lg">
+                  <ul className="absolute left-0 top-full z-30 mt-1 max-h-[70vh] min-w-[14rem] overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-lg">
                     {localNav.slice(5).map((n) => (
                       <li key={n.to}>
                         <NavLink

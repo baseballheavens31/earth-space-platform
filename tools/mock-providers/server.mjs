@@ -829,6 +829,15 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
   if (url.pathname === '/openmeteo-marine/v1/marine') {
+    if ((url.searchParams.get('hourly') ?? '').includes('sea_level_height_msl')) {
+      // Tides: 1.8 m semidiurnal tide from today 00:00 UTC (offset 0), nothing inland (Madrid).
+      const lat = Number(url.searchParams.get('latitude')), lon = Number(url.searchParams.get('longitude'));
+      const inland = Math.abs(lat - 40.42) < 0.2 && Math.abs(lon + 3.7) < 0.2;
+      const d0 = new Date(); d0.setUTCHours(0, 0, 0, 0);
+      const time = Array.from({ length: 96 }, (_, i) => new Date(d0.getTime() + i * 3600000).toISOString().slice(0, 16));
+      const lv = time.map((_, i) => (inland ? null : Math.round(1.8 * Math.cos((2 * Math.PI * (i - 3)) / 12.42) * 1000) / 1000));
+      return send(res, 200, JSON.stringify({ latitude: lat - 0.04, longitude: lon - 0.04, utc_offset_seconds: 0, hourly: { time, sea_level_height_msl: lv } }));
+    }
     // Sea near coastal points (longitude east of -10 and lat under 45, or the US coasts); null inland (Madrid).
     const lat = Number(url.searchParams.get('latitude')), lon = Number(url.searchParams.get('longitude'));
     const inland = Math.abs(lat - 40.42) < 0.2 && Math.abs(lon + 3.7) < 0.2;

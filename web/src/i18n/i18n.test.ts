@@ -21,6 +21,7 @@ import { ECLIPSE_2027_MESSAGES } from './messages/eclipse2027';
 import { FROST_MESSAGES } from './messages/frost';
 import { DST_MESSAGES } from './messages/dst';
 import { POLLEN_MESSAGES } from './messages/pollen';
+import { WORLD_TIDES_MESSAGES } from './messages/worldTides';
 import { WORLD_AIR_MESSAGES } from './messages/worldAir';
 import { WORLD_WEATHER_MESSAGES } from './messages/worldWeather';
 import { BEST_MONTH_MESSAGES } from './messages/bestMonth';
@@ -114,6 +115,7 @@ describe('translated pages', () => {
       walk(FROST_MESSAGES.en, FROST_MESSAGES[loc], 'frost', loc);
       walk(DST_MESSAGES.en, DST_MESSAGES[loc], 'dst', loc);
       walk(POLLEN_MESSAGES.en, POLLEN_MESSAGES[loc], 'pollen', loc);
+      walk(WORLD_TIDES_MESSAGES.en, WORLD_TIDES_MESSAGES[loc], 'worldTides', loc);
       walk(WORLD_AIR_MESSAGES.en, WORLD_AIR_MESSAGES[loc], 'worldAir', loc);
       walk(WORLD_WEATHER_MESSAGES.en, WORLD_WEATHER_MESSAGES[loc], 'worldWeather', loc);
       walk(BEST_MONTH_MESSAGES.en, BEST_MONTH_MESSAGES[loc], 'bestMonth', loc);

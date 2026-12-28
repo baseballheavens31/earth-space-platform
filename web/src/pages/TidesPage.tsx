@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchTideCurve, fetchTidePredictions, parseTideStations, tideNow, type TideExtreme, type TidePoint, type TideStation } from '@esi/core';
+import {
+  fetchTideCurve,
+  fetchTidePredictions,
+  parseTideStations,
+  tideNow,
+  type TideExtreme,
+  type TidePoint,
+  type TideStation,
+} from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
@@ -33,18 +41,34 @@ function TideChart({ curve, extremes, nowMs, tz }: { curve: TidePoint[]; extreme
   // Midnights in the place's time zone, for day labels.
   const days: { ms: number; label: string }[] = [];
   for (let ms = t0; ms <= t1; ms += 3_600_000) {
-    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz ?? undefined, hour: '2-digit', hourCycle: 'h23' }).format(new Date(ms)));
-    if (h === 0) days.push({ ms, label: new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short' }).format(new Date(ms)) });
+    const h = Number(
+      new Intl.DateTimeFormat('en-GB', { timeZone: tz ?? undefined, hour: '2-digit', hourCycle: 'h23' }).format(new Date(ms)),
+    );
+    if (h === 0)
+      days.push({ ms, label: new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short' }).format(new Date(ms)) });
   }
   const shown = extremes.filter((e) => Date.parse(e.time) >= t0 && Date.parse(e.time) <= t1);
   return (
     <figure className="m-0">
-      <div className="paper relative h-64 overflow-hidden" role="img" aria-label="Chart of predicted water level for three days; the table below lists every high and low tide.">
+      <div
+        className="paper relative h-64 overflow-hidden"
+        role="img"
+        aria-label="Chart of predicted water level for three days; the table below lists every high and low tide."
+      >
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <path d={area} fill="#3b82c4" opacity="0.25" />
           <path d={line} fill="none" stroke="#1d5fa0" strokeWidth="2" vectorEffect="non-scaling-stroke" />
           {days.map((d) => (
-            <line key={d.ms} x1={x(d.ms)} x2={x(d.ms)} y1="0" y2={H} stroke="#0a1020" strokeOpacity="0.15" vectorEffect="non-scaling-stroke" />
+            <line
+              key={d.ms}
+              x1={x(d.ms)}
+              x2={x(d.ms)}
+              y1="0"
+              y2={H}
+              stroke="#0a1020"
+              strokeOpacity="0.15"
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
           <line x1={x(nowMs)} x2={x(nowMs)} y1="0" y2={H} stroke="var(--color-trace)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
@@ -52,13 +76,21 @@ function TideChart({ curve, extremes, nowMs, tz }: { curve: TidePoint[]; extreme
           <span
             key={e.time}
             className="absolute -translate-x-1/2 whitespace-nowrap text-[0.65rem] font-medium text-[#0a1020]"
-            style={{ left: `${(x(Date.parse(e.time)) / W) * 100}%`, top: `${(y(e.heightM) / H) * 100}%`, transform: `translate(-50%, ${e.type === 'high' ? '-130%' : '30%'})` }}
+            style={{
+              left: `${(x(Date.parse(e.time)) / W) * 100}%`,
+              top: `${(y(e.heightM) / H) * 100}%`,
+              transform: `translate(-50%, ${e.type === 'high' ? '-130%' : '30%'})`,
+            }}
             aria-hidden="true"
           >
             {e.type === 'high' ? 'H' : 'L'} {fmtTime(e.time, tz)}
           </span>
         ))}
-        <span className="absolute top-1 -translate-x-1/2 rounded bg-trace px-1 text-[0.65rem] font-semibold text-white" style={{ left: `${(x(nowMs) / W) * 100}%` }} aria-hidden="true">
+        <span
+          className="absolute top-1 -translate-x-1/2 rounded bg-trace px-1 text-[0.65rem] font-semibold text-white"
+          style={{ left: `${(x(nowMs) / W) * 100}%` }}
+          aria-hidden="true"
+        >
           now
         </span>
       </div>
@@ -141,7 +173,13 @@ export default function TidesPage() {
       ) : !station ? (
         <p className="mt-8 max-w-3xl font-display text-2xl leading-snug">
           No NOAA tide station within 150 km of {place.name}. NOAA predicts tides for US coasts, Hawaii, Alaska, Puerto Rico and US
-          territories; choose a coastal place there.
+          territories; choose a coastal place there. For other coasts, see the{' '}
+          <Link
+            to={`/world-tides${place.id === 'custom' ? `?lat=${place.lat}&lon=${place.lon}&name=${encodeURIComponent(place.name)}` : `?place=${encodeURIComponent(place.id)}`}`}
+          >
+            worldwide tide estimate
+          </Link>
+          .
         </p>
       ) : (
         <>
@@ -185,7 +223,8 @@ export default function TidesPage() {
                   {state.nextLow && `next low ${fmtTime(state.nextLow.time, place.tz)} (${both(state.nextLow.heightM)})`}.
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {Math.round(station.distanceKm)} km from {place.name}. Times in {place.tz ? `${place.name}’s time zone` : 'your time zone'}.
+                  {Math.round(station.distanceKm)} km from {place.name}. Times in{' '}
+                  {place.tz ? `${place.name}’s time zone` : 'your time zone'}.
                 </p>
               </section>
 
@@ -243,9 +282,9 @@ export default function TidesPage() {
         </p>
         <h3 className="mt-8 font-display text-2xl">Spring and neap tides</h3>
         <p className="mt-3">
-          Near full and new Moon, the Sun and Moon pull in line and tides are biggest (spring tides, nothing to do with the season). Near the
-          quarter Moons they pull at right angles and tides are smallest (neap tides). The biggest of all come when a full or new Moon is
-          also close to Earth. See <Link to="/sky">tonight’s Moon phase</Link> and <Link to="/full-moons">the full moon calendar</Link>.
+          Near full and new Moon, the Sun and Moon pull in line and tides are biggest (spring tides, nothing to do with the season). Near
+          the quarter Moons they pull at right angles and tides are smallest (neap tides). The biggest of all come when a full or new Moon
+          is also close to Earth. See <Link to="/sky">tonight’s Moon phase</Link> and <Link to="/full-moons">the full moon calendar</Link>.
         </p>
       </section>
 
