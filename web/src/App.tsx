@@ -40,6 +40,7 @@ const FrostDatesGlobalPage = lazyPage(() => import('./pages/FrostDatesGlobalPage
 const SupportPage = lazyPage(() => import('./pages/SupportPage'));
 const DstPage = lazyPage(() => import('./pages/DstPage'));
 const PollenPage = lazyPage(() => import('./pages/PollenPage'));
+const MoonTodayPage = lazyPage(() => import('./pages/MoonTodayPage'));
 const WorldTidesPage = lazyPage(() => import('./pages/WorldTidesPage'));
 const WorldAirQualityPage = lazyPage(() => import('./pages/WorldAirQualityPage'));
 const WorldWeatherPage = lazyPage(() => import('./pages/WorldWeatherPage'));
@@ -365,6 +366,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/polen', PollenPage],
   ['de/pollenflug', PollenPage],
   ['fr/pollens', PollenPage],
+  ['moon-phase-today', MoonTodayPage],
+  ['es/fase-lunar-hoy', MoonTodayPage],
+  ['pt/fase-da-lua-hoje', MoonTodayPage],
+  ['de/mondphase-heute', MoonTodayPage],
+  ['fr/phase-de-la-lune-aujourdhui', MoonTodayPage],
   ['world-tides', WorldTidesPage],
   ['es/mareas', WorldTidesPage],
   ['pt/tabua-de-mares', WorldTidesPage],

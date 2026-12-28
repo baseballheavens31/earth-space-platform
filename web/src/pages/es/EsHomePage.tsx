@@ -17,6 +17,11 @@ const PAGES = [
     text: 'Cómo está la Luna hoy y las fechas de las próximas lunas llenas, con las superlunas.',
   },
   {
+    to: '/es/fase-lunar-hoy',
+    title: 'Fase lunar hoy',
+    text: 'Cómo se ve la Luna esta noche, cuándo sale y se pone y cuándo es la próxima luna llena.',
+  },
+  {
     to: '/es/mareas',
     title: 'Mareas',
     text: 'Pleamares y bajamares estimadas para tres días en cualquier costa del mundo.',

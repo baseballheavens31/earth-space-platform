@@ -109,6 +109,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/sky', label: 'Sun, Moon and planets', hint: 'Moon phase, sunrise, planets tonight' },
   { group: 'Tonight’s sky', to: '/sky-chart', label: "Star chart", hint: "The whole sky above you, any time" },
   { group: 'Tonight’s sky', to: '/stargazing', label: "Stargazing forecast", hint: "Best night this week to see stars" },
+  { group: 'Tonight’s sky', to: '/moon-phase-today', label: 'Moon phase today', hint: 'How full the Moon is tonight' },
   { group: 'Tonight’s sky', to: '/whats-that-light', label: 'What’s that light?', hint: 'Planet, star or satellite' },
   { group: 'Tonight’s sky', to: '/moonrise-moonset', label: 'Moonrise and moonset', hint: 'Times and direction, every day' },
   { group: 'Tonight’s sky', to: '/moon-calendar', label: "Moon calendar", hint: "Phase for every day" },

@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 151 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 152 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -485,7 +485,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 61), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 62), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -628,7 +628,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 30, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 31, 'Spanish hub links');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1541,6 +1541,25 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Stark/);
   await go('/fr/pollens?place=paris');
   await waitMain(/Bouleau/);
+});
+
+await step('moon phase today, in five languages', async () => {
+  await go('/moon-phase-today?place=london');
+  await page.waitForFunction(() => /\d+% lit/.test(document.querySelector('#moon-today')?.textContent ?? ''));
+  await waitMain(/Next full Moon: .* \(in \d+ days?\)/);
+  await waitMain(/(Rises \d+:\d\d [AP]M in the |Does not rise)/);
+  await waitMain(/km \([\d,]+ miles\) away, \d+% (closer|farther) than average/);
+  expect((await page.$$('#next-phases li')).length === 4, 'four phases');
+  await go('/moon-phase-today?place=sydney');
+  await waitMain(/as it looks from the Southern Hemisphere/);
+  await go('/es/fase-lunar-hoy?place=madrid');
+  await waitMain(/Próxima luna llena/);
+  await go('/de/mondphase-heute?place=berlin');
+  await waitMain(/Nächster Vollmond/);
+  await go('/fr/phase-de-la-lune-aujourdhui?place=paris');
+  await waitMain(/Prochaine pleine lune/);
+  await go('/pt/fase-da-lua-hoje?place=sao-paulo');
+  await waitMain(/Próxima lua cheia/);
 });
 
 await step('sunrise page: today with directions, all twilights, the year curve', async () => {
