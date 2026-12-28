@@ -75,7 +75,7 @@ export const MONTHS: Twin = { en: '/month', es: '/es/mes', pt: '/pt/mes', de: '/
 export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
   { base: ECLIPSES, slug: /^\d{4}-\d{2}-\d{2}$/ },
   { base: MONTHS, slug: /^\d{4}-\d{2}$/ },
-  { base: CITY_PAGES, slug: /^[a-z0-9-]+$/ },
+  { base: CITY_PAGES, slug: /^[a-z0-9-]+(\/[a-z0-9-]+)?$/ },
   { base: CONSTELLATION_PAGES, slug: /^[a-z0-9-]+$/ },
 ];
 

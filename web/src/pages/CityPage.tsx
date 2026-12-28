@@ -7,7 +7,7 @@ import { CityAurora } from '../components/CityAurora';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { CITIES, cityBySlug, cityLabel, cityQuery, cityTitle, nearestCities } from '../lib/cities';
+import { CITIES, cityBySlug, cityLabel, cityQuery, cityTitle, nearestCities, countrySlug } from '../lib/cities';
 import { startOfLocalDay } from '../lib/places';
 import NotFound from './NotFound';
 import { LocaleNote } from '../i18n/LocaleNote';
@@ -22,8 +22,9 @@ import { eclipseBase, twinFor } from '../i18n/twins';
 const local = (path: string, locale: Locale) => (locale === 'en' ? path : (twinFor(path, locale) ?? path));
 
 export default function CityPage() {
-  const { slug = '' } = useParams();
-  const city = cityBySlug(slug);
+  const { slug = '', country = '' } = useParams();
+  const found = cityBySlug(slug);
+  const city = found && countrySlug(found.country) === country ? found : undefined;
   const { locale, f } = useI18n();
   const m = CITY_MESSAGES[locale];
   const w = WIDGET_MESSAGES[locale];

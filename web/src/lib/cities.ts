@@ -31,11 +31,37 @@ const countryNames = (() => {
 })();
 export const countryName = (code: string): string => countryNames?.of(code) ?? code;
 
+/** URL slug of a country, from its English name: "united-states", "south-korea". The same in every language. */
+const SLUG_OVERRIDES: Record<string, string> = {
+  HK: 'hong-kong',
+  MO: 'macao',
+  MM: 'myanmar',
+  CD: 'dr-congo',
+  CG: 'republic-of-the-congo',
+  PS: 'palestine',
+};
+export const countrySlug = (code: string): string =>
+  SLUG_OVERRIDES[code] ??
+  countryName(code)
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+/** Countries that have at least one city page, by ISO code. */
+export const COUNTRY_CODES = [...new Set(CITIES.map((c) => c.country))];
+const byCountrySlug = new Map(COUNTRY_CODES.map((c) => [countrySlug(c), c]));
+export const countryBySlug = (slug: string): string | undefined => byCountrySlug.get(slug);
+export const citiesIn = (code: string): City[] => CITIES.filter((c) => c.country === code);
+
 /** "Portland, Oregon" style label: state code for the US, country elsewhere. */
-export const cityLabel = (c: City): string => (c.country === 'US' && c.region ? `${c.name}, ${c.region}` : `${c.name}, ${countryName(c.country)}`);
+export const cityLabel = (c: City): string =>
+  c.country === 'US' && c.region ? `${c.name}, ${c.region}` : `${c.name}, ${countryName(c.country)}`;
 
 /** URL parameters that open any place-based page on this city. */
-export const cityQuery = (c: City): string => new URLSearchParams({ lat: String(c.lat), lon: String(c.lon), name: c.name, tz: c.tz }).toString();
+export const cityQuery = (c: City): string =>
+  new URLSearchParams({ lat: String(c.lat), lon: String(c.lon), name: c.name, tz: c.tz }).toString();
 
 export function nearestCities(c: City, n: number): City[] {
   const d = (o: City) => {
