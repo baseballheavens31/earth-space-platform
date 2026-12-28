@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/qualidade-do-ar',
+      title: 'Qualidade do ar',
+      text: 'O índice de qualidade do ar agora e nos próximos quatro dias em qualquer lugar do mundo.',
+    },
+    {
       to: '/pt/previsao-do-tempo',
       title: 'Previsão do tempo',
       text: 'O tempo agora, hora a hora e para os próximos 7 dias em qualquer lugar do mundo.',
@@ -176,6 +181,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/luftqualitaet',
+      title: 'Luftqualität',
+      text: 'Der Luftqualitätsindex jetzt und für die nächsten vier Tage an jedem Ort der Welt.',
+    },
+    {
       to: '/de/wetter',
       title: 'Wetter',
       text: 'Das Wetter jetzt, stündlich und für die nächsten 7 Tage an jedem Ort der Welt.',
@@ -327,6 +337,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/qualite-de-l-air',
+      title: 'Qualité de l’air',
+      text: 'L’indice de qualité de l’air maintenant et sur quatre jours, partout dans le monde.',
     },
     {
       to: '/fr/meteo',
