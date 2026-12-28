@@ -23,6 +23,11 @@ const pt = {
       text: 'Como está a Lua hoje e as datas das próximas luas cheias, com superluas e eclipses.',
     },
     {
+      to: '/pt/fase-da-lua-hoje',
+      title: 'Fase da lua hoje',
+      text: 'Como a Lua aparece esta noite, quando nasce e se põe e quando é a próxima lua cheia.',
+    },
+    {
       to: '/pt/tabua-de-mares',
       title: 'Tábua de marés',
       text: 'Marés altas e baixas estimadas para três dias em qualquer litoral do mundo.',
@@ -186,6 +191,11 @@ const de: HubMessages = {
       text: 'Wie der Mond heute aussieht und wann die nächsten Vollmonde sind, mit Supermonden und Finsternissen.',
     },
     {
+      to: '/de/mondphase-heute',
+      title: 'Mondphase heute',
+      text: 'Wie der Mond heute Nacht aussieht, wann er auf- und untergeht und wann der nächste Vollmond ist.',
+    },
+    {
       to: '/de/gezeiten',
       title: 'Gezeiten',
       text: 'Geschätztes Hoch- und Niedrigwasser für drei Tage an jeder Küste der Welt.',
@@ -347,6 +357,11 @@ const fr: HubMessages = {
       to: '/fr/phases-de-la-lune',
       title: 'Phase de la Lune et pleines lunes',
       text: 'L’aspect de la Lune aujourd’hui et les dates des prochaines pleines lunes, avec super-lunes et éclipses.',
+    },
+    {
+      to: '/fr/phase-de-la-lune-aujourdhui',
+      title: 'Phase de la lune aujourd’hui',
+      text: 'La Lune ce soir, son lever et son coucher, et la date de la prochaine pleine lune.',
     },
     {
       to: '/fr/horaires-des-marees',

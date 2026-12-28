@@ -14,6 +14,14 @@ Added in round 101: a "Today" box (sunrise and sunset with direction and degrees
 
 Where we are now ahead: full pages in Spanish, Portuguese, German and French (most rivals are English only or partly translated), printable month, no ads, faster page. Still missing compared with timeanddate: the Sun's distance from Earth (low value) and a live sun-position dial. Golden and blue hour are on /light, linked from the page.
 
+## Moon phase today (/moon-phase-today and four translations) — new page, best
+
+Queries checked: "moon phase today" and "moon phase calendar" (top results: space.com's daily article with an embedded widget, moongiant.com, theskylive.com, timeanddate, Farmers' Almanac, Star Walk, NASA's Dial-A-Moon). The site had no page for "moon phase today" at all; the question was only answered inside /sky and the moon calendar.
+
+What the top results give: today's phase name, share lit and age, the next full and new Moon, moonrise and moonset, a picture of tonight's Moon, the upcoming phases, sometimes distance and lunar features to see.
+
+Built in round 102: tonight's Moon drawn for the visitor's hemisphere (mirrored south of the equator, with a note), phase, share lit, age, waxing or waning, next full and new Moon with date, time and days to go in the visitor's time zone, moonrise and moonset today and tomorrow with direction, distance in km and miles and how it compares with average, the next four phases, why the Moon has phases, and links to the calendar, moonrise times, full Moons and the Moon map. Ahead of the leaders: full pages in five languages, hemisphere-correct drawing, no ads. The monthly calendar (/moon-calendar) already covers "moon phase calendar" and now links here.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.
