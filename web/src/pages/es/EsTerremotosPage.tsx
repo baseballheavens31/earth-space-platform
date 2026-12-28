@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { QuakeContext } from '../../components/QuakeContext';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../../components/States';
@@ -19,7 +20,10 @@ export default function EsTerremotosPage() {
     () => [...(feed.data?.events ?? [])].sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt)),
     [feed.data],
   );
-  const strongest = events.reduce<(typeof events)[number] | null>((a, b) => ((b.ext.magnitude ?? 0) > (a?.ext.magnitude ?? -1) ? b : a), null);
+  const strongest = events.reduce<(typeof events)[number] | null>(
+    (a, b) => ((b.ext.magnitude ?? 0) > (a?.ext.magnitude ?? -1) ? b : a),
+    null,
+  );
   const fmt = (iso: string) => dateEs(new Date(iso), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }, tz);
   const mag = (m: number | null) => (m == null ? '—' : m.toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 
@@ -45,7 +49,13 @@ export default function EsTerremotosPage() {
       </div>
 
       {feed.loading && <LoadingBlock label="Cargando terremotos…" />}
-      {feed.error && !feed.data && <ErrorState title="Los datos de terremotos no están disponibles" message="No pudimos conectar con el USGS. Inténtalo de nuevo en un momento." onRetry={feed.refresh} />}
+      {feed.error && !feed.data && (
+        <ErrorState
+          title="Los datos de terremotos no están disponibles"
+          message="No pudimos conectar con el USGS. Inténtalo de nuevo en un momento."
+          onRetry={feed.refresh}
+        />
+      )}
 
       {feed.data && (
         <>
@@ -64,7 +74,10 @@ export default function EsTerremotosPage() {
           <ul className="mt-4 list-none divide-y divide-border p-0">
             {events.map((e) => (
               <li key={e.id} className="flex items-center gap-4 py-3">
-                <span className="w-14 shrink-0 rounded-md py-1 text-center font-display text-lg text-black" style={{ background: magColor(e.ext.magnitude ?? 0) }}>
+                <span
+                  className="w-14 shrink-0 rounded-md py-1 text-center font-display text-lg text-black"
+                  style={{ background: magColor(e.ext.magnitude ?? 0) }}
+                >
                   {mag(e.ext.magnitude)}
                 </span>
                 <span className="min-w-0">
@@ -81,21 +94,26 @@ export default function EsTerremotosPage() {
         </>
       )}
 
+      <QuakeContext locale="es" nowMs={Date.now()} detailHref={(id) => `/earthquakes/${id}`} />
+
       <section className="mt-12 max-w-prose">
         <h2 className="font-display text-2xl">Cómo leer la magnitud</h2>
         <p className="mt-3">
-          La magnitud mide la energía liberada. Cada punto más es unas 32 veces más energía: un terremoto de magnitud 7 libera unas 1.000 veces más que uno de
-          magnitud 5. Lo que se siente en un lugar depende también de la distancia y la profundidad: un sismo poco profundo y cercano sacude mucho más.
+          La magnitud mide la energía liberada. Cada punto más es unas 32 veces más energía: un terremoto de magnitud 7 libera unas 1.000
+          veces más que uno de magnitud 5. Lo que se siente en un lugar depende también de la distancia y la profundidad: un sismo poco
+          profundo y cercano sacude mucho más.
         </p>
         <p className="mt-3">
-          En el mundo hay de media unos 15 terremotos de magnitud 7 o más al año. Nadie puede predecir el día y el lugar de uno concreto. Si notas un temblor fuerte,
-          sigue las indicaciones de protección civil de tu país. También puedes ver{' '}
+          En el mundo hay de media unos 15 terremotos de magnitud 7 o más al año. Nadie puede predecir el día y el lugar de uno concreto. Si
+          notas un temblor fuerte, sigue las indicaciones de protección civil de tu país. También puedes ver{' '}
           <Link to="/earthquakes" hrefLang="en" className="underline underline-offset-4">
             el mapa en inglés
           </Link>
           .
         </p>
-        <p className="mt-3 text-sm text-muted">Fuente: Servicio Geológico de EE. UU. (USGS). Los nombres de lugares aparecen como los da el USGS.</p>
+        <p className="mt-3 text-sm text-muted">
+          Fuente: Servicio Geológico de EE. UU. (USGS). Los nombres de lugares aparecen como los da el USGS.
+        </p>
       </section>
       <EsNote path="/es/terremotos" />
     </div>

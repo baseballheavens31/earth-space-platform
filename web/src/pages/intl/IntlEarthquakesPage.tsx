@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { QuakeContext } from '../../components/QuakeContext';
 import { PageHeader } from '../../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../../components/States';
 import { useEarthquakeFeed } from '../../hooks/useEarthquakeFeed';
@@ -100,6 +101,8 @@ export default function IntlEarthquakesPage() {
           </ul>
         </>
       )}
+
+      <QuakeContext locale={locale} nowMs={Date.now()} detailHref={(id) => `/earthquakes/${id}`} />
 
       <section className="mt-12 max-w-prose">
         <h2 className="font-display text-2xl">{m.readHeading}</h2>

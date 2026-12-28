@@ -28,6 +28,12 @@ Query checked: "aurora forecast tonight" (top results: space.com's live blog, NO
 
 Added in round 103 to all five: "Tonight's viewing conditions" with when it is fully dark (or that it never gets dark, at high latitudes in summer), the cloud cover in those dark hours and the clearest hour, the Moon's brightness and whether it will wash out faint aurora, and a one-line verdict (worth a look, clouds are the problem, not dark enough, or aurora too far away). Ahead of the leaders: a verdict for the visitor's own place in five languages. Still behind NOAA on the experimental viewline map for North America; the OVATION map covers the same ground.
 
+## Earthquakes (/earthquakes, /es/terremotos, /pt/terremotos, /de/erdbeben, /fr/seismes) — best after round 106
+
+Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com, earthquakelist.org, earthquaketracker.org, earthquaketoday.org, news sites). What they give: today's count and the strongest, counts for the week and month, a map, a breakdown by country or region, and "is this normal?". We had the live USGS list, filters, map, a seismogram view, the magnitude chart and how to read magnitude, but no "is this normal", no region breakdown and nothing near the visitor; the translated pages were simpler.
+
+Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

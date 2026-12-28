@@ -1543,6 +1543,18 @@ await step('pollen forecast for Europe in five languages', async () => {
   await waitMain(/Bouleau/);
 });
 
+await step('earthquake pages: is today normal, where, and near you, in two languages', async () => {
+  await go('/earthquakes?place=tokyo');
+  await page.waitForFunction(() => /Is today normal\?/.test(document.querySelector('#quake-context')?.textContent ?? ''), { timeout: 20000 });
+  await page.waitForFunction(() => /against an average of \d+ a day over the past 30 days/.test(document.querySelector('#quake-context')?.textContent ?? ''));
+  await waitMain(/Where the shaking was this month/);
+  await waitMain(/Near Tokyo/);
+  await go('/es/terremotos?place=madrid');
+  await page.waitForFunction(() => /¿Es un día normal\?/.test(document.querySelector('#quake-context')?.textContent ?? ''), { timeout: 20000 });
+  await go('/de/erdbeben?place=berlin');
+  await page.waitForFunction(() => /Ist heute ein normaler Tag\?/.test(document.querySelector('#quake-context')?.textContent ?? ''), { timeout: 20000 });
+});
+
 await step('country pages list each country’s cities with today’s Sun', async () => {
   await go('/cities/united-states');
   await waitMain(/United States: sunrise, sunset and Moon in 62 cities/);
