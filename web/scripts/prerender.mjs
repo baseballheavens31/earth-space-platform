@@ -6,7 +6,7 @@
  * Writes dist/<route>.html (served at /<route> with clean URLs on Vercel and Netlify), dist/app-shell.html
  * (the SPA fallback for all other routes),
  * dist/robots.txt, and dist/sitemap.xml when a site URL is known
- * (SITE_URL, or Vercel's VERCEL_PROJECT_PRODUCTION_URL).
+ * (SITE_URL, otherwise PLANNED_SITE below).
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -17,8 +17,11 @@ const dist = resolve(here, '../dist');
 const ssrDir = resolve(here, '../dist-ssr');
 const { render, STATIC_ROUTES, SITE_NAME, titleForRoute, alternates, LOCALES, localeOfPath } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
-const rawSite =
-  process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+// The address search engines should know the site by (canonical, hreflang, sitemap, structured data, share
+// previews). PLACEHOLDER until the owner confirms the domain: change this one line, or set SITE_URL.
+// Embed codes and alert emails keep using the Vercel address (PUBLIC_SITE_URL) until the domain is owned.
+const PLANNED_SITE = 'https://planetarynow.com';
+const rawSite = process.env.SITE_URL || PLANNED_SITE;
 const site = rawSite.replace(/\/$/, '');
 // Search engine ownership checks (Google Search Console, Bing Webmaster Tools): paste the code each one gives
 // for the "HTML tag" method into GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION. Home page only.
@@ -381,6 +384,6 @@ if (site && indexing) {
   );
   console.log(`sitemap.xml written for ${site}`);
 } else if (!site) {
-  console.log('No SITE_URL or VERCEL_PROJECT_PRODUCTION_URL: skipped sitemap.xml and canonical links.');
+  console.log('No site URL: skipped sitemap.xml and canonical links.');
 }
 rmSync(ssrDir, { recursive: true, force: true });
