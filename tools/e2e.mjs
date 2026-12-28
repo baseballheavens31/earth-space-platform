@@ -1324,6 +1324,29 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   expect(await page.$('main a[href="/es/eclipses/2027-02-06"]'), 'Spanish list links to the Spanish eclipse page');
 });
 
+await step('home pages: today where you are, with links to the full tools for that place', async () => {
+  await go('/?place=london');
+  await waitMain(/Today in London/);
+  await waitMain(/°C \(\d+ °F\)/);
+  await waitMain(/Up \d{1,2}:\d\d\s?[AP]M, down \d{1,2}:\d\d\s?[AP]M/);
+  await waitMain(/\d+ h \d+ min of daylight/);
+  await waitMain(/\d+% lit/);
+  await waitMain(/US AQI/);
+  expect(await page.$('#today-weather a[href="/world-weather?place=london"]'), 'weather tile links to the forecast for London');
+  expect(await page.$('#today-uv a[href="/uv-index?place=london"]'), 'UV tile links to the UV page');
+  await go('/de?place=berlin');
+  await waitMain(/Heute in Berlin/);
+  await waitMain(/Auf \d{1,2}:\d\d, unter \d{1,2}:\d\d/);
+  expect(await page.$('#today-weather a[href="/de/wetter?place=berlin"]'), 'German weather tile');
+  await waitMain(/Alle Seiten/);
+  await go('/es?place=madrid');
+  await waitMain(/Hoy en Madrid/);
+  await waitMain(/Todas las páginas/);
+  await go('/fr?place=paris');
+  await waitMain(/Aujourd’hui à Paris/);
+  await waitMain(/éclairée à \d+\s?%/);
+});
+
 await step('solar eclipse page: countdown, Sun drawn to scale and clear-sky odds for your place', async () => {
   await go('/eclipses/2027-08-02?place=cairo');
   await waitMain(/In \d+ days\./);

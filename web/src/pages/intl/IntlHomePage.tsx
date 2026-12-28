@@ -1,3 +1,4 @@
+import { TodayHereBlock } from '../../components/TodayHere';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
@@ -16,8 +17,14 @@ export default function IntlHomePage() {
   if (!m) return <NotFound />;
   return (
     <div>
-      <PageHeader crumbs={[{ label: ECLIPSE_MESSAGES[locale].crumbs.home, to: LOCALES[locale].prefix }]} title={m.homeTitle} lede={m.homeLede} />
-      <ul className="grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
+      <PageHeader
+        crumbs={[{ label: ECLIPSE_MESSAGES[locale].crumbs.home, to: LOCALES[locale].prefix }]}
+        title={m.homeTitle}
+        lede={m.homeLede}
+      />
+      <TodayHereBlock />
+      <h2 className="mt-14 text-2xl sm:text-3xl">{m.pagesHeading}</h2>
+      <ul className="mt-6 grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
         {m.pages.map((p) => (
           <li key={p.to} className="border-t border-border pt-3">
             <Link to={p.to} className="font-display text-2xl underline-offset-4 hover:underline">

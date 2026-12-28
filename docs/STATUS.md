@@ -910,3 +910,8 @@ New EclipseLocalExtras block (components/EclipseLocalExtras.tsx, lib/eclipseLoca
 
 The owner approved the internal links ("Implant internal links"). The branch was rebased onto main and merged with round 107 (eclipses) so both go out in one build. The automatic check caught the five support pages without links (they are built only when VITE_TIP_URL is set, which the link generator could not see); the generator now always includes them. tools/page-links-csv.py rebuilds docs/internal-links-review.csv from the link data: 3,351 pages.
 Checks: 241 web unit tests, 187 click-through steps, 3,362 pages with no broken links, every listed page has its parent and homepage link, translated pages and structured data pass, accessibility clean.
+
+## Round 109 (2026-12-28): home pages, "Today in <place>", five languages (audit); placeholder domain
+
+components/TodayHere.tsx with i18n/messages/todayHere.ts on all five homes: weather, Sun, Moon, UV and air for the visitor's place, each tile linking to the full tool for that place. The pt/de/fr/es homes now have a "All pages" heading over their link list. Canonical, hreflang, share links and structured data use https://planetarynow.com (PLACEHOLDER, one line in web/scripts/prerender.mjs, or SITE_URL); embeds and alert emails stay on the Vercel address until the domain is owned. That made the build's structured-data check run in full, and it caught one-step breadcrumb trails on the four translated support pages; prerender now starts those trails at the language's home.
+Checks: 241 unit tests, 188 click-through steps, 3,362 pages with no broken links, structured data, translated pages and internal links pass, accessibility clean on desktop and mobile.
