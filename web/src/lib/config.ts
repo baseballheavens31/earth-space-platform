@@ -1,3 +1,4 @@
+import siteConfig from '../../../site.config.json';
 import {
   CO2_URL,
   COOPS_DEFAULT_BASE,
@@ -140,7 +141,10 @@ export const GLOBAL_TEMP_URL: string = import.meta.env?.VITE_GLOBAL_TEMP_URL ?? 
  * The site's public address, used in embed code that other sites paste. Change it in one place (or set
  * VITE_PUBLIC_SITE_URL) when the domain is live.
  */
-export const PUBLIC_SITE_URL: string = (import.meta.env?.VITE_PUBLIC_SITE_URL ?? 'https://earth-space-platform.vercel.app').replace(/\/$/, '');
+// Embed codes, alert emails and share links use the domain once site.config.json says it is live.
+export const PUBLIC_SITE_URL: string = (
+  import.meta.env?.VITE_PUBLIC_SITE_URL ?? (siteConfig.domainLive ? siteConfig.domain : 'https://earth-space-platform.vercel.app')
+).replace(/\/$/, '');
 
 /** Where readers write to the site (privacy requests, corrections). Unset until the domain has a mailbox; the pages then leave the line out. */
 export const CONTACT_EMAIL: string | null = import.meta.env?.VITE_CONTACT_EMAIL || null;

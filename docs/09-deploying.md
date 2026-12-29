@@ -39,7 +39,9 @@ Owner's choices: go public this week; English only in search (`SITE_LANGS=en`; t
 
 Rehearsal on 29 Dec: a local build with `SITE_INDEXING=on SITE_LANGS=en` passes all three build checks, and `node tools/launch-check.mjs http://localhost:4174 --langs en` passes 47 of 53. The six failures were five Vercel-only settings, which the live site already passes (404 status, trailing-slash redirect, HSTS, frame protection, referrer policy), and old flat city addresses (`/cities/london`), which now forward to the country path.
 
-What the owner does on launch day, in Vercel → Project → Settings:
+Update 29 Dec: the launch settings now live in `site.config.json` at the repo root (domain, domainLive, indexing, langs, Google and Bing verification codes); Vercel environment variables of the same meaning still override them. Going public is a commit that sets `indexing: true` (and `domainLive: true` once the domain answers), so no Vercel settings are needed for it. A GitHub Actions workflow (`.github/workflows/daily-rebuild.yml`) makes an empty `[skip ci]` commit every day at 06:17 UTC, which replaces the Deploy Hook. The Vercel connector in Claude can only see the fantasy project, so domains and spend limits stay with the owner unless the connector is given access to earth-space-platform.
+
+The original launch-day list, for reference (steps 3 and 4 are now handled in code):
 1. Raise or remove the Spend Management limit (Settings → Billing): on 28 Dec the project was switched off with DEPLOYMENT_DISABLED, which on Pro is the spend limit.
 2. Domains: add the domain and set it as primary, with earth-space-platform.vercel.app redirecting to it.
 3. Environment Variables (Production): `SITE_URL=https://<domain>`, `VITE_PUBLIC_SITE_URL=https://<domain>`, `SITE_INDEXING=on`, `SITE_LANGS=en`, and later `VITE_CONTACT_EMAIL`. If the domain is not planetarynow.com, `SITE_URL` also replaces the placeholder in `web/scripts/prerender.mjs`.

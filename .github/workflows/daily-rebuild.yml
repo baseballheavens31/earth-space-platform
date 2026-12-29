@@ -1,0 +1,26 @@
+name: Daily rebuild
+
+# Vercel builds main on every push. Dated pages (this month's sky, upcoming eclipses, month roundups) are
+# rendered at build time, so one empty commit a day keeps them current without a Vercel deploy hook.
+# "[skip ci]" stops the CI workflow from running for it; Vercel still deploys.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empty commit to trigger a Vercel build
+        run: |
+          git config user.name "daily-rebuild"
+          git config user.email "daily-rebuild@users.noreply.github.com"
+          git commit --allow-empty -m "Daily rebuild $(date -u +%F) [skip ci]"
+          git push

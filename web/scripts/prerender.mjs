@@ -20,24 +20,27 @@ const { render, STATIC_ROUTES, SITE_NAME, titleForRoute, alternates, LOCALES, lo
 // The address search engines should know the site by (canonical, hreflang, sitemap, structured data, share
 // previews). PLACEHOLDER until the owner confirms the domain: change this one line, or set SITE_URL.
 // Embed codes and alert emails keep using the Vercel address (PUBLIC_SITE_URL) until the domain is owned.
-const PLANNED_SITE = 'https://planetarynow.com';
+const SITE_CONFIG = JSON.parse(readFileSync(new URL('../../site.config.json', import.meta.url), 'utf8'));
+const PLANNED_SITE = SITE_CONFIG.domain;
 const rawSite = process.env.SITE_URL || PLANNED_SITE;
+const GOOGLE_CODE = process.env.GOOGLE_SITE_VERIFICATION || SITE_CONFIG.googleSiteVerification || '';
+const BING_CODE = process.env.BING_SITE_VERIFICATION || SITE_CONFIG.bingSiteVerification || '';
 const site = rawSite.replace(/\/$/, '');
 // Search engine ownership checks (Google Search Console, Bing Webmaster Tools): paste the code each one gives
 // for the "HTML tag" method into GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION. Home page only.
 const verifyTags = [
-  process.env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${process.env.GOOGLE_SITE_VERIFICATION.replace(/[^\w-]/g, '')}" />`,
-  process.env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${process.env.BING_SITE_VERIFICATION.replace(/[^\w-]/g, '')}" />`,
+  GOOGLE_CODE && `<meta name="google-site-verification" content="${GOOGLE_CODE.replace(/[^\w-]/g, '')}" />`,
+  BING_CODE && `<meta name="msvalidate.01" content="${BING_CODE.replace(/[^\w-]/g, '')}" />`,
 ].filter(Boolean);
 // Search engines are kept out until launch: every page says noindex and there is no sitemap, unless the
 // build has SITE_INDEXING=on (set it in Vercel's environment variables and redeploy to go public).
-const indexing = process.env.SITE_INDEXING === 'on';
+const indexing = process.env.SITE_INDEXING ? process.env.SITE_INDEXING === 'on' : SITE_CONFIG.indexing === true;
 const robotsMeta = indexing ? '' : '<meta name="robots" content="noindex, nofollow" />';
 // Languages open to search engines once indexing is on. English alone by default, so that switching the site
 // public never publishes a translation before its native review; add a language when it has been checked,
 // e.g. SITE_LANGS=en,es. Other languages stay online, reachable from the language switch, but noindex, out of
 // the sitemap and out of hreflang.
-const publicLangs = new Set((process.env.SITE_LANGS ?? 'en').split(',').map((x) => x.trim()).filter(Boolean));
+const publicLangs = new Set((process.env.SITE_LANGS ?? SITE_CONFIG.langs.join(',')).split(',').map((x) => x.trim()).filter(Boolean));
 publicLangs.add('en');
 const isPublic = (path) => indexing && publicLangs.has(localeOfPath(path));
 const robotsFor = (path) => (isPublic(path) ? '' : '<meta name="robots" content="noindex, nofollow" />');
