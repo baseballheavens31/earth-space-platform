@@ -1794,10 +1794,14 @@ await step('rainbow forecast: low sun with showers, in five languages', async ()
   expect(spells.length === 2, 'a morning and an evening spell on the showery day: ' + spells.join(' | '));
   expect(/Good chance/.test(spells[0]) && /look (west|south-west|north-west)/.test(spells[0]), 'morning bow is to the west: ' + spells[0]);
   expect(/look (east|south-east|north-east)/.test(spells[1]), 'evening bow is to the east: ' + spells[1]);
+  await waitMain(/The top of the bow stands about \d+° above the horizon, roughly (one fist|\d fists) at arm’s length\./);
+  await waitMain(/fainter second bow/);
+  await waitMain(/All day while the Sun is up|Before \d{1,2}:\d\d\s?[AP]M and after \d{1,2}:\d\d\s?[AP]M/);
   await go('/es/prevision-arcoiris?place=madrid');
   await waitMain(/Buena probabilidad/);
   await go('/de/regenbogen-vorhersage?place=berlin');
   await waitMain(/Gute Chance/);
+  await waitMain(/Wann die Sonne heute tief genug steht/);
   await go('/fr/prevision-arc-en-ciel?place=paris');
   await waitMain(/Bonne chance/);
   await go('/pt/previsao-arco-iris?place=sao-paulo');

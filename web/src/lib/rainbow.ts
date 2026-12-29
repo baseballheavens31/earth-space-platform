@@ -47,3 +47,31 @@ export function rainbowHours(lat: number, lon: number, h: RainbowHourly, utcOffs
 
 /** Where the top of a primary rainbow stands: opposite the sun, 42° minus the sun's height. */
 export const bowAt = (sunAlt: number, sunAz: number) => ({ az: (sunAz + 180) % 360, topAlt: 42 - sunAlt });
+
+/**
+ * When the Sun is low enough for a rainbow (between 2° and 42° up) during the local day starting at `dayStart`:
+ * 'all' when it never climbs past 42° while up, 'none' when it never gets 2° up, otherwise the morning window
+ * ends and the afternoon window starts at the given instants.
+ */
+export type RainbowSun = { kind: 'all' } | { kind: 'none' } | { kind: 'split'; morningEnd: Date; afternoonStart: Date };
+
+export function rainbowSun(lat: number, lon: number, dayStart: Date): RainbowSun {
+  const obs = new A.Observer(lat, lon, 0);
+  const limit = (dir: 1 | -1, alt: number) => {
+    const r = A.SearchAltitude(A.Body.Sun, obs, dir, dayStart, 1, alt);
+    return r && r.date.getTime() - dayStart.getTime() <= 86_400_000 ? r.date : null;
+  };
+  const up = limit(1, 2) ?? limit(-1, 2);
+  if (!up) {
+    // Never crosses 2°: polar night, or polar day with the Sun always above 2°.
+    const noon = sunAt(lat, lon, new Date(dayStart.getTime() + 12 * 3_600_000)).alt;
+    return noon > 2 && noon < 42 ? { kind: 'all' } : { kind: 'none' };
+  }
+  const rise42 = limit(1, 42);
+  const set42 = limit(-1, 42);
+  if (!rise42 || !set42 || set42 < rise42) return { kind: 'all' };
+  return { kind: 'split', morningEnd: rise42, afternoonStart: set42 };
+}
+
+/** Height of the secondary bow's top: 51° from the antisolar point. */
+export const secondTopAlt = (sunAlt: number) => 51 - sunAlt;

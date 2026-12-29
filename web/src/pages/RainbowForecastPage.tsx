@@ -3,9 +3,10 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
+import { localMidnight } from '../lib/localDate';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
-import { bowAt, rainbowHours, type RainbowHour, type RainbowHourly } from '../lib/rainbow';
+import { bowAt, rainbowHours, rainbowSun, type RainbowHour, type RainbowHourly } from '../lib/rainbow';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -18,6 +19,7 @@ interface Spell {
   to: number;
   strong: boolean;
   lookAz: number;
+  topAlt: number;
 }
 
 /** Consecutive hours on the same day become one spell. */
@@ -31,16 +33,17 @@ function spells(hours: RainbowHour[]): Spell[] {
       last.to = hour + 1;
       last.hs.push(h);
       last.strong ||= h.strong;
-    } else out.push({ date, from: hour, to: hour + 1, strong: h.strong, lookAz: 0, hs: [h] });
+    } else out.push({ date, from: hour, to: hour + 1, strong: h.strong, lookAz: 0, topAlt: 0, hs: [h] });
   }
   return out.map(({ hs, ...s }) => {
     const mid = hs[Math.floor(hs.length / 2)]!;
-    return { ...s, lookAz: bowAt(mid.sunAlt, mid.sunAz).az };
+    const bow = bowAt(mid.sunAlt, mid.sunAz);
+    return { ...s, lookAz: bow.az, topAlt: bow.topAlt };
   });
 }
 
 export default function RainbowForecastPage() {
-  const { locale } = useI18n();
+  const { locale, f } = useI18n();
   const m = RAINBOW_MESSAGES[locale];
   usePageTitle(m.metaTitle);
   const now = new Date(useNow(60_000));
@@ -97,6 +100,22 @@ export default function RainbowForecastPage() {
       {!list && !error && <LoadingBlock label={m.loading} />}
       {error && <ErrorState title={m.unavailable} message={m.retry} onRetry={() => setAttempt((a) => a + 1)} />}
       {list && list.length === 0 && <p className="mt-8 max-w-prose font-display text-xl">{m.none}</p>}
+      {list &&
+        (() => {
+          const [y, mo, d] = todayKey.split('-').map(Number) as [number, number, number];
+          const r = rainbowSun(place.lat, place.lon, localMidnight(y, mo, d, place.tz));
+          const t = (x: Date) => f.time(x, place.tz);
+          return (
+            <section aria-labelledby="sun-low" className="mt-8 max-w-prose" id="rainbow-sun">
+              <h2 id="sun-low" className="text-xl">
+                {m.sunHeading}
+              </h2>
+              <p className="mt-2">
+                {r.kind === 'all' ? m.sunAll : r.kind === 'none' ? m.sunNone : m.sunSplit(t(r.morningEnd), t(r.afternoonStart))}
+              </p>
+            </section>
+          );
+        })()}
       {list && list.length > 0 && (
         <section aria-labelledby="when" className="mt-8">
           <h2 id="when" className="text-xl">
@@ -110,10 +129,14 @@ export default function RainbowForecastPage() {
                 <span className={`rounded-md px-2 py-0.5 text-sm ${s.strong ? 'bg-[#1d4f91] text-white' : 'bg-surface-2'}`}>
                   {s.strong ? m.good : m.possible}
                 </span>
-                <span className="w-full text-sm text-muted">{m.look(m.dirs[POINTS[Math.round(s.lookAz / 45) % 8]!])}</span>
+                <span className="w-full text-sm text-muted">
+                  {m.look(m.dirs[POINTS[Math.round(s.lookAz / 45) % 8]!])}{' '}
+                  {m.top(`${Math.round(s.topAlt)}°`, m.fists(Math.max(1, Math.round(s.topAlt / 10))))}
+                </span>
               </li>
             ))}
           </ul>
+          <p className="mt-3 max-w-prose text-sm text-muted">{m.second}</p>
         </section>
       )}
 

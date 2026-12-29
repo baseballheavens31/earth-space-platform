@@ -20,6 +20,13 @@ export interface RainbowMessages {
   good: string;
   hours: (from: string, to: string) => string;
   look: (dir: string) => string;
+  top: (deg: string, fists: string) => string;
+  second: string;
+  fists: (n: number) => string;
+  sunHeading: string;
+  sunAll: string;
+  sunNone: string;
+  sunSplit: (end: string, start: string) => string;
   dirs: Record<Point, string>;
   today: string;
   howHeading: string;
@@ -48,6 +55,13 @@ const en: RainbowMessages = {
   look: (d) => `Stand with the sun behind you and look ${d}.`,
   dirs: { N: 'north', NE: 'north-east', E: 'east', SE: 'south-east', S: 'south', SW: 'south-west', W: 'west', NW: 'north-west' },
   today: 'Today',
+  top: (d, f) => `The top of the bow stands about ${d} above the horizon, roughly ${f} at arm’s length.`,
+  second: 'A fainter second bow, with its colors reversed, may show about 9° outside it.',
+  fists: (n) => (n <= 1 ? 'one fist' : `${n} fists`),
+  sunHeading: 'When the Sun is low enough today',
+  sunAll: 'All day while the Sun is up: it never climbs above 42° today, so a rainbow can show whenever a shower and sunshine meet.',
+  sunNone: 'The Sun does not get high enough above the horizon today for a rainbow.',
+  sunSplit: (a, b) => `Before ${a} and after ${b}. In between, the Sun is above 42° and a rainbow would sit below the horizon.`,
   howHeading: 'What a rainbow needs',
   how: 'A rainbow appears when sunlight shines on falling rain in front of you, with the sun behind you. The bow is a circle 42° around the point directly opposite the sun, so the higher the sun, the lower the bow; once the sun is more than 42° up, the whole bow is below the horizon. That is why rainbows come in the morning and late afternoon. This forecast marks hours when the sun is between 2° and 42° up, is shining where you are, and showers are likely nearby. “Good chance” means showers are both likely and more than light.',
   limits:
@@ -75,6 +89,14 @@ const es: RainbowMessages = {
   look: (d) => `Ponte de espaldas al sol y mira hacia el ${d}.`,
   dirs: { N: 'norte', NE: 'noreste', E: 'este', SE: 'sureste', S: 'sur', SW: 'suroeste', W: 'oeste', NW: 'noroeste' },
   today: 'Hoy',
+  top: (d, f) => `La parte alta del arco queda a unos ${d} sobre el horizonte, más o menos ${f} con el brazo estirado.`,
+  second: 'Puede verse un segundo arco más tenue, con los colores al revés, unos 9° por fuera.',
+  fists: (n) => (n <= 1 ? 'un puño' : `${n} puños`),
+  sunHeading: 'Cuándo está el Sol lo bastante bajo hoy',
+  sunAll: 'Todo el día mientras haya sol: hoy no sube de 42°, así que puede salir un arcoíris siempre que coincidan un chubasco y el sol.',
+  sunNone: 'Hoy el Sol no sube lo bastante sobre el horizonte para un arcoíris.',
+  sunSplit: (a, b) =>
+    `Antes de las ${a} y después de las ${b}. Entre medias el Sol está por encima de 42° y el arcoíris quedaría bajo el horizonte.`,
   howHeading: 'Qué necesita un arcoíris',
   how: 'Un arcoíris aparece cuando la luz del sol ilumina la lluvia que cae delante de ti, con el sol a tu espalda. El arco es un círculo de 42° alrededor del punto justo opuesto al sol, así que cuanto más alto está el sol, más bajo queda el arco; cuando el sol supera los 42°, el arco entero queda bajo el horizonte. Por eso los arcoíris se ven por la mañana y al final de la tarde. Esta previsión marca las horas en que el sol está entre 2° y 42° de altura, brilla donde estás y es probable que haya chubascos cerca. «Buena probabilidad» significa que los chubascos son probables y no solo débiles.',
   limits:
@@ -102,6 +124,14 @@ const pt: RainbowMessages = {
   look: (d) => `Fique de costas para o sol e olhe para o ${d}.`,
   dirs: { N: 'norte', NE: 'nordeste', E: 'leste', SE: 'sudeste', S: 'sul', SW: 'sudoeste', W: 'oeste', NW: 'noroeste' },
   today: 'Hoje',
+  top: (d, f) => `O alto do arco fica a cerca de ${d} acima do horizonte, mais ou menos ${f} com o braço esticado.`,
+  second: 'Um segundo arco mais fraco, com as cores invertidas, pode aparecer cerca de 9° por fora.',
+  fists: (n) => (n <= 1 ? 'um punho' : `${n} punhos`),
+  sunHeading: 'Quando o Sol está baixo o bastante hoje',
+  sunAll:
+    'O dia todo enquanto houver sol: hoje ele não passa de 42°, então pode haver arco-íris sempre que uma pancada de chuva e o sol se encontrarem.',
+  sunNone: 'Hoje o Sol não sobe o bastante acima do horizonte para um arco-íris.',
+  sunSplit: (a, b) => `Antes das ${a} e depois das ${b}. No meio do dia o Sol fica acima de 42° e o arco-íris ficaria abaixo do horizonte.`,
   howHeading: 'Do que um arco-íris precisa',
   how: 'O arco-íris aparece quando a luz do sol ilumina a chuva caindo à sua frente, com o sol nas suas costas. O arco é um círculo de 42° em volta do ponto bem oposto ao sol, então quanto mais alto o sol, mais baixo o arco; quando o sol passa de 42°, o arco inteiro fica abaixo do horizonte. Por isso o arco-íris aparece de manhã e no fim da tarde. Esta previsão marca as horas em que o sol está entre 2° e 42° de altura, brilha onde você está e há chance de pancadas de chuva por perto. “Boa chance” significa que as pancadas são prováveis e não apenas fracas.',
   limits:
@@ -129,6 +159,14 @@ const de: RainbowMessages = {
   look: (d) => `Stellen Sie sich mit der Sonne im Rücken hin und schauen Sie nach ${d}.`,
   dirs: { N: 'Norden', NE: 'Nordosten', E: 'Osten', SE: 'Südosten', S: 'Süden', SW: 'Südwesten', W: 'Westen', NW: 'Nordwesten' },
   today: 'Heute',
+  top: (d, f) => `Der höchste Punkt des Bogens steht etwa ${d} über dem Horizont, ungefähr ${f} bei ausgestrecktem Arm.`,
+  second: 'Ein schwächerer zweiter Bogen mit umgekehrten Farben kann etwa 9° weiter außen erscheinen.',
+  fists: (n) => (n <= 1 ? 'eine Faust' : `${n} Fäuste`),
+  sunHeading: 'Wann die Sonne heute tief genug steht',
+  sunAll:
+    'Den ganzen Tag, solange die Sonne scheint: Sie steigt heute nicht über 42°, ein Regenbogen ist also immer möglich, wenn Schauer und Sonne zusammenkommen.',
+  sunNone: 'Die Sonne steigt heute nicht hoch genug über den Horizont für einen Regenbogen.',
+  sunSplit: (a, b) => `Vor ${a} Uhr und nach ${b} Uhr. Dazwischen steht die Sonne über 42° und der Regenbogen läge unter dem Horizont.`,
   howHeading: 'Was ein Regenbogen braucht',
   how: 'Ein Regenbogen entsteht, wenn Sonnenlicht auf fallenden Regen vor Ihnen trifft und die Sonne hinter Ihnen steht. Der Bogen ist ein Kreis von 42° um den Punkt genau gegenüber der Sonne. Je höher die Sonne, desto tiefer der Bogen; steht die Sonne höher als 42°, liegt der ganze Bogen unter dem Horizont. Deshalb gibt es Regenbögen am Morgen und am späten Nachmittag. Diese Vorhersage markiert Stunden, in denen die Sonne zwischen 2° und 42° hoch steht, bei Ihnen scheint und Schauer in der Nähe wahrscheinlich sind. „Gute Chance“ heißt, dass die Schauer wahrscheinlich und mehr als nur leicht sind.',
   limits:
@@ -165,6 +203,14 @@ const fr: RainbowMessages = {
     NW: 'le nord-ouest',
   },
   today: 'Aujourd’hui',
+  top: (d, f) => `Le sommet de l’arc se trouve à environ ${d} au-dessus de l’horizon, à peu près ${f} à bout de bras.`,
+  second: 'Un second arc plus pâle, aux couleurs inversées, peut apparaître environ 9° plus à l’extérieur.',
+  fists: (n) => (n <= 1 ? 'un poing' : `${n} poings`),
+  sunHeading: 'Quand le Soleil est assez bas aujourd’hui',
+  sunAll:
+    'Toute la journée tant que le Soleil est levé : il ne dépasse pas 42° aujourd’hui, donc un arc-en-ciel peut apparaître dès qu’une averse et le soleil se rencontrent.',
+  sunNone: 'Le Soleil ne monte pas assez au-dessus de l’horizon aujourd’hui pour un arc-en-ciel.',
+  sunSplit: (a, b) => `Avant ${a} et après ${b}. Entre les deux, le Soleil est au-dessus de 42° et l’arc-en-ciel serait sous l’horizon.`,
   howHeading: 'Ce qu’il faut pour un arc-en-ciel',
   how: 'Un arc-en-ciel apparaît quand la lumière du soleil éclaire la pluie qui tombe devant vous, le soleil dans le dos. L’arc est un cercle de 42° autour du point exactement opposé au soleil : plus le soleil est haut, plus l’arc est bas, et au-delà de 42° de hauteur du soleil l’arc entier passe sous l’horizon. C’est pourquoi les arcs-en-ciel se voient le matin et en fin d’après-midi. Cette prévision marque les heures où le soleil est entre 2° et 42° de hauteur, brille chez vous et où des averses sont probables à proximité. « Bonne chance » signifie que les averses sont probables et pas seulement faibles.',
   limits:
