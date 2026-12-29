@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Thunder distance (/thunder-distance and translations) — best after round 118
+
+Queries checked: "how far away is lightning", "lightning distance calculator", "thunder seconds to miles", and the four translations. Leaders: NWS lightning safety pages (30-30 rule, "when thunder roars, go indoors"), Omni and other calculators, and explainer articles with a seconds-to-distance table. We had a tap timer (flash, then thunder), typed seconds, air-temperature correction, risk bands and the 30-30 rule.
+
+Added in round 118 to all five languages: a log of every strike timed with the tap button, saying whether the storm is getting closer, moving away or holding (last four strikes); a live countdown for the second half of the 30-30 rule ("wait until 4:52 PM (28 min) before going back outside"), which restarts with each strike; and a seconds-to-distance table at the temperature entered. Ahead: none of the leaders track a storm from your own timings or count down the 30 minutes. Behind: no live lightning map (no licensed free source).
+
 ## Feels-like temperature (/feels-like-temperature and translations) — best after round 117
 
 Queries checked: "feels like temperature calculator", "heat index calculator", "wind chill calculator", "heat index chart", "wind chill chart", and the four translations. Leaders: the US National Weather Service calculators and charts, Omni Calculator, Calculator.net and weather.gov. They give the calculators, the official charts with risk colours, and units both ways. We had a calculator for both with NWS and Environment Canada warning bands.

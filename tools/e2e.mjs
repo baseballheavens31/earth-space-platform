@@ -1812,6 +1812,15 @@ await step('thunder distance: tap timer and typed seconds, in five languages', a
   await page.click('main section button');
   await page.waitForFunction(() => /The lightning struck about 0\.\d km/.test(document.querySelector('#thunder-result')?.textContent ?? ''));
   expect(/Very close/.test(await page.$eval('#thunder-result', (e) => e.textContent)), 'very close band');
+  await waitMain(/If you hear no more thunder, wait until \d{1,2}:\d\d\s?[AP]M \((30|29) min\)/);
+  for (const ms of [2500, 150]) {
+    await page.click('main section button');
+    await new Promise((r) => setTimeout(r, ms));
+    await page.click('main section button');
+  }
+  await page.waitForFunction(() => document.querySelectorAll('#strike-log li').length === 3);
+  await waitMain(/The storm is getting closer\./);
+  expect((await page.$$('#thunder-table tbody tr')).length === 8, 'seconds table');
   const secs = (await page.$$('main form input'))[0];
   await secs.evaluate((e) => e.select());
   await secs.type('15');
@@ -1821,6 +1830,7 @@ await step('thunder distance: tap timer and typed seconds, in five languages', a
   await waitMain(/¡Relámpago!/);
   await go('/de/gewitter-entfernung');
   await waitMain(/Hören Sie Donner/);
+  await waitMain(/Sekunden in Entfernung/);
   await go('/fr/distance-orage');
   await waitMain(/Quand le tonnerre gronde/);
   await go('/pt/distancia-do-trovao');

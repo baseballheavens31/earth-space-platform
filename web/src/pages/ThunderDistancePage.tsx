@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { strikeKm, thunderRisk } from '../lib/thunder';
+import { ALL_CLEAR_MS, stormTrend, strikeKm, thunderRisk } from '../lib/thunder';
+import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { THUNDER_MESSAGES } from '../i18n/messages/thunder';
@@ -22,6 +23,14 @@ export default function ThunderDistancePage() {
   const [temp, setTemp] = useState(fahrenheit ? '60' : '15');
   const [started, setStarted] = useState<number | null>(null);
   const [tick, setTick] = useState(0);
+  const [strikes, setStrikes] = useState<{ at: number; secs: number; km: number }[]>([]);
+  const [clock, setClock] = useState(() => Date.now());
+  const lastAt = strikes.length ? strikes[strikes.length - 1]!.at : null;
+  useEffect(() => {
+    if (lastAt == null) return;
+    const t = setInterval(() => setClock(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [lastAt]);
 
   useEffect(() => {
     if (started == null) return;
@@ -35,8 +44,15 @@ export default function ThunderDistancePage() {
       setTick(performance.now());
       setSeconds('');
     } else {
-      setSeconds(((performance.now() - started) / 1000).toFixed(1));
+      const secs = (performance.now() - started) / 1000;
+      setSeconds(secs.toFixed(1));
       setStarted(null);
+      if (secs > 0 && secs <= 120) {
+        const tNow = num(temp);
+        const c = tNow == null ? 15 : fahrenheit ? ((tNow - 32) * 5) / 9 : tNow;
+        setStrikes((xs) => [...xs, { at: Date.now(), secs, km: strikeKm(secs, Math.max(-40, Math.min(50, c))) }]);
+        setClock(Date.now());
+      }
     }
   };
 
@@ -45,6 +61,13 @@ export default function ThunderDistancePage() {
   const tC = t == null ? 15 : fahrenheit ? ((t - 32) * 5) / 9 : t;
   const km = s != null && s > 0 && s <= 120 ? strikeKm(s, Math.max(-40, Math.min(50, tC))) : null;
   const risk = s != null && km != null ? thunderRisk(s) : null;
+  const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
+  const hhmm = (ms: number) =>
+    new Intl.DateTimeFormat(intl, { hour: 'numeric', minute: '2-digit', ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }) }).format(
+      new Date(ms),
+    );
+  const trend = stormTrend(strikes.map((x) => x.km));
+  const clearAt = lastAt == null ? null : lastAt + ALL_CLEAR_MS;
   const field = 'mt-1 block w-32 rounded-lg border border-border bg-surface px-3 py-2 text-lg tabular-nums';
 
   return (
@@ -105,6 +128,61 @@ export default function ThunderDistancePage() {
             <p className="mt-2 font-medium">{m.risk[risk]}</p>
           </div>
         )}
+      </section>
+
+      {strikes.length > 0 && clearAt != null && (
+        <section aria-labelledby="log" className="mt-8 max-w-prose" id="strike-log">
+          <h2 id="log" className="text-xl">
+            {m.logHeading}
+          </h2>
+          {trend && <p className="mt-2 font-medium">{m.trend[trend]}</p>}
+          <p className="mt-2" aria-live="polite">
+            {clock < clearAt ? m.waitUntil(hhmm(clearAt), Math.ceil((clearAt - clock) / 60_000)) : m.allClear}
+          </p>
+          <ol className="mt-3 space-y-1 text-sm tabular-nums">
+            {strikes.map((x) => (
+              <li key={x.at}>{m.logRow(hhmm(x.at), f.num(x.secs, 1), f.num(x.km, 1), f.num(x.km / 1.609344, 1))}</li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            onClick={() => setStrikes([])}
+            className="mt-3 rounded-lg border border-border px-3 py-1.5 text-sm hover:border-accent"
+          >
+            {m.clearLog}
+          </button>
+        </section>
+      )}
+
+      <section aria-labelledby="secs-table" className="mt-10 max-w-prose">
+        <h2 id="secs-table" className="text-xl">
+          {m.tableHeading}
+        </h2>
+        <table className="mt-3 text-sm tabular-nums" id="thunder-table">
+          <thead>
+            <tr className="text-left text-muted">
+              <th scope="col" className="py-1 pr-6 font-normal">
+                {m.tableCols.seconds}
+              </th>
+              <th scope="col" className="py-1 font-normal">
+                {m.tableCols.distance}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {[3, 5, 10, 15, 20, 30, 45, 60].map((sec) => {
+              const k = strikeKm(sec, Math.max(-40, Math.min(50, tC)));
+              return (
+                <tr key={sec} className={`border-t border-border ${sec === 30 ? 'font-medium' : ''}`}>
+                  <th scope="row" className="py-1 pr-6 text-left font-normal">
+                    {f.int(sec)}
+                  </th>
+                  <td className="py-1">{locale === 'en' ? `${f.num(k / 1.609344, 1)} mi (${f.num(k, 1)} km)` : `${f.num(k, 1)} km`}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </section>
 
       <section aria-labelledby="rule" className="mt-12 max-w-prose">
