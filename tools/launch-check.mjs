@@ -7,7 +7,8 @@
  * redirects here; structured data present; share image reachable. Exit code 1 on any failure.
  */
 const site = (process.argv[2] ?? '').replace(/\/$/, '');
-if (!/^https:\/\//.test(site)) {
+// http://localhost is allowed for a rehearsal against a local launch build (vite preview has no vercel.json headers or redirects).
+if (!/^https:\/\/|^http:\/\/localhost(:\d+)?$/.test(site)) {
   console.error('Usage: node tools/launch-check.mjs https://<domain> [--langs en,es]');
   process.exit(2);
 }
@@ -20,7 +21,7 @@ const get = async (path, opts = {}) => {
   return { res, text: opts.body === false ? '' : await res.text() };
 };
 
-const PAGES = ['/', '/earthquakes', '/space-weather', '/eclipses', '/hurricanes', '/cities/london', '/privacy', '/terms', '/about'];
+const PAGES = ['/', '/earthquakes', '/space-weather', '/eclipses', '/hurricanes', '/cities/united-kingdom/london', '/privacy', '/terms', '/about'];
 for (const p of PAGES) {
   const { res, text } = await get(p);
   ok(`${p} loads`, res.status === 200, `HTTP ${res.status}`);
@@ -66,7 +67,7 @@ for (const [l, p] of [['es', '/es/huracanes'], ['pt', '/pt/eclipses'], ['de', '/
   const e = await get('/embed/moon', { body: false });
   ok('widgets can be embedded', !/frame-ancestors/.test(e.res.headers.get('content-security-policy') ?? ''));
 }
-{
+if (!site.startsWith('http://localhost')) {
   const r = await fetch('https://earth-space-platform.vercel.app/earthquakes', { redirect: 'manual' });
   const loc = r.headers.get('location') ?? '';
   ok('old vercel.app address redirects here', r.status >= 300 && r.status < 400 && loc.startsWith(site), `${r.status} ${loc}`);
