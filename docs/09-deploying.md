@@ -33,6 +33,20 @@ Everything below is set in Vercel → Project → Settings → Environment Varia
 
 Alert subscriptions belong to the address they were made on: anyone who turned alerts on at vercel.app has to turn them on again at the domain (none have been made yet).
 
+## Launch week (decided 29 Dec 2026)
+
+Owner's choices: go public this week; English only in search (`SITE_LANGS=en`; the other four languages stay online, noindex, until a native speaker checks each list in `docs/native-review.md`); Vercel Pro (already); no tips, affiliate links or ads at launch; contact email can follow.
+
+Rehearsal on 29 Dec: a local build with `SITE_INDEXING=on SITE_LANGS=en` passes all three build checks, and `node tools/launch-check.mjs http://localhost:4174 --langs en` passes 47 of 53. The six failures were five Vercel-only settings, which the live site already passes (404 status, trailing-slash redirect, HSTS, frame protection, referrer policy), and old flat city addresses (`/cities/london`), which now forward to the country path.
+
+What the owner does on launch day, in Vercel → Project → Settings:
+1. Raise or remove the Spend Management limit (Settings → Billing): on 28 Dec the project was switched off with DEPLOYMENT_DISABLED, which on Pro is the spend limit.
+2. Domains: add the domain and set it as primary, with earth-space-platform.vercel.app redirecting to it.
+3. Environment Variables (Production): `SITE_URL=https://<domain>`, `VITE_PUBLIC_SITE_URL=https://<domain>`, `SITE_INDEXING=on`, `SITE_LANGS=en`, and later `VITE_CONTACT_EMAIL`. If the domain is not planetarynow.com, `SITE_URL` also replaces the placeholder in `web/scripts/prerender.mjs`.
+4. Deploy Hooks: create one and send me the URL; I store it in `ops.settings` so the dated pages roll forward daily.
+5. Redeploy. Then Google Search Console and Bing Webmaster Tools (step 5 above): send me the two verification codes, or verify by DNS.
+After that I run the launch check against the domain and submit nothing on your behalf.
+
 ## Optional: support without ads
 
 - Tip jar: create a page with Ko-fi, Buy Me a Coffee or GitHub Sponsors and set `VITE_TIP_URL` to its address. The site then gets /support (in all five languages) and a "Support the site" footer link; without it, neither exists. Open-Meteo's free terms allow tips and donations.

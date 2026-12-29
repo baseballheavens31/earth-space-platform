@@ -927,3 +927,7 @@ lib/worldAir.ts asks for the US AQI sub-indices and five days, keeps hourly AQI 
 ## Round 112 (2026-12-28): sea temperature by month, today versus usual, wetsuit (audit)
 
 lib/seaTemp.ts gains seaMonths, usualFor and wetsuitFor (unit tests). SeaTemperaturePage fetches daily sea_surface_temperature_mean from 2023-01-01 to the end of last year (the marine archive starts 2022-11-24) and shows a month table, warmest month, swimmable months, today against usual and a wetsuit line in five languages. Checks: 252 unit tests, 188 click-through steps, no broken links, accessibility clean (fixed a duplicate landmark label).
+
+## Round 113 (2026-12-29): launch rehearsal; old city addresses forward
+
+Owner wants to go public this week (English only in search, Vercel Pro, no money features yet). Launch-mode build passes the build checks; launch-check against it found old flat city addresses (/cities/london) dead since round 104: CountryCitiesPage now forwards them to the country path in every language (client side; never public, so nothing indexed them). launch-check accepts http://localhost for rehearsals and checks /cities/united-kingdom/london. Launch-week steps for the owner are in docs/09-deploying.md. Sunset audit paused at the start (branch audit-sunset, no changes). Checks: 252 unit tests, 189 click-through steps, no broken links.

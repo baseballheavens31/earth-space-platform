@@ -1324,6 +1324,17 @@ await step('translated eclipse pages: Spanish and Portuguese text, local formats
   expect(await page.$('main a[href="/es/eclipses/2027-02-06"]'), 'Spanish list links to the Spanish eclipse page');
 });
 
+await step('old city addresses from before country pages still work', async () => {
+  await go('/cities/london');
+  await page.waitForFunction(() => location.pathname === '/cities/united-kingdom/london', { timeout: 15000 });
+  await go('/es/ciudades/madrid?x=1');
+  await page.waitForFunction(() => location.pathname === '/es/ciudades/spain/madrid' && location.search === '?x=1', { timeout: 15000 });
+  await go('/cities/singapore');
+  await page.waitForFunction(() => location.pathname === '/cities/singapore', { timeout: 15000 });
+  await go('/cities/not-a-city');
+  await waitMain(/Nothing recorded at this address/);
+});
+
 await step('home pages: today where you are, with links to the full tools for that place', async () => {
   await go('/?place=london');
   await waitMain(/Today in London/);

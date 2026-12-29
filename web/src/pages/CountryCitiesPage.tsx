@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { moonState, sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { citiesIn, COUNTRY_CODES, countryBySlug } from '../lib/cities';
+import { citiesIn, cityBySlug, COUNTRY_CODES, countryBySlug } from '../lib/cities';
 import { localMidnight } from '../lib/localDate';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
@@ -20,6 +20,7 @@ export default function CountryCitiesPage() {
   const m = CITY_MESSAGES[locale];
   const { country = '' } = useParams();
   const code = countryBySlug(country);
+  const { search } = useLocation();
   const name = code ? countryIn(code, locale) : '';
   const list = useMemo(() => {
     if (!code) return [];
@@ -51,7 +52,12 @@ export default function CountryCitiesPage() {
     return COUNTRY_CODES.filter((c) => c !== code).sort((a, b) => collate.compare(countryIn(a, locale), countryIn(b, locale)));
   }, [code, locale]);
 
-  if (!code) return <NotFound />;
+  if (!code) {
+    // Before country pages (round 104) a city lived one level up, e.g. /cities/london; send old links on.
+    const old = cityBySlug(country);
+    if (old) return <Navigate replace to={cityPath(old.slug, locale) + search} />;
+    return <NotFound />;
+  }
   const clock = (d: Date | null, tz: string) =>
     d
       ? new Intl.DateTimeFormat(intl, {
