@@ -919,3 +919,7 @@ Checks: 241 unit tests, 188 click-through steps, 3,362 pages with no broken link
 ## Round 110 (2026-12-28): worldwide weather forecast, 14 days, hour by hour per day, sunrise and sunset, next 2 hours (audit)
 
 lib/worldWeather.ts asks Open-Meteo for 14 days, more hourly fields and 15-minute precipitation; nowcast() turns the next 8 steps into dry / wet until / starts at, with unit tests. WorldWeatherPage: each day is a details element with an hour-by-hour table; sunrise and sunset come from @esi/core/sky. Mock forecast now has 14 days and a 15-minute series. Checks: 246 unit tests, 188 click-through steps, no broken links, structured data and internal links pass, accessibility clean.
+
+## Round 111 (2026-12-28): worldwide air quality, main pollutant, WHO comparison, hourly chart, cleanest hours (audit)
+
+lib/worldAir.ts asks for the US AQI sub-indices and five days, keeps hourly AQI from now on, names the main pollutant, holds the WHO 2021 guideline levels, and finds the cleanest three daylight hours left today (cleanestWindow, unit tests). WorldAirQualityPage shows them in five languages. Checks: 248 unit tests, 188 click-through steps, no broken links, structured data and internal links pass, accessibility clean; live Open-Meteo returns every new field.

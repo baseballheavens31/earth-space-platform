@@ -25,6 +25,15 @@ export interface WorldAirMessages {
   pollutants: Record<Pollutant, string>;
   daysHeading: string;
   worstHour: (v: string, band: string) => string;
+  main: (pollutant: string) => string;
+  whoCol: string;
+  whoTimes: (x: string) => string;
+  whoUnder: string;
+  whoNote: string;
+  hoursHeading: string;
+  chartLabel: (from: string, to: string, lo: string, hi: string) => string;
+  cleanest: (start: string, end: string, aqi: string, band: string) => string;
+  allGood: string;
   today: string;
   usNote: string;
   usLink: string;
@@ -76,6 +85,16 @@ const en: WorldAirMessages = {
   },
   daysHeading: 'Next days',
   worstHour: (v, b) => `Worst hour: AQI ${v}, ${b}`,
+  main: (p) => `Main pollutant now: ${p}.`,
+  whoCol: 'Compared with the WHO guideline',
+  whoTimes: (x) => `${x} × the guideline`,
+  whoUnder: 'below the guideline',
+  whoNote:
+    'WHO guideline levels are 24-hour averages (ozone: 8 hours); a reading now is compared for scale, not to say the guideline is broken.',
+  hoursHeading: 'Hour by hour',
+  chartLabel: (a, b, lo, hi) => `US AQI each hour from ${a} to ${b}: lowest ${lo}, highest ${hi}.`,
+  cleanest: (a, b, v, band) => `Cleanest air left today: ${a} to ${b}, AQI about ${v} (${band}).`,
+  allGood: 'The air stays good all day today.',
   today: 'Today',
   usNote: 'In the United States, readings from official AirNow monitors and air quality alerts are here:',
   usLink: 'US air quality from AirNow monitors',
@@ -138,6 +157,16 @@ const es: WorldAirMessages = {
   },
   daysHeading: 'Próximos días',
   worstHour: (v, b) => `Peor hora: AQI ${v}, ${b}`,
+  main: (p) => `Contaminante principal ahora: ${p}.`,
+  whoCol: 'Comparado con la guía de la OMS',
+  whoTimes: (x) => `${x} veces la guía`,
+  whoUnder: 'por debajo de la guía',
+  whoNote:
+    'Los niveles guía de la OMS son medias de 24 horas (ozono: 8 horas); el valor actual se compara como referencia, no para decir que se supera la guía.',
+  hoursHeading: 'Hora a hora',
+  chartLabel: (a, b, lo, hi) => `AQI de EE. UU. cada hora de ${a} a ${b}: mínimo ${lo}, máximo ${hi}.`,
+  cleanest: (a, b, v, band) => `Aire más limpio lo que queda de hoy: de ${a} a ${b}, AQI de unos ${v} (${band}).`,
+  allGood: 'El aire se mantiene bueno todo el día de hoy.',
   today: 'Hoy',
   usNote: 'En Estados Unidos, las mediciones de las estaciones oficiales AirNow y los avisos de calidad del aire están aquí (en inglés):',
   usLink: 'Calidad del aire en EE. UU. según AirNow',
@@ -192,6 +221,16 @@ const pt: WorldAirMessages = {
   },
   daysHeading: 'Próximos dias',
   worstHour: (v, b) => `Pior hora: AQI ${v}, ${b}`,
+  main: (p) => `Principal poluente agora: ${p}.`,
+  whoCol: 'Comparado com a diretriz da OMS',
+  whoTimes: (x) => `${x} vezes a diretriz`,
+  whoUnder: 'abaixo da diretriz',
+  whoNote:
+    'Os níveis de referência da OMS são médias de 24 horas (ozônio: 8 horas); o valor atual é comparado como referência, não para dizer que a diretriz foi ultrapassada.',
+  hoursHeading: 'Hora a hora',
+  chartLabel: (a, b, lo, hi) => `AQI dos EUA a cada hora de ${a} a ${b}: mínimo ${lo}, máximo ${hi}.`,
+  cleanest: (a, b, v, band) => `Ar mais limpo no resto do dia: das ${a} às ${b}, AQI por volta de ${v} (${band}).`,
+  allGood: 'O ar continua bom o dia todo hoje.',
   today: 'Hoje',
   usNote: 'Nos Estados Unidos, as medições das estações oficiais AirNow e os alertas de qualidade do ar estão aqui (em inglês):',
   usLink: 'Qualidade do ar nos EUA pelo AirNow',
@@ -253,6 +292,16 @@ const de: WorldAirMessages = {
   },
   daysHeading: 'Nächste Tage',
   worstHour: (v, b) => `Schlechteste Stunde: AQI ${v}, ${b}`,
+  main: (p) => `Hauptschadstoff jetzt: ${p}.`,
+  whoCol: 'Im Vergleich zum WHO-Richtwert',
+  whoTimes: (x) => `${x}-facher Richtwert`,
+  whoUnder: 'unter dem Richtwert',
+  whoNote:
+    'Die WHO-Richtwerte sind 24-Stunden-Mittel (Ozon: 8 Stunden); der aktuelle Wert dient nur zum Vergleich und heißt nicht, dass der Richtwert überschritten ist.',
+  hoursHeading: 'Stündlich',
+  chartLabel: (a, b, lo, hi) => `US-AQI jede Stunde von ${a} bis ${b}: niedrigster Wert ${lo}, höchster ${hi}.`,
+  cleanest: (a, b, v, band) => `Sauberste Luft für den Rest des Tages: ${a} bis ${b} Uhr, AQI etwa ${v} (${band}).`,
+  allGood: 'Die Luft bleibt heute den ganzen Tag gut.',
   today: 'Heute',
   usNote: 'Für die USA gibt es hier Messwerte der offiziellen AirNow-Stationen und Luftqualitätswarnungen (auf Englisch):',
   usLink: 'Luftqualität in den USA von AirNow',
@@ -315,6 +364,16 @@ const fr: WorldAirMessages = {
   },
   daysHeading: 'Prochains jours',
   worstHour: (v, b) => `Pire heure : AQI ${v}, ${b}`,
+  main: (p) => `Polluant principal en ce moment : ${p}.`,
+  whoCol: 'Par rapport à la valeur guide de l’OMS',
+  whoTimes: (x) => `${x} fois la valeur guide`,
+  whoUnder: 'sous la valeur guide',
+  whoNote:
+    'Les valeurs guides de l’OMS sont des moyennes sur 24 heures (ozone : 8 heures) ; la mesure actuelle sert de repère, pas à dire que la valeur guide est dépassée.',
+  hoursHeading: 'Heure par heure',
+  chartLabel: (a, b, lo, hi) => `AQI américain heure par heure de ${a} à ${b} : minimum ${lo}, maximum ${hi}.`,
+  cleanest: (a, b, v, band) => `Air le plus propre pour le reste de la journée : de ${a} à ${b}, AQI d’environ ${v} (${band}).`,
+  allGood: 'L’air reste bon toute la journée.',
   today: 'Aujourd’hui',
   usNote: 'Aux États-Unis, les mesures des stations officielles AirNow et les alertes à la pollution sont ici (en anglais) :',
   usLink: 'Qualité de l’air aux États-Unis selon AirNow',

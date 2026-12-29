@@ -7,7 +7,7 @@ import zones from '../data/country-zones.json';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { OPEN_METEO_AQ_BASE } from '../lib/config';
-import { AIR_QUERY, euBand, parseAir, usBand, type AirNow, type AqiBand } from '../lib/worldAir';
+import { AIR_QUERY, cleanestWindow, euBand, parseAir, usBand, WHO_GUIDELINE, type AirNow, type AqiBand } from '../lib/worldAir';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -21,6 +21,14 @@ const BAND_STYLE: Record<AqiBand, string> = {
   unhealthy: 'bg-[#ff0000] text-white',
   veryUnhealthy: 'bg-[#8f3f97] text-white',
   hazardous: 'bg-[#7e0023] text-white',
+};
+const BAND_FILL: Record<AqiBand, string> = {
+  good: '#00e400',
+  moderate: '#ffff00',
+  sensitive: '#ff7e00',
+  unhealthy: '#ff0000',
+  veryUnhealthy: '#8f3f97',
+  hazardous: '#7e0023',
 };
 const US_ZONES = new Set((zones as Record<string, string[]>).US ?? []);
 
@@ -62,6 +70,19 @@ export default function WorldAirQualityPage() {
           new Date(`${d}T12:00:00Z`),
         );
   const inUS = place.tz ? US_ZONES.has(place.tz) : false;
+  const clock = (t: string) =>
+    new Intl.DateTimeFormat(intl, {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: 'UTC',
+      ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+    }).format(new Date(`${t}:00Z`));
+  const dataToday = air?.time.slice(0, 10) ?? todayKey;
+  const window = air ? cleanestWindow(air.hours, dataToday) : null;
+  const restOfToday = air?.hours.filter((h) => h.time.startsWith(dataToday) && h.time.slice(11, 13) < '21') ?? [];
+  const chart = air?.hours.slice(0, 96) ?? [];
+  const chartMax = Math.max(100, ...chart.map((h) => h.aqi));
+  const firstMidnight = chart.findIndex((h, k) => k > 0 && h.time.endsWith('T00:00'));
   const placeQuery =
     place.id === 'custom'
       ? `?lat=${place.lat}&lon=${place.lon}&name=${encodeURIComponent(place.name)}`
@@ -90,6 +111,11 @@ export default function WorldAirQualityPage() {
             </p>
             <p className="mt-2">{m.advice[usBand(air.usAqi)]}</p>
             {air.euAqi != null && <p className="mt-2 text-muted">{m.euAqi(f.int(Math.round(air.euAqi)), m.eu[euBand(air.euAqi)])}</p>}
+            {air.main && (
+              <p className="mt-2" id="air-main">
+                {m.main(m.pollutants[air.main])}
+              </p>
+            )}
           </section>
 
           {air.pollutants.length > 0 && (
@@ -97,14 +123,120 @@ export default function WorldAirQualityPage() {
               <h2 id="pollutants" className="text-xl">
                 {m.pollutantsHeading}
               </h2>
-              <dl className="mt-3 grid grid-cols-[auto_auto] gap-x-6 gap-y-1">
-                {air.pollutants.map((p) => (
-                  <div key={p.key} className="contents">
-                    <dt>{m.pollutants[p.key]}</dt>
-                    <dd className="tabular-nums">{f.num(p.value, p.value < 10 ? 1 : 0)} µg/m³</dd>
-                  </div>
-                ))}
-              </dl>
+              <table className="mt-3 text-sm sm:text-base" id="air-pollutants">
+                <thead>
+                  <tr className="text-left text-muted">
+                    <th scope="col" className="py-1 pr-6 font-normal">
+                      <span className="sr-only">{m.pollutantsHeading}</span>
+                    </th>
+                    <th scope="col" className="py-1 pr-6 text-right font-normal">
+                      µg/m³
+                    </th>
+                    <th scope="col" className="py-1 font-normal">
+                      {m.whoCol}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {air.pollutants.map((p) => {
+                    const x = p.value / WHO_GUIDELINE[p.key];
+                    return (
+                      <tr key={p.key} className="border-t border-border">
+                        <th scope="row" className="py-1 pr-6 text-left font-normal">
+                          {m.pollutants[p.key]}
+                        </th>
+                        <td className="py-1 pr-6 text-right tabular-nums">{f.num(p.value, p.value < 10 ? 1 : 0)}</td>
+                        <td className={`py-1 ${x >= 1 ? 'font-medium' : 'text-muted'}`}>{x >= 1 ? m.whoTimes(f.num(x, 1)) : m.whoUnder}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="mt-2 text-sm text-muted">{m.whoNote}</p>
+            </section>
+          )}
+
+          {chart.length > 0 && (
+            <section aria-labelledby="air-hours" className="mt-8">
+              <h2 id="air-hours" className="text-xl">
+                {m.hoursHeading}
+              </h2>
+              {restOfToday.length > 0 && (
+                <p className="mt-2 font-medium" id="air-cleanest">
+                  {restOfToday.every((h) => h.aqi <= 50)
+                    ? m.allGood
+                    : window
+                      ? m.cleanest(
+                          clock(window.start),
+                          clock(window.end),
+                          f.int(Math.round(window.aqi)),
+                          m.bands[usBand(window.aqi)].toLocaleLowerCase(intl),
+                        )
+                      : null}
+                </p>
+              )}
+              <figure className="mt-3">
+                <svg
+                  viewBox={`0 0 ${chart.length * 6} 130`}
+                  className="h-40 w-full"
+                  preserveAspectRatio="none"
+                  role="img"
+                  aria-label={m.chartLabel(
+                    `${day(chart[0]!.time.slice(0, 10))} ${clock(chart[0]!.time)}`,
+                    `${day(chart[chart.length - 1]!.time.slice(0, 10))} ${clock(chart[chart.length - 1]!.time)}`,
+                    f.int(Math.round(Math.min(...chart.map((h) => h.aqi)))),
+                    f.int(Math.round(Math.max(...chart.map((h) => h.aqi)))),
+                  )}
+                >
+                  {[50, 100, 150, 200, 300]
+                    .filter((v) => v <= chartMax)
+                    .map((v) => (
+                      <line
+                        key={v}
+                        x1="0"
+                        x2={chart.length * 6}
+                        y1={120 - (v / chartMax) * 115}
+                        y2={120 - (v / chartMax) * 115}
+                        stroke="currentColor"
+                        strokeOpacity="0.15"
+                        strokeWidth="0.5"
+                      />
+                    ))}
+                  {chart.map((h, k) => (
+                    <rect
+                      key={h.time}
+                      x={k * 6 + 0.5}
+                      width="5"
+                      y={120 - (h.aqi / chartMax) * 115}
+                      height={(h.aqi / chartMax) * 115}
+                      fill={BAND_FILL[usBand(h.aqi)]}
+                    />
+                  ))}
+                  {chart.map((h, k) =>
+                    k > 0 && h.time.endsWith('T00:00') ? (
+                      <line
+                        key={`d${k}`}
+                        x1={k * 6}
+                        x2={k * 6}
+                        y1="0"
+                        y2="130"
+                        stroke="currentColor"
+                        strokeOpacity="0.5"
+                        strokeWidth="0.6"
+                      />
+                    ) : null,
+                  )}
+                </svg>
+                <figcaption className="relative mt-1 h-5 text-xs text-muted" aria-hidden="true">
+                  {chart.map((h, k) =>
+                    (k === 0 && (firstMidnight < 0 || firstMidnight > 14)) || (k > 0 && h.time.endsWith('T00:00')) ? (
+                      <span key={h.time} className="absolute whitespace-nowrap" style={{ left: `${(k / chart.length) * 100}%` }}>
+                        {day(h.time.slice(0, 10))}
+                      </span>
+                    ) : null,
+                  )}
+                </figcaption>
+              </figure>
             </section>
           )}
 
