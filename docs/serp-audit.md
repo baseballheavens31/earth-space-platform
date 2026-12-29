@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Feels-like temperature (/feels-like-temperature and translations) — best after round 117
+
+Queries checked: "feels like temperature calculator", "heat index calculator", "wind chill calculator", "heat index chart", "wind chill chart", and the four translations. Leaders: the US National Weather Service calculators and charts, Omni Calculator, Calculator.net and weather.gov. They give the calculators, the official charts with risk colours, and units both ways. We had a calculator for both with NWS and Environment Canada warning bands.
+
+Added in round 117 to all five languages: a heat index chart (temperature × humidity) and a wind chill chart (temperature × wind) in the visitor's units, coloured by the same bands and outlining the cell for the numbers typed in; and "Use the weather now", which fills in temperature, wind and humidity for the visitor's place (changeable). Ahead: both charts and both calculators on one page, filled from live weather, five languages. Level with NWS on the numbers (the charts use the same formulas).
+
 ## Best time to visit (/best-time-to-visit and translations) — best after round 116
 
 Queries checked: "best time to visit <place>", "<place> weather by month", "mejor época para viajar a", "beste reisezeit", "meilleure période pour partir". Leaders: WeatherSpark (muggy days, daylight, charts), Climates to Travel, holiday-weather.com, weather-and-climate.com and travel guides. They give highs and lows, rain amounts and days, sunshine, daylight, humidity, a climate chart and a recommendation. We had a recommendation for two tastes and a table of highs, lows, rainy days and sunshine.

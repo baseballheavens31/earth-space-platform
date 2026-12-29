@@ -24,6 +24,20 @@ export interface FeelsLikeMessages {
   outOfRange: string;
   heat: Record<HeatLevel, string>;
   cold: Record<ColdLevel, string>;
+  useWeather: string;
+  filledFrom: (place: string, time: string) => string;
+  weatherLoading: string;
+  weatherFailed: string;
+  changePlace: string;
+  heatChartHeading: string;
+  heatChartLede: string;
+  windChartHeading: string;
+  windChartLede: string;
+  airTemp: string;
+  humidity: string;
+  windSpeed: string;
+  heatShort: Record<HeatLevel, string>;
+  coldShort: Record<ColdLevel, string>;
   howHeading: string;
   how: string;
   limits: string;
@@ -50,7 +64,8 @@ const en: FeelsLikeMessages = {
   byHeat: 'Heat index: humid air slows the cooling from sweat.',
   same: 'Between about 10 °C and 27 °C (50 °F and 80 °F) neither wind chill nor heat index applies, so it feels like the air temperature.',
   calmNote: 'Wind chill needs some wind: above 5 km/h (3 mph).',
-  outOfRange: 'Enter an air temperature between -60 °C and 50 °C (-76 °F and 122 °F); the formulas are not meant for anything outside that.',
+  outOfRange:
+    'Enter an air temperature between -60 °C and 50 °C (-76 °F and 122 °F); the formulas are not meant for anything outside that.',
   heat: {
     caution: 'Caution: tiredness is possible with long exposure and activity.',
     extremeCaution: 'Extreme caution: heat cramps and heat exhaustion are possible.',
@@ -62,6 +77,26 @@ const en: FeelsLikeMessages = {
     frost30: 'Frostbite risk: exposed skin can freeze in 10 to 30 minutes.',
     frost10: 'High frostbite risk: exposed skin can freeze in 5 to 10 minutes.',
     frost5: 'Very high frostbite risk: exposed skin can freeze in under 5 minutes.',
+  },
+  useWeather: 'Use the weather now',
+  filledFrom: (p, t) => `Filled in with the weather in ${p} at ${t}.`,
+  weatherLoading: 'Loading the weather now…',
+  weatherFailed: 'The weather now could not be loaded. Type the numbers in instead.',
+  changePlace: 'Change place',
+  heatChartHeading: 'Heat index chart',
+  heatChartLede:
+    'How hot it feels in the shade for each air temperature and relative humidity, with the US National Weather Service risk levels. Full sun can add up to 8 °C (15 °F).',
+  windChartHeading: 'Wind chill chart',
+  windChartLede: 'How cold it feels on exposed skin for each air temperature and wind speed, with how soon frostbite can set in.',
+  airTemp: 'Air temperature',
+  humidity: 'Humidity',
+  windSpeed: 'Wind',
+  heatShort: { caution: 'Caution', extremeCaution: 'Extreme caution', danger: 'Danger', extremeDanger: 'Extreme danger' },
+  coldShort: {
+    cold: 'Uncomfortably cold',
+    frost30: 'Frostbite in 10 to 30 min',
+    frost10: 'Frostbite in 5 to 10 min',
+    frost5: 'Frostbite in under 5 min',
   },
   howHeading: 'How it is worked out',
   how: 'Wind chill uses the formula adopted in 2001 by the US National Weather Service and Environment Canada, for wind measured 10 m above the ground; it applies at 10 °C (50 °F) or colder. The heat index uses the National Weather Service’s regression, for temperatures of 27 °C (80 °F) or more, measured in the shade. Warning bands follow the National Weather Service for heat and Environment Canada for frostbite.',
@@ -103,6 +138,27 @@ const es: FeelsLikeMessages = {
     frost10: 'Riesgo alto de congelación: la piel expuesta puede congelarse en 5 a 10 minutos.',
     frost5: 'Riesgo muy alto de congelación: la piel expuesta puede congelarse en menos de 5 minutos.',
   },
+  useWeather: 'Usar el tiempo de ahora',
+  filledFrom: (p, t) => `Rellenado con el tiempo en ${p} a las ${t}.`,
+  weatherLoading: 'Cargando el tiempo de ahora…',
+  weatherFailed: 'No se pudo cargar el tiempo de ahora. Escribe los valores a mano.',
+  changePlace: 'Cambiar de lugar',
+  heatChartHeading: 'Tabla del índice de calor',
+  heatChartLede:
+    'El calor que se siente a la sombra para cada temperatura y humedad relativa, con los niveles de riesgo del Servicio Meteorológico Nacional de EE. UU. Al sol puede sumar hasta 8 °C.',
+  windChartHeading: 'Tabla de sensación térmica por viento',
+  windChartLede:
+    'El frío que se siente en la piel expuesta para cada temperatura y velocidad del viento, y lo pronto que puede aparecer la congelación.',
+  airTemp: 'Temperatura',
+  humidity: 'Humedad',
+  windSpeed: 'Viento',
+  heatShort: { caution: 'Precaución', extremeCaution: 'Precaución extrema', danger: 'Peligro', extremeDanger: 'Peligro extremo' },
+  coldShort: {
+    cold: 'Frío incómodo',
+    frost30: 'Congelación en 10 a 30 min',
+    frost10: 'Congelación en 5 a 10 min',
+    frost5: 'Congelación en menos de 5 min',
+  },
   howHeading: 'Cómo se calcula',
   how: 'El enfriamiento por viento usa la fórmula adoptada en 2001 por el Servicio Meteorológico Nacional de EE. UU. y el servicio meteorológico de Canadá, para viento medido a 10 m del suelo; se aplica a 10 °C o menos. El índice de calor usa la regresión del Servicio Meteorológico Nacional, para 27 °C o más, medidos a la sombra. Los niveles de aviso siguen al servicio de EE. UU. para el calor y al de Canadá para la congelación.',
   limits:
@@ -142,6 +198,26 @@ const pt: FeelsLikeMessages = {
     frost30: 'Risco de congelamento: a pele exposta pode congelar em 10 a 30 minutos.',
     frost10: 'Risco alto de congelamento: a pele exposta pode congelar em 5 a 10 minutos.',
     frost5: 'Risco muito alto de congelamento: a pele exposta pode congelar em menos de 5 minutos.',
+  },
+  useWeather: 'Usar o tempo de agora',
+  filledFrom: (p, t) => `Preenchido com o tempo em ${p} às ${t}.`,
+  weatherLoading: 'Carregando o tempo de agora…',
+  weatherFailed: 'Não foi possível carregar o tempo de agora. Digite os valores.',
+  changePlace: 'Mudar de lugar',
+  heatChartHeading: 'Tabela do índice de calor',
+  heatChartLede:
+    'O calor sentido à sombra para cada temperatura e umidade relativa, com os níveis de risco do Serviço Nacional de Meteorologia dos EUA. Ao sol pode somar até 8 °C.',
+  windChartHeading: 'Tabela de sensação térmica com vento',
+  windChartLede: 'O frio sentido na pele exposta para cada temperatura e velocidade do vento, e em quanto tempo pode haver congelamento.',
+  airTemp: 'Temperatura',
+  humidity: 'Umidade',
+  windSpeed: 'Vento',
+  heatShort: { caution: 'Atenção', extremeCaution: 'Atenção extrema', danger: 'Perigo', extremeDanger: 'Perigo extremo' },
+  coldShort: {
+    cold: 'Frio desconfortável',
+    frost30: 'Congelamento em 10 a 30 min',
+    frost10: 'Congelamento em 5 a 10 min',
+    frost5: 'Congelamento em menos de 5 min',
   },
   howHeading: 'Como é calculado',
   how: 'O resfriamento pelo vento usa a fórmula adotada em 2001 pelo Serviço Nacional de Meteorologia dos EUA e pelo serviço meteorológico do Canadá, para vento medido a 10 m do chão; vale a 10 °C ou menos. O índice de calor usa a regressão do Serviço Nacional de Meteorologia, para 27 °C ou mais, medidos à sombra. Os níveis de alerta seguem o serviço dos EUA para o calor e o do Canadá para o congelamento.',
@@ -183,6 +259,27 @@ const de: FeelsLikeMessages = {
     frost10: 'Hohe Erfrierungsgefahr: Freie Haut kann in 5 bis 10 Minuten erfrieren.',
     frost5: 'Sehr hohe Erfrierungsgefahr: Freie Haut kann in weniger als 5 Minuten erfrieren.',
   },
+  useWeather: 'Aktuelles Wetter verwenden',
+  filledFrom: (p, t) => `Mit dem Wetter in ${p} um ${t} Uhr ausgefüllt.`,
+  weatherLoading: 'Aktuelles Wetter wird geladen…',
+  weatherFailed: 'Das aktuelle Wetter konnte nicht geladen werden. Geben Sie die Werte selbst ein.',
+  changePlace: 'Ort ändern',
+  heatChartHeading: 'Hitzeindex-Tabelle',
+  heatChartLede:
+    'Wie heiß es sich im Schatten anfühlt, für jede Lufttemperatur und relative Luftfeuchte, mit den Risikostufen des US-Wetterdienstes. Volle Sonne kann bis zu 8 °C dazugeben.',
+  windChartHeading: 'Windchill-Tabelle',
+  windChartLede:
+    'Wie kalt es sich auf ungeschützter Haut anfühlt, für jede Lufttemperatur und Windgeschwindigkeit, und wie schnell Erfrierungen drohen.',
+  airTemp: 'Lufttemperatur',
+  humidity: 'Luftfeuchte',
+  windSpeed: 'Wind',
+  heatShort: { caution: 'Vorsicht', extremeCaution: 'Erhöhte Vorsicht', danger: 'Gefahr', extremeDanger: 'Extreme Gefahr' },
+  coldShort: {
+    cold: 'Unangenehm kalt',
+    frost30: 'Erfrierungen in 10 bis 30 Min.',
+    frost10: 'Erfrierungen in 5 bis 10 Min.',
+    frost5: 'Erfrierungen in unter 5 Min.',
+  },
   howHeading: 'So wird gerechnet',
   how: 'Der Windchill nutzt die Formel, die der US-Wetterdienst und der kanadische Wetterdienst 2001 eingeführt haben, für Wind in 10 m Höhe; sie gilt bei 10 °C oder kälter. Der Hitzeindex nutzt die Regression des US-Wetterdienstes, für 27 °C oder mehr, im Schatten gemessen. Die Warnstufen folgen dem US-Wetterdienst für Hitze und dem kanadischen Wetterdienst für Erfrierungen.',
   limits:
@@ -222,6 +319,26 @@ const fr: FeelsLikeMessages = {
     frost30: 'Risque de gelure : la peau exposée peut geler en 10 à 30 minutes.',
     frost10: 'Risque élevé de gelure : la peau exposée peut geler en 5 à 10 minutes.',
     frost5: 'Risque très élevé de gelure : la peau exposée peut geler en moins de 5 minutes.',
+  },
+  useWeather: 'Utiliser la météo actuelle',
+  filledFrom: (p, t) => `Rempli avec la météo à ${p} à ${t}.`,
+  weatherLoading: 'Chargement de la météo actuelle…',
+  weatherFailed: 'La météo actuelle n’a pas pu être chargée. Saisissez les valeurs vous-même.',
+  changePlace: 'Changer de lieu',
+  heatChartHeading: 'Tableau de l’indice de chaleur',
+  heatChartLede:
+    'La chaleur ressentie à l’ombre pour chaque température et humidité relative, avec les niveaux de risque du service météorologique américain. En plein soleil, ajoutez jusqu’à 8 °C.',
+  windChartHeading: 'Tableau du refroidissement éolien',
+  windChartLede: 'Le froid ressenti sur la peau exposée pour chaque température et vitesse du vent, et le délai avant les gelures.',
+  airTemp: 'Température',
+  humidity: 'Humidité',
+  windSpeed: 'Vent',
+  heatShort: { caution: 'Prudence', extremeCaution: 'Prudence extrême', danger: 'Danger', extremeDanger: 'Danger extrême' },
+  coldShort: {
+    cold: 'Froid inconfortable',
+    frost30: 'Gelures en 10 à 30 min',
+    frost10: 'Gelures en 5 à 10 min',
+    frost5: 'Gelures en moins de 5 min',
   },
   howHeading: 'Comment c’est calculé',
   how: 'Le refroidissement éolien utilise la formule adoptée en 2001 par le service météorologique des États-Unis et Environnement Canada, pour un vent mesuré à 10 m du sol ; elle s’applique à 10 °C ou moins. L’indice de chaleur utilise la régression du service météorologique américain, pour 27 °C ou plus, mesurés à l’ombre. Les niveaux d’alerte suivent le service américain pour la chaleur et Environnement Canada pour les gelures.',
