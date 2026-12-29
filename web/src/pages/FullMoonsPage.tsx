@@ -1,3 +1,4 @@
+import { FullMoonMonthsNav } from '../components/FullMoonMonthsNav';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fullMoonNames, fullMoonRiseSet, fullMoons, MICROMOON_KM, SUPERMOON_KM } from '@esi/core/calendar';
@@ -61,8 +62,12 @@ export default function FullMoonsPage() {
         </p>
         <p className="mt-2">
           Exactly full at {fmtTime(next.time, tz)}, {km(next.distanceKm)} from Earth
-          {next.size === 'supermoon' ? ', close enough to count as a supermoon' : next.size === 'micromoon' ? ', far enough to count as a micromoon' : ''}.
-          The Moon looks full to the eye for about a day either side.
+          {next.size === 'supermoon'
+            ? ', close enough to count as a supermoon'
+            : next.size === 'micromoon'
+              ? ', far enough to count as a micromoon'
+              : ''}
+          . The Moon looks full to the eye for about a day either side.
         </p>
         {next.riseSet && (
           <p className="mt-2">
@@ -86,16 +91,26 @@ export default function FullMoonsPage() {
             <caption className="sr-only">Full moon dates, times, names, distance from Earth and notes</caption>
             <thead className="text-sm text-muted">
               <tr>
-                <th scope="col" className="py-2 pr-4 font-medium">Date</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Time</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Name</th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  Date
+                </th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  Time
+                </th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  Name
+                </th>
                 {mounted && (
                   <th scope="col" className="py-2 pr-4 font-medium">
                     Rises / sets
                   </th>
                 )}
-                <th scope="col" className="py-2 pr-4 font-medium">Distance</th>
-                <th scope="col" className="py-2 font-medium">Note</th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  Distance
+                </th>
+                <th scope="col" className="py-2 font-medium">
+                  Note
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -103,7 +118,9 @@ export default function FullMoonsPage() {
                 <tr key={m.time.toISOString()} className="border-t border-border">
                   <td className="py-2 pr-4 tabular-nums">{fmtDate(m.time, tz)}</td>
                   <td className="py-2 pr-4 tabular-nums">{fmtTime(m.time, tz)}</td>
-                  <th scope="row" className="py-2 pr-4 text-left font-medium">{m.name}</th>
+                  <th scope="row" className="py-2 pr-4 text-left font-medium">
+                    {m.name}
+                  </th>
                   {mounted && (
                     <td className="py-2 pr-4 tabular-nums">
                       {clock(m.riseSet?.rise ?? null)} / {clock(m.riseSet?.set ?? null)}
@@ -131,6 +148,7 @@ export default function FullMoonsPage() {
         </div>
       </section>
 
+      <FullMoonMonthsNav />
       <section aria-labelledby="explain-heading" className="mt-16">
         <h2 id="explain-heading" className="text-3xl">
           Supermoons, names and Blue Moons
@@ -139,9 +157,9 @@ export default function FullMoonsPage() {
           <div className="border-t border-border pt-4">
             <dt className="font-display text-xl">Supermoon</dt>
             <dd className="mt-1 text-muted">
-              The Moon’s orbit is an oval, so its distance changes by about 50,000 km. Here a full moon closer than{' '}
-              {km(SUPERMOON_KM)} is a supermoon, and one farther than {km(MICROMOON_KM)} a micromoon. The closest full moon looks about 14%
-              wider and 30% brighter than the farthest, a difference that is hard to notice without a side-by-side photo.
+              The Moon’s orbit is an oval, so its distance changes by about 50,000 km. Here a full moon closer than {km(SUPERMOON_KM)} is a
+              supermoon, and one farther than {km(MICROMOON_KM)} a micromoon. The closest full moon looks about 14% wider and 30% brighter
+              than the farthest, a difference that is hard to notice without a side-by-side photo.
             </dd>
           </div>
           <div className="border-t border-border pt-4">
@@ -156,14 +174,15 @@ export default function FullMoonsPage() {
             <dt className="font-display text-xl">Blue Moon</dt>
             <dd className="mt-1 text-muted">
               The second full moon in one calendar month. Full moons come every 29.5 days, so this happens about every two and a half years.
-              The Moon does not look blue. Because it depends on the date, a full moon can be a Blue Moon in one time zone and not in another.
+              The Moon does not look blue. Because it depends on the date, a full moon can be a Blue Moon in one time zone and not in
+              another.
             </dd>
           </div>
           <div className="border-t border-border pt-4">
             <dt className="font-display text-xl">One moment for everyone</dt>
             <dd className="mt-1 text-muted">
-              The Moon is exactly full at a single instant, when it is opposite the Sun. Everyone sees the same phase; only the clock time and
-              sometimes the date change with time zone.
+              The Moon is exactly full at a single instant, when it is opposite the Sun. Everyone sees the same phase; only the clock time
+              and sometimes the date change with time zone.
             </dd>
           </div>
         </dl>

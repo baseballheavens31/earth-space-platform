@@ -963,3 +963,7 @@ lib/rainbow.ts gains rainbowSun and secondTopAlt (tests incl. summer split, wint
 ## Round 121 (2026-12-29): one page per meteor shower (50 pages, five languages) (audit)
 
 lib/meteorShowerPages.ts (slugs, radiant constellations, routes), i18n/messages/meteorShower.ts, pages/MeteorShowerPage.tsx; routes in App, allRoutes, PATTERN_TWINS, prerender parentOf; build-page-links showerToList template; calendar links. Mock cloud forecast now 8 days. Site: 3,412 pages. Checks: 265 unit tests, 190 click-through steps, no broken links, structured data, translated pages and internal links pass, accessibility clean.
+
+## Round 122 (2026-12-29): one page per month's full moon (60 pages, five languages) (audit)
+
+lib/fullMoonPages.ts (namedFullMoons, nextInMonth, routes; tests against the 2026 and 2028 Blue Moons and 2027 Harvest/Hunter's Moons), i18n/messages/fullMoonMonth.ts, pages/FullMoonMonthPage.tsx, components/FullMoonMonthsNav.tsx on /full-moons and the four moon phase pages; routes, twins, prerender parentOf, build-page-links moonToCalendar. Site: 3,472 pages. Checks: 268 unit tests, 191 click-through steps, no broken links, build checks pass, accessibility clean.

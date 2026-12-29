@@ -171,6 +171,10 @@ export const PATTERN_TWINS: { base: Twin; slug: RegExp }[] = [
     },
     slug: /^(quadrantids|lyrids|eta-aquariids|southern-delta-aquariids|perseids|draconids|orionids|leonids|geminids|ursids)$/,
   },
+  {
+    base: { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
+    slug: /^(january|february|march|april|may|june|july|august|september|october|november|december)$/,
+  },
 ];
 
 /** Every language version of a page, itself included; just the page itself when it has no translation. */
