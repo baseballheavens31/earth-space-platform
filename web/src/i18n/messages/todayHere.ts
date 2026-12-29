@@ -50,7 +50,7 @@ const en: TodayHereMessages = {
   loading: 'Loading…',
   unavailable: 'Not available right now',
   links: {
-    weather: '7-day forecast',
+    weather: '14-day forecast',
     sun: 'Sunrise and sunset all month',
     moon: 'Moonrise and phases',
     uv: 'UV index by hour',
@@ -80,7 +80,7 @@ const es: TodayHereMessages = {
   loading: 'Cargando…',
   unavailable: 'No disponible ahora',
   links: {
-    weather: 'Pronóstico a 7 días',
+    weather: 'Pronóstico a 14 días',
     sun: 'Salida y puesta del sol del mes',
     moon: 'Salida de la Luna y fases',
     uv: 'Índice UV en el pronóstico',
@@ -110,7 +110,7 @@ const pt: TodayHereMessages = {
   loading: 'Carregando…',
   unavailable: 'Indisponível agora',
   links: {
-    weather: 'Previsão para 7 dias',
+    weather: 'Previsão para 14 dias',
     sun: 'Nascer e pôr do sol do mês',
     moon: 'Nascer da Lua e fases',
     uv: 'Índice UV na previsão',
@@ -140,7 +140,7 @@ const de: TodayHereMessages = {
   loading: 'Wird geladen…',
   unavailable: 'Gerade nicht verfügbar',
   links: {
-    weather: '7-Tage-Wettervorhersage',
+    weather: '14-Tage-Wettervorhersage',
     sun: 'Sonnenaufgang und -untergang im Monat',
     moon: 'Mondaufgang und Mondphasen',
     uv: 'UV-Index in der Vorhersage',
@@ -170,7 +170,7 @@ const fr: TodayHereMessages = {
   loading: 'Chargement…',
   unavailable: 'Indisponible pour le moment',
   links: {
-    weather: 'Prévisions à 7 jours',
+    weather: 'Prévisions à 14 jours',
     sun: 'Lever et coucher du soleil du mois',
     moon: 'Lever de la Lune et phases',
     uv: 'Indice UV dans les prévisions',
