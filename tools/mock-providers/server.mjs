@@ -862,12 +862,37 @@ const server = http.createServer((req, res) => {
       return send(res, 200, JSON.stringify({ hourly: { time, cloud_cover: time.map((t) => (t.endsWith('T02:00') ? 10 : 40)) } }));
     }
     if (url.searchParams.has('current')) {
-      // World weather: 13:15 now, light rain today, then clearing.
-      const hours = Array.from({ length: 168 }, (_, i) => `2027-01-${String(10 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`);
+      // World weather: 13:15 now, light rain easing off at 14:00, then clearing; 14 days, the last one snowy.
+      const hours = Array.from({ length: 14 * 24 }, (_, i) => {
+        const d = new Date(Date.UTC(2027, 0, 10 + Math.floor(i / 24), i % 24));
+        return d.toISOString().slice(0, 16);
+      });
+      const days = Array.from({ length: 14 }, (_, d) => new Date(Date.UTC(2027, 0, 10 + d)).toISOString().slice(0, 10));
+      const pick = (a) => days.map((_, d) => a[Math.min(d, a.length - 1)]);
+      const q = Array.from({ length: 12 }, (_, k) => `2027-01-10T${String(13 + Math.floor(k / 4)).padStart(2, '0')}:${String((k % 4) * 15).padStart(2, '0')}`);
       return send(res, 200, JSON.stringify({
         current: { time: '2027-01-10T13:15', temperature_2m: 6.4, apparent_temperature: 2.9, relative_humidity_2m: 81, weather_code: 61, wind_speed_10m: 18, wind_gusts_10m: 41, wind_direction_10m: 240, is_day: 1 },
-        hourly: { time: hours, temperature_2m: hours.map((_, i) => 4 + (i % 24) / 6), precipitation_probability: hours.map((_, i) => (i < 30 ? 70 : 5)), weather_code: hours.map((_, i) => (i < 30 ? 61 : 1)) },
-        daily: { time: Array.from({ length: 7 }, (_, d) => `2027-01-${10 + d}`), weather_code: [61, 3, 2, 1, 0, 0, 71], temperature_2m_max: [8, 7, 9, 10, 11, 9, 2], temperature_2m_min: [2, 1, 3, 4, 3, 1, -2], precipitation_sum: [4.2, 0.4, 0, 0, 0, 0, 3], precipitation_probability_max: [80, 30, 10, 5, 5, 10, 70], wind_speed_10m_max: [35, 22, 15, 12, 10, 14, 28], uv_index_max: [1, 1.4, 2, 2, 2.2, 2, 1] },
+        hourly: {
+          time: hours,
+          temperature_2m: hours.map((_, i) => 4 + (i % 24) / 6),
+          apparent_temperature: hours.map((_, i) => 1 + (i % 24) / 6),
+          precipitation_probability: hours.map((_, i) => (i < 30 ? 70 : 5)),
+          precipitation: hours.map((_, i) => (i < 14 ? 0.6 : 0)),
+          weather_code: hours.map((_, i) => (i < 30 ? 61 : i >= 13 * 24 ? 71 : 1)),
+          wind_speed_10m: hours.map(() => 16),
+          wind_gusts_10m: hours.map(() => 40),
+        },
+        daily: {
+          time: days,
+          weather_code: [...pick([61, 3, 2, 1, 0, 0, 1]).slice(0, 13), 71],
+          temperature_2m_max: pick([8, 7, 9, 10, 11, 9, 8]).map((v, d) => (d === 13 ? 2 : v)),
+          temperature_2m_min: pick([2, 1, 3, 4, 3, 1, 1]).map((v, d) => (d === 13 ? -2 : v)),
+          precipitation_sum: pick([4.2, 0.4, 0, 0, 0, 0, 0]).map((v, d) => (d === 13 ? 3 : v)),
+          precipitation_probability_max: pick([80, 30, 10, 5, 5, 10, 10]).map((v, d) => (d === 13 ? 70 : v)),
+          wind_speed_10m_max: pick([35, 22, 15, 12, 10, 14, 14]),
+          uv_index_max: pick([1, 1.4, 2, 2, 2.2, 2, 2]),
+        },
+        minutely_15: { time: q, precipitation: q.map((_, k) => (k < 4 ? 0.3 : 0)) },
       }));
     }
     if ((url.searchParams.get('hourly') ?? '').includes('direct_radiation')) {

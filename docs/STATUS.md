@@ -915,3 +915,7 @@ Checks: 241 web unit tests, 187 click-through steps, 3,362 pages with no broken 
 
 components/TodayHere.tsx with i18n/messages/todayHere.ts on all five homes: weather, Sun, Moon, UV and air for the visitor's place, each tile linking to the full tool for that place. The pt/de/fr/es homes now have a "All pages" heading over their link list. Canonical, hreflang, share links and structured data use https://planetarynow.com (PLACEHOLDER, one line in web/scripts/prerender.mjs, or SITE_URL); embeds and alert emails stay on the Vercel address until the domain is owned. That made the build's structured-data check run in full, and it caught one-step breadcrumb trails on the four translated support pages; prerender now starts those trails at the language's home.
 Checks: 241 unit tests, 188 click-through steps, 3,362 pages with no broken links, structured data, translated pages and internal links pass, accessibility clean on desktop and mobile.
+
+## Round 110 (2026-12-28): worldwide weather forecast, 14 days, hour by hour per day, sunrise and sunset, next 2 hours (audit)
+
+lib/worldWeather.ts asks Open-Meteo for 14 days, more hourly fields and 15-minute precipitation; nowcast() turns the next 8 steps into dry / wet until / starts at, with unit tests. WorldWeatherPage: each day is a details element with an hour-by-hour table; sunrise and sunset come from @esi/core/sky. Mock forecast now has 14 days and a 15-minute series. Checks: 246 unit tests, 188 click-through steps, no broken links, structured data and internal links pass, accessibility clean.

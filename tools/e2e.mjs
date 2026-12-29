@@ -1703,7 +1703,12 @@ await step('worldwide weather forecast, in five languages', async () => {
   await waitMain(/6 °C \(44 °F\)/);
   await waitMain(/Light rain/);
   await waitMain(/Wind 18 km\/h \(11 mph\) from the south-west, gusts 41 km\/h/);
-  expect((await page.$$('#forecast-days li')).length === 7, 'seven days');
+  expect((await page.$$('#forecast-days > li')).length === 14, 'fourteen days');
+  await waitMain(/Rain or snow now, easing off around 2:00\s?PM\./);
+  await waitMain(/Sunrise \d{1,2}:\d\d\s?AM, sunset \d{1,2}:\d\d\s?PM/);
+  await page.click('#forecast-days > li:first-child summary');
+  await page.waitForFunction(() => document.querySelectorAll('#forecast-days > li:first-child tbody tr').length === 24);
+  await waitMain(/10 mph, gusts 25 mph/);
   expect((await page.$$('main ol[aria-labelledby="hours"] li')).length === 24, 'twenty-four hours');
   await waitMain(/Light snow/);
   await go('/world-weather?place=chicago');
@@ -1714,6 +1719,8 @@ await step('worldwide weather forecast, in five languages', async () => {
   await waitMain(/Lluvia débil/);
   await go('/de/wetter?place=berlin');
   await waitMain(/Wind aus Südwesten/);
+  await waitMain(/Jetzt Regen oder Schnee, nachlassend gegen 14:00 Uhr\./);
+  await waitMain(/Nächste 14 Tage/);
   await go('/fr/meteo?place=paris');
   await waitMain(/Vent du sud-ouest/);
   await go('/pt/previsao-do-tempo?place=sao-paulo');
