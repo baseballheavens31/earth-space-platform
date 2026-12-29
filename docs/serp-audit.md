@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Meteor showers (/meteor-showers, now with one page per shower, and translations) — best after round 121
+
+Queries checked: "meteor shower tonight", "quadrantids 2027", "perseids 2027", "geminids 2027 best time", and translations. Leaders: timeanddate (a page per shower with local times, radiant and Moon), EarthSky and the American Meteor Society (per-shower guides), IMO (calendar). The per-shower pages are what rank for "<shower> <year>". We had one page: next peak for your place, upcoming peaks and a yearly calendar.
+
+Added in round 121: a page for each of the ten major showers in all five languages (50 pages, /meteor-showers/perseids, /es/lluvias-de-estrellas/perseids and so on, titled with the year of the next peak): peak date and time for your place, activity dates, rate, speed, parent body, radiant constellation (linked to its page); for the visitor's place the best hour on peak night with the radiant height, the expected rate under a dark sky, the Moon, and the forecast cloud at that hour when the peak is within a week; peaks for the next five years with the Moon; how to watch. The calendar on /meteor-showers links to each. Internal links follow the rules (parent: "every meteor shower of the year, Perseids included"); docs/internal-links-review.csv now has 3,401 rows. Ahead: local best hour plus cloud forecast for any place, five languages.
+
 ## Rainbow forecast (/rainbow-forecast and translations) — best after round 120
 
 Queries checked: "rainbow forecast", "when can you see a rainbow", "where to look for a rainbow", and the four translations. Few dedicated tools; results are explainers (Met Office, NOAA, science sites) on the 42° rule and standing with the sun behind you, plus a couple of apps. We had the hours with a low sun and showers in the next seven days and which way to face.

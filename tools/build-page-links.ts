@@ -18,6 +18,8 @@ import { conName } from '../web/src/i18n/constellationLocale';
 import { CITY_MESSAGES } from '../web/src/i18n/messages/city';
 import { LOCALES, type Locale } from '../web/src/i18n/locales';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
+import { meteorBase, showerBySlug } from '../web/src/lib/meteorShowerPages';
+import { showerName } from '../web/src/i18n/messages/meteors';
 
 /** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
 export const HELD = new Set(['/world-tides', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
@@ -35,19 +37,119 @@ const homeOf = (l: Locale) => (l === 'en' ? '/' : `/${l}`);
 
 // ---- Homepage link words: three of the site's subjects, so they describe the whole site.
 const SUBJECTS: Record<Locale, string[]> = {
-  en: ['earthquakes', 'volcanoes', 'hurricanes', 'wildfires', 'the weather', 'air quality', 'the northern lights', 'eclipses', 'the Moon', 'the planets', 'the night sky', 'satellites', 'space weather', 'the tides', 'climate'],
-  es: ['terremotos', 'volcanes', 'huracanes', 'incendios forestales', 'el tiempo', 'la calidad del aire', 'auroras', 'eclipses', 'la Luna', 'los planetas', 'el cielo nocturno', 'satélites', 'el clima espacial', 'mareas', 'el clima'],
-  pt: ['terremotos', 'vulcões', 'furacões', 'incêndios florestais', 'o tempo', 'a qualidade do ar', 'auroras', 'eclipses', 'a Lua', 'os planetas', 'o céu noturno', 'satélites', 'o clima espacial', 'marés', 'o clima'],
+  en: [
+    'earthquakes',
+    'volcanoes',
+    'hurricanes',
+    'wildfires',
+    'the weather',
+    'air quality',
+    'the northern lights',
+    'eclipses',
+    'the Moon',
+    'the planets',
+    'the night sky',
+    'satellites',
+    'space weather',
+    'the tides',
+    'climate',
+  ],
+  es: [
+    'terremotos',
+    'volcanes',
+    'huracanes',
+    'incendios forestales',
+    'el tiempo',
+    'la calidad del aire',
+    'auroras',
+    'eclipses',
+    'la Luna',
+    'los planetas',
+    'el cielo nocturno',
+    'satélites',
+    'el clima espacial',
+    'mareas',
+    'el clima',
+  ],
+  pt: [
+    'terremotos',
+    'vulcões',
+    'furacões',
+    'incêndios florestais',
+    'o tempo',
+    'a qualidade do ar',
+    'auroras',
+    'eclipses',
+    'a Lua',
+    'os planetas',
+    'o céu noturno',
+    'satélites',
+    'o clima espacial',
+    'marés',
+    'o clima',
+  ],
   // Dative after "zu" and "mit".
-  de: ['Erdbeben', 'Vulkanen', 'Hurrikanen', 'Waldbränden', 'Wetter', 'Luftqualität', 'Polarlicht', 'Finsternissen', 'Mond', 'Planeten', 'Nachthimmel', 'Satelliten', 'Weltraumwetter', 'Gezeiten', 'Klima'],
-  fr: ['les séismes', 'les volcans', 'les ouragans', 'les feux de forêt', 'la météo', 'la qualité de l’air', 'les aurores', 'les éclipses', 'la Lune', 'les planètes', 'le ciel nocturne', 'les satellites', 'la météo spatiale', 'les marées', 'le climat'],
+  de: [
+    'Erdbeben',
+    'Vulkanen',
+    'Hurrikanen',
+    'Waldbränden',
+    'Wetter',
+    'Luftqualität',
+    'Polarlicht',
+    'Finsternissen',
+    'Mond',
+    'Planeten',
+    'Nachthimmel',
+    'Satelliten',
+    'Weltraumwetter',
+    'Gezeiten',
+    'Klima',
+  ],
+  fr: [
+    'les séismes',
+    'les volcans',
+    'les ouragans',
+    'les feux de forêt',
+    'la météo',
+    'la qualité de l’air',
+    'les aurores',
+    'les éclipses',
+    'la Lune',
+    'les planètes',
+    'le ciel nocturne',
+    'les satellites',
+    'la météo spatiale',
+    'les marées',
+    'le climat',
+  ],
 };
 const HOME_SHAPES: Record<Locale, ((a: string, b: string, c: string) => string)[]> = {
-  en: [(a, b, c) => `live data on ${a}, ${b} and ${c}`, (a, b, c) => `guides to ${a}, ${b}, ${c} and more`, (a, b, c) => `everything from ${a} to ${b} and ${c}`],
-  es: [(a, b, c) => `datos en directo sobre ${a}, ${b} y ${c}`, (a, b, c) => `información sobre ${a}, ${b}, ${c} y mucho más`, (a, b, c) => `guías sobre ${a}, ${b}, ${c} y más`],
-  pt: [(a, b, c) => `dados ao vivo sobre ${a}, ${b} e ${c}`, (a, b, c) => `informações sobre ${a}, ${b}, ${c} e muito mais`, (a, b, c) => `guias sobre ${a}, ${b}, ${c} e mais`],
-  de: [(a, b, c) => `Live-Daten zu ${a}, ${b} und ${c}`, (a, b, c) => `Infos zu ${a}, ${b}, ${c} und vielem mehr`, (a, b, c) => `Seiten zu ${a}, ${b}, ${c} und mehr`],
-  fr: [(a, b, c) => `des données en direct sur ${a}, ${b} et ${c}`, (a, b, c) => `tout sur ${a}, ${b}, ${c} et plus encore`, (a, b, c) => `des pages sur ${a}, ${b}, ${c} et bien plus`],
+  en: [
+    (a, b, c) => `live data on ${a}, ${b} and ${c}`,
+    (a, b, c) => `guides to ${a}, ${b}, ${c} and more`,
+    (a, b, c) => `everything from ${a} to ${b} and ${c}`,
+  ],
+  es: [
+    (a, b, c) => `datos en directo sobre ${a}, ${b} y ${c}`,
+    (a, b, c) => `información sobre ${a}, ${b}, ${c} y mucho más`,
+    (a, b, c) => `guías sobre ${a}, ${b}, ${c} y más`,
+  ],
+  pt: [
+    (a, b, c) => `dados ao vivo sobre ${a}, ${b} e ${c}`,
+    (a, b, c) => `informações sobre ${a}, ${b}, ${c} e muito mais`,
+    (a, b, c) => `guias sobre ${a}, ${b}, ${c} e mais`,
+  ],
+  de: [
+    (a, b, c) => `Live-Daten zu ${a}, ${b} und ${c}`,
+    (a, b, c) => `Infos zu ${a}, ${b}, ${c} und vielem mehr`,
+    (a, b, c) => `Seiten zu ${a}, ${b}, ${c} und mehr`,
+  ],
+  fr: [
+    (a, b, c) => `des données en direct sur ${a}, ${b} et ${c}`,
+    (a, b, c) => `tout sur ${a}, ${b}, ${c} et plus encore`,
+    (a, b, c) => `des pages sur ${a}, ${b}, ${c} et bien plus`,
+  ],
 };
 const HOME_SENTENCE: Record<Locale, (title: string) => [string, string]> = {
   en: (t) => [`“${t}” is one of the pages on a site with `, '.'],
@@ -58,7 +160,8 @@ const HOME_SENTENCE: Record<Locale, (title: string) => [string, string]> = {
 };
 /** Every combination of three subjects in each shape, in a fixed order, handed out in turn. */
 function homeAnchors(l: Locale): string[] {
-  const s = SUBJECTS[l], out: string[] = [];
+  const s = SUBJECTS[l],
+    out: string[] = [];
   for (let i = 0; i < s.length; i++)
     for (let j = i + 1; j < s.length; j++)
       for (let k = j + 1; k < s.length; k++) out.push(HOME_SHAPES[l][(i + j + k) % HOME_SHAPES[l].length]!(s[i]!, s[j]!, s[k]!));
@@ -69,17 +172,40 @@ function homeAnchors(l: Locale): string[] {
 // ---- Parent link words, by section. Each depends on the child page, so phrases stay unique and natural.
 const T = {
   cityToCountry: {
-    en: (city: string, many: boolean) => (many ? [`See how ${city} compares with `, `other cities in the same country as ${city}`, '.'] : [`See also `, `the country page for ${city}, with today’s sunrise and sunset`, '.']),
-    es: (city: string, many: boolean) => (many ? [`Compara ${city} con `, `otras ciudades del mismo país que ${city}`, '.'] : [`Consulta también `, `la página del país de ${city}, con el sol de hoy`, '.']),
-    pt: (city: string, many: boolean) => (many ? [`Compare ${city} com `, `outras cidades do mesmo país que ${city}`, '.'] : [`Veja também `, `a página do país de ${city}, com o sol de hoje`, '.']),
-    de: (city: string, many: boolean) => (many ? [`Vergleichen Sie ${city} mit `, `weiteren Städten im selben Land wie ${city}`, '.'] : [`Siehe auch `, `die Länderseite zu ${city} mit der Sonne von heute`, '.']),
-    fr: (city: string, many: boolean) => (many ? [`Comparez ${city} avec `, `d’autres villes du même pays ${/^[AEIOUYHÂÉÈÊÎÔ]/i.test(city) ? 'qu’' : 'que '}${city}`, '.'] : [`Voir aussi `, `la page pays de ${city}, avec le soleil du jour`, '.']),
+    en: (city: string, many: boolean) =>
+      many
+        ? [`See how ${city} compares with `, `other cities in the same country as ${city}`, '.']
+        : [`See also `, `the country page for ${city}, with today’s sunrise and sunset`, '.'],
+    es: (city: string, many: boolean) =>
+      many
+        ? [`Compara ${city} con `, `otras ciudades del mismo país que ${city}`, '.']
+        : [`Consulta también `, `la página del país de ${city}, con el sol de hoy`, '.'],
+    pt: (city: string, many: boolean) =>
+      many
+        ? [`Compare ${city} com `, `outras cidades do mesmo país que ${city}`, '.']
+        : [`Veja também `, `a página do país de ${city}, com o sol de hoje`, '.'],
+    de: (city: string, many: boolean) =>
+      many
+        ? [`Vergleichen Sie ${city} mit `, `weiteren Städten im selben Land wie ${city}`, '.']
+        : [`Siehe auch `, `die Länderseite zu ${city} mit der Sonne von heute`, '.'],
+    fr: (city: string, many: boolean) =>
+      many
+        ? [`Comparez ${city} avec `, `d’autres villes du même pays ${/^[AEIOUYHÂÉÈÊÎÔ]/i.test(city) ? 'qu’' : 'que '}${city}`, '.']
+        : [`Voir aussi `, `la page pays de ${city}, avec le soleil du jour`, '.'],
   },
   countryToList: {
     en: (n: number, first: string) => ['To look beyond this country, open ', `the full list of ${n} cities, ${first} included`, '.'],
-    es: (n: number, first: string) => ['Para mirar más allá de este país, abre ', `la lista completa de ${n} ciudades, ${first} incluida`, '.'],
+    es: (n: number, first: string) => [
+      'Para mirar más allá de este país, abre ',
+      `la lista completa de ${n} ciudades, ${first} incluida`,
+      '.',
+    ],
     pt: (n: number, first: string) => ['Para ir além deste país, abra ', `a lista completa de ${n} cidades, incluindo ${first}`, '.'],
-    de: (n: number, first: string) => ['Über dieses Land hinaus finden Sie ', `die vollständige Liste der ${n} Städte, ${first} eingeschlossen`, '.'],
+    de: (n: number, first: string) => [
+      'Über dieses Land hinaus finden Sie ',
+      `die vollständige Liste der ${n} Städte, ${first} eingeschlossen`,
+      '.',
+    ],
     fr: (n: number, first: string) => ['Pour voir au-delà de ce pays, ouvrez ', `la liste complète des ${n} villes, dont ${first}`, '.'],
   },
   constellationToList: {
@@ -96,14 +222,49 @@ const T = {
     de: (d: string) => ['Für die Termine davor und danach siehe ', `alle Finsternisse vor und nach dem ${d}`, '.'],
     fr: (d: string) => ['Pour les dates voisines, voyez ', `toutes les éclipses avant et après le ${d}`, '.'],
   },
+  showerToList: {
+    en: (n: string) => [`The ${n} are one of ten major showers a year: see `, `every meteor shower of the year, ${n} included`, '.'],
+    es: (n: string) => [
+      `Las ${n} son una de las diez grandes lluvias del año: consulta `,
+      `todas las lluvias de estrellas del año, ${n} incluidas`,
+      '.',
+    ],
+    pt: (n: string) => [
+      `As ${n} são uma das dez grandes chuvas do ano: veja `,
+      `todas as chuvas de meteoros do ano, incluindo as ${n}`,
+      '.',
+    ],
+    de: (n: string) => [
+      `Die ${n} sind einer von zehn großen Strömen im Jahr: Sehen Sie `,
+      `alle Sternschnuppenströme des Jahres, die ${n} eingeschlossen`,
+      '.',
+    ],
+    fr: (n: string) => [
+      `Les ${n} sont l’un des dix grands essaims de l’année : voyez `,
+      `toutes les pluies d’étoiles filantes de l’année, dont les ${n}`,
+      '.',
+    ],
+  },
   learnToHub: {
     en: (t: string) => [`${t} is one of several explainers: see `, 'the full set of plain-language science guides', '.'],
   },
 } as const;
 
 const CON_BY_SLUG = new Map(constellations().map((c) => [c.slug, c]));
-const CON_BASES: Record<Locale, string> = { en: '/constellations', es: '/es/constelaciones', pt: '/pt/constelacoes', de: '/de/sternbilder', fr: '/fr/constellations' };
-const ECL_BASES: Record<Locale, string> = { en: '/eclipses', es: '/es/eclipses', pt: '/pt/eclipses', de: '/de/finsternisse', fr: '/fr/eclipses' };
+const CON_BASES: Record<Locale, string> = {
+  en: '/constellations',
+  es: '/es/constelaciones',
+  pt: '/pt/constelacoes',
+  de: '/de/sternbilder',
+  fr: '/fr/constellations',
+};
+const ECL_BASES: Record<Locale, string> = {
+  en: '/eclipses',
+  es: '/es/eclipses',
+  pt: '/pt/eclipses',
+  de: '/de/finsternisse',
+  fr: '/fr/eclipses',
+};
 
 function parentLink(path: string, l: Locale, title: string, routes: Set<string>): Link | undefined {
   const cityBase = CITY_MESSAGES[l].base;
@@ -132,9 +293,21 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
   if (path.startsWith(`${ECL_BASES[l]}/`) && routes.has(ECL_BASES[l])) {
     const iso = path.slice(ECL_BASES[l].length + 1);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return undefined;
-    const d = new Intl.DateTimeFormat(l === 'en' ? 'en-US' : LOCALES[l].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+    const d = new Intl.DateTimeFormat(l === 'en' ? 'en-US' : LOCALES[l].intl, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${iso}T12:00:00Z`));
     const [b, a, e] = T.eclipseToList[l](d);
     return [ECL_BASES[l], b, a, e];
+  }
+  const mBase = meteorBase(l);
+  if (path.startsWith(`${mBase}/`) && routes.has(mBase)) {
+    const sh = showerBySlug(path.slice(mBase.length + 1));
+    if (!sh) return undefined;
+    const [b, a, e] = T.showerToList[l](showerName(sh.name, l));
+    return [mBase, b, a, e];
   }
   if (l === 'en' && path.startsWith('/learn/') && routes.has('/learn')) {
     const [b, a, e] = T.learnToHub.en(title.split(':')[0]!.trim());
@@ -147,12 +320,15 @@ export function buildPageLinks(): Record<Locale, Record<string, PageLinks>> {
   // The support page is built only when VITE_TIP_URL is set, which this script cannot see; give it links anyway.
   const all = [...STATIC_ROUTES];
   for (const l of ['en', 'es', 'pt', 'de', 'fr'] as Locale[])
-    if (!all.some((r) => r.path === SUPPORT_MESSAGES[l].path)) all.push({ path: SUPPORT_MESSAGES[l].path, title: SUPPORT_MESSAGES[l].metaTitle, description: '' });
+    if (!all.some((r) => r.path === SUPPORT_MESSAGES[l].path))
+      all.push({ path: SUPPORT_MESSAGES[l].path, title: SUPPORT_MESSAGES[l].metaTitle, description: '' });
   const routes = new Set(all.map((r) => r.path));
   const out = { en: {}, es: {}, pt: {}, de: {}, fr: {} } as Record<Locale, Record<string, PageLinks>>;
   const pool = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, homeAnchors(l)])) as Record<Locale, string[]>;
   const used = Object.fromEntries((['en', 'es', 'pt', 'de', 'fr'] as Locale[]).map((l) => [l, 0])) as Record<Locale, number>;
-  const pages = all.filter((r) => !HELD.has(r.path) && !/^\/(es|pt|de|fr)?$/.test(r.path) && r.path !== '/').sort((a, b) => a.path.localeCompare(b.path));
+  const pages = all
+    .filter((r) => !HELD.has(r.path) && !/^\/(es|pt|de|fr)?$/.test(r.path) && r.path !== '/')
+    .sort((a, b) => a.path.localeCompare(b.path));
   for (const r of pages) {
     const l = langOf(r.path);
     const title = r.title.replace(/\s*\|\s*Earth & Space Intelligence$/, '');
@@ -170,5 +346,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   mkdirSync(dir, { recursive: true });
   const all = buildPageLinks();
   for (const [l, m] of Object.entries(all)) writeFileSync(join(dir, `${l}.json`), JSON.stringify(m));
-  console.log(Object.entries(all).map(([l, m]) => `${l}: ${Object.keys(m).length} pages`).join(', '));
+  console.log(
+    Object.entries(all)
+      .map(([l, m]) => `${l}: ${Object.keys(m).length} pages`)
+      .join(', '),
+  );
 }
