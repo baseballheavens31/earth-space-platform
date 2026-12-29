@@ -968,8 +968,9 @@ const server = http.createServer((req, res) => {
       // Air quality: moderate now, worse tomorrow afternoon.
       const time = Array.from({ length: 96 }, (_, i) => `2027-01-${String(10 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`);
       return send(res, 200, JSON.stringify({
-        current: { us_aqi: 62, european_aqi: 38, pm2_5: 14.2, pm10: 21.5, ozone: 58, nitrogen_dioxide: 24.1, sulphur_dioxide: 3.2, carbon_monoxide: 210 },
-        hourly: { time, us_aqi: time.map((_, i) => (i >= 36 && i <= 40 ? 128 : i < 24 ? 62 : 45)) },
+        // 10:00 now; ozone sets the index; cleanest today from 14:00 to 17:00.
+        current: { time: '2027-01-10T10:00', us_aqi: 62, european_aqi: 38, pm2_5: 14.2, pm10: 21.5, ozone: 58, nitrogen_dioxide: 31.3, sulphur_dioxide: 3.2, carbon_monoxide: 210, us_aqi_pm2_5: 55, us_aqi_pm10: 20, us_aqi_ozone: 62, us_aqi_nitrogen_dioxide: 30, us_aqi_sulphur_dioxide: 3, us_aqi_carbon_monoxide: 2 },
+        hourly: { time, us_aqi: time.map((_, i) => (i >= 36 && i <= 40 ? 128 : i < 24 ? (i >= 14 && i <= 16 ? 40 : 62) : 45)) },
       }));
     }
     // Four days of hourly pollen with a spring-like grass and birch pattern.
