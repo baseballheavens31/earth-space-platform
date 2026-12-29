@@ -27,4 +27,25 @@ describe('best month to visit', () => {
     expect(ms[0]!.wetDays).toBeCloseTo(31 / 4, 1);
     expect(bestMonths(ms)).toEqual([6]);
   });
+  it('adds rain totals, daylight and muggy days, and scores a cool taste', () => {
+    const time = ['2020-07-01', '2020-07-02', '2020-07-03', '2020-07-04'];
+    const ms = monthlyWeather(
+      {
+        time,
+        temperature_2m_max: [30, 30, 30, 30],
+        temperature_2m_min: [22, 22, 22, 22],
+        precipitation_sum: [10, 0, 2, 0],
+        sunshine_duration: [36000, 36000, 36000, 36000],
+        daylight_duration: [50400, 50400, 50400, 50400],
+        dew_point_2m_mean: [20, 18, 12, 14],
+      },
+      'mild',
+    );
+    const jul = ms[6]!;
+    expect(jul.rain).toBeCloseTo((12 / 4) * 31, 5);
+    expect(jul.daylight).toBe(14);
+    expect(jul.muggy).toBe(0.5);
+    expect(ms[0]!.muggy).toBeNull();
+    expect(monthScore(14, 2, 6, 'cool')).toBeGreaterThan(monthScore(14, 2, 6, 'mild'));
+  });
 });

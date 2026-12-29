@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Best time to visit (/best-time-to-visit and translations) — best after round 116
+
+Queries checked: "best time to visit <place>", "<place> weather by month", "mejor época para viajar a", "beste reisezeit", "meilleure période pour partir". Leaders: WeatherSpark (muggy days, daylight, charts), Climates to Travel, holiday-weather.com, weather-and-climate.com and travel guides. They give highs and lows, rain amounts and days, sunshine, daylight, humidity, a climate chart and a recommendation. We had a recommendation for two tastes and a table of highs, lows, rainy days and sunshine.
+
+Added in round 116 to all five languages: a third taste ("cool, for walking and cities", highs 10–18 °C); rain in mm, daylight hours and muggy days (share of days with mean dew point ≥ 16 °C, WeatherSpark's threshold) in the table; a summary of the wettest, driest and most humid months; a climate chart (highs, lows and rain by month); and a link to the sea temperature by month for the same place. Ahead: any place in the world (not a fixed list), a score that follows the visitor's taste, five languages. Behind: no crowds or prices (outside our data), no water temperature in the same table.
+
 ## Sunset and sunrise forecast (/sunset-forecast and translations) — best for free pages after round 115
 
 Queries checked: "sunset forecast", "will the sunset be good tonight", "sunrise forecast", "golden hour today", and the four translations. Leaders: SunsetWx (sunset and sunrise quality maps), Alpenglow and Sunsethue (scores with cloud layers), PhotoPills and timeanddate (golden and blue hour, sun direction). We rated seven sunsets from low, middle and high cloud with the reason.

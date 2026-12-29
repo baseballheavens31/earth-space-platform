@@ -939,3 +939,7 @@ Owner asked me to do the launch steps. The Vercel connector only reaches the fan
 ## Round 115 (2026-12-29): sunset forecast adds sunrise, golden and blue hour, sun direction (audit)
 
 lib/goldenHour.ts (sunEdges, unit tests incl. polar night) and sunriseDays in lib/sunsetQuality.ts. SunsetForecastPage shows a sunrise and a sunset block per day in five languages; titles and ledes now cover sunrise. Checks: 256 unit tests, 189 click-through steps, no broken links, accessibility clean.
+
+## Round 116 (2026-12-29): best time to visit adds rain mm, daylight, muggy days, cool taste, climate chart (audit)
+
+lib/bestMonth.ts gains rain, daylight, muggy (dew point ≥ 16 °C) and a 'cool' taste (tests). BestTimeToVisitPage asks for daylight_duration and dew_point_2m_mean, shows a summary, a climate chart (scrolls on narrow screens) and a sea temperature link, five languages. Checks: 257 unit tests, 189 click-through steps, no broken links, accessibility clean.

@@ -18,7 +18,25 @@ export interface BestMonthMessages {
   best: (months: string, place: string) => string;
   yourPlace: string;
   tableHeading: string;
-  cols: { month: string; high: string; low: string; wet: string; sun: string; score: string };
+  cols: {
+    month: string;
+    high: string;
+    low: string;
+    wet: string;
+    rain: string;
+    sun: string;
+    daylight: string;
+    muggy: string;
+    score: string;
+  };
+  wettest: (month: string, mm: string, days: string) => string;
+  driest: (month: string, mm: string) => string;
+  muggiest: (month: string, pct: string) => string;
+  muggyNone: string;
+  chartLabel: (place: string) => string;
+  chartKey: { high: string; low: string; rain: string };
+  seaPre: string;
+  seaLink: string;
   bestBadge: string;
   howHeading: string;
   how: string;
@@ -32,19 +50,41 @@ const en: BestMonthMessages = {
   crumb: 'Best time to visit',
   metaTitle: 'Best time to visit anywhere: weather month by month',
   description:
-    'The best months to visit any place for the weather: average highs and lows, rainy days and sunshine for every month, from ten years of records.',
+    'The best months to visit any place for the weather: highs and lows, rain, sunshine, daylight and muggy days for every month, from ten years of records.',
   title: 'Best time to visit',
   lede: 'Which months usually have the most pleasant weather at a place, with the averages for every month of the year.',
   tasteLabel: 'I like it',
-  tastes: { mild: 'Mild (highs 18–26 °C, 64–79 °F)', warm: 'Warm (highs 24–32 °C, 75–90 °F)' },
+  tastes: {
+    cool: 'Cool, for walking and cities (highs 10–18 °C, 50–64 °F)',
+    mild: 'Mild (highs 18–26 °C, 64–79 °F)',
+    warm: 'Warm (highs 24–32 °C, 75–90 °F)',
+  },
   loading: 'Loading ten years of weather…',
   unavailable: 'The weather records are unavailable',
   retry: 'Try again in a few minutes.',
   best: (mo, p) => `The best weather in ${p} is usually in ${mo}.`,
   yourPlace: 'this place',
   tableHeading: 'Month by month',
-  cols: { month: 'Month', high: 'Average high', low: 'Average low', wet: 'Rainy days', sun: 'Sunshine a day', score: 'Score' },
+  cols: {
+    month: 'Month',
+    high: 'Average high',
+    low: 'Average low',
+    wet: 'Rainy days',
+    rain: 'Rain',
+    sun: 'Sunshine a day',
+    daylight: 'Daylight',
+    muggy: 'Muggy days',
+    score: 'Score',
+  },
   bestBadge: 'Best',
+  wettest: (m, mm, d) => `Wettest in ${m}, with about ${mm} on ${d} days.`,
+  driest: (m, mm) => `Driest in ${m} (${mm}).`,
+  muggiest: (m, p) => `Most humid in ${m}, when ${p} of days feel muggy.`,
+  muggyNone: 'It rarely feels muggy here.',
+  chartLabel: (p) => `Average high and low temperature and rain in each month at ${p}.`,
+  chartKey: { high: 'Average high', low: 'Average low', rain: 'Rain (mm)' },
+  seaPre: 'Going to the coast? See ',
+  seaLink: 'the sea temperature in every month',
   howHeading: 'How the months are scored',
   how: 'Each month gets up to 10 points: up to 5 for highs in the range you chose (half a point less for every degree outside it), up to 2.5 for few days with 1 mm of rain or more, and up to 2.5 for sunshine (9 hours a day or more scores full marks). The averages come from the ERA5 reanalysis for 2016 to 2025, a reconstruction of past weather on a grid of about 25 km.',
   limits:
@@ -58,19 +98,41 @@ const es: BestMonthMessages = {
   crumb: 'Mejor época para viajar',
   metaTitle: 'Mejor época para viajar a cualquier lugar: el tiempo mes a mes',
   description:
-    'Los mejores meses para viajar a cualquier lugar según el tiempo: máximas y mínimas medias, días de lluvia y horas de sol de cada mes, con diez años de datos.',
+    'Los mejores meses para viajar a cualquier lugar según el tiempo: máximas y mínimas, lluvia, sol, luz del día y bochorno de cada mes, con diez años de datos.',
   title: 'Mejor época para viajar',
   lede: 'Qué meses suelen tener el tiempo más agradable en un lugar, con las medias de cada mes del año.',
   tasteLabel: 'Me gusta',
-  tastes: { mild: 'Templado (máximas de 18 a 26 °C)', warm: 'Cálido (máximas de 24 a 32 °C)' },
+  tastes: {
+    cool: 'Fresco, para caminar y ciudades (máximas de 10 a 18 °C)',
+    mild: 'Templado (máximas de 18 a 26 °C)',
+    warm: 'Cálido (máximas de 24 a 32 °C)',
+  },
   loading: 'Cargando diez años de datos…',
   unavailable: 'Los datos del tiempo no están disponibles',
   retry: 'Vuelve a intentarlo en unos minutos.',
   best: (mo, p) => `El mejor tiempo en ${p} suele darse en ${mo}.`,
   yourPlace: 'este lugar',
   tableHeading: 'Mes a mes',
-  cols: { month: 'Mes', high: 'Máxima media', low: 'Mínima media', wet: 'Días de lluvia', sun: 'Sol al día', score: 'Puntos' },
+  cols: {
+    month: 'Mes',
+    high: 'Máxima media',
+    low: 'Mínima media',
+    wet: 'Días de lluvia',
+    rain: 'Lluvia',
+    sun: 'Sol al día',
+    daylight: 'Luz del día',
+    muggy: 'Días bochornosos',
+    score: 'Puntos',
+  },
   bestBadge: 'Mejor',
+  wettest: (m, mm, d) => `Más lluvioso en ${m}, con unos ${mm} en ${d} días.`,
+  driest: (m, mm) => `Más seco en ${m} (${mm}).`,
+  muggiest: (m, p) => `Más húmedo en ${m}, cuando el ${p} de los días son bochornosos.`,
+  muggyNone: 'Aquí rara vez hace bochorno.',
+  chartLabel: (p) => `Temperatura máxima y mínima media y lluvia de cada mes en ${p}.`,
+  chartKey: { high: 'Máxima media', low: 'Mínima media', rain: 'Lluvia (mm)' },
+  seaPre: '¿Vas a la costa? Mira ',
+  seaLink: 'la temperatura del mar de cada mes',
   howHeading: 'Cómo se puntúan los meses',
   how: 'Cada mes recibe hasta 10 puntos: hasta 5 por máximas dentro del rango elegido (medio punto menos por cada grado fuera), hasta 2,5 por tener pocos días con 1 mm de lluvia o más, y hasta 2,5 por el sol (9 horas al día o más da la puntuación completa). Las medias proceden del reanálisis ERA5 de 2016 a 2025, una reconstrucción del tiempo pasado en una malla de unos 25 km.',
   limits:
@@ -84,19 +146,41 @@ const pt: BestMonthMessages = {
   crumb: 'Melhor época para viajar',
   metaTitle: 'Melhor época para viajar para qualquer lugar: o clima mês a mês',
   description:
-    'Os melhores meses para viajar para qualquer lugar pelo clima: máximas e mínimas médias, dias de chuva e horas de sol de cada mês, com dez anos de dados.',
+    'Os melhores meses para viajar para qualquer lugar pelo clima: máximas e mínimas, chuva, sol, luz do dia e dias abafados de cada mês, com dez anos de dados.',
   title: 'Melhor época para viajar',
   lede: 'Quais meses costumam ter o tempo mais agradável num lugar, com as médias de cada mês do ano.',
   tasteLabel: 'Eu prefiro',
-  tastes: { mild: 'Ameno (máximas de 18 a 26 °C)', warm: 'Quente (máximas de 24 a 32 °C)' },
+  tastes: {
+    cool: 'Fresco, para caminhar e cidades (máximas de 10 a 18 °C)',
+    mild: 'Ameno (máximas de 18 a 26 °C)',
+    warm: 'Quente (máximas de 24 a 32 °C)',
+  },
   loading: 'Carregando dez anos de dados…',
   unavailable: 'Os dados do tempo não estão disponíveis',
   retry: 'Tente de novo em alguns minutos.',
   best: (mo, p) => `O melhor tempo em ${p} costuma ser em ${mo}.`,
   yourPlace: 'este lugar',
   tableHeading: 'Mês a mês',
-  cols: { month: 'Mês', high: 'Máxima média', low: 'Mínima média', wet: 'Dias de chuva', sun: 'Sol por dia', score: 'Pontos' },
+  cols: {
+    month: 'Mês',
+    high: 'Máxima média',
+    low: 'Mínima média',
+    wet: 'Dias de chuva',
+    rain: 'Chuva',
+    sun: 'Sol por dia',
+    daylight: 'Luz do dia',
+    muggy: 'Dias abafados',
+    score: 'Pontos',
+  },
   bestBadge: 'Melhor',
+  wettest: (m, mm, d) => `Mais chuvoso em ${m}, com cerca de ${mm} em ${d} dias.`,
+  driest: (m, mm) => `Mais seco em ${m} (${mm}).`,
+  muggiest: (m, p) => `Mais úmido em ${m}, quando ${p} dos dias são abafados.`,
+  muggyNone: 'Aqui raramente fica abafado.',
+  chartLabel: (p) => `Temperatura máxima e mínima média e chuva em cada mês em ${p}.`,
+  chartKey: { high: 'Máxima média', low: 'Mínima média', rain: 'Chuva (mm)' },
+  seaPre: 'Vai para o litoral? Veja ',
+  seaLink: 'a temperatura do mar em cada mês',
   howHeading: 'Como os meses são pontuados',
   how: 'Cada mês recebe até 10 pontos: até 5 por máximas dentro da faixa escolhida (meio ponto a menos por grau fora dela), até 2,5 por ter poucos dias com 1 mm de chuva ou mais, e até 2,5 pelo sol (9 horas por dia ou mais vale a nota máxima). As médias vêm da reanálise ERA5 de 2016 a 2025, uma reconstrução do tempo passado numa grade de cerca de 25 km.',
   limits:
@@ -110,19 +194,41 @@ const de: BestMonthMessages = {
   crumb: 'Beste Reisezeit',
   metaTitle: 'Beste Reisezeit für jeden Ort: das Wetter Monat für Monat',
   description:
-    'Die besten Monate für eine Reise an jeden Ort nach dem Wetter: mittlere Höchst- und Tiefstwerte, Regentage und Sonnenstunden jedes Monats, aus zehn Jahren Daten.',
+    'Die besten Reisemonate für jeden Ort nach dem Wetter: Höchst- und Tiefstwerte, Regen, Sonne, Tageslicht und schwüle Tage jedes Monats, aus zehn Jahren Daten.',
   title: 'Beste Reisezeit',
   lede: 'In welchen Monaten das Wetter an einem Ort meist am angenehmsten ist, mit den Mittelwerten für jeden Monat.',
   tasteLabel: 'Ich mag es',
-  tastes: { mild: 'Mild (Höchstwerte 18 bis 26 °C)', warm: 'Warm (Höchstwerte 24 bis 32 °C)' },
+  tastes: {
+    cool: 'Kühl, zum Wandern und für Städte (Höchstwerte 10 bis 18 °C)',
+    mild: 'Mild (Höchstwerte 18 bis 26 °C)',
+    warm: 'Warm (Höchstwerte 24 bis 32 °C)',
+  },
   loading: 'Zehn Jahre Wetterdaten werden geladen…',
   unavailable: 'Die Wetterdaten sind nicht erreichbar',
   retry: 'Versuchen Sie es in ein paar Minuten noch einmal.',
   best: (mo, p) => `Das beste Wetter in ${p} gibt es meist im ${mo}.`,
   yourPlace: 'diesem Ort',
   tableHeading: 'Monat für Monat',
-  cols: { month: 'Monat', high: 'Mittleres Maximum', low: 'Mittleres Minimum', wet: 'Regentage', sun: 'Sonne pro Tag', score: 'Punkte' },
+  cols: {
+    month: 'Monat',
+    high: 'Mittleres Maximum',
+    low: 'Mittleres Minimum',
+    wet: 'Regentage',
+    rain: 'Niederschlag',
+    sun: 'Sonne pro Tag',
+    daylight: 'Tageslicht',
+    muggy: 'Schwüle Tage',
+    score: 'Punkte',
+  },
   bestBadge: 'Beste',
+  wettest: (m, mm, d) => `Am nassesten im ${m}, mit etwa ${mm} an ${d} Tagen.`,
+  driest: (m, mm) => `Am trockensten im ${m} (${mm}).`,
+  muggiest: (m, p) => `Am schwülsten im ${m}, wenn ${p} der Tage schwül sind.`,
+  muggyNone: 'Schwül ist es hier selten.',
+  chartLabel: (p) => `Mittlere Höchst- und Tiefsttemperatur und Niederschlag in jedem Monat in ${p}.`,
+  chartKey: { high: 'Mittleres Maximum', low: 'Mittleres Minimum', rain: 'Niederschlag (mm)' },
+  seaPre: 'Ans Meer? Hier ist ',
+  seaLink: 'die Wassertemperatur in jedem Monat',
   howHeading: 'So werden die Monate bewertet',
   how: 'Jeder Monat erhält bis zu 10 Punkte: bis zu 5 für Höchstwerte im gewählten Bereich (pro Grad außerhalb einen halben Punkt weniger), bis zu 2,5 für wenige Tage mit 1 mm Regen oder mehr und bis zu 2,5 für Sonne (ab 9 Stunden am Tag die volle Punktzahl). Die Mittelwerte stammen aus der Reanalyse ERA5 für 2016 bis 2025, einer Rekonstruktion des vergangenen Wetters auf einem Raster von etwa 25 km.',
   limits:
@@ -136,11 +242,15 @@ const fr: BestMonthMessages = {
   crumb: 'Meilleure période pour partir',
   metaTitle: 'Meilleure période pour partir : la météo mois par mois',
   description:
-    'Les meilleurs mois pour partir n’importe où selon la météo : maximales et minimales moyennes, jours de pluie et ensoleillement de chaque mois, sur dix ans.',
+    'Les meilleurs mois pour partir n’importe où selon la météo : maximales et minimales, pluie, soleil, durée du jour et jours lourds de chaque mois, sur dix ans.',
   title: 'Meilleure période pour partir',
   lede: 'Les mois où le temps est en général le plus agréable dans un lieu, avec les moyennes de chaque mois de l’année.',
   tasteLabel: 'J’aime quand il fait',
-  tastes: { mild: 'Doux (maximales de 18 à 26 °C)', warm: 'Chaud (maximales de 24 à 32 °C)' },
+  tastes: {
+    cool: 'Frais, pour marcher et visiter les villes (maximales de 10 à 18 °C)',
+    mild: 'Doux (maximales de 18 à 26 °C)',
+    warm: 'Chaud (maximales de 24 à 32 °C)',
+  },
   loading: 'Chargement de dix ans de météo…',
   unavailable: 'Les données météo sont indisponibles',
   retry: 'Réessayez dans quelques minutes.',
@@ -152,10 +262,21 @@ const fr: BestMonthMessages = {
     high: 'Maximale moyenne',
     low: 'Minimale moyenne',
     wet: 'Jours de pluie',
+    rain: 'Pluie',
     sun: 'Soleil par jour',
+    daylight: 'Durée du jour',
+    muggy: 'Jours lourds',
     score: 'Points',
   },
   bestBadge: 'Meilleur',
+  wettest: (m, mm, d) => `Le plus pluvieux en ${m}, avec environ ${mm} sur ${d} jours.`,
+  driest: (m, mm) => `Le plus sec en ${m} (${mm}).`,
+  muggiest: (m, p) => `Le plus humide en ${m}, où ${p} des jours sont lourds.`,
+  muggyNone: 'Il fait rarement lourd ici.',
+  chartLabel: (p) => `Températures maximales et minimales moyennes et pluie de chaque mois à ${p}.`,
+  chartKey: { high: 'Maximale moyenne', low: 'Minimale moyenne', rain: 'Pluie (mm)' },
+  seaPre: 'Vous allez au bord de la mer ? Voir ',
+  seaLink: 'la température de la mer chaque mois',
   howHeading: 'Comment les mois sont notés',
   how: 'Chaque mois reçoit jusqu’à 10 points : jusqu’à 5 pour des maximales dans la plage choisie (un demi-point de moins par degré en dehors), jusqu’à 2,5 pour peu de jours avec 1 mm de pluie ou plus, et jusqu’à 2,5 pour le soleil (9 heures par jour ou plus donne la note maximale). Les moyennes viennent de la réanalyse ERA5 pour 2016 à 2025, une reconstitution du temps passé sur une grille d’environ 25 km.',
   limits:
