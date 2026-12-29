@@ -31,20 +31,19 @@ export interface SunsetDay extends SunsetSky {
   reason: SunsetReason;
 }
 
-/** Pick the forecast hour nearest each day's sunset. Hourly arrays share the `time` index. */
-export function sunsetDays(
-  daily: { time: string[]; sunset: string[] },
-  hourly: {
-    time: string[];
-    cloud_cover_low: (number | null)[];
-    cloud_cover_mid: (number | null)[];
-    cloud_cover_high: (number | null)[];
-    precipitation: (number | null)[];
-  },
-): SunsetDay[] {
+type Hourly = {
+  time: string[];
+  cloud_cover_low: (number | null)[];
+  cloud_cover_mid: (number | null)[];
+  cloud_cover_high: (number | null)[];
+  precipitation: (number | null)[];
+};
+
+/** Pick the forecast hour nearest each day's sunrise or sunset. Hourly arrays share the `time` index. */
+function edgeDays(dates: string[], times: string[], hourly: Hourly): SunsetDay[] {
   const out: SunsetDay[] = [];
-  daily.time.forEach((date, i) => {
-    const sunset = daily.sunset[i];
+  dates.forEach((date, i) => {
+    const sunset = times[i];
     if (!sunset) return;
     const hh = Number(sunset.slice(11, 13));
     const mm = Number(sunset.slice(14, 16));
@@ -62,3 +61,9 @@ export function sunsetDays(
   });
   return out;
 }
+
+export const sunsetDays = (daily: { time: string[]; sunset: string[] }, hourly: Hourly): SunsetDay[] =>
+  edgeDays(daily.time, daily.sunset, hourly);
+/** The same rule at sunrise: the `sunset` field then holds the sunrise time. */
+export const sunriseDays = (daily: { time: string[]; sunrise: string[] }, hourly: Hourly): SunsetDay[] =>
+  edgeDays(daily.time, daily.sunrise, hourly);

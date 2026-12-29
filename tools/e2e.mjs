@@ -1939,14 +1939,20 @@ await step('moonrise and moonset for every day of the month, in five languages',
 await step('sunset forecast for seven evenings, in five languages', async () => {
   await go('/sunset-forecast?place=london');
   await waitMain(/Broken clouds high up/);
-  const levels = await page.$$eval('main ol li p span', (s) => s.map((x) => x.textContent.trim()));
+  const levels = await page.$$eval('main ol li [data-edge="sunset"] p span', (s) => s.map((x) => x.textContent.trim()));
   expect(levels.join(',') === 'Great,Poor,Poor,Fair,Great,Great,Great', 'levels: ' + levels.join(','));
   await waitMain(/Rain is expected around sunset/);
-  await waitMain(/Sunset 6:41/);
+  await waitMain(/Sunset\s*6:41/);
+  await waitMain(/Clear sky: a clean sunrise/);
+  expect((await page.$$('main ol li [data-edge="sunrise"]')).length === 7, 'seven sunrises');
+  await waitMain(/Golden hour \d{1,2}:\d\d\s?[AP]M to \d{1,2}:\d\d\s?[AP]M, blue hour/);
+  await waitMain(/The Sun sets in the (west|northwest) \(\d+°\)/);
+  await waitMain(/The Sun rises in the (east|northeast|southeast) \(\d+°\)/);
   await go('/es/prevision-atardecer?place=madrid');
   await waitMain(/Excelente/);
   await go('/de/sonnenuntergang-vorhersage?place=berlin');
   await waitMain(/Sehr gut/);
+  await waitMain(/Goldene Stunde \d{1,2}:\d\d bis \d{1,2}:\d\d Uhr/);
   await go('/fr/prevision-coucher-soleil?place=paris');
   await waitMain(/Superbe/);
   await go('/pt/previsao-por-do-sol?place=sao-paulo');

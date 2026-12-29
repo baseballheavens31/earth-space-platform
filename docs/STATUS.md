@@ -935,3 +935,7 @@ Owner wants to go public this week (English only in search, Vercel Pro, no money
 ## Round 114 (2026-12-29): launch settings in site.config.json; daily rebuild from GitHub Actions
 
 Owner asked me to do the launch steps. The Vercel connector only reaches the fantasy project, so launch no longer depends on Vercel environment variables: prerender.mjs and config.ts read site.config.json (domain, domainLive, indexing, langs, verification codes; env vars still override). daily-rebuild.yml replaces the deploy hook. Still with the owner: the domain itself (adding it in Vercel and DNS), the Vercel spend limit, and Search Console / Bing verification codes. Checks: build checks pass, still noindex, 189 click-through steps.
+
+## Round 115 (2026-12-29): sunset forecast adds sunrise, golden and blue hour, sun direction (audit)
+
+lib/goldenHour.ts (sunEdges, unit tests incl. polar night) and sunriseDays in lib/sunsetQuality.ts. SunsetForecastPage shows a sunrise and a sunset block per day in five languages; titles and ledes now cover sunrise. Checks: 256 unit tests, 189 click-through steps, no broken links, accessibility clean.
