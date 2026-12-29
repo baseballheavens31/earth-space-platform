@@ -947,3 +947,7 @@ lib/bestMonth.ts gains rain, daylight, muggy (dew point ≥ 16 °C) and a 'cool'
 ## Round 117 (2026-12-29): feels-like calculator adds heat index and wind chill charts, weather fill-in (audit)
 
 FeelsLikePage: heat index and wind chill charts in the chosen units with band colours and the current inputs outlined, and a "Use the weather now" button (Open-Meteo current) with a place picker; five languages. Fixed a contrast failure on one frostbite colour. Checks: 257 unit tests, 189 click-through steps, no broken links, accessibility clean.
+
+## Round 118 (2026-12-29): thunder distance adds strike log, storm trend, 30-minute countdown, table (audit)
+
+lib/thunder.ts gains stormTrend and ALL_CLEAR_MS (tests). ThunderDistancePage keeps the strikes timed in this visit, shows the trend and the countdown, and a seconds-to-distance table; five languages. Checks: 260 unit tests, 189 click-through steps, no broken links, accessibility clean with the log open.

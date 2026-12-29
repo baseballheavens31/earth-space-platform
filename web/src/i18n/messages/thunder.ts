@@ -1,6 +1,6 @@
 /** How far away is the storm? (/thunder-distance and twins): flash-to-bang calculator. */
 import type { Locale } from '../locales';
-import type { ThunderRisk } from '../../lib/thunder';
+import type { StormTrend, ThunderRisk } from '../../lib/thunder';
 
 export interface ThunderMessages {
   path: string;
@@ -22,6 +22,14 @@ export interface ThunderMessages {
   ruleHeading: string;
   rule: string;
   ruleOfThumb: string;
+  logHeading: string;
+  logRow: (time: string, secs: string, km: string, mi: string) => string;
+  trend: Record<StormTrend, string>;
+  waitUntil: (time: string, minutes: number) => string;
+  allClear: string;
+  clearLog: string;
+  tableHeading: string;
+  tableCols: { seconds: string; distance: string };
   howHeading: string;
   how: string;
   credit: string;
@@ -52,6 +60,18 @@ const en: ThunderMessages = {
   ruleHeading: 'When thunder roars, go indoors',
   rule: 'Lightning can strike more than 10 km (6 miles) from a storm, so if you can hear thunder you are close enough to be struck. There is no safe place outdoors. Wait 30 minutes after the last thunder before going back outside.',
   ruleOfThumb: 'Rule of thumb: 3 seconds per kilometre, or 5 seconds per mile.',
+  logHeading: 'Strikes you timed',
+  logRow: (t, s, k, mi) => `${t}: ${s} s, ${k} km (${mi} mi)`,
+  trend: {
+    closer: 'The storm is getting closer.',
+    away: 'The storm is moving away.',
+    steady: 'The storm is about the same distance away.',
+  },
+  waitUntil: (t, n) => `If you hear no more thunder, wait until ${t} (${n} min) before going back outside.`,
+  allClear: 'It has been 30 minutes since the last thunder you timed.',
+  clearLog: 'Clear the list',
+  tableHeading: 'Seconds to distance',
+  tableCols: { seconds: 'Seconds from flash to thunder', distance: 'Distance' },
   howHeading: 'How it works',
   how: 'The flash reaches you almost instantly, but sound travels about 343 metres a second (a little slower in cold air, faster in warm). So the delay before the thunder tells you the distance. Counting is only as good as your timing, and thunder from a strike more than about 15 km away is often not heard at all.',
   credit: 'Safety guidance: US National Weather Service.',
@@ -82,6 +102,14 @@ const es: ThunderMessages = {
   ruleHeading: 'Si oyes truenos, ponte a cubierto',
   rule: 'Un rayo puede caer a más de 10 km de la tormenta, así que si oyes truenos estás lo bastante cerca para que te alcance. Al aire libre no hay ningún lugar seguro. Espera 30 minutos después del último trueno antes de volver a salir.',
   ruleOfThumb: 'Regla práctica: 3 segundos por kilómetro.',
+  logHeading: 'Rayos que has cronometrado',
+  logRow: (t, s, k, mi) => `${t}: ${s} s, ${k} km`,
+  trend: { closer: 'La tormenta se acerca.', away: 'La tormenta se aleja.', steady: 'La tormenta sigue más o menos a la misma distancia.' },
+  waitUntil: (t, n) => `Si no oyes más truenos, espera hasta las ${t} (${n} min) antes de volver a salir.`,
+  allClear: 'Han pasado 30 minutos desde el último trueno que cronometraste.',
+  clearLog: 'Borrar la lista',
+  tableHeading: 'De segundos a distancia',
+  tableCols: { seconds: 'Segundos entre relámpago y trueno', distance: 'Distancia' },
   howHeading: 'Cómo funciona',
   how: 'El destello llega casi al instante, pero el sonido viaja a unos 343 metros por segundo (algo más despacio con aire frío y más rápido con aire cálido). Por eso el retraso del trueno indica la distancia. El resultado depende de lo bien que cuentes, y el trueno de un rayo a más de unos 15 km a menudo no llega a oírse.',
   credit: 'Consejos de seguridad: Servicio Meteorológico Nacional de EE. UU.',
@@ -112,6 +140,18 @@ const pt: ThunderMessages = {
   ruleHeading: 'Ouviu trovão, procure abrigo',
   rule: 'Um raio pode cair a mais de 10 km da tempestade, então, se você ouve trovões, está perto o bastante para ser atingido. Ao ar livre não há lugar seguro. Espere 30 minutos depois do último trovão antes de sair de novo.',
   ruleOfThumb: 'Regra prática: 3 segundos por quilômetro.',
+  logHeading: 'Raios que você cronometrou',
+  logRow: (t, s, k, mi) => `${t}: ${s} s, ${k} km`,
+  trend: {
+    closer: 'A tempestade está se aproximando.',
+    away: 'A tempestade está se afastando.',
+    steady: 'A tempestade continua mais ou menos à mesma distância.',
+  },
+  waitUntil: (t, n) => `Se não ouvir mais trovões, espere até as ${t} (${n} min) antes de voltar para fora.`,
+  allClear: 'Já se passaram 30 minutos desde o último trovão que você cronometrou.',
+  clearLog: 'Limpar a lista',
+  tableHeading: 'De segundos para distância',
+  tableCols: { seconds: 'Segundos entre o relâmpago e o trovão', distance: 'Distância' },
   howHeading: 'Como funciona',
   how: 'O clarão chega quase na hora, mas o som viaja a cerca de 343 metros por segundo (um pouco mais devagar no ar frio, mais rápido no quente). Por isso o atraso do trovão indica a distância. O resultado depende da sua contagem, e o trovão de um raio a mais de uns 15 km muitas vezes nem é ouvido.',
   credit: 'Orientações de segurança: Serviço Nacional de Meteorologia dos EUA.',
@@ -143,6 +183,14 @@ const de: ThunderMessages = {
   ruleHeading: 'Hören Sie Donner, gehen Sie hinein',
   rule: 'Blitze können mehr als 10 km vom Gewitter entfernt einschlagen. Wer Donner hört, ist also nah genug, um getroffen zu werden. Im Freien gibt es keinen sicheren Ort. Warten Sie nach dem letzten Donner 30 Minuten, bevor Sie wieder hinausgehen.',
   ruleOfThumb: 'Faustregel: 3 Sekunden pro Kilometer.',
+  logHeading: 'Gemessene Blitze',
+  logRow: (t, s, k, mi) => `${t} Uhr: ${s} s, ${k} km`,
+  trend: { closer: 'Das Gewitter kommt näher.', away: 'Das Gewitter zieht ab.', steady: 'Das Gewitter bleibt etwa gleich weit entfernt.' },
+  waitUntil: (t, n) => `Wenn kein Donner mehr kommt, warten Sie bis ${t} Uhr (${n} Min.), bevor Sie wieder hinausgehen.`,
+  allClear: 'Seit dem letzten gemessenen Donner sind 30 Minuten vergangen.',
+  clearLog: 'Liste leeren',
+  tableHeading: 'Sekunden in Entfernung',
+  tableCols: { seconds: 'Sekunden zwischen Blitz und Donner', distance: 'Entfernung' },
   howHeading: 'So funktioniert es',
   how: 'Das Licht des Blitzes kommt fast sofort an, der Schall aber legt nur etwa 343 Meter pro Sekunde zurück (in kalter Luft etwas weniger, in warmer etwas mehr). Die Verzögerung des Donners verrät deshalb die Entfernung. Das Ergebnis ist nur so genau wie Ihr Zählen, und den Donner eines Blitzes in mehr als etwa 15 km Entfernung hört man oft gar nicht.',
   credit: 'Sicherheitshinweise: US National Weather Service.',
@@ -173,6 +221,14 @@ const fr: ThunderMessages = {
   ruleHeading: 'Quand le tonnerre gronde, rentrez',
   rule: 'La foudre peut tomber à plus de 10 km de l’orage : si vous entendez le tonnerre, vous êtes assez près pour être touché. Aucun endroit n’est sûr à l’extérieur. Attendez 30 minutes après le dernier coup de tonnerre avant de ressortir.',
   ruleOfThumb: 'Règle simple : 3 secondes par kilomètre.',
+  logHeading: 'Éclairs chronométrés',
+  logRow: (t, s, k, mi) => `${t} : ${s} s, ${k} km`,
+  trend: { closer: 'L’orage se rapproche.', away: 'L’orage s’éloigne.', steady: 'L’orage reste à peu près à la même distance.' },
+  waitUntil: (t, n) => `Si vous n’entendez plus de tonnerre, attendez ${t} (${n} min) avant de ressortir.`,
+  allClear: 'Cela fait 30 minutes depuis le dernier tonnerre chronométré.',
+  clearLog: 'Effacer la liste',
+  tableHeading: 'Des secondes à la distance',
+  tableCols: { seconds: 'Secondes entre l’éclair et le tonnerre', distance: 'Distance' },
   howHeading: 'Comment ça marche',
   how: 'La lumière de l’éclair arrive presque instantanément, mais le son ne parcourt qu’environ 343 mètres par seconde (un peu moins dans l’air froid, un peu plus dans l’air chaud). Le retard du tonnerre donne donc la distance. Le résultat dépend de la précision du comptage, et le tonnerre d’un éclair à plus de 15 km environ n’est souvent pas audible.',
   credit: 'Consignes de sécurité : National Weather Service (États-Unis).',
