@@ -931,3 +931,7 @@ lib/seaTemp.ts gains seaMonths, usualFor and wetsuitFor (unit tests). SeaTempera
 ## Round 113 (2026-12-29): launch rehearsal; old city addresses forward
 
 Owner wants to go public this week (English only in search, Vercel Pro, no money features yet). Launch-mode build passes the build checks; launch-check against it found old flat city addresses (/cities/london) dead since round 104: CountryCitiesPage now forwards them to the country path in every language (client side; never public, so nothing indexed them). launch-check accepts http://localhost for rehearsals and checks /cities/united-kingdom/london. Launch-week steps for the owner are in docs/09-deploying.md. Sunset audit paused at the start (branch audit-sunset, no changes). Checks: 252 unit tests, 189 click-through steps, no broken links.
+
+## Round 114 (2026-12-29): launch settings in site.config.json; daily rebuild from GitHub Actions
+
+Owner asked me to do the launch steps. The Vercel connector only reaches the fantasy project, so launch no longer depends on Vercel environment variables: prerender.mjs and config.ts read site.config.json (domain, domainLive, indexing, langs, verification codes; env vars still override). daily-rebuild.yml replaces the deploy hook. Still with the owner: the domain itself (adding it in Vercel and DNS), the Vercel spend limit, and Search Console / Bing verification codes. Checks: build checks pass, still noindex, 189 click-through steps.
