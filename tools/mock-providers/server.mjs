@@ -1006,7 +1006,8 @@ const server = http.createServer((req, res) => {
     if ((url.searchParams.get('daily') ?? '').includes('sunshine_duration')) {
       // Ten years with a Mediterranean pattern: June and September best for "mild", July and August for "warm".
       const HI = [12, 13, 16, 19, 23, 25, 31, 31, 25, 20, 15, 12], WET = [8, 7, 6, 5, 4, 2, 1, 1, 3, 6, 8, 9], SUN = [4, 5, 6, 8, 9, 11, 12, 11, 9, 6, 4, 3];
-      const daily = { time: [], temperature_2m_max: [], temperature_2m_min: [], precipitation_sum: [], sunshine_duration: [] };
+      // Muggy on half the days of July and August; daylight from about 9 h in December to 15 h in June.
+      const daily = { time: [], temperature_2m_max: [], temperature_2m_min: [], precipitation_sum: [], sunshine_duration: [], daylight_duration: [], dew_point_2m_mean: [] };
       for (let y = 2016; y <= 2025; y++)
         for (let mo = 0; mo < 12; mo++)
           for (let d = 1; d <= 28; d++) {
@@ -1015,6 +1016,8 @@ const server = http.createServer((req, res) => {
             daily.temperature_2m_min.push(HI[mo] - 9);
             daily.precipitation_sum.push(d <= WET[mo] ? 4 : 0);
             daily.sunshine_duration.push(SUN[mo] * 3600);
+            daily.daylight_duration.push((12 - 3 * Math.cos(((mo + 0.5) / 12) * 2 * Math.PI)) * 3600);
+            daily.dew_point_2m_mean.push((mo === 6 || mo === 7) && d <= 14 ? 18 : 10);
           }
       return send(res, 200, JSON.stringify({ daily }));
     }

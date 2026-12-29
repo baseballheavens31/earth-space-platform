@@ -1750,7 +1750,12 @@ await step('best time to visit: weather month by month, in five languages', asyn
   await go('/best-time-to-visit?place=lisbon');
   await page.waitForFunction(() => /usually in May, June, and September\./.test(document.querySelector('#best-months')?.textContent ?? ''), { timeout: 20000 });
   expect((await page.$$('main tbody tr')).length === 12, 'twelve months');
-  await page.click('main fieldset button:nth-of-type(2)');
+  await waitMain(/Wettest in December, with about 40 mm \(1\.6 in\) on 10 days\./);
+  await waitMain(/Driest in July \(4 mm \(0\.2 in\)\)\./);
+  await waitMain(/Most humid in July, when 50% of days feel muggy\./);
+  expect(await page.$('main figure svg[role="img"]'), 'climate chart');
+  expect(await page.$('main a[href="/sea-temperature?place=lisbon"]'), 'sea temperature link');
+  await page.click('main fieldset button:nth-of-type(3)');
   await page.waitForFunction(() => /usually in June, July, August, and September\./.test(document.querySelector('#best-months')?.textContent ?? ''));
   await waitMain(/31 °C \(88 °F\)/);
   await go('/es/mejor-epoca-para-viajar?place=madrid');
@@ -1759,6 +1764,7 @@ await step('best time to visit: weather month by month, in five languages', asyn
   await waitMain(/meist im Mai, Juni und September/);
   await go('/fr/meilleure-periode-pour-partir?place=paris');
   await waitMain(/en général en mai, juin et septembre/);
+  await waitMain(/Le plus humide en juillet/);
   await go('/pt/melhor-epoca-para-viajar?place=sao-paulo');
   await waitMain(/costuma ser em maio, junho e setembro/);
 });
