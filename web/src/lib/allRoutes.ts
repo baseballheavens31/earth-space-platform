@@ -7,6 +7,7 @@ import { eclipseRoutes } from './eclipseRoutes';
 import { monthRoutes } from './monthRoundup';
 import { constellationListRoute, constellationRoutes } from './constellationRoutes';
 import { meteorShowerRoutes } from './meteorShowerPages';
+import { fullMoonMonthRoutes } from './fullMoonPages';
 
 export const STATIC_ROUTES = [
   ...BASE_ROUTES,
@@ -27,4 +28,5 @@ export const STATIC_ROUTES = [
   ...constellationRoutes(),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [constellationListRoute(l), ...constellationRoutes(l)]),
   ...(['en', 'es', 'pt', 'de', 'fr'] as const).flatMap((l) => meteorShowerRoutes(undefined, l)),
+  ...(['en', 'es', 'pt', 'de', 'fr'] as const).flatMap((l) => fullMoonMonthRoutes(undefined, l)),
 ];

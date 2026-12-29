@@ -11,6 +11,7 @@ const MagnitudeLearnPage = lazyPage(() => import('./pages/MagnitudeLearnPage'));
 const SpaceWeatherPage = lazyPage(() => import('./pages/SpaceWeatherPage'));
 const MeteorShowersPage = lazyPage(() => import('./pages/MeteorShowersPage'));
 const MeteorShowerPage = lazyPage(() => import('./pages/MeteorShowerPage'));
+const FullMoonMonthPage = lazyPage(() => import('./pages/FullMoonMonthPage'));
 const EclipsesPage = lazyPage(() => import('./pages/EclipsesPage'));
 const EclipseEventPage = lazyPage(() => import('./pages/EclipseEventPage'), 'Calculating the eclipse…');
 const SeasonsPage = lazyPage(() => import('./pages/SeasonsPage'));
@@ -458,6 +459,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['es', EsHomePage],
   ['es/terremotos', EsTerremotosPage],
   ['es/luna', EsLunaPage],
+  ['es/luna/:month', FullMoonMonthPage],
   ['es/eclipses', EsEclipsesPage],
   ['es/huracanes', EsHuracanesPage],
   ['es/eclipses/:date', EclipseEventPage],
@@ -472,6 +474,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt', IntlHomePage],
   ['pt/eclipses', IntlEclipsesPage],
   ['pt/fases-da-lua', IntlMoonPage],
+  ['pt/fases-da-lua/:month', FullMoonMonthPage],
   ['es/auroras', IntlAuroraPage],
   ['es/amanecer-y-atardecer', SunriseSunsetPage],
   ['es/calendario-lunar', MoonCalendarPage],
@@ -488,7 +491,9 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['de/polarlicht', IntlAuroraPage],
   ['fr/aurores', IntlAuroraPage],
   ['de/mondphasen', IntlMoonPage],
+  ['de/mondphasen/:month', FullMoonMonthPage],
   ['fr/phases-de-la-lune', IntlMoonPage],
+  ['fr/phases-de-la-lune/:month', FullMoonMonthPage],
   ['pt/eclipses/:date', EclipseEventPage],
   ['de', IntlHomePage],
   ['de/finsternisse', IntlEclipsesPage],
@@ -515,6 +520,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['el-nino', ElNinoPage],
   ['starlink', StarlinkPage],
   ['full-moons', FullMoonsPage],
+  ['full-moons/:month', FullMoonMonthPage],
   ['planets', SolarSystemPage],
   ['launches', LaunchesPage],
   ['coverage', CoveragePage],

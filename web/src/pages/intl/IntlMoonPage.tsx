@@ -1,3 +1,4 @@
+import { FullMoonMonthsNav } from '../../components/FullMoonMonthsNav';
 import { useEffect, useMemo, useState } from 'react';
 import { fullMoons } from '@esi/core/calendar';
 import { upcomingLunarEclipses } from '@esi/core/eclipses';
@@ -90,6 +91,7 @@ export default function IntlMoonPage() {
         ))}
         <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <FullMoonMonthsNav />
       <LocaleNote />
     </div>
   );

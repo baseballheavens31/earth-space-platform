@@ -19,6 +19,7 @@ import { CITY_MESSAGES } from '../web/src/i18n/messages/city';
 import { LOCALES, type Locale } from '../web/src/i18n/locales';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { meteorBase, showerBySlug } from '../web/src/lib/meteorShowerPages';
+import { fullMoonBase, monthOfSlug } from '../web/src/lib/fullMoonPages';
 import { showerName } from '../web/src/i18n/messages/meteors';
 
 /** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
@@ -245,6 +246,29 @@ const T = {
       '.',
     ],
   },
+  moonToCalendar: {
+    en: (m: string) => [
+      `For the full moons either side of ${m}, open `,
+      `the full moon calendar for the next twelve months, ${m} included`,
+      '.',
+    ],
+    es: (m: string) => [
+      `Para ver las lunas llenas antes y después de ${m}, abre `,
+      `las fases de la Luna de los próximos meses, ${m} incluido`,
+      '.',
+    ],
+    pt: (m: string) => [`Para as luas cheias antes e depois de ${m}, abra `, `as fases da Lua dos próximos meses, incluindo ${m}`, '.'],
+    de: (m: string) => [
+      `Für die Vollmonde vor und nach dem ${m} öffnen Sie `,
+      `die Mondphasen der kommenden Monate, den ${m} eingeschlossen`,
+      '.',
+    ],
+    fr: (m: string) => [
+      `Pour les pleines lunes autour du mois ${/^[aeiouâéèêîôh]/i.test(m) ? 'd’' : 'de '}${m}, ouvrez `,
+      `les phases de la Lune des prochains mois, ${m} compris`,
+      '.',
+    ],
+  },
   learnToHub: {
     en: (t: string) => [`${t} is one of several explainers: see `, 'the full set of plain-language science guides', '.'],
   },
@@ -308,6 +332,16 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
     if (!sh) return undefined;
     const [b, a, e] = T.showerToList[l](showerName(sh.name, l));
     return [mBase, b, a, e];
+  }
+  const fBase = fullMoonBase(l);
+  if (path.startsWith(`${fBase}/`) && routes.has(fBase)) {
+    const k = monthOfSlug(path.slice(fBase.length + 1));
+    if (k < 0) return undefined;
+    const mn = new Intl.DateTimeFormat(l === 'en' ? 'en-US' : LOCALES[l].intl, { month: 'long', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(2001, k, 15)),
+    );
+    const [b, a, e] = T.moonToCalendar[l](mn);
+    return [fBase, b, a, e];
   }
   if (l === 'en' && path.startsWith('/learn/') && routes.has('/learn')) {
     const [b, a, e] = T.learnToHub.en(title.split(':')[0]!.trim());

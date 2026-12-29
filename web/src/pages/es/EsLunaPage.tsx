@@ -1,3 +1,4 @@
+import { FullMoonMonthsNav } from '../../components/FullMoonMonthsNav';
 import { useEffect, useMemo, useState } from 'react';
 import { fullMoons } from '@esi/core/calendar';
 import { upcomingLunarEclipses } from '@esi/core/eclipses';
@@ -47,8 +48,8 @@ export default function EsLunaPage() {
           </h2>
           <p className="mt-1 font-display text-4xl">{phaseEs(moon.phaseName)}</p>
           <p className="mt-2">
-            Iluminada al {Math.round(moon.illuminatedFraction * 100)} %, {moon.waxing ? 'creciendo' : 'menguando'}. Edad: {moon.ageDays.toFixed(1).replace('.', ',')} días
-            desde la luna nueva.
+            Iluminada al {Math.round(moon.illuminatedFraction * 100)} %, {moon.waxing ? 'creciendo' : 'menguando'}. Edad:{' '}
+            {moon.ageDays.toFixed(1).replace('.', ',')} días desde la luna nueva.
           </p>
           <p className="mt-1 text-muted">
             Próxima luna llena: {dateEs(next.time, { weekday: 'long', day: 'numeric', month: 'long' }, tz)}
@@ -65,7 +66,9 @@ export default function EsLunaPage() {
         <ul className="mt-4 list-none divide-y divide-border p-0">
           {rows.map((m) => (
             <li key={m.time.toISOString()} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-              <span className="font-medium first-letter:uppercase">{dateEs(m.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, tz)}</span>
+              <span className="font-medium first-letter:uppercase">
+                {dateEs(m.time, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, tz)}
+              </span>
               <span className="text-muted">
                 {dateEs(m.time, { hour: '2-digit', minute: '2-digit' }, tz)}
                 {m.size === 'supermoon' && ' · superluna'}
@@ -80,15 +83,17 @@ export default function EsLunaPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="font-display text-2xl">Por qué cambia la Luna</h2>
         <p className="mt-3">
-          El Sol siempre ilumina media Luna. Mientras gira alrededor de la Tierra vemos una parte mayor o menor de esa mitad iluminada: de luna nueva a luna llena y
-          vuelta, en unos 29,5 días. En el hemisferio sur la Luna se ve al revés: la parte iluminada de la luna creciente queda a la izquierda.
+          El Sol siempre ilumina media Luna. Mientras gira alrededor de la Tierra vemos una parte mayor o menor de esa mitad iluminada: de
+          luna nueva a luna llena y vuelta, en unos 29,5 días. En el hemisferio sur la Luna se ve al revés: la parte iluminada de la luna
+          creciente queda a la izquierda.
         </p>
         <p className="mt-3">
-          Una superluna es una luna llena cerca del punto más próximo de su órbita: se ve un poco más grande y brillante, aunque la diferencia es difícil de notar a
-          simple vista.
+          Una superluna es una luna llena cerca del punto más próximo de su órbita: se ve un poco más grande y brillante, aunque la
+          diferencia es difícil de notar a simple vista.
         </p>
         <p className="mt-3 text-sm text-muted">Cálculos astronómicos propios con la biblioteca Astronomy Engine.</p>
       </section>
+      <FullMoonMonthsNav />
       <EsNote path="/es/luna" />
     </div>
   );

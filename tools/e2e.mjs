@@ -1787,6 +1787,25 @@ await step('white Christmas odds from 30 years of snow, in five languages', asyn
   await page.waitForFunction(() => /12 dos últimos 30 anos/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
 });
 
+await step('one page per month’s full moon, in five languages', async () => {
+  await go('/full-moons/january?place=new-york');
+  await waitMain(/Full moon in January 2027/);
+  await waitMain(/The Wolf Moon is full on January \d+/);
+  await waitMain(/wolves heard howling/);
+  await waitMain(/It rises \w{3} \d{1,2}:\d\d\s?[AP]M and sets \w{3} \d{1,2}:\d\d\s?[AP]M\./);
+  expect(await page.$('#moon-facts a[href^="/constellations/"]'), 'constellation link');
+  expect((await page.$$('#moon-years-table tbody tr')).length === 5, 'five years');
+  await go('/full-moons');
+  expect(await page.$('#full-moon-months-nav a[href="/full-moons/august"]'), 'calendar links to month pages');
+  await go('/de/mondphasen/september?place=berlin');
+  await waitMain(/Vollmond im September 2027/);
+  await waitMain(/Warum er Erntemond heißt/);
+  await go('/fr/phases-de-la-lune/august');
+  await waitMain(/Pleine lune en août 2027/);
+  await go('/full-moons/smarch');
+  await waitMain(/Nothing recorded at this address/);
+});
+
 await step('one page per meteor shower, in five languages', async () => {
   await go('/meteor-showers/perseids?place=london');
   await waitMain(/Perseids 20\d\d/);

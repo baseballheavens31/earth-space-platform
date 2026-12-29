@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Full moons (/full-moons, now with one page per month, and translations) — best after round 122
+
+Queries checked: "full moon january 2027", "wolf moon 2027", "harvest moon 2027", "next full moon", and translations ("luna llena enero 2027", "Vollmond Januar 2027", "pleine lune janvier 2027"). Leaders: timeanddate (a page per full moon with local times), the Old Farmer's Almanac (names and meanings), NASA's moon guide, news explainers each month. Month pages rank for month searches. We had a 12-month calendar (English) and moon phase pages in the other four languages.
+
+Added in round 122: a page for each calendar month in all five languages (60 pages, /full-moons/january, /de/mondphasen/january and so on, titled with the next one and its name): exact local date and time, distance (supermoon or micromoon), the constellation it is in (linked), a Blue Moon when there is one, a lunar eclipse when there is one; moonrise and moonset for the visitor's place; why it has its name (written for this site); the same month's full moon for the next five years with names (Harvest Moon by the equinox rule, so September and October change year to year); links to the other months. The English calendar and the four moon phase pages link to all twelve. Name translations follow what each language's media use (Luna del Lobo, Wolfsmond, Lune du loup).
+
 ## Meteor showers (/meteor-showers, now with one page per shower, and translations) — best after round 121
 
 Queries checked: "meteor shower tonight", "quadrantids 2027", "perseids 2027", "geminids 2027 best time", and translations. Leaders: timeanddate (a page per shower with local times, radiant and Moon), EarthSky and the American Meteor Society (per-shower guides), IMO (calendar). The per-shower pages are what rank for "<shower> <year>". We had one page: next peak for your place, upcoming peaks and a yearly calendar.
