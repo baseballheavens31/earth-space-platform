@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Sunset and sunrise forecast (/sunset-forecast and translations) — best for free pages after round 115
+
+Queries checked: "sunset forecast", "will the sunset be good tonight", "sunrise forecast", "golden hour today", and the four translations. Leaders: SunsetWx (sunset and sunrise quality maps), Alpenglow and Sunsethue (scores with cloud layers), PhotoPills and timeanddate (golden and blue hour, sun direction). We rated seven sunsets from low, middle and high cloud with the reason.
+
+Added in round 115 to all five languages: a sunrise rating for every day from the same cloud rule; golden hour (Sun from 6° up to 4° down) and blue hour (4° to 6° down) for each sunrise and sunset, from astronomy-engine; and the compass direction of the Sun at sunrise and sunset. Titles, ledes and descriptions now say sunrise and golden hour. Ahead: rating, golden and blue hour and direction together for any place, free, in five languages (SunsetWx shows quality but not golden hour; PhotoPills shows golden hour but no quality). Behind: no quality map (SunsetWx), and no aerosol or haze input.
+
 ## Sea temperature (/sea-temperature and translations) — best after round 112
 
 Queries checked: "sea temperature <place>", "water temperature <beach>", "temperatura del mar <lugar>", "wassertemperatur <ort>", "température de la mer <lieu>". Leaders: seatemperature.info and seatemperature.org (today plus monthly averages, warmest month), surf-forecast and Magicseaweed successors (waves, wetsuit advice), weather.com/AccuWeather beach pages and national agencies. We had today's water temperature with how it feels for a swim, distance offshore and seven days of waves.

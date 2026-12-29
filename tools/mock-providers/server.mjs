@@ -942,17 +942,18 @@ const server = http.createServer((req, res) => {
       }
       return send(res, 200, JSON.stringify({ hourly }));
     }
-    // Seven evenings, sunset 18:41: great, rain, low overcast, clear, then broken high cloud (great).
+    // Seven evenings, sunset 18:41: great, rain, low overcast, clear, then broken high cloud (great). Every sunrise (06:12) is clear.
     const plan = [[5, 40, 50, 0], [30, 60, 60, 3], [95, 20, 10, 0], [0, 0, 0, 0], [20, 10, 30, 0], [20, 10, 30, 0], [20, 10, 30, 0]];
-    const daily = { time: [], sunset: [] }, hourly = { time: [], cloud_cover_low: [], cloud_cover_mid: [], cloud_cover_high: [], precipitation: [] };
+    const daily = { time: [], sunset: [], sunrise: [] }, hourly = { time: [], cloud_cover_low: [], cloud_cover_mid: [], cloud_cover_high: [], precipitation: [] };
     plan.forEach(([lo, mi, hi, rain], i) => {
       const date = new Date(Date.UTC(2027, 3, 20 + i)).toISOString().slice(0, 10);
       daily.time.push(date);
       daily.sunset.push(`${date}T18:41`);
+      daily.sunrise.push(`${date}T06:12`);
       for (let h = 0; h < 24; h++) {
         const at = h === 19;
         hourly.time.push(`${date}T${String(h).padStart(2, '0')}:00`);
-        hourly.cloud_cover_low.push(at ? lo : 100);
+        hourly.cloud_cover_low.push(at ? lo : h === 6 ? 0 : 100);
         hourly.cloud_cover_mid.push(at ? mi : 0);
         hourly.cloud_cover_high.push(at ? hi : 0);
         hourly.precipitation.push(at ? rain : 0);
