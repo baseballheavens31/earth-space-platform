@@ -1883,10 +1883,13 @@ await step('laundry drying forecast for a week, in five languages', async () => 
   expect(levels.join(',') === 'Great,Keep it indoors,Good,Poor,Poor,Poor,Poor', 'levels: ' + levels.join(','));
   await waitMain(/Best dry hours: 8 AM to 7 PM/);
   await waitMain(/Best dry hours: 1 PM to 7 PM/);
+  await waitMain(/Best day to hang washing out this week: Today\./);
+  await waitMain(/Roughly 0\.5 h for shirts and light things, 1 h for jeans and towels/);
   await go('/es/tender-la-ropa?place=madrid');
   await waitMain(/Excelente/);
   await go('/de/waesche-trocknen-wetter?place=berlin');
   await waitMain(/Lieber drinnen/);
+  await waitMain(/Bester Tag zum Wäscheaufhängen diese Woche/);
   await go('/fr/secher-le-linge-dehors?place=paris');
   await waitMain(/de 08:00 à 19:00/);
   await go('/pt/secar-roupa-no-varal?place=sao-paulo');

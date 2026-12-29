@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Laundry drying forecast (/laundry-drying-forecast and translations) — best after round 119
+
+Queries checked: "drying forecast", "good day to hang washing out", "washing line weather", and the four translations. Leaders: drying-index apps and pages (UK ones mostly), general forecasts with humidity and wind, and the odd washing-line forecast site. They rate each day, give dry hours, warn of showers and wind, and some estimate drying times. We rated seven days from vapour pressure deficit and wind with the best dry window and conditions.
+
+Added in round 119 to all five languages: the best day of the week (or a plain "no good drying day this week" with the indoor alternative); "rain is likely from 3 PM: bring it in before then" when rain ends the window; rough drying times for light and heavy items, labelled as a guide; and a windy warning. Ahead: any place, physics-based score, five languages. Behind: no pollen-on-washing warning outside Europe (we have pollen only where CAMS covers it).
+
 ## Thunder distance (/thunder-distance and translations) — best after round 118
 
 Queries checked: "how far away is lightning", "lightning distance calculator", "thunder seconds to miles", and the four translations. Leaders: NWS lightning safety pages (30-30 rule, "when thunder roars, go indoors"), Omni and other calculators, and explainer articles with a seconds-to-distance table. We had a tap timer (flash, then thunder), typed seconds, air-temperature correction, risk bands and the 30-30 rule.
