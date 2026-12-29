@@ -5,7 +5,7 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
-import { dryingDays, type DryDay, type DryHourly, type DryLevel } from '../lib/laundry';
+import { bestDryDay, dryingDays, type DryDay, type DryHourly, type DryLevel } from '../lib/laundry';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -81,21 +81,39 @@ export default function LaundryDryingPage() {
       {!days && !error && <LoadingBlock label={m.loading} />}
       {error && <ErrorState title={m.unavailable} message={m.retry} onRetry={() => setAttempt((a) => a + 1)} />}
       {days && (
-        <ol id="drying-days" className="mt-8 grid gap-3 sm:grid-cols-2">
-          {days.map((d, i) => (
-            <li key={d.date} className={`rounded-xl border border-border p-4 ${i === 0 ? 'sm:col-span-2' : ''}`}>
-              <h2 className="text-lg">{dayName(d.date, i)}</h2>
-              <p className="mt-2">
-                <span className={`inline-block rounded-md px-2.5 py-0.5 font-medium ${LEVEL_STYLE[d.level]}`}>{m.levels[d.level]}</span>
-              </p>
-              <p className="mt-2">{m.advice[d.level]}</p>
-              {d.window && <p className="mt-1">{m.window(hourLabel(d.window[0]), hourLabel(d.window[1]))}</p>}
-              {d.window && d.temp != null && d.humidity != null && d.wind != null && (
-                <p className="mt-1 text-sm text-muted">{m.conditions(temp(d.temp), f.pct(d.humidity / 100), wind(d.wind))}</p>
-              )}
-            </li>
-          ))}
-        </ol>
+        <>
+          <p className="mt-8 max-w-prose font-display text-xl" id="best-dry-day">
+            {(() => {
+              const b = bestDryDay(days);
+              return b ? m.bestDay(dayName(b.date, days.indexOf(b))) : m.noBestDay;
+            })()}
+          </p>
+          <ol id="drying-days" className="mt-4 grid gap-3 sm:grid-cols-2">
+            {days.map((d, i) => (
+              <li key={d.date} className={`rounded-xl border border-border p-4 ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                <h2 className="text-lg">{dayName(d.date, i)}</h2>
+                <p className="mt-2">
+                  <span className={`inline-block rounded-md px-2.5 py-0.5 font-medium ${LEVEL_STYLE[d.level]}`}>{m.levels[d.level]}</span>
+                </p>
+                <p className="mt-2">{m.advice[d.level]}</p>
+                {d.window && <p className="mt-1">{m.window(hourLabel(d.window[0]), hourLabel(d.window[1]))}</p>}
+                {d.rainFrom != null && <p className="mt-1 font-medium">{m.bringIn(hourLabel(d.rainFrom))}</p>}
+                {d.dryHours && (
+                  <p className="mt-1">
+                    {m.dryTimes(
+                      m.hours(f.num(d.dryHours.light, d.dryHours.light % 1 ? 1 : 0)),
+                      m.hours(f.num(d.dryHours.heavy, d.dryHours.heavy % 1 ? 1 : 0)),
+                    )}
+                  </p>
+                )}
+                {d.windy && d.level !== 'none' && <p className="mt-1">{m.windy}</p>}
+                {d.window && d.temp != null && d.humidity != null && d.wind != null && (
+                  <p className="mt-1 text-sm text-muted">{m.conditions(temp(d.temp), f.pct(d.humidity / 100), wind(d.wind))}</p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
       )}
 
       <section aria-labelledby="how" className="mt-12 max-w-prose">

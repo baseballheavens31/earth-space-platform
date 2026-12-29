@@ -24,6 +24,12 @@ export interface DryDay {
   humidity: number | null;
   wind: number | null;
   vpd: number | null;
+  /** Local hour when rain is likely to start right after the window, if it ends because of rain. */
+  rainFrom: number | null;
+  /** Rough drying times in hours for light items (shirts) and heavy ones (jeans, towels); null when no window. */
+  dryHours: { light: number; heavy: number } | null;
+  /** Wind strong enough to pull washing off the line (average 35 km/h or more in the window). */
+  windy: boolean;
 }
 
 const FIRST = 8;
@@ -39,6 +45,24 @@ export function dryLevel(vpd: number, wind: number, hours: number): DryLevel {
   if (score >= 0.3) return 'fair';
   return 'poor';
 }
+
+/**
+ * Rough hours to dry outdoors: a load that needs `k` "score-hours" (score = VPD × wind factor, as in dryLevel).
+ * Tuned so a good day (score 1) dries shirts in about an hour and a quarter and towels in about three;
+ * rounded to the half hour and capped at 10. A guide only: fabric, load and sun change it a lot.
+ */
+export const dryTime = (k: number, score: number) => Math.min(10, Math.max(0.5, Math.round((k / score) * 2) / 2));
+
+const ORDER: DryLevel[] = ['none', 'poor', 'fair', 'good', 'great'];
+/** The best day by level, then by drying power; null when no day is better than poor. */
+export const bestDryDay = (days: DryDay[]): DryDay | null => {
+  const best = days.reduce<DryDay | null>((a, d) => {
+    if (!a) return d;
+    const byLevel = ORDER.indexOf(d.level) - ORDER.indexOf(a.level);
+    return byLevel > 0 || (byLevel === 0 && (d.vpd ?? 0) > (a.vpd ?? 0)) ? d : a;
+  }, null);
+  return best && ORDER.indexOf(best.level) >= ORDER.indexOf('fair') ? best : null;
+};
 
 export function dryingDays(h: DryHourly): DryDay[] {
   const byDay = new Map<string, number[]>();
@@ -65,6 +89,9 @@ export function dryingDays(h: DryHourly): DryDay[] {
     const wind = val(h.wind_speed_10m);
     const level = best.length && vpd != null ? dryLevel(vpd, wind ?? 0, best.length) : 'none';
     const startHour = best.length ? Number(h.time[best[0]!]!.slice(11, 13)) : 0;
+    const after = best.length ? idx[idx.indexOf(best[best.length - 1]!) + 1] : undefined;
+    const rainFrom = after != null && !dry(after) ? Number(h.time[after]!.slice(11, 13)) : null;
+    const score = vpd != null ? vpd * (1 + Math.min(wind ?? 0, 40) / 20) : 0;
     out.push({
       date,
       level,
@@ -73,6 +100,9 @@ export function dryingDays(h: DryHourly): DryDay[] {
       humidity: val(h.relative_humidity_2m),
       wind,
       vpd,
+      rainFrom: level === 'none' ? null : rainFrom,
+      dryHours: level === 'none' || score <= 0 ? null : { light: dryTime(1.2, score), heavy: dryTime(3, score) },
+      windy: (wind ?? 0) >= 35,
     });
   }
   return out;

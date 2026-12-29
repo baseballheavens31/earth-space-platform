@@ -18,6 +18,12 @@ export interface LaundryMessages {
   advice: Record<DryLevel, string>;
   window: (from: string, to: string) => string;
   conditions: (temp: string, humidity: string, wind: string) => string;
+  bestDay: (day: string) => string;
+  noBestDay: string;
+  bringIn: (time: string) => string;
+  dryTimes: (light: string, heavy: string) => string;
+  windy: string;
+  hours: (h: string) => string;
   howHeading: string;
   how: string;
   tips: string;
@@ -47,6 +53,12 @@ const en: LaundryMessages = {
   },
   window: (a, b) => `Best dry hours: ${a} to ${b}`,
   conditions: (t, h, w) => `${t}, humidity ${h}, wind ${w}`,
+  bestDay: (d) => `Best day to hang washing out this week: ${d}.`,
+  noBestDay: 'No good drying day outdoors this week: use a rack indoors near an open window or a dryer.',
+  bringIn: (t) => `Rain is likely from ${t}: bring it in before then.`,
+  dryTimes: (l, h) => `Roughly ${l} for shirts and light things, ${h} for jeans and towels in full sun or a breeze.`,
+  windy: 'Windy: peg everything well.',
+  hours: (h) => `${h} h`,
   howHeading: 'How the forecast works',
   how: 'Washing dries fastest when the air can take up a lot of water and a breeze carries the damp air away. The forecast looks at daytime hours between 8 am and 7 pm, finds the longest stretch without rain or a strong chance of it, and rates it from how much more water the air could hold (the vapour pressure deficit) and the wind. Warm, dry, breezy afternoons are best; cool, humid, still days are slow even without rain.',
   tips: 'In winter, even a fair day helps: clothes lose most of their water outside and finish quickly indoors. Thick items dry faster turned inside out and well spaced.',
@@ -76,6 +88,12 @@ const es: LaundryMessages = {
   },
   window: (a, b) => `Mejores horas sin lluvia: de ${a} a ${b}`,
   conditions: (t, h, w) => `${t}, humedad ${h}, viento ${w}`,
+  bestDay: (d) => `Mejor día para tender la ropa esta semana: ${d}.`,
+  noBestDay: 'No hay un buen día para secar fuera esta semana: usa un tendedero dentro, cerca de una ventana abierta, o la secadora.',
+  bringIn: (t) => `Es probable que llueva desde las ${t}: recógela antes.`,
+  dryTimes: (l, h) => `Más o menos ${l} para camisetas y prendas finas y ${h} para vaqueros y toallas, con sol o brisa.`,
+  windy: 'Viento fuerte: sujeta bien todo con pinzas.',
+  hours: (h) => `${h} h`,
   howHeading: 'Cómo funciona la previsión',
   how: 'La ropa se seca antes cuando el aire puede absorber mucha agua y la brisa se lleva el aire húmedo. La previsión mira las horas de luz entre las 8 y las 19, busca el tramo más largo sin lluvia ni alta probabilidad de lluvia y lo califica según cuánta agua más podría contener el aire (el déficit de presión de vapor) y el viento. Las tardes cálidas, secas y con brisa son las mejores; los días frescos, húmedos y sin viento secan despacio aunque no llueva.',
   tips: 'En invierno, incluso un día regular ayuda: la ropa pierde fuera la mayor parte del agua y termina de secarse rápido dentro. Las prendas gruesas se secan antes del revés y bien separadas.',
@@ -105,6 +123,12 @@ const pt: LaundryMessages = {
   },
   window: (a, b) => `Melhores horas sem chuva: das ${a} às ${b}`,
   conditions: (t, h, w) => `${t}, umidade ${h}, vento ${w}`,
+  bestDay: (d) => `Melhor dia para estender a roupa nesta semana: ${d}.`,
+  noBestDay: 'Nenhum bom dia para secar ao ar livre nesta semana: use um varal dentro de casa perto de uma janela aberta ou a secadora.',
+  bringIn: (t) => `Deve chover a partir das ${t}: recolha antes disso.`,
+  dryTimes: (l, h) => `Cerca de ${l} para camisetas e peças leves e ${h} para jeans e toalhas, com sol ou vento.`,
+  windy: 'Ventando forte: prenda tudo bem com prendedores.',
+  hours: (h) => `${h} h`,
   howHeading: 'Como a previsão funciona',
   how: 'A roupa seca mais rápido quando o ar consegue absorver muita água e uma brisa leva embora o ar úmido. A previsão olha as horas de luz entre 8h e 19h, encontra o trecho mais longo sem chuva nem grande chance de chuva e o classifica pela quantidade de água que o ar ainda poderia absorver (o déficit de pressão de vapor) e pelo vento. Tardes quentes, secas e com brisa são as melhores; dias frescos, úmidos e sem vento secam devagar mesmo sem chuva.',
   tips: 'No inverno, até um dia regular ajuda: a roupa perde lá fora a maior parte da água e termina de secar rápido dentro de casa. Peças grossas secam mais rápido do avesso e bem espaçadas.',
@@ -134,6 +158,12 @@ const de: LaundryMessages = {
   },
   window: (a, b) => `Beste trockene Stunden: ${a} bis ${b}`,
   conditions: (t, h, w) => `${t}, Luftfeuchte ${h}, Wind ${w}`,
+  bestDay: (d) => `Bester Tag zum Wäscheaufhängen diese Woche: ${d}.`,
+  noBestDay: 'Diese Woche kein guter Tag zum Trocknen draußen: Wäscheständer drinnen an einem offenen Fenster oder Trockner.',
+  bringIn: (t) => `Ab ${t} Uhr ist Regen wahrscheinlich: vorher abnehmen.`,
+  dryTimes: (l, h) => `Etwa ${l} für Hemden und leichte Sachen, ${h} für Jeans und Handtücher, bei Sonne oder Wind.`,
+  windy: 'Windig: alles gut festklammern.',
+  hours: (h) => `${h} Std.`,
   howHeading: 'So funktioniert die Vorhersage',
   how: 'Wäsche trocknet am schnellsten, wenn die Luft viel Wasser aufnehmen kann und eine Brise die feuchte Luft wegträgt. Die Vorhersage betrachtet die hellen Stunden zwischen 8 und 19 Uhr, sucht den längsten Abschnitt ohne Regen oder hohe Regenwahrscheinlichkeit und bewertet ihn danach, wie viel Wasser die Luft noch aufnehmen könnte (das Sättigungsdefizit), und nach dem Wind. Warme, trockene, windige Nachmittage sind am besten; kühle, feuchte, windstille Tage trocknen langsam, auch ohne Regen.',
   tips: 'Im Winter hilft selbst ein mäßiger Tag: Draußen verliert die Wäsche das meiste Wasser und trocknet drinnen schnell fertig. Dicke Teile trocknen schneller auf links gedreht und mit Abstand aufgehängt.',
@@ -163,6 +193,12 @@ const fr: LaundryMessages = {
   },
   window: (a, b) => `Meilleures heures sans pluie : de ${a} à ${b}`,
   conditions: (t, h, w) => `${t}, humidité ${h}, vent ${w}`,
+  bestDay: (d) => `Meilleur jour pour étendre le linge cette semaine : ${d}.`,
+  noBestDay: 'Pas de bon jour pour sécher dehors cette semaine : un étendoir à l’intérieur près d’une fenêtre ouverte, ou le sèche-linge.',
+  bringIn: (t) => `De la pluie est probable à partir de ${t} : rentrez le linge avant.`,
+  dryTimes: (l, h) => `Environ ${l} pour les chemises et le linge léger, ${h} pour les jeans et les serviettes, au soleil ou au vent.`,
+  windy: 'Venteux : fixez bien le tout avec des pinces.',
+  hours: (h) => `${h} h`,
   howHeading: 'Comment fonctionne la prévision',
   how: 'Le linge sèche plus vite quand l’air peut absorber beaucoup d’eau et qu’un vent emporte l’air humide. La prévision regarde les heures de jour entre 8 h et 19 h, cherche la plus longue période sans pluie ni forte probabilité de pluie, et la note selon la quantité d’eau que l’air pourrait encore contenir (le déficit de pression de vapeur) et le vent. Les après-midi chauds, secs et venteux sont les meilleurs ; les journées fraîches, humides et sans vent sèchent lentement même sans pluie.',
   tips: 'En hiver, même une journée moyenne aide : le linge perd dehors l’essentiel de son eau et finit vite de sécher à l’intérieur. Les pièces épaisses sèchent plus vite retournées et bien espacées.',
