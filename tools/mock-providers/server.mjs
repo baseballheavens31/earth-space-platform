@@ -838,6 +838,19 @@ const server = http.createServer((req, res) => {
       const lv = time.map((_, i) => (inland ? null : Math.round(1.8 * Math.cos((2 * Math.PI * (i - 3)) / 12.42) * 1000) / 1000));
       return send(res, 200, JSON.stringify({ latitude: lat - 0.04, longitude: lon - 0.04, utc_offset_seconds: 0, hourly: { time, sea_level_height_msl: lv } }));
     }
+    if ((url.searchParams.get('daily') ?? '').includes('sea_surface_temperature_mean')) {
+      // Past daily sea temperature: 13 °C in February to 21 °C in late August, 2024 a little warmer; none inland.
+      const lat = Number(url.searchParams.get('latitude')), lon = Number(url.searchParams.get('longitude'));
+      const inland = Math.abs(lat - 40.42) < 0.2 && Math.abs(lon + 3.7) < 0.2;
+      const t0 = Date.parse(`${url.searchParams.get('start_date')}T00:00:00Z`), t1 = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
+      const time = [], sst = [];
+      for (let t = t0; t <= t1; t += 86_400_000) {
+        const d = new Date(t), doy = (t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000;
+        time.push(d.toISOString().slice(0, 10));
+        sst.push(inland ? null : Math.round((17 + 4 * Math.cos((2 * Math.PI * (doy - 235)) / 365) + (d.getUTCFullYear() === 2024 ? 0.4 : 0)) * 100) / 100);
+      }
+      return send(res, 200, JSON.stringify({ daily: { time, sea_surface_temperature_mean: sst } }));
+    }
     // Sea near coastal points (longitude east of -10 and lat under 45, or the US coasts); null inland (Madrid).
     const lat = Number(url.searchParams.get('latitude')), lon = Number(url.searchParams.get('longitude'));
     const inland = Math.abs(lat - 40.42) < 0.2 && Math.abs(lon + 3.7) < 0.2;
