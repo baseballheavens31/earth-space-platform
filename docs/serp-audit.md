@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Rainbow forecast (/rainbow-forecast and translations) — best after round 120
+
+Queries checked: "rainbow forecast", "when can you see a rainbow", "where to look for a rainbow", and the four translations. Few dedicated tools; results are explainers (Met Office, NOAA, science sites) on the 42° rule and standing with the sun behind you, plus a couple of apps. We had the hours with a low sun and showers in the next seven days and which way to face.
+
+Added in round 120 to all five languages: today's window when the Sun is low enough (before the morning time and after the afternoon time it passes 42°, or all day in winter, or not at all in the polar night), from astronomy-engine; how high the top of the bow will stand, in degrees and fists at arm's length; and a note on the fainter, reversed second bow about 9° outside. Ahead: a forecast plus the geometry for any place, in five languages.
+
 ## Laundry drying forecast (/laundry-drying-forecast and translations) — best after round 119
 
 Queries checked: "drying forecast", "good day to hang washing out", "washing line weather", and the four translations. Leaders: drying-index apps and pages (UK ones mostly), general forecasts with humidity and wind, and the odd washing-line forecast site. They rate each day, give dry hours, warn of showers and wind, and some estimate drying times. We rated seven days from vapour pressure deficit and wind with the best dry window and conditions.

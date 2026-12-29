@@ -955,3 +955,7 @@ lib/thunder.ts gains stormTrend and ALL_CLEAR_MS (tests). ThunderDistancePage ke
 ## Round 119 (2026-12-29): laundry forecast adds best day, bring-in time, drying times, windy warning (audit)
 
 lib/laundry.ts gains rainFrom, dryHours (dryTime), windy and bestDryDay (tests). LaundryDryingPage shows them in five languages. Checks: 262 unit tests, 189 click-through steps, no broken links, accessibility clean.
+
+## Round 120 (2026-12-29): rainbow forecast adds today's low-sun window, bow height, second bow (audit)
+
+lib/rainbow.ts gains rainbowSun and secondTopAlt (tests incl. summer split, winter all day, polar night). RainbowForecastPage shows them in five languages. Checks: 265 unit tests, 189 click-through steps, no broken links, accessibility clean. All nine newer tools are now audited.
