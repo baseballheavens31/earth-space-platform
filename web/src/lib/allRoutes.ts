@@ -6,6 +6,7 @@ import { simpleRoutes } from './simpleRoutes';
 import { eclipseRoutes } from './eclipseRoutes';
 import { monthRoutes } from './monthRoundup';
 import { constellationListRoute, constellationRoutes } from './constellationRoutes';
+import { meteorShowerRoutes } from './meteorShowerPages';
 
 export const STATIC_ROUTES = [
   ...BASE_ROUTES,
@@ -25,4 +26,5 @@ export const STATIC_ROUTES = [
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [cityListRoute(l), ...cityRoutes(l), ...countryRoutes(l), ...legalRoutes(l)]),
   ...constellationRoutes(),
   ...(['es', 'pt', 'de', 'fr'] as const).flatMap((l) => [constellationListRoute(l), ...constellationRoutes(l)]),
+  ...(['en', 'es', 'pt', 'de', 'fr'] as const).flatMap((l) => meteorShowerRoutes(undefined, l)),
 ];

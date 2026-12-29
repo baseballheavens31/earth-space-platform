@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { METEOR_SHOWERS, showerViewing, solarLongitudeTime, upcomingShowerPeaks } from '@esi/core/meteors';
 import { PageHeader } from '../components/PageHeader';
+import { meteorBase, showerSlug } from '../lib/meteorShowerPages';
 import { MeteorShowers } from '../components/MeteorShowers';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
@@ -116,7 +117,7 @@ export default function MeteorShowersPage() {
               {calendar.map(({ s, typical }) => (
                 <tr key={s.code} className="border-t border-border align-top">
                   <th scope="row" className="py-2 pr-4 font-display text-lg font-semibold">
-                    {showerName(s.name, locale)}
+                    <Link to={`${meteorBase(locale)}/${showerSlug(s)}`}>{showerName(s.name, locale)}</Link>
                   </th>
                   <td className="py-2 pr-4">{dayMonth(typical)}</td>
                   <td className="py-2 pr-4">{m.range(monthDay(s.activity[0]), monthDay(s.activity[1]))}</td>

@@ -10,6 +10,7 @@ const EarthquakeEventPage = lazyPage(() => import('./pages/EarthquakeEventPage')
 const MagnitudeLearnPage = lazyPage(() => import('./pages/MagnitudeLearnPage'));
 const SpaceWeatherPage = lazyPage(() => import('./pages/SpaceWeatherPage'));
 const MeteorShowersPage = lazyPage(() => import('./pages/MeteorShowersPage'));
+const MeteorShowerPage = lazyPage(() => import('./pages/MeteorShowerPage'));
 const EclipsesPage = lazyPage(() => import('./pages/EclipsesPage'));
 const EclipseEventPage = lazyPage(() => import('./pages/EclipseEventPage'), 'Calculating the eclipse…');
 const SeasonsPage = lazyPage(() => import('./pages/SeasonsPage'));
@@ -210,6 +211,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['satellites', SatellitesPage],
   ['sky', SkyPage],
   ['meteor-showers', MeteorShowersPage],
+  ['meteor-showers/:shower', MeteorShowerPage],
   ['eclipses', EclipsesPage],
   ['eclipses/:date', EclipseEventPage],
   ['seasons', SeasonsPage],
@@ -460,9 +462,13 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['es/huracanes', EsHuracanesPage],
   ['es/eclipses/:date', EclipseEventPage],
   ['es/lluvias-de-estrellas', MeteorShowersPage],
+  ['es/lluvias-de-estrellas/:shower', MeteorShowerPage],
   ['pt/chuvas-de-meteoros', MeteorShowersPage],
+  ['pt/chuvas-de-meteoros/:shower', MeteorShowerPage],
   ['de/sternschnuppen', MeteorShowersPage],
+  ['de/sternschnuppen/:shower', MeteorShowerPage],
   ['fr/etoiles-filantes', MeteorShowersPage],
+  ['fr/etoiles-filantes/:shower', MeteorShowerPage],
   ['pt', IntlHomePage],
   ['pt/eclipses', IntlEclipsesPage],
   ['pt/fases-da-lua', IntlMoonPage],

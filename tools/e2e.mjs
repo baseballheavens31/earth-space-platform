@@ -1787,6 +1787,28 @@ await step('white Christmas odds from 30 years of snow, in five languages', asyn
   await page.waitForFunction(() => /12 dos últimos 30 anos/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 30000 });
 });
 
+await step('one page per meteor shower, in five languages', async () => {
+  await go('/meteor-showers/perseids?place=london');
+  await waitMain(/Perseids 20\d\d/);
+  await waitMain(/up to 110 an hour in a perfect sky/);
+  expect(await page.$('#shower-facts a[href="/constellations/perseus"]'), 'radiant links to Perseus');
+  await waitMain(/Best around \d{1,2}:\d\d\s?[AP]M, when the radiant is \d+° up/);
+  await waitMain(/Expect about \d+ an hour/);
+  expect((await page.$$('#shower-years tbody tr')).length === 5, 'five years');
+  await go('/meteor-showers/quadrantids?place=london');
+  await waitMain(/Quadrantids 20\d\d/);
+  await waitMain(/Forecast cloud at that hour: (10|40)%\.|Best around/);
+  await go('/meteor-showers');
+  expect(await page.$('main a[href="/meteor-showers/geminids"]'), 'calendar links to the Geminids page');
+  await go('/de/sternschnuppen/geminids?place=berlin');
+  await waitMain(/Geminiden 20\d\d/);
+  await waitMain(/im Sternbild/);
+  await go('/es/lluvias-de-estrellas/leonidas');
+  await waitMain(/Nothing recorded at this address|No hay nada|página/i);
+  await go('/fr/etoiles-filantes/leonids');
+  await waitMain(/Léonides 20\d\d/);
+});
+
 await step('rainbow forecast: low sun with showers, in five languages', async () => {
   await go('/rainbow-forecast?place=london');
   await waitMain(/When a rainbow is possible/);

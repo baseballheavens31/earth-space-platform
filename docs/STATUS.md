@@ -959,3 +959,7 @@ lib/laundry.ts gains rainFrom, dryHours (dryTime), windy and bestDryDay (tests).
 ## Round 120 (2026-12-29): rainbow forecast adds today's low-sun window, bow height, second bow (audit)
 
 lib/rainbow.ts gains rainbowSun and secondTopAlt (tests incl. summer split, winter all day, polar night). RainbowForecastPage shows them in five languages. Checks: 265 unit tests, 189 click-through steps, no broken links, accessibility clean. All nine newer tools are now audited.
+
+## Round 121 (2026-12-29): one page per meteor shower (50 pages, five languages) (audit)
+
+lib/meteorShowerPages.ts (slugs, radiant constellations, routes), i18n/messages/meteorShower.ts, pages/MeteorShowerPage.tsx; routes in App, allRoutes, PATTERN_TWINS, prerender parentOf; build-page-links showerToList template; calendar links. Mock cloud forecast now 8 days. Site: 3,412 pages. Checks: 265 unit tests, 190 click-through steps, no broken links, structured data, translated pages and internal links pass, accessibility clean.
