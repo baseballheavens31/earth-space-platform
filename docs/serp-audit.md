@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Sea temperature (/sea-temperature and translations) — best after round 112
+
+Queries checked: "sea temperature <place>", "water temperature <beach>", "temperatura del mar <lugar>", "wassertemperatur <ort>", "température de la mer <lieu>". Leaders: seatemperature.info and seatemperature.org (today plus monthly averages, warmest month), surf-forecast and Magicseaweed successors (waves, wetsuit advice), weather.com/AccuWeather beach pages and national agencies. We had today's water temperature with how it feels for a swim, distance offshore and seven days of waves.
+
+Added in round 112 to all five languages: the sea temperature in every month (mean of 2023 to last year's daily means, with the coolest and warmest year), the warmest month and the months at 20 °C or more; today against the usual for this time of year (±7 days, all years); and a wetsuit suggestion from common surf-shop guidance. Titles and descriptions now mention months and wetsuits. Ahead of the leaders: any coastal point in the world (not a fixed list of beaches), today versus usual, wetsuit advice and swim feel on one page, five languages. Behind: only three full years of history in the free marine archive (it starts in late 2022), which the page states; the leaders use longer records.
+
 ## Air quality (/world-air-quality and translations) — best after round 111
 
 Queries checked: "air quality <city>", "aqi <city>", "calidad del aire <ciudad>", "luftqualität <stadt>", "qualité de l'air <ville>". Leaders: IQAir, AccuWeather, aqicn.org, AirNow (US only), BreezoMeter/Google, Plume Labs and national agencies. They give the AQI now with its band and health advice, the main pollutant, pollutant readings (IQAir compares PM2.5 with the WHO guideline), an hourly and daily forecast graph, and some suggest when to be outside. We had the AQI, band, advice, European index, pollutant readings and each day's worst hour.

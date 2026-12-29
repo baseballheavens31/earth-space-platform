@@ -923,3 +923,7 @@ lib/worldWeather.ts asks Open-Meteo for 14 days, more hourly fields and 15-minut
 ## Round 111 (2026-12-28): worldwide air quality, main pollutant, WHO comparison, hourly chart, cleanest hours (audit)
 
 lib/worldAir.ts asks for the US AQI sub-indices and five days, keeps hourly AQI from now on, names the main pollutant, holds the WHO 2021 guideline levels, and finds the cleanest three daylight hours left today (cleanestWindow, unit tests). WorldAirQualityPage shows them in five languages. Checks: 248 unit tests, 188 click-through steps, no broken links, structured data and internal links pass, accessibility clean; live Open-Meteo returns every new field.
+
+## Round 112 (2026-12-28): sea temperature by month, today versus usual, wetsuit (audit)
+
+lib/seaTemp.ts gains seaMonths, usualFor and wetsuitFor (unit tests). SeaTemperaturePage fetches daily sea_surface_temperature_mean from 2023-01-01 to the end of last year (the marine archive starts 2022-11-24) and shows a month table, warmest month, swimmable months, today against usual and a wetsuit line in five languages. Checks: 252 unit tests, 188 click-through steps, no broken links, accessibility clean (fixed a duplicate landmark label).
