@@ -1038,3 +1038,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/cycleCompare.ts` (CYCLE_STARTS, compareCycles, peakStatus; tested); `parseObservedCycle` now keeps F10.7. SolarCyclePage: verdict, radio flux, cycle comparison chart and table.
 - Tests: 305 unit tests, 194 end-to-end steps, accessibility clean.
+
+## Round 138 (2026-12-30): planetary positions (rename and audit)
+
+- /solar-system-map renamed /planetary-positions (vercel.json permanent redirect; nav, search, links, tests and share image updated).
+- `lib/planetPositions.ts` (planetPositions, fmtRa, fmtDec; tested). Sky table with constellation, coordinates, elongation, rise/set, magnitude.
+
+## Round 139 (2026-12-30): planetary alignment (new page)
+
+- `lib/planetParade.ts` (findParades, planetsUp, compassWord; tested). PlanetaryAlignmentPage at /planetary-alignment: next parade, sky view, three-year list for the visitor's place, explainer.
+- Tests: 310 unit tests, 195 end-to-end steps, accessibility checked.

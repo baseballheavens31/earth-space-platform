@@ -74,7 +74,7 @@ export default function WebbImagesPage() {
           cannot see infrared, so each image is given colours: shorter infrared wavelengths are usually shown blue and longer ones red.
         </p>
         <p className="mt-3">
-          See where the planets are on the <Link to="/solar-system-map">solar system map</Link> and how far light travels in the <Link to="/light-travel-time">light travel time</Link> tool.
+          See where the planets are on the <Link to="/planetary-positions">solar system map</Link> and how far light travels in the <Link to="/light-travel-time">light travel time</Link> tool.
         </p>
         <p className="mt-4 text-sm text-muted">
           Images and text: ESA/Webb, NASA &amp; CSA, released under Creative Commons Attribution 4.0; individual images also credit their science teams on

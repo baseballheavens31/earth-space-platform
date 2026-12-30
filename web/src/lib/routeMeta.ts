@@ -665,10 +665,10 @@ export const STATIC_ROUTES: RouteMeta[] = [
       "Whether drought is expected to develop, persist, ease or end where you are, from NOAA's Climate Prediction Center monthly and seasonal outlooks.",
   },
   {
-    path: '/solar-system-map',
-    title: 'Where are the planets right now? Live solar system map',
+    path: '/planetary-positions',
+    title: 'Planetary positions today: where the planets are now',
     description:
-      'A top-down map of the eight planets in their orbits today, from their real orbits, with a slider to watch them move and each planet\u2019s distance from Earth.',
+      'Where every planet is today: its constellation, sky coordinates, rise and set times for your place, distance, and a live map of the solar system.',
   },
   {
     path: '/planet-weight-age',
@@ -819,7 +819,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     title: 'Planet conjunctions calendar: when planets meet in the sky',
     description:
       'When two bright planets pass close together in the sky over the next two years, how close they get and whether they can be seen.',
+  },  {
+    path: '/planetary-alignment',
+    title: `Planetary alignment ${Y}: next planet parade dates`,
+    description: 'Every planet parade in the next three years for your place: which planets line up, what time and where to look, and which need binoculars.',
   },
+
   {
     path: '/retrograde',
     title: 'Planet retrograde dates and why planets seem to go backwards',

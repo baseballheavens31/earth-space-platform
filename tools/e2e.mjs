@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 152 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 153 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -520,7 +520,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 62), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 63), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -955,9 +955,25 @@ await step('drought outlook: monthly and seasonal cards', async () => {
   expect(/Drought likely to ease/.test(await mainText()), 'seasonal card');
 });
 
-await step('solar system map: eight planets, slider and play', async () => {
-  await go('/solar-system-map');
+await step('planetary alignment: next parade, sky view and three-year list', async () => {
+  await go('/planetary-alignment?place=new-york');
+  await page.waitForSelector('#parade-list li', { timeout: 15000 });
+  const t = await mainText();
+  expect(/Planetary alignment and planet parades/.test(await text('h1')), 'heading');
+  expect(/\d planets in the (evening|morning) sky, [A-Z][a-z]{2} \d+ to [A-Z][a-z]{2} \d+/.test(await text('#next-parade')), 'next parade: ' + (await text('#next-parade')));
+  expect((await page.$$('#parade-list li')).length >= 5, 'several parades in three years');
+  expect(!!(await page.$('[aria-label^="Sky at "]')), 'sky view');
+  expect(/For New York\./.test(t) && /Do the planets really line up\?/.test(t), 'place and explainer');
+});
+
+await step('planetary positions: sky table, eight planets on the map, slider and play', async () => {
+  await go('/planetary-positions?place=london');
   await waitMain(/Today/);
+  await page.waitForSelector('#positions-table tbody tr', { timeout: 15000 });
+  const rows = await page.$$eval('#positions-table tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 7 && /^Mercury/.test(rows[0]) && /^Neptune/.test(rows[6]), 'seven planets in the sky table');
+  expect(rows.every((r) => /\d+h \d\dm[+−]\d+° \d\d′/.test(r) && /mag −?\d+\.\d/.test(r)), 'coordinates and brightness: ' + rows[0]);
+  expect(/Planetary positions today/.test(await text('h1')), 'heading uses the keyword');
   expect((await page.$$eval('main svg text', (t) => t.map((x) => x.textContent))).filter((x) => /^(Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune)$/.test(x ?? '')).length === 8, 'eight planet labels');
   await page.$eval('input[type=range]', (el) => {
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;

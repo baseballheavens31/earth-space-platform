@@ -56,7 +56,7 @@ export default function RetrogradePage() {
           months around opposition, when they are closest and brightest. Mercury and Venus do it when they pass between us and the Sun.
         </p>
         <p className="mt-3">
-          Retrograde has no effect on Earth, people or electronics. See the planets’ real positions on the <Link to="/solar-system-map">solar system map</Link>.
+          Retrograde has no effect on Earth, people or electronics. See the planets’ real positions on the <Link to="/planetary-positions">solar system map</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Computed in your browser with astronomy-engine from each planet’s geocentric ecliptic longitude, day by day; dates can be a day off from almanacs.</p>
       </section>

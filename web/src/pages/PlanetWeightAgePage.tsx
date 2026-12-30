@@ -94,7 +94,7 @@ export default function PlanetWeightAgePage() {
           years, so nobody alive has turned one there. The Moon travels round the Sun with Earth, so its year is ours.
         </p>
         <p className="mt-3">
-          See where each planet is on its orbit today on the <Link to="/solar-system-map">solar system map</Link>.
+          See where each planet is on its orbit today on the <Link to="/planetary-positions">solar system map</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Gravity, year and day lengths from NASA’s Planetary Fact Sheet. Weights rounded; local gravity varies slightly across each world.</p>
       </section>

@@ -44,7 +44,7 @@ export default function ExoplanetsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Solar system', to: '/solar-system-map' }, { label: 'Exoplanets' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Solar system', to: '/planetary-positions' }, { label: 'Exoplanets' }]}
         title="Planets around other stars"
         lede="Every confirmed exoplanet, updated weekly from NASA’s Exoplanet Archive: how many there are, how they were found, the nearest ones, and the few that might be rocky and temperate."
       />

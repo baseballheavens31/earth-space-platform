@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "web/dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/solar-system-map", "destination": "/planetary-positions", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/embed/:widget",

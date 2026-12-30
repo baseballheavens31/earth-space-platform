@@ -97,7 +97,7 @@ export default function LightTravelTimePage() {
           not with a joystick. When we see Andromeda, we see light that left it before modern humans existed.
         </p>
         <p className="mt-3">
-          See where the planets are on the <Link to="/solar-system-map">solar system map</Link>, or how far the universe goes back on the{' '}
+          See where the planets are on the <Link to="/planetary-positions">solar system map</Link>, or how far the universe goes back on the{' '}
           <Link to="/cosmic-timeline">cosmic timeline</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Solar system distances computed in your browser with astronomy-engine; light speed 299,792.458 km/s. Star and galaxy distances rounded from published measurements.</p>

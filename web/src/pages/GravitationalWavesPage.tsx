@@ -22,7 +22,7 @@ export default function GravitationalWavesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Solar system', to: '/solar-system-map' }, { label: 'Gravitational waves' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Solar system', to: '/planetary-positions' }, { label: 'Gravitational waves' }]}
         title="Gravitational waves"
         lede="Ripples in space itself from colliding black holes and neutron stars, picked up by the LIGO, Virgo and KAGRA detectors. These are their public alerts, newest first."
       />

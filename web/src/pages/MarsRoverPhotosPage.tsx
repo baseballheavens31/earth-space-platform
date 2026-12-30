@@ -82,7 +82,7 @@ export default function MarsRoverPhotosPage() {
           collecting rock samples for a future return to Earth.
         </p>
         <p className="mt-3">
-          See what sunset looks like there on <Link to="/sunrise-on-other-planets">sunrise on other planets</Link>, and where Mars is now on the <Link to="/solar-system-map">solar system map</Link>.
+          See what sunset looks like there on <Link to="/sunrise-on-other-planets">sunrise on other planets</Link>, and where Mars is now on the <Link to="/planetary-positions">solar system map</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Images: NASA/JPL-Caltech (Perseverance) and NASA/JPL-Caltech/MSSS (Curiosity), public raw image releases. Tap an image for NASA’s full page.</p>
       </section>

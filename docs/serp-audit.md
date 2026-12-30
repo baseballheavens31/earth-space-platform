@@ -202,6 +202,18 @@ Queries checked: "solar cycle 25", "solar maximum 2025" and "is solar maximum ov
 
 Added in round 137: a plain verdict on whether solar maximum has passed (from months since the smoothed peak and how far it has fallen), the monthly 10.7 cm radio flux, and "Cycle 25 against the cycles before it": cycles 21 to 25 on one chart, aligned at each cycle's start, with a table of starts, peaks, years to peak and lengths. Verdict: best.
 
+## Planetary positions (/planetary-positions, was /solar-system-map) — best after round 138
+
+The owner's keyword research put "planetary positions" at the top of the planetary searches. The page moved to /planetary-positions (permanent redirect from /solar-system-map in vercel.json) and its title, heading and description now use the keyword. Top results for the query are mostly astrology tables and a few astronomy sites (timeanddate's planet pages, TheSkyLive, in-the-sky.org). Astronomy leaders give each planet's constellation, right ascension and declination, rise and set times and magnitude. We had the top-down map with a date slider and distances only.
+
+Added in round 138: "In the sky today", a table of each planet's constellation, right ascension, declination, angle from the Sun (morning, evening or lost in the glare), rise and set times for the visitor's place and magnitude, following the map's date slider. Verdict: best for the astronomy intent; astrology intent is not served on purpose.
+
+## Planetary alignment and planet parades (/planetary-alignment, new) — best after round 139
+
+The owner's data showed "planetary alignment 2026" up 2,010% and "planet parade 2026" up 1,708%. Top results are news stories for one event, NASA's explainer and a few calendars (in-the-sky.org, Star Walk). They give the date, which planets and a short how-to; few say what the visitor can actually see from their own place, and many count Uranus and Neptune without saying they need a telescope.
+
+Added in round 139: every evening and morning in the next three years when four or more planets are up together (three of them naked-eye), for the visitor's place: dates, the best night and time, which planets, how high and in which direction, which need binoculars, a sky picture of the line-up, and an explainer on why planets never truly line up. Verdict: best — the only page that computes parades for any place instead of repeating one news event.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.
