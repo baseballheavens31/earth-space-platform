@@ -82,11 +82,13 @@ export const lightSeconds = (km: number) => km / LIGHT_KM_S;
 export function formatLightTime(sec: number): string {
   if (sec < 60) return `${sec < 10 ? sec.toFixed(1) : Math.round(sec)} seconds`;
   if (sec < 3600) {
-    const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    const m = Math.floor(sec / 60),
+      s = Math.round(sec % 60);
     return s === 0 || m >= 10 ? `${Math.round(sec / 60)} minutes` : `${m} minute${m === 1 ? '' : 's'} ${s} seconds`;
   }
   if (sec < 86_400 * 2) {
-    const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    const h = Math.floor(sec / 3600),
+      m = Math.round((sec % 3600) / 60);
     return `${h} hour${h === 1 ? '' : 's'}${m ? ` ${m} minutes` : ''}`;
   }
   const yr = sec / (365.25 * 86_400);
@@ -100,6 +102,8 @@ export interface CycleMonth {
   month: string; // YYYY-MM
   ssn: number | null;
   smoothed: number | null;
+  /** 10.7 cm solar radio flux, monthly mean (solar flux units), when given. */
+  flux?: number | null;
 }
 export interface CyclePrediction {
   month: string;
@@ -114,14 +118,16 @@ export function parseObservedCycle(body: unknown): CycleMonth[] {
   if (!Array.isArray(body)) return [];
   return (body as Record<string, unknown>[])
     .filter((r) => typeof r['time-tag'] === 'string' && /^\d{4}-\d{2}$/.test(r['time-tag'] as string))
-    .map((r) => ({ month: r['time-tag'] as string, ssn: num(r.ssn), smoothed: num(r.smoothed_ssn) }));
+    .map((r) => ({ month: r['time-tag'] as string, ssn: num(r.ssn), smoothed: num(r.smoothed_ssn), flux: num(r['f10.7']) }));
 }
 
 export function parsePredictedCycle(body: unknown): CyclePrediction[] {
   if (!Array.isArray(body)) return [];
   const out: CyclePrediction[] = [];
   for (const r of body as Record<string, unknown>[]) {
-    const p = num(r.predicted_ssn), lo = num(r.low_ssn), hi = num(r.high_ssn);
+    const p = num(r.predicted_ssn),
+      lo = num(r.low_ssn),
+      hi = num(r.high_ssn);
     if (typeof r['time-tag'] === 'string' && p !== null) out.push({ month: r['time-tag'], predicted: p, low: lo ?? p, high: hi ?? p });
   }
   return out;
@@ -139,7 +145,9 @@ export function cycleSummary(obs: CycleMonth[]): {
   const since = obs.filter((m) => m.month >= CYCLE25_START);
   const latest = [...since].reverse().find((m) => m.ssn !== null) ?? null;
   const latestSmoothed = [...since].reverse().find((m) => m.smoothed !== null) ?? null;
-  const peak = since.filter((m) => m.smoothed !== null).reduce<CycleMonth | null>((a, m) => (!a || m.smoothed! > a.smoothed! ? m : a), null);
+  const peak = since
+    .filter((m) => m.smoothed !== null)
+    .reduce<CycleMonth | null>((a, m) => (!a || m.smoothed! > a.smoothed! ? m : a), null);
   const [y0, m0] = CYCLE25_START.split('-').map(Number) as [number, number];
   const now = latest ? latest.month.split('-').map(Number) : [y0, m0];
   return { latest, latestSmoothed, peak, monthsIn: (now[0]! - y0) * 12 + (now[1]! - m0) };

@@ -1687,7 +1687,7 @@ const server = http.createServer((req, res) => {
         const t = y + (m - 0.5) / 12;
         const ssn = Math.max(2, 150 * Math.sin(((t - 2019.9) / 11) * Math.PI) ** 2 * (t > 2019.9 && t < 2030.9 ? 1 : 0.6));
         const smooth = (y * 12 + m) <= (end.getUTCFullYear() * 12 + end.getUTCMonth() + 1 - 7);
-        out.push({ 'time-tag': `${y}-${String(m).padStart(2, '0')}`, ssn: Math.round(ssn * 10) / 10, smoothed_ssn: smooth ? Math.round(ssn * 9) / 10 : -1, 'f10.7': -1 });
+        out.push({ 'time-tag': `${y}-${String(m).padStart(2, '0')}`, ssn: Math.round(ssn * 10) / 10, smoothed_ssn: smooth ? Math.round(ssn * 9) / 10 : -1, 'f10.7': Math.round(70 + ssn * 0.9) });
       }
     return send(res, 200, out);
   }

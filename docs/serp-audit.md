@@ -190,6 +190,18 @@ Queries checked: "earthquake risk where I live" and "earthquake risk by zip code
 
 Added in round 135: "How often big earthquakes happen within 100 miles", with counts of magnitude 5+ since 1973 and 6+ since 1900, the average gap and the chance of at least one in the next 30 years (from the past rate, with its limits stated), and the last 30 days of magnitude 2.5+ quakes nearby with links. Verdict: best among free pages — hazard, odds, recent activity and history together, for any place (the hazard model is US-only).
 
+## Solstices and equinoxes (/seasons, English) — best after round 136
+
+Queries checked: "winter solstice 2026", "spring equinox 2027" and "when does spring start" (top results: timeanddate's seasons pages, the Old Farmer's Almanac, the Met Office and NOAA explainers). They give dates and times, a countdown, the current season for each hemisphere, astronomical against meteorological seasons, day length and how it is changing. We had two years of dates and times in the visitor's zone, day length on each event, and the darkest-evening and equal-day explainers.
+
+Added in round 136: a countdown to the next event; "The season in [place] now" (astronomical season for the visitor's hemisphere with days in and days to go, and the meteorological season); today's daylight and how much it changed since yesterday; a year chart of day length with today marked; the Sun's noon height on each event; and the local dates when day and night are closest to equal. Verdict: best.
+
+## Solar cycle (/solar-cycle, English) — best after round 137
+
+Queries checked: "solar cycle 25", "solar maximum 2025" and "is solar maximum over" (top results: NOAA SWPC's solar cycle progression, SpaceWeatherLive's solar cycle page, NASA blog posts, news stories). They give the sunspot number chart with NOAA's forecast, radio flux, a comparison with past cycles (SpaceWeatherLive), and news pages answer whether the maximum has passed. We had this month's number, the peak so far, the smoothed value and the chart with the forecast.
+
+Added in round 137: a plain verdict on whether solar maximum has passed (from months since the smoothed peak and how far it has fallen), the monthly 10.7 cm radio flux, and "Cycle 25 against the cycles before it": cycles 21 to 25 on one chart, aligned at each cycle's start, with a table of starts, peaks, years to peak and lengths. Verdict: best.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

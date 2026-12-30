@@ -996,6 +996,10 @@ await step('solar cycle: summary and chart', async () => {
   await go('/solar-cycle');
   await waitMain(/highest smoothed sunspot number so far/);
   expect((await page.$$('main figure svg path')).length >= 3, 'chart lines');
+  expect(/Solar maximum is most likely behind us|at or near solar maximum|may not be over yet/.test(await text('#cycle-verdict')), 'verdict');
+  expect(/Solar radio flux \(10\.7 cm\) for .+: \d+ sfu/.test(await mainText()), 'radio flux');
+  const rows = await page.$$eval('#cycle-table tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 3 && /^24December 2008/.test(rows[1]) && /11\.0 years/.test(rows[1]) && /running/.test(rows[2]), 'cycle table: ' + rows.join(' | '));
 });
 
 await step('deep-sky tonight: list, darkness times and gear filter', async () => {
@@ -1315,6 +1319,17 @@ await step('webb images: lead picture, alt text from the image description, rece
   await waitMain(/Test Galaxy Field \(NIRCam Image\)/);
   expect((await page.$eval('main article img', (i) => i.getAttribute('alt'))) === 'Test picture 1, galaxies on black.', 'alt text');
   expect((await page.$$('main ul li img')).length === 2, 'two more releases');
+});
+
+await step('solstices and equinoxes: season now, daylight trend, year chart, noon Sun and equilux', async () => {
+  await go('/seasons?place=london');
+  await page.waitForSelector('#season-now', { timeout: 15000 });
+  expect(/Astronomical (spring|summer|autumn|winter), from .+: \d+ days in, \d+ to go\. Weather services count meteorological (spring|summer|autumn|winter)/.test(await text('#season-now')), 'season now: ' + (await text('#season-now')));
+  expect(/Today has \d+ h \d+ min of daylight/.test(await text('#daylight-now')), 'daylight today');
+  expect(/In \d+ days and \d+ hours/.test(await text('#season-countdown')), 'countdown');
+  expect(!!(await page.$('[aria-label^="Chart of day length through the year in London"]')), 'year chart');
+  expect(/Sun at noon: 62° up/.test(await text('#length-heading + ul')), 'noon Sun at the June solstice');
+  expect(/closest to equal around March 1\d and September 2\d/.test(await text('#equilux')), 'equilux: ' + (await text('#equilux')));
 });
 
 await step('hurricane seasons: latest season, pick 2005, switch ocean', async () => {

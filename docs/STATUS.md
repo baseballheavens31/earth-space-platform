@@ -1029,3 +1029,12 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/quakeOdds.ts` (chanceInYears, oddsWords, yearsBetween; tested). EarthquakeRiskPage: FDSN counts (M5+ since 1973, M6+ since 1900), 30-year odds, last 30 days.
 - Tests: 301 unit tests, 193 end-to-end steps, accessibility clean.
+
+## Round 136 (2026-12-30): solstices and equinoxes (audit)
+
+- `lib/seasonInfo.ts` (astronomicalSeason, meteorologicalSeason, declination, dayLengthHours, noonAltitude; tested). SeasonsPage: countdown, season now, daylight change, year chart, noon Sun, equilux.
+
+## Round 137 (2026-12-30): solar cycle (audit)
+
+- `lib/cycleCompare.ts` (CYCLE_STARTS, compareCycles, peakStatus; tested); `parseObservedCycle` now keeps F10.7. SolarCyclePage: verdict, radio flux, cycle comparison chart and table.
+- Tests: 305 unit tests, 194 end-to-end steps, accessibility clean.

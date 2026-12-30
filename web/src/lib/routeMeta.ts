@@ -698,7 +698,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/solar-cycle',
     title: 'Solar cycle 25 tracker: sunspot number and forecast',
     description:
-      'This month\u2019s sunspot number, Solar Cycle 25\u2019s peak so far and NOAA\u2019s forecast, on a chart from 2008 to the end of the cycle.',
+      'This month\u2019s sunspot number, whether solar maximum has passed, Cycle 25 against cycles 21 to 24, radio flux and NOAA\u2019s forecast.',
   },
   {
     path: '/deep-sky-tonight',
@@ -1075,7 +1075,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
-    description: `When the ${Y} solstices and equinoxes happen in your time zone, how long the day is where you are on each, and why the shortest day is not the darkest evening.`,
+    description: `When the ${Y} solstices and equinoxes happen in your time zone, which season you are in, how the daylight is changing and how long each day is.`,
   },
   {
     path: '/full-moons',
