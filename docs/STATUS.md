@@ -1048,3 +1048,9 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/planetParade.ts` (findParades, planetsUp, compassWord; tested). PlanetaryAlignmentPage at /planetary-alignment: next parade, sky view, three-year list for the visitor's place, explainer.
 - Tests: 310 unit tests, 195 end-to-end steps, accessibility checked.
+
+## Domain connected (2026-12-30)
+
+- planetarynow.com (bought by the owner at IONOS) added to the Vercel project as the production domain; www.planetarynow.com 308-redirects to it.
+- IONOS DNS: A @ 216.150.1.1 (replacing the IONOS parking A, AAAA and TXT records, which IONOS disabled automatically); CNAME www 6f897288e3861442.vercel-dns-017.com. Mail records left untouched.
+- site.config.json: domainLive true (embed codes and alert links now use planetarynow.com). indexing stays false: every page is still noindex.

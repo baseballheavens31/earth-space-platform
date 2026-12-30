@@ -1,7 +1,7 @@
 {
   "_readme": "Launch settings, read at build time by web/scripts/prerender.mjs and web/src/lib/config.ts. Vercel environment variables of the same names still override these. See docs/09-deploying.md.",
   "domain": "https://planetarynow.com",
-  "domainLive": false,
+  "domainLive": true,
   "indexing": false,
   "langs": ["en"],
   "googleSiteVerification": "",
