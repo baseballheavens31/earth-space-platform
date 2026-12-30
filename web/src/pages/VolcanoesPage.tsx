@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from 'react';
+import { fetchUsgsFeed } from '@esi/core';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import {
@@ -18,7 +19,10 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { HANS_BASE } from '../lib/config';
+import { HANS_BASE, USGS_BASE } from '../lib/config';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { compass } from '../lib/launchViewing';
+import { nearestVolcanoes, parseUsVolcanoes, quakesNear, type UsVolcano } from '../lib/usVolcanoes';
 import { formatRelative, formatUtc } from '../lib/format';
 
 const SOURCE = 'USGS Volcano Hazards Program';
@@ -72,17 +76,45 @@ function ExtLink({ href, children }: { href: string; children: React.ReactNode }
   );
 }
 
-function ElevatedCard({ v, notices, nowMs }: { v: Volcano; notices: VolcanoNotice[] | null; nowMs: number }) {
+type Quake = { lat: number; lon: number; mag: number | null };
+function ElevatedCard({
+  v,
+  notices,
+  nowMs,
+  info,
+  quakes,
+}: {
+  v: Volcano;
+  notices: VolcanoNotice[] | null;
+  nowMs: number;
+  info?: UsVolcano;
+  quakes: Quake[] | null;
+}) {
+  const q = info && quakes ? quakesNear(quakes, info) : null;
   const latest = notices ? latestNoticeFor(notices, v.vnum) : null;
   const gvp = gvpUrl(v.vnum);
   return (
     <li className="border-l-8 bg-surface px-5 py-4" style={{ borderColor: SWATCH[v.colorCode] }}>
       <h3 className="font-display text-2xl">{v.name}</h3>
-      <p className="mt-1 text-sm text-muted">{v.observatory}</p>
+      <p className="mt-1 text-sm text-muted">
+        {v.observatory}
+        {info?.region ? ` · ${info.region}` : ''}
+        {info?.elevationM
+          ? ` · ${info.elevationM.toLocaleString('en-US')} m (${Math.round(info.elevationM * 3.281).toLocaleString('en-US')} ft)`
+          : ''}
+        {info?.threat ? ` · ${info.threat} (national ranking)` : ''}
+      </p>
       <p className="mt-3 font-medium">
         <Levels v={v} />
       </p>
       {v.levelSince && <p className="mt-1 text-sm text-muted">Level last confirmed in a notice {formatRelative(v.levelSince, nowMs)}.</p>}
+      {q && (
+        <p className="mt-1 text-sm quake-count">
+          {q.count === 0
+            ? 'No earthquakes recorded within 20 km in the past 7 days.'
+            : `${q.count} ${q.count === 1 ? 'earthquake' : 'earthquakes'} within 20 km in the past 7 days${q.maxMag !== null ? `, the largest M${q.maxMag.toFixed(1)}` : ''}.`}
+        </p>
+      )}
       {latest && (
         <blockquote className="mt-4 border-l-2 border-border pl-4">
           <p>{latest.section.synopsis}</p>
@@ -94,6 +126,7 @@ function ElevatedCard({ v, notices, nowMs }: { v: Volcano; notices: VolcanoNotic
       <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {(latest?.notice.url ?? v.noticeUrl) && <ExtLink href={(latest?.notice.url ?? v.noticeUrl)!}>Read the USGS notice</ExtLink>}
         {gvp && <ExtLink href={gvp}>Volcano profile (Smithsonian)</ExtLink>}
+        {info?.url && <ExtLink href={info.url}>Observatory page, webcams and data</ExtLink>}
       </p>
     </li>
   );
@@ -112,6 +145,28 @@ export default function VolcanoesPage() {
     10 * 60_000,
     'volcano notices',
   );
+  const { place, setPlace } = usePlace();
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const list = usePolled(
+    useCallback(async (s: AbortSignal) => {
+      const r = await fetch(`${HANS_BASE}/volcano/getUSVolcanoes`, { signal: s });
+      if (!r.ok) throw new Error(`USGS volcano list: HTTP ${r.status}`);
+      return parseUsVolcanoes(await r.json());
+    }, []),
+    24 * 60 * 60_000,
+    'the US volcano list',
+  );
+  const quakes = usePolled(
+    useCallback(async (s: AbortSignal) => {
+      const f = await fetchUsgsFeed('1.0', 'week', { baseUrl: USGS_BASE, signal: s });
+      return f.events.map((e) => ({ lat: e.location.lat, lon: e.location.lon, mag: e.ext.magnitude }));
+    }, []),
+    15 * 60_000,
+    'recent earthquakes',
+  );
+  const byVnum = useMemo(() => new Map((list.data ?? []).map((v) => [v.vnum, v])), [list.data]);
+  const levelOf = useMemo(() => new Map((mon.data?.volcanoes ?? []).map((v) => [v.vnum, v])), [mon.data]);
+  const nearest = useMemo(() => (list.data ? nearestVolcanoes(list.data, place.lat, place.lon, 5) : []), [list.data, place.lat, place.lon]);
   const elevated = useMemo(() => mon.data?.volcanoes.filter((v) => severity(v) > 0) ?? [], [mon.data]);
   const byObservatory = useMemo(() => {
     const m = new Map<string, Volcano[]>();
@@ -132,6 +187,47 @@ export default function VolcanoesPage() {
         near volcanoes appear on the <Link to="/earthquakes">earthquake monitor</Link>, and eruptions worldwide on{' '}
         <Link to="/events">natural events</Link>.
       </p>
+
+      <div className="mt-6">
+        <PlacePicker place={place} setPlace={setPlace} now={now} />
+      </div>
+      {nearest.length > 0 && (
+        <section aria-labelledby="near-heading" className="mt-10">
+          <h2 id="near-heading" className="text-3xl">
+            US volcanoes nearest {place.name}
+          </h2>
+          {nearest[0]!.km > 1500 && (
+            <p className="mt-2 text-muted">
+              These are the closest volcanoes on the USGS list, which covers the US and its territories only.
+            </p>
+          )}
+          <ul className="mt-4 list-none p-0" id="near-volcanoes">
+            {nearest.map(({ v, km, bearing }) => {
+              const lvl = levelOf.get(v.vnum);
+              return (
+                <li key={v.vnum} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[1fr_auto] sm:gap-4">
+                  <div>
+                    <span className="font-medium">{v.name}</span>
+                    <span className="text-muted">
+                      {' '}
+                      · {Math.round(km).toLocaleString('en-US')} km ({Math.round(km / 1.609).toLocaleString('en-US')} mi) {compass(bearing)}
+                      {v.region ? ` · ${v.region}` : ''}
+                    </span>
+                    {v.threat && <span className="block text-sm text-muted">{v.threat} in the USGS national ranking</span>}
+                  </div>
+                  <div className="text-sm sm:text-right">
+                    {lvl ? <Levels v={lvl} /> : <span className="text-muted">Not on the monitored list</span>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-2 max-w-3xl text-sm text-muted">
+            The threat ranking (very low to very high) is the USGS’s assessment of how dangerous each volcano is to people and air travel,
+            from its eruption history and what lies around it. It does not change with day-to-day activity; the alert level does.
+          </p>
+        </section>
+      )}
 
       <section aria-labelledby="elevated-heading" className="mt-12">
         <h2 id="elevated-heading" className="text-3xl">
@@ -167,7 +263,7 @@ export default function VolcanoesPage() {
             {elevated.length > 0 && (
               <ul className="mt-6 grid list-none gap-5 p-0 md:grid-cols-2">
                 {elevated.map((v) => (
-                  <ElevatedCard key={v.vnum} v={v} notices={notes.data} nowMs={nowMs} />
+                  <ElevatedCard key={v.vnum} v={v} notices={notes.data} nowMs={nowMs} info={byVnum.get(v.vnum)} quakes={quakes.data} />
                 ))}
               </ul>
             )}

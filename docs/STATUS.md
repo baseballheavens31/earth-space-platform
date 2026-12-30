@@ -1001,3 +1001,12 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - WildfiresPage: Red Flag Warnings and Fire Weather Watches (here and US-wide), direction to nearby fires, report age, state filter.
 - Owner item: a NASA FIRMS MAP_KEY would let the page show satellite hotspots.
 - Tests: 288 unit tests, 192 end-to-end steps, accessibility clean on both pages.
+
+## Round 130 (2026-12-30): volcanoes (audit)
+
+- `lib/usVolcanoes.ts` (parseUsVolcanoes, nearestVolcanoes, quakesNear; tested). VolcanoesPage: place picker, nearest US volcanoes, threat ranking, earthquakes near elevated volcanoes, observatory links.
+
+## Round 131 (2026-12-30): hardiness zones (audit)
+
+- `lib/hardinessZones.ts` (zoneFromF, ZONE_TABLE, meanAnnualExtremeMin, PLANTS, plantsFor; tested). HardinessZonePage: zone scale, plant list, worldwide estimate from ERA5 (`loadSeries` now exported from FrostDatesGlobalPage and shared).
+- Tests: 294 unit tests, 193 end-to-end steps, accessibility clean.

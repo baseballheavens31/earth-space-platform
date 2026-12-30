@@ -154,6 +154,18 @@ Queries checked: "wildfires near me", "fire map" and "red flag warning" (top res
 
 Added in round 129: Red Flag Warnings and Fire Weather Watches, for the visitor's place (full alert text) and a count across the US with the states named; the direction of each nearby fire ("20 miles northwest"); how long ago each incident report was updated; and a filter by state. Verdict: best among free pages for "near me" without an app. Still behind on satellite hotspots, which need a free NASA FIRMS key (owner item: register for a MAP_KEY and add it as a Supabase secret), and on evacuation zones, which only local agencies publish.
 
+## Volcanoes (/volcanoes, English) — best for US alert levels after round 130
+
+Queries checked: "volcano alert levels", "volcanoes near me" and "active volcanoes" (top results: the USGS volcano map and status pages, Volcano Discovery, the Smithsonian weekly report, Wikipedia lists). They give current levels, observatory updates, maps, nearest volcanoes with distance, earthquake activity at each volcano and webcams. We had the elevated US volcanoes with the latest notice, the weekly world report with a map and every monitored US volcano, but nothing about the visitor's place, no threat ranking, no earthquakes and no observatory links.
+
+Added in round 130: the five US volcanoes nearest the visitor's place with distance, direction, current levels and the USGS national threat ranking (from the USGS getUSVolcanoes list, which gives positions); and on each elevated volcano its region, height, threat ranking, earthquakes within 20 km in the past 7 days (USGS feed) and a link to the observatory page with webcams. Verdict: best for US volcanoes; Volcano Discovery still covers more of the world day to day.
+
+## Plant hardiness zone (/hardiness-zone, English) — best after round 131
+
+Queries checked: "what is my hardiness zone", "hardiness zone [ZIP]" and "hardiness zone UK" (top results: the USDA map site, garden.org's ZIP lookup, the Old Farmer's Almanac, and for other countries a handful of static maps). US leaders give the zone and temperature range by ZIP; few say what grows there, and none estimates a USDA zone for any place in the world. We had the 2023 zone by place or ZIP with the coldest night and what it means.
+
+Added in round 131: a zone scale with the visitor's zone marked, "What grows in zone N" for 28 common trees, shrubs, perennials, bulbs and fruit (thrives, too cold, winters too mild), and for places outside the US an estimated zone from 30 years of ERA5 winters (the average of each year's coldest night), with a plain note that it can be half a zone off. Verdict: best — the only page that answers "what is my zone" anywhere in the world, with plants.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

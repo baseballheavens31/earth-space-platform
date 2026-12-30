@@ -1897,6 +1897,19 @@ const server = http.createServer((req, res) => {
     return send(res, 200, { value: values[0], properties: { Values: values }, catalogItems: { features } });
   }
   if (/^\/noaamaps\/raster\/rest\/services\/(snow|air_quality)\/.+\/(export|exportImage)$/.test(url.pathname)) return sendPng(res);
+  if (url.pathname === '/hans/volcano/getUSVolcanoes') {
+    // SYNTHETIC positions: Test Peak sits on a recent synthetic earthquake; Quiet Cone is near New York.
+    const q = ALL.find((f) => f.properties.time >= NOW - 6 * 86_400_000 && (f.properties.mag ?? 0) >= 1.5);
+    const [qlon, qlat] = q.geometry.coordinates;
+    const v = (vnum, name, region, lat, lon, threat) => ({ vnum, volcano_name: name, region, latitude: lat, longitude: lon, elevation_meters: 2000, nvews_threat: threat, volcano_url: `https://example.org/volcanoes/${vnum}` });
+    return send(res, 200, [
+      v('900001', 'Test Peak', 'Test Range', qlat, qlon, 'Very High Threat'),
+      v('900002', 'Mock Mountain', 'Test Range', -10, 120, 'High Threat'),
+      v('900003', 'Quiet Cone', 'Test Hills', 41.5, -74.5, 'Low Threat'),
+      v('900004', 'Sleepy Dome', 'Test Hills', 44, -110, 'Moderate Threat'),
+      { vnum: '900005', volcano_name: 'No Position' },
+    ]);
+  }
   if (url.pathname === '/hans/volcano/getMonitoredVolcanoes') {
     // SYNTHETIC volcano names; the shape matches USGS HANS.
     const v = (vnum, name, obs, alert, color, daysAgo) => ({

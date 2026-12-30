@@ -18,7 +18,7 @@ interface Series {
 }
 /** One 30-year request per place and session; the record does not change. */
 const cache = new Map<string, Promise<Series>>();
-function loadSeries(lat: number, lon: number): Promise<Series> {
+export function loadSeries(lat: number, lon: number): Promise<Series> {
   const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
   let p = cache.get(key);
   if (!p) {

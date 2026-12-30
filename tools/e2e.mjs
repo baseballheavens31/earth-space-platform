@@ -568,6 +568,17 @@ const mainText = () => page.evaluate(() => document.querySelector('main')?.textC
 const waitBody = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.body?.textContent ?? ''), { timeout }, re.source);
 const waitMain = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source);
 
+await step('volcanoes: nearest to New York, threat ranking and earthquakes near an elevated volcano', async () => {
+  await go('/volcanoes?place=new-york');
+  await page.waitForSelector('#near-volcanoes li', { timeout: 15000 });
+  const near = await page.$$eval('#near-volcanoes li', (l) => l.map((x) => x.textContent));
+  expect(/^Quiet Cone · \d+ km \(\d+ mi\) northwest/.test(near[0]) && /Low Threat in the USGS national ranking/.test(near[0]) && /Alert level Normal/.test(near[0]), 'nearest: ' + near[0]);
+  expect(!near.some((x) => /No Position/.test(x)) && near.length === 4, 'four volcanoes with positions');
+  await page.waitForFunction(() => /earthquakes? within 20 km in the past 7 days/.test(document.querySelector('.quake-count')?.textContent ?? ''), { timeout: 15000 });
+  expect(/Very High Threat \(national ranking\)/.test(await mainText()), 'threat on the elevated card');
+  expect(!!(await page.$('a[href="https://example.org/volcanoes/900001"]')), 'observatory link');
+});
+
 await step('weather: now, hourly chart and 7 days for New York', async () => {
   await go('/weather?place=new-york');
   await page.waitForSelector('#hourly-heading', { timeout: 15000 });
@@ -852,6 +863,12 @@ await step('hardiness zone: by place and by ZIP', async () => {
   await page.type('input[inputmode=numeric]', '90002');
   await (await page.waitForSelector('xpath/.//button[normalize-space()="Look up"]')).click();
   await waitMain(/Zone 9b/);
+  expect((await page.$$('#plants-good li')).length > 3, 'plants for the zone');
+  expect(!!(await page.$('[aria-label^="Hardiness zone scale"] li.ring-2')), 'zone marked on the scale');
+  await go('/hardiness-zone?place=london');
+  await waitMain(/estimated from \d+ winters/, 30000);
+  expect(/Zone \d{1,2}[ab]/.test(await page.$eval('#est-heading + p', (e) => e.textContent)), 'estimated zone for London');
+  expect((await page.$$('#plants-good li')).length > 0, 'plants for London');
 });
 
 await step('seismograph: nearest live station and a drawn trace', async () => {

@@ -124,7 +124,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/volcanoes',
     title: 'Volcano alert levels and eruptions now',
     description:
-      "US volcanoes above normal alert level, the latest observatory notices, this week's eruptions worldwide, and what each alert level means.",
+      "US volcanoes above normal alert level with nearby earthquakes, the volcanoes nearest you, this week's eruptions worldwide, and what levels mean.",
   },
   {
     path: '/wildlife',
@@ -602,7 +602,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/hardiness-zone',
     title: 'What is my plant hardiness zone? 2023 USDA map',
     description:
-      'Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, with the coldest winter night to expect and what it means for plants.',
+      'Your USDA hardiness zone from the 2023 map by place or ZIP code, or estimated anywhere in the world, with the coldest night and what grows there.',
   },
   {
     path: '/seismograph',
