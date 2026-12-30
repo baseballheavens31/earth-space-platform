@@ -166,6 +166,18 @@ Queries checked: "what is my hardiness zone", "hardiness zone [ZIP]" and "hardin
 
 Added in round 131: a zone scale with the visitor's zone marked, "What grows in zone N" for 28 common trees, shrubs, perennials, bulbs and fruit (thrives, too cold, winters too mild), and for places outside the US an estimated zone from 30 years of ERA5 winters (the average of each year's coldest night), with a plain note that it can be half a zone off. Verdict: best — the only page that answers "what is my zone" anywhere in the world, with plants.
 
+## Moon calendar (/moon-calendar and four translations) — best after round 132
+
+Queries checked: "moon calendar", "moon phases January 2027" and "supermoon 2027" (top results: timeanddate's moon phase calendar, Moongiant, the Old Farmer's Almanac moon calendar, NASA's moon phase pages). They give the phase each day, quarter times, moonrise and moonset per day (timeanddate), distance with perigee and apogee, and supermoon dates. We had the daily phase grid with quarter times in five languages, but no rise or set times, no distance and no supermoons.
+
+Added in round 132, in all five languages: moonrise and moonset in every day of the grid for the chosen place, the month's perigee and apogee with distance, a supermoon line when a full Moon falls within a day of perigee, and a link from each full Moon to its page (name, rise time and dates). Verdict: best — the only free calendar with rise and set times, distances and supermoons in one grid, in five languages.
+
+## People in space (/people-in-space, English) — best after round 133
+
+Queries checked: "how many people are in space right now" and "who is on the ISS" (top results: whoisinspace.com, howmanypeopleareinspacerightnow.com, NASA's ISS crew pages, Wikipedia). They group people by station, give roles and expeditions, and days on the mission. We had the count and a list with agency, launch date and career totals, but no stations, no roles and nothing about the next crew.
+
+Added in round 133: a new server copy of the active station expeditions (Launch Library 2, every 3 hours, cut down to names, roles and stations), so the page now groups everyone by station with the expedition name and commanders first, gives each person's role and day of the current flight, sums the crew's career years in space, and names the next crewed launch from the launch list. Anyone in orbit on no active expedition is shown separately with an explanation. Verdict: best.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

@@ -710,6 +710,12 @@ await step('moon calendar: a full month grid and month navigation', async () => 
   await page.waitForFunction(() => document.querySelectorAll('main table td svg').length >= 28);
   const q = await mainText();
   expect(/Full Moon/.test(q) && /New Moon/.test(q), 'quarters missing');
+  await page.waitForSelector('.moon-rs');
+  expect((await page.$$('.moon-rs')).length >= 28, 'moonrise and moonset in the cells');
+  const ap = await page.$eval('#apsis-list', (e) => e.textContent);
+  expect(/Closest \(perigee\): Thu, Jan 21, 9:46\s?PM, 357,273 km away/.test(ap) && /Farthest \(apogee\): Thu, Jan 7/.test(ap), 'apsides: ' + ap);
+  expect(/full Moon of Fri, Jan 22.* is a supermoon/.test(await page.$eval('#supermoon', (e) => e.textContent)), 'supermoon');
+  expect(!!(await page.$('a[href="/full-moons/january"]')), 'link to the January full Moon page');
   await page.click('xpath/.//button[contains(., "Next month")]');
   await page.waitForFunction(() => location.search.includes('month=2027-02'));
   await page.waitForFunction(() => document.querySelectorAll('main table td svg').length === 28, { timeout: 10000 }).catch(() => {});
@@ -820,7 +826,10 @@ await step('people in space: count without Starman or Laika', async () => {
   await page.waitForSelector('#count-heading', { timeout: 15000 });
   const t = await mainText();
   expect(!/Starman|Laika/.test(t), 'non-humans listed');
-  expect((await page.$$('#list-heading + ul > li')).length === 10, 'should list 10 people');
+  expect((await page.$$('main section[aria-labelledby^="station-"] li')).length === 10, 'should list 10 people');
+  expect(/7 on the International Space Station, 2 on the Tiangong, 1 elsewhere in orbit/.test(await page.$eval('#station-summary', (e) => e.textContent)), 'station summary');
+  const iss = await page.$eval('#station-0', (e) => e.closest('section').textContent);
+  expect(/Expedition 75/.test(iss) && /Pyotr Dubrov.*Commander/.test(iss) && iss.indexOf('Pyotr Dubrov') < iss.indexOf('Anil Menon'), 'commander first on the ISS');
 });
 
 await step('elevation: height and comparisons', async () => {

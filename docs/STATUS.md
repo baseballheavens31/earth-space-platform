@@ -1010,3 +1010,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/hardinessZones.ts` (zoneFromF, ZONE_TABLE, meanAnnualExtremeMin, PLANTS, plantsFor; tested). HardinessZonePage: zone scale, plant list, worldwide estimate from ERA5 (`loadSeries` now exported from FrostDatesGlobalPage and shared).
 - Tests: 294 unit tests, 193 end-to-end steps, accessibility clean.
+
+## Round 132 (2026-12-30): moon calendar (audit)
+
+- `lib/moonApsis.ts` (apsidesBetween, supermoons; tested). MoonCalendarPage: rise and set times per day (`lib/moonTimes.ts`), perigee and apogee, supermoon, full Moon links, in five languages.
+
+## Round 133 (2026-12-30): people in space (audit)
+
+- Migration `20261230000200_expeditions.sql` (applied): dataset `ll2-expeditions-active`, `ops.refresh_expeditions()` every 3 hours, freshness rule.
+- `lib/stationCrews.ts` (parseExpeditions, groupByStation; tested). PeopleInSpacePage: by station, roles, day of flight, next crewed launch.
+- Tests: 298 unit tests, 193 end-to-end steps, accessibility clean.

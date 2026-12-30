@@ -18,6 +18,16 @@ const en = {
   gridRegion: 'Moon calendar grid, scrolls sideways on small screens',
   caption: 'Moon phase for each day',
   today: '(today)',
+  rise: 'Moonrise',
+  set: 'Moonset',
+  riseSetNote:
+    'Moonrise (↑) and moonset (↓) are for the place above; a day without one is normal, because the Moon rises about 50 minutes later each day.',
+  apsisHeading: 'Closest and farthest Moon',
+  perigee: (when: string, km: string) => `Closest (perigee): ${when}, ${km} km away`,
+  apogee: (when: string, km: string) => `Farthest (apogee): ${when}, ${km} km away`,
+  supermoon: (when: string) =>
+    `The full Moon of ${when} is a supermoon: it falls within a day of perigee, so it looks up to 14% larger and 30% brighter than a full Moon at its farthest.`,
+  fullMoonLink: 'Name, rise time and dates of this full Moon',
   shapes: (southern: boolean) =>
     `Shapes show the Moon at midday local time, ${southern ? 'as it looks from the southern hemisphere (lit side on the left while waxing)' : 'as it looks from the northern hemisphere'}. Percentages are how much of the disc is lit.`,
   readingHeading: 'Reading the calendar',
@@ -41,6 +51,16 @@ const es: MoonCalendarMessages = {
   gridRegion: 'Calendario lunar; en pantallas pequeñas se desplaza hacia los lados',
   caption: 'Fase de la Luna para cada día',
   today: '(hoy)',
+  rise: 'Salida de la Luna',
+  set: 'Puesta de la Luna',
+  riseSetNote:
+    'La salida (↑) y la puesta (↓) de la Luna son para el lugar elegido; es normal que algún día no tenga una, porque la Luna sale unos 50 minutos más tarde cada día.',
+  apsisHeading: 'La Luna más cercana y más lejana',
+  perigee: (when, km) => `Más cercana (perigeo): ${when}, a ${km} km`,
+  apogee: (when, km) => `Más lejana (apogeo): ${when}, a ${km} km`,
+  supermoon: (when) =>
+    `La luna llena del ${when} es una superluna: cae a menos de un día del perigeo, así que se ve hasta un 14 % más grande y un 30 % más brillante que una luna llena en su punto más lejano.`,
+  fullMoonLink: 'Nombre, hora de salida y fechas de esta luna llena',
   shapes: (southern) =>
     `Los dibujos muestran la Luna al mediodía, hora local, ${southern ? 'tal como se ve desde el hemisferio sur (en creciente, la parte iluminada queda a la izquierda)' : 'tal como se ve desde el hemisferio norte'}. Los porcentajes indican cuánto del disco está iluminado.`,
   readingHeading: 'Cómo leer el calendario',
@@ -62,6 +82,16 @@ const pt: MoonCalendarMessages = {
   gridRegion: 'Calendário lunar; em telas pequenas rola para os lados',
   caption: 'Fase da Lua em cada dia',
   today: '(hoje)',
+  rise: 'Nascer da Lua',
+  set: 'Pôr da Lua',
+  riseSetNote:
+    'O nascer (↑) e o pôr (↓) da Lua são para o local escolhido; é normal um dia ficar sem um deles, porque a Lua nasce cerca de 50 minutos mais tarde a cada dia.',
+  apsisHeading: 'A Lua mais próxima e mais distante',
+  perigee: (when, km) => `Mais próxima (perigeu): ${when}, a ${km} km`,
+  apogee: (when, km) => `Mais distante (apogeu): ${when}, a ${km} km`,
+  supermoon: (when) =>
+    `A lua cheia de ${when} é uma superlua: acontece a menos de um dia do perigeu, por isso parece até 14% maior e 30% mais brilhante do que uma lua cheia no ponto mais distante.`,
+  fullMoonLink: 'Nome, hora do nascer e datas desta lua cheia',
   shapes: (southern) =>
     `Os desenhos mostram a Lua ao meio-dia, horário local, ${southern ? 'como ela aparece no Hemisfério Sul (na crescente, a parte iluminada fica à esquerda)' : 'como ela aparece no Hemisfério Norte'}. As porcentagens indicam quanto do disco está iluminado.`,
   readingHeading: 'Como ler o calendário',
@@ -83,6 +113,16 @@ const de: MoonCalendarMessages = {
   gridRegion: 'Mondkalender; auf kleinen Bildschirmen seitlich scrollbar',
   caption: 'Mondphase für jeden Tag',
   today: '(heute)',
+  rise: 'Mondaufgang',
+  set: 'Monduntergang',
+  riseSetNote:
+    'Mondaufgang (↑) und Monduntergang (↓) gelten für den gewählten Ort. Dass an einem Tag einer fehlt, ist normal: Der Mond geht jeden Tag etwa 50 Minuten später auf.',
+  apsisHeading: 'Erdnächster und erdfernster Mond',
+  perigee: (when, km) => `Am nächsten (Perigäum): ${when}, ${km} km entfernt`,
+  apogee: (when, km) => `Am weitesten (Apogäum): ${when}, ${km} km entfernt`,
+  supermoon: (when) =>
+    `Der Vollmond vom ${when} ist ein Supermond: Er liegt weniger als einen Tag vom Perigäum entfernt und wirkt daher bis zu 14 % größer und 30 % heller als ein Vollmond in Erdferne.`,
+  fullMoonLink: 'Name, Aufgangszeit und Termine dieses Vollmonds',
   shapes: (southern) =>
     `Die Bilder zeigen den Mond um 12 Uhr Ortszeit, ${southern ? 'so wie er auf der Südhalbkugel aussieht (zunehmend ist die linke Seite hell)' : 'so wie er auf der Nordhalbkugel aussieht'}. Die Prozentwerte geben an, wie viel der Scheibe beleuchtet ist.`,
   readingHeading: 'So liest man den Kalender',
@@ -104,6 +144,16 @@ const fr: MoonCalendarMessages = {
   gridRegion: 'Calendrier lunaire ; défilement horizontal sur petit écran',
   caption: 'Phase de la Lune pour chaque jour',
   today: '(aujourd’hui)',
+  rise: 'Lever de la Lune',
+  set: 'Coucher de la Lune',
+  riseSetNote:
+    'Le lever (↑) et le coucher (↓) de la Lune sont donnés pour le lieu choisi ; il est normal qu’un jour n’en ait pas, car la Lune se lève environ 50 minutes plus tard chaque jour.',
+  apsisHeading: 'La Lune au plus près et au plus loin',
+  perigee: (when, km) => `Au plus près (périgée) : ${when}, à ${km} km`,
+  apogee: (when, km) => `Au plus loin (apogée) : ${when}, à ${km} km`,
+  supermoon: (when) =>
+    `La pleine lune du ${when} est une super lune : elle tombe à moins d’un jour du périgée, et paraît donc jusqu’à 14 % plus grande et 30 % plus lumineuse qu’une pleine lune à l’apogée.`,
+  fullMoonLink: 'Nom, heure de lever et dates de cette pleine lune',
   shapes: (southern) =>
     `Les dessins montrent la Lune à midi, heure locale, ${southern ? 'telle qu’on la voit depuis l’hémisphère Sud (en phase croissante, la partie éclairée est à gauche)' : 'telle qu’on la voit depuis l’hémisphère Nord'}. Les pourcentages indiquent la part du disque éclairée.`,
   readingHeading: 'Comment lire le calendrier',

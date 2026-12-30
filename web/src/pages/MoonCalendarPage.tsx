@@ -15,6 +15,9 @@ import { MOON_CALENDAR_MESSAGES } from '../i18n/messages/moonCalendar';
 import { MOON_TODAY_MESSAGES } from '../i18n/messages/moonToday';
 import { alternates } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
+import { moonMonth } from '../lib/moonTimes';
+import { apsidesBetween, supermoons } from '../lib/moonApsis';
+import { fullMoonBase, MONTH_SLUGS } from '../lib/fullMoonPages';
 
 export default function MoonCalendarPage() {
   const { locale, f } = useI18n();
@@ -46,8 +49,27 @@ export default function MoonCalendarPage() {
       return { day: i + 1, moon: moonState(noon), quarter: q };
     });
     const firstWeekday = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() - m.weekStart + 7) % 7;
-    return { days, quarters, firstWeekday };
+    const apsides = apsidesBetween(starts[0]!, starts[n]!);
+    const supers = supermoons(
+      quarters.filter((q) => q.quarter === 'full').map((q) => q.time),
+      apsidesBetween(new Date(starts[0]!.getTime() - 2 * 86_400_000), new Date(starts[n]!.getTime() + 2 * 86_400_000)),
+    );
+    return { days, quarters, firstWeekday, starts, apsides, supers };
   }, [year, month, tz, m.weekStart]);
+  // Moonrise and moonset need the visitor's place, so they are worked out in the browser only.
+  const riseSet = useMemo(
+    () => (mounted ? moonMonth(place.lat, place.lon, cal.starts) : null),
+    [mounted, place.lat, place.lon, cal.starts],
+  );
+  const hm = (d: Date) =>
+    new Intl.DateTimeFormat(intl, {
+      timeZone: tz ?? 'UTC',
+      hour: 'numeric',
+      minute: '2-digit',
+      ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+    }).format(d);
+  const km = (n: number) => new Intl.NumberFormat(intl).format(n);
+  const fullMonthHref = `${fullMoonBase(locale)}/${MONTH_SLUGS[month - 1]}`;
 
   const todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? 'UTC' }).format(now);
   const clock = (d: Date) =>
@@ -82,6 +104,14 @@ export default function MoonCalendarPage() {
         {cal.quarters.map((q) => (
           <li key={q.time.toISOString()}>
             <span className="font-medium">{QUARTER[q.quarter]}</span> <span className="text-muted">{clock(q.time)}</span>
+            {q.quarter === 'full' && (
+              <>
+                {' '}
+                <Link to={fullMonthHref} className="text-sm">
+                  {m.fullMoonLink}
+                </Link>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -120,6 +150,24 @@ export default function MoonCalendarPage() {
                       </span>
                       <span className="block text-xs text-muted">{f.pct(d.moon.illuminatedFraction)}</span>
                       {d.quarter && <span className="block text-xs font-medium leading-tight">{QUARTER[d.quarter.quarter]}</span>}
+                      {riseSet?.[idx] && (
+                        <span className="moon-rs mt-0.5 block text-[0.65rem] leading-tight text-muted">
+                          {riseSet[idx]!.rise && (
+                            <span className="block">
+                              <span aria-hidden="true">↑</span>
+                              <span className="sr-only">{m.rise} </span>
+                              {hm(riseSet[idx]!.rise!)}
+                            </span>
+                          )}
+                          {riseSet[idx]!.set && (
+                            <span className="block">
+                              <span aria-hidden="true">↓</span>
+                              <span className="sr-only">{m.set} </span>
+                              {hm(riseSet[idx]!.set!)}
+                            </span>
+                          )}
+                        </span>
+                      )}
                     </td>
                   );
                 })}
@@ -129,6 +177,27 @@ export default function MoonCalendarPage() {
         </table>
       </div>
       <p className="mt-3 text-sm text-muted">{m.shapes(southern)}</p>
+      {mounted && <p className="mt-1 text-sm text-muted">{m.riseSetNote}</p>}
+
+      {cal.apsides.length > 0 && (
+        <section aria-labelledby="apsis-heading" className="mt-10 max-w-3xl">
+          <h2 id="apsis-heading" className="text-2xl">
+            {m.apsisHeading}
+          </h2>
+          <ul className="mt-3 list-none space-y-1 p-0" id="apsis-list">
+            {cal.apsides.map((a) => (
+              <li key={a.time.toISOString()}>
+                {a.kind === 'perigee' ? m.perigee(clock(a.time), km(a.km)) : m.apogee(clock(a.time), km(a.km))}
+              </li>
+            ))}
+          </ul>
+          {cal.supers.map((t) => (
+            <p key={t.toISOString()} className="mt-3 font-medium" id="supermoon">
+              {m.supermoon(clock(t))}
+            </p>
+          ))}
+        </section>
+      )}
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.readingHeading}</h2>
