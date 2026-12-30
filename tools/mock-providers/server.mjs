@@ -868,6 +868,17 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if ((url.searchParams.get('hourly') ?? '').startsWith('uv_index')) {
+      // UV page: a summer day peaking at 9 at 13:00 local time, seven daily maxima.
+      const day = new Date().toISOString().slice(0, 10);
+      const time = Array.from({ length: 24 }, (_, h) => `${day}T${String(h).padStart(2, '0')}:00`);
+      const uv = time.map((_, h) => Math.max(0, Math.round(9 * Math.cos(((h - 13) / 7) * (Math.PI / 2)) * 10) / 10));
+      const days = Array.from({ length: 7 }, (_, d) => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10));
+      return send(res, 200, JSON.stringify({
+        hourly: { time, uv_index: uv.map((u, h) => (Math.abs(h - 13) < 7 ? u : 0)), uv_index_clear_sky: uv.map((u, h) => (Math.abs(h - 13) < 7 ? u + 0.5 : 0)) },
+        daily: { time: days, uv_index_max: [9, 7.4, 10.2, 8, 6, 9.1, 8.8] },
+      }));
+    }
     if (url.searchParams.get('hourly') === 'cloud_cover') {
       // Aurora and meteor shower pages: eight days, partly cloudy (40%), clearest at 02:00 UTC (10%).
       const d0 = new Date(); d0.setUTCHours(0, 0, 0, 0); d0.setUTCDate(d0.getUTCDate() - 1);
@@ -1305,6 +1316,7 @@ const server = http.createServer((req, res) => {
       relativeHumidity: { uom: 'wmoUnit:percent', ...hourlyLayer((i) => 55 + 30 * Math.cos((i / 24) * 2 * Math.PI)) },
       windSpeed: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 48 : 12 + (i % 5) * 3)) },
       windGust: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 80 : 25)) },
+      quantitativePrecipitation: { uom: 'wmoUnit:mm', ...hourlyLayer((i) => (i > 20 && i < 28 ? 2 : 0.2)) },
       windDirection: { uom: 'wmoUnit:degree_(angle)', ...hourlyLayer((i) => (i * 15) % 360) },
       visibility: { uom: 'wmoUnit:m', ...hourlyLayer((i) => (i >= 28 && i <= 31 ? 300 : 16000)) },
     } });

@@ -975,3 +975,9 @@ lib/ics.ts (tests), components/PassSkyPlot.tsx, SatellitesPage 240 h of passes w
 ## Round 124 (2026-12-30): hurricanes page adds tropical cyclones in every other basin (audit)
 
 lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, accepting parsed jsonb; tests). HurricanesPage loads eonet-open-30d alongside the NHC copies and lists storms outside NHC waters with the basin's official warning centre. Checks: 276 unit tests, 192 click-through steps, accessibility clean. Held for the next deploy (batched with round 125).
+
+## Round 125 (2026-12-30): UV index and US weather forecast pages (audit)
+
+- UV: model forecast from Open-Meteo (cloud and ozone) with the old estimate as fallback (`lib/uvForecast.ts`, tested), seven daily maxima, and a time-to-burn guide by skin type.
+- Weather: NWS watches and warnings at the top (`components/NwsAlertList.tsx`, shared with WeatherCard), an hour-by-hour table with gusts, humidity and dew point, and daily rain totals from the grid (`quantitativePrecipitation`).
+- Tests: 277 unit tests, 192 end-to-end steps, accessibility clean on both pages at 390 and 1280 px.

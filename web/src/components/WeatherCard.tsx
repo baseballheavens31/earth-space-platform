@@ -1,22 +1,11 @@
 import { useCallback } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { fetchNwsAlerts, fetchNwsForecast, type NwsAlert } from '@esi/core';
+import { fetchNwsAlerts, fetchNwsForecast } from '@esi/core';
 import { usePolled } from '../hooks/usePolled';
 import { NWS_BASE } from '../lib/config';
 import type { Place } from '../lib/places';
 import { StateDrought } from './StateDrought';
-
-const SEVERITY_STYLE: Record<NwsAlert['severity'], string> = {
-  Extreme: 'border-[#b3261e]',
-  Severe: 'border-[#d4561b]',
-  Moderate: 'border-[#d99a00]',
-  Minor: 'border-[#6b7a90]',
-  Unknown: 'border-[#6b7a90]',
-};
-const fmt = (iso: string, tz: string | null) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(
-    new Date(iso),
-  );
+import { NwsAlertList } from './NwsAlertList';
 
 /**
  * NWS alerts and the next three forecast periods for a US place. Renders nothing outside NWS
@@ -38,35 +27,11 @@ export function WeatherCard({ place }: { place: Place }) {
   );
   if (fc.loading || (fc.data === null && !fc.error)) return null;
   const tz = place.tz;
-  const alerts = al.data ?? [];
 
   return (
     <section className="border-t border-border pt-5 lg:col-span-2" aria-label="Weather">
       <h2 className="text-2xl">Weather</h2>
-      {alerts.length > 0 && (
-        <ul className="mt-3 list-none space-y-3 p-0">
-          {alerts.map((a) => (
-            <li key={a.id} className={`border-l-4 bg-surface px-4 py-3 ${SEVERITY_STYLE[a.severity]}`}>
-              <p className="font-display text-xl">{a.event}</p>
-              <p className="text-sm text-muted">
-                {a.severity !== 'Unknown' ? `${a.severity} severity. ` : ''}
-                {(a.ends ?? a.expires) ? `Until ${fmt((a.ends ?? a.expires)!, tz)}. ` : ''}
-                {a.sender ? `Issued by ${a.sender}.` : ''}
-              </p>
-              {(a.description || a.instruction) && (
-                <details className="mt-2">
-                  <summary className="cursor-pointer text-accent">Read the alert</summary>
-                  {a.description && <p className="mt-2 whitespace-pre-line">{a.description}</p>}
-                  {a.instruction && <p className="mt-2 whitespace-pre-line font-medium">{a.instruction}</p>}
-                  {a.area && <p className="mt-2 text-sm text-muted">Areas: {a.area}</p>}
-                </details>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-      {al.data && alerts.length === 0 && <p className="mt-2 text-muted">No weather watches, warnings or advisories here right now.</p>}
-      {!al.data && al.error && <p className="mt-2 text-muted">Weather alerts could not be loaded. Check weather.gov directly.</p>}
+      <NwsAlertList alerts={al.data} error={!!al.error} tz={tz} />
 
       {fc.error && !fc.data && <p className="mt-3 text-muted">The forecast could not be loaded. {fc.error.message}</p>}
       {fc.data && (

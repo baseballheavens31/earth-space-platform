@@ -1,8 +1,11 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { amountByWindow, seriesAt, uvCategory, uvIndex, type ForecastPeriod } from '@esi/core';
+import { amountByWindow, fetchNwsAlerts, seriesAt, uvCategory, uvIndex, type ForecastPeriod } from '@esi/core';
 import { sunPosition } from '@esi/core/light';
 import { DataFreshness } from '../components/DataFreshness';
+import { NwsAlertList } from '../components/NwsAlertList';
+import { usePolled } from '../hooks/usePolled';
+import { NWS_BASE } from '../lib/config';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
@@ -78,7 +81,7 @@ function HourlyChart({ hours, tz }: { hours: ForecastPeriod[]; tz: string | null
       <div className="relative mt-1 h-5 text-xs text-muted" aria-hidden="true">
         {h.map((p, i) =>
           i % 6 === 0 ? (
-            <span key={`l${p.start}`} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(x(i) / W) * 100}%` }}>
+            <span key={`l${p.start}`} className={`absolute -translate-x-1/2 whitespace-nowrap ${i % 12 ? 'hidden sm:inline' : ''}`} style={{ left: `${(x(i) / W) * 100}%` }}>
               {new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', hour: 'numeric' }).format(new Date(p.start))}
             </span>
           ) : null,
@@ -105,6 +108,29 @@ export default function WeatherPage() {
   const w = q.data;
   const tz = w?.links.timeZone ?? place.tz;
   const current = w?.hourly.find((p) => Date.parse(p.end) > nowMs) ?? null;
+  const al = usePolled(
+    useCallback((signal: AbortSignal) => fetchNwsAlerts(place.lat, place.lon, signal, NWS_BASE), [place.lat, place.lon]),
+    5 * 60_000,
+    'weather alerts',
+    `${place.lat},${place.lon}`,
+  );
+  const [allHours, setAllHours] = useState(false);
+  // Rain (or melted snow) per day, inches, for the 7-day list: keyed by the local date of each period.
+  const rainByDay = useMemo(() => {
+    const out = new Map<string, number>();
+    if (!w?.rain?.length) return out;
+    const day = (t: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(t);
+    let d = startOfLocalDay(now, tz);
+    const starts = [d.getTime()];
+    for (let i = 0; i < 8; i++) {
+      d = startOfLocalDay(new Date(d.getTime() + 36 * 3_600_000), tz);
+      starts.push(d.getTime());
+    }
+    amountByWindow(w.rain, starts).forEach((mm, i) => {
+      if (mm !== null) out.set(day(new Date(starts[i]!)), mm / 25.4);
+    });
+    return out;
+  }, [w, now, tz]);
   const uvPeak = useMemo(() => {
     if (!w) return null;
     let best = { uvi: 0, t: now };
@@ -156,7 +182,7 @@ export default function WeatherPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather forecast' }]}
         title="Weather forecast"
-        lede="The National Weather Service forecast for your place: right now, the next 48 hours hour by hour, and the next seven days."
+        lede="The National Weather Service forecast for your place: any watches and warnings, right now, the next 48 hours hour by hour, and the next seven days."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -181,6 +207,14 @@ export default function WeatherPage() {
 
       {w && (
         <>
+          {(al.data?.length ?? 0) > 0 && (
+            <section aria-labelledby="alerts-heading" className="mt-8">
+              <h2 id="alerts-heading" className="text-2xl">
+                Watches and warnings
+              </h2>
+              <NwsAlertList alerts={al.data} error={!!al.error} tz={tz} />
+            </section>
+          )}
           {current && (
             <section aria-labelledby="now-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
               <h2 id="now-heading" className="text-sm font-medium text-muted">
@@ -252,6 +286,82 @@ export default function WeatherPage() {
               <div className="mt-5">
                 <HourlyChart hours={w.hourly} tz={tz} />
               </div>
+              <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Hour-by-hour forecast table, scrolls sideways">
+                <table className="w-full min-w-[40rem] text-left text-sm" id="hour-table">
+                  <caption className="sr-only">The forecast hour by hour</caption>
+                  <thead className="text-muted">
+                    <tr>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Time
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Temp
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Feels like
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Sky
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Rain or snow
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Wind
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Gusts
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        Humidity
+                      </th>
+                      <th scope="col" className="py-2 font-medium">
+                        Dew point
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {w.hourly
+                      .filter((p) => Date.parse(p.end) > nowMs)
+                      .slice(0, allHours ? 48 : 12)
+                      .map((p) => {
+                        const t = Date.parse(p.start) + 1;
+                        const f = p.temperatureUnit === 'F';
+                        const deg = (c: number | null) => (c === null ? '—' : `${Math.round(f ? (c * 9) / 5 + 32 : c)}°`);
+                        const gust = w.gust ? seriesAt(w.gust, t) : null;
+                        const hum = w.humidity ? seriesAt(w.humidity, t) : null;
+                        return (
+                          <tr key={p.start} className="border-t border-border">
+                            <th scope="row" className="whitespace-nowrap py-2 pr-3 font-medium">
+                              {new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', hour: 'numeric' }).format(
+                                new Date(p.start),
+                              )}
+                            </th>
+                            <td className="py-2 pr-3">{p.temperature}°</td>
+                            <td className="py-2 pr-3">{deg(seriesAt(w.apparent, t))}</td>
+                            <td className="py-2 pr-3">{p.shortForecast}</td>
+                            <td className="py-2 pr-3">{p.precipChance ?? 0}%</td>
+                            <td className="whitespace-nowrap py-2 pr-3">{p.wind}</td>
+                            <td className="whitespace-nowrap py-2 pr-3">
+                              {gust === null ? '—' : f ? `${Math.round(gust / 1.609)} mph` : `${Math.round(gust)} km/h`}
+                            </td>
+                            <td className="py-2 pr-3">{hum === null ? '—' : `${Math.round(hum)}%`}</td>
+                            <td className="py-2">{deg(w.dewpoint ? seriesAt(w.dewpoint, t) : null)}</td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+              <button
+                type="button"
+                className="mt-3 text-accent underline"
+                aria-expanded={allHours}
+                aria-controls="hour-table"
+                onClick={() => setAllHours((v) => !v)}
+              >
+                {allHours ? 'Show the next 12 hours only' : 'Show all 48 hours'}
+              </button>
             </section>
           )}
 
@@ -269,6 +379,15 @@ export default function WeatherPage() {
                     </span>
                   </p>
                   <p className="mt-1">{p.detailedForecast || p.shortForecast}</p>
+                  {p.isDaytime &&
+                    (() => {
+                      const inch = rainByDay.get(new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(new Date(p.start)));
+                      return inch !== undefined && inch >= 0.01 ? (
+                        <p className="mt-1 text-sm text-muted">
+                          Rain or melted snow over the whole day: about {inch < 0.1 ? 'under 0.1' : inch.toFixed(inch < 1 ? 2 : 1)} in
+                        </p>
+                      ) : null;
+                    })()}
                 </li>
               ))}
             </ul>

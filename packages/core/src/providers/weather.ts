@@ -30,7 +30,8 @@ export function parsePointLinks(json: unknown, base = NWS_DEFAULT_BASE): NwsLink
   const forecast = link(p.forecast);
   const hourly = link(p.forecastHourly);
   const grid = link(p.forecastGridData);
-  if (!forecast || !hourly || !grid) throw new ProviderError('schema', 'The National Weather Service did not return forecast links for this place.');
+  if (!forecast || !hourly || !grid)
+    throw new ProviderError('schema', 'The National Weather Service did not return forecast links for this place.');
   const rel = ((p.relativeLocation as { properties?: Record<string, unknown> } | undefined)?.properties ?? {}) as Record<string, unknown>;
   const s = (v: unknown) => (typeof v === 'string' && v ? v : null);
   return { forecast, hourly, grid, city: s(rel.city), state: s(rel.state), timeZone: s(p.timeZone) };
@@ -93,6 +94,11 @@ export interface NwsWeather {
   snowfall: SeriesValue[];
   /** "Feels like" temperature in °C (NWS apparentTemperature: heat index when hot, wind chill when cold). */
   apparent: SeriesValue[];
+  /** Grid layers for the hourly table: percent, °C, km/h and mm of rain or melted snow. */
+  humidity?: SeriesValue[];
+  dewpoint?: SeriesValue[];
+  gust?: SeriesValue[];
+  rain?: SeriesValue[];
   updated: string | null;
 }
 
@@ -125,7 +131,19 @@ export async function fetchNwsWeather(lat: number, lon: number, signal?: AbortSi
     getJson(links.grid, signal).catch(() => null),
   ]);
   const d = parseForecast(daily);
-  return { links, periods: d.periods, hourly: parseForecast(hourly).periods, skyCover: grid ? parseGridSeries(grid, 'skyCover') : [], snowfall: grid ? parseGridSeries(grid, 'snowfallAmount') : [], apparent: grid ? parseGridSeries(grid, 'apparentTemperature') : [], updated: d.updated };
+  return {
+    links,
+    periods: d.periods,
+    hourly: parseForecast(hourly).periods,
+    skyCover: grid ? parseGridSeries(grid, 'skyCover') : [],
+    snowfall: grid ? parseGridSeries(grid, 'snowfallAmount') : [],
+    apparent: grid ? parseGridSeries(grid, 'apparentTemperature') : [],
+    humidity: grid ? parseGridSeries(grid, 'relativeHumidity') : [],
+    dewpoint: grid ? parseGridSeries(grid, 'dewpoint') : [],
+    gust: grid ? parseGridSeries(grid, 'windGust') : [],
+    rain: grid ? parseGridSeries(grid, 'quantitativePrecipitation') : [],
+    updated: d.updated,
+  };
 }
 
 /**

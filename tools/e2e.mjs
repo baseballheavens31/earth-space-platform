@@ -562,12 +562,27 @@ await step('weather: now, hourly chart and 7 days for New York', async () => {
   await waitMain(/Next 7 days/);
   const t = await mainText();
   expect(/°F/.test(t) && /weather\.gov|National Weather Service/.test(t), 'weather page incomplete: ' + t.slice(0, 200));
+  await page.waitForSelector('#alerts-heading', { timeout: 15000 });
+  expect(/Wind Advisory/.test(await mainText()), 'the Wind Advisory is shown on the forecast page');
+  expect((await page.$$('#hour-table tbody tr')).length === 12, '12 hours in the table');
+  await page.click('[aria-controls="hour-table"]');
+  expect((await page.$$('#hour-table tbody tr')).length >= 40, 'all hours after expanding');
+  expect(/\d+ mph/.test(await page.$eval('#hour-table tbody tr td:nth-child(7)', (e) => e.textContent)), 'gusts in mph');
+  expect(/Rain or melted snow over the whole day: about/.test(await mainText()), 'daily rain totals');
 });
 
 await step('UV index: peak and hours for today', async () => {
   await go('/uv-index?place=new-york');
   await waitMain(/Today’s peak/);
   expect((await page.$$('#hours-heading')).length === 1, 'hourly section missing');
+  await page.waitForSelector('#uv-week li');
+  expect((await page.$$('#uv-week li')).length === 7, 'week of daily UV maxima');
+  expect(/Today’s peak in New York\s*9 · Very high/.test(await mainText()), 'model peak of 9');
+  const before = await page.$eval('#burn-time', (e) => e.textContent);
+  expect(/about 19 minutes/.test(before), 'fair skin at UV 9: ' + before);
+  await page.click('#burn-heading ~ fieldset button:nth-child(6)');
+  const after = await page.$eval('#burn-time', (e) => e.textContent);
+  expect(/about 74 minutes/.test(after), 'dark skin at UV 9: ' + after);
 });
 
 await step('stargazing: a score for upcoming nights', async () => {

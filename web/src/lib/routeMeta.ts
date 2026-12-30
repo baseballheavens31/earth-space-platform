@@ -226,13 +226,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/weather',
     title: 'Weather forecast: hourly and 7-day for your place',
     description:
-      'The National Weather Service forecast for your place: conditions now, temperature and rain chance hour by hour for 48 hours, and the next seven days.',
+      'The National Weather Service forecast for your place: warnings, conditions now, 48 hours of rain, gusts and humidity, and seven days with rain totals.',
   },
   {
     path: '/uv-index',
-    title: 'UV index today: hour by hour for your place',
+    title: 'UV index today and this week, and how long until you burn',
     description:
-      'How strong UV will be at your place through today, hour by hour, adjusted for the cloud forecast, with when you need sun protection.',
+      'The UV index at your place hour by hour today and for the next seven days, allowing for cloud and ozone, when to protect your skin, and time to burn.',
   },
   {
     path: '/stargazing',
