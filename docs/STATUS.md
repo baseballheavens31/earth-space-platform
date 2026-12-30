@@ -1020,3 +1020,12 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Migration `20261230000200_expeditions.sql` (applied): dataset `ll2-expeditions-active`, `ops.refresh_expeditions()` every 3 hours, freshness rule.
 - `lib/stationCrews.ts` (parseExpeditions, groupByStation; tested). PeopleInSpacePage: by station, roles, day of flight, next crewed launch.
 - Tests: 298 unit tests, 193 end-to-end steps, accessibility clean.
+
+## Round 134 (2026-12-30): US air quality (audit)
+
+- AirQualityPage: `ModelAir` (Open-Meteo CAMS via `lib/worldAir.ts`), local NWS air alerts, AirNow readings on top when configured. Owner item: AIRNOW_API_KEY Supabase secret.
+
+## Round 135 (2026-12-30): earthquake risk (audit)
+
+- `lib/quakeOdds.ts` (chanceInYears, oddsWords, yearsBetween; tested). EarthquakeRiskPage: FDSN counts (M5+ since 1973, M6+ since 1900), 30-year odds, last 30 days.
+- Tests: 301 unit tests, 193 end-to-end steps, accessibility clean.

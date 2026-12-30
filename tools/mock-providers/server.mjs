@@ -1135,7 +1135,7 @@ const server = http.createServer((req, res) => {
     return f ? send(res, 200, f) : send(res, 404, { error: 'not found' });
   }
 
-  if (url.pathname === '/fdsnws/event/1/query') {
+  if (url.pathname === '/fdsnws/event/1/query' || url.pathname === '/fdsnws/event/1/count') {
     // Like the real service: only these sort orders are accepted.
     const ob = url.searchParams.get('orderby');
     if (ob && !['time', 'time-asc', 'magnitude', 'magnitude-asc'].includes(ob)) return send(res, 400, { error: `Bad orderby value "${ob}"` });
@@ -1152,6 +1152,13 @@ const server = http.createServer((req, res) => {
       list = list.filter((f) => haversine(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) <= radius);
     }
     list.sort((a, b) => b.properties.time - a.properties.time);
+    if (url.pathname.endsWith('/count')) {
+      // SYNTHETIC history for the risk page: the mock catalogue only spans weeks, so long-period counts are fixed.
+      const since = q.get('starttime') ?? '';
+      if (since.startsWith('1973')) return send(res, 200, { count: 6, maxAllowed: 20000 });
+      if (since.startsWith('1900')) return send(res, 200, { count: 1, maxAllowed: 20000 });
+      return send(res, 200, { count: list.length, maxAllowed: 20000 });
+    }
     return send(res, 200, collection(list.slice(0, limit), 'SYNTHETIC TEST DATA (mock FDSN search)'));
   }
 

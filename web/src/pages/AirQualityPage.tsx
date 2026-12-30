@@ -7,6 +7,8 @@ import {
   aodTileTemplate,
   AQI_CATEGORIES,
   aqiCategory,
+  fetchNwsAlerts,
+  inNwsCoverage,
   fetchNwsAlertsByEvent,
   parseAirNow,
 } from '@esi/core';
@@ -17,7 +19,122 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchAirNow } from '../lib/cache';
-import { GIBS_BASE, NWS_BASE } from '../lib/config';
+import { GIBS_BASE, NWS_BASE, OPEN_METEO_AQ_BASE } from '../lib/config';
+import { AIR_QUERY, cleanestWindow, parseAir, type AirNow as ModelAirData, type Pollutant } from '../lib/worldAir';
+import { NwsAlertList } from '../components/NwsAlertList';
+
+const POLLUTANT: Record<Pollutant, string> = {
+  pm2_5: 'fine particles (PM2.5)',
+  pm10: 'coarse particles (PM10)',
+  ozone: 'ozone',
+  nitrogen_dioxide: 'nitrogen dioxide',
+  sulphur_dioxide: 'sulfur dioxide',
+  carbon_monoxide: 'carbon monoxide',
+};
+
+/** Air quality from the CAMS forecast model (Open-Meteo): now, hour by hour and by day, for any place. */
+function ModelAir({ lat, lon, name, tz, measured }: { lat: number; lon: number; name: string; tz: string | null; measured: boolean }) {
+  const [air, setAir] = useState<ModelAirData | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const ctl = new AbortController();
+    setAir(null);
+    setFailed(false);
+    fetch(`${OPEN_METEO_AQ_BASE}/v1/air-quality?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&${AIR_QUERY}`, {
+      signal: ctl.signal,
+    })
+      .then(async (r) => {
+        const a = r.ok ? parseAir(await r.json()) : null;
+        if (!a) throw new Error('empty');
+        setAir(a);
+      })
+      .catch((e) => {
+        if ((e as Error).name !== 'AbortError') setFailed(true);
+      });
+    return () => ctl.abort();
+  }, [lat, lon]);
+  if (failed) return <p className="mt-6 text-muted">The air quality forecast could not be loaded. Try again later.</p>;
+  if (!air) return <LoadingBlock className="mt-6" label="Loading the air quality forecast…" />;
+  const cat = aqiCategory(Math.round(air.usAqi));
+  const today = air.time.slice(0, 10);
+  const win = cleanestWindow(air.hours, today);
+  const rest = air.hours.filter((h) => h.time.startsWith(today) && h.time.slice(11, 13) < '21');
+  const chart = air.hours.slice(0, 48);
+  const max = Math.max(100, ...chart.map((h) => h.aqi));
+  const clock = (t: string) =>
+    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(new Date(`${t}:00Z`));
+  const dayName = (d: string) =>
+    d === today
+      ? 'Today'
+      : new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(
+          new Date(`${d}T12:00:00Z`),
+        );
+  return (
+    <section aria-labelledby="model-heading" className="mt-10">
+      <h2 id="model-heading" className="text-3xl">
+        {measured ? 'Forecast for the next days' : `Air quality near ${name}`}
+      </h2>
+      {!measured && (
+        <p className="mt-4 flex max-w-3xl items-start gap-4" id="model-now">
+          <span
+            className="mt-1 inline-block h-10 w-10 flex-none rounded-md border border-border"
+            style={{ background: cat.color }}
+            aria-hidden="true"
+          />
+          <span>
+            <span className="block font-display text-2xl sm:text-3xl" style={{ fontWeight: 420 }}>
+              AQI about {Math.round(air.usAqi)}: {cat.name.toLowerCase()}
+            </span>
+            <span className="block text-muted">{cat.advice}</span>
+            {air.main && <span className="mt-1 block">Mostly from {POLLUTANT[air.main]}.</span>}
+          </span>
+        </p>
+      )}
+      {rest.length > 0 && (
+        <p className="mt-4 font-medium" id="model-cleanest">
+          {rest.every((h) => h.aqi <= 50)
+            ? 'Good all day: no need to plan around the air today.'
+            : win
+              ? `Best time to be outside today: ${clock(win.start)} to ${clock(win.end)} (AQI about ${Math.round(win.aqi)}).`
+              : null}
+        </p>
+      )}
+      <div
+        className="mt-4 flex h-32 max-w-4xl items-end gap-px"
+        role="img"
+        aria-label={`Bar chart of the forecast AQI for the next ${chart.length} hours, from ${Math.round(Math.min(...chart.map((h) => h.aqi)))} to ${Math.round(Math.max(...chart.map((h) => h.aqi)))}.`}
+      >
+        {chart.map((h) => (
+          <div
+            key={h.time}
+            className="flex-1 rounded-t-sm"
+            style={{ height: `${(h.aqi / max) * 100}%`, background: aqiCategory(Math.round(h.aqi)).color }}
+            aria-hidden="true"
+          />
+        ))}
+      </div>
+      <p className="mt-1 text-xs text-muted" aria-hidden="true">
+        Next 48 hours, from {clock(chart[0]!.time)} {dayName(chart[0]!.time.slice(0, 10)).toLowerCase()}
+      </p>
+      <ul className="mt-4 grid max-w-3xl list-none gap-2 p-0 sm:grid-cols-2" id="model-days">
+        {air.days.map((d) => (
+          <li key={d.date} className="flex items-center gap-2">
+            <span
+              className="inline-block h-3 w-3 rounded-full border border-border"
+              style={{ background: aqiCategory(Math.round(d.maxAqi)).color }}
+              aria-hidden="true"
+            />
+            {dayName(d.date)}: worst around AQI {Math.round(d.maxAqi)} ({aqiCategory(Math.round(d.maxAqi)).name.toLowerCase()})
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 max-w-3xl text-sm text-muted">
+        A model forecast (Copernicus CAMS, via Open-Meteo) on the US AQI scale, not a monitor reading: it can miss a nearby smoke plume or a
+        busy road. Times are local to the place.
+      </p>
+    </section>
+  );
+}
 
 const ImageryMap = lazy(() => import('../components/ImageryMap'));
 const fmtDay = (d: string) =>
@@ -28,7 +145,7 @@ const fmt = (iso: string) =>
   );
 
 /** AirNow readings near the place. Renders nothing until the AirNow key is configured on the server. */
-function AirNowReadings({ lat, lon, name }: { lat: number; lon: number; name: string }) {
+function AirNowReadings({ lat, lon, name, onMeasured }: { lat: number; lon: number; name: string; onMeasured: (v: boolean) => void }) {
   const q = usePolled(
     useCallback(
       async (signal: AbortSignal) => {
@@ -41,22 +158,12 @@ function AirNowReadings({ lat, lon, name }: { lat: number; lon: number; name: st
     'air quality readings',
     `${lat},${lon}`,
   );
+  const has = !!q.data && q.data.readings.length > 0;
+  useEffect(() => onMeasured(has), [has, onMeasured]);
   if (q.loading || (q.data === null && !q.error)) return null;
-  if (!q.data && q.error) return <p className="mt-6 text-muted">Air quality readings could not be loaded. {q.error.message}</p>;
+  if (!q.data && q.error) return null;
   const d = q.data!;
-  if (d.readings.length === 0)
-    return (
-      <section aria-labelledby="aqi-heading" className="mt-10">
-        <h2 id="aqi-heading" className="text-3xl">
-          Air quality near {name}
-        </h2>
-        <p className="mt-3 text-muted">
-          No AirNow monitor has reported within about 50 miles of {name} in the last hour. The{' '}
-          <Link to={`/world-air-quality?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}`}>worldwide air quality forecast</Link>{' '}
-          covers every place.
-        </p>
-      </section>
-    );
+  if (d.readings.length === 0) return null;
   const worst = d.readings[0]!;
   const cat = aqiCategory(worst.aqi);
   return (
@@ -119,16 +226,41 @@ export default function AirQualityPage() {
     'air quality alerts',
   );
   const day = new Date(nowMs - 86_400_000).toISOString().slice(0, 10);
+  const [measured, setMeasured] = useState(false);
+  const covered = inNwsCoverage(place.lat, place.lon);
+  const here = usePolled(
+    useCallback(
+      async (sig: AbortSignal) =>
+        covered
+          ? (await fetchNwsAlerts(place.lat, place.lon, sig, NWS_BASE)).filter((x) =>
+              (AIR_ALERT_EVENTS as readonly string[]).includes(x.event),
+            )
+          : [],
+      [place.lat, place.lon, covered],
+    ),
+    10 * 60_000,
+    'air quality alerts here',
+    `${place.lat},${place.lon}`,
+  );
 
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Air quality' }]}
         title="Air quality, smoke and haze"
-        lede="Air quality alerts in force across the US, where smoke, dust and haze hang over the planet, and what the Air Quality Index means for you."
+        lede="The air quality at your place now and for the next days, hour by hour with the best time to be outside, alerts in force across the US, today’s smoke and haze map, and what the AQI means."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
-      {mounted && <AirNowReadings lat={place.lat} lon={place.lon} name={place.name} />}
+      {mounted && covered && here.data && here.data.length > 0 && (
+        <section aria-labelledby="here-alerts" className="mt-8">
+          <h2 id="here-alerts" className="text-2xl">
+            Air quality alert for {place.name}
+          </h2>
+          <NwsAlertList alerts={here.data} error={false} tz={place.tz} />
+        </section>
+      )}
+      {mounted && <AirNowReadings lat={place.lat} lon={place.lon} name={place.name} onMeasured={setMeasured} />}
+      {mounted && <ModelAir lat={place.lat} lon={place.lon} name={place.name} tz={place.tz} measured={measured} />}
 
       <section aria-labelledby="alerts-heading" className="mt-12">
         <h2 id="alerts-heading" className="text-3xl">

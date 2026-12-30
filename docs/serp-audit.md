@@ -178,6 +178,18 @@ Queries checked: "how many people are in space right now" and "who is on the ISS
 
 Added in round 133: a new server copy of the active station expeditions (Launch Library 2, every 3 hours, cut down to names, roles and stations), so the page now groups everyone by station with the expedition name and commanders first, gives each person's role and day of the current flight, sums the crew's career years in space, and names the next crewed launch from the launch list. Anyone in orbit on no active expedition is shown separately with an explanation. Verdict: best.
 
+## Air quality, US (/air-quality, English) — best after round 134
+
+Queries checked: "air quality near me", "AQI today" and "air quality forecast" (top results: AirNow, IQAir, PurpleAir, AQI.in, weather.com's air quality page). They lead with the AQI for the visitor's place, the main pollutant, an hourly trend, a few days of forecast and health advice. Our page led with US alerts and the smoke map; the local reading needs an AirNow key that is not set in production, so in practice visitors saw nothing for their own place.
+
+Added in round 134: a model forecast for any place (Copernicus CAMS via Open-Meteo, on the US AQI scale): AQI now with the main pollutant and advice, the best time to be outside today, a 48-hour chart and the worst AQI each day. When AirNow monitors report, their reading stays on top and the model appears as the forecast. Air quality alerts in force for the visitor's own place now show first. Verdict: best — local reading, hours, days, alerts and the smoke map on one free page. Owner item: a free AirNow API key (set as the AIRNOW_API_KEY Supabase secret) switches on monitor readings.
+
+## Earthquake risk (/earthquake-risk, English) — best after round 135
+
+Queries checked: "earthquake risk where I live" and "earthquake risk by zip code" (top results: the USGS hazard maps, FEMA's National Risk Index, Temblor's address lookup, state geological surveys). They give a hazard level, the chance of strong shaking over a lifetime (Temblor), recent quakes and preparedness advice. We had the building-code hazard (design category and expected shaking) and the biggest quakes within 100 miles since 1900.
+
+Added in round 135: "How often big earthquakes happen within 100 miles", with counts of magnitude 5+ since 1973 and 6+ since 1900, the average gap and the chance of at least one in the next 30 years (from the past rate, with its limits stated), and the last 30 days of magnitude 2.5+ quakes nearby with links. Verdict: best among free pages — hazard, odds, recent activity and history together, for any place (the hazard model is US-only).
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

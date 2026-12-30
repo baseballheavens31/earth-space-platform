@@ -118,7 +118,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/air-quality',
     title: 'Air quality today: AQI alerts and smoke map',
     description:
-      "Air quality and smoke alerts across the US now, today's satellite map of smoke, dust and haze, and what each Air Quality Index level means.",
+      'Air quality at your place now and for the next days, the best hours to be outside, US air alerts, a smoke and haze map, and what each AQI level means.',
   },
   {
     path: '/volcanoes',
@@ -782,7 +782,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/earthquake-risk',
     title: 'Earthquake risk where I live: hazard and history',
     description:
-      'How strong the ground could shake where you are, from the USGS hazard model behind US building codes, and the biggest earthquakes within 100 miles since 1900.',
+      'How strong the ground could shake where you are, the chance of a big earthquake nearby in 30 years, the last month of quakes, and the largest since 1900.',
   },
   {
     path: '/disaster-declarations',

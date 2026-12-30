@@ -317,11 +317,14 @@ await step('air quality: AirNow reading, alert in force, smoke map; nothing show
     'air page: ' + t.slice(0, 500),
   );
   await page.waitForSelector('[aria-label^="Map of aerosol optical depth"]', { timeout: 15000 });
+  await page.waitForSelector('#model-days li', { timeout: 15000 });
+  expect(/Forecast for the next days/.test(await text('#model-heading')) && !(await page.$('#model-now')), 'model forecast below the monitor reading');
   await go('/air-quality?lat=0&lon=0&name=Gulf%20of%20Guinea');
   await page.waitForFunction(() => /Alerts in force/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
-  await new Promise((r) => setTimeout(r, 1500));
+  await page.waitForSelector('#model-now', { timeout: 15000 });
   const t2 = await text('main');
-  expect(!/Air quality near/.test(t2) && !/could not be loaded/.test(t2), 'not-configured shows nothing');
+  expect(/Air quality near Gulf of Guinea/.test(t2) && /AQI about \d+/.test(t2) && !/could not be loaded/.test(t2), 'model reading where AirNow has none');
+  expect((await page.$$('#model-days li')).length >= 3, 'days');
 });
 
 await step('home: right-now tiles from one cache request, NWS and SWPC', async () => {
@@ -1088,6 +1091,9 @@ await step('earthquake risk: design category, intensity and history', async () =
   await go('/earthquake-risk?place=new-york');
   await waitMain(/Seismic design category D/);
   expect(/62% of gravity/.test(await mainText()) && /intensity/i.test(await mainText()), 'shaking');
+  const odds = await page.$eval('#quake-odds', (e) => e.textContent);
+  expect(/6 since 1973, about one every 9 years\. The chance of at least one in the next 30 years: very likely/.test(odds) && /1 since 1900, about one every 127 years.*about 1 in 5/.test(odds), 'odds: ' + odds);
+  expect(!!(await page.$('#recent-heading')), 'recent activity section');
 });
 
 await step('disaster declarations: one per disaster, statewide included', async () => {
