@@ -220,6 +220,12 @@ The owner's data showed "planetary mnemonic" up 3,342% and "words in a planetary
 
 Added in round 141: the classic sentence, a table of each word with its planet and distance from the Sun, other mnemonics (with and without Pluto, and one with the dwarf planets), a maker that checks each word's first letter and can suggest a random one, a tap-in-order quiz, and why Pluto was dropped. Linked from /planets. Verdict: best.
 
+## Planetary K-index (/planetary-k-index) — best
+
+Searches for "planetary k index", "kp index" and "kp now" land on NOAA SWPC's plot and a handful of aurora apps. NOAA shows the numbers but not what they mean for where you live; apps give a single Kp with little explanation.
+
+Added in round 142: the latest Kp with its storm level and ap, the Kp needed for aurora overhead and on the horizon at your place (from your geomagnetic latitude) with a verdict against now and the forecast, every 3-hour value for the past week with daily ap, NOAA's 3-day forecast grid, the Kp scale with aurora reach, NOAA's G-scale with how often each level happens, a Kp to ap converter, how the index is made (GFZ and NOAA) and questions. Verdict: best.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

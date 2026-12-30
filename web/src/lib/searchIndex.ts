@@ -88,6 +88,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/fog-visibility': ["fog", "visibility", "fog forecast", "dense fog", "haze", "mist"],
   '/planet-conjunctions': ["conjunction", "planet conjunction", "planets together", "venus jupiter", "close approach"],
   '/planetary-mnemonic': ["planetary mnemonic", "planet mnemonic", "my very educated mother", "planets in order", "order of the planets", "remember the planets"],
+  '/planetary-k-index': ["planetary k index", "kp index", "k index", "kp now", "kp forecast", "geomagnetic index", "what kp for aurora"],
   '/planetary-alignment': ["planetary alignment", "planet parade", "planets align", "planets in a line", "alignment of planets", "six planets"],
   '/retrograde': ["retrograde", "mercury retrograde", "mars retrograde", "is mercury in retrograde", "retrograde dates", "apparent motion"],
   '/milky-way-calendar': ["milky way", "see the milky way", "galactic core", "milky way season", "milky way photography", "when is the milky way visible"],

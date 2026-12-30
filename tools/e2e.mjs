@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 154 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 155 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -520,7 +520,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 64), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 65), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -980,6 +980,28 @@ await step('planetary mnemonic: words table, maker checks letters, quiz', async 
     await (await page.waitForSelector(`xpath/.//div[@id="quiz-pool"]/button[normalize-space()="${p}"]`)).click();
   }
   expect(/All eight in the right order/.test(await text('#quiz-result')), 'quiz');
+});
+
+await step('planetary K-index: now, Kp needed for a place, history, forecast, converter', async () => {
+  await go('/planetary-k-index?place=tromso');
+  await page.waitForSelector('#kp-history tbody tr', { timeout: 15000 });
+  expect(/Planetary K-index \(Kp\) now/.test(await text('h1')), 'heading');
+  expect(/^Kp \d[-o+]$/.test(await text('#kp-now')), 'kp now: ' + (await text('#kp-now')));
+  expect(/^6\d\.\d° N$/.test(await text('#mag-lat')), 'Tromsø geomagnetic latitude: ' + (await text('#mag-lat')));
+  expect((await text('#kp-overhead')) === 'Kp 0', 'Tromsø overhead at Kp 0');
+  expect(/overhead/.test(await text('#kp-verdict')), 'verdict: ' + (await text('#kp-verdict')));
+  expect((await page.$$('#kp-history tbody tr')).length >= 6, 'several past days');
+  expect((await page.$$('#kp-forecast tbody tr')).length >= 2, 'forecast days');
+  const storm = await page.$$eval('#kp-history td', (tds) => tds.some((td) => /^[5-9]/.test(td.textContent ?? '') && td.getAttribute('style')?.includes('background')));
+  expect(storm, 'storm-level cell coloured');
+  await page.$eval('#ap-heading ~ div input[type=range]', (el) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '6');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.waitForFunction(() => /Kp 6o = ap 80/.test(document.querySelector('#kp-ap-result')?.textContent ?? ''));
+  await go('/planetary-k-index?place=new-york');
+  await page.waitForSelector('#kp-horizon');
+  expect((await text('#kp-horizon')) === 'Kp 6' && (await text('#kp-overhead')) === 'Kp 9', 'New York needs: ' + (await text('#kp-horizon')) + ' / ' + (await text('#kp-overhead')));
 });
 
 await step('planetary alignment: next parade, sky view and three-year list', async () => {

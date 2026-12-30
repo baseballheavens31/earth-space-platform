@@ -824,6 +824,10 @@ export const STATIC_ROUTES: RouteMeta[] = [
     title: `Planetary alignment ${Y}: next planet parade dates`,
     description: 'Every planet parade in the next three years for your place: which planets line up, what time and where to look, and which need binoculars.',
   },  {
+    path: '/planetary-k-index',
+    title: 'Planetary K-index (Kp) now: today, 3-day forecast',
+    description: 'The latest Kp from NOAA, every 3-hour value for the past week, the 3-day forecast, the Kp you need to see aurora where you are, and a Kp to ap converter.',
+  },  {
     path: '/planetary-mnemonic',
     title: 'Planetary mnemonic: remember the planets in order',
     description: 'My Very Educated Mother Just Served Us Nachos and other planet mnemonics, the planet behind each word, a maker for your own, and a quick quiz.',

@@ -1066,3 +1066,10 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/mnemonic.ts` (PLANETS, WORD_BANK, CLASSICS, checkMnemonic, randomMnemonic, inOrder; tested). PlanetaryMnemonicPage at /planetary-mnemonic with words table, maker and quiz.
 - Tests: 313 unit tests, 196 end-to-end steps, accessibility clean.
+
+## Round 142 (2026-12-30): planetary K-index (new page)
+
+- New /planetary-k-index: Kp now, the Kp you need for aurora at your place, past week by 3-hour period with daily ap, 3-day forecast, Kp scale, G scale, Kp to ap converter. Data: NOAA SWPC (already used by /space-weather).
+- lib/kIndex.ts with tests (geomagnetic latitude from the IGRF-14 dipole, Kp needed, Kp to ap, grouping by UTC day).
+- In the Space menu, topic grid, site search, page meta, accessibility scan and end-to-end tests (197 steps pass). Still noindex.
+
