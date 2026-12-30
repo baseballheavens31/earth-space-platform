@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## ISS passes (/satellites, English) and planets tonight (/sky, English) — best after round 123
+
+Queries checked: "ISS tracker", "when can I see the ISS", "space station tonight", "planets visible tonight", "what planet is that". Leaders: NASA Spot the Station (sightings for weeks ahead, alerts), Heavens-Above (10 days, sky charts, brightness), n2yo; for planets, timeanddate's Night Sky, in-the-sky.org, Sky & Telescope and Star Walk. We had ISS and Tiangong passes for three days with direction and height plus a live map; planets at one moment an hour after dusk.
+
+Added in round 123: passes for ten days, how long each visible pass lasts, a small sky chart of each pass's path, and "Add to calendar" (an .ics file with a 10-minute reminder, our answer to NASA's alerts without collecting emails); and "Planets tonight": for each planet the visible window between dusk and dawn, its best time with height and direction, brightness and the constellation it is in (linked), plus a slider to see the planets at any time of the night. Still English only (translation list). Behind: no brightness (magnitude) for passes, no email alerts.
+
 ## Full moons (/full-moons, now with one page per month, and translations) — best after round 122
 
 Queries checked: "full moon january 2027", "wolf moon 2027", "harvest moon 2027", "next full moon", and translations ("luna llena enero 2027", "Vollmond Januar 2027", "pleine lune janvier 2027"). Leaders: timeanddate (a page per full moon with local times), the Old Farmer's Almanac (names and meanings), NASA's moon guide, news explainers each month. Month pages rank for month searches. We had a 12-month calendar (English) and moon phase pages in the other four languages.

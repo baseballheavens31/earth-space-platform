@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { altitudeTrack, compassPoint, moonRiseSet, moonState, nextQuarters, planetsAt, sunDay } from '@esi/core/sky';
+import { planetsTonight } from '../lib/planetNight';
+import { constellations } from '../lib/constellations';
 import { PageHeader } from '../components/PageHeader';
 import { MoonDisc } from '../components/MoonDisc';
 import { AltitudeChart } from '../components/AltitudeChart';
@@ -19,6 +21,8 @@ function hm(min: number | null) {
   if (min === null) return 'none';
   return `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
 }
+
+const CON_BY_ABBR = new Map(constellations().map((c) => [c.abbr, c]));
 
 export default function SkyPage() {
   usePageTitle('Sun, Moon and planets');
@@ -47,7 +51,15 @@ export default function SkyPage() {
     const dusk = sun.civilDusk ? new Date(sun.civilDusk.getTime() + 3_600_000) : new Date(dayStart.getTime() + 21 * 3_600_000);
     return now > dusk && sun.civilDawn && now < new Date(dayStart.getTime() + 86_400_000) ? now : dusk;
   }, [sun, now, dayStart]);
-  const planets = useMemo(() => planetsAt(place.lat, place.lon, tonight), [place.lat, place.lon, tonight]);
+  const night = useMemo(
+    () => planetsTonight(place.lat, place.lon, new Date(dayStart.getTime() + 12 * 3_600_000)),
+    [place.lat, place.lon, dayStart],
+  );
+  // Minutes after dusk picked on the slider; null keeps "tonight" (an hour after twilight, or now).
+  const [offset, setOffset] = useState<number | null>(null);
+  const span = night.dark ? Math.round((night.dark.dawn.getTime() - night.dark.dusk.getTime()) / 60_000) : 0;
+  const at = night.dark && offset != null ? new Date(night.dark.dusk.getTime() + offset * 60_000) : tonight;
+  const planets = useMemo(() => planetsAt(place.lat, place.lon, at), [place.lat, place.lon, at.getTime()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div>
@@ -57,10 +69,18 @@ export default function SkyPage() {
         lede="Today's Moon phase, sunrise, sunset and twilight, and which planets you can see tonight. Calculated from the positions of the Sun, Moon and planets, not fetched from a service."
       />
       <nav aria-label="More sky guides" className="-mt-2 mb-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <Link to="/night-sky" className="underline underline-offset-4">Night sky this month</Link>
-        <Link to="/moon-calendar" className="underline underline-offset-4">Moon calendar</Link>
-        <Link to="/sunrise-sunset" className="underline underline-offset-4">Sunrise and sunset table</Link>
-        <Link to="/sky-chart" className="underline underline-offset-4">Star chart</Link>
+        <Link to="/night-sky" className="underline underline-offset-4">
+          Night sky this month
+        </Link>
+        <Link to="/moon-calendar" className="underline underline-offset-4">
+          Moon calendar
+        </Link>
+        <Link to="/sunrise-sunset" className="underline underline-offset-4">
+          Sunrise and sunset table
+        </Link>
+        <Link to="/sky-chart" className="underline underline-offset-4">
+          Star chart
+        </Link>
       </nav>
 
       <PlacePicker place={place} setPlace={setPlace} now={now} />
@@ -135,10 +155,90 @@ export default function SkyPage() {
             </div>
           </section>
 
+          <section aria-labelledby="tonight-heading" className="mt-16">
+            <h2 id="tonight-heading" className="text-3xl">
+              Planets tonight
+            </h2>
+            {!night.dark ? (
+              <p className="mt-3 max-w-3xl">
+                The sky in {place.name} does not get dark enough tonight to see the planets well (the Sun stays less than 6° below the
+                horizon).
+              </p>
+            ) : (
+              <>
+                <p className="mt-2 max-w-3xl text-muted">
+                  When each planet is at least 5° up between dusk ({formatClock(night.dark.dusk, tz)}) and dawn (
+                  {formatClock(night.dark.dawn, tz)}) in {place.name}.
+                </p>
+                <div className="mt-4 overflow-x-auto" tabIndex={0}>
+                  <table className="min-w-[36rem] text-left" id="planets-tonight">
+                    <thead>
+                      <tr className="text-sm text-muted">
+                        <th scope="col" className="py-2 pr-4 font-normal">
+                          Planet
+                        </th>
+                        <th scope="col" className="py-2 pr-4 font-normal">
+                          Visible
+                        </th>
+                        <th scope="col" className="py-2 pr-4 font-normal">
+                          Best
+                        </th>
+                        <th scope="col" className="py-2 pr-4 font-normal">
+                          Brightness
+                        </th>
+                        <th scope="col" className="py-2 font-normal">
+                          In
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {night.planets.map((p) => {
+                        const con = CON_BY_ABBR.get(p.constellation);
+                        return (
+                          <tr key={p.name} className={`border-t border-border ${p.from ? '' : 'text-muted'}`}>
+                            <th scope="row" className="py-2 pr-4 text-left font-display text-lg font-normal">
+                              {p.name}
+                            </th>
+                            <td className="py-2 pr-4">
+                              {p.from && p.until ? `${formatClock(p.from, tz)} to ${formatClock(p.until, tz)}` : 'Not tonight'}
+                            </td>
+                            <td className="py-2 pr-4">
+                              {p.best
+                                ? `${formatClock(p.best.time, tz)}, ${Math.round(p.best.altitudeDeg)}° up in the ${compassPoint(p.best.azimuthDeg)}`
+                                : '—'}
+                            </td>
+                            <td className="py-2 pr-4 tabular-nums">{p.magnitude.toFixed(1)}</td>
+                            <td className="py-2">{con ? <Link to={`/constellations/${con.slug}`}>{con.latin}</Link> : p.constellation}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </section>
+
           <section aria-labelledby="planets-heading" className="mt-16">
             <h2 id="planets-heading" className="text-3xl">
-              Planets at {formatClock(tonight, tz)}
+              Planets at {formatClock(at, tz)}
             </h2>
+            {night.dark && span > 0 && (
+              <label className="mt-3 block max-w-xl text-sm">
+                <span className="text-muted">Move through the night, from dusk to dawn</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={span}
+                  step={15}
+                  value={offset ?? Math.max(0, Math.min(span, Math.round((tonight.getTime() - night.dark.dusk.getTime()) / 60_000)))}
+                  onChange={(e) => setOffset(Number(e.target.value))}
+                  className="mt-1 block w-full"
+                  aria-valuetext={formatClock(at, tz)}
+                  id="planet-time"
+                />
+              </label>
+            )}
             <p className="mt-2 max-w-3xl text-muted">
               Brightness is a magnitude: lower numbers are brighter, and anything below about 1 stands out even in a city. A planet close to
               the Sun in the sky is lost in its glare.
