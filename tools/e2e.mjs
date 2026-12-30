@@ -380,11 +380,27 @@ await step('asteroids table lists approaches', async () => {
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
 });
 
+await step('sky page: planets tonight with times, and a slider through the night', async () => {
+  await go('/sky?place=london');
+  await page.waitForSelector('#planets-tonight tbody tr', { timeout: 15000 });
+  expect((await page.$$('#planets-tonight tbody tr')).length === 5, 'five planets');
+  await page.waitForFunction(() => /\d{1,2}:\d\d\s?[AP]M to \d{1,2}:\d\d\s?[AP]M|Not tonight/.test(document.querySelector('main')?.textContent ?? ''));
+  const before = await page.$eval('#planets-heading', (h) => h.textContent);
+  await page.focus('#planet-time');
+  for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowRight');
+  await page.waitForFunction((b) => document.querySelector('#planets-heading')?.textContent !== b, {}, before);
+});
+
 await step('stations page lists both stations', async () => {
   await go('/satellites?place=london');
   await page.waitForFunction(() => document.querySelectorAll('main h2').length >= 3, { timeout: 15000 });
   const h = await page.$$eval('main h2', (els) => els.map((e) => e.textContent));
   expect(h.includes('International Space Station') && h.includes('Tiangong space station'), `headings: ${h.join(', ')}`);
+  await page.waitForFunction(() => /Visible for about \d+ min\.|No visible passes in London in the next ten days/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  const visible = await page.$$('main button');
+  const cal = await page.$$eval('main button', (bs) => bs.filter((b) => b.textContent === 'Add to calendar').length);
+  const plots = await page.$$('main svg[aria-label^="Sky chart"]');
+  expect(cal === plots.length, `one calendar button per sky chart (${cal} vs ${plots.length}, ${visible.length} buttons)`);
 });
 
 await step('natural events: filter by kind', async () => {
