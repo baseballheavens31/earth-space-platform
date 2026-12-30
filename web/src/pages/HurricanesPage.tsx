@@ -10,6 +10,8 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCachedMany } from '../lib/cache';
+import { formatRelative } from '../lib/format';
+import { BASIN_AGENCY, parseGlobalStorms, stormClass, type Basin } from '../lib/globalStorms';
 
 const HurricaneMap = lazy(() => import('../components/HurricaneMap'));
 const CAT_COLORS = ['#ffe066', '#ffb347', '#ff7f50', '#e0412b', '#9b1c4f'];
@@ -90,6 +92,14 @@ const SCALE: [string, string, string][] = [
   ['5', '157 mph or more', 'Catastrophic: a high share of homes destroyed; areas uninhabitable for weeks or months.'],
 ];
 
+const BASIN_NAME: Record<Basin, string> = {
+  westPacific: 'Western North Pacific',
+  northIndian: 'North Indian Ocean',
+  southWestIndian: 'South-west Indian Ocean',
+  australian: 'Australian region',
+  southPacific: 'South Pacific',
+};
+
 export default function HurricanesPage() {
   usePageTitle('Hurricanes and tropical storms now');
   const nowMs = useNow(60_000);
@@ -97,10 +107,21 @@ export default function HurricanesPage() {
   useEffect(() => setMounted(true), []);
   const q = usePolled(
     useCallback(async (signal: AbortSignal) => {
-      const m = await fetchCachedMany(['nhc-active-storms', 'nhc-forecast-cones'], signal);
+      const m = await fetchCachedMany(['nhc-active-storms', 'nhc-forecast-cones', 'eonet-open-30d'], signal);
       const c = m.get('nhc-active-storms');
-      if (!c) throw new ProviderError('not-found', 'The storm list has not been copied to our server yet. It refreshes every 30 minutes; try again shortly.');
-      return { fetchedAt: c.fetchedAt, storms: parseStorms(c.body), forecasts: parseStormForecasts(m.get('nhc-forecast-cones')?.body ?? null) };
+      if (!c)
+        throw new ProviderError(
+          'not-found',
+          'The storm list has not been copied to our server yet. It refreshes every 30 minutes; try again shortly.',
+        );
+      const eo = m.get('eonet-open-30d');
+      return {
+        fetchedAt: c.fetchedAt,
+        storms: parseStorms(c.body),
+        forecasts: parseStormForecasts(m.get('nhc-forecast-cones')?.body ?? null),
+        global: parseGlobalStorms(eo?.body ?? null),
+        globalFetchedAt: eo?.fetchedAt ?? null,
+      };
     }, []),
     15 * 60_000,
     'the storm list',
@@ -141,7 +162,8 @@ export default function HurricanesPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="NOAA National Hurricane Center (copied every 30 minutes)" copyStaleAfterMinutes={75}
+              sourceName="NOAA National Hurricane Center (copied every 30 minutes)"
+              copyStaleAfterMinutes={75}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />
@@ -176,10 +198,62 @@ export default function HurricanesPage() {
               </ul>
             </>
           )}
-          <p className="mt-4 text-sm text-muted">
-            Typhoons and cyclones in the western Pacific, Indian Ocean and southern hemisphere are tracked by other agencies, such as the{' '}
-            <Ext href="https://www.metoc.navy.mil/jtwc/jtwc.html">Joint Typhoon Warning Center</Ext>.
+        </section>
+      )}
+
+      {q.data && mounted && (
+        <section aria-labelledby="world-heading" className="mt-14" id="world-storms">
+          <h2 id="world-heading" className="text-3xl">
+            Elsewhere in the world
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">
+            Typhoons and cyclones in the western Pacific, the Indian Ocean and the southern hemisphere, from NASA EONET, which copies
+            positions from the <Ext href="https://www.metoc.navy.mil/jtwc/jtwc.html">Joint Typhoon Warning Center</Ext> and other agencies.
+            It can lag by a day or more: follow the official warning centre named for each storm.
           </p>
+          {q.data.global.length === 0 ? (
+            <p className="mt-4 font-display text-2xl">No tropical cyclones are listed outside the National Hurricane Center’s area.</p>
+          ) : (
+            <ul className="mt-5 list-none space-y-4 p-0">
+              {q.data.global.map((g) => {
+                const cls = stormClass(g.windKts);
+                const ageH = (nowMs - g.at.getTime()) / 3_600_000;
+                const agency = BASIN_AGENCY[g.basin];
+                return (
+                  <li key={g.id} className="border-t border-border pt-4">
+                    <h3 className="text-xl">{g.title}</h3>
+                    <p className="mt-1">
+                      {BASIN_NAME[g.basin]}: last reported at {pos(g.lat, g.lon)}
+                      {g.windKts != null
+                        ? ` with winds of ${Math.round(g.windKts)} kt (${Math.round(g.windKts * 1.852)} km/h, ${Math.round(g.windKts * 1.15078)} mph)${
+                            cls === 'depression'
+                              ? ', a tropical depression'
+                              : cls === 'storm'
+                                ? ', tropical storm strength'
+                                : `, category ${cls} strength`
+                          }`
+                        : ''}
+                      , {formatRelative(g.at.toISOString(), nowMs)}.
+                    </p>
+                    {ageH > 48 && (
+                      <p className="mt-1 text-sm font-medium">
+                        This is more than two days old; the storm may have weakened, moved on or ended. Check the warning centre.
+                      </p>
+                    )}
+                    <p className="mt-1 text-sm">
+                      Official warnings: <Ext href={agency.url}>{agency.name}</Ext>
+                      {g.sourceUrl && (
+                        <>
+                          {'. '}Track source: <Ext href={g.sourceUrl}>{g.source ?? 'source'}</Ext>
+                        </>
+                      )}
+                      .
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
       )}
 

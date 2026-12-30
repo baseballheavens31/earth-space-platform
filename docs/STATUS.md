@@ -971,3 +971,7 @@ lib/fullMoonPages.ts (namedFullMoons, nextInMonth, routes; tests against the 202
 ## Round 123 (2026-12-30): ISS passes ten days, sky chart, calendar file; planets tonight windows and night slider (audit)
 
 lib/ics.ts (tests), components/PassSkyPlot.tsx, SatellitesPage 240 h of passes with duration, chart and "Add to calendar"; lib/planetNight.ts (darkHours, planetsTonight; tests incl. Tromsø midsummer) and SkyPage "Planets tonight" table with a slider. One deploy for both, after the 29 Dec outage. Checks: 273 unit tests, 192 click-through steps, no broken links, accessibility clean.
+
+## Round 124 (2026-12-30): hurricanes page adds tropical cyclones in every other basin (audit)
+
+lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, accepting parsed jsonb; tests). HurricanesPage loads eonet-open-30d alongside the NHC copies and lists storms outside NHC waters with the basin's official warning centre. Checks: 276 unit tests, 192 click-through steps, accessibility clean. Held for the next deploy (batched with round 125).

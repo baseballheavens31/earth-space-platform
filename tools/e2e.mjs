@@ -220,6 +220,10 @@ await step('hurricanes: active storms with category, warnings and advisory link'
     'hurricanes: ' + t.slice(0, 300),
   );
   expect(/Public advisory 14/.test(t), 'advisory number');
+  await page.waitForFunction(() => /TEST Tropical Cyclone/.test(document.querySelector('#world-storms')?.textContent ?? ''), { timeout: 15000 });
+  const w = await text('#world-storms');
+  expect(/South Pacific: last reported at/.test(w) && /65 kt \(120 km\/h, 75 mph\), category 1 strength/.test(w), 'world storm line: ' + w.slice(0, 300));
+  expect(/Fiji Meteorological Service/.test(w), 'agency for the basin');
 });
 
 await step('oceans: nearest buoys to New York and biggest waves', async () => {

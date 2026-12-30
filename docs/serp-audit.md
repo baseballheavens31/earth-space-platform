@@ -34,6 +34,12 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
+## Hurricanes (/hurricanes, English) — ahead on coverage after round 124
+
+Queries checked: "hurricane tracker", "tropical storm tracker", "typhoon tracker", "cyclone tracker", "active hurricanes". Leaders: NHC (Atlantic and eastern Pacific only), zoom.earth, Tropical Tidbits, Cyclocane and Windy (every basin), plus national agencies. We showed NHC storms with cones and advisories, and only a line pointing to JTWC for the rest of the world, so between December and May the page said "no storms" even when cyclones were active south of the equator.
+
+Added in round 124: "Elsewhere in the world": every tropical cyclone in EONET's severe storms outside NHC waters, with basin, last reported position and wind (kt, km/h, mph) and strength class, how long ago it was reported (with a warning past 48 hours, since EONET lags), the official warning centre for that basin (JMA, IMD, Météo-France La Réunion, Bureau of Meteorology, Fiji Meteorological Service) and the track source. Behind: no forecast cones or map outside NHC waters (no free licensed source for other agencies' cones), English only.
+
 ## ISS passes (/satellites, English) and planets tonight (/sky, English) — best after round 123
 
 Queries checked: "ISS tracker", "when can I see the ISS", "space station tonight", "planets visible tonight", "what planet is that". Leaders: NASA Spot the Station (sightings for weeks ahead, alerts), Heavens-Above (10 days, sky charts, brightness), n2yo; for planets, timeanddate's Night Sky, in-the-sky.org, Sky & Telescope and Star Walk. We had ISS and Tiangong passes for three days with direction and height plus a live map; planets at one moment an hour after dusk.
