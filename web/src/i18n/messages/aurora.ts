@@ -50,9 +50,9 @@ const pt: AuroraMessages = {
 };
 
 const de: AuroraMessages = {
-  title: 'Polarlicht-Vorhersage: Chance für deinen Ort heute',
+  title: 'Polarlicht-Vorhersage: Chance für Ihren Ort heute',
   crumb: 'Polarlicht',
-  lede: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist, nach dem OVATION-Modell der NOAA, und wie unruhig das Erdmagnetfeld jetzt und in den nächsten drei Tagen ist.',
+  lede: 'Wie wahrscheinlich heute Nacht Polarlicht an Ihrem Ort ist, nach dem OVATION-Modell der NOAA, und wie unruhig das Erdmagnetfeld jetzt und in den nächsten drei Tagen ist.',
   chanceHeading: (place) => `Polarlicht-Chance: ${place}`,
   forecastFor: (time) => `Vorhersage für etwa ${time}, aus dem OVATION-Modell der NOAA. Polarlicht ist nur nachts bei klarem Himmel zu sehen.`,
   kpHeading: 'Geomagnetische Aktivität',
@@ -61,9 +61,9 @@ const de: AuroraMessages = {
   words: { quiet: 'ruhig', unsettled: 'leicht unruhig', active: 'aktiv, knapp unter Sturmniveau', storm: (g) => `auf Sturmniveau (G${g})` },
   kpExplain:
     'Der Kp-Index reicht von 0 bis 9 und misst, wie stark das Erdmagnetfeld gestört ist. Ab Kp 5 herrscht ein geomagnetischer Sturm und Polarlichter reichen in mittlere Breiten; in Norddeutschland sind sie dann manchmal tief am Nordhorizont zu sehen, ab Kp 7 auch weiter südlich.',
-  tipsHeading: 'So siehst du Polarlicht',
+  tipsHeading: 'So sehen Sie Polarlicht',
   tips: [
-    'Such dir einen dunklen Ort mit freiem Blick nach Norden (auf der Südhalbkugel nach Süden).',
+    'Suchen Sie sich einen dunklen Ort mit freiem Blick nach Norden (auf der Südhalbkugel nach Süden).',
     'Die beste Zeit liegt meist zwischen 22 und 2 Uhr Ortszeit.',
     'Handykameras sehen mehr Farbe als das Auge: Eine Aufnahme von einigen Sekunden kann schwaches Polarlicht zeigen.',
   ],

@@ -366,7 +366,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     lang: 'de',
     title: 'Sternschnuppen: Kalender der Meteorströme und beste Zeiten',
     description:
-      'Wann Perseiden, Geminiden und die anderen Meteorströme ihr Maximum erreichen, wie stark der Mond stört und wann du von deinem Ort aus schauen solltest.',
+      'Wann Perseiden, Geminiden und die anderen Meteorströme ihr Maximum erreichen, wie stark der Mond stört und wann Sie von Ihrem Ort aus schauen sollten.',
   },
   {
     path: '/fr/etoiles-filantes',
@@ -413,9 +413,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/de/polarlicht',
     lang: 'de',
-    title: 'Polarlicht-Vorhersage: Chance für deinen Ort heute',
+    title: 'Polarlicht-Vorhersage: Chance für Ihren Ort heute',
     description:
-      'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist, nach dem Modell der NOAA, und der Kp-Index jetzt und für die nächsten drei Tage.',
+      'Wie wahrscheinlich heute Nacht Polarlicht an Ihrem Ort ist, nach dem Modell der NOAA, und der Kp-Index jetzt und für die nächsten drei Tage.',
   },
   {
     path: '/fr/ouragans',
@@ -469,9 +469,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: '/de/sonnenaufgang',
     lang: 'de',
-    title: 'Sonnenaufgang und Sonnenuntergang heute an deinem Ort',
+    title: 'Sonnenaufgang und Sonnenuntergang heute an Ihrem Ort',
     description:
-      'Wann die Sonne an jedem Tag des Monats an deinem Ort auf- und untergeht, in welcher Richtung, mit allen Dämmerungen, Tageslänge und dem Tageslicht im Jahr.',
+      'Wann die Sonne an jedem Tag des Monats an Ihrem Ort auf- und untergeht, in welcher Richtung, mit allen Dämmerungen, Tageslänge und dem Tageslicht im Jahr.',
   },
   {
     path: '/fr/lever-et-coucher-du-soleil',
@@ -499,7 +499,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     lang: 'de',
     title: 'Mondkalender: Mondphasen Tag für Tag',
     description:
-      'Der Mondkalender für jeden Monat mit der Mondphase an jedem Tag und den genauen Zeiten von Neumond, Vollmond und den Vierteln in deiner Zeitzone.',
+      'Der Mondkalender für jeden Monat mit der Mondphase an jedem Tag und den genauen Zeiten von Neumond, Vollmond und den Vierteln in Ihrer Zeitzone.',
   },
   {
     path: '/fr/calendrier-lunaire',

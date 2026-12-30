@@ -133,13 +133,13 @@ const pt: WidgetMessages = {
 
 const de: WidgetMessages = {
   aurora: (place) => `Polarlicht · ${place}`,
-  auroraGood: 'Gute Chance auf Polarlicht über dir',
+  auroraGood: 'Gute Chance auf Polarlicht über Ihnen',
   auroraSome: 'Etwas Chance auf Polarlicht',
   auroraLow: 'Möglich, tief am Horizont',
   auroraUnlikely: 'Unwahrscheinlich',
-  auroraOverhead: (pct) => `${pct} % Chance auf sichtbares Polarlicht über dir, bei dunklem, klarem Himmel.`,
-  auroraPoleward: (pct) => `Nicht über dir, aber bis zu ${pct} % weiter polwärts: In einer dunklen, klaren Nacht kann es tief am Horizont zu sehen sein.`,
-  auroraTooLow: (pct) => `Etwa ${pct} % Chance über dir, zu wenig, um mit einer Sichtung zu rechnen.`,
+  auroraOverhead: (pct) => `${pct} % Chance auf sichtbares Polarlicht über Ihnen, bei dunklem, klarem Himmel.`,
+  auroraPoleward: (pct) => `Nicht über Ihnen, aber bis zu ${pct} % weiter polwärts: In einer dunklen, klaren Nacht kann es tief am Horizont zu sehen sein.`,
+  auroraTooLow: (pct) => `Etwa ${pct} % Chance über Ihnen, zu wenig, um mit einer Sichtung zu rechnen.`,
   auroraNone: 'Die Vorhersage zeigt kein Polarlicht in der Nähe dieses Ortes.',
   forecastUnavailable: 'Vorhersage derzeit nicht verfügbar.',
   unavailable: 'Derzeit nicht verfügbar.',
@@ -155,7 +155,7 @@ const de: WidgetMessages = {
   sun: (place) => `Sonnenaufgang und -untergang · ${place}`,
   daylight: (h, m) => `${h} h ${m} min Tageslicht heute`,
   noRiseSet: 'Die Sonne geht heute nicht auf und unter',
-  deviceTime: 'Zeiten in der Zeitzone deines Geräts',
+  deviceTime: 'Zeiten in der Zeitzone Ihres Geräts',
   eclipse: (place) => `Nächste Sonnenfinsternis · ${place}`,
   centralHere: (total) => (total ? 'Hier total' : 'Hier ringförmig'),
   partialHere: (pct) => `Partiell: ${pct} der Sonne bedeckt`,
@@ -166,7 +166,7 @@ const de: WidgetMessages = {
   showers: {},
   peaks: (day, zhr) => `Maximum am ${day}; bis zu ${zhr} pro Stunde unter idealem Himmel`,
   moonlight: (level) => `Mondlicht: stört ${level === 'little' ? 'wenig' : level === 'some' ? 'etwas' : 'stark'}`,
-  yourPlace: 'Dein Ort',
+  yourPlace: 'Ihr Ort',
   unknown: 'Unbekanntes Widget. Versuche /embed/aurora, /embed/moon, /embed/earthquakes, /embed/sun, /embed/eclipse oder /embed/meteors.',
 };
 

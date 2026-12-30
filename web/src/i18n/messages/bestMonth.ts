@@ -185,7 +185,7 @@ const pt: BestMonthMessages = {
   how: 'Cada mês recebe até 10 pontos: até 5 por máximas dentro da faixa escolhida (meio ponto a menos por grau fora dela), até 2,5 por ter poucos dias com 1 mm de chuva ou mais, e até 2,5 pelo sol (9 horas por dia ou mais vale a nota máxima). As médias vêm da reanálise ERA5 de 2016 a 2025, uma reconstrução do tempo passado numa grade de cerca de 25 km.',
   limits:
     'O tempo é só uma parte: preços, lotação, festas e estações como a de furacões ou de monções também contam. Uma grade de 25 km pode misturar o litoral com as serras logo atrás.',
-  credit: 'Dados: ERA5 (Serviço de Alterações Climáticas do Copernicus, ECMWF) via Open-Meteo, CC BY 4.0.',
+  credit: 'Dados: ERA5 (Serviço de Mudanças Climáticas do Copernicus, ECMWF) via Open-Meteo, CC BY 4.0.',
 };
 
 const de: BestMonthMessages = {

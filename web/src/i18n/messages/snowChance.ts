@@ -104,7 +104,7 @@ const pt: SnowChanceMessages = {
   how: 'Para cada ano de 1996 a 2025, a página consulta a reanálise ERA5-Land, uma reconstrução do tempo passado numa grade de cerca de 9 km, para o lugar e a data escolhidos. Um ano conta como branco quando havia 2,5 cm ou mais de neve no chão às 7h, a definição que o Serviço Nacional de Meteorologia dos EUA usa para um Natal branco. A neve que caiu é a que caiu naquele dia.',
   limits:
     'O ERA5-Land tende a superestimar a espessura da neve, e uma célula de 9 km pode esconder grandes diferenças entre um vale e as montanhas em volta, então use a contagem como referência. Alguns serviços meteorológicos contam um único floco como Natal branco; por isso a neve que caiu também aparece.',
-  credit: 'Dados: ERA5-Land (Serviço de Alterações Climáticas do Copernicus, ECMWF) via Open-Meteo, CC BY 4.0.',
+  credit: 'Dados: ERA5-Land (Serviço de Mudanças Climáticas do Copernicus, ECMWF) via Open-Meteo, CC BY 4.0.',
 };
 
 const de: SnowChanceMessages = {

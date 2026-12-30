@@ -318,7 +318,7 @@ const de: MonthMessages = {
   skyHeading: 'Am Himmel',
   noHighlights: 'In diesem Monat gibt es keine Finsternisse, großen Sternschnuppenströme, Sonnenwenden oder Planeten in Opposition.',
   phasesHeading: 'Die Mondphasen',
-  utcNote: 'Zeiten in UTC. Welche Planeten bei dir zu sehen sind und wann der Mond an ihnen vorbeizieht, zeigt',
+  utcNote: 'Zeiten in UTC. Welche Planeten bei Ihnen zu sehen sind und wann der Mond an ihnen vorbeizieht, zeigt',
   nightSkyLink: 'der Nachthimmel in diesem Monat',
   earthHeading: 'Auf der Erde',
   earthLater: (l) => `Dieser Teil füllt sich, sobald der ${l} beginnt: die stärksten Erdbeben und die globale Temperatur des Monats.`,

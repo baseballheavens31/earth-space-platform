@@ -34,7 +34,7 @@ export type QuakeMessages = typeof pt;
 const de: QuakeMessages = {
   title: 'Erdbeben heute weltweit',
   crumb: 'Erdbeben',
-  lede: 'Alle Erdbeben der Stärke 4,5 oder mehr, die der US Geological Survey (USGS) registriert, alle paar Minuten aktualisiert. Die Zeiten sind in deiner Zeitzone.',
+  lede: 'Alle Erdbeben der Stärke 4,5 oder mehr, die der US Geological Survey (USGS) registriert, alle paar Minuten aktualisiert. Die Zeiten sind in Ihrer Zeitzone.',
   period: 'Zeitraum',
   day: 'Letzte 24 Stunden',
   week: 'Letzte 7 Tage',
@@ -51,7 +51,7 @@ const de: QuakeMessages = {
   readHeading: 'So liest man die Magnitude',
   read: [
     'Die Magnitude misst die freigesetzte Energie. Jeder Punkt mehr bedeutet etwa 32-mal so viel Energie: Ein Beben der Stärke 7 setzt rund 1.000-mal mehr frei als eines der Stärke 5. Wie stark man es spürt, hängt auch von Entfernung und Tiefe ab: Ein flaches, nahes Beben erschüttert viel stärker.',
-    'Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes.',
+    'Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes.',
   ],
   source: 'Quelle: US Geological Survey (USGS). Ortsnamen erscheinen so, wie der USGS sie angibt.',
   dirs: { N: 'N', S: 'S', E: 'O', W: 'W' },

@@ -1054,3 +1054,10 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - planetarynow.com (bought by the owner at IONOS) added to the Vercel project as the production domain; www.planetarynow.com 308-redirects to it.
 - IONOS DNS: A @ 216.150.1.1 (replacing the IONOS parking A, AAAA and TXT records, which IONOS disabled automatically); CNAME www 6f897288e3861442.vercel-dns-017.com. Mail records left untouched.
 - site.config.json: domainLive true (embed codes and alert links now use planetarynow.com). indexing stays false: every page is still noindex.
+
+## Round 140 (2026-12-30): translation check (best effort, not a native review)
+
+- German: all "du" forms changed to "Sie" (12 message files and the German route titles and descriptions).
+- Portuguese: "Serviço de Alterações Climáticas" (European) changed to "Mudanças Climáticas" (Brazilian) in two credits.
+- Automated checks over all 42 message files: no English left in es/pt/de/fr, thousands and decimal separators correct, French spacing before : ; ! ? present, formality consistent per language. Sampled reading of shared texts, home and aurora pages in each language.
+- Still recommended: a native speaker per language before those languages go into search (owner's decision; they stay noindex until then).

@@ -33,7 +33,7 @@ const de: MoonMessages = {
   litLine: (pct, waxing, age) => `Zu ${pct} beleuchtet, ${waxing ? 'zunehmend' : 'abnehmend'}. Alter: ${age} Tage seit Neumond.`,
   nextFull: (day, days) => `Nächster Vollmond: ${day}${days > 0 ? `, in ${days} ${days === 1 ? 'Tag' : 'Tagen'}` : ', heute'}.`,
   listHeading: 'Vollmonde der nächsten 12 Monate',
-  localTimes: 'Zeiten in deiner Zeitzone.',
+  localTimes: 'Zeiten in Ihrer Zeitzone.',
   utcTimes: 'Zeiten in Weltzeit (UTC).',
   supermoon: 'Supermond',
   micromoon: 'Minimond',

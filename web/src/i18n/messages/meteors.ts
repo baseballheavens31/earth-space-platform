@@ -195,13 +195,13 @@ const pt: MeteorMessages = {
 const de: MeteorMessages = {
   title: 'Sternschnuppen',
   crumb: 'Sternschnuppen',
-  lede: 'Wann die großen Meteorströme ihr Maximum erreichen, wie hell der Mond dabei ist und wann du von deinem Ort aus am besten schaust. Kein Teleskop nötig: nur ein dunkler Himmel, freie Sicht und Geduld.',
+  lede: 'Wann die großen Meteorströme ihr Maximum erreichen, wie hell der Mond dabei ist und wann Sie von Ihrem Ort aus am besten schauen. Kein Teleskop nötig: nur ein dunkler Himmel, freie Sicht und Geduld.',
   nextUp: (name, day) => `Als Nächstes: ${name}, Maximum am ${day}`,
   underMoon: (pct) => `, bei ${pct} beleuchtetem Mond.`,
   hardHere: (place) => `, in ${place} dieses Jahr aber schwer zu sehen.`,
   upcomingHeading: (place) => `Kommende Maxima, gesehen von ${place}`,
-  yourPlace: 'deinem Ort',
-  calculating: 'Wird für deinen Ort berechnet …',
+  yourPlace: 'Ihrem Ort',
+  calculating: 'Wird für Ihren Ort berechnet …',
   listIntro:
     'Die zehn großen Meteorströme des Jahres, der nächste zuerst. Die Raten sind das Höchste, was man unter einem wirklich dunklen Himmel mit dem Radianten im Zenit erwarten kann; in Städten sieht man deutlich weniger. Keine Ausrüstung nötig: hinlegen und einen großen Teil des Himmels überblicken.',
   peak: (day) => `Maximum ${day}`,
@@ -219,7 +219,7 @@ const de: MeteorMessages = {
   listCredit: 'Maxima, Radianten und Raten aus dem',
   listCreditLink: 'Meteorstromkalender der International Meteor Organization',
   listCreditRest:
-    '; Termine, Mondlicht und Radiantenhöhe für deinen Ort werden in deinem Browser berechnet. Ein Maximum kann einen Tag früher oder später kommen, und manche Jahre bringen Ausbrüche oder schwächere Wiederkehr.',
+    '; Termine, Mondlicht und Radiantenhöhe für Ihren Ort werden in Ihrem Browser berechnet. Ein Maximum kann einen Tag früher oder später kommen, und manche Jahre bringen Ausbrüche oder schwächere Wiederkehr.',
   calendarHeading: 'Jahreskalender der Meteorströme',
   calendarIntro:
     'Meteorströme kehren jedes Jahr an fast denselben Tagen wieder, weil die Erde an derselben Stelle ihrer Bahn dieselben Staubströme von Kometen und Asteroiden kreuzt. Das Maximum kann sich von Jahr zu Jahr um einen Tag verschieben.',
@@ -234,12 +234,12 @@ const de: MeteorMessages = {
     bestSouth: 'Am besten im Süden; auf beiden sichtbar',
     both: 'Beide Halbkugeln',
   },
-  howHeading: 'So beobachtest du sie',
+  howHeading: 'So beobachten Sie sie',
   how: [
     ['Raus aus dem Licht', 'Stadtlicht kann neun von zehn Meteoren verschlucken. Schon eine kurze Fahrt in einen Park oder aufs Land macht viel aus.'],
-    ['Gib deinen Augen 20 Minuten', 'Die Nachtsicht braucht Zeit, und ein einziger Blick aufs Handy macht sie zunichte. Dimme den Bildschirm oder nutze rotes Licht.'],
-    ['Schau in den Himmel, nicht auf den Radianten', 'Meteore erscheinen überall am Himmel; nur ihre Bahnen zeigen zurück zum Radianten. Leg dich hin und überblicke so viel Himmel wie möglich.'],
-    ['Rechne mit weniger als der ZHR', 'Die zenitale stündliche Rate setzt einen perfekten Himmel mit dem Radianten im Zenit voraus. Mondlicht, Dunst und ein niedriger Radiant verringern, was du siehst.'],
+    ['Geben Sie Ihren Augen 20 Minuten', 'Die Nachtsicht braucht Zeit, und ein einziger Blick aufs Handy macht sie zunichte. Dimmen Sie den Bildschirm oder nutzen Sie rotes Licht.'],
+    ['Schauen Sie in den Himmel, nicht auf den Radianten', 'Meteore erscheinen überall am Himmel; nur ihre Bahnen zeigen zurück zum Radianten. Legen Sie sich hin und überblicken Sie so viel Himmel wie möglich.'],
+    ['Rechnen Sie mit weniger als der ZHR', 'Die zenitale stündliche Rate setzt einen perfekten Himmel mit dem Radianten im Zenit voraus. Mondlicht, Dunst und ein niedriger Radiant verringern, was Sie sehen.'],
   ],
   sourceCredit: 'Daten der Meteorströme von der',
   sourceLink: 'International Meteor Organization',

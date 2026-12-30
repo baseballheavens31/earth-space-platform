@@ -314,9 +314,9 @@ const de: EclipseMessages = {
   title: (body, kind, date) => `${body === 'solar' ? KIND_DE_SOLAR[kind] : KIND_DE_LUNAR[kind]} am ${date}`,
   titleSuffix: ': Uhrzeiten',
   solarDescription: (kind, date, cities) =>
-    `Wo die ${KIND_DE_ADJ[kind]} Sonnenfinsternis am ${date} zu sehen ist: Uhrzeiten und Bedeckung in ${cities} Städten und an deinem Ort, und sicher beobachten.`,
+    `Wo die ${KIND_DE_ADJ[kind]} Sonnenfinsternis am ${date} zu sehen ist: Uhrzeiten und Bedeckung in ${cities} Städten und an Ihrem Ort, und sicher beobachten.`,
   lunarDescription: (kind, date, cities) =>
-    `Beginn, Maximum und Ende der ${kind === 'penumbral' ? 'Halbschatten-Mondfinsternis' : `${KIND_DE_GEN[kind]} Mondfinsternis`} am ${date} in deiner Zeitzone, und ob der Mond in ${cities} Städten über dem Horizont steht.`,
+    `Beginn, Maximum und Ende der ${kind === 'penumbral' ? 'Halbschatten-Mondfinsternis' : `${KIND_DE_GEN[kind]} Mondfinsternis`} am ${date} in Ihrer Zeitzone, und ob der Mond in ${cities} Städten über dem Horizont steht.`,
   crumbs: { home: 'Startseite', sky: 'Himmel', eclipses: 'Finsternisse' },
   solarLede: {
     total: 'Der Mond verdeckt die Sonne entlang eines schmalen Streifens vollständig. Dort wird der Himmel dunkel und die Korona erscheint; außerhalb ist die Finsternis partiell.',
@@ -345,19 +345,19 @@ const de: EclipseMessages = {
   mapHeading: { partial: 'Wo sie zu sehen ist', annular: 'Streifen des Feuerrings', other: 'Streifen der Totalität' },
   mapPartial: 'Die Städte sind danach eingefärbt, wie viel von der Sonne bedeckt ist: hell für ein kleines Stück, rot für fast alles.',
   mapCentral: (annular) =>
-    `Im ${annular ? 'bernsteinfarbenen' : 'violetten'} Streifen ist die Finsternis ${annular ? 'ringförmig' : 'total'}; die gestrichelte Linie ist die Mitte, wo sie am längsten dauert. Außerhalb ist sie partiell. Die Städte sind nach der Bedeckung eingefärbt, dein Ort ist der blaue Punkt.`,
+    `Im ${annular ? 'bernsteinfarbenen' : 'violetten'} Streifen ist die Finsternis ${annular ? 'ringförmig' : 'total'}; die gestrichelte Linie ist die Mitte, wo sie am längsten dauert. Außerhalb ist sie partiell. Die Städte sind nach der Bedeckung eingefärbt, Ihr Ort ist der blaue Punkt.`,
   mapLabel: (kind, date) => `Karte der ${KIND_DE_GEN[kind]} Sonnenfinsternis am ${date}. Die Tabelle mit den Zeiten der Städte unten enthält dieselben Angaben.`,
   loadingMap: 'Karte wird geladen …',
   shadowTouches: (a, b) =>
-    `Der Schatten trifft die Erde von ${a} bis ${b}. Streifen berechnet aus der Geometrie des Mondschattens; nahe den Rändern prüfe die Zeiten für deinen genauen Ort mit der Ortsauswahl unten.`,
+    `Der Schatten trifft die Erde von ${a} bis ${b}. Streifen berechnet aus der Geometrie des Mondschattens; nahe den Rändern prüfen Sie die Zeiten für Ihren genauen Ort mit der Ortsauswahl unten.`,
   fromPlace: (name) => `Von ${name} aus`,
-  yourPlace: 'deinem Ort',
-  calculating: 'Wird für deinen Ort berechnet …',
+  yourPlace: 'Ihrem Ort',
+  calculating: 'Wird für Ihren Ort berechnet …',
   centralFor: (total, d) => `${total ? 'Total' : 'Ringförmig'} für ${d}`,
   partialCovered: (pct) => `Partiell, ${pct} der Sonne bedeckt`,
   localTimes: (a, b, c, day) => `Beginn ${a}, Maximum ${b}, Ende ${c} (${day}, Ortszeit).`,
   sunDownPart: ' Die Sonne steht dabei teilweise unter dem Horizont.',
-  notVisible: (name) => `In ${name} nicht zu sehen: Der Mondschatten verfehlt den Ort, oder die Sonne steht unter dem Horizont. Wähle einen anderen Ort.`,
+  notVisible: (name) => `In ${name} nicht zu sehen: Der Mondschatten verfehlt den Ort, oder die Sonne steht unter dem Horizont. Wählen Sie einen anderen Ort.`,
   moonWhole: (name) => `In ${name} steht der Mond während der ganzen Finsternis über dem Horizont.`,
   moonPart: (name) => `In ${name} steht der Mond während eines Teils der Finsternis über dem Horizont.`,
   moonDown: (name) => `In ${name} steht der Mond während der Finsternis unter dem Horizont.`,
@@ -385,15 +385,15 @@ const de: EclipseMessages = {
   greatestAt: (t) => `Maximum ${t}`,
   notVisibleFrom: (list) => `Nicht zu sehen in: ${list}.`,
   timesNote: 'Ortszeiten, auf die Minute gerundet, für Meereshöhe im Stadtzentrum.',
-  safetyHeading: (solar) => (solar ? 'Sicher beobachten' : 'So beobachtest du sie'),
+  safetyHeading: (solar) => (solar ? 'Sicher beobachten' : 'So beobachten Sie sie'),
   safety1:
-    'Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht.',
+    'Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht.',
   safetyTotal:
     'Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setz die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt.',
   safetyNoSafeMoment: 'Es gibt keinen Moment, in dem man ohne Schutz hinsehen darf: Selbst der Ring einer ringförmigen Finsternis ist zu hell.',
   safetyOptics: 'Kameras, Ferngläser und Teleskope brauchen vorne einen geeigneten Sonnenfilter.',
   lunarSafety:
-    'Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt.',
+    'Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt.',
   otherEclipses: 'Weitere Finsternisse',
   allEclipses: 'Alle Finsternisse',
   creditCalc: 'Berechnet mit astronomy-engine und abgeglichen mit dem',

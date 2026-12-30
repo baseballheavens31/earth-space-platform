@@ -311,27 +311,27 @@ const de: HubMessages = {
     {
       to: '/de/finsternisse',
       title: 'Kommende Finsternisse',
-      text: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für deinen Ort.',
+      text: 'Alle Sonnen- und Mondfinsternisse der nächsten fünf Jahre, mit Uhrzeiten für deutschsprachige Städte und für Ihren Ort.',
     },
     {
       to: '/de/sternschnuppen',
       title: 'Sternschnuppen',
-      text: 'Wann die großen Meteorströme ihr Maximum erreichen und wann du am besten schaust.',
+      text: 'Wann die großen Meteorströme ihr Maximum erreichen und wann Sie am besten schauen.',
     },
     {
       to: '/de/sonnenaufgang',
       title: 'Sonnenaufgang und -untergang',
-      text: 'Sonnenauf- und -untergang und Tageslänge für jeden Tag des Monats an deinem Ort.',
+      text: 'Sonnenauf- und -untergang und Tageslänge für jeden Tag des Monats an Ihrem Ort.',
     },
     {
       to: '/de/polarlicht',
       title: 'Polarlicht',
-      text: 'Wie wahrscheinlich heute Nacht Polarlicht an deinem Ort ist und wie unruhig das Erdmagnetfeld ist.',
+      text: 'Wie wahrscheinlich heute Nacht Polarlicht an Ihrem Ort ist und wie unruhig das Erdmagnetfeld ist.',
     },
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
-    'Alle Finsternisse der nächsten fünf Jahre mit Datum und Zeitpunkt des Maximums, und zu jeder eine Seite mit Karte und Uhrzeiten für deine Stadt.',
+    'Alle Finsternisse der nächsten fünf Jahre mit Datum und Zeitpunkt des Maximums, und zu jeder eine Seite mit Karte und Uhrzeiten für Ihre Stadt.',
   peakAt: (date, time) => `${date}, Maximum um ${time}`,
   notes: {
     '2027-08-02':
@@ -339,7 +339,7 @@ const de: HubMessages = {
   },
   safetyHeading: 'Eine Finsternis sicher beobachten',
   safety: [
-    'Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden.',
+    'Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden.',
     'Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist.',
   ],
   credit: 'Eigene astronomische Berechnungen mit der Bibliothek Astronomy Engine, abgeglichen mit den Tabellen der NASA.',

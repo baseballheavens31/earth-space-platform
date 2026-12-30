@@ -220,4 +220,4 @@ Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge me
 
 ## Site-wide notes
 
-- German pages mix "du" (33 message files) and "Sie" (24). Pick one before launch; the native reviewer should decide. The newer pages use "Sie".
+- German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

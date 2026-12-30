@@ -103,7 +103,7 @@ const de: MoonCalendarMessages = {
   pageTitle: 'Mondkalender: Mondphasen im Monat',
   title: 'Mondkalender',
   crumb: 'Mondkalender',
-  lede: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten von Neumond, erstem Viertel, Vollmond und letztem Viertel in deiner Zeitzone.',
+  lede: 'Die Mondphase an jedem Tag des Monats, mit den genauen Zeiten von Neumond, erstem Viertel, Vollmond und letztem Viertel in Ihrer Zeitzone.',
   quarters: { new: 'Neumond', first: 'Erstes Viertel', full: 'Vollmond', last: 'Letztes Viertel' },
   weekStart: 1,
   chooseMonth: 'Monat wählen',
