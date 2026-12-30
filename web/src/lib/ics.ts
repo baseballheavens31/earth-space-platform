@@ -10,7 +10,7 @@ export function icsEvent(e: { uid: string; start: Date; end: Date; title: string
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Earth & Space Intelligence//Passes//EN',
+    'PRODID:-//Planetary Now//Passes//EN',
     'BEGIN:VEVENT',
     `UID:${e.uid}`,
     `DTSTAMP:${stamp(e.now ?? new Date())}`,

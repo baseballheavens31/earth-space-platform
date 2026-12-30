@@ -365,7 +365,7 @@ export function buildPageLinks(): Record<Locale, Record<string, PageLinks>> {
     .sort((a, b) => a.path.localeCompare(b.path));
   for (const r of pages) {
     const l = langOf(r.path);
-    const title = r.title.replace(/\s*\|\s*Earth & Space Intelligence$/, '');
+    const title = r.title.replace(/\s*\|\s*Planetary Now$/, '');
     const p = parentLink(r.path, l, title, routes);
     // One anchor per page in turn: with hundreds of combinations each is used once or twice, far under the cap.
     const anchor = pool[l][used[l]++ % pool[l].length]!;

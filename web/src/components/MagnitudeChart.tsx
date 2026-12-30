@@ -8,8 +8,8 @@ import { magnitudeBuckets } from '../lib/stats';
 import { useTheme } from '../hooks/useTheme';
 
 const PALETTE = {
-  dark: { tipBg: '#16223d', tipBorder: '#2a3a5e', text: '#e8eef9', muted: '#a3b2cc', axis: '#2a3a5e', grid: '#1d2b4a', bar: '#5ad1e6' },
-  light: { tipBg: '#ffffff', tipBorder: '#c3ced8', text: '#0d1626', muted: '#435064', axis: '#c3ced8', grid: '#e1e7ed', bar: '#0a6680' },
+  dark: { tipBg: '#15264a', tipBorder: '#2a3f68', text: '#eaf1fb', muted: '#a8b8d4', axis: '#2a3f68', grid: '#1b2e55', bar: '#6aa8ff' },
+  light: { tipBg: '#ffffff', tipBorder: '#c5d1e3', text: '#0b1733', muted: '#43506a', axis: '#c5d1e3', grid: '#e3e9f2', bar: '#1d5fbf' },
 } as const;
 
 echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);

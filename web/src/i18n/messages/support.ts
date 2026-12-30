@@ -20,7 +20,7 @@ export interface SupportMessages {
 const en: SupportMessages = {
   path: '/support',
   footer: 'Support the site',
-  metaTitle: 'Support Earth & Space Intelligence',
+  metaTitle: 'Support Planetary Now',
   description: 'The site is free, with no ads and no tracking. If it is useful to you, a small tip helps pay for hosting and keeps it that way.',
   title: 'Support the site',
   lede: 'Everything here is free, with no ads, no accounts and no tracking. If it has been useful to you, you can help keep it that way.',
@@ -40,7 +40,7 @@ const en: SupportMessages = {
 const es: SupportMessages = {
   path: '/es/apoyar',
   footer: 'Apoya el sitio',
-  metaTitle: 'Apoya Earth & Space Intelligence',
+  metaTitle: 'Apoya Planetary Now',
   description: 'El sitio es gratuito, sin anuncios y sin rastreo. Si te resulta útil, una pequeña propina ayuda a pagar el alojamiento y a que siga así.',
   title: 'Apoya el sitio',
   lede: 'Todo aquí es gratis, sin anuncios, sin cuentas y sin rastreo. Si te ha sido útil, puedes ayudar a que siga así.',
@@ -60,7 +60,7 @@ const es: SupportMessages = {
 const pt: SupportMessages = {
   path: '/pt/apoiar',
   footer: 'Apoie o site',
-  metaTitle: 'Apoie o Earth & Space Intelligence',
+  metaTitle: 'Apoie o Planetary Now',
   description: 'O site é gratuito, sem anúncios e sem rastreamento. Se ele é útil para você, uma pequena gorjeta ajuda a pagar a hospedagem e mantê-lo assim.',
   title: 'Apoie o site',
   lede: 'Tudo aqui é gratuito, sem anúncios, sem contas e sem rastreamento. Se foi útil para você, você pode ajudar a mantê-lo assim.',
@@ -80,7 +80,7 @@ const pt: SupportMessages = {
 const de: SupportMessages = {
   path: '/de/unterstuetzen',
   footer: 'Die Website unterstützen',
-  metaTitle: 'Earth & Space Intelligence unterstützen',
+  metaTitle: 'Planetary Now unterstützen',
   description: 'Die Website ist kostenlos, ohne Werbung und ohne Tracking. Wenn sie Ihnen nützt, hilft ein kleines Trinkgeld, das Hosting zu bezahlen und das so zu halten.',
   title: 'Die Website unterstützen',
   lede: 'Alles hier ist kostenlos, ohne Werbung, ohne Konten und ohne Tracking. Wenn es Ihnen genützt hat, können Sie helfen, dass es so bleibt.',
@@ -100,7 +100,7 @@ const de: SupportMessages = {
 const fr: SupportMessages = {
   path: '/fr/soutenir',
   footer: 'Soutenir le site',
-  metaTitle: 'Soutenir Earth & Space Intelligence',
+  metaTitle: 'Soutenir Planetary Now',
   description: 'Le site est gratuit, sans publicité ni pistage. S’il vous est utile, un petit pourboire aide à payer l’hébergement et à ce qu’il reste ainsi.',
   title: 'Soutenir le site',
   lede: 'Tout ici est gratuit, sans publicité, sans compte et sans pistage. S’il vous a été utile, vous pouvez aider à ce qu’il le reste.',

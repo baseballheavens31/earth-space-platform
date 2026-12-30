@@ -80,7 +80,7 @@ export default function WidgetsPage() {
         ))}
       </div>
       <p className="mt-10 max-w-3xl text-sm text-muted">
-        Widgets show data from NOAA and USGS through this site. Please keep the link to Earth &amp; Space Intelligence at the bottom of each.
+        Widgets show data from NOAA and USGS through this site. Please keep the link to Planetary Now at the bottom of each.
         They do not use cookies or tracking.
       </p>
     </div>

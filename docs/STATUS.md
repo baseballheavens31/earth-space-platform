@@ -1073,3 +1073,10 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - lib/kIndex.ts with tests (geomagnetic latitude from the IGRF-14 dipole, Kp needed, Kp to ap, grouping by UTC day).
 - In the Space menu, topic grid, site search, page meta, accessibility scan and end-to-end tests (197 steps pass). Still noindex.
 
+## Round 143 (2026-12-30): Planetary Now brand
+
+- The site is now called Planetary Now (page titles, header, footer, app name, calendar files, widgets, support page in all languages). The "working title" note is gone.
+- New logo: Earth (blue sea, green land, the Americas from Natural Earth) with a fine yellow seismic pulse and a soft atmosphere glow. Header, footer, favicon (SVG and PNG), app icons (192, 512, maskable, Apple) and every share image.
+- Site colours match the logo: brand blue for links and buttons, green for "ok", yellow for warnings in the dark theme. Every pair checked for WCAG AA (lowest: light-theme "ok" green 4.6:1 on the grey surface).
+- Design canvas: "Planetary Now brand concepts" artifact.
+

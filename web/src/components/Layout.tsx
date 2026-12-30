@@ -93,8 +93,7 @@ export function Layout() {
           <Link to={LOCALES[locale].prefix || '/'} className="flex shrink-0 items-center gap-2 text-text no-underline hover:text-text">
             <LogoMark className="h-8 w-8" />
             <span className="font-display text-lg leading-tight" style={{ fontVariationSettings: "'opsz' 36", fontWeight: 600 }}>
-              Earth &amp; Space
-              <span className="hidden sm:inline"> Intelligence</span>
+              Planetary Now
             </span>
           </Link>
 
@@ -250,7 +249,7 @@ export function Layout() {
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 text-sm text-muted md:grid-cols-3">
           <div>
             <p className="flex items-center gap-2 font-display text-lg text-text">
-              <LogoMark className="h-6 w-6" /> Earth &amp; Space Intelligence
+              <LogoMark className="h-6 w-6" /> Planetary Now
             </p>
             <p className="mt-1">{common.chrome.disclaimer}</p>
             <ThemeChoice />

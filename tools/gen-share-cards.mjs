@@ -9,10 +9,12 @@
  * card never goes stale or shows a number that is no longer true.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const LOGO = readFileSync(new URL('../web/public/favicon.svg', import.meta.url), 'utf8').replace('<svg ', '<svg width="48" height="48" ');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'web/public/share');
@@ -64,11 +66,11 @@ body{background:#0b1220;color:#eef2f7;font-family:A;position:relative}
 .paper svg{position:absolute;inset:0}
 .top{position:absolute;top:44px;left:64px;right:120px;display:flex;flex-direction:column;gap:22px}
 .brand{display:flex;align-items:center;gap:14px;font-family:F;font-size:30px;font-weight:600}
-.brand svg{width:40px;height:40px}
+.brand svg{width:48px;height:48px}
 h1{margin:0;font-family:F;font-weight:600;font-size:${heading.length > 40 ? 54 : 68}px;line-height:1.05;letter-spacing:-0.01em}
 p{margin:0;max-width:960px;font-size:25px;line-height:1.35;color:#b8c4d4}
 </style></head><body>
-<div class="top"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#1a2436"/><polyline points="4,21 12,21 15,14 18,29 21,8 24,31 27,17 30,22 36,21" fill="none" stroke="#ff8466" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Earth &amp; Space Intelligence</div>
+<div class="top"><div class="brand">${LOGO}Planetary Now</div>
 <h1>${esc(heading)}</h1>
 ${r.path === '/' ? '' : `<p>${esc(r.description.length > 120 ? r.description.slice(0, r.description.lastIndexOf(' ', 117)) + '…' : r.description)}</p>`}</div>
 <div class="paper"><svg viewBox="0 0 1200 220" preserveAspectRatio="none"><polyline points="${trace(i * 7919 + 17)}" fill="none" stroke="#c2331c" stroke-width="2.4" stroke-linejoin="round"/></svg></div>

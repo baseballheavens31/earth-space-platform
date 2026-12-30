@@ -33,7 +33,7 @@ function Frame({ title, href, children }: { title: string; href: string; childre
         {children}
       </div>
       <a href={href} target="_blank" rel="noopener" className="mt-3 text-xs text-muted underline">
-        Earth &amp; Space Intelligence
+        Planetary Now
       </a>
     </div>
   );

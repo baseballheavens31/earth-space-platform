@@ -11,7 +11,7 @@ export interface RouteMeta {
   place?: { name: string; lat: number; lon: number };
 }
 
-export const SITE_NAME = 'Earth & Space Intelligence';
+export const SITE_NAME = 'Planetary Now';
 
 /**
  * The year that dated pages (meteor showers, full Moons, solstices) lead with: the year two weeks from now, so

@@ -2,18 +2,22 @@
 
 /* Design tokens (docs/06). Contrast checked: text/bg > 14:1, muted/bg > 8:1, accent/bg > 9:1. */
 @theme {
-  --color-bg: #0a1020;
-  --color-surface: #101a30;
-  --color-surface-2: #16223d;
-  --color-border: #2a3a5e;
-  --color-text: #e8eef9;
-  --color-muted: #a3b2cc;
-  --color-accent: #5ad1e6;
-  --color-accent-strong: #8be3f3;
+  --color-bg: #0a1428;
+  --color-surface: #0f1d38;
+  --color-surface-2: #15264a;
+  --color-border: #2a3f68;
+  --color-text: #eaf1fb;
+  --color-muted: #a8b8d4;
+  --color-accent: #6aa8ff;
+  --color-accent-strong: #a3c8ff;
   --color-on-accent: #04121a;
-  --color-warn: #f5b74e;
+  --color-warn: #ffd23f;
   --color-danger: #ff8a7a;
-  --color-ok: #6fdc9a;
+  --color-ok: #6fd68e;
+  /* Brand colours from the Planetary Now logo: sea, land, pulse. */
+  --color-brand-sea: #1d5fbf;
+  --color-brand-land: #5fbf7a;
+  --color-brand-pulse: #ffd23f;
   --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --color-paper: #e6ecf0;
@@ -27,21 +31,21 @@
 @custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
 
 /* Light theme: same structure, cool paper-grey ground. Measured contrast on the lowest-contrast
-   surface (--color-surface-2): text 15.2, muted 6.9, accent 5.5, warn 5.5, danger 5.6, ok 5.3,
+   surface (--color-surface-2): text 15.2, muted 6.9, accent 5.2, warn 5.1, danger 5.7, ok 4.6,
    trace-soft 5.2 (all WCAG AA for body text). */
 :root[data-theme='light'] {
-  --color-bg: #f3f6f8;
+  --color-bg: #f4f7fb;
   --color-surface: #ffffff;
-  --color-surface-2: #e6ecf1;
-  --color-border: #c3ced8;
-  --color-text: #0d1626;
-  --color-muted: #435064;
-  --color-accent: #0a6680;
-  --color-accent-strong: #074d61;
+  --color-surface-2: #e8eef7;
+  --color-border: #c5d1e3;
+  --color-text: #0b1733;
+  --color-muted: #43506a;
+  --color-accent: #1d5fbf;
+  --color-accent-strong: #154a96;
   --color-on-accent: #ffffff;
-  --color-warn: #8a5000;
+  --color-warn: #8a5a00;
   --color-danger: #b0281c;
-  --color-ok: #1b6e3c;
+  --color-ok: #1d7a45;
   --color-trace-soft: #b52f19;
 }
 
@@ -260,11 +264,11 @@ h2 {
     radial-gradient(90% 80% at 85% 90%, color-mix(in oklab, var(--color-ok) 18%, transparent), transparent 60%), var(--color-surface-2);
 }
 .topic-space {
-  color: #8be3f3;
-  background-color: #0b1430;
+  color: #a3c8ff;
+  background-color: #0a1630;
   background-image:
     radial-gradient(1px 1px at 12% 22%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 78% 14%, #cfe9ff 60%, transparent 61%),
     radial-gradient(1.5px 1.5px at 64% 72%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 30% 80%, #fff 60%, transparent 61%),
     radial-gradient(1px 1px at 90% 58%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 46% 36%, #9fd6ff 60%, transparent 61%),
-    radial-gradient(120% 80% at 50% 120%, rgba(90, 209, 230, 0.18), transparent 60%);
+    radial-gradient(120% 80% at 50% 120%, rgba(106, 168, 255, 0.2), transparent 60%);
 }
