@@ -214,6 +214,12 @@ The owner's data showed "planetary alignment 2026" up 2,010% and "planet parade 
 
 Added in round 139: every evening and morning in the next three years when four or more planets are up together (three of them naked-eye), for the visitor's place: dates, the best night and time, which planets, how high and in which direction, which need binoculars, a sky picture of the line-up, and an explainer on why planets never truly line up. Verdict: best — the only page that computes parades for any place instead of repeating one news event.
 
+## Planetary mnemonic (/planetary-mnemonic, new) — best after round 141
+
+The owner's data showed "planetary mnemonic" up 3,342% and "words in a planetary mnemonic" up 4,912%. Top results are short lists of sentences (Wikipedia, Britannica, Space.com, BBC Bitesize, Reddit). They give the classic sentence and a few alternatives; few show which planet each word stands for in a table, and almost none let you make your own.
+
+Added in round 141: the classic sentence, a table of each word with its planet and distance from the Sun, other mnemonics (with and without Pluto, and one with the dwarf planets), a maker that checks each word's first letter and can suggest a random one, a tap-in-order quiz, and why Pluto was dropped. Linked from /planets. Verdict: best.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

@@ -123,6 +123,7 @@ const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
 const PlanetaryAlignmentPage = lazyPage(() => import('./pages/PlanetaryAlignmentPage'));
+const PlanetaryMnemonicPage = lazyPage(() => import('./pages/PlanetaryMnemonicPage'));
 const RetrogradePage = lazyPage(() => import('./pages/RetrogradePage'));
 const MilkyWayCalendarPage = lazyPage(() => import('./pages/MilkyWayCalendarPage'));
 const MoonDistancePage = lazyPage(() => import('./pages/MoonDistancePage'));
@@ -261,6 +262,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['retrograde', RetrogradePage],
   ['planet-conjunctions', ConjunctionsPage],
   ['planetary-alignment', PlanetaryAlignmentPage],
+  ['planetary-mnemonic', PlanetaryMnemonicPage],
   ['fog-visibility', FogVisibilityPage],
   ['wind-forecast', WindForecastPage],
   ['dew-point', DewPointPage],

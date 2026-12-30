@@ -53,7 +53,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 153 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 154 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -520,7 +520,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 63), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 64), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -953,6 +953,33 @@ await step('drought outlook: monthly and seasonal cards', async () => {
   await go('/drought-outlook?place=new-york');
   await waitMain(/Drought likely to persist/);
   expect(/Drought likely to ease/.test(await mainText()), 'seasonal card');
+});
+
+await step('planetary mnemonic: words table, maker checks letters, quiz', async () => {
+  await go('/planetary-mnemonic');
+  await page.waitForSelector('#words-table tbody tr');
+  expect((await page.$$('#words-table tbody tr')).length === 8, 'eight words');
+  expect(/Planetary mnemonic/.test(await text('h1')), 'heading');
+  const setFirst = (v) =>
+    page.$eval(
+      '#maker-heading ~ div input',
+      (el, val) => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, val);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      v,
+    );
+  await setFirst('Banana');
+  await page.waitForFunction(() => /Every word needs the right first letter/.test(document.querySelector('#my-mnemonic')?.textContent ?? ''));
+  await setFirst('Marvellous');
+  await page.waitForFunction(() => /^“Marvellous V/.test(document.querySelector('#my-mnemonic')?.textContent ?? ''));
+  expect(/^“Marvellous V/.test(await text('#my-mnemonic')), 'fixed mnemonic shown');
+  await page.click('xpath/.//button[normalize-space()="Surprise me"]');
+  expect(/^“M\S* V\S* E\S* M\S* J\S* S\S* U\S* N\S*”$/.test(await text('#my-mnemonic')), 'random mnemonic: ' + (await text('#my-mnemonic')));
+  for (const p of ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']) {
+    await (await page.waitForSelector(`xpath/.//div[@id="quiz-pool"]/button[normalize-space()="${p}"]`)).click();
+  }
+  expect(/All eight in the right order/.test(await text('#quiz-result')), 'quiz');
 });
 
 await step('planetary alignment: next parade, sky view and three-year list', async () => {

@@ -1061,3 +1061,8 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Portuguese: "Serviço de Alterações Climáticas" (European) changed to "Mudanças Climáticas" (Brazilian) in two credits.
 - Automated checks over all 42 message files: no English left in es/pt/de/fr, thousands and decimal separators correct, French spacing before : ; ! ? present, formality consistent per language. Sampled reading of shared texts, home and aurora pages in each language.
 - Still recommended: a native speaker per language before those languages go into search (owner's decision; they stay noindex until then).
+
+## Round 141 (2026-12-30): planetary mnemonic (new page)
+
+- `lib/mnemonic.ts` (PLANETS, WORD_BANK, CLASSICS, checkMnemonic, randomMnemonic, inOrder; tested). PlanetaryMnemonicPage at /planetary-mnemonic with words table, maker and quiz.
+- Tests: 313 unit tests, 196 end-to-end steps, accessibility clean.

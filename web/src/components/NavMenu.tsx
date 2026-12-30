@@ -147,6 +147,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Solar system and beyond', to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
   { group: 'Solar system and beyond', to: '/planet-conjunctions', label: "Planet conjunctions", hint: "When planets meet in the sky" },
   { group: 'Solar system and beyond', to: '/planetary-alignment', label: "Planetary alignment", hint: "Planet parades: next dates" },
+  { group: 'Solar system and beyond', to: '/planetary-mnemonic', label: "Planetary mnemonic", hint: "Remember the planets in order" },
   { group: 'Solar system and beyond', to: '/retrograde', label: "Retrograde dates", hint: "When planets seem to reverse" },
   { group: 'Solar system and beyond', to: '/sunrise-on-other-planets', label: "Sunrise on other planets", hint: "The Sun from Mars to Neptune" },
   { group: 'Solar system and beyond', to: '/asteroid-impact-calculator', label: "Asteroid impact calculator", hint: "Energy and crater size" },

@@ -172,6 +172,7 @@ const ICONS: Record<string, ReactNode> = {
   '/retrograde': <Undo2 />,
   '/planet-conjunctions': <GitMerge />,
   '/planetary-alignment': <Orbit />,
+  '/planetary-mnemonic': <Orbit />,
   '/fog-visibility': <CloudFog />,
   '/wind-forecast': <Wind />,
   '/dew-point': <Droplet />,

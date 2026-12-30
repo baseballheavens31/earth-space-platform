@@ -823,7 +823,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/planetary-alignment',
     title: `Planetary alignment ${Y}: next planet parade dates`,
     description: 'Every planet parade in the next three years for your place: which planets line up, what time and where to look, and which need binoculars.',
+  },  {
+    path: '/planetary-mnemonic',
+    title: 'Planetary mnemonic: remember the planets in order',
+    description: 'My Very Educated Mother Just Served Us Nachos and other planet mnemonics, the planet behind each word, a maker for your own, and a quick quiz.',
   },
+
 
   {
     path: '/retrograde',
