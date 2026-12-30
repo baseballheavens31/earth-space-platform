@@ -575,6 +575,10 @@ const CACHE = {
   'avalanche-danger': { dataset_id: 'avalanche-danger', source_url: 'mock', fetched_at: agoIso(40 * 60_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/avalanche-map-layer.json', import.meta.url), 'utf8')) },
   'noaa-sea-level-trends': { dataset_id: 'noaa-sea-level-trends', source_url: 'mock', fetched_at: agoIso(5 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/noaa-sea-level-trends.json', import.meta.url), 'utf8')) },
   'nasa-ozone-hole': { dataset_id: 'nasa-ozone-hole', source_url: 'mock', fetched_at: agoIso(2 * 86_400_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/nasa-ozone-hole.json', import.meta.url), 'utf8')) },
+  'll2-expeditions-active': { dataset_id: 'll2-expeditions-active', source_url: 'mock', fetched_at: agoIso(60 * 60_000), body: { expeditions: [
+    { name: 'Expedition 75', start: '2026-07-26T07:02:00Z', station: 'International Space Station', crew: [[650, 'Pyotr Dubrov', 'Commander'], [713, 'Anil Menon', 'Flight Engineer'], [642, 'Joshua Kutryk', 'Flight Engineer'], [710, 'Luke Delaney', 'Flight Engineer'], [915, 'Sergey Teteryatnikov', 'Flight Engineer'], [649, 'Anna Kikina', 'Flight Engineer'], [582, 'Jessica Watkins', 'Flight Engineer']].map(([id, name, role]) => ({ id, name, role })) },
+    { name: 'Shenzhou 24', start: '2026-11-25T03:56:00Z', station: 'Tiangong space station', crew: [[684, 'Tang Hongbo', 'Commander'], [926, 'Muhammad Zeeshan Ali', 'Operator'], [925, 'Wu Yi', 'Operator']].map(([id, name, role]) => ({ id, name, role })) },
+  ] } },
   'll2-in-space': { dataset_id: 'll2-in-space', source_url: 'mock', fetched_at: agoIso(30 * 60_000), body: JSON.parse(readFileSync(new URL('../../packages/core/test/fixtures/ll2-in-space.json', import.meta.url), 'utf8')) },
   'jpl-spacecraft': {
     dataset_id: 'jpl-spacecraft',

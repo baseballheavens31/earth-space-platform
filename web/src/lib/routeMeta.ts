@@ -578,7 +578,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/people-in-space',
     title: 'How many people are in space right now?',
     description:
-      'Everyone in orbit right now: who they are, their space agency, when they launched and how long each has spent in space, updated hourly.',
+      'Everyone in orbit right now by space station, with their role, agency and days on this flight, career time in space and the next crewed launch.',
   },
   {
     path: '/elevation',
