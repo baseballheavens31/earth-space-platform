@@ -890,6 +890,17 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if ((url.searchParams.get('hourly') ?? '').startsWith('cloud_cover,cloud_cover_low')) {
+      // Stargazing: eight days, clear except thick low cloud at 03:00-04:00 UTC; dew at 06:00 UTC.
+      const d0 = new Date(); d0.setUTCHours(0, 0, 0, 0); d0.setUTCDate(d0.getUTCDate() - 1);
+      const time = Array.from({ length: 216 }, (_, i) => new Date(d0.getTime() + i * 3600000).toISOString().slice(0, 16));
+      const hr = (t) => Number(t.slice(11, 13));
+      const cloud = time.map((t) => (hr(t) === 3 || hr(t) === 4 ? 80 : 10));
+      return send(res, 200, JSON.stringify({ hourly: {
+        time, cloud_cover: cloud, cloud_cover_low: cloud.map((c) => (c > 50 ? c : 0)), cloud_cover_mid: time.map(() => 0), cloud_cover_high: cloud.map((c) => (c > 50 ? 0 : 10)),
+        relative_humidity_2m: time.map(() => 70), temperature_2m: time.map(() => 2), dew_point_2m: time.map((t) => (hr(t) === 6 ? 1 : -6)), wind_speed_10m: time.map(() => 8),
+      } }));
+    }
     if ((url.searchParams.get('hourly') ?? '').startsWith('uv_index')) {
       // UV page: a summer day peaking at 9 at 13:00 local time, seven daily maxima.
       const day = new Date().toISOString().slice(0, 10);
@@ -1416,6 +1427,11 @@ const server = http.createServer((req, res) => {
         },
       ],
     });
+  }
+  if (url.pathname === '/nws/alerts/active' && /Red Flag/.test(url.searchParams.get('event') ?? '')) {
+    // SYNTHETIC fire weather: one Red Flag Warning in California, one Fire Weather Watch in Colorado.
+    const f = (id, event, sev, area) => ({ properties: { id, event, status: 'Actual', severity: sev, senderName: 'NWS Test Office', sent: new Date(NOW - 3_600_000).toISOString(), ends: new Date(NOW + 12 * 3_600_000).toISOString(), areaDesc: area, description: 'SYNTHETIC: gusty winds and low humidity.' } });
+    return send(res, 200, { type: 'FeatureCollection', features: [f('RFW-1', 'Red Flag Warning', 'Severe', 'Synthetic Mountains, CA'), f('FWW-1', 'Fire Weather Watch', 'Moderate', 'Test Plains, CO')] });
   }
   if (url.pathname === '/nws/alerts/active' && /Tsunami/.test(url.searchParams.get('event') ?? '')) {
     return send(res, 200, {

@@ -602,6 +602,12 @@ await step('stargazing: a score for upcoming nights', async () => {
   await waitMain(/night/i);
   const t = await mainText();
   expect(/\d+\s*(\/|out of)\s*100|score/i.test(t), 'no stargazing score: ' + t.slice(0, 200));
+  await page.waitForSelector('#best-hours', { timeout: 15000 });
+  expect(/Best hours: \d/.test(await page.$eval('#best-hours', (e) => e.textContent)), 'best hours');
+  expect(/Dew is likely/.test(await mainText()), 'dew warning');
+  await page.click('#week-heading ~ ul details summary');
+  const rows = await page.$$eval('.hour-sky tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length >= 8 && rows.some((r) => /80%80 \/ 0 \/ 0/.test(r)) && rows.some((r) => /Likely/.test(r)), 'hourly sky: ' + rows.slice(0, 3).join(' | '));
 });
 
 await step('sky chart: draws stars and identifies one on click', async () => {
@@ -747,7 +753,16 @@ await step('weather: feels like shows wind chill', async () => {
 await step('wildfires: nearest, totals, map and list', async () => {
   await go('/wildfires?place=new-york');
   await waitMain(/Active wildfires in the US/);
-  expect((await page.$$('#all-heading + ul > li')).length > 0, 'fire list empty');
+  expect((await page.$$('#fire-list > li')).length === 2, 'fire list');
+  const t = await mainText();
+  expect(/Synthetic Ridge Fire.*\d+ miles northwest/.test(t), 'direction to the nearest fire');
+  expect(/Report updated 1 h ago/.test(t), 'report age');
+  await page.waitForSelector('#firewx-count', { timeout: 15000 });
+  const fw = await page.$eval('#firewx-count', (e) => e.textContent);
+  expect(/1 Red Flag Warning and 1 Fire Weather Watch, for CA, CO/.test(fw), 'fire weather count: ' + fw);
+  expect(/No Red Flag Warning or Fire Weather Watch for New York/.test(await mainText()), 'none here');
+  await page.select('#fire-state', 'OR');
+  expect((await page.$$('#fire-list > li')).length === 1, 'state filter');
 });
 
 await step('avalanche: zones, danger scale and centers', async () => {

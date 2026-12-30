@@ -142,6 +142,18 @@ Queries checked: "frost dates near me", "last frost date [state]" and "when to p
 
 Added in round 127: "Chance of frost after a date" (pick any date; interpolated between NOAA's 90%, 50% and 10% dates), "When to plant" for 19 common vegetables (start indoors, plant outside, and the last sowing date for a fall crop), a countdown to the average last frost, and a frost warning when this week's NWS forecast has a night at or below 34°F. Verdict: best — the Almanac's calendar uses one frost date, while ours sits next to the station's odds and the live forecast. Outside the US the page still uses the reanalysis version without the calendar; a later round can add it there and translate it.
 
+## Stargazing forecast (/stargazing, English) — best after round 128
+
+Queries checked: "stargazing forecast", "astronomy forecast" and "clear sky chart" (top results: Clear Outside, Astrospheric, the Clear Sky Chart, Meteoblue's astronomy seeing page, timeanddate's night sky). They give hour-by-hour cloud split into low, mid and high, darkness and Moon, dew and wind, for any place; Astrospheric and Meteoblue add seeing and transparency. We had a 7-night score from the NWS cloud forecast (US only), the Moon and true darkness, but no hours, no cloud layers, no dew, and nothing outside the US.
+
+Added in round 128: cloud from Open-Meteo for any place in the world (NWS as fallback), a "Best hours" line for the longest clear, moonless, dark stretch each night, a dew-on-optics warning, and an hour-by-hour table per night with total and low/mid/high cloud, Moon up or down, dew and wind. Verdict: best for planning a night out (one score, the best hours and the reasons, worldwide). Seeing and transparency still need a licensed source; the page does not pretend to have them.
+
+## Wildfires (/wildfires, English) — best after round 129
+
+Queries checked: "wildfires near me", "fire map" and "red flag warning" (top results: Watch Duty, InciWeb, CAL FIRE incidents, the AirNow Fire and Smoke Map, NIFC). They give incident size, containment and updates, a map, evacuation notes (Watch Duty, by volunteers), satellite hotspots and smoke, and NWS fire weather warnings. We had the NIFC list with size, containment, start date, a map and the five nearest, but no fire weather, no direction, no state filter and no sign of how fresh each report is.
+
+Added in round 129: Red Flag Warnings and Fire Weather Watches, for the visitor's place (full alert text) and a count across the US with the states named; the direction of each nearby fire ("20 miles northwest"); how long ago each incident report was updated; and a filter by state. Verdict: best among free pages for "near me" without an app. Still behind on satellite hotspots, which need a free NASA FIRMS key (owner item: register for a MAP_KEY and add it as a Supabase secret), and on evacuation zones, which only local agencies publish.
+
 ## Tides (/world-tides and translations) — behind
 
 Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.

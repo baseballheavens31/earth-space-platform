@@ -991,3 +991,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 
 - `lib/plantingCalendar.ts` (CROPS, plantingDates, chanceOfLaterFrost; tested). FrostDatesPage: odds for any date, planting calendar, countdown, frost in the NWS forecast.
 - Tests: 285 unit tests, 192 end-to-end steps, accessibility clean on both pages.
+
+## Round 128 (2026-12-30): stargazing (audit)
+
+- `lib/stargazingHours.ts` (parseSkyHourly, moonAltitude, darkHours, meanCloudOf, bestStretch; tested). StargazingPage: Open-Meteo hourly cloud worldwide, best hours, dew warning, hour-by-hour table per night.
+
+## Round 129 (2026-12-30): wildfires (audit)
+
+- WildfiresPage: Red Flag Warnings and Fire Weather Watches (here and US-wide), direction to nearby fires, report age, state filter.
+- Owner item: a NASA FIRMS MAP_KEY would let the page show satellite hotspots.
+- Tests: 288 unit tests, 192 end-to-end steps, accessibility clean on both pages.

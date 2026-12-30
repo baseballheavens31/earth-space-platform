@@ -238,7 +238,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/stargazing',
     title: 'Stargazing forecast: the best night this week',
     description:
-      'Which night this week is best for seeing stars from your place, scored from the cloud forecast, moonlight and hours of true darkness.',
+      'The best night and hours this week to see stars from anywhere, with hourly low, mid and high cloud, the Moon, dew on optics and true darkness.',
   },
   {
     path: '/sky-chart',
@@ -536,7 +536,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/wildfires',
     title: 'Wildfires near me: active US fire map and list',
     description:
-      'Every active US wildfire with its size, containment and start date, the fires nearest your place, and a map, from the National Interagency Fire Center.',
+      'Every active US wildfire with size and containment, the fires nearest you and which way they are, Red Flag warnings, a map and a filter by state.',
   },
   {
     path: '/avalanche',

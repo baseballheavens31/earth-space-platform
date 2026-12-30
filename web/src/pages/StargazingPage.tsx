@@ -8,6 +8,8 @@ import { useNow } from '../hooks/useNow';
 import { useNwsWeather } from '../hooks/useNwsWeather';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { startOfLocalDay } from '../lib/places';
+import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
+import { bestStretch, darkHours, meanCloudOf, moonAltitude, parseSkyHourly, SKY_QUERY, type SkyHour } from '../lib/stargazingHours';
 
 const meanCloud = (s: SeriesValue[], a: Date, b: Date): number | null => {
   const vals: number[] = [];
@@ -27,6 +29,22 @@ export default function StargazingPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const wx = useNwsWeather(place.lat, place.lon);
+  const [sky, setSky] = useState<SkyHour[] | null>(null);
+  const [skyFailed, setSkyFailed] = useState(false);
+  useEffect(() => {
+    const ctl = new AbortController();
+    setSky(null);
+    setSkyFailed(false);
+    fetch(`${OPEN_METEO_FORECAST_BASE}/v1/forecast?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&${SKY_QUERY}`, {
+      signal: ctl.signal,
+    })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((j) => setSky(parseSkyHourly(j)))
+      .catch((e) => {
+        if ((e as Error).name !== 'AbortError') setSkyFailed(true);
+      });
+    return () => ctl.abort();
+  }, [place.lat, place.lon]);
 
   const nights = useMemo(() => {
     if (!mounted) return null;
@@ -37,13 +55,24 @@ export default function StargazingPage() {
   const scored = useMemo(
     () =>
       nights?.map((n: NightSky) => {
-        const cloud = n.darkStart && n.darkEnd && wx.data ? meanCloud(wx.data.skyCover, n.darkStart, n.darkEnd) : null;
-        return { n, cloud, ...scoreNight(cloud, n.moonLit, n.moonUpShare) };
+        const rows =
+          n.darkStart && n.darkEnd && sky?.length
+            ? darkHours(sky, n.darkStart, n.darkEnd, (t) => moonAltitude(place.lat, place.lon, t) > 0)
+            : [];
+        const cloud = rows.length
+          ? meanCloudOf(rows)
+          : n.darkStart && n.darkEnd && wx.data
+            ? meanCloud(wx.data.skyCover, n.darkStart, n.darkEnd)
+            : null;
+        return { n, cloud, rows, stretch: bestStretch(rows), ...scoreNight(cloud, n.moonLit, n.moonUpShare) };
       }) ?? null,
-    [nights, wx.data],
+    [nights, wx.data, sky, place.lat, place.lon],
   );
-  const best = scored?.filter((s) => s.n.darkHours > 0).reduce<(typeof scored)[number] | null>((a, b) => (!a || b.score > a.score ? b : a), null);
-  const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, ...o }).format(d);
+  const best = scored
+    ?.filter((s) => s.n.darkHours > 0)
+    .reduce<(typeof scored)[number] | null>((a, b) => (!a || b.score > a.score ? b : a), null);
+  const fmt = (d: Date, o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, ...o }).format(d);
   const anyCloud = scored?.some((s) => s.cloud !== null);
 
   return (
@@ -51,7 +80,7 @@ export default function StargazingPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Stargazing' }]}
         title="Stargazing forecast"
-        lede="The best night this week to see the stars from your place, from the cloud forecast, the Moon’s brightness and how long it is truly dark."
+        lede="The best night this week to see the stars from your place, anywhere in the world, and the best hours in it, from the cloud forecast, the Moon and how long it is truly dark."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -68,15 +97,32 @@ export default function StargazingPage() {
                 {fmt(best.n.noon, { weekday: 'long', month: 'short', day: 'numeric' })}: {best.label} ({best.score}/100)
               </p>
               <p className="mt-2">
-                Dark from {fmt(best.n.darkStart!, { hour: 'numeric', minute: '2-digit' })} to {fmt(best.n.darkEnd!, { hour: 'numeric', minute: '2-digit' })}
+                Dark from {fmt(best.n.darkStart!, { hour: 'numeric', minute: '2-digit' })} to{' '}
+                {fmt(best.n.darkEnd!, { hour: 'numeric', minute: '2-digit' })}
                 {best.cloud !== null ? `, about ${Math.round(best.cloud)}% cloud` : ''}, Moon {Math.round(best.n.moonLit * 100)}% lit
-                {best.n.moonUpShare > 0.05 ? ` and up for ${Math.round(best.n.moonUpShare * 100)}% of the dark hours` : ' and below the horizon'}.
+                {best.n.moonUpShare > 0.05
+                  ? ` and up for ${Math.round(best.n.moonUpShare * 100)}% of the dark hours`
+                  : ' and below the horizon'}
+                .
               </p>
+              {best.stretch && (
+                <p className="mt-2 font-medium" id="best-hours">
+                  Best hours: {fmt(new Date(best.stretch.from), { hour: 'numeric', minute: '2-digit' })} to{' '}
+                  {fmt(new Date(best.stretch.to), { hour: 'numeric', minute: '2-digit' })}, dark, mostly clear and with the Moon down.
+                </p>
+              )}
+              {best.rows.some((r) => r.dewRisk) && (
+                <p className="mt-1 text-sm">
+                  Dew is likely on lenses and eyepieces: bring a dew heater or keep optics covered between looks.
+                </p>
+              )}
             </section>
           )}
           {!anyCloud && (
             <p className="mt-4 max-w-3xl text-muted">
-              {wx.loading ? 'Loading the cloud forecast…' : `No cloud forecast for ${place.name} (the National Weather Service covers the US), so the scores use darkness and moonlight only. Check your local cloud forecast too.`}
+              {!sky && !skyFailed
+                ? 'Loading the cloud forecast…'
+                : `The cloud forecast for ${place.name} could not be loaded, so the scores use darkness and moonlight only. Check your local cloud forecast too.`}
             </p>
           )}
 
@@ -86,27 +132,98 @@ export default function StargazingPage() {
             </h2>
             <ul className="mt-5 list-none p-0">
               {scored.map((s) => (
-                <li key={s.n.noon.toISOString()} className="grid grid-cols-[7rem_1fr] items-center gap-4 border-t border-border py-3 sm:grid-cols-[9rem_6rem_1fr]">
+                <li
+                  key={s.n.noon.toISOString()}
+                  className="grid grid-cols-[7rem_1fr] items-center gap-4 border-t border-border py-3 sm:grid-cols-[9rem_6rem_1fr]"
+                >
                   <span className="font-medium">{fmt(s.n.noon, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
                   <span className="inline-flex items-center gap-2 font-display text-xl">
-                    {s.n.darkHours > 0 && <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: LABEL_COLOR[s.label] }} aria-hidden="true" />}
+                    {s.n.darkHours > 0 && (
+                      <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: LABEL_COLOR[s.label] }} aria-hidden="true" />
+                    )}
                     {s.n.darkHours === 0 ? '—' : `${s.label}`}
                   </span>
                   <span className="col-span-2 text-sm text-muted sm:col-span-1">
                     {s.n.darkHours === 0
                       ? 'No full darkness (the Sun stays within 18° of the horizon).'
                       : `${s.score}/100 · ${s.n.darkHours.toFixed(1)} h dark · ${s.cloud !== null ? `${Math.round(s.cloud)}% cloud` : 'cloud unknown'} · Moon ${Math.round(s.n.moonLit * 100)}% lit, up ${Math.round(s.n.moonUpShare * 100)}% of the dark`}
+                    {s.stretch &&
+                      ` · best ${fmt(new Date(s.stretch.from), { hour: 'numeric' })}–${fmt(new Date(s.stretch.to), { hour: 'numeric' })}`}
                   </span>
+                  {s.rows.length > 0 && (
+                    <details className="col-span-2 sm:col-span-3">
+                      <summary className="cursor-pointer text-sm text-accent">Hour by hour</summary>
+                      <div
+                        className="mt-2 overflow-x-auto"
+                        tabIndex={0}
+                        role="region"
+                        aria-label={`Hour-by-hour sky for the night of ${fmt(s.n.noon, { weekday: 'long' })}, scrolls sideways`}
+                      >
+                        <table className="hour-sky w-full min-w-[34rem] text-left text-sm">
+                          <thead className="text-muted">
+                            <tr>
+                              <th scope="col" className="py-1 pr-3 font-normal">
+                                Hour
+                              </th>
+                              <th scope="col" className="py-1 pr-3 font-normal">
+                                Cloud
+                              </th>
+                              <th scope="col" className="py-1 pr-3 font-normal">
+                                Low / mid / high
+                              </th>
+                              <th scope="col" className="py-1 pr-3 font-normal">
+                                Moon
+                              </th>
+                              <th scope="col" className="py-1 pr-3 font-normal">
+                                Dew on optics
+                              </th>
+                              <th scope="col" className="py-1 font-normal">
+                                Wind
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {s.rows.map((r) => (
+                              <tr key={r.t} className="border-t border-border/60">
+                                <th scope="row" className="py-1 pr-3 font-normal">
+                                  {fmt(new Date(r.t), { hour: 'numeric' })}
+                                </th>
+                                <td className="py-1 pr-3">
+                                  <span
+                                    className="inline-block h-2.5 w-10 rounded-sm align-middle"
+                                    style={{ background: `linear-gradient(90deg, #6b7a90 ${r.cloud}%, #dbe7f5 ${r.cloud}%)` }}
+                                    aria-hidden="true"
+                                  />{' '}
+                                  {Math.round(r.cloud)}%
+                                </td>
+                                <td className="py-1 pr-3 tabular-nums">
+                                  {Math.round(r.low)} / {Math.round(r.mid)} / {Math.round(r.high)}
+                                </td>
+                                <td className="py-1 pr-3">{r.moonUp ? 'Up' : 'Down'}</td>
+                                <td className="py-1 pr-3">{r.dewRisk ? 'Likely' : 'Unlikely'}</td>
+                                <td className="py-1">
+                                  {r.wind === null ? '—' : `${Math.round(r.wind)} km/h (${Math.round(r.wind / 1.609)} mph)`}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  )}
                 </li>
               ))}
             </ul>
             <p className="mt-3 max-w-3xl text-sm text-muted">
-              Score out of 100: the share of clear sky, reduced by moonlight (a full Moon up all night takes off 70%, because it hides all but the
-              brightest stars; the Moon and planets are still worth a look). “Dark” means the Sun is more than 18° below the horizon, when the faintest stars show. City lights matter too: get as far from them as you can.
+              Cloud from Open-Meteo’s forecast models, for any place in the world. High thin cloud dims faint stars less than low cloud, but
+              still washes out the Milky Way. Score out of 100: the share of clear sky, reduced by moonlight (a full Moon up all night takes
+              off 70%, because it hides all but the brightest stars; the Moon and planets are still worth a look). “Dark” means the Sun is
+              more than 18° below the horizon, when the faintest stars show. City lights matter too: get as far from them as you can.
             </p>
           </section>
           <p className="mt-6 text-sm text-muted">
-            What to look for: <Link to="/sky">planets tonight</Link>, <Link to="/sky-chart">the star chart</Link>, <Link to="/meteor-showers">meteor showers</Link>, <Link to="/satellites">the space station</Link>.
+            What to look for: <Link to="/sky">planets tonight</Link>, <Link to="/sky-chart">the star chart</Link>,{' '}
+            <Link to="/meteor-showers">meteor showers</Link>, <Link to="/satellites">the space station</Link>.
           </p>
         </>
       )}
