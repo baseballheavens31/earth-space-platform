@@ -981,3 +981,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - UV: model forecast from Open-Meteo (cloud and ozone) with the old estimate as fallback (`lib/uvForecast.ts`, tested), seven daily maxima, and a time-to-burn guide by skin type.
 - Weather: NWS watches and warnings at the top (`components/NwsAlertList.tsx`, shared with WeatherCard), an hour-by-hour table with gusts, humidity and dew point, and daily rain totals from the grid (`quantitativePrecipitation`).
 - Tests: 277 unit tests, 192 end-to-end steps, accessibility clean on both pages at 390 and 1280 px.
+
+## Round 126 (2026-12-30): rocket launches (audit)
+
+- Migration `20261230000100_launches_more.sql`: 50 launches, plus probability, weatherConcerns, providerYearCount and padCount (applied to the live database).
+- `lib/launchViewing.ts` (distanceBearing, compass, launchLight, launchRegion, windowMinutes; tested). LaunchesPage: region filters, window, calendar, webcast badge, weather odds, twilight flag, direction to look.
+
+## Round 127 (2026-12-30): frost dates (audit)
+
+- `lib/plantingCalendar.ts` (CROPS, plantingDates, chanceOfLaterFrost; tested). FrostDatesPage: odds for any date, planting calendar, countdown, frost in the NWS forecast.
+- Tests: 285 unit tests, 192 end-to-end steps, accessibility clean on both pages.

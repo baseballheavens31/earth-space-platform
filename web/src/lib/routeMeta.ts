@@ -65,7 +65,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/launches',
     title: 'Rocket launch schedule: upcoming launches',
     description:
-      'Upcoming rocket launches worldwide with countdowns, rockets and missions, and which launches you may see from your location.',
+      'The next 50 rocket launches worldwide with countdowns, windows and calendar reminders, filters by site, and which you can see from your place.',
   },
   {
     path: '/planets',
@@ -596,7 +596,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/frost-dates',
     title: 'Frost dates near me: last spring and first fall frost',
     description:
-      'Average last spring frost, first fall frost, safe planting date and growing season length for your place, from NOAA 1991\u20132020 climate normals.',
+      'Last spring and first fall frost for your place, the chance of frost after any date, a vegetable planting calendar and frost in the forecast.',
   },
   {
     path: '/hardiness-zone',

@@ -26,6 +26,12 @@ export interface Launch {
   lat: number | null;
   lon: number | null;
   slug: string | null;
+  /** Chance of acceptable launch weather (%), when the launch weather officers have published one. */
+  probability?: number | null;
+  weatherConcerns?: string | null;
+  /** This provider's launch attempts so far this year, counting this one. */
+  providerYearCount?: number | null;
+  webcastLive?: boolean;
 }
 
 const s = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
@@ -65,6 +71,10 @@ export function parseLaunches(body: unknown): Launch[] {
       lat: typeof l.lat === 'number' ? l.lat : null,
       lon: typeof l.lon === 'number' ? l.lon : null,
       slug: s(l.slug) && /^[a-z0-9-]+$/.test(l.slug as string) ? (l.slug as string) : null,
+      probability: typeof l.probability === 'number' && l.probability >= 0 && l.probability <= 100 ? l.probability : null,
+      weatherConcerns: s(l.weatherConcerns),
+      providerYearCount: typeof l.providerYearCount === 'number' ? l.providerYearCount : null,
+      webcastLive: l.webcastLive === true,
     });
   }
   return out.sort((a, b) => a.net.localeCompare(b.net));

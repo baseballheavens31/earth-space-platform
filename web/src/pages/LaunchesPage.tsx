@@ -9,14 +9,10 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { icsEvent } from '../lib/ics';
+import { compass, distanceBearing, launchLight, launchRegion, windowMinutes } from '../lib/launchViewing';
 
 const VISIBLE_KM = 500;
-const km = (lat1: number, lon1: number, lat2: number, lon2: number) => {
-  const r = (d: number) => (d * Math.PI) / 180;
-  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2;
-  return 6371 * 2 * Math.asin(Math.sqrt(a));
-};
-
 function when(l: Launch, tz: string | null) {
   const d = new Date(l.net);
   if (exactTime(l)) {
@@ -34,6 +30,36 @@ function when(l: Launch, tz: string | null) {
     return `No earlier than ${new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', month: 'short', day: 'numeric' }).format(d)}`;
   }
   return `No earlier than ${new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(d)}`;
+}
+
+const ordinal = (n: number) => {
+  const t = n % 100;
+  return `${n}${t >= 11 && t <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
+};
+
+function windowText(l: Launch, tz: string | null) {
+  const m = windowMinutes(l);
+  if (m === null || !exactTime(l)) return null;
+  if (m === 0) return 'Instantaneous window: a delay means another day';
+  const t = (iso: string) =>
+    new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+  return `Window ${t(l.windowStart!)} to ${t(l.windowEnd!)} (${m >= 120 ? `${Math.round(m / 6) / 10} h` : `${m} min`})`;
+}
+
+function downloadIcs(l: Launch) {
+  const start = new Date(l.net);
+  const ics = icsEvent({
+    uid: `${l.id}@earth-space-launches`,
+    start,
+    end: new Date(start.getTime() + 30 * 60_000),
+    title: `Launch: ${l.name}`,
+    description: [l.provider, l.rocket, l.location, 'Launch times often slip; check before you go.'].filter(Boolean).join('\n'),
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = `${(l.slug ?? l.id).slice(0, 60)}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function countdown(ms: number) {
@@ -60,7 +86,17 @@ export default function LaunchesPage() {
     'the launch list',
   );
   const list = useMemo(() => (q.data && mounted ? upcomingLaunches(q.data.launches, nowMs) : []), [q.data, mounted, nowMs]);
-  const nearby = list.filter((l) => l.lat !== null && l.lon !== null && km(place.lat, place.lon, l.lat, l.lon) <= VISIBLE_KM);
+  const nearby = list
+    .filter((l) => l.lat !== null && l.lon !== null)
+    .map((l) => ({ l, ...distanceBearing(place.lat, place.lon, l.lat!, l.lon!) }))
+    .filter((x) => x.km <= VISIBLE_KM);
+  const [region, setRegion] = useState('All');
+  const regions = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const l of list) m.set(launchRegion(l), (m.get(launchRegion(l)) ?? 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }, [list]);
+  const shown = region === 'All' ? list : list.filter((l) => launchRegion(l) === region);
   const next = list[0];
   const tz = place.tz;
 
@@ -69,7 +105,7 @@ export default function LaunchesPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Rocket launches' }]}
         title="Rocket launches"
-        lede="The next launches worldwide: who is flying, what they are carrying and when, with countdowns and launches close enough to your place to see."
+        lede="The next 50 launches worldwide: who is flying, what they are carrying and when, with countdowns, launch windows, calendar reminders, and which launches you can see from your place and where to look."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -85,7 +121,8 @@ export default function LaunchesPage() {
             <DataFreshness
               fetchedAt={q.data.fetchedAt}
               generatedAt={null}
-              sourceName="Launch Library 2 by The Space Devs (copied hourly)" copyStaleAfterMinutes={150}
+              sourceName="Launch Library 2 by The Space Devs (copied hourly)"
+              copyStaleAfterMinutes={150}
               refreshing={q.refreshing}
               onRefresh={q.refresh}
             />
@@ -113,9 +150,28 @@ export default function LaunchesPage() {
             ) : (
               <p className="mt-2">
                 {nearby.length} of the next {list.length} {list.length === 1 ? 'launch' : 'launches'} {nearby.length === 1 ? 'is' : 'are'}{' '}
-                from a site within {VISIBLE_KM} km: {nearby.map((l) => `${l.name} (${when(l, tz)})`).join('; ')}. A rocket is easiest to
-                spot in twilight, when its exhaust is still lit by the Sun.
+                from a site within {VISIBLE_KM} km. A rocket is easiest to spot in twilight, when its exhaust is still lit by the Sun.
               </p>
+            )}
+            {nearby.length > 0 && (
+              <ul className="mt-4 list-none space-y-3 p-0" id="nearby-launches">
+                {nearby.map(({ l, km, bearing }) => {
+                  const light = launchLight(l);
+                  return (
+                    <li key={l.id} className="border-l-4 border-trace-soft bg-surface px-4 py-3">
+                      <p className="font-medium">{l.name}</p>
+                      <p className="text-sm">
+                        {when(l, tz)}. The pad is about {Math.round(km)} km ({Math.round(km / 1.609)} mi) to the {compass(bearing)}: look{' '}
+                        {compass(bearing)} and low; the rocket climbs into view{' '}
+                        {km > 150 ? 'a minute or two after liftoff' : 'within seconds'}.
+                        {light === 'twilight' && ' Twilight launch: a glowing, spreading plume is likely if the sky is clear.'}
+                        {light === 'night' && ' Night launch: a bright moving point, visible from far away.'}
+                        {light === 'day' && ' Daytime launch: look for the white trail; harder to spot from far away.'}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </section>
 
@@ -123,19 +179,55 @@ export default function LaunchesPage() {
             <h2 id="list-heading" className="text-3xl">
               Coming up
             </h2>
-            <ol className="mt-6 list-none space-y-5 p-0">
-              {list.map((l) => (
+            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by launch region">
+              {[['All', list.length] as [string, number], ...regions].map(([r, n]) => (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={region === r}
+                  onClick={() => setRegion(r)}
+                  className={`rounded-full border px-3 py-1.5 text-sm ${region === r ? 'border-accent bg-surface font-medium' : 'border-border'}`}
+                >
+                  {r} ({n})
+                </button>
+              ))}
+            </div>
+            <ol className="mt-6 list-none space-y-5 p-0" id="launch-list">
+              {shown.map((l) => (
                 <li key={l.id} className="grid gap-1 border-t border-border pt-4 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-6">
                   <div>
                     <p className="font-medium">{when(l, tz)}</p>
                     {exactTime(l) && <p className="text-sm text-muted">{countdown(Date.parse(l.net) - nowMs)}</p>}
-                    <p className="mt-1 text-sm">
+                    <p className="mt-1 flex flex-wrap gap-1.5 text-sm">
                       <span className="rounded-sm bg-surface-2 px-1.5 py-0.5">{l.statusName}</span>
+                      {l.webcastLive && (
+                        <span className="rounded-sm bg-[#b3261e] px-1.5 py-0.5 font-medium text-white">Webcast live now</span>
+                      )}
                     </p>
+                    {windowText(l, tz) && <p className="mt-1 text-sm text-muted">{windowText(l, tz)}</p>}
+                    {exactTime(l) && Date.parse(l.net) > nowMs && (
+                      <button type="button" className="mt-1 text-sm text-accent underline" onClick={() => downloadIcs(l)}>
+                        Add to calendar
+                      </button>
+                    )}
                   </div>
                   <div>
                     <h3 className="font-display text-xl">{l.name}</h3>
                     <p className="text-sm text-muted">{[l.provider, l.rocket, l.orbit, l.location].filter(Boolean).join(', ')}</p>
+                    {(() => {
+                      const notes: string[] = [];
+                      if (exactTime(l) && launchLight(l) === 'twilight')
+                        notes.push('Twilight launch: from far away, look for a glowing plume lit by the Sun.');
+                      if (l.probability != null)
+                        notes.push(
+                          `Launch weather: ${l.probability}% chance of acceptable conditions${l.weatherConcerns ? ` (concerns: ${l.weatherConcerns.replace(/\.$/, '')})` : ''}.`,
+                        );
+                      if (l.provider && l.providerYearCount && l.providerYearCount > 1)
+                        notes.push(
+                          `${l.provider}${l.provider.endsWith('s') ? '’' : '’s'} ${ordinal(l.providerYearCount)} launch attempt of ${new Date(l.net).getUTCFullYear()}.`,
+                        );
+                      return notes.length ? <p className="mt-1 text-sm">{notes.join(' ')}</p> : null;
+                    })()}
                     {l.description && (
                       <details className="mt-1">
                         <summary className="cursor-pointer text-accent">About the mission</summary>

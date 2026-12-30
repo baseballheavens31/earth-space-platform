@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { inNwsCoverage, ProviderError } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
@@ -11,6 +11,8 @@ import { monthDay, parseNormals, type NormalsRow } from '../lib/batch1';
 import { callRpc } from '../lib/cache';
 import { NCEI_BASE } from '../lib/config';
 import { FrostDatesGlobal } from './FrostDatesGlobalPage';
+import { useNwsWeather } from '../hooks/useNwsWeather';
+import { chanceOfLaterFrost, doy, plantingDates } from '../lib/plantingCalendar';
 
 type Station = { id: string; name: string; state: string | null; km: number };
 const TYPES = ['10', '50', '90']
@@ -55,13 +57,30 @@ export default function FrostDatesPage() {
   const rows = q.data?.rows ?? [];
   const best = rows[0];
   const mi = (k: number) => Math.round(k * 0.621);
+  const wx = useNwsWeather(place.lat, place.lon);
+  const frostNights = (wx.data?.periods ?? []).filter(
+    (p) => !p.isDaytime && (p.temperatureUnit === 'F' ? p.temperature <= 34 : p.temperature <= 1),
+  );
+  const todayMd = new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit', timeZone: place.tz ?? undefined })
+    .format(now)
+    .replace('-', '/');
+  const [pick, setPick] = useState<string | null>(null);
+  const pickMd =
+    pick ??
+    (best?.lastSpring.p50 && best.lastSpring.p90 && doy(todayMd) >= doy(best.lastSpring.p90) - 30 && doy(todayMd) <= 200
+      ? todayMd
+      : (best?.lastSpring.p50 ?? null));
+  const chance = best && pickMd ? chanceOfLaterFrost(pickMd, best.lastSpring) : null;
+  const calendar = best?.lastSpring.p50 ? plantingDates(best.lastSpring.p50, best.firstFall.p50) : [];
+  const short = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
+  const daysToLast = best?.lastSpring.p50 ? doy(best.lastSpring.p50) - doy(todayMd) : null;
 
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate', to: '/climate' }, { label: 'Frost dates' }]}
         title="Frost dates near me"
-        lede="When to expect the last spring frost and the first fall frost where you live, and how long your growing season is, from NOAA’s 1991–2020 climate normals."
+        lede="When to expect the last spring frost and the first fall frost where you live, the chance of frost after any date, when to plant common vegetables, and frost in this week’s forecast, from NOAA’s 1991–2020 climate normals."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -119,6 +138,104 @@ export default function FrostDatesPage() {
               </p>
             )}
           </section>
+
+          {daysToLast !== null && daysToLast > 0 && daysToLast < 150 && (
+            <p className="mt-4 text-lg" id="frost-countdown">
+              {daysToLast} days until the average last frost here.
+            </p>
+          )}
+          {frostNights.length > 0 && (
+            <p className="mt-4 border-l-4 border-[#2f6db3] bg-surface px-4 py-3" id="frost-forecast">
+              Frost possible in the forecast:{' '}
+              {frostNights
+                .slice(0, 4)
+                .map((p) => `${p.name} (low ${p.temperature}°)`)
+                .join(', ')}
+              . Cover or bring in tender plants. <Link to="/weather">Full forecast</Link>.
+            </p>
+          )}
+
+          {best.lastSpring.p10 && best.lastSpring.p90 && (
+            <section aria-labelledby="odds-heading" className="mt-10 max-w-3xl">
+              <h2 id="odds-heading" className="text-2xl">
+                Chance of frost after a date
+              </h2>
+              <label className="mt-3 flex flex-wrap items-center gap-3">
+                <span>Planting on</span>
+                <input
+                  type="date"
+                  className="rounded border border-border bg-surface px-2 py-1"
+                  value={pickMd ? `2027-${pickMd.replace('/', '-')}` : ''}
+                  onChange={(e) => setPick(e.target.value ? e.target.value.slice(5).replace('-', '/') : null)}
+                  id="frost-date-pick"
+                />
+              </label>
+              <p className="mt-3 font-display text-2xl" id="frost-chance">
+                {chance === '>90'
+                  ? 'More than a 9 in 10 chance of another frost after this date.'
+                  : chance === '<10'
+                    ? 'Less than a 1 in 10 chance of another frost after this date.'
+                    : chance !== null
+                      ? `About a ${chance}% chance of another frost after this date.`
+                      : ''}
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                From the station’s 90%, 50% and 10% dates ({monthDay(best.lastSpring.p90)}, {monthDay(best.lastSpring.p50)} and{' '}
+                {monthDay(best.lastSpring.p10)}), with straight lines between them.
+              </p>
+            </section>
+          )}
+
+          {calendar.length > 0 && (
+            <section aria-labelledby="calendar-heading" className="mt-10">
+              <h2 id="calendar-heading" className="text-2xl">
+                When to plant
+              </h2>
+              <p className="mt-1 max-w-3xl text-sm text-muted">
+                Worked out from the average last frost ({monthDay(best.lastSpring.p50)})
+                {best.firstFall.p50 ? ` and first frost (${monthDay(best.firstFall.p50)})` : ''} with the usual rules of thumb. Frost-tender
+                crops are timed after the last frost; check the forecast before setting them out.
+              </p>
+              <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Planting calendar, scrolls sideways">
+                <table className="w-full min-w-[34rem] text-left text-sm" id="planting-table">
+                  <thead className="text-muted">
+                    <tr className="border-b border-border">
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        Crop
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        Start seeds indoors
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-normal">
+                        Plant outside
+                      </th>
+                      <th scope="col" className="py-2 font-normal">
+                        Sow again for fall by
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {calendar.map((r) => (
+                      <tr key={r.crop.name} className="border-b border-border/60">
+                        <th scope="row" className="py-2 pr-3 text-left font-normal">
+                          {r.crop.name}
+                          {r.crop.frostTender && <span className="text-muted"> · frost-tender</span>}
+                        </th>
+                        <td className="py-2 pr-3">{r.indoors ? `${short(r.indoors[0])} – ${short(r.indoors[1])}` : '—'}</td>
+                        <td className="py-2 pr-3">
+                          {short(r.outside[0])} – {short(r.outside[1])}{' '}
+                          <span className="text-muted">
+                            ({r.crop.how === 'transplant' ? 'transplants' : r.crop.how === 'sow' ? 'seed' : 'seed potatoes'})
+                          </span>
+                        </td>
+                        <td className="py-2">{r.fallBy ? short(r.fallBy) : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {rows.length > 1 && (
             <section aria-labelledby="others-heading" className="mt-10">

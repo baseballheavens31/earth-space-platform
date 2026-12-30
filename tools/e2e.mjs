@@ -478,10 +478,22 @@ await step('launches page: hides flown launches, counts down, and spots nearby l
   expect(
     !/Already/.test(t) &&
       /in 2 h|in 3 h/.test(t) &&
-      /1 of the next 3 launches is from a site within 500 km/.test(t) &&
+      /1 of the next 4 launches is from a site within 500 km/.test(t) &&
       /No earlier than/.test(t),
     'launches page: ' + t.slice(0, 300),
   );
+  const near = await text('#nearby-launches');
+  expect(/about \d+ km \(\d+ mi\) to the south/.test(near), 'distance and direction to Wallops: ' + near);
+  expect(/Webcast live now/.test(t) && /Window \d/.test(t) && /Test Rockets’ 3rd launch attempt/.test(t), 'badges, window and count');
+  expect(/Twilight launch/.test(t) && /80% chance of acceptable conditions \(concerns: Cumulus clouds\)/.test(t) && /Instantaneous window/.test(t), 'Florida twilight launch');
+  await page.click('[aria-label="Filter by launch region"] button:nth-child(1)');
+  const before = (await page.$$('#launch-list > li')).length;
+  const fl = await page.$$eval('[aria-label="Filter by launch region"] button', (bs) => bs.findIndex((b) => /^Florida/.test(b.textContent)));
+  expect(fl > 0, 'a Florida filter');
+  await page.click(`[aria-label="Filter by launch region"] button:nth-child(${fl + 1})`);
+  const after = await page.$$('#launch-list > li');
+  expect(after.length === 1 && before === 4, `Florida filter: ${before} -> ${after.length}`);
+  expect((await page.$$('#launch-list button')).some(Boolean), 'calendar buttons');
 });
 
 await step('your place: New York shows the NWS alert first, then a three-period forecast', async () => {
@@ -807,6 +819,16 @@ await step('frost dates: nearest station and safe planting date', async () => {
   await waitMain(/Average last spring frost/);
   expect(/Testville Airport, TS/.test(await mainText()), 'tidied station name');
   expect(/Safe to plant after about April/.test(await mainText()), 'safe date');
+  expect(/About a 50% chance of another frost/.test(await page.$eval('#frost-chance', (e) => e.textContent)), 'odds on the average date');
+  await page.$eval('#frost-date-pick', (el) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '2027-03-29');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.waitForFunction(() => /About a 30% chance/.test(document.querySelector('#frost-chance')?.textContent ?? ''));
+  const cal = await page.$eval('#planting-table', (e) => e.textContent);
+  expect(/TomatoesJan 25 – Feb 8/.test(cal.replace(/ · frost-tender/g, '')) && /Sep 17/.test(cal), 'planting calendar: ' + cal.slice(0, 200));
+  await page.waitForSelector('#frost-forecast', { timeout: 15000 });
+  expect(/Tonight \(low 31°\)/.test(await page.$eval('#frost-forecast', (e) => e.textContent)), 'frost in the forecast');
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {
