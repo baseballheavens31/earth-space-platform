@@ -164,7 +164,7 @@ const es: MonthMessages = {
     const p = es.planets;
     switch (i.kind) {
       case 'quarter':
-        return { title: es.quarters[i.quarter], detail: i.quarter === 'new' ? 'Las noches más oscuras del mes.' : '' };
+        if (i.quarter === 'full' && i.km) return { title: es.quarters.full, detail: `${i.closest ? `La luna llena más cercana de ${i.year} (una «superluna»): ` : ''}${(i.km ?? 0).toLocaleString('es-ES')} km de la Tierra.` }; return { title: es.quarters[i.quarter], detail: i.quarter === 'new' ? 'Las noches más oscuras del mes.' : '' };
       case 'moon-near':
         return { title: `La Luna cerca de ${p[i.planet]}`, detail: '' };
       case 'meteors':
@@ -192,8 +192,10 @@ const es: MonthMessages = {
             'june-solstice': 'Solsticio de junio: el día más largo en el hemisferio norte y el más corto en el sur',
             'september-equinox': 'Equinoccio de septiembre',
             'december-solstice': 'Solsticio de diciembre: el día más corto en el hemisferio norte y el más largo en el sur',
+            perihelion: 'La Tierra en su punto más cercano al Sol (perihelio)',
+            aphelion: 'La Tierra en su punto más lejano del Sol (afelio)',
           }[i.season as Season],
-          detail: '',
+          detail: i.km ? `${i.km.toLocaleString('es-ES')} km.` : '',
         };
     }
   },
@@ -259,7 +261,7 @@ const pt: MonthMessages = {
     const p = pt.planets;
     switch (i.kind) {
       case 'quarter':
-        return { title: pt.quarters[i.quarter], detail: i.quarter === 'new' ? 'As noites mais escuras do mês.' : '' };
+        if (i.quarter === 'full' && i.km) return { title: pt.quarters.full, detail: `${i.closest ? `A lua cheia mais próxima de ${i.year} (uma «superlua»): ` : ''}${(i.km ?? 0).toLocaleString('pt-BR')} km da Terra.` }; return { title: pt.quarters[i.quarter], detail: i.quarter === 'new' ? 'As noites mais escuras do mês.' : '' };
       case 'moon-near':
         return { title: `A Lua perto de ${p[i.planet]}`, detail: '' };
       case 'meteors':
@@ -287,8 +289,10 @@ const pt: MonthMessages = {
             'june-solstice': 'Solstício de junho: o dia mais curto no Hemisfério Sul e o mais longo no Norte',
             'september-equinox': 'Equinócio de setembro',
             'december-solstice': 'Solstício de dezembro: o dia mais longo no Hemisfério Sul e o mais curto no Norte',
+            perihelion: 'A Terra no ponto mais próximo do Sol (periélio)',
+            aphelion: 'A Terra no ponto mais distante do Sol (afélio)',
           }[i.season as Season],
-          detail: '',
+          detail: i.km ? `${i.km.toLocaleString('pt-BR')} km.` : '',
         };
     }
   },
@@ -346,7 +350,7 @@ const de: MonthMessages = {
     const p = de.planets;
     switch (i.kind) {
       case 'quarter':
-        return { title: de.quarters[i.quarter], detail: i.quarter === 'new' ? 'Die dunkelsten Nächte des Monats.' : '' };
+        if (i.quarter === 'full' && i.km) return { title: de.quarters.full, detail: `${i.closest ? `Der erdnächste Vollmond ${i.year} (ein „Supermond“): ` : ''}${(i.km ?? 0).toLocaleString('de-DE')} km von der Erde.` }; return { title: de.quarters[i.quarter], detail: i.quarter === 'new' ? 'Die dunkelsten Nächte des Monats.' : '' };
       case 'moon-near':
         return { title: `Der Mond nahe ${p[i.planet]}`, detail: '' };
       case 'meteors':
@@ -378,8 +382,10 @@ const de: MonthMessages = {
             'june-solstice': 'Sonnenwende im Juni: der längste Tag auf der Nordhalbkugel, der kürzeste im Süden',
             'september-equinox': 'Tagundnachtgleiche im September',
             'december-solstice': 'Sonnenwende im Dezember: der kürzeste Tag auf der Nordhalbkugel, der längste im Süden',
+            perihelion: 'Die Erde im sonnennächsten Punkt (Perihel)',
+            aphelion: 'Die Erde im sonnenfernsten Punkt (Aphel)',
           }[i.season as Season],
-          detail: '',
+          detail: i.km ? `${i.km.toLocaleString('de-DE')} km.` : '',
         };
     }
   },
@@ -445,7 +451,7 @@ const fr: MonthMessages = {
     const p = fr.planets;
     switch (i.kind) {
       case 'quarter':
-        return { title: fr.quarters[i.quarter], detail: i.quarter === 'new' ? 'Les nuits les plus sombres du mois.' : '' };
+        if (i.quarter === 'full' && i.km) return { title: fr.quarters.full, detail: `${i.closest ? `La pleine lune la plus proche de ${i.year} (une « super lune ») : ` : ''}${(i.km ?? 0).toLocaleString('fr-FR')} km de la Terre.` }; return { title: fr.quarters[i.quarter], detail: i.quarter === 'new' ? 'Les nuits les plus sombres du mois.' : '' };
       case 'moon-near':
         return { title: `La Lune près de ${p[i.planet]}`, detail: '' };
       case 'meteors':
@@ -476,8 +482,10 @@ const fr: MonthMessages = {
             'june-solstice': 'Solstice de juin : le jour le plus long dans l’hémisphère Nord, le plus court dans le Sud',
             'september-equinox': 'Équinoxe de septembre',
             'december-solstice': 'Solstice de décembre : le jour le plus court dans l’hémisphère Nord, le plus long dans le Sud',
+            perihelion: 'La Terre au plus près du Soleil (périhélie)',
+            aphelion: 'La Terre au plus loin du Soleil (aphélie)',
           }[i.season as Season],
-          detail: '',
+          detail: i.km ? `${i.km.toLocaleString('fr-FR')} km.` : '',
         };
     }
   },

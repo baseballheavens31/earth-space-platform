@@ -24,13 +24,13 @@ export interface PlanetMonth {
 export type MonthEventKind = 'quarter' | 'moon-near' | 'meteors' | 'opposition' | 'elongation' | 'solar-eclipse' | 'lunar-eclipse' | 'season';
 /** The facts behind an event's English title and detail, so other languages can word it themselves. */
 export type MonthEventInfo =
-  | { kind: 'quarter'; quarter: QuarterName }
+  | { kind: 'quarter'; quarter: QuarterName; km?: number; closest?: boolean; year?: number }
   | { kind: 'moon-near'; planet: PlanetName; degrees: number }
   | { kind: 'meteors'; shower: string; moonInterference: 'little' | 'some' | 'strong'; moonPercent: number }
   | { kind: 'opposition'; planet: PlanetName }
   | { kind: 'elongation'; planet: PlanetName; side: 'evening' | 'morning'; degrees: number }
   | { kind: 'solar-eclipse' | 'lunar-eclipse'; eclipseKind: string }
-  | { kind: 'season'; season: 'march-equinox' | 'june-solstice' | 'september-equinox' | 'december-solstice'; north: boolean };
+  | { kind: 'season'; season: 'march-equinox' | 'june-solstice' | 'september-equinox' | 'december-solstice' | 'perihelion' | 'aphelion'; north: boolean; km?: number };
 export interface MonthEvent {
   time: Date;
   kind: MonthEventKind;
@@ -55,6 +55,20 @@ const separation = (a: A.EquatorialCoordinates, b: A.EquatorialCoordinates) => {
  * Everything worth knowing about the sky in the month that starts at `start` and ends at `end` (pass local
  * midnights), for an observer at lat/lon. Planet positions are checked near the middle of the month.
  */
+/** Distance of a full Moon, and whether it is the closest full Moon of its calendar year (UTC). */
+export function fullMoonDistance(t: Date): { km: number; closest: boolean } {
+  const dist = (d: Date) => A.GeoMoon(d).Length() * A.KM_PER_AU;
+  const y = t.getUTCFullYear();
+  let q = A.SearchMoonQuarter(new Date(Date.UTC(y, 0, 1)));
+  let best = Infinity;
+  while (q.time.date.getUTCFullYear() === y) {
+    if (q.quarter === 2) best = Math.min(best, dist(q.time.date));
+    q = A.NextMoonQuarter(q);
+  }
+  const d = dist(t);
+  return { km: Math.round(d / 100) * 100, closest: Math.abs(d - best) < 1 };
+}
+
 export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date): NightSkyMonth {
   const obs = new A.Observer(lat, lon, 0);
   const mid = new Date((start.getTime() + end.getTime()) / 2);
@@ -92,8 +106,13 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
   const inMonth = (t: Date) => t >= start && t < end;
   const events: MonthEvent[] = [];
 
-  for (const q of nextQuarters(new Date(start.getTime() - 1), 6).filter((x) => inMonth(x.time)))
-    events.push({ time: q.time, kind: 'quarter', title: QUARTER_WORDS[q.quarter], detail: q.quarter === 'new' ? 'Darkest nights of the month.' : '', info: { kind: 'quarter', quarter: q.quarter } });
+  for (const q of nextQuarters(new Date(start.getTime() - 1), 6).filter((x) => inMonth(x.time))) {
+    if (q.quarter === 'full') {
+      const f = fullMoonDistance(q.time);
+      const word = f.closest ? `The closest full Moon of ${q.time.getUTCFullYear()} (a “supermoon”): ` : '';
+      events.push({ time: q.time, kind: 'quarter', title: QUARTER_WORDS.full, detail: `${word}${f.km.toLocaleString('en-US')} km from Earth.`, info: { kind: 'quarter', quarter: 'full', km: f.km, closest: f.closest, year: q.time.getUTCFullYear() } });
+    } else events.push({ time: q.time, kind: 'quarter', title: QUARTER_WORDS[q.quarter], detail: q.quarter === 'new' ? 'Darkest nights of the month.' : '', info: { kind: 'quarter', quarter: q.quarter } });
+  }
 
   // Moon passing within 4° of a bright planet: scan every 2 hours for the closest approach.
   for (const name of BRIGHT) {
@@ -151,6 +170,18 @@ export function nightSkyMonth(lat: number, lon: number, start: Date, end: Date):
     [s.decemberSolstice, `December solstice: ${north ? 'shortest' : 'longest'} day`, 'december-solstice'],
   ] as [Date, string, Season][])
     if (inMonth(t)) events.push({ time: t, kind: 'season', title: nm, detail: '', info: { kind: 'season', season, north } });
+  for (let ap = A.SearchPlanetApsis(A.Body.Earth, new Date(start.getTime() - 200 * 86400e3)); ap.time.date < end; ap = A.NextPlanetApsis(A.Body.Earth, ap))
+    if (inMonth(ap.time.date)) {
+      const km = Math.round(ap.dist_km / 1000) * 1000;
+      const peri = ap.kind === A.ApsisKind.Pericenter;
+      events.push({
+        time: ap.time.date,
+        kind: 'season',
+        title: peri ? 'Earth closest to the Sun (perihelion)' : 'Earth farthest from the Sun (aphelion)',
+        detail: `${km.toLocaleString('en-US')} km away. It is not what causes the seasons.`,
+        info: { kind: 'season', season: peri ? 'perihelion' : 'aphelion', north, km },
+      });
+    }
 
   events.sort((a, b) => a.time.getTime() - b.time.getTime());
   return { planets, events };

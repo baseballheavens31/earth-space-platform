@@ -269,6 +269,18 @@ Queries: "what planets are visible tonight", "planets tonight". Leaders: Star Wa
 ## Weather radar (/radar) — behind
 Queries: "weather radar", "radar near me". Leaders: NWS, weather.com, RainViewer, Windy (worldwide radar and future radar). Ours is a live US radar loop. Worldwide radar needs a source licensed for commercial use (RainViewer's API terms restrict it); not built.
 
+## Night sky this month (/night-sky) — improved (round 162)
+Queries: "night sky january 2027", "night sky this month". Leaders: EarthSky, Star Walk, Sterngucker, Telescope Advisor, visu.network. All list the Quadrantids, the 22 January supermoon and perihelion. We had the meteor peak, planets and Moon passes worked out for your place, but not the supermoon or Earth's perihelion/aphelion. Added: each full Moon's distance, the year's closest full Moon marked as the supermoon, and perihelion/aphelion events (core month.ts, all five languages on /month).
+
+## El Niño (/el-nino) — ahead
+Queries: "el niño forecast", "el niño 2027". Leaders: WMO update, NOAA CPC, IRI, news. Ours reads CPC's ONI, weekly Niño indices and discussion, and says when the latest season is the highest on record (SON 2026 ONI +2.73). No change.
+
+## Comets (/comets) — ahead
+Queries: "comets visible now", "comet tonight". Leaders: TheSkyLive, In-The-Sky, Star Walk, Yoshida. Ours gives brightness, whether it is up from your place and the best time and direction. No change.
+
+## Drought (/drought) — level
+Queries: "drought map", "drought monitor this week". Leaders: US Drought Monitor, drought.gov. Ours has the weekly national and state shares, change and level meanings from USDM. No change.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

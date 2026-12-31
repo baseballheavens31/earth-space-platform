@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nightSkyMonth } from '../src/astronomy/month';
+import { fullMoonDistance, nightSkyMonth } from '../src/astronomy/month';
 
 const utcMonth = (y: number, m: number) => [new Date(Date.UTC(y, m - 1, 1)), new Date(Date.UTC(y, m, 1))] as const;
 
@@ -27,5 +27,23 @@ describe('night sky this month', () => {
   it('lists the August 2027 total solar eclipse', () => {
     const aug = nightSkyMonth(36.5, -6.3, ...utcMonth(2027, 8));
     expect(aug.events.some((e) => e.title === 'Total solar eclipse' && e.time.getUTCDate() === 2)).toBe(true);
+  });
+});
+
+describe('supermoon and Earth’s distance from the Sun', () => {
+  const jan = nightSkyMonth(51.5, 0, new Date(Date.UTC(2027, 0, 1)), new Date(Date.UTC(2027, 1, 1)));
+  it('marks 22 January 2027 as the closest full Moon of the year', () => {
+    const full = jan.events.find((e) => e.info.kind === 'quarter' && e.info.quarter === 'full')!;
+    expect(full.time.toISOString().slice(0, 10)).toBe('2027-01-22');
+    expect(full.info).toMatchObject({ closest: true, year: 2027 });
+    expect(full.detail).toMatch(/supermoon/);
+  });
+  it('a far full Moon is not called a supermoon', () => {
+    expect(fullMoonDistance(new Date(Date.UTC(2027, 6, 18, 15, 45))).closest).toBe(false);
+  });
+  it('lists perihelion in January and aphelion in July', () => {
+    expect(jan.events.find((e) => e.info.kind === 'season' && e.info.season === 'perihelion')?.time.toISOString().slice(0, 10)).toBe('2027-01-03');
+    const jul = nightSkyMonth(51.5, 0, new Date(Date.UTC(2027, 6, 1)), new Date(Date.UTC(2027, 7, 1)));
+    expect(jul.events.some((e) => e.info.kind === 'season' && e.info.season === 'aphelion')).toBe(true);
   });
 });

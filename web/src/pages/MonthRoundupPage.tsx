@@ -172,8 +172,11 @@ export default function MonthRoundupPage() {
         <ul className="mt-3 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
           {quarters.map((q) => (
             <li key={q.time.getTime()} className="flex justify-between gap-4 border-t border-border pt-2">
-              <span>{word(q).title}</span>
-              <span className="tabular-nums text-muted">
+              <span>
+                {word(q).title}
+                {q.info.kind === 'quarter' && q.info.closest && <span className="block text-sm text-muted">{word(q).detail}</span>}
+              </span>
+              <span className="shrink-0 tabular-nums text-muted">
                 {days.format(q.time)}, {timeFmt.format(q.time)} UTC
               </span>
             </li>
