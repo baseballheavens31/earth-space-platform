@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { inNwsCoverage, ProviderError } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { WhenVisible } from '../components/WhenVisible';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -10,7 +11,8 @@ import { usePolled } from '../hooks/usePolled';
 import { parseRadarTimes, pickFrames } from '../lib/batch1';
 import { RADAR_BASE } from '../lib/config';
 
-const RasterMap = lazy(() => import('../components/RasterMap'));
+const loadRasterMap = () => import('../components/RasterMap');
+const RasterMap = lazy(loadRasterMap);
 const LAYER = 'conus/conus_bref_qcd';
 // NWS reflectivity colour scale, light to heavy.
 const SCALE = [
@@ -104,9 +106,20 @@ export default function RadarPage() {
             </span>
           </div>
           <div className="mt-3">
-            <Suspense fallback={<div className="h-[28rem] rounded-md bg-surface" />}>
-              <RasterMap layers={layers} visible={layers[shown]?.id ?? null} center={center} zoom={covered ? 6.5 : 3.4} marker={covered ? [place.lon, place.lat] : null} ariaLabel="Weather radar map, last hour" />
-            </Suspense>
+            {/* Just below the fold on phones: mount the map when it scrolls into view (its code loads at idle). */}
+            <WhenVisible
+              margin="0px"
+              prefetch={loadRasterMap}
+              placeholder={
+                <div role="region" aria-label="Weather radar map, last hour">
+                  <LoadingBlock label="Loading the map…" className="h-[28rem]" />
+                </div>
+              }
+            >
+              <Suspense fallback={<div className="h-[28rem] rounded-md bg-surface" />}>
+                <RasterMap layers={layers} visible={layers[shown]?.id ?? null} center={center} zoom={covered ? 6.5 : 3.4} marker={covered ? [place.lon, place.lat] : null} ariaLabel="Weather radar map, last hour" />
+              </Suspense>
+            </WhenVisible>
           </div>
           <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label="Radar colours">
             {SCALE.map(([c, label]) => (
