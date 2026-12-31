@@ -84,6 +84,11 @@
       "source": "/sky",
       "destination": "/sky-tonight",
       "permanent": true
+    },
+    {
+      "source": "/:prefix*/al-mawsil-al-jadidah",
+      "destination": "/:prefix*/mosul",
+      "permanent": true
     }
   ],
   "rewrites": [
