@@ -1169,3 +1169,8 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 ## Round 158 (2026-12-31): elevation and rainfall for any place
 - /elevation: outside the US, Open-Meteo's elevation service (Copernicus DEM, 90 m, CC BY 4.0) instead of a dead end; the notes say which source and how accurate (satellite radar can include some building or tree height). Search description now "any spot in the world".
 - /rainfall-totals: where no US station reports (and everywhere outside the US), ERA5 reanalysis daily rain since 1991 (Open-Meteo archive) builds the same rows as the station data, each day with its own 1991–2020 normal, so the latest day, last 7 and 30 days, month and year so far all compare with normal. The page says these are reanalysis estimates (about five days behind, smoothing local downpours).
+
+## Round 159 (2026-12-31): aurora answer first, faster pages
+- /aurora-forecast now leads with the aurora: h1 "Aurora forecast tonight", then "Aurora where you are" (chance overhead and on the horizon, the verdict and the oval map) and tonight's darkness, cloud and Moon, then space weather now (Kp), the Kp chart, flares and solar wind. It used to open with "Space weather now" and put the aurora answer below the charts.
+- Speed (Lighthouse mobile, local build): home 65 → 72 (total blocking time 1,200 → 670 ms) by deferring the earthquake map until it scrolls near view (new WhenVisible) and starting the globe's spin 2.5 s after load; aurora 51 → 69 (largest paint 13.9 s → 3.2 s), and its map now waits until near view too, with a same-height placeholder.
+- Accessibility and best practices 100 on the pages measured; the SEO score is low only because pages are noindex until launch.

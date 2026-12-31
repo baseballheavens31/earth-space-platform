@@ -1,3 +1,4 @@
+import { WhenVisible } from '../components/WhenVisible';
 import { TodayHereBlock } from '../components/TodayHere';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -240,6 +241,7 @@ export default function Home() {
 
         {feed.data && (
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <WhenVisible placeholder={<LoadingBlock label="Loading map…" className="h-[360px] lg:h-[440px]" />}>
             <Suspense fallback={<LoadingBlock label="Loading map…" className="h-[420px]" />}>
               <EarthquakeMap
                 events={events}
@@ -247,6 +249,7 @@ export default function Home() {
                 ariaLabel={`World map of ${events.length} earthquakes of magnitude 4.5 and above in the past 24 hours`}
               />
             </Suspense>
+            </WhenVisible>
             <div>
               {events.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-border bg-surface p-5 text-muted">

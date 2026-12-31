@@ -118,6 +118,13 @@ await step('calculator: two magnitudes apart means 1,000 times the energy', asyn
 await step('space weather shows a Kp headline and chart', async () => {
   await go('/aurora-forecast');
   await page.waitForFunction(() => /Kp is/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
+  expect((await text('h1')) === 'Aurora forecast tonight', 'aurora heading first');
+  const order = await page.evaluate(() => {
+    const a = document.getElementById('aurora-heading');
+    const k = document.getElementById('kp-heading');
+    return !!a && !!k && !!(a.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(order, 'the aurora answer comes before the Kp charts');
 });
 
 await step('sky: choosing Tokyo updates the place and shows the Moon phase', async () => {

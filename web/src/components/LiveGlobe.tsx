@@ -91,14 +91,20 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
     const stop = window.setTimeout(() => setSpinning(false), 60_000);
     return () => window.clearTimeout(stop);
   }, []);
+  // Start turning a moment after the page has loaded, so the spin doesn't compete with the first paint.
+  const [settled, setSettled] = useState(false);
   useEffect(() => {
-    if (!spinning || reduced || !onScreen) return;
+    const t = window.setTimeout(() => setSettled(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!spinning || reduced || !onScreen || !settled) return;
     const id = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       setRot(([l, p]) => [wrap180(l + 0.3), p]);
     }, 50);
     return () => window.clearInterval(id);
-  }, [spinning, reduced, onScreen]);
+  }, [spinning, reduced, onScreen, settled]);
 
   const proj = useMemo(
     () =>
