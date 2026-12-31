@@ -1,10 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { geoCircle, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
-import type { EarthquakeEvent } from '@esi/core';
+import { fetchKp, parseStorms, type EarthquakeEvent } from '@esi/core';
 import landTopo from 'world-atlas/land-110m.json';
-import { antisolarPoint, clampTilt, quakeRadius, startRotation, wrap180 } from '../lib/globe';
+import { antisolarPoint, auroraRings, clampTilt, quakeRadius, startRotation, stormLabel, wrap180, type GlobeStorm } from '../lib/globe';
+import { usePolled } from '../hooks/usePolled';
+import { fetchCachedMany } from '../lib/cache';
+import { SWPC_BASE } from '../lib/config';
+import { parseGlobalStorms } from '../lib/globalStorms';
+import { kpThirds, latestKp } from '../lib/spaceWeather';
 import { formatRelative } from '../lib/format';
 
 const SIZE = 400;
@@ -22,6 +27,39 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
     () => events.reduce<EarthquakeEvent | null>((a, e) => ((e.ext.magnitude ?? 0) > (a?.ext.magnitude ?? -1) ? e : a), null),
     [events],
   );
+  // Storms: the US National Hurricane Center's list plus NASA EONET for the other basins (no overlap: EONET
+  // storms in the NHC's area are left out by parseGlobalStorms). Only storms reported in the last 3 days.
+  const stormsQ = usePolled(
+    useCallback(async (signal: AbortSignal) => {
+      const m = await fetchCachedMany(['nhc-active-storms', 'eonet-open-30d'], signal);
+      const out: GlobeStorm[] = [];
+      const nhc = m.get('nhc-active-storms');
+      if (nhc) {
+        try {
+          for (const st of parseStorms(nhc.body))
+            out.push({ id: st.id || st.name, name: `${st.kind} ${st.name}`, lat: st.lat, lon: st.lon, windKt: st.windKt });
+        } catch {
+          /* leave NHC storms out if the copy is malformed */
+        }
+      }
+      const cutoff = Date.now() - 3 * 86_400_000;
+      for (const g of parseGlobalStorms(m.get('eonet-open-30d')?.body ?? null))
+        if (g.at.getTime() >= cutoff) out.push({ id: g.id, name: g.title, lat: g.lat, lon: g.lon, windKt: g.windKts });
+      return out;
+    }, []),
+    30 * 60_000,
+    'the storm list',
+  );
+  const kpQ = usePolled(
+    useCallback((signal: AbortSignal) => fetchKp({ baseUrl: SWPC_BASE, signal }), []),
+    15 * 60_000,
+    'the Kp index',
+  );
+  const kpNow = kpQ.data ? latestKp(kpQ.data.points, nowMs) : null;
+  const aurora = useMemo(() => (kpNow ? auroraRings(kpNow.kp) : null), [kpNow]);
+  const storms = stormsQ.data ?? [];
+  const [layers, setLayers] = useState({ quakes: true, storms: true, aurora: true });
+
   const [rot, setRot] = useState<[number, number]>(() =>
     startRotation(viewerLon, biggest ? { lat: biggest.location.lat, lon: biggest.location.lon } : null),
   );
@@ -95,6 +133,18 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
       .filter((d): d is { e: EarthquakeEvent; xy: [number, number] } => !!d.xy);
   }, [events, proj, rot]);
 
+  const visible = (lat: number, lon: number) => {
+    const c0 = -rot[0];
+    const c1 = -rot[1];
+    const cos =
+      Math.sin((lat * Math.PI) / 180) * Math.sin((c1 * Math.PI) / 180) +
+      Math.cos((lat * Math.PI) / 180) * Math.cos((c1 * Math.PI) / 180) * Math.cos(((lon - c0) * Math.PI) / 180);
+    return cos > 0 ? proj([lon, lat]) : null;
+  };
+  const stormDots = storms
+    .map((st) => ({ st, xy: visible(st.lat, st.lon) }))
+    .filter((d): d is { st: GlobeStorm; xy: [number, number] } => !!d.xy);
+
   const turn = (dl: number, dp: number) => {
     setSpinning(false);
     setRot(([l, p]) => [wrap180(l + dl), clampTilt(p + dp)]);
@@ -103,7 +153,7 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
     biggest && biggest.ext.magnitude !== null
       ? `; the largest is magnitude ${biggest.ext.magnitude.toFixed(1)}${biggest.place ? ` ${biggest.place}` : ''}`
       : ''
-  }. Drag or use the arrow keys to turn it.`;
+  }${storms.length ? `; ${storms.length} tropical storm${storms.length === 1 ? '' : 's'} active` : ''}${kpNow ? `; aurora zone for Kp ${kpThirds(kpNow.kp)}` : ''}. Drag or use the arrow keys to turn it.`;
 
   return (
     <figure className="m-0">
@@ -144,6 +194,12 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
               <stop offset="0.9" stopColor="#5fb0ff" stopOpacity="0.45" />
               <stop offset="1" stopColor="#5fb0ff" stopOpacity="0" />
             </radialGradient>
+            <filter id="aurora-blur" filterUnits="userSpaceOnUse" x="0" y="0" width={SIZE} height={SIZE}>
+              <feGaussianBlur stdDeviation="3" />
+            </filter>
+            <clipPath id="globe-clip">
+              <circle cx={SIZE / 2} cy={SIZE / 2} r={R} />
+            </clipPath>
             <radialGradient id="globe-shade" cx="0.38" cy="0.32" r="0.75">
               <stop offset="0.55" stopColor="#000" stopOpacity="0" />
               <stop offset="1" stopColor="#000" stopOpacity="0.35" />
@@ -155,30 +211,60 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
           <path d={path(GRATICULE) ?? ''} fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="0.6" />
           <path d={path(LAND) ?? ''} fill="var(--color-brand-land)" />
           <path d={path(night) ?? ''} fill="#020617" fillOpacity="0.4" />
-          <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="url(#globe-shade)" pointerEvents="none" />
-          {dots.map(({ e, xy }) => {
-            const r = quakeRadius(e.ext.magnitude);
-            const recent = nowMs - Date.parse(e.occurredAt) < 3 * 3_600_000;
-            const name = `Magnitude ${e.ext.magnitude?.toFixed(1) ?? 'unknown'} earthquake${e.place ? ` ${e.place}` : ''}, ${formatRelative(e.occurredAt, nowMs)}`;
-            return (
-              <Link key={e.id} to={`/earthquakes/${e.providerEventId}`} aria-label={name}>
-                <title>{name}</title>
-                {recent && !reduced && (
-                  <circle
-                    cx={xy[0]}
-                    cy={xy[1]}
-                    r={r}
+          {layers.aurora && aurora && (
+            <g clipPath="url(#globe-clip)" pointerEvents="none">
+              <g filter="url(#aurora-blur)">
+                {[aurora.north, aurora.south].map((ring, i) => (
+                  <path
+                    key={i}
+                    d={path({ type: 'LineString', coordinates: ring }) ?? ''}
                     fill="none"
-                    stroke="var(--color-brand-pulse)"
-                    strokeWidth="2"
-                    className="globe-ping"
+                    stroke="#8cffc8"
+                    strokeOpacity="0.55"
+                    strokeWidth={R * 0.13}
+                    strokeLinecap="round"
                   />
-                )}
-                <circle cx={xy[0]} cy={xy[1]} r={r} fill="var(--color-brand-pulse)" stroke="#0a1428" strokeWidth="1.2" />
-                <circle cx={xy[0]} cy={xy[1]} r={Math.max(r, 11)} fill="transparent" />
+                ))}
+              </g>
+            </g>
+          )}
+          <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="url(#globe-shade)" pointerEvents="none" />
+          {layers.storms &&
+            stormDots.map(({ st, xy }) => (
+              <Link key={st.id} to="/hurricanes" aria-label={stormLabel(st)}>
+                <title>{stormLabel(st)}</title>
+                <g transform={`translate(${xy[0]} ${xy[1]})`}>
+                  <circle r="11" fill="transparent" />
+                  <circle r="4" fill="#ffffff" stroke="#0a1428" strokeWidth="1.2" />
+                  <path d="M0 -4 C6 -9 11 -3 9 3" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
+                  <path d="M0 4 C-6 9 -11 3 -9 -3" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
+                </g>
               </Link>
-            );
-          })}
+            ))}
+          {layers.quakes &&
+            dots.map(({ e, xy }) => {
+              const r = quakeRadius(e.ext.magnitude);
+              const recent = nowMs - Date.parse(e.occurredAt) < 3 * 3_600_000;
+              const name = `Magnitude ${e.ext.magnitude?.toFixed(1) ?? 'unknown'} earthquake${e.place ? ` ${e.place}` : ''}, ${formatRelative(e.occurredAt, nowMs)}`;
+              return (
+                <Link key={e.id} to={`/earthquakes/${e.providerEventId}`} aria-label={name}>
+                  <title>{name}</title>
+                  {recent && !reduced && (
+                    <circle
+                      cx={xy[0]}
+                      cy={xy[1]}
+                      r={r}
+                      fill="none"
+                      stroke="var(--color-brand-pulse)"
+                      strokeWidth="2"
+                      className="globe-ping"
+                    />
+                  )}
+                  <circle cx={xy[0]} cy={xy[1]} r={r} fill="var(--color-brand-pulse)" stroke="#0a1428" strokeWidth="1.2" />
+                  <circle cx={xy[0]} cy={xy[1]} r={Math.max(r, 11)} fill="transparent" />
+                </Link>
+              );
+            })}
         </svg>
         {!reduced && (
           <button
@@ -191,13 +277,42 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
         )}
       </div>
       <figcaption className="mt-3 text-center text-sm text-muted">
-        <span className="mr-3 inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-brand-pulse" aria-hidden="true" /> Earthquakes, past 24 hours
+        <span className="sr-only">Show or hide: </span>
+        <span className="flex flex-wrap justify-center gap-2">
+          {(
+            [
+              [
+                'quakes',
+                'Earthquakes, 24 h',
+                <span key="q" className="inline-block h-2.5 w-2.5 rounded-full bg-brand-pulse" aria-hidden="true" />,
+              ],
+              [
+                'storms',
+                `Tropical storms${stormsQ.data ? ` (${storms.length})` : ''}`,
+                <span key="s" className="inline-block h-2.5 w-2.5 rounded-full bg-white ring-1 ring-border" aria-hidden="true" />,
+              ],
+              [
+                'aurora',
+                kpNow ? `Aurora zone, Kp ${kpThirds(kpNow.kp)}` : 'Aurora zone',
+                <span key="a" className="inline-block h-2.5 w-2.5 rounded-full bg-[#8cffc8]" aria-hidden="true" />,
+              ],
+            ] as const
+          ).map(([k, l, dot]) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={layers[k]}
+              onClick={() => setLayers((v) => ({ ...v, [k]: !v[k] }))}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 ${layers[k] ? 'border-border text-text' : 'border-dashed border-border text-muted line-through'}`}
+            >
+              {dot} {l}
+            </button>
+          ))}
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#1b2a4a] ring-1 ring-border" aria-hidden="true" /> Night now
+        <span className="mt-2 block">
+          Shaded side: night now. Drag to turn; tap a marker to open it. <Link to="/space-weather">Aurora forecast</Link> ·{' '}
+          <Link to="/hurricanes">Storm tracker</Link>
         </span>
-        <span className="mt-1 block">Drag to turn. Tap a dot to open that earthquake.</span>
       </figcaption>
     </figure>
   );

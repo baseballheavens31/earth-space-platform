@@ -50,6 +50,9 @@ await step('home shows the headline and the live timeline', async () => {
   expect((await page.$$('nav[aria-label="Popular right now"] a')).length === 5, 'top tasks');
   await page.waitForSelector('svg[aria-label^="Globe showing"]', { timeout: 15000 });
   expect(/Globe showing \d+ earthquakes? of magnitude 4\.5/.test(await page.$eval('svg[aria-label^="Globe showing"]', (e) => e.getAttribute('aria-label'))), 'live globe label');
+  await page.waitForFunction(() => /tropical storms? active; aurora zone for Kp \d[-o+]/.test(document.querySelector('svg[aria-label^="Globe showing"]')?.getAttribute('aria-label') ?? ''), { timeout: 15000 });
+  await page.$$eval('button[aria-pressed]', (bs) => bs.find((b) => b.textContent?.includes('Aurora zone'))?.click());
+  expect((await page.$$eval('button[aria-pressed="false"]', (bs) => bs.map((b) => b.textContent))).some((t) => t?.includes('Aurora zone')), 'aurora layer toggles off');
   await page.$$eval('button', (bs) => bs.find((b) => b.textContent?.trim() === 'Photo from space')?.click());
   await page.waitForFunction(() => !document.querySelector('svg[aria-label^="Globe showing"]'));
   await page.waitForSelector('.paper .burst', { timeout: 10000 });

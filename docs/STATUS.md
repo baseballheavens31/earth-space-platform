@@ -1093,3 +1093,9 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Drag or arrow keys turn it; it spins gently only while on screen and the tab is visible, stops after a minute, and never spins with reduced motion. Pause button.
 - lib/globe.ts with tests. Accessibility scan clean on the homepage; 197 end-to-end steps pass. Still noindex.
 
+## Round 146 (2026-12-30): storms and aurora on the globe
+
+- The homepage globe adds active tropical storms (NHC for the Atlantic and eastern/central Pacific, NASA EONET for the other basins, reported in the last 3 days; each links to /hurricanes) and the aurora zone for the latest Kp (oval drawn around the geomagnetic poles with the 2°-per-Kp rule).
+- Three buttons turn each layer on or off. The globe's description names the counts and the Kp.
+- lib/globe.ts: destination(), auroraRings(), stormLabel() with tests (323 unit tests). 197 end-to-end steps pass; accessibility scan clean. Still noindex.
+
