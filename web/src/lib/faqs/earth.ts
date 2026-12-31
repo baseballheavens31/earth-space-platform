@@ -160,6 +160,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'Can a big eruption change the climate?',
       a: 'Yes, for a year or two. Sulphur gas reaching the stratosphere forms tiny droplets that reflect sunlight. Pinatubo cooled the world by about 0.5 °C in 1992. The effect fades as the droplets settle out.',
     },
+    {
+      q: 'How often do the biggest eruptions happen?',
+      a: 'Roughly: a VEI 5 like Mount St. Helens about every 12 years somewhere in the world, a VEI 6 like Pinatubo every 50 to 100 years, a VEI 7 like Tambora every 500 to 1,000 years, and a VEI 8 less than once in 50,000 years. The last VEI 8 was Oruanui in New Zealand, about 26,500 years ago.',
+    },
   ],
   '/yellowstone': [
     {
@@ -428,6 +432,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'How do we know what is inside the Earth?',
       a: 'From earthquake waves. They speed up, slow down and bend as they pass through different layers, and S waves cannot travel through liquid, which showed that the outer core is molten.',
     },
+    {
+      q: 'What is the pressure at the centre of the Earth?',
+      a: 'About 364 gigapascals, roughly 3.6 million times the air pressure at sea level, in the Preliminary Reference Earth Model. At the top of the core, 2,890 km down, it is about 136 gigapascals. Use the depth explorer above to see the pressure, density and gravity at any depth.',
+    },
   ],
   '/rocks-under-me': [
     {
@@ -438,6 +446,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'What are the three types of rock?',
       a: 'Igneous rocks form from cooled magma or lava, like granite and basalt. Sedimentary rocks form from layers of sediment, like sandstone and limestone. Metamorphic rocks are rocks changed by heat and pressure, like marble and slate.',
     },
+    {
+      q: 'How old is the rock under me?',
+      a: 'The answer above gives the age range of the mapped rock unit and where that sits in Earth’s history, for example before or after the dinosaurs. Bedrock ages range from a few thousand years for young lava and river deposits to over 3 billion years in the oldest parts of continents.',
+    },
   ],
   '/fossils-near-me': [
     {
@@ -447,6 +459,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'How old are fossils?',
       a: 'Most fossils you can find are from the last 540 million years, since animals with shells and bones became common. The oldest signs of life are about 3.5 billion years old.',
+    },
+    {
+      q: 'Is it legal to collect fossils?',
+      a: 'In the US it depends on who owns the land. Collecting is banned in national parks. On Bureau of Land Management land and in national forests you can usually take a reasonable amount of common shells and plant fossils for yourself, but bones and teeth need a permit. On private land you need the owner’s permission.',
     },
   ],
   '/elevation': [
@@ -461,6 +477,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'At what elevation does altitude sickness start?',
       a: 'Some people feel it from about 2,500 m (8,000 ft). Going up slowly and drinking water helps; going down is the cure for serious symptoms.',
+    },
+    {
+      q: 'What is the highest point near me?',
+      a: 'Choose your place above: "The land around you" shows the highest and lowest ground within about 5 km (3 miles), with direction and distance, and how much of the land around is lower than your spot.',
     },
   ],
   '/magnetic-declination': [

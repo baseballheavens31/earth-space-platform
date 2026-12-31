@@ -8,6 +8,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { EPQS_BASE, OPEN_METEO_FORECAST_BASE } from '../lib/config';
+import { nearbyGrid, surroundings } from '../lib/elevationNearby';
 
 // For scale: well-known heights in feet.
 const COMPARE: [string, number][] = [
@@ -51,6 +52,32 @@ export default function ElevationPage() {
     'elevation',
     `${place.lat},${place.lon}`,
   );
+  const around = usePolled(
+    useCallback(
+      async (signal: AbortSignal) => {
+        // The land within 5 km, from the Copernicus 90 m terrain model (Open-Meteo, CC BY 4.0), so all points come from one source.
+        const grid = nearbyGrid(place.lat, place.lon);
+        const lat = grid.map((p) => p.lat.toFixed(5)).join(',');
+        const lon = grid.map((p) => p.lon.toFixed(5)).join(',');
+        let r: Response;
+        try {
+          r = await fetch(`${OPEN_METEO_FORECAST_BASE}/v1/elevation?latitude=${lat}&longitude=${lon}`, { signal });
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') throw e;
+          throw new ProviderError('network', 'Could not reach the elevation service.');
+        }
+        if (!r.ok) throw new ProviderError('http', `The elevation service responded with an error (HTTP ${r.status}).`, r.status);
+        return surroundings(grid, ((await r.json()) as { elevation?: unknown[] }).elevation ?? []);
+      },
+      [place.lat, place.lon],
+    ),
+    24 * 3_600_000,
+    'nearby elevation',
+    `${place.lat},${place.lon}`,
+  );
+  const land = around.data ?? null;
+  const ftOf = (m: number) => `${Math.round(m / 0.3048).toLocaleString('en-US')} ft (${Math.round(m).toLocaleString('en-US')} m)`;
+  const where = (km: number, dir: string) => (dir === 'here' ? 'right here' : `${(km * 0.621371).toFixed(1)} miles (${km.toFixed(1)} km) ${dir}`);
   const ft = q.data?.ft ?? null;
   const air = ft === null ? null : Math.round(100 * Math.pow(1 - 2.25577e-5 * ft * 0.3048, 5.25588)); // % of sea-level air pressure
   const boil = ft === null ? null : Math.round(212 - ft / 500); // about 1 °F lower per 500 ft
@@ -100,6 +127,40 @@ export default function ElevationPage() {
             </div>
           </dl>
 
+          {land && (
+            <section aria-labelledby="around-heading" className="mt-10">
+              <h2 id="around-heading" className="text-2xl">
+                The land around you
+              </h2>
+              <p className="mt-1 text-sm text-muted">Within about 3 miles (5 km), from {land.count} points of the Copernicus terrain model.</p>
+              <dl id="around" className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-3">
+                <div className="border-t border-border pt-3">
+                  <dt className="text-sm text-muted">Highest ground nearby</dt>
+                  <dd className="mt-1 font-display text-2xl tabular-nums">{ftOf(land.highest.m)}</dd>
+                  <dd className="text-sm text-muted">{where(land.highest.km, land.highest.direction)}</dd>
+                </div>
+                <div className="border-t border-border pt-3">
+                  <dt className="text-sm text-muted">Lowest ground nearby</dt>
+                  <dd className="mt-1 font-display text-2xl tabular-nums">{ftOf(land.lowest.m)}</dd>
+                  <dd className="text-sm text-muted">
+                    {where(land.lowest.km, land.lowest.direction)}
+                    {land.lowest.m <= 0 ? '; sea level, probably open water' : ''}
+                  </dd>
+                </div>
+                <div className="border-t border-border pt-3">
+                  <dt className="text-sm text-muted">Your spot is higher than</dt>
+                  <dd className="mt-1 font-display text-2xl tabular-nums">{Math.round(land.higherThan * 100)}% of the land around</dd>
+                  <dd className="text-sm text-muted">
+                    {land.reliefM < 15 ? 'The ground here is nearly flat.' : `A difference of ${ftOf(land.reliefM)} between the highest and lowest points.`}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-3 max-w-prose text-sm text-muted">
+                Useful for judging where water drains and which way is uphill. Points are about 0.8 miles apart, so a small hill or a building between them will not show.
+              </p>
+            </section>
+          )}
+
           <section aria-labelledby="cmp-heading" className="mt-10">
             <h2 id="cmp-heading" className="text-2xl">
               For comparison
@@ -130,7 +191,7 @@ export default function ElevationPage() {
           Near the coast, see the <Link to="/sea-level-rise-map">sea level rise map</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">
-          Sources: US Geological Survey, Elevation Point Query Service (3D Elevation Program), in the US; elsewhere the Copernicus DEM (90 m) via Open-Meteo (CC BY 4.0).
+          Sources: US Geological Survey, Elevation Point Query Service (3D Elevation Program), in the US; elsewhere, and for the land around you everywhere, the Copernicus DEM (90 m) via Open-Meteo (CC BY 4.0).
         </p>
       </section>
     </div>

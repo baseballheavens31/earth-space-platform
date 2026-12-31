@@ -972,8 +972,9 @@ const server = http.createServer((req, res) => {
   }
 
   if (url.pathname === '/openmeteo-fc/v1/elevation') {
-    // SYNTHETIC terrain height: 35 m everywhere.
-    return send(res, 200, JSON.stringify({ elevation: [35] }));
+    // SYNTHETIC terrain height: 35 m at the first point; a list of points gets a gentle slope (35 m plus 3 m per point).
+    const n = (url.searchParams.get('latitude') ?? '').split(',').length;
+    return send(res, 200, JSON.stringify({ elevation: Array.from({ length: n }, (_, i) => 35 + 3 * i) }));
   }
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
     if ((url.searchParams.get('hourly') ?? '').startsWith('temperature_2m,dew_point_2m,relative_humidity_2m,wind_speed_10m')) {

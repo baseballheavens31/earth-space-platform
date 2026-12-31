@@ -9,6 +9,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { ageText, parseFossils, tally } from '../lib/batch6';
 import { PBDB_BASE } from '../lib/config';
+import { countByPeriod } from '../lib/deepTime';
 
 const PAD = 0.5; // degrees: about 35 miles north–south
 
@@ -55,6 +56,8 @@ export default function FossilsNearMePage() {
   const groups = tally(fossils, (f) => f.phylum).slice(0, 8);
   const ages = tally(fossils, (f) => f.interval).slice(0, 6);
   const nearest = [...fossils].sort((a, b) => a.km - b.km).filter((f, i, arr) => arr.findIndex((x) => x.taxon === f.taxon) === i).slice(0, 12);
+  const periods = countByPeriod(fossils);
+  const maxPeriod = Math.max(1, ...periods.map((p) => p.n));
   const oldest = fossils.reduce<(typeof fossils)[number] | null>((a, f) => (f.earlyMa !== null && (!a || f.earlyMa > (a.earlyMa ?? 0)) ? f : a), null);
 
   return (
@@ -106,6 +109,25 @@ export default function FossilsNearMePage() {
             </section>
           </div>
 
+          {periods.length > 0 && (
+            <section aria-labelledby="time-heading" className="mt-10">
+              <h2 id="time-heading" className="text-2xl">Through time: what the world was like</h2>
+              <p className="mt-1 text-sm text-muted">Records by geologic period, youngest at the top.</p>
+              <ul id="periods" className="mt-3 max-w-3xl list-none p-0">
+                {periods.map((p) => (
+                  <li key={p.name} className="border-t border-border py-3">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="font-medium">{p.name}</span>
+                      <span className="tabular-nums text-muted">{p.n.toLocaleString('en-US')} {p.n === 1 ? 'record' : 'records'}</span>
+                    </div>
+                    <div className="mt-1 h-2 rounded bg-trace" style={{ width: `${Math.max(2, (p.n / maxPeriod) * 100)}%` }} aria-hidden="true" />
+                    <p className="mt-1 text-sm text-muted">{p.life}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section aria-labelledby="near-heading" className="mt-10">
             <h2 id="near-heading" className="text-2xl">Nearest finds</h2>
             <ul className="mt-3 max-w-3xl list-none p-0">
@@ -121,6 +143,26 @@ export default function FossilsNearMePage() {
           </section>
         </>
       )}
+
+      <section aria-labelledby="rules-heading" className="mt-12 max-w-prose">
+        <h2 id="rules-heading" className="text-2xl">Can I collect fossils? The rules in the US</h2>
+        <ul className="mt-3 list-none p-0">
+          <li className="border-t border-border py-2">
+            <span className="font-medium">National parks and monuments:</span> no collecting at all; look, photograph and leave them.
+          </li>
+          <li className="border-t border-border py-2">
+            <span className="font-medium">Bureau of Land Management land and national forests:</span> you may usually pick up a reasonable amount of common invertebrate
+            fossils (shells, trilobites) and plant fossils for your own collection without a permit. Bones, teeth and other vertebrate fossils need a research permit.
+          </li>
+          <li className="border-t border-border py-2">
+            <span className="font-medium">State parks and state land:</span> rules differ by state, and many ban collecting.
+          </li>
+          <li className="border-t border-border py-2">
+            <span className="font-medium">Private land:</span> only with the owner’s permission; fossils belong to the landowner.
+          </li>
+        </ul>
+        <p className="mt-2 text-sm text-muted">Federal rules come from the Paleontological Resources Preservation Act of 2009. Outside the US, ask the local geological survey or landowner.</p>
+      </section>
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">About these records</h2>

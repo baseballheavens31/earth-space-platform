@@ -9,6 +9,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { ageText, parseRocks } from '../lib/batch6';
 import { MACROSTRAT_BASE } from '../lib/config';
+import { ageContext, KIND_TEXT, MILESTONES, rockKind } from '../lib/deepTime';
 
 async function loadRocks(lat: number, lon: number, signal: AbortSignal) {
   let r: Response;
@@ -32,6 +33,8 @@ export default function RocksUnderMePage() {
   const q = usePolled(useCallback((s: AbortSignal) => loadRocks(place.lat, place.lon, s), [place.lat, place.lon]), 24 * 3_600_000, 'geologic map', `${place.lat},${place.lon}`);
   const units = q.data ?? [];
   const top = units[0];
+  const kind = top ? rockKind(`${top.lith} ${top.name}`) : null;
+  const kindText = kind ? KIND_TEXT[kind] : null;
 
   return (
     <div>
@@ -60,6 +63,48 @@ export default function RocksUnderMePage() {
             {top.period ? ` (${top.period})` : ''}.
           </p>
           {top.descrip && <p className="mt-3 max-w-prose text-sm text-muted">From the map’s notes: {top.descrip.length > 400 ? `${top.descrip.slice(0, 400)}…` : top.descrip}</p>}
+        </section>
+      )}
+
+      {top && (kindText || top.ageBottomMa !== null) && (
+        <section aria-labelledby="kind-heading" className="mt-8 grid gap-8 md:grid-cols-2">
+          {kindText && (
+            <div>
+              <h2 id="kind-heading" className="text-2xl">{kindText.title}</h2>
+              <p className="mt-2">{kindText.how}</p>
+              <p className="mt-2">
+                <span className="font-medium">Fossils?</span> {kindText.fossils}{' '}
+                {kind === 'sedimentary' || kind === 'sediment' ? <Link to="/fossils-near-me">See fossils recorded near you.</Link> : null}
+              </p>
+            </div>
+          )}
+          {top.ageBottomMa !== null && (
+            <div>
+              <h2 id={kindText ? 'age-heading' : 'kind-heading'} className="text-2xl">How old, in Earth’s story</h2>
+              <p className="mt-2">{ageContext(top.ageBottomMa)}</p>
+              <div className="mt-4">
+                <div className="relative h-3 rounded bg-border" role="img" aria-label={`Timeline of Earth’s 4.5 billion years, from its formation on the left to today on the right, with this rock’s age, ${ageText(top.ageBottomMa)}, marked.`}>
+                  <span
+                    className="absolute top-[-4px] h-5 w-1.5 rounded bg-accent"
+                    style={{ right: `${Math.min(100, (top.ageBottomMa / 4540) * 100)}%` }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-1 flex justify-between text-xs text-muted" aria-hidden="true">
+                  <span>Earth forms</span>
+                  <span>Today</span>
+                </div>
+                <ul className="mt-3 list-none p-0 text-sm text-muted" aria-label="Milestones for comparison">
+                  {MILESTONES.map((m) => (
+                    <li key={m.ma} className="flex justify-between border-t border-border py-0.5">
+                      <span>{m.text.replace(/^./, (c) => c.toUpperCase())}</span>
+                      <span className="tabular-nums">{m.ma >= 1000 ? `${(m.ma / 1000).toFixed(2)} billion` : m.ma < 1 ? (m.ma * 1e6).toLocaleString('en-US') : `${m.ma.toLocaleString('en-US')} million`} years ago</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
