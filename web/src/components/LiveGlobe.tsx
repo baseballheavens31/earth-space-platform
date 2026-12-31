@@ -27,6 +27,7 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
   );
   const [spinning, setSpinning] = useState(true);
   const [reduced, setReduced] = useState(false);
+  const [focusRing, setFocusRing] = useState(false);
   const drag = useRef<{ x: number; y: number; rot: [number, number] } | null>(null);
 
   useEffect(() => {
@@ -109,10 +110,13 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
       <div className="relative" ref={box}>
         <svg
           viewBox={`0 0 ${SIZE} ${SIZE}`}
-          className="h-auto w-full touch-none select-none outline-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-accent"
+          className="h-auto w-full touch-none select-none outline-none"
+          style={{ outline: 'none' }}
           role="group"
           aria-label={label}
           tabIndex={0}
+          onFocus={(ev) => setFocusRing(ev.currentTarget.matches(':focus-visible'))}
+          onBlur={() => setFocusRing(false)}
           onKeyDown={(ev) => {
             const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[ev.key];
             if (k) {
@@ -146,10 +150,11 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
             </radialGradient>
           </defs>
           <circle cx={SIZE / 2} cy={SIZE / 2} r={SIZE / 2} fill="url(#globe-glow)" />
+          {focusRing && <circle cx={SIZE / 2} cy={SIZE / 2} r={R + 5} fill="none" stroke="var(--color-accent-strong)" strokeWidth="3" />}
           <path d={path({ type: 'Sphere' }) ?? ''} fill="var(--color-brand-sea)" />
           <path d={path(GRATICULE) ?? ''} fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="0.6" />
           <path d={path(LAND) ?? ''} fill="var(--color-brand-land)" />
-          <path d={path(night) ?? ''} fill="#020617" fillOpacity="0.5" />
+          <path d={path(night) ?? ''} fill="#020617" fillOpacity="0.4" />
           <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="url(#globe-shade)" pointerEvents="none" />
           {dots.map(({ e, xy }) => {
             const r = quakeRadius(e.ext.magnitude);
