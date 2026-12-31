@@ -152,7 +152,7 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Solar system and beyond', to: '/retrograde', label: "Retrograde dates", hint: "When planets seem to reverse" },
   { group: 'Solar system and beyond', to: '/sunrise-on-other-planets', label: "Sunrise on other planets", hint: "The Sun from Mars to Neptune" },
   { group: 'Solar system and beyond', to: '/asteroid-impact-calculator', label: "Asteroid impact calculator", hint: "Energy and crater size" },
-  { group: 'Solar system and beyond', to: '/nearest-stars', label: "Nearest stars", hint: "Our 20 closest neighbours" },
+  { group: 'Solar system and beyond', to: '/nearest-stars', label: "Nearest stars", hint: "All within 13 light years" },
   { group: 'Solar system and beyond', to: '/webb-images', label: "Webb telescope images", hint: "Newest pictures from Webb" },
   { group: 'Solar system and beyond', to: '/fireballs', label: "Fireballs", hint: "Big meteors caught by sensors" },
   { group: 'Solar system and beyond', to: '/exoplanets', label: "Exoplanets", hint: "Planets around other stars" },

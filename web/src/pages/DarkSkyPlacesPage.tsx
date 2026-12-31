@@ -19,6 +19,9 @@ const TYPES: { id: DarkSkyType; label: string; what: string; color: string }[] =
   { id: 'Urban Night Sky Place', label: 'Urban night sky places', what: 'Parks in or near cities where the sky is not truly dark but planning keeps light low.', color: '#8a8f9c' },
 ];
 const colorOf = (t: DarkSkyType) => TYPES.find((x) => x.id === t)!.color;
+/** The stargazing forecast (cloud, Moon and darkness, night by night) for a dark sky place. */
+const forecastAt = (p: { lat: number; lon: number; name: string }) =>
+  `/stargazing-forecast?lat=${p.lat.toFixed(3)}&lon=${p.lon.toFixed(3)}&name=${encodeURIComponent(p.name)}`;
 
 function dot(lat: number, lon: number): [number, number][] {
   const r = 0.12;
@@ -65,7 +68,8 @@ export default function DarkSkyPlacesPage() {
           </h2>
           <p className="mt-2">
             {darkest.type === 'Sanctuary' ? 'A dark sky sanctuary, among the darkest and most remote places on Earth.' : darkest.type === 'Reserve' ? 'A dark sky reserve, with a protected dark core.' : 'A dark sky park, open to visitors after dark.'}{' '}
-            Check the night’s cloud and Moon on the <Link to="/stargazing-forecast">stargazing forecast</Link> before you go.
+            Before you go, check <Link to={forecastAt(darkest)}>the stargazing forecast for {darkest.name}</Link>: cloud, Moon and the hours of full darkness
+            for the next nights there.
           </p>
         </section>
       )}
@@ -80,7 +84,8 @@ export default function DarkSkyPlacesPage() {
               <p className="text-sm">
                 {p.distanceMi! < 1.5
                   ? 'Right here.'
-                  : `About ${Math.round(p.distanceMi!).toLocaleString('en-US')} miles ${compass8(bearing(place.lat, place.lon, p.lat, p.lon))}${p.approximate ? ', measured to the middle of the area' : ''}.`}
+                  : `About ${Math.round(p.distanceMi!).toLocaleString('en-US')} miles ${compass8(bearing(place.lat, place.lon, p.lat, p.lon))}${p.approximate ? ', measured to the middle of the area' : ''}.`}{' '}
+                <Link to={forecastAt(p)} aria-label={`Stargazing forecast for ${p.name}`}>Stargazing forecast</Link>
               </p>
             </li>
           ))}

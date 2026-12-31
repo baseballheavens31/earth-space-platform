@@ -926,25 +926,25 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/brightest-stars',
     title: 'The brightest stars in the night sky, ranked',
     description:
-      'The 25 brightest stars you can see, ranked: how bright, what colour, how far away, and which constellation to find each in.',
+      'The 25 brightest stars you can see, ranked: how bright, what colour, how far away, how to find each one and whether it is up tonight from your place.',
   },
   {
     path: '/nearest-stars',
     title: 'The nearest stars to the Sun: map and list',
     description:
-      'The 20 closest star systems, all within 12 light years: a map of where they sit around us, how far they are and which you can see.',
+      'All 27 star systems within 13 light years: a map and a table of how far, how bright and in which constellation each is, and which you can see from your place.',
   },
   {
     path: '/night-sky-on-my-birthday',
     title: 'The night sky on your birthday: planets, Moon and stars',
     description:
-      'What was in the sky on any night from 1800 to 2100 where you choose: the Moon, the planets up and the constellations overhead, with a full star chart.',
+      'The sky on any night from 1800 to 2100 where you choose: the Moon, the planets up, the constellation behind the Sun and the stars overhead, with a star chart.',
   },
   {
     path: '/past-eclipses',
     title: 'Past eclipses seen from my city since 1950',
     description:
-      'Every solar eclipse that reached your location and every lunar eclipse visible from it since 1950, with how much of the Sun was covered.',
+      'Every solar eclipse that reached your location and every lunar eclipse seen from it since 1950, with local times and how much of the Sun was covered.',
   },
   {
     path: '/moon-landing-sites',

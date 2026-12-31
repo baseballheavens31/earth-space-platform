@@ -210,7 +210,7 @@ export const SKY: Record<string, Faq[]> = {
   '/past-eclipses': [
     {
       q: 'When was the last solar eclipse in my city?',
-      a: 'Choose your city above to list every solar eclipse seen from there since 1950, with how much of the Sun was covered.',
+      a: 'Choose your city above to list every solar eclipse seen from there since 1950, with the local time it peaked, how much of the Sun was covered and how high the Sun stood.',
     },
     {
       q: 'How often does a total eclipse happen in the same place?',
@@ -296,6 +296,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'What does magnitude mean for stars?',
       a: 'A brightness scale where lower numbers are brighter. Each step is about 2.5 times brighter, so a magnitude 1 star is 100 times brighter than a magnitude 6 star, roughly the faintest you can see from a dark site.',
     },
+    {
+      q: 'Can you see Canopus and Alpha Centauri from the United States?',
+      a: 'Canopus only from south of about 37° north, so low in the south from places such as Los Angeles, Texas and Florida. Alpha Centauri needs you south of about 29° north: the far south of Texas and Florida, and Hawaii, see it just above the horizon. Choose your place above to see which of the 25 rise where you are.',
+    },
   ],
   '/nearest-stars': [
     {
@@ -305,6 +309,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'How long would it take to reach the nearest star?',
       a: 'Voyager 1, travelling about 17 km a second, would take about 75,000 years to cover the distance to Proxima Centauri.',
+    },
+    {
+      q: 'How many stars are within 13 light years?',
+      a: '27 star systems, counting each double or triple star and each brown dwarf pair once. Only seven are bright enough to see without a telescope: Alpha Centauri, Sirius, Epsilon Eridani, 61 Cygni, Procyon, Epsilon Indi and Tau Ceti. The rest are mostly faint red dwarfs.',
     },
   ],
   '/deep-sky-tonight': [
@@ -363,6 +371,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'Where are the darkest skies in the US?',
       a: 'The deserts and mountains of the West have the darkest: parts of Nevada, Utah, Arizona, New Mexico, Idaho, Montana and Texas (Big Bend). Cherry Springs in Pennsylvania is one of the darkest in the East.',
+    },
+    {
+      q: 'Will the sky be dark at a dark sky park tonight?',
+      a: 'Cloud and a bright Moon matter as much as the place. Each place in the list links to its stargazing forecast, with cloud cover, the Moon and the hours of full darkness night by night.',
     },
   ],
   '/planets': [
@@ -441,6 +453,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'What did the sky look like when I was born?',
       a: 'Enter your birth date, time and place above to see the planets, the Moon and the stars as they were overhead at that moment.',
+    },
+    {
+      q: 'What constellation was the Sun in on my birthday?',
+      a: 'Enter your birth date above to see the constellation the Sun stood in front of, by the official boundaries. Because Earth’s axis slowly swings round, it is usually the constellation one sign before your astrology sign, and from about 30 November to 17 December it is Ophiuchus, which astrology leaves out.',
     },
   ],
   '/sun-path': [

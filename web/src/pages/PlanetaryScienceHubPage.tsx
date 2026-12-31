@@ -78,7 +78,7 @@ const GROUPS: { title: string; links: { to: string; text: string; why: string }[
         why: 'The newest discoveries and the closest planetary systems.',
       },
       { to: '/planetary-nebula', text: 'Planetary nebulae', why: 'What a dying Sun-like star leaves behind, and which to see.' },
-      { to: '/nearest-stars', text: 'The nearest stars', why: 'Our 20 closest neighbours.' },
+      { to: '/nearest-stars', text: 'The nearest stars', why: 'Every star system within 13 light years.' },
       { to: '/webb-images', text: 'Webb telescope images', why: 'The newest pictures from the James Webb Space Telescope.' },
     ],
   },

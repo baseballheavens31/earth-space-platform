@@ -1,58 +1,59 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { bestMonth, constellations, LATIN } from '../lib/constellations';
+import { constellationOf, EYE_LIMIT, seenByEye, SYSTEMS, trillionMiles, type StarSystem } from '../lib/nearestStars';
+import { skyReach } from '../lib/starsFromHere';
 
-// The nearest star systems, from the RECONS and Gaia catalogues (distances in light years, rounded; RA in hours, Dec in degrees).
-const SYSTEMS = [
-  { name: 'Alpha Centauri (incl. Proxima)', ly: 4.25, ra: 14.5, dec: -60.8, kind: 'Three stars: two Sun-like plus the red dwarf Proxima, which has at least one planet', eye: true },
-  { name: 'Barnard’s Star', ly: 5.96, ra: 17.96, dec: 4.7, kind: 'Red dwarf; moves across the sky faster than any other star', eye: false },
-  { name: 'Luhman 16', ly: 6.5, ra: 10.82, dec: -53.3, kind: 'A pair of brown dwarfs, found in 2013', eye: false },
-  { name: 'WISE 0855−0714', ly: 7.4, ra: 8.92, dec: -7.2, kind: 'The coldest brown dwarf known, about as cold as the North Pole', eye: false },
-  { name: 'Wolf 359', ly: 7.9, ra: 10.94, dec: 7.0, kind: 'Red dwarf', eye: false },
-  { name: 'Lalande 21185', ly: 8.3, ra: 11.06, dec: 35.97, kind: 'Red dwarf with at least one planet', eye: false },
-  { name: 'Sirius', ly: 8.6, ra: 6.75, dec: -16.7, kind: 'The brightest star in the night sky, with a white dwarf companion', eye: true },
-  { name: 'Luyten 726-8', ly: 8.7, ra: 1.65, dec: -17.95, kind: 'A pair of flaring red dwarfs (UV Ceti and BL Ceti)', eye: false },
-  { name: 'Ross 154', ly: 9.7, ra: 18.83, dec: -23.8, kind: 'Red dwarf', eye: false },
-  { name: 'Ross 248', ly: 10.3, ra: 23.7, dec: 44.2, kind: 'Red dwarf; in about 36,000 years it will be the nearest star', eye: false },
-  { name: 'Epsilon Eridani', ly: 10.5, ra: 3.55, dec: -9.46, kind: 'Young orange star with a dusty disc and probably a planet', eye: true },
-  { name: 'Lacaille 9352', ly: 10.7, ra: 23.1, dec: -35.85, kind: 'Red dwarf', eye: false },
-  { name: 'Ross 128', ly: 11.0, ra: 11.79, dec: 0.8, kind: 'Quiet red dwarf with an Earth-sized planet', eye: false },
-  { name: 'EZ Aquarii', ly: 11.1, ra: 22.64, dec: -15.3, kind: 'Three red dwarfs', eye: false },
-  { name: 'Procyon', ly: 11.5, ra: 7.66, dec: 5.2, kind: 'Bright white star with a white dwarf companion', eye: true },
-  { name: '61 Cygni', ly: 11.4, ra: 21.1, dec: 38.7, kind: 'Two orange stars; the first star whose distance was measured, in 1838', eye: true },
-  { name: 'Struve 2398', ly: 11.5, ra: 18.71, dec: 59.6, kind: 'Two red dwarfs', eye: false },
-  { name: 'Groombridge 34', ly: 11.6, ra: 0.31, dec: 44.0, kind: 'Two red dwarfs', eye: false },
-  { name: 'Epsilon Indi', ly: 11.9, ra: 22.06, dec: -56.8, kind: 'Orange star with two brown dwarf companions and a giant planet', eye: true },
-  { name: 'Tau Ceti', ly: 11.9, ra: 1.73, dec: -15.9, kind: 'Sun-like star with several possible planets', eye: true },
-];
+const MAX = 13.5;
 
 export default function NearestStarsPage() {
   usePageTitle('The nearest stars to the Sun: map and list');
   const [sel, setSel] = useState(0);
+  const { place, setPlace } = usePlace();
+  const nowMs = useNow(24 * 3_600_000);
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const cons = useMemo(() => constellations(), []);
   const R = 150;
   const s = SYSTEMS[sel]!;
+  const conLink = (x: StarSystem) => {
+    const abbr = constellationOf(x);
+    const c = cons.find((k) => k.abbr === abbr);
+    return c ? <Link to={`/constellations/${c.slug}`}>{c.latin}</Link> : <>{LATIN[abbr] ?? abbr}</>;
+  };
+  const fromHere = (x: StarSystem) => {
+    const r = skyReach(x.dec, place.lat);
+    if (r.reach === 'never') return 'never rises here';
+    if (!seenByEye(x)) return r.reach === 'always' ? 'always up, but needs a telescope' : 'rises, but needs a telescope';
+    return r.reach === 'always' ? 'yes, never sets' : `yes, best on ${bestMonth(x.ra * 15)} evenings${r.maxAlt < 15 ? `, low (${Math.round(r.maxAlt)}° up at best)` : ''}`;
+  };
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const eyeHere = SYSTEMS.filter((x) => seenByEye(x) && skyReach(x.dec, place.lat).reach !== 'never');
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Constellations', to: '/constellations' }, { label: 'Nearest stars' }]}
         title="The nearest stars"
-        lede="The 20 closest star systems to the Sun, all within 12 light years: where they sit around us, how far away they are, and which you can see without a telescope."
+        lede={`All ${SYSTEMS.length} star systems within 13 light years of the Sun: where they sit around us, how far away they are, which constellation they are in, and which you can see from your place without a telescope.`}
       />
+      <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       <div className="mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,26rem)_1fr]">
         <svg viewBox={`${-R - 20} ${-R - 20} ${2 * R + 40} ${2 * R + 40}`} className="w-full rounded-2xl bg-[#070b16]" role="img" aria-label="Map of the nearest stars around the Sun, by direction in the sky and distance.">
           {[4, 8, 12].map((ly) => (
             <g key={ly}>
-              <circle r={(ly / 12.5) * R} fill="none" stroke="#ffffff" strokeOpacity="0.15" />
-              <text x="4" y={-(ly / 12.5) * R + 12} fill="#8a94ad" fontSize="10">{ly} ly</text>
+              <circle r={(ly / MAX) * R} fill="none" stroke="#ffffff" strokeOpacity="0.15" />
+              <text x="4" y={-(ly / MAX) * R + 12} fill="#8a94ad" fontSize="10">{ly} ly</text>
             </g>
           ))}
           <circle r="5" fill="#ffcf4d" />
           {SYSTEMS.map((x, i) => {
-            const r = (x.ly / 12.5) * R, a = (x.ra / 24) * 2 * Math.PI;
+            const r = (x.ly / MAX) * R, a = (x.ra / 24) * 2 * Math.PI;
             return (
-              <circle key={x.name} cx={r * Math.cos(a)} cy={-r * Math.sin(a)} r={i === sel ? 6 : 4} fill={x.eye ? '#f6f3e8' : '#ff9a5c'} stroke={i === sel ? '#ffffff' : 'none'} strokeWidth="2" />
+              <circle key={x.name} cx={r * Math.cos(a)} cy={-r * Math.sin(a)} r={i === sel ? 6 : 4} fill={seenByEye(x) ? '#f6f3e8' : '#ff9a5c'} stroke={i === sel ? '#ffffff' : 'none'} strokeWidth="2" />
             );
           })}
         </svg>
@@ -65,12 +66,54 @@ export default function NearestStarsPage() {
           </select>
           <section aria-live="polite" className="mt-4 border-l-4 border-trace bg-surface px-5 py-4">
             <h2 className="text-2xl">{s.name}</h2>
-            <p className="mt-1">{s.ly} light years ({Math.round(s.ly * 5.879).toLocaleString('en-US')} trillion miles). {s.kind}.</p>
-            <p className="mt-2 text-sm text-muted">{s.eye ? 'Visible without a telescope.' : 'Too faint to see without a telescope.'} {s.dec > 30 ? 'Northern sky.' : s.dec < -30 ? 'Southern sky.' : 'Near the celestial equator, visible from most of the world.'}</p>
+            <p className="mt-1">{s.ly.toFixed(1)} light years ({trillionMiles(s.ly).toLocaleString('en-US')} trillion miles), in {conLink(s)}. {s.kind}.</p>
+            <p className="mt-2 text-sm text-muted">{seenByEye(s) ? 'Visible without a telescope.' : s.mag === null ? 'A brown dwarf that glows mainly in infrared: it needs a large telescope.' : 'Too faint to see without a telescope.'} From {place.name}: {fromHere(s)}.</p>
           </section>
         </div>
       </div>
       <p className="mt-3 text-sm text-muted">Map: angle shows the direction in the sky (right ascension, like longitude on the sky), distance from the Sun to scale; up-and-down position (declination) is flattened. White: visible to the eye; orange: needs a telescope.</p>
+
+      <section aria-labelledby="list-heading" className="mt-10">
+        <h2 id="list-heading" className="text-2xl">All {SYSTEMS.length}, nearest first</h2>
+        <p className="mt-2 max-w-prose" aria-live="polite">
+          From {place.name} you can see {eyeHere.length} of them without a telescope: {eyeHere.map((x) => x.name.replace(' (incl. Proxima)', '')).join(', ')}.
+          The other {SYSTEMS.length - eyeHere.length} are too faint for the eye{eyeHere.length < SYSTEMS.filter(seenByEye).length ? ' or never rise this far ' + (place.lat >= 0 ? 'north' : 'south') : ''}; most are red dwarfs.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">Star systems within 13 light years: distance, constellation, brightness and whether you can see them from {place.name}</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-3">#</th>
+                <th scope="col" className="py-2 pr-3">Star system</th>
+                <th scope="col" className="py-2 pr-3">Light years</th>
+                <th scope="col" className="py-2 pr-3">Constellation</th>
+                <th scope="col" className="py-2 pr-3">Magnitude</th>
+                <th scope="col" className="py-2">See it from {place.name}?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SYSTEMS.map((x, i) => (
+                <tr key={x.name} className="border-t border-border align-top">
+                  <td className="py-2 pr-3 tabular-nums text-muted">{i + 1}</td>
+                  <th scope="row" className="py-2 pr-3 font-medium">
+                    {x.name}
+                    <span className="block font-normal text-muted">{x.kind}</span>
+                  </th>
+                  <td className="py-2 pr-3 tabular-nums">{x.ly.toFixed(2)}</td>
+                  <td className="py-2 pr-3">{conLink(x)}</td>
+                  <td className="py-2 pr-3 tabular-nums">{x.mag === null ? 'infrared only' : x.mag.toFixed(2)}</td>
+                  <td className="py-2">{cap(fromHere(x))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-sm text-muted">
+          Magnitude is for the brightest star in each system; lower is brighter, and about {EYE_LIMIT} is the faintest the eye can see from a dark site. “Best on
+          … evenings” is the month it is highest at about 9 pm.
+        </p>
+      </section>
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Our neighbourhood</h2>
@@ -82,7 +125,7 @@ export default function NearestStarsPage() {
         <p className="mt-3">
           See how bright and far the brightest stars are on <Link to="/brightest-stars">the brightest stars</Link>, and how long their light takes on <Link to="/light-travel-time">light travel time</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Systems and distances rounded from the RECONS list of nearby stars and Gaia; WISE and Luhman objects from NASA’s WISE mission.</p>
+        <p className="mt-3 text-sm text-muted">Systems, distances and magnitudes from the RECONS list of nearby stars and Gaia, as summarised in Wikipedia’s list of nearest stars (checked 31 December 2026); Sirius from Hipparcos; WISE and Luhman objects from NASA’s WISE mission. Constellations and visibility from your place are computed in your browser with astronomy-engine.</p>
       </section>
     </div>
   );
