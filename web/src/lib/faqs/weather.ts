@@ -332,5 +332,9 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What is significant wave height?',
       a: 'The average height of the highest third of waves, close to what an observer would estimate. Individual waves can be up to about twice as high.',
     },
+    {
+      q: 'What wetsuit do I need for this water temperature?',
+      a: 'As a rule of thumb: none from 24°C (75°F), a shorty or 2 mm suit from 19 to 22°C (66 to 72°F), a 3/2 mm full suit from 16 to 19°C (61 to 66°F), a 4/3 mm suit from 13 to 16°C (55 to 61°F), and 5/4 mm or thicker with boots below that. The page matches the water temperature at the buoy nearest you to this guide.',
+    },
   ],
 };

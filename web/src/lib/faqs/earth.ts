@@ -320,7 +320,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/floods': [
     {
       q: 'Is my river flooding?',
-      a: 'The map shows river gauges across the US coloured by the National Weather Service flood stage: action, minor, moderate and major flooding. Open a gauge to see its level and forecast. For flood warnings and evacuations, follow local officials.',
+      a: 'Pick your place and the page lists every gauge within about 155 miles that is flooding or near flood stage, worst first. The map shows the whole US coloured by the National Weather Service flood categories. Open a gauge to see its level and forecast. For flood warnings and evacuations, follow local officials.',
     },
     {
       q: 'What is flood stage?',
@@ -512,7 +512,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/sea-level': [
     {
       q: 'How fast is sea level rising?',
-      a: 'Worldwide, about 3 to 4 mm a year now, faster than in the 20th century. Locally the trend differs a lot, because land can sink or rise. The chart shows the long-term trend from the nearest NOAA tide gauge.',
+      a: 'Worldwide, about 3 to 4 mm a year now, faster than in the 20th century. Locally the trend differs a lot, because land can sink or rise. The page shows the long-term trend at the NOAA tide gauge nearest you and how it compares with the other US gauges.',
     },
     {
       q: 'Why does sea level rise differ by place?',
@@ -530,7 +530,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'How much will sea level rise by 2100?',
-      a: 'US government projections range from about 0.3 to 2 metres (1 to 6.6 feet) by 2100 depending on emissions and how fast ice sheets melt, with about 0.6 to 1.2 m for the middle scenarios.',
+      a: 'NOAA\'s 2022 scenarios put the worldwide rise at about 0.3 to 2 metres (1 to 6.6 feet) above the 2000 level by 2100, depending on emissions and how fast ice sheets melt. Along the contiguous US coast the range is higher, about 0.6 to 2.2 metres (2 to 7 feet), because much of the land there is sinking.',
     },
   ],
   '/great-lakes-water-levels': [

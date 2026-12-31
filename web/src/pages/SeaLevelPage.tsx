@@ -10,6 +10,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { distanceKm } from '../lib/geo';
+import { GLOBAL_2006_2015_IN_PER_DECADE, GLOBAL_20TH_C_IN_PER_DECADE, shareSlower } from '../lib/seaLevelScenarios';
 
 const StormMap = lazy(() => import('../components/StormMap'));
 const COLORS = { fast: '#b91c1c', rising: '#f28c28', slow: '#e9c46a', falling: '#2a9d8f' };
@@ -72,6 +73,15 @@ export default function SeaLevelPage() {
                   {top.error != null && ` (The trend itself is known to within about ±${top.error.toFixed(2)} inches per decade.)`}
                 </p>
               )}
+              <p className="mt-2 max-w-prose">
+                {(() => {
+                  const pct = Math.round(shareSlower(top.inchesPerDecade, gauges.map((g) => g.inchesPerDecade)) * 100);
+                  const vs20 = top.inchesPerDecade / GLOBAL_20TH_C_IN_PER_DECADE;
+                  return `Faster than ${pct}% of the other ${gauges.length - 1} US gauges. The worldwide average was about ${GLOBAL_20TH_C_IN_PER_DECADE} inches per decade over most of the 20th century and ${GLOBAL_2006_2015_IN_PER_DECADE} from 2006 to 2015, so this gauge's long-term pace is ${
+                    top.inchesPerDecade <= 0 ? 'below both, most likely because the land here is rising' : vs20 >= 1.15 ? `about ${vs20.toFixed(1)} times the 20th-century global pace` : vs20 >= 0.85 ? 'close to the 20th-century global pace' : 'slower than the 20th-century global pace'
+                  }.`;
+                })()}
+              </p>
               <p className="mt-2 max-w-prose text-sm text-muted">
                 A straight line from the past. Sea level rise is speeding up, so NOAA’s own projections for most of the US coast are higher than this.
               </p>

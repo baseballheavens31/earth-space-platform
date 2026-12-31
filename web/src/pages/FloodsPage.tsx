@@ -4,11 +4,13 @@ import { ExternalLink } from 'lucide-react';
 import { aboveFloodStage, countFloods, parseFloodGauges, STATE_NAMES, type FloodGauge, type FloodStatus } from '@esi/core';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { floodsNear } from '../lib/floodsNear';
 import { formatRelative } from '../lib/format';
 
 const StormMap = lazy(() => import('../components/StormMap'));
@@ -23,10 +25,19 @@ const LABEL: Record<FloodStatus, string> = {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const ft = (v: number, units: string) => `${Number(v.toFixed(2))} ${units}`;
 
-function GaugeItem({ g, nowMs }: { g: FloodGauge; nowMs: number }) {
+const NEAR_KM = 250;
+const mi = (km: number) => Math.round(km * 0.621371);
+
+function GaugeItem({ g, nowMs, km, showStatus }: { g: FloodGauge; nowMs: number; km?: number; showStatus?: boolean }) {
   const above = aboveFloodStage(g);
   return (
     <li className="border-t border-border pt-3">
+      {showStatus && (
+        <p className="text-sm font-medium">
+          <span className="mr-2 inline-block h-3 w-3 rounded-full border border-border align-middle" style={{ background: COLORS[g.status] }} aria-hidden="true" />
+          {LABEL[g.status]}
+        </p>
+      )}
       <p className="font-medium">
         <a href={g.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
           {g.name}
@@ -35,6 +46,7 @@ function GaugeItem({ g, nowMs }: { g: FloodGauge; nowMs: number }) {
         </a>
       </p>
       <p className="text-sm">
+        {km !== undefined && <span className="text-muted">{mi(km)} mi away. </span>}
         {g.observed !== null && <>Level {ft(g.observed, g.units)}</>}
         {above !== null &&
           (above >= 0
@@ -52,6 +64,8 @@ function GaugeItem({ g, nowMs }: { g: FloodGauge; nowMs: number }) {
 export default function FloodsPage() {
   usePageTitle('Rivers in flood across the US now');
   const nowMs = useNow(60_000);
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const { place, setPlace } = usePlace();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const q = usePolled(
@@ -67,6 +81,9 @@ export default function FloodsPage() {
   const counts = countFloods(gauges);
   const states = useMemo(() => [...new Set((q.data?.gauges ?? []).map((g) => g.state).filter((s): s is string => !!s))].sort(), [q.data]);
   const flooding = counts.major + counts.moderate + counts.minor;
+  const nearAll = useMemo(() => floodsNear(q.data?.gauges ?? [], place.lat, place.lon, NEAR_KM, Infinity), [q.data, place.lat, place.lon]);
+  const near = nearAll.slice(0, 12);
+  const nearFlooding = nearAll.filter((g) => g.status !== 'action').length;
   const where = state ? ` in ${STATE_NAMES[state] ?? state}` : ' across the US';
 
   return (
@@ -80,6 +97,7 @@ export default function FloodsPage() {
         Turn around, don't drown: just 6 inches of moving water can knock you down, and 12 inches can carry away a car. Follow flood
         warnings from your local National Weather Service office and officials.
       </p>
+      <PlacePicker place={place} setPlace={setPlace} now={now} />
       {q.loading && <LoadingBlock className="mt-8" label="Loading river gauges…" />}
       {!q.data && q.error && !q.loading && (
         <div className="mt-8">
@@ -97,6 +115,29 @@ export default function FloodsPage() {
               onRefresh={q.refresh}
             />
           </div>
+          <section aria-labelledby="near-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
+            <h2 id="near-heading" className="text-2xl">
+              Near {place.name}
+            </h2>
+            <p className="mt-2" aria-live="polite">
+              {nearAll.length === 0
+                ? `No river, lake or coastal gauge within ${mi(NEAR_KM)} miles of ${place.name} is flooding or near flood stage right now.`
+                : nearFlooding === 0
+                  ? `No gauge within ${mi(NEAR_KM)} miles is in flood, but ${plural(nearAll.length, 'is', 'are')} near flood stage. The closest is ${mi(near[0]!.km)} miles away.`
+                  : `${plural(nearFlooding, 'gauge is', 'gauges are')} in flood within ${mi(NEAR_KM)} miles of ${place.name}${nearAll.length > nearFlooding ? `, and ${nearAll.length - nearFlooding} more near flood stage` : ''}.`}
+              {nearAll.length > near.length && ` The ${near.length} worst are listed here.`}
+            </p>
+            {near.length > 0 && (
+              <ul className="mt-3 list-none space-y-3 p-0">
+                {near.map((g) => (
+                  <GaugeItem key={g.id} g={g} nowMs={nowMs} km={g.km} showStatus />
+                ))}
+              </ul>
+            )}
+            <p className="mt-3 text-sm text-muted">
+              Only gauges NOAA tracks for flooding are counted. Flash floods on small streams and streets can happen with no gauge nearby; heed flood warnings for your area.
+            </p>
+          </section>
           <label className="mt-6 block max-w-xs text-sm">
             <span className="text-muted">State</span>
             <select

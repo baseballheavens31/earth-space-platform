@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { buoysNear, cToF, parseBuoys, SST_LEGEND, SST_MAX_ZOOM, sstTileTemplate } from '@esi/core';
+import { buoysNear, cToF, mToFt, parseBuoys, seaState, SST_LEGEND, SST_MAX_ZOOM, sstTileTemplate } from '@esi/core';
 import { BuoyList } from '../components/BuoyList';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
@@ -11,6 +11,12 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { GIBS_BASE } from '../lib/config';
+import { SEA_TEMP_MESSAGES } from '../i18n/messages/seaTemp';
+import { swimFeel, wetsuitFor } from '../lib/seaTemp';
+import { bandRange, wetsuitBands } from '../lib/waterTemp';
+
+const SEA = SEA_TEMP_MESSAGES.en;
+const BANDS = wetsuitBands();
 
 const ImageryMap = lazy(() => import('../components/ImageryMap'));
 const StormMap = lazy(() => import('../components/StormMap'));
@@ -52,6 +58,11 @@ export default function OceansPage() {
         : [],
     [q.data],
   );
+  const nearestWave = near.find((b) => b.waveM !== null);
+  const nearestWater = near.find((b) => b.waterC !== null);
+  const suit = nearestWater ? wetsuitFor(nearestWater.waterC!) : null;
+  const lower = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
+  const mi = (km: number) => Math.round(km * 0.621371);
   const sstDay = new Date(nowMs - 2 * 86_400_000).toISOString().slice(0, 10);
   const withWaves = q.data?.buoys.filter((b) => b.waveM !== null).length ?? 0;
 
@@ -81,6 +92,22 @@ export default function OceansPage() {
               onRefresh={q.refresh}
             />
           </div>
+          {near.length > 0 && (
+            <section aria-labelledby="now-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
+              <h2 id="now-heading" className="text-2xl">
+                Off {place.name} right now
+              </h2>
+              <p className="mt-2" aria-live="polite">
+                {nearestWave
+                  ? `Waves ${mToFt(nearestWave.waveM!).toFixed(1)} ft (${nearestWave.waveM!.toFixed(1)} m), ${seaState(nearestWave.waveM!)}${nearestWave.wavePeriodS !== null ? `, every ${Math.round(nearestWave.wavePeriodS)} seconds` : ''}, at station ${nearestWave.id.toUpperCase()}, ${mi(nearestWave.distanceKm)} miles away. `
+                  : 'The stations nearby are not reporting waves. '}
+                {nearestWater
+                  ? `Water ${Math.round(cToF(nearestWater.waterC!))}°F (${nearestWater.waterC!.toFixed(1)}°C) at ${nearestWater.id.toUpperCase()}. ${SEA.feel[swimFeel(nearestWater.waterC!)]} Wetsuit: ${lower(SEA.wetsuit[suit!])}.`
+                  : 'No station nearby is reporting water temperature.'}
+              </p>
+            </section>
+          )}
+
           <section aria-labelledby="near-heading" className="mt-10">
             <h2 id="near-heading" className="text-3xl">
               Nearest to {place.name}
@@ -93,6 +120,45 @@ export default function OceansPage() {
             ) : (
               <BuoyList buoys={near} nowMs={nowMs} />
             )}
+          </section>
+
+          <section aria-labelledby="wear-heading" className="mt-14">
+            <h2 id="wear-heading" className="text-3xl">
+              What to wear in the water
+            </h2>
+            <p className="mt-2 max-w-3xl text-muted">
+              The usual surf and swim rule of thumb for each water temperature. If you feel the cold or stay in for long, go one step thicker; wind on wet skin makes it feel
+              colder still.
+            </p>
+            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Wetsuit guide by water temperature, scrolls sideways">
+              <table className="w-full min-w-[24rem] text-left text-sm">
+                <thead className="text-muted">
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-2 pr-3 font-normal">Water temperature</th>
+                    <th scope="col" className="py-2 pr-3 font-normal">What to wear</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {BANDS.map((b) => {
+                    const here = suit === b.suit;
+                    return (
+                      <tr key={b.suit} className={`border-b border-border/60 ${here ? 'bg-surface font-medium' : ''}`}>
+                        <th scope="row" className="py-2 pr-3 text-left font-normal tabular-nums">
+                          {bandRange(b)}
+                          {here && nearestWater && <span className="ml-2 text-xs text-muted">(now at {nearestWater.id.toUpperCase()})</span>}
+                        </th>
+                        <td className="py-2 pr-3">{SEA.wetsuit[b.suit]}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 max-w-3xl text-sm text-muted">
+              Below 16°C (61°F) cold-water shock is likely: a gasp and fast breathing in the first minute. Get in slowly, and if you fall in, float on your back until
+              your breathing settles. For the usual water temperature in every month and the week’s waves at any coast, see{' '}
+              <Link to={`/sea-temperature?${place.id !== 'custom' ? `place=${place.id}` : `lat=${place.lat}&lon=${place.lon}`}`}>sea temperature</Link>.
+            </p>
           </section>
 
           <section aria-labelledby="waves-heading" className="mt-14">
