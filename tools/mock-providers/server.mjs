@@ -1022,6 +1022,20 @@ const server = http.createServer((req, res) => {
       const time = Array.from({ length: 192 }, (_, i) => new Date(d0.getTime() + i * 3600000).toISOString().slice(0, 16));
       return send(res, 200, JSON.stringify({ hourly: { time, cloud_cover: time.map((t) => (t.endsWith('T02:00') ? 10 : 40)) } }));
     }
+    if (url.searchParams.get('daily') === 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' && !url.searchParams.has('hourly')) {
+      // Fishing times: eight days from today, in °F and mph; day 1 windy and wet.
+      const days = Array.from({ length: 8 }, (_, d) => new Date(Date.now() - 86400000 + d * 86400000).toISOString().slice(0, 10));
+      return send(res, 200, JSON.stringify({
+        daily: {
+          time: days,
+          weather_code: [1, 2, 63, 3, 0, 1, 2, 0],
+          temperature_2m_max: [44, 46, 41, 38, 40, 43, 45, 47],
+          temperature_2m_min: [30, 33, 34, 27, 26, 29, 31, 33],
+          precipitation_probability_max: [5, 10, 85, 20, 0, 5, 10, 0],
+          wind_speed_10m_max: [8, 9, 24, 14, 6, 7, 9, 5],
+        },
+      }));
+    }
     if (url.searchParams.has('current')) {
       // World weather: 13:15 now, light rain easing off at 14:00, then clearing; 14 days, the last one snowy.
       const hours = Array.from({ length: 14 * 24 }, (_, i) => {

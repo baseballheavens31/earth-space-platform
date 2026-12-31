@@ -1191,3 +1191,5 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Round 162: night sky this month and /month pages show each full Moon's distance, mark the year's closest full Moon as the supermoon, and list Earth's perihelion and aphelion (all five languages). SERP notes for night sky, El Niño, comets and drought.
 
 - Round 163: /constellations opens with "Up tonight from <place>": constellations 20° or more up now or 90 minutes after sunset, with height, direction and setting time (five languages, e2e step). SERP notes for constellations, Starlink, Yellowstone and sun path.
+
+- Round 164: /fishing-times marks periods at sunrise or sunset, rates days Best/Good/Average/Poor (rule explained) and shows each day's sunrise, sunset and weather (Open-Meteo); /dew-point gains a dew point calculator (°F/°C) and a comfort chart table. SERP notes for fishing times, dew point, tectonic plates and cloud types. E2E 214 steps.

@@ -293,6 +293,18 @@ Queries: "yellowstone volcano status", "yellowstone earthquakes". Leaders: USGS 
 ## Sun path (/sun-path) — level
 Queries: "sun path calculator", "sun path chart". Leaders: SunCalc, University of Oregon SRML, Omni. Ours draws the year's paths for your place with solar panel tilt, and links the shadow length calculator. No change.
 
+## Fishing times (/fishing-times) — improved (round 164)
+Queries: "best fishing times today", "solunar table". Leaders: FishingReminder, Almanac, BassResource, solunar apps. They rate each day, flag bite times within 30 minutes of sunrise or sunset as the best, and put the weather beside the times. Ours had moon-only ratings and no weather. Added: sunrise and sunset for each day, periods at sunrise or sunset marked (and lifting the day's rating one step, with the rule explained), a Poor rating around the quarter Moons, and each day's weather (sky, high/low, wind, chance of rain) from Open-Meteo.
+
+## Dew point (/dew-point) — improved (round 164)
+Queries: "dew point comfort chart", "dew point calculator". Leaders: NWS La Crosse, Penn State, Omni, GreenCalculus. They have a comfort chart and a calculator; we had live readings and a forecast. Added: a dew point calculator (°F or °C, from temperature and humidity) and a comfort chart table in °F and °C, kept in step with the live comfort labels by a test.
+
+## Tectonic plates (/tectonic-plates) — ahead
+Queries: "tectonic plates map". Leaders: Geology.com, Wikipedia, NPS, IRIS. They show 15 major plates on a static map; ours maps all 52 PB2002 plates with boundary types and rates, and finds the plate under you. No change.
+
+## Cloud types (/cloud-types) — level
+Queries: "types of clouds chart". Leaders: NOAA JetStream cloud chart, UCAR, Cloud Appreciation Society. Ours covers the ten WMO types with height, look and weather, plus a quiz. Leaders have photographs; we would need licensed photos. No change.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

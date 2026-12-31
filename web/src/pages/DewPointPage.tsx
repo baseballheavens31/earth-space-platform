@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -7,6 +7,93 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { cToF, dewComfort, hourly, loadNwsLocal } from '../lib/batch7';
+import { COMFORT_BANDS, dewPointC } from '../lib/dewCalc';
+
+function DewCalculator() {
+  const id = useId();
+  const [unit, setUnit] = useState<'F' | 'C'>('F');
+  const [temp, setTemp] = useState('72');
+  const [rh, setRh] = useState('50');
+  const t = Number(temp), h = Number(rh);
+  const ok = temp.trim() !== '' && rh.trim() !== '' && Number.isFinite(t) && Number.isFinite(h) && h > 0 && h <= 100 && (unit === 'F' ? t > -60 && t < 140 : t > -50 && t < 60);
+  const tc = unit === 'F' ? ((t - 32) * 5) / 9 : t;
+  const dc = ok ? dewPointC(tc, h) : null;
+  const switchUnit = (u: 'F' | 'C') => {
+    if (u === unit) return;
+    if (Number.isFinite(t) && temp.trim() !== '') setTemp(String(Math.round(u === 'C' ? ((t - 32) * 5) / 9 : (t * 9) / 5 + 32)));
+    setUnit(u);
+  };
+  return (
+    <section aria-labelledby={`${id}-h`} className="mt-12 max-w-prose">
+      <h2 id={`${id}-h`} className="text-2xl">Dew point calculator</h2>
+      <p className="mt-2 text-muted">Enter the air temperature and relative humidity, from a thermostat or hygrometer for indoors.</p>
+      <div role="group" aria-label="Temperature unit" className="mt-3 flex gap-2">
+        {(['F', 'C'] as const).map((u) => (
+          <button key={u} type="button" aria-pressed={unit === u} onClick={() => switchUnit(u)} className={`rounded-lg border px-3 py-1.5 ${unit === u ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
+            °{u}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-4">
+        <label className="flex flex-col text-sm">
+          Air temperature (°{unit})
+          <input id="dew-temp" inputMode="decimal" value={temp} onChange={(e) => setTemp(e.target.value)} className="mt-1 w-32 rounded-lg border border-border bg-bg px-3 py-2 text-base" />
+        </label>
+        <label className="flex flex-col text-sm">
+          Relative humidity (%)
+          <input id="dew-rh" inputMode="decimal" value={rh} onChange={(e) => setRh(e.target.value)} className="mt-1 w-32 rounded-lg border border-border bg-bg px-3 py-2 text-base" />
+        </label>
+      </div>
+      <p id="dew-result" className="mt-4 text-lg" aria-live="polite">
+        {dc === null ? (
+          'Enter a temperature and a humidity between 1 and 100%.'
+        ) : (
+          <>
+            Dew point: <strong>{Math.round(unit === 'F' ? cToF(dc) : dc)}°{unit}</strong>
+            {unit === 'F' ? ` (${Math.round(dc)}°C)` : ` (${Math.round(cToF(dc))}°F)`}, {dewComfort(cToF(dc)).label.toLowerCase()}. Surfaces colder than that, such as a window or a cold pipe,
+            get wet.
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
+
+function ComfortChart() {
+  const c = (f: number) => Math.round(((f - 32) * 5) / 9);
+  let lo: number | null = null;
+  return (
+    <section aria-labelledby="comfort-chart-h" className="mt-12 max-w-prose">
+      <h2 id="comfort-chart-h" className="text-2xl">Dew point comfort chart</h2>
+      <table className="mt-3 w-full text-left">
+        <thead>
+          <tr className="text-sm text-muted">
+            <th scope="col" className="py-1 pr-4 font-normal">Dew point</th>
+            <th scope="col" className="py-1 font-normal">How it feels</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COMFORT_BANDS.map((b) => {
+            const from = lo;
+            lo = b.below;
+            const range =
+              from === null ? `Below ${b.below}°F (${c(b.below!)}°C)` : b.below === null ? `${from}°F (${c(from)}°C) and above` : `${from} to ${b.below - 1}°F (${c(from)} to ${c(b.below) - 1}°C)`;
+            return (
+              <tr key={b.label} className="border-t border-border">
+                <td className="py-2 pr-4 tabular-nums">{range}</td>
+                <td className="py-2">
+                  <span aria-hidden="true" className="mr-2 inline-block h-3 w-3 rounded-full" style={{ background: dewComfort(b.below === null ? 80 : b.below - 1).tone }} />
+                  {b.label}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="mt-2 text-sm text-muted">The same dew point feels the same whatever the temperature: 60°F is about 43% humidity on an 85°F afternoon and 71% in a 70°F room, sticky in both.</p>
+    </section>
+  );
+}
 
 export default function DewPointPage() {
   usePageTitle('Humidity and dew point near me: how muggy will it feel?');
@@ -75,6 +162,9 @@ export default function DewPointPage() {
           )}
         </section>
       )}
+
+      <DewCalculator />
+      <ComfortChart />
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Why dew point beats relative humidity</h2>

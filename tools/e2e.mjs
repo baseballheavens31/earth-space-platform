@@ -917,6 +917,25 @@ await step('constellations: up tonight from your place', async () => {
   await waitMain(/Visibles esta noche desde Londres/);
 });
 
+await step('fishing times: peaks at sunrise or sunset, and the weather', async () => {
+  await go('/fishing-times?place=new-york');
+  await waitMain(/Today: (best|good|average|poor) day/);
+  await waitMain(/Weather: .*°F \/ .*°F, wind up to \d+ mph/);
+  expect(/Sunrise \d/.test(await page.$eval('main', (m) => m.innerText)), 'sunrise and sunset shown');
+});
+
+await step('dew point: calculator and comfort chart', async () => {
+  await go('/dew-point?place=new-york');
+  await page.waitForSelector('#dew-result');
+  expect(/Dew point: 52°F/.test(await page.$eval('#dew-result', (e) => e.innerText)), '72°F at 50% gives 52°F');
+  await page.$eval('#dew-rh', (e) => { e.focus(); e.select(); });
+  await page.type('#dew-rh', '90');
+  await page.waitForFunction(() => /Dew point: 69°F/.test(document.querySelector('#dew-result').innerText), { timeout: 5000 });
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="°C"]')).click();
+  await page.waitForFunction(() => /Dew point: 20°C/.test(document.querySelector('#dew-result').innerText), { timeout: 5000 });
+  expect((await page.$$('#comfort-chart-h + table tbody tr')).length === 7, 'seven comfort bands');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
