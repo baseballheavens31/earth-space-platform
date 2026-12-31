@@ -10,6 +10,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { inRings, outerRings } from '../lib/geo';
+import { nearestZones } from '../lib/zoneDistance';
 
 const ShapesMap = lazy(() => import('../components/ShapesMap'));
 
@@ -21,6 +22,13 @@ const MEANING = [
   'Very dangerous avalanche conditions. Travel in avalanche terrain is not recommended.',
   'Avoid all avalanche terrain.',
 ];
+
+/** "about 60 miles": to the nearest 5 miles, or the nearest mile when close. */
+function aboutMiles(km: number): string {
+  const mi = km * 0.621371;
+  const r = mi < 10 ? Math.max(1, Math.round(mi)) : Math.round(mi / 5) * 5;
+  return `about ${r} ${r === 1 ? 'mile' : 'miles'}`;
+}
 
 function Badge({ level }: { level: number }) {
   return (
@@ -51,6 +59,8 @@ export default function AvalanchePage() {
   const zones = q.data?.zones ?? [];
   const here = zones.find((z) => inRings(place.lon, place.lat, outerRings(z.geometry))) ?? null;
   const pickedZone = zones.find((z) => z.id === picked) ?? null;
+  // Outside every zone: the closest ones within about 300 miles, so a trip to the mountains has its forecast.
+  const near = useMemo(() => (here ? [] : nearestZones(zones, place.lat, place.lon, 3).filter((z) => z.km <= 500)), [here, zones, place.lat, place.lon]);
   const areas: ShapeFeature[] = useMemo(
     () => zones.map((z) => ({ type: 'Feature' as const, properties: { fill: DANGER_COLORS[z.level], stroke: '#333333', pick: z.id }, geometry: z.geometry })),
     [zones],
@@ -111,8 +121,38 @@ export default function AvalanchePage() {
           <div className="mt-8">
             {here ? (
               <ZoneCard z={here} title={`${place.name} is in this forecast zone`} />
+            ) : near.length > 0 ? (
+              <section aria-labelledby="near-heading">
+                <h2 id="near-heading" className="text-2xl">
+                  Nearest forecast zones to {place.name}
+                </h2>
+                <p className="mt-1 text-muted">{place.name} is not inside an avalanche forecast zone. These are the closest, measured to the zone’s edge.</p>
+                <ul className="mt-3 list-none p-0">
+                  {near.map((z) => (
+                    <li key={z.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3">
+                      <span>
+                        <span className="font-medium">{z.name === z.center ? z.center : `${z.name}, ${z.center}`}</span>
+                        <span className="text-muted">
+                          {' '}
+                          · {aboutMiles(z.km)} {z.direction}
+                          {z.offSeason ? ' · off season' : ''}
+                        </span>
+                        {z.link && (
+                          <>
+                            {' · '}
+                            <a href={z.link} rel="noopener" className="underline underline-offset-4">
+                              Full forecast
+                            </a>
+                          </>
+                        )}
+                      </span>
+                      <Badge level={z.level} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ) : (
-              <p className="text-muted">{place.name} is not inside a US avalanche forecast zone. Pick a mountain area or tap a zone on the map.</p>
+              <p className="text-muted">{place.name} is not inside or near a US avalanche forecast zone. Pick a mountain area or tap a zone on the map.</p>
             )}
           </div>
 

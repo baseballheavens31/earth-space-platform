@@ -634,13 +634,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/rainfall-totals',
     title: 'Rainfall totals near me: this week, month and year vs normal',
     description:
-      'How much rain fell at the nearest NOAA weather station: the latest day, 7 days, 30 days and year to date, each against the 1991-2020 normal.',
+      'Rain at the nearest NOAA station: latest day, 7 and 30 days, this year, last year and each month vs the 1991-2020 normal, plus other gauges nearby.',
   },
   {
     path: '/snowfall-totals',
     title: 'Snowfall totals near me: this winter vs normal',
     description:
-      'Snow on the ground and snow fallen this season at the nearest NOAA weather station, with the last 7 and 30 days and the 1991-2020 normal.',
+      'Snow on the ground and fallen this winter at the nearest NOAA station: last 1 to 30 days, each month vs the 1991-2020 normal, last winter, nearby reports.',
   },
   {
     path: '/heat-risk',
@@ -756,7 +756,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/weather-records-today',
     title: 'Weather records for today\u2019s date near me',
     description:
-      'The hottest, coldest, wettest and snowiest this date has been at the nearest long-running NOAA weather station, with today\u2019s normal high and low.',
+      'Record high, low, rain and snow for today\u2019s date or any date at the nearest long-running NOAA station, how often it rains or snows, and the last 10 years.',
   },
   {
     path: '/climate-normals',

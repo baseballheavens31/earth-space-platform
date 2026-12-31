@@ -1177,6 +1177,18 @@ const server = http.createServer((req, res) => {
       }
       return send(res, 200, JSON.stringify({ daily: { time, precipitation_sum } }));
     }
+    if (url.searchParams.get('daily') === 'snowfall_sum') {
+      // SYNTHETIC snow record for places without a US station: 1 cm on each of 1-5 December, January and February in 1991-2020, 2 cm since; the last 5 days not yet analysed.
+      const end = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
+      const time = [], snowfall_sum = [];
+      for (let t = Date.UTC(1991, 0, 1); t <= end; t += 86400000) {
+        const iso = new Date(t).toISOString().slice(0, 10);
+        const snowy = ['12', '01', '02'].includes(iso.slice(5, 7)) && Number(iso.slice(8)) <= 5;
+        time.push(iso);
+        snowfall_sum.push(end - t < 5 * 86400000 ? null : !snowy ? 0 : Number(iso.slice(0, 4)) <= 2020 ? 1 : 2);
+      }
+      return send(res, 200, JSON.stringify({ daily: { time, snowfall_sum } }));
+    }
     if ((url.searchParams.get('daily') ?? '').includes('sunshine_duration')) {
       // Ten years with a Mediterranean pattern: June and September best for "mild", July and August for "warm".
       const HI = [12, 13, 16, 19, 23, 25, 31, 31, 25, 20, 15, 12], WET = [8, 7, 6, 5, 4, 2, 1, 1, 3, 6, 8, 9], SUN = [4, 5, 6, 8, 9, 11, 12, 11, 9, 6, 4, 3];
@@ -1852,9 +1864,14 @@ const server = http.createServer((req, res) => {
     const days = Math.round((Date.parse(p.edate) - Date.parse(p.sdate)) / 86_400_000) + 1;
     // Only near New York, like the real network's US-only coverage for the tests' foreign cities.
     if (Math.abs(lat - 40.7) > 2 || Math.abs(lon + 74) > 2) return send(res, 200, { data: [] });
+    // One value per requested element: rain (or snow) first, then snow depth when asked for.
+    const nElems = Array.isArray(p.elems) ? p.elems.length : 1;
+    const row = (v, depth) => (nElems > 1 ? [v, depth] : [v]);
     return send(res, 200, { data: [
-      { meta: { uid: 1, name: 'MOCK GAPPY STATION', ll: [lon + 0.01, lat + 0.01] }, data: Array.from({ length: days }, (_, i) => [i % 3 ? 'M' : '0.10']) },
-      { meta: { uid: 2, name: 'TESTVILLE INTL AP', ll: [lon + 0.1, lat + 0.05], valid_daterange: [['1871-01-01', p.edate]] }, data: Array.from({ length: days }, () => ['0.05']) },
+      { meta: { uid: 1, name: 'MOCK GAPPY STATION', ll: [lon + 0.01, lat + 0.01] }, data: Array.from({ length: days }, (_, i) => row(i % 3 ? 'M' : '0.10', 'M')) },
+      { meta: { uid: 2, name: 'TESTVILLE INTL AP', ll: [lon + 0.1, lat + 0.05], valid_daterange: [['1871-01-01', p.edate]] }, data: Array.from({ length: days }, () => row('0.05', '3')) },
+      // A second full reporter north-east of the airport, for the nearby-gauge lists (not a long-record station).
+      { meta: { uid: 3, name: 'SAMPLETOWN 2.1 NE', ll: [lon + 0.25, lat + 0.2] }, data: Array.from({ length: days }, (_, i) => row(i === days - 1 ? 'M' : '0.20', '4')) },
     ] });
   }
   if (url.pathname === '/acis/StnData') {

@@ -827,6 +827,10 @@ await step('avalanche: zones, danger scale and centers', async () => {
   await go('/avalanche?place=london');
   await waitMain(/Avalanche centers, highest danger first/);
   expect((await page.$$('#centers-heading + ul > li')).length > 0, 'center list empty');
+  await go('/avalanche?place=denver');
+  await waitMain(/Nearest forecast zones to Denver/);
+  const near = await page.$$eval('#near-heading ~ ul > li', (els) => els.map((e) => e.textContent ?? ''));
+  expect(near.length === 3 && /about \d+ miles (north|south|east|west)/.test(near[0]), `nearest zones: ${near.join(' | ')}`);
 });
 
 await step('rivers: nearby gauges with flow and a week chart', async () => {
@@ -1007,14 +1011,24 @@ await step('rainfall totals: nearest reporting station and totals table', async 
   const t = await mainText();
   expect(/Last 30 days/.test(t) && /normal/.test(t), 'totals vs normal');
   expect(!/Gappy/i.test(t), 'skips the station with gaps');
+  expect((await page.$$('#months-heading ~ table tbody tr')).length === 12, 'twelve months');
+  expect(/All of \d{4}/.test(t), 'last full year');
+  const gauges = await page.$$eval('#gauges-heading ~ table tbody tr', (els) => els.map((e) => e.textContent ?? ''));
+  expect(gauges.length === 1 && /Sampletown 2\.1 NE/.test(gauges[0]) && /mi northeast/.test(gauges[0]), `nearby gauges: ${gauges.join(' | ')}`);
 });
 
-await step('snowfall totals: depth, season total and outside-US message', async () => {
+await step('snowfall totals: depth, season, months, last winter, nearby reports and outside the US', async () => {
   await go('/snowfall-totals?place=new-york');
   await waitMain(/3 inches of snow on the ground/);
-  expect(/has fallen this season/.test(await mainText()), 'season total');
+  const t = await mainText();
+  expect(/has fallen this season/.test(t) && /Last 3 days/.test(t), 'season total and short windows');
+  expect(/All of last season \(\d{4}–\d{2}\)/.test(t), 'last winter');
+  expect((await page.$$('#months-heading ~ table tbody tr')).length >= 1, 'month by month');
+  const near = await page.$$eval('#near-heading ~ table tbody tr', (els) => els.map((e) => e.textContent ?? ''));
+  expect(near.length === 1 && /Sampletown 2\.1 NE/.test(near[0]), `nearby snow: ${near.join(' | ')}`);
   await go('/snowfall-totals?place=london');
-  await waitMain(/No reporting weather station/);
+  await waitMain(/reanalysis estimates \(ERA5\) for London/);
+  await waitMain(/of snow this season, estimated/);
 });
 
 await step('heat risk: seven days in date order with the week peak', async () => {
@@ -1028,6 +1042,10 @@ await step('drought outlook: monthly and seasonal cards', async () => {
   await go('/drought-outlook?place=new-york');
   await waitMain(/Drought likely to persist/);
   expect(/Drought likely to ease/.test(await mainText()), 'seasonal card');
+  await waitMain(/Rain lately compared with normal/);
+  expect((await page.$$('#rain-heading ~ table tbody tr')).length === 3, '30, 60 and 90 days');
+  const next = await page.$$eval('#next-heading + ul > li', (els) => els.map((e) => e.textContent ?? ''));
+  expect(next.length === 2 && /^Monthly outlook: /.test(next[0]) && /Thursday/.test(next[1]), `next updates: ${next.join(' | ')}`);
 });
 
 await step('planetary mnemonic: words table, maker checks letters, quiz', async () => {
@@ -1331,6 +1349,12 @@ await step('weather records today: record cards with years', async () => {
   await waitMain(/Record high/);
   const t = await mainText();
   expect(/71°F/.test(t) && /2015/.test(t) && /-2°F/.test(t) && /14\.2 in/.test(t), 'records');
+  expect(/Rain or melted snow \(0\.01 in or more\) in 1 of \d+ years/.test(t) && /Snow \(0\.1 in or more\) in 1 of \d+ years/.test(t), 'odds for the date');
+  expect((await page.$$('#recent-heading ~ table tbody tr')).length === 10, 'last ten years');
+  await go('/weather-records-today?place=new-york&d=07-04');
+  await waitMain(/July 4 at Testville International Airport/);
+  const back = await page.$$eval('main button', (els) => els.filter((e) => /Back to today/.test(e.textContent ?? '')).length);
+  expect(back === 1, 'back to today');
 });
 
 await step('climate normals: table of twelve months and chart', async () => {

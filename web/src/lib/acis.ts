@@ -2,6 +2,7 @@ import { ProviderError } from '@esi/core';
 import { ACIS_BASE } from './config';
 import { parseDailyClimate, pickAcisStations, type AcisStation, type DailyClimate } from './batch3';
 import { pickLongRecord } from './batch6';
+import { nearbyGauges, type NearbyGauge } from './precipTotals';
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -22,7 +23,12 @@ async function acis(path: string, params: object, signal: AbortSignal): Promise<
  * and snow depth from `from` to today, with 1991-2020 daily normals where the station has them.
  * Returns null outside the US or where no station reports.
  */
-export async function loadStationClimate(lat: number, lon: number, from: Date, signal: AbortSignal): Promise<{ station: AcisStation; rows: DailyClimate[] } | null> {
+export async function loadStationClimate(
+  lat: number,
+  lon: number,
+  from: Date,
+  signal: AbortSignal,
+): Promise<{ station: AcisStation; rows: DailyClimate[]; nearby: NearbyGauge[] } | null> {
   const today = new Date();
   const monthAgo = new Date(today.getTime() - 30 * 86_400_000);
   for (const pad of [0.35, 0.9]) {
@@ -47,10 +53,29 @@ export async function loadStationClimate(lat: number, lon: number, from: Date, s
         signal,
       );
       const rows = parseDailyClimate(data);
-      if (rows.some((r) => r.pcpn !== null)) return { station, rows };
+      // Other gauges in the same box that reported nearly every day this week: rain is patchy.
+      if (rows.some((r) => r.pcpn !== null)) return { station, rows, nearby: nearbyGauges(body, lat, lon, ymd(monthAgo), { skipUid: station.uid }) };
     }
   }
   return null;
+}
+
+/**
+ * Snow observers near a place: new snow on each of the last 7 days and the latest snow depth, from every station
+ * in a box about 40 km across (wider if fewer than three report), nearest first. US only.
+ */
+export async function loadNearbySnow(lat: number, lon: number, signal: AbortSignal): Promise<NearbyGauge[]> {
+  const today = new Date();
+  const sdate = ymd(new Date(today.getTime() - 9 * 86_400_000));
+  let out: NearbyGauge[] = [];
+  for (const pad of [0.35, 0.9]) {
+    const bbox = [lon - pad, lat - pad, lon + pad, lat + pad].map((x) => x.toFixed(3)).join(',');
+    const body = await acis('MultiStnData', { bbox, elems: [{ name: 'snow', interval: 'dly' }, { name: 'snwd', interval: 'dly' }], sdate, edate: ymd(today), meta: 'name,ll,uid' }, signal);
+    // Today is often not in yet, so 5 of the last 7 days is enough here.
+    out = nearbyGauges(body, lat, lon, sdate, { minDays: 5 });
+    if (out.length >= 3) break;
+  }
+  return out;
 }
 
 /** The nearby station with the longest record (see pickLongRecord); null outside the US. */

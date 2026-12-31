@@ -11,6 +11,7 @@ import { loadStationClimate } from '../lib/acis';
 import { OPEN_METEO_ARCHIVE_BASE } from '../lib/config';
 import { MODEL_STATION, rainRowsFromArchive } from '../lib/rainGlobal';
 import { lastReading, pctOfNormal, tidyAcisName, windowTotal, type DailyClimate, type WindowTotal } from '../lib/batch3';
+import { fullYearTotal, monthLabel, monthTotals, type NearbyGauge } from '../lib/precipTotals';
 
 const inch = (v: number) => (v === 0 ? '0' : v < 0.01 ? 'trace' : v.toFixed(2));
 const dayName = (iso: string) =>
@@ -70,8 +71,8 @@ export default function RainfallTotalsPage() {
     useCallback(
       async (s: AbortSignal) => {
         const t = new Date();
-        const jan1 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
-        const from = new Date(Math.min(jan1.getTime(), t.getTime() - 35 * 86_400_000));
+        // From 1 January last year: this year so far, all of last year, and twelve months back in any month.
+        const from = new Date(Date.UTC(t.getUTCFullYear() - 1, 0, 1));
         const station = inNwsCoverage(place.lat, place.lon) ? await loadStationClimate(place.lat, place.lon, from, s).catch(() => null) : null;
         if (station) return { ...station, source: 'station' as const };
         // No US station (or outside the US): ERA5 reanalysis for this spot, with its own 1991–2020 daily normals.
@@ -82,7 +83,7 @@ export default function RainfallTotalsPage() {
         );
         if (!r.ok) throw new Error(`Rain records unavailable (HTTP ${r.status})`);
         const rows = rainRowsFromArchive(await r.json(), from.toISOString().slice(0, 10));
-        return rows ? { station: MODEL_STATION, rows, source: 'model' as const } : null;
+        return rows ? { station: MODEL_STATION, rows, nearby: [] as NearbyGauge[], source: 'model' as const } : null;
       },
       [place.lat, place.lon],
     ),
@@ -106,6 +107,8 @@ export default function RainfallTotalsPage() {
         'all',
       ),
       ytd: windowTotal(ytdRows, 'pcpn', 'all'),
+      lastYear: fullYearTotal(d.rows, 'pcpn', Number(year) - 1),
+      months: monthTotals(d.rows, 'pcpn').slice(-12).reverse(),
       wettest: d.rows.filter((r) => r.date.startsWith(year) && r.pcpn !== null).sort((a, b) => b.pcpn! - a.pcpn!)[0] ?? null,
       year,
     };
@@ -116,7 +119,7 @@ export default function RainfallTotalsPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Rainfall totals' }]}
         title="Rainfall totals near me"
-        lede="How much rain fell at the nearest official weather station (or, outside the US, in reanalysis data for your spot): yesterday, the last week and month, and so far this year, each against the 1991–2020 normal, from NOAA’s daily station records."
+        lede="How much rain fell at the nearest official weather station (or, outside the US, in reanalysis data for your spot): yesterday, the last week and month, this year so far and all of last year, each against the 1991–2020 normal, month by month, with other gauges nearby, from NOAA’s daily station records."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -178,6 +181,7 @@ export default function RainfallTotalsPage() {
                     ['Last 30 days', stats.w30],
                     ['This month so far', stats.mtd],
                     [`${stats.year} so far`, stats.ytd],
+                    ...(stats.lastYear ? [[`All of ${stats.lastYear.year}`, stats.lastYear]] : []),
                   ] as [string, WindowTotal | null][]
                 ).map(([label, t]) => (
                   <tr key={label} className="border-b border-border">
@@ -194,7 +198,7 @@ export default function RainfallTotalsPage() {
                 ))}
               </tbody>
             </table>
-            {[stats.w7, stats.w30, stats.mtd, stats.ytd].some((t) => t && t.reported < t.days) && (
+            {[stats.w7, stats.w30, stats.mtd, stats.ytd, stats.lastYear].some((t) => t && t.reported < t.days) && (
               <p className="mt-2 text-sm text-muted">* The station missed some days in this period, so the total may be low.</p>
             )}
             {stats.wettest && stats.wettest.pcpn! > 0 && (
@@ -204,6 +208,99 @@ export default function RainfallTotalsPage() {
             )}
             <Bars rows={d.rows} />
           </section>
+
+          {stats.months.length > 1 && (
+            <section aria-labelledby="months-heading" className="mt-10">
+              <h2 id="months-heading" className="text-2xl">
+                Month by month
+              </h2>
+              <p className="mt-2 max-w-prose text-muted">The last twelve months, newest first. This month runs to the latest report.</p>
+              <table className="mt-3 w-full max-w-2xl border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-border text-sm text-muted">
+                    <th scope="col" className="py-2 font-medium">
+                      Month
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      Rain (in)
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      Normal (in)
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      % of normal
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stats.months.map((m) => {
+                    const p = pctOfNormal(m);
+                    return (
+                      <tr key={m.month} className="border-b border-border">
+                        <th scope="row" className="py-2 pr-3 font-normal">
+                          {monthLabel(m.month)}
+                          {m.reported < m.days ? '*' : ''}
+                        </th>
+                        <td className="py-2 tabular-nums">{inch(m.total)}</td>
+                        <td className="py-2 tabular-nums">{m.normal != null ? m.normal.toFixed(2) : '—'}</td>
+                        <td className="py-2 tabular-nums">{p === null ? '—' : `${p}%`}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {stats.months.some((m) => m.reported < m.days) && <p className="mt-2 text-sm text-muted">* Some days missing from the record.</p>}
+            </section>
+          )}
+
+          {d.nearby.length > 0 && (
+            <section aria-labelledby="gauges-heading" className="mt-10">
+              <h2 id="gauges-heading" className="text-2xl">
+                Other rain gauges nearby
+              </h2>
+              <p className="mt-2 max-w-prose text-muted">
+                Rain can differ a lot across a few miles. These stations reported on nearly every day this week; each week ends on that station’s latest report.
+              </p>
+              <table className="mt-3 w-full max-w-3xl border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-border text-sm text-muted">
+                    <th scope="col" className="py-2 font-medium">
+                      Station
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      Distance
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      Latest day (in)
+                    </th>
+                    <th scope="col" className="py-2 font-medium">
+                      7 days (in)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {d.nearby.map((g) => (
+                    <tr key={g.uid} className="border-b border-border">
+                      <th scope="row" className="py-2 pr-3 font-normal">
+                        {g.name}
+                      </th>
+                      <td className="py-2 pr-3">
+                        {Math.max(1, Math.round(g.km * 0.621371))} mi {g.direction}
+                      </td>
+                      <td className="py-2 pr-3 tabular-nums">
+                        {inch(g.latest.value)} <span className="text-sm text-muted">({dayName(g.latest.date)})</span>
+                      </td>
+                      <td className="py-2 tabular-nums">
+                        {inch(g.week)}
+                        {g.weekReported < 7 ? '*' : ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {d.nearby.some((g) => g.weekReported < 7) && <p className="mt-2 text-sm text-muted">* One day missing in that week.</p>}
+            </section>
+          )}
         </>
       )}
 

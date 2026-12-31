@@ -368,15 +368,23 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'How accurate are drought outlooks?',
       a: 'They are probabilistic: they show what is most likely, not certain. A single wet storm or a dry spell can change the picture, so the outlook is updated every month.',
     },
+    {
+      q: 'When is the next drought outlook?',
+      a: 'The monthly outlook comes out on the last day of each month and the seasonal one on the third Thursday. The page gives both next dates.',
+    },
   ],
   '/avalanche': [
     {
       q: 'What do avalanche danger levels mean?',
-      a: 'The North American scale has five levels: 1 Low, 2 Moderate, 3 Considerable, 4 High and 5 Extreme. Most avalanche deaths happen at levels 2 and 3, when conditions look fine but slopes can still release.',
+      a: 'The North American scale has five levels: 1 Low, 2 Moderate, 3 Considerable, 4 High and 5 Extreme. Most avalanche deaths happen at level 3, and many at level 2, when conditions can look fine but slopes can still release.',
     },
     {
       q: 'When is avalanche danger highest?',
       a: 'During and just after heavy snow or strong wind, and on warm days or in rain on top of snow. Slopes between about 30° and 45° are where most avalanches start.',
+    },
+    {
+      q: 'What is the avalanche danger near me?',
+      a: 'If your place is inside a forecast zone, the page shows that zone’s rating today; if not, it lists the nearest zones within about 300 miles, with their distance, direction and rating, and links to each full forecast.',
     },
     {
       q: 'What should I carry in avalanche terrain?',

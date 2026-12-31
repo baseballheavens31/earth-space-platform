@@ -136,7 +136,15 @@ export const WEATHER: Record<string, Faq[]> = {
   '/snowfall-totals': [
     {
       q: 'How much snow did we get?',
-      a: 'The totals above come from observers and stations near your place, over the period you choose, with snow depth on the ground. Snowfall is new snow; depth is what is lying there now after melting and settling.',
+      a: 'The totals above come from the nearest official station, for the latest day, the last 3, 7 and 30 days and the season since 1 July, with other snow reports nearby and the snow depth on the ground. Snowfall is new snow; depth is what is lying there now after melting and settling.',
+    },
+    {
+      q: 'How much snow is normal by now?',
+      a: 'The page adds up the station’s 1991–2020 daily normals from 1 July to today and month by month, so you can see whether this winter is ahead of or behind a usual one, and how it compares with all of last winter.',
+    },
+    {
+      q: 'Does it work outside the US?',
+      a: 'Yes, as an estimate. Where there is no US snow observer, the totals come from ERA5 reanalysis for your spot, with its own 1991–2020 normals. It smooths over a grid about 25 km wide, so it often reads low in mountains and misses lake-effect bands, and it gives no snow depth.',
     },
     {
       q: 'How much rain equals an inch of snow?',
@@ -152,7 +160,11 @@ export const WEATHER: Record<string, Faq[]> = {
   '/rainfall-totals': [
     {
       q: 'How much rain did we get?',
-      a: 'The totals above are for your place this week, month and year so far, compared with normal. One inch of rain is 25.4 mm.',
+      a: 'The totals above are for your place this week, month and year so far, and all of last year, compared with normal, with each of the last twelve months and other rain gauges nearby. One inch of rain is 25.4 mm.',
+    },
+    {
+      q: 'Why does my rain gauge show a different total?',
+      a: 'Rain is patchy, and stations read their gauges at different times: many volunteer gauges are read once each morning, so their day runs from morning to morning. The list of other gauges nearby shows how much totals vary across a few miles.',
     },
     {
       q: 'What counts as heavy rain?',
@@ -290,7 +302,15 @@ export const WEATHER: Record<string, Faq[]> = {
   '/weather-records-today': [
     {
       q: 'What is the record high for today?',
-      a: 'The page shows the warmest and coldest temperatures and the most rain recorded on today’s date near your place, with the year each happened.',
+      a: 'The page shows the warmest and coldest temperatures, the most rain and the most snow recorded on today’s date at the nearest long-running station, with the year each happened.',
+    },
+    {
+      q: 'Can I see the records for another date, such as a birthday?',
+      a: 'Yes. Pick the month and day under the place picker. The address changes too, so you can share it.',
+    },
+    {
+      q: 'How likely is rain or snow on this date?',
+      a: 'The page counts the years in the station’s record when this date had measurable rain, snow, a freezing night or a 90°F day. That is the climate’s odds, not a forecast for this year.',
     },
   ],
   '/white-christmas-odds': [
