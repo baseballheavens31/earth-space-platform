@@ -664,19 +664,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/planet-weight-age',
     title: 'Your weight and age on other planets: calculator',
     description:
-      'What you would weigh on the Moon, Mars, Jupiter and every planet, your age in each planet\u2019s years and the date of your next birthday there.',
+      'What you would weigh on the Moon, Mars, the Sun and every planet, how high you could jump, your age in each planet\u2019s years and your next birthday there.',
   },
   {
     path: '/light-travel-time',
     title: 'How long does light take from the Sun, Moon and planets?',
     description:
-      'How long light takes to reach Earth from the Moon, the Sun and every planet right now, and from the nearest stars, the galactic centre and Andromeda.',
+      'How long light and radio take from the Moon, the Sun and every planet today or on any date, closest and farthest times, and light from stars and galaxies.',
   },
   {
     path: '/cosmic-timeline',
     title: 'Cosmic timeline: the history of the universe in one year',
     description:
-      'The 13.8-billion-year history of the universe from the Big Bang to today, squeezed into one calendar year, with each milestone in years ago.',
+      'The universe\u2019s 13.8 billion years squeezed into one calendar year, from the Big Bang to the Moon landing, with a date converter and your life in cosmic seconds.',
   },
   {
     path: '/sun-today',
@@ -854,7 +854,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/sunrise-on-other-planets',
     title: 'What does sunrise look like on other planets?',
     description:
-      'How big and bright the Sun looks from each planet, how long a day lasts there, and the colour of the sky, from NASA data and mission images.',
+      'How big and bright the Sun looks from each planet and the Moon, how long sunrise takes, which way it rises, day length and the colour of the sky.',
   },
   {
     path: '/telescope-calculator',
@@ -914,7 +914,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/leap-seconds',
     title: 'Leap seconds and Earth\u2019s rotation: why they are ending',
     description:
-      'Every leap second since 1972, why Earth\u2019s day is not exactly 24 hours, and the 2026 decision to stop adding leap seconds from May 2027.',
+      'Every leap second since 1972 with TAI and GPS offsets, live atomic and GPS clocks, why Earth\u2019s day varies, and the 2026 vote ending leap seconds in 2027.',
   },
   {
     path: '/constellations',

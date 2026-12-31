@@ -1,31 +1,35 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { AGE_OF_UNIVERSE, cosmicCalendar, COSMIC_EVENTS } from '../lib/batch4';
+import { COSMIC_EVENTS } from '../lib/batch4';
+import { agoLabel as ago, calendarLabel as calendarText, lifeOnCalendar, toYearsAgo, yearsAgoAt } from '../lib/cosmicCalendar';
 
-function ago(y: number): string {
-  if (y >= 1e9) return `${(y / 1e9).toFixed(y % 1e9 === 0 ? 0 : 1)} billion years ago`;
-  if (y >= 1e6) return `${Math.round(y / 1e6)} million years ago`;
-  return `${Math.round(y).toLocaleString('en-US')} years ago`;
-}
-
-function calendarText(yearsAgo: number): string {
-  const d = cosmicCalendar(yearsAgo);
-  const secondsBeforeMidnight = (yearsAgo / AGE_OF_UNIVERSE) * 365 * 86_400;
-  const day = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
-  if (secondsBeforeMidnight < 60) return `December 31, ${secondsBeforeMidnight < 1 ? 'a fraction of a second' : `${Math.round(secondsBeforeMidnight)} seconds`} before midnight`;
-  if (secondsBeforeMidnight < 86_400) {
-    const t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(d);
-    return `December 31 at ${t}`;
-  }
-  return day;
-}
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+type Unit = 'years' | 'thousand' | 'million' | 'billion' | 'yearCE';
 
 export default function CosmicTimelinePage() {
   usePageTitle('Cosmic timeline: the history of the universe in one year');
   const [view, setView] = useState<'calendar' | 'ago'>('calendar');
   const events = useMemo(() => [...COSMIC_EVENTS].sort((a, b) => b.yearsAgo - a.yearsAgo), []);
+  const nowYear = new Date().getUTCFullYear();
+  const ids = { amount: useId(), unit: useId(), month: useId(), day: useId(), time: useId(), age: useId() };
+  const [amount, setAmount] = useState('66');
+  const [unit, setUnit] = useState<Unit>('million');
+  const [month, setMonth] = useState(11);
+  const [day, setDay] = useState(25);
+  const [time, setTime] = useState('12:00');
+  const [age, setAge] = useState('30');
+
+  const converted = amount.trim() === '' ? null : toYearsAgo(Number(amount), unit, nowYear);
+  const dayClamped = Math.min(Math.max(1, Math.round(day) || 1), DAYS_IN[month]!);
+  const [hh, mm] = /^\d{2}:\d{2}$/.test(time) ? time.split(':').map(Number) : [0, 0];
+  const back = yearsAgoAt(month, dayClamped, hh, mm);
+  const before = events.filter((e) => e.yearsAgo >= back).at(-1);
+  const after = events.find((e) => e.yearsAgo < back);
+  const ageN = Number(age);
+  const life = Number.isFinite(ageN) && ageN > 0 && ageN < 130 ? lifeOnCalendar(ageN) : null;
 
   return (
     <div>
@@ -58,6 +62,73 @@ export default function CosmicTimelinePage() {
           </li>
         ))}
       </ol>
+
+      <section aria-labelledby="convert-heading" className="mt-10 max-w-3xl">
+        <h2 id="convert-heading" className="text-2xl">Put any moment on the calendar</h2>
+        <form className="mt-4 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
+          <div>
+            <label htmlFor={ids.amount} className="block text-sm font-medium">Number</label>
+            <input id={ids.amount} type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 w-36 rounded-lg border border-border bg-transparent px-3 py-2" />
+          </div>
+          <div>
+            <label htmlFor={ids.unit} className="block text-sm font-medium">Meaning</label>
+            <select id={ids.unit} value={unit} onChange={(e) => setUnit(e.target.value as Unit)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+              <option value="years">years ago</option>
+              <option value="thousand">thousand years ago</option>
+              <option value="million">million years ago</option>
+              <option value="billion">billion years ago</option>
+              <option value="yearCE">a year (use minus for BCE)</option>
+            </select>
+          </div>
+        </form>
+        <p className="mt-3 text-lg" aria-live="polite">
+          {converted === null ? (
+            'Enter a time between now and the Big Bang, 13.8 billion years ago.'
+          ) : (
+            <>
+              {ago(converted)} falls on <strong>{calendarText(converted)}</strong>.
+            </>
+          )}
+        </p>
+
+        <h3 className="mt-8 text-xl">What was happening on a calendar day?</h3>
+        <form className="mt-3 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
+          <div>
+            <label htmlFor={ids.month} className="block text-sm font-medium">Month</label>
+            <select id={ids.month} value={month} onChange={(e) => setMonth(Number(e.target.value))} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+              {MONTHS.map((m, i) => (
+                <option key={m} value={i}>{m}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={ids.day} className="block text-sm font-medium">Day</label>
+            <input id={ids.day} type="number" min={1} max={DAYS_IN[month]} value={day} onChange={(e) => setDay(Number(e.target.value))} className="mt-1 w-24 rounded-lg border border-border bg-transparent px-3 py-2" />
+          </div>
+          <div>
+            <label htmlFor={ids.time} className="block text-sm font-medium">Time</label>
+            <input id={ids.time} type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2" />
+          </div>
+        </form>
+        <div className="mt-3" aria-live="polite">
+          <p className="text-lg">
+            {MONTHS[month]} {dayClamped} at {time || '00:00'} is <strong>{ago(back)}</strong>.
+          </p>
+          <p className="mt-1 text-muted">
+            {before ? `Last thing on the list before it: ${before.label.charAt(0).toLowerCase() + before.label.slice(1)} (${calendarText(before.yearsAgo)}).` : ''}
+            {after ? ` Next: ${after.label.charAt(0).toLowerCase() + after.label.slice(1)} (${calendarText(after.yearsAgo)}).` : ''}
+          </p>
+        </div>
+
+        <h3 className="mt-8 text-xl">Your life on the cosmic calendar</h3>
+        <form className="mt-3" onSubmit={(e) => e.preventDefault()}>
+          <label htmlFor={ids.age} className="block text-sm font-medium">Your age in years</label>
+          <input id={ids.age} type="number" min={1} max={129} value={age} onChange={(e) => setAge(e.target.value)} className="mt-1 w-24 rounded-lg border border-border bg-transparent px-3 py-2" />
+        </form>
+        <p className="mt-3 text-lg" aria-live="polite">
+          {life === null ? 'Enter an age between 1 and 129.' : <>Your {Math.round(ageN)} years take up the last <strong>{life.toFixed(2)} seconds</strong> of December 31.</>}
+        </p>
+      </section>
 
       <section className="mt-10 max-w-prose">
         <h2 className="text-2xl">How the calendar works</h2>

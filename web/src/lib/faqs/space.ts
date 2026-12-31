@@ -258,6 +258,14 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'How far is a light year?',
       a: 'About 9.46 trillion km (5.88 trillion miles), the distance light travels in a year.',
     },
+    {
+      q: 'How long does a message take to reach Mars?',
+      a: 'Between about 3 and 22 minutes each way, depending on where Earth and Mars are on their orbits, so a reply takes at least twice that. The table above gives today’s time and the closest and farthest of the next 20 years.',
+    },
+    {
+      q: 'How long does sunlight take to reach the other planets?',
+      a: 'About 3 minutes to Mercury, 6 to Venus, 13 to Mars, 43 to Jupiter, 80 to Saturn, 2 hours 40 minutes to Uranus and just over 4 hours to Neptune, varying a little as each orbit carries the planet nearer or farther from the Sun.',
+    },
   ],
   '/planet-weight-age': [
     {
@@ -267,6 +275,14 @@ export const SPACE: Record<string, Faq[]> = {
     {
       q: 'How old would I be on other planets?',
       a: 'Divide your age by the length of the planet’s year in Earth years: a Mars year is 1.88 Earth years, so a 30-year-old is about 16 in Mars years.',
+    },
+    {
+      q: 'How much would I weigh on the Sun?',
+      a: 'About 28 times your Earth weight at the Sun’s visible surface, where gravity is 274 m/s², so a 150-pound person would read about 4,200 pounds. Nothing could stand there, of course: the Sun has no solid surface.',
+    },
+    {
+      q: 'How high could I jump on the Moon?',
+      a: 'About six times as high as on Earth, because the Moon’s gravity is about a sixth of ours: a 20-inch standing jump would become about 10 feet, if you were not wearing a heavy spacesuit.',
     },
   ],
   '/sunrise-on-other-planets': [
@@ -278,11 +294,27 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'How big does the Sun look from other planets?',
       a: 'Smaller the farther out you go: from Mars about two thirds as wide as from Earth, from Jupiter about a fifth and from Neptune a bright point about a thirtieth as wide.',
     },
+    {
+      q: 'How long does sunrise take on Mars?',
+      a: 'About a minute and a half for the whole disc to clear the horizon at the equator, a little less than on Earth: the Sun looks smaller from Mars, and a Mars day is only 40 minutes longer than ours. On the Moon it takes about an hour, and on Mercury about 16 hours.',
+    },
+    {
+      q: 'On which planets does the Sun rise in the west?',
+      a: 'Venus and Uranus, which spin backwards compared with most planets, and the dwarf planet Pluto. On the others the Sun rises in the east, as it does on Earth.',
+    },
   ],
   '/cosmic-timeline': [
     {
       q: 'How old is the universe?',
       a: 'About 13.8 billion years, from measurements of the cosmic microwave background. On a one-year calendar of cosmic history, humans appear in the last minutes of 31 December.',
+    },
+    {
+      q: 'How long is one second on the cosmic calendar?',
+      a: 'About 440 years. One minute is about 26,000 years, one hour about 1.6 million years and one day about 38 million years, so an 80-year life lasts less than a fifth of a second.',
+    },
+    {
+      q: 'When did the dinosaurs live on the cosmic calendar?',
+      a: 'The first dinosaurs appear around Christmas Day (230 million years ago), and the asteroid that ended their age strikes on December 30 (66 million years ago).',
     },
   ],
   '/leap-seconds': [
@@ -292,7 +324,11 @@ export const SPACE: Record<string, Faq[]> = {
     },
     {
       q: 'Are leap seconds being abolished?',
-      a: 'Yes. In 2022 the General Conference on Weights and Measures decided to stop adding them by 2035, letting the difference grow larger before any correction.',
+      a: 'Yes. In October 2026 the General Conference on Weights and Measures voted to stop adding them: from May 20, 2027, UTC runs without leap seconds and may drift up to an hour from Earth’s rotation. In 2022 it had already agreed to end them by 2035.',
+    },
+    {
+      q: 'What is the difference between UTC, TAI and GPS time?',
+      a: 'TAI is pure atomic time with no leap seconds. UTC is TAI minus 37 seconds, the 10-second gap set in 1972 plus the 27 leap seconds since. GPS time matched UTC in 1980 and has had no leap seconds since, so it runs 18 seconds ahead of UTC.',
     },
   ],
 };
