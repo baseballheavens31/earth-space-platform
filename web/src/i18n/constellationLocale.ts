@@ -12,8 +12,9 @@ export const conMonth = (c: Constellation, locale: Locale) =>
     ? bestMonth(c.ra)
     : new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2001, bestMonthIndex(c.ra), 15));
 export const conPath = (slug: string, locale: Locale) => `${CONSTELLATION_MESSAGES[locale].base}/${slug}`;
+/** Search title, at most 60 characters. English uses the Latin name, the others their own. */
 export function conTitle(c: Constellation, locale: Locale): string {
   const m = CONSTELLATION_MESSAGES[locale];
   const t = m.title(conName(c, locale), c.latin);
-  return t.length <= 65 ? t : m.titleShort(locale === 'en' ? c.latin : conName(c, locale));
+  return t.length <= 60 ? t : m.titleShort(locale === 'en' ? c.latin : conName(c, locale));
 }

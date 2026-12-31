@@ -10,15 +10,10 @@ import { tonightMoment } from '../lib/constellationsTonight';
 import { compass8 } from '../lib/batch12';
 import { brightestStars, skyReach, starTonight, type CatalogueStar } from '../lib/starsFromHere';
 import sky from '../data/sky.json';
+import { STAR_DISTANCES } from '../lib/starFacts';
 
 // Distances in light years, rounded from Hipparcos and Gaia measurements; "about" where estimates disagree.
-const DIST: Record<string, [number, boolean]> = {
-  Sirius: [8.6, false], Canopus: [310, true], Arcturus: [37, false], Vega: [25, false], Capella: [43, false], Rigel: [860, true],
-  Procyon: [11.5, false], Achernar: [139, false], Betelgeuse: [550, true], Hadar: [390, true], Altair: [16.7, false], Acrux: [320, true],
-  Aldebaran: [65, false], Antares: [550, true], Spica: [250, true], Pollux: [34, false], Fomalhaut: [25, false], Deneb: [2600, true],
-  Mimosa: [280, true], Regulus: [79, false], Adhara: [430, true], Castor: [51, false], Shaula: [570, true], Gacrux: [88, false],
-  Bellatrix: [250, true], Elnath: [134, false], Miaplacidus: [113, false], Alnilam: [1300, true], 'Rigil Kentaurus': [4.4, false], Polaris: [430, true],
-};
+const DIST = STAR_DISTANCES;
 
 // How to find each one, from patterns most people can pick out.
 const FIND: Record<string, string> = {

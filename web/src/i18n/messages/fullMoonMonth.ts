@@ -250,7 +250,8 @@ const de: FullMoonMonthMessages = {
 const deFr = (m: string) => (/^[aeiouâéèêîôh]/i.test(m) ? `d’${m}` : `de ${m}`);
 
 const fr: FullMoonMonthMessages = {
-  metaTitle: (m, y, n) => `Pleine lune en ${m} ${y} : ${n}, date et heure`,
+  // Under 60 characters: "date et heure" goes when the name is long (Lune des moissons).
+  metaTitle: (m, y, n) => (`Pleine lune en ${m} ${y} : ${n}, date et heure`.length <= 60 ? `Pleine lune en ${m} ${y} : ${n}, date et heure` : `Pleine lune en ${m} ${y} : ${n}`),
   description: (m, y, n) =>
     `Quand a lieu la pleine lune ${deFr(m)} ${y} (la ${n}) chez vous, à quelle heure elle se lève et se couche, sa distance et l’origine du nom.`,
   title: (m, y) => `Pleine lune en ${m} ${y}`,
