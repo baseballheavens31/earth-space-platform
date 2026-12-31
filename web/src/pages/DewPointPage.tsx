@@ -34,7 +34,7 @@ export default function DewPointPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Humidity and dew point' }]}
         title="How humid is it? Dew point and comfort"
-        lede="The dew point is the best measure of how muggy it feels. Here it is now at the nearest weather station, with relative humidity and the comfort forecast for the next two days."
+        lede="The dew point is the best measure of how muggy it feels. Here it is now for any place (from the nearest weather station in the US), with relative humidity and the comfort forecast for the next two days."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -52,7 +52,7 @@ export default function DewPointPage() {
           <p className="mt-2">
             {last!.tempC !== null ? `Temperature ${Math.round(cToF(last!.tempC))}°F. ` : ''}
             {last!.rh !== null ? `Relative humidity ${Math.round(last!.rh)}%. ` : ''}
-            Reading at {fmt(last!.t)}{q.data.station ? `, ${q.data.station.name}` : ''}.
+            {q.data.source === 'model' ? `Model value for ${fmt(last!.t)}.` : `Reading at ${fmt(last!.t)}${q.data.station ? `, ${q.data.station.name}` : ''}.`}
           </p>
         </section>
       )}
@@ -86,7 +86,7 @@ export default function DewPointPage() {
         <p className="mt-3">
           The dew point is also the temperature the air would need to cool to for dew or fog to form. See <Link to="/fog-visibility">fog and visibility</Link>, <Link to="/heat-risk">heat risk</Link> and the <Link to="/weather">forecast</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Data: National Weather Service station observations and forecast grid. Comfort scale as used in NWS outreach; people feel humidity differently.</p>
+        {q.data?.source === 'model' ? <p className="mt-3 text-sm text-muted">Outside the US: hourly values from the Open-Meteo weather model (CC BY 4.0) for this spot, not a station reading.</p> : <p className="mt-3 text-sm text-muted">Data: National Weather Service station observations and forecast grid. Comfort scale as used in NWS outreach; people feel humidity differently.</p>}
       </section>
     </div>
   );

@@ -13,7 +13,7 @@ const pages = [
   '/coverage',
   '/methodology',
   '/aurora-forecast',
-  '/sky?place=sydney',
+  '/sky-tonight?place=sydney',
   '/asteroids',
   '/exoplanets',
   '/iss-tracker?place=london',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beaufort, compass16, dewComfort, hourly, hpaToInHg, parseDeclarations, parseNehrp, parseObservations, pgaToMmi, pressureWord, tendency, visWord } from './batch7';
+import { beaufort, modelLocal, compass16, dewComfort, hourly, hpaToInHg, parseDeclarations, parseNehrp, parseObservations, pgaToMmi, pressureWord, tendency, visWord } from './batch7';
 
 const obsBody = (press: number[]) => ({
   features: press.map((p, i) => ({ properties: { timestamp: new Date(Date.UTC(2026, 11, 24, 12 - i)).toISOString(), seaLevelPressure: { value: p * 100 }, dewpoint: { value: 20 }, visibility: { value: 400 } } })),
@@ -63,5 +63,21 @@ describe('earthquake risk and FEMA', () => {
     ] });
     expect(r.map((x) => x.number)).toEqual([2, 1]);
     expect(r[0]!.programs).toEqual(['Help for households']);
+  });
+});
+
+describe('weather model outside the US', () => {
+  it('turns Open-Meteo hours into observations (past) and grid layers (all)', () => {
+    const t0 = Date.UTC(2027, 0, 10, 0);
+    const time = Array.from({ length: 6 }, (_, i) => new Date(t0 + i * 3_600_000).toISOString().slice(0, 16));
+    const body = { hourly: { time, temperature_2m: [1, 2, 3, 4, 5, 6], dew_point_2m: [0, 0, 1, 1, 2, null], relative_humidity_2m: [90, 90, 88, 85, 80, 80], wind_speed_10m: [10, 12, 14, 16, 18, 20], wind_gusts_10m: [20, 22, 24, 26, 28, 30], wind_direction_10m: [180, 190, 200, 210, 220, 230], visibility: [24000, 20000, 900, 500, 3000, 10000], cloud_cover: [100, 90, 80, 70, 60, 50], pressure_msl: [1010, 1009, 1008, 1007, 1006, 1005] } };
+    const m = modelLocal(body, t0 + 2.5 * 3_600_000)!;
+    expect(m.source).toBe('model');
+    expect(m.station).toBeNull();
+    expect(m.obs.map((o) => o.t)).toEqual([t0, t0 + 3_600_000, t0 + 7_200_000]);
+    expect(m.obs[2]).toMatchObject({ tempC: 3, dewC: 1, pressHpa: 1008, windKmh: 14, visM: 900 });
+    expect(m.grid.dewpoint).toHaveLength(5);
+    expect(m.grid.windSpeed![5]).toEqual({ start: t0 + 5 * 3_600_000, end: t0 + 6 * 3_600_000, value: 20 });
+    expect(modelLocal({}, t0)).toBeNull();
   });
 });

@@ -212,7 +212,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['place', PlacePage],
   ['asteroids', AsteroidsPage],
   ['iss-tracker', SatellitesPage],
-  ['sky', SkyPage],
+  ['sky-tonight', SkyPage],
   ['meteor-showers', MeteorShowersPage],
   ['meteor-showers/:shower', MeteorShowerPage],
   ['eclipses', EclipsesPage],

@@ -176,17 +176,17 @@ const PARENT = {
   '/fr/confidentialite': '/fr',
   '/fr/conditions-utilisation': '/fr',
   '/fr/a-propos': '/fr',
-  '/meteor-showers': '/sky',
-  '/eclipses': '/sky',
-  '/planets': '/sky',
-  '/seasons': '/sky',
-  '/full-moons': '/sky',
+  '/meteor-showers': '/sky-tonight',
+  '/eclipses': '/sky-tonight',
+  '/planets': '/sky-tonight',
+  '/seasons': '/sky-tonight',
+  '/full-moons': '/sky-tonight',
   '/learn/magnitude': '/earthquakes',
   '/hurricane-history': '/hurricane-tracker',
   '/earthquake-history': '/earthquakes',
-  '/moon-calendar': '/sky',
-  '/sunrise-sunset': '/sky',
-  '/night-sky': '/sky',
+  '/moon-calendar': '/sky-tonight',
+  '/sunrise-sunset': '/sky-tonight',
+  '/night-sky': '/sky-tonight',
   '/spacecraft': '/planets',
   '/es/terremotos': '/es',
   '/es/luna': '/es',
@@ -221,7 +221,7 @@ const PARENT = {
 };
 const parentOf = (path) => PARENT[path] ?? (/^\/(full-moons|es\/luna|pt\/fases-da-lua|de\/mondphasen|fr\/phases-de-la-lune)\/(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/((es\/lluvias-de-estrellas|pt\/chuvas-de-meteoros|de\/sternschnuppen|fr\/etoiles-filantes)|meteor-showers)\/[a-z-]+$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)$/.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? (path.split('/').length > 3 ? path.slice(0, path.lastIndexOf('/')) : '/cities') : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricane-tracker': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
+const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricane-tracker': 'Hurricanes', '/planets': 'Planets', '/sky-tonight': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 // Structured data (schema.org JSON-LD), one @graph per page, following Google's guidance:
 // - every page: a WebPage (AboutPage, CollectionPage where that is what it is) tied to the WebSite by @id,

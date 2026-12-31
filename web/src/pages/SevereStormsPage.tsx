@@ -1,7 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { countByKind, fetchNwsAlertsByEvent, fetchStormReports, SEVERE_EVENTS, type StormReport } from '@esi/core';
+import { countByKind, fetchNwsAlerts, fetchNwsAlertsByEvent, inNwsCoverage, fetchStormReports, SEVERE_EVENTS, type StormReport } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { STORM_COLORS } from '../components/StormMap';
 import { useNow } from '../hooks/useNow';
@@ -45,7 +46,16 @@ function ReportList({ reports, kind, limit }: { reports: StormReport[]; kind: St
 
 export default function SevereStormsPage() {
   usePageTitle('Tornadoes and severe storms today');
-  useNow(60_000);
+  const nowMs = useNow(60_000);
+  const now = useMemo(() => new Date(nowMs), [nowMs]);
+  const { place, setPlace } = usePlace();
+  const here = usePolled(
+    useCallback((s: AbortSignal) => fetchNwsAlerts(place.lat, place.lon, s, NWS_BASE), [place.lat, place.lon]),
+    2 * 60_000,
+    'alerts for your place',
+  );
+  const hereSevere = (here.data ?? []).filter((a) => (SEVERE_EVENTS as readonly string[]).includes(a.event));
+  const hereOther = (here.data ?? []).filter((a) => !(SEVERE_EVENTS as readonly string[]).includes(a.event));
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const alerts = usePolled(
@@ -78,7 +88,7 @@ export default function SevereStormsPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms' }]}
         title="Tornadoes and severe storms"
-        lede="Tornado and severe thunderstorm watches and warnings in force across the US right now, and every tornado, damaging wind and large hail report from today and yesterday."
+        lede="Whether a tornado warning is in force where you are, every tornado and severe thunderstorm watch and warning across the US right now, and every tornado, damaging wind and large hail report from today and yesterday."
       />
       <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">
         If a tornado warning is issued for your area, take shelter now: go to the lowest floor, into an interior room away from windows.
@@ -86,9 +96,51 @@ export default function SevereStormsPage() {
         and local officials.
       </p>
 
+      <PlacePicker place={place} setPlace={setPlace} now={now} />
+
+      <section aria-labelledby="here-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5" id="here">
+        <h2 id="here-heading" className="text-sm font-medium text-muted">
+          Tornado warnings for {place.name}
+        </h2>
+        {here.loading && !here.data && <p className="mt-2 text-muted">Checking the National Weather Service for {place.name}…</p>}
+        {!inNwsCoverage(place.lat, place.lon) && (
+          <p className="mt-2">
+            The National Weather Service issues warnings only for the United States and its territories, so there is nothing to show for{' '}
+            {place.name}. Outside the US, follow your national weather service.
+          </p>
+        )}
+        {here.error && !here.data && !here.loading && inNwsCoverage(place.lat, place.lon) && (
+          <p className="mt-2">Alerts for {place.name} didn’t load. Check weather.gov or your local news.</p>
+        )}
+        {here.data && mounted && inNwsCoverage(place.lat, place.lon) && (
+          <>
+            <p className="mt-1 font-display text-2xl leading-snug" id="here-answer">
+              {hereSevere.length === 0
+                ? `No tornado or severe thunderstorm warning or watch for ${place.name} right now.`
+                : hereSevere.map((a) => a.event).filter((e, i, xs) => xs.indexOf(e) === i).join(' and ') + ` in force for ${place.name}.`}
+            </p>
+            {hereSevere.map((a) => (
+              <div key={a.id} className="mt-3">
+                <p className="font-medium">
+                  {a.event}
+                  {(a.ends ?? a.expires) ? `, until ${fmtTime((a.ends ?? a.expires)!)}` : ''}
+                </p>
+                {a.instruction && <p className="mt-1">{a.instruction}</p>}
+              </div>
+            ))}
+            {hereOther.length > 0 && (
+              <p className="mt-2 text-sm">
+                Other alerts here: {hereOther.map((a) => a.event).filter((e, i, xs) => xs.indexOf(e) === i).join(', ')}. See them in full on the{' '}
+                <Link to="/weather">US weather forecast</Link>.
+              </p>
+            )}
+          </>
+        )}
+      </section>
+
       <section aria-labelledby="active-heading" className="mt-12">
         <h2 id="active-heading" className="text-3xl">
-          In force right now
+          In force across the US right now
         </h2>
         {alerts.loading && <LoadingBlock className="mt-4" label="Loading active alerts…" />}
         {!alerts.data && alerts.error && !alerts.loading && (

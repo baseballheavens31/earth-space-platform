@@ -80,7 +80,7 @@ export default function CitiesPage() {
         (CC BY 4.0).{' '}
         {locale === 'en' ? (
           <>
-            Or <Link to="/sky">use your own location</Link>.
+            Or <Link to="/sky-tonight">use your own location</Link>.
           </>
         ) : (
           <>

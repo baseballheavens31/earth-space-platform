@@ -140,7 +140,7 @@ export default function SkyChartPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Star chart' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Star chart' }]}
         title="Star chart"
         lede="The whole sky above your place, with the planets, the Moon and the constellations, for any time. Tap a bright point to name it, or turn on phone pointing and hold your phone toward the sky."
       />
@@ -271,7 +271,7 @@ export default function SkyChartPage() {
           d3-celestial
         </a>{' '}
         by Olaf Frohn (BSD licence), from the Hipparcos catalogue (ESA). Planets and Moon calculated with astronomy-engine. See also{' '}
-        <Link to="/sky">tonight’s planets and Moon</Link> and <Link to="/stargazing-forecast">the stargazing forecast</Link>.
+        <Link to="/sky-tonight">tonight’s planets and Moon</Link> and <Link to="/stargazing-forecast">the stargazing forecast</Link>.
       </p>
     </div>
   );

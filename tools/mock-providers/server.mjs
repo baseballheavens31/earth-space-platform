@@ -971,7 +971,29 @@ const server = http.createServer((req, res) => {
     return send(res, 200, JSON.stringify({ latitude: lat - 0.05, longitude: lon - 0.05, current: { sea_surface_temperature: v(21.4), wave_height: v(0.6), wave_direction: v(225), wave_period: v(6.5) }, hourly: { time, sea_surface_temperature: sst }, daily }));
   }
 
+  if (url.pathname === '/openmeteo-fc/v1/elevation') {
+    // SYNTHETIC terrain height: 35 m everywhere.
+    return send(res, 200, JSON.stringify({ elevation: [35] }));
+  }
   if (url.pathname === '/openmeteo-fc/v1/forecast') {
+    if ((url.searchParams.get('hourly') ?? '').startsWith('temperature_2m,dew_point_2m,relative_humidity_2m,wind_speed_10m')) {
+      // SYNTHETIC model weather outside the US (dew point, wind, fog, barometer pages): 3 days back, 3 ahead.
+      const t0 = new Date(); t0.setUTCMinutes(0, 0, 0); const start = t0.getTime() - 72 * 3600000;
+      const time = Array.from({ length: 144 }, (_, i) => new Date(start + i * 3600000).toISOString().slice(0, 16));
+      const hr = (t) => Number(t.slice(11, 13));
+      return send(res, 200, JSON.stringify({ hourly: {
+        time, temperature_2m: time.map(() => 8), dew_point_2m: time.map(() => 5), relative_humidity_2m: time.map(() => 81),
+        wind_speed_10m: time.map((t) => (hr(t) === 15 ? 45 : 15)), wind_gusts_10m: time.map((t) => (hr(t) === 15 ? 70 : 30)), wind_direction_10m: time.map(() => 240),
+        visibility: time.map((t) => (hr(t) === 6 ? 400 : 20000)), cloud_cover: time.map(() => 60), pressure_msl: time.map(() => 1014),
+      } }));
+    }
+    if (url.searchParams.get('hourly') === 'pressure_msl') {
+      // SYNTHETIC barometer: steady 1016 hPa until 12 hours from now, then a front drops it to 996 over 8 hours, then it recovers.
+      const t0 = new Date(); t0.setUTCMinutes(0, 0, 0); const start = t0.getTime() - 48 * 3600000;
+      const time = Array.from({ length: 144 }, (_, i) => new Date(start + i * 3600000).toISOString().slice(0, 16));
+      const p = time.map((_, i) => { const h = i - 48; return h < 12 ? 1016 : h < 20 ? 1016 - (h - 12) * 2.5 : Math.min(1016, 996 + (h - 20) * 0.5); });
+      return send(res, 200, JSON.stringify({ hourly: { time, pressure_msl: p } }));
+    }
     if ((url.searchParams.get('hourly') ?? '').startsWith('cloud_cover,cloud_cover_low')) {
       // Stargazing: eight days, clear except thick low cloud at 03:00-04:00 UTC; dew at 06:00 UTC.
       const d0 = new Date(); d0.setUTCHours(0, 0, 0, 0); d0.setUTCDate(d0.getUTCDate() - 1);
@@ -1632,6 +1654,19 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/rest/v1/rpc/normals_stations_near') return send(res, 200, [['USW90000001', 'Testville Ap', 4], ['USC90000002', 'Mock River 2 Sw', 9], ['USC90000003', 'Fixture Hill', 15]].map(([id, name, km]) => ({ id, name, state: 'TS', lat: 0, lon: 0, km })));
   if (url.pathname === '/rest/v1/rpc/hardiness_at') return send(res, 200, [{ zip: '90001', zone: '7a', trange: '0 to 5', km: 2 }]);
   if (url.pathname === '/rest/v1/rpc/hardiness_for_zip') return send(res, 200, [{ zip: '90002', zone: '9b', trange: '25 to 30' }]);
+  if (url.pathname === '/usgsstat/') {
+    // SYNTHETIC daily flow percentiles for the three test gauges, the same every day of the year:
+    // 90000001 runs above normal (4560 > p75), 90000002 much below (81.7 < p10), 90000003 normal.
+    const pct = { '90000001': [1500, 2000, 3000, 4000, 5000], '90000002': [100, 150, 200, 300, 400], '90000003': [400, 600, 900, 1200, 1500] };
+    const head = 'agency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tmonth_nu\tday_nu\tbegin_yr\tend_yr\tcount_nu\tp10_va\tp25_va\tp50_va\tp75_va\tp90_va\n5s\t15s\t5s\t10n\t15s\t3n\t3n\t6n\t6n\t8n\t12s\t12s\t12s\t12s\t12s\n';
+    const rows = [];
+    for (const site of (url.searchParams.get('sites') ?? '').split(',')) {
+      const p = pct[site]; if (!p) continue;
+      for (let m = 1; m <= 12; m++) for (let d = 1; d <= 31; d++) rows.push(['USGS', site, '00060', '1', '', m, d, 1950, 2026, 77, ...p].join('\t'));
+    }
+    res.writeHead(200, { 'content-type': 'text/plain', 'access-control-allow-origin': '*' });
+    return res.end('# SYNTHETIC test statistics\n' + head + rows.join('\n') + '\n');
+  }
   if (url.pathname.startsWith('/usgswater/collections/')) {
     const bbox = (url.searchParams.get('bbox') ?? '-77.3,38.7,-76.8,39.1').split(',').map(Number);
     const cx = (bbox[0] + bbox[2]) / 2;

@@ -199,7 +199,7 @@ export default function LightPage() {
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Sun positions calculated in your browser with astronomy-engine, the same calculations behind <Link to="/sky">tonight's sky</Link>.
+        Sun positions calculated in your browser with astronomy-engine, the same calculations behind <Link to="/sky-tonight">tonight's sky</Link>.
         Never look straight at the Sun.
       </p>
     </div>

@@ -176,7 +176,7 @@ export default function Home() {
           <p className="mt-4 text-muted">
             Earthquakes, <Link to="/tornado-warnings">tornado warnings</Link>, <Link to="/hurricane-tracker">hurricanes</Link>,{' '}
             <Link to="/floods">river floods</Link>, <Link to="/drought">drought</Link>, <Link to="/aurora-forecast">space weather</Link> and{' '}
-            <Link to="/sky">the Moon</Link>, updated live.
+            <Link to="/sky-tonight">the Moon</Link>, updated live.
           </p>
         )}
       </section>

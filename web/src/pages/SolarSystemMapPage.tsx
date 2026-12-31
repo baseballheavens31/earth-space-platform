@@ -113,7 +113,7 @@ export default function SolarSystemMapPage() {
           <p className="mt-2 max-w-3xl text-sm text-muted">
             Rise and set times are for {place.name}, in its time zone. Right ascension and declination are the sky’s longitude and latitude,
             used to point a telescope. Lower magnitude is brighter: Venus reaches about −4.5, the faintest stars you can see in a dark sky
-            about +6. For what is up tonight with directions, see <Link to="/sky">tonight’s sky</Link>.
+            about +6. For what is up tonight with directions, see <Link to="/sky-tonight">tonight’s sky</Link>.
           </p>
         </section>
       )}

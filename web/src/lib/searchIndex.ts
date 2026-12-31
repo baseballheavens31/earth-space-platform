@@ -6,7 +6,7 @@ import { simpleRoutes } from './simpleRoutes';
 const PAGE_KEYWORDS: Record<string, string[]> = {
   '/place': ['my location', 'near me', 'local', 'weather', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
   '/aurora-forecast': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
-  '/sky': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
+  '/sky-tonight': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
   '/meteor-showers': ['shooting stars', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
   '/eclipses': ['solar eclipse', 'lunar eclipse', 'blood moon', 'totality', 'annular'],
   '/seasons': ['solstice', 'equinox', 'shortest day', 'longest day', 'first day of winter', 'first day of spring', 'day length'],

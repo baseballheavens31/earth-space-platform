@@ -121,7 +121,7 @@ await step('space weather shows a Kp headline and chart', async () => {
 });
 
 await step('sky: choosing Tokyo updates the place and shows the Moon phase', async () => {
-  await go('/sky');
+  await go('/sky-tonight');
   await page.waitForSelector('#moon-heading', { timeout: 10000 });
   await page.select('select', 'tokyo');
   await page.waitForFunction(() => location.search.includes('place=tokyo'), { timeout: 5000 });
@@ -418,7 +418,7 @@ await step('exoplanets: planetary systems drawn beside the Solar System', async 
 });
 
 await step('sky page: planets tonight with times, and a slider through the night', async () => {
-  await go('/sky?place=london');
+  await go('/sky-tonight?place=london');
   await page.waitForSelector('#planets-tonight tbody tr', { timeout: 15000 });
   expect((await page.$$('#planets-tonight tbody tr')).length === 5, 'five planets');
   await page.waitForFunction(() => /\d{1,2}:\d\d\s?[AP]M to \d{1,2}:\d\d\s?[AP]M|Not tonight/.test(document.querySelector('main')?.textContent ?? ''));
@@ -1153,6 +1153,53 @@ await step('constellation questions: worked out from each constellation', async 
   expect(/From north of 24° N it never sets/.test(await text('#faq')), 'circumpolar answer');
 });
 
+await step('city questions: longest day, earliest sunset and summer darkness for London', async () => {
+  await go('/cities/united-kingdom/london');
+  await page.waitForSelector('#faq h3');
+  const t = await text('#faq');
+  expect(/When is the longest day of the year in London\?/.test(t) && /When is the earliest sunset in London\?/.test(t) && /Truly dark nights return around July/.test(t), 'London answers: ' + t.slice(0, 300));
+});
+
+await step('tornado warnings: an answer for your place, and outside the US', async () => {
+  await go('/tornado-warnings?place=new-york');
+  await page.waitForSelector('#here-answer', { timeout: 15000 });
+  expect(/(No tornado or severe thunderstorm warning or watch for New York right now\.|in force for New York\.)/.test(await text('#here-answer')), 'answer: ' + (await text('#here-answer')));
+  await go('/tornado-warnings?place=london');
+  await waitMain(/issues warnings only for the United States/);
+});
+
+await step('barometric pressure: the next three days, also outside the US', async () => {
+  await go('/barometric-pressure?place=london');
+  await page.waitForSelector('#pressure-outlook', { timeout: 15000 });
+  const t = await text('#pressure-outlook');
+  expect(/falling fast over the next day/.test(t) && /sharp drop of \d+ hPa in three hours/.test(t), 'outlook: ' + t);
+  expect(await page.$('#pressure-ahead svg[role="img"]'), 'outlook chart');
+});
+
+await step('river levels: high, normal or low for the date', async () => {
+  await go('/river-levels?place=new-york');
+  await page.waitForSelector('#rivers-summary', { timeout: 15000 });
+  expect(/Of 3 rivers with a long record near New York, 1 running high, 1 normal, 1 running low for [A-Z][a-z]+ \d+\./.test(await text('#rivers-summary')), 'summary: ' + (await text('#rivers-summary')));
+  await waitMain(/Much below normal for [A-Z][a-z]+ \d+: the usual flow on this date is 150 cubic feet per second to 300 cubic feet per second, from 77 years of records/);
+});
+
+await step('dew point, wind and fog outside the US: the weather model, labelled', async () => {
+  await go('/dew-point?place=london');
+  await waitMain(/Model value for/);
+  await waitMain(/Open-Meteo weather model/);
+  expect(!/These readings cover the United States/.test(await text('main')), 'no US-only dead end');
+  await go('/wind-forecast?place=london');
+  await waitMain(/Open-Meteo weather model/);
+  await go('/fog-visibility?place=london');
+  await waitMain(/Model value for/);
+});
+
+await step('elevation outside the US: from the terrain model', async () => {
+  await go('/elevation?place=london');
+  await waitMain(/115 ft \(35 m\)/);
+  await waitMain(/Copernicus 90 m terrain model/);
+});
+
 await step('questions people ask: shown on English pages, not on translations', async () => {
   await go('/earthquakes');
   await page.waitForSelector('#faq h3');
@@ -1249,7 +1296,7 @@ await step('disaster declarations: one per disaster, statewide included', async 
 await step('barometer: reading, tendency and chart', async () => {
   await go('/barometric-pressure?place=new-york');
   await waitMain(/30\.06 inHg, falling/);
-  expect((await page.$$('main figure polyline')).length === 1, 'chart');
+  expect((await page.$$('main figure:not(#pressure-ahead figure) polyline')).length >= 1, 'chart');
 });
 
 await step('dew point: comfort now and next two days', async () => {

@@ -118,7 +118,7 @@ export default function SunriseSunsetPage() {
       <PageHeader
         crumbs={
           locale === 'en'
-            ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: m.crumb }]
+            ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: m.crumb }]
             : [{ label: Object.values(COMMON_MESSAGES[locale].chrome.nav)[0]!, to: LOCALES[locale].prefix }, { label: m.crumb }]
         }
         title={m.title}

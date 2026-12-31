@@ -131,7 +131,7 @@ export default function PlacePage() {
       <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
         {mounted && <WeatherCard place={place} />}
 
-        <Card title="Tonight's sky" to={`/sky?${q}`} linkLabel="Moon, Sun and planets in detail">
+        <Card title="Tonight's sky" to={`/sky-tonight?${q}`} linkLabel="Moon, Sun and planets in detail">
           {!sky ? (
             <p className="text-muted">Calculating…</p>
           ) : (

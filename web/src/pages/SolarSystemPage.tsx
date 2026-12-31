@@ -31,7 +31,7 @@ export default function SolarSystemPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'The planets' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'The planets' }]}
         title="The planets now"
         lede="Where each planet is, how far away it is, how long its light takes to reach us, and the next date it is best placed for viewing."
       />
@@ -106,7 +106,7 @@ export default function SolarSystemPage() {
           </div>
         )}
         <p className="mt-3 text-sm text-muted">
-          Whether a planet is above your horizon tonight depends on where you are: see <Link to="/sky">tonight's sky</Link>. To remember
+          Whether a planet is above your horizon tonight depends on where you are: see <Link to="/sky-tonight">tonight's sky</Link>. To remember
           them in order from the Sun, try a <Link to="/planetary-mnemonic">planetary mnemonic</Link>. Everything about the planets on this site is gathered on <Link to="/planetary-science">planetary science</Link>.
         </p>
       </section>

@@ -84,14 +84,14 @@ export const QUIZZES: Quiz[] = [
         options: ['Exactly 12 hours each, everywhere', 'Close to 12 hours each, with day a little longer', 'Day is 16 hours in the north', 'It depends on the Moon'],
         answer: 1,
         why: 'Day and night are close to equal, but day is a few minutes longer because sunrise is counted from the top of the Sun’s disc and air bends sunlight over the horizon.',
-        more: { to: '/sky', label: 'Sunrise and sunset' },
+        more: { to: '/sky-tonight', label: 'Sunrise and sunset' },
       },
       {
         q: 'Why is the latest sunrise of the year not on the shortest day?',
         options: ['Clocks are wrong', 'Earth’s orbit is an ellipse and its axis is tilted, so solar noon drifts', 'Daylight saving time', 'Clouds'],
         answer: 1,
         why: 'Around the December solstice, solar noon gets later each day. So the earliest sunset comes before the solstice and the latest sunrise after it, even though the shortest day is the solstice itself.',
-        more: { to: '/sky', label: 'Sunrise and sunset' },
+        more: { to: '/sky-tonight', label: 'Sunrise and sunset' },
       },
       {
         q: 'At the North Pole, how many sunrises are there in a year?',
@@ -111,7 +111,7 @@ export const QUIZZES: Quiz[] = [
         options: ['Earth’s shadow', 'How much of the Moon’s sunlit side we can see', 'Clouds on the Moon', 'The Moon’s rotation'],
         answer: 1,
         why: 'Half the Moon is always lit by the Sun. As it orbits Earth we see more or less of that lit half. Earth’s shadow only falls on the Moon during a lunar eclipse.',
-        more: { to: '/sky', label: 'Moon phase today' },
+        more: { to: '/sky-tonight', label: 'Moon phase today' },
       },
       {
         q: 'Roughly how long from one full moon to the next?',

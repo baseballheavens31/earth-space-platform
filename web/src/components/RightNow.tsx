@@ -298,7 +298,7 @@ export default function RightNow({ quakes, nowMs }: { quakes: NormalizedEvent[] 
           />
         )}
         <Tile
-          to="/sky"
+          to="/sky-tonight"
           icon={<MoonStar className="h-4 w-4" />}
           label="The Moon"
           value={sky.moon.phaseName}

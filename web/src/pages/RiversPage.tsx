@@ -7,7 +7,8 @@ import { EmptyState, ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { USGS_WATER_BASE } from '../lib/config';
+import { USGS_STAT_BASE, USGS_WATER_BASE } from '../lib/config';
+import { classifyFlow, parseDayStats, statsUrl, type FlowClass } from '../lib/flowStats';
 
 const RADIUS_KM = 50;
 const ago = (iso: string, now: number) => {
@@ -40,11 +41,19 @@ function WeekChart({ id, name }: { id: string; name: string }) {
   const change = first > 0 ? ((last - first) / first) * 100 : 0;
   return (
     <figure className="mt-3">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Flow at ${name} over the last 7 days, from ${flow(lo)} to ${flow(hi)}; now ${flow(last)}.`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        role="img"
+        aria-label={`Flow at ${name} over the last 7 days, from ${flow(lo)} to ${flow(hi)}; now ${flow(last)}.`}
+      >
         <path d={d} fill="none" stroke="#3a86ff" strokeWidth="2" />
       </svg>
       <figcaption className="text-sm text-muted">
-        Last 7 days: {flow(lo)} to {flow(hi)}. {Math.abs(change) < 10 ? 'About steady over the week.' : `${change > 0 ? 'Up' : 'Down'} ${Math.round(Math.abs(change))}% since a week ago.`}
+        Last 7 days: {flow(lo)} to {flow(hi)}.{' '}
+        {Math.abs(change) < 10
+          ? 'About steady over the week.'
+          : `${change > 0 ? 'Up' : 'Down'} ${Math.round(Math.abs(change))}% since a week ago.`}
       </figcaption>
     </figure>
   );
@@ -59,7 +68,10 @@ export default function RiversPage() {
   const [open, setOpen] = useState<string | null>(null);
   const q = usePolled(
     useCallback(
-      (s: AbortSignal) => (covered ? fetchUsgsGaugesNear(place.lat, place.lon, RADIUS_KM, { baseUrl: USGS_WATER_BASE, signal: s }) : Promise.resolve([] as NearbyGauge[])),
+      (s: AbortSignal) =>
+        covered
+          ? fetchUsgsGaugesNear(place.lat, place.lon, RADIUS_KM, { baseUrl: USGS_WATER_BASE, signal: s })
+          : Promise.resolve([] as NearbyGauge[]),
       [place.lat, place.lon, covered],
     ),
     15 * 60_000,
@@ -70,13 +82,50 @@ export default function RiversPage() {
   const first = gauges.find((g) => g.flow);
   const shown = open ?? first?.id ?? null;
   const mi = (k: number) => Math.round(k * 0.621);
+  // How each river compares with the same date in past years (USGS daily statistics).
+  const flowIds = gauges.filter((g) => g.flow).map((g) => g.id);
+  const md = useMemo(() => {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, month: 'numeric', day: 'numeric' }).formatToParts(
+      new Date(nowMs),
+    );
+    return { m: Number(p.find((x) => x.type === 'month')!.value), d: Number(p.find((x) => x.type === 'day')!.value) };
+  }, [place.tz, Math.floor(nowMs / 3_600_000)]);
+  const stats = usePolled(
+    useCallback(
+      async (sig: AbortSignal) => {
+        if (!flowIds.length) return new Map();
+        const r = await fetch(statsUrl(USGS_STAT_BASE, flowIds), { signal: sig });
+        if (!r.ok) throw new Error(`Flow statistics unavailable (HTTP ${r.status})`);
+        return parseDayStats(await r.text(), md.m, md.d);
+      },
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [flowIds.join(','), md.m, md.d],
+    ),
+    6 * 3_600_000,
+    'flow statistics',
+    `st:${flowIds.join(',')}:${md.m}-${md.d}`,
+  );
+  const classOf = (g: NearbyGauge): FlowClass | null => {
+    const s = g.flow ? stats.data?.get(g.id) : undefined;
+    return s && g.flow ? classifyFlow(g.flow.value, s) : null;
+  };
+  const dateWord = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' }).format(new Date(2001, md.m - 1, md.d));
+  const classes = gauges.map(classOf).filter((c): c is FlowClass => c !== null);
+  const tally = (pred: (c: FlowClass) => boolean) => classes.filter(pred).length;
+  const COLOR: Record<FlowClass, string> = {
+    'much below normal': 'var(--color-warn)',
+    'below normal': 'var(--color-warn)',
+    normal: 'var(--color-ok)',
+    'above normal': 'var(--color-accent)',
+    'much above normal': 'var(--color-accent)',
+  };
 
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Floods', to: '/floods' }, { label: 'River levels' }]}
         title="River levels near me"
-        lede="Live water levels and flow at the USGS stream gauges nearest you, updated every 15 minutes or so, with how each river has changed over the past week."
+        lede="Live water levels and flow at the USGS stream gauges nearest you, whether each river is running high, normal or low for the date, and how it has changed over the past week."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -85,10 +134,26 @@ export default function RiversPage() {
       {covered && q.error && !q.data && <ErrorState title="River gauges are unavailable" message={q.error.message} onRetry={q.refresh} />}
       {covered && q.data && gauges.length === 0 && (
         <div className="mt-8">
-          <EmptyState title={`No USGS stream gauges reporting within ${mi(RADIUS_KM)} miles of ${place.name}`}>Try a nearby town on a river.</EmptyState>
+          <EmptyState title={`No USGS stream gauges reporting within ${mi(RADIUS_KM)} miles of ${place.name}`}>
+            Try a nearby town on a river.
+          </EmptyState>
         </div>
       )}
 
+      {gauges.length > 0 && classes.length > 0 && (
+        <p className="mt-8 max-w-prose font-display text-2xl leading-snug" id="rivers-summary">
+          {tally((c) => c === 'normal') === classes.length
+            ? `All ${classes.length} rivers with a long record near ${place.name} are flowing normally for ${dateWord}.`
+            : `Of ${classes.length} rivers with a long record near ${place.name}, ${[
+                [tally((c) => c.includes('above')), 'running high'],
+                [tally((c) => c === 'normal'), 'normal'],
+                [tally((c) => c.includes('below')), 'running low'],
+              ]
+                .filter(([n]) => (n as number) > 0)
+                .map(([n, w]) => `${n} ${w}`)
+                .join(', ')} for ${dateWord}.`}
+        </p>
+      )}
       {gauges.length > 0 && (
         <ul className="mt-8 list-none p-0">
           {gauges.map((g) => (
@@ -111,6 +176,15 @@ export default function RiversPage() {
                 )}
                 <span className="text-sm text-muted"> · {ago((g.flow ?? g.height)!.time, nowMs)}</span>
               </p>
+              {classOf(g) && (
+                <p className="mt-1 text-sm">
+                  <span className="font-medium" style={{ color: COLOR[classOf(g)!] }}>
+                    {classOf(g)![0]!.toUpperCase() + classOf(g)!.slice(1)}
+                  </span>{' '}
+                  for {dateWord}: the usual flow on this date is {flow(stats.data!.get(g.id)!.p25!)} to {flow(stats.data!.get(g.id)!.p75!)},
+                  from {stats.data!.get(g.id)!.years} years of records.
+                </p>
+              )}
               {g.flow && (
                 <>
                   {shown === g.id ? (
@@ -123,7 +197,11 @@ export default function RiversPage() {
                 </>
               )}
               <p className="mt-1 text-sm">
-                <a href={`https://waterdata.usgs.gov/monitoring-location/${g.id.replace(/^USGS-/, '')}/`} rel="noopener" className="underline underline-offset-4">
+                <a
+                  href={`https://waterdata.usgs.gov/monitoring-location/${g.id.replace(/^USGS-/, '')}/`}
+                  rel="noopener"
+                  className="underline underline-offset-4"
+                >
                   This gauge on the USGS site
                 </a>
               </p>
@@ -135,11 +213,13 @@ export default function RiversPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Reading a river gauge</h2>
         <p className="mt-3">
-          The water level (gage height) is measured against a fixed point at each gauge, so 6 ft at one gauge and 6 ft at another mean different things. Flow is how
-          much water passes each second; one cubic foot is about 7.5 gallons. A river can rise many feet after heavy rain upstream even where it is dry.
+          The water level (gage height) is measured against a fixed point at each gauge, so 6 ft at one gauge and 6 ft at another mean
+          different things. Flow is how much water passes each second; one cubic foot is about 7.5 gallons. A river can rise many feet after
+          heavy rain upstream even where it is dry.
         </p>
         <p className="mt-3">
-          For rivers above flood stage and official forecasts, see <Link to="/floods">river floods</Link>. Readings are provisional and can be revised.
+          For rivers above flood stage and official forecasts, see <Link to="/floods">river floods</Link>. Readings are provisional and can
+          be revised.
         </p>
         <p className="mt-3 text-sm text-muted">Source: US Geological Survey, Water Data for the Nation (provisional data).</p>
       </section>

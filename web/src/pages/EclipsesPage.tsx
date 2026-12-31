@@ -30,7 +30,7 @@ export default function EclipsesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Eclipses' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Eclipses' }]}
         title="Eclipses"
         lede="Every solar and lunar eclipse in the next five years, and exactly what each one will look like from where you are: how much of the Sun is covered, how long totality lasts, and whether the Moon is up."
       />
@@ -123,7 +123,7 @@ export default function EclipsesPage() {
         <a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noreferrer">
           NASA's eclipse catalogue
         </a>
-        . See also <Link to="/meteor-showers">meteor showers</Link> and <Link to="/sky">tonight's Sun, Moon and planets</Link>.
+        . See also <Link to="/meteor-showers">meteor showers</Link> and <Link to="/sky-tonight">tonight's Sun, Moon and planets</Link>.
       </p>
     </div>
   );

@@ -28,7 +28,7 @@ export interface MeteorShowerMessages {
 const en: MeteorShowerMessages = {
   metaTitle: (n, y) => `${n} ${y}: peak, best time and where to look`,
   description: (n, y, z) =>
-    `When the ${n} meteor shower peaks in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.`,
+    (`When the ${n} meteor shower peaks in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.`.length <= 165 ? `When the ${n} meteor shower peaks in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.` : `When the ${n} peak in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.`),
   title: (n, y) => `${n} ${y}`,
   lede: (n, p) =>
     `The ${n} peak around ${p}. Here is when to watch from your place, how many meteors to expect and how the Moon and clouds will be.`,

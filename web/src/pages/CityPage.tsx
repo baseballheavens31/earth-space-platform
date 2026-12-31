@@ -1,4 +1,6 @@
 import { Y } from '../lib/routeMeta';
+import { FaqSection } from '../components/PageFaq';
+import { cityFaq } from '../lib/cityFaq';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { eclipseSlug, lunarEclipseView, solarEclipseAt, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
@@ -129,8 +131,8 @@ export default function CityPage() {
           </dl>
         )}
         <p className="mt-4">
-          <Link to={go('/sky')}>{m.skyLink}</Link>
-          {en('/sky')} · <Link to={go('/golden-hour')}>{m.lightLink}</Link>
+          <Link to={go('/sky-tonight')}>{m.skyLink}</Link>
+          {en('/sky-tonight')} · <Link to={go('/golden-hour')}>{m.lightLink}</Link>
           {en('/golden-hour')}
         </p>
       </section>
@@ -279,6 +281,7 @@ export default function CityPage() {
         (CC BY 4.0).
       </p>
       <LocaleNote />
+      {locale === 'en' && <FaqSection items={cityFaq({ name, lat: city.lat, lon: city.lon, tz: city.tz }, year)} />}
     </div>
   );
 }

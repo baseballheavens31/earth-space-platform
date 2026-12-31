@@ -1,6 +1,6 @@
-import { haversineKm, ProviderError } from '@esi/core';
+import { haversineKm, ProviderError, inNwsCoverage } from '@esi/core';
 import { parseGridSeries, type SeriesValue } from '@esi/core';
-import { NWS_BASE } from './config';
+import { NWS_BASE, OPEN_METEO_FORECAST_BASE } from './config';
 
 // ---------- NWS station observations and forecast grid ----------
 
@@ -80,12 +80,68 @@ export interface NwsLocal {
   station: Station | null;
   obs: Obs[];
   grid: Record<string, SeriesValue[]>;
+  /** Where the numbers came from: NWS stations and grid (US), or the Open-Meteo weather model (everywhere else). */
+  source?: 'nws' | 'model';
+}
+
+const MODEL_VARS = 'temperature_2m,dew_point_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility,cloud_cover,pressure_msl';
+
+/** Open-Meteo hourly values in the same shape as the NWS: past hours as observations, every hour as a one-hour grid value. */
+export function modelLocal(body: unknown, nowMs: number): NwsLocal | null {
+  const h = (body as { hourly?: Record<string, (number | null)[] | string[]> })?.hourly;
+  const time = h?.time as string[] | undefined;
+  if (!h || !time?.length) return null;
+  const col = (k: string, i: number) => {
+    const v = (h[k] as (number | null)[] | undefined)?.[i];
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  };
+  const ts = time.map((t) => Date.parse(`${t}:00Z`));
+  const layer = (k: string): SeriesValue[] =>
+    ts.flatMap((t, i) => {
+      const v = col(k, i);
+      return v === null ? [] : [{ start: t, end: t + 3_600_000, value: v }];
+    });
+  const grid: Record<string, SeriesValue[]> = {
+    temperature: layer('temperature_2m'),
+    dewpoint: layer('dew_point_2m'),
+    relativeHumidity: layer('relative_humidity_2m'),
+    windSpeed: layer('wind_speed_10m'),
+    windGust: layer('wind_gusts_10m'),
+    windDirection: layer('wind_direction_10m'),
+    visibility: layer('visibility'),
+    skyCover: layer('cloud_cover'),
+  };
+  const obs: Obs[] = ts
+    .map((t, i) => ({ t, i }))
+    .filter(({ t }) => t <= nowMs)
+    .map(({ t, i }) => ({
+      t,
+      tempC: col('temperature_2m', i),
+      dewC: col('dew_point_2m', i),
+      rh: col('relative_humidity_2m', i),
+      pressHpa: col('pressure_msl', i),
+      windKmh: col('wind_speed_10m', i),
+      gustKmh: col('wind_gusts_10m', i),
+      windDir: col('wind_direction_10m', i),
+      visM: col('visibility', i),
+      text: '',
+    }));
+  return { station: null, obs, grid, source: 'model' };
 }
 
 const GRID_LAYERS = ['temperature', 'dewpoint', 'relativeHumidity', 'windSpeed', 'windGust', 'windDirection', 'visibility', 'skyCover'] as const;
 
 /** The nearest observing station's last three days, and the forecast grid's hourly layers. Null outside NWS coverage. */
 export async function loadNwsLocal(lat: number, lon: number, signal: AbortSignal, withObs = true): Promise<NwsLocal | null> {
+  // The NWS covers only the US and its territories; everywhere else, the Open-Meteo model in the same shape.
+  if (!inNwsCoverage(lat, lon)) {
+    const r = await fetch(
+      `${OPEN_METEO_FORECAST_BASE}/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&hourly=${MODEL_VARS}&past_days=3&forecast_days=3&timezone=GMT`,
+      { signal },
+    );
+    if (!r.ok) throw new ProviderError('http', `The weather model is unavailable right now (HTTP ${r.status}).`, r.status);
+    return modelLocal(await r.json(), Date.now());
+  }
   const point = (await nws(`${NWS_BASE}/points/${lat.toFixed(4)},${lon.toFixed(4)}`, signal)) as { properties?: Record<string, unknown> } | null;
   if (!point?.properties) return null;
   const gridUrl = sameHost(point.properties.forecastGridData);
@@ -107,7 +163,7 @@ export async function loadNwsLocal(lat: number, lon: number, signal: AbortSignal
       break;
     }
   }
-  return { station, obs, grid };
+  return { station, obs, grid, source: 'nws' };
 }
 
 /** Hourly values from a grid layer for the next `hours` hours. */

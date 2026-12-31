@@ -30,7 +30,7 @@ export default function CosmicTimelinePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space', to: '/sky' }, { label: 'Cosmic timeline' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space', to: '/sky-tonight' }, { label: 'Cosmic timeline' }]}
         title="The history of the universe in one year"
         lede="Squeeze all 13.8 billion years since the Big Bang into a single calendar year, and the Sun forms in September, dinosaurs vanish on December 30, and all of recorded history fits in the last 12 seconds."
       />

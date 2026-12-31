@@ -78,7 +78,7 @@ export default function StargazingPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Stargazing' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Stargazing' }]}
         title="Stargazing forecast"
         lede="The best night this week to see the stars from your place, anywhere in the world, and the best hours in it, from the cloud forecast, the Moon and how long it is truly dark."
       />
@@ -222,7 +222,7 @@ export default function StargazingPage() {
             </p>
           </section>
           <p className="mt-6 text-sm text-muted">
-            What to look for: <Link to="/sky">planets tonight</Link>, <Link to="/sky-chart">the star chart</Link>,{' '}
+            What to look for: <Link to="/sky-tonight">planets tonight</Link>, <Link to="/sky-chart">the star chart</Link>,{' '}
             <Link to="/meteor-showers">meteor showers</Link>, <Link to="/iss-tracker">the space station</Link>.
           </p>
         </>

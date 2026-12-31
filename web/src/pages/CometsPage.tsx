@@ -75,7 +75,7 @@ export default function CometsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Comets' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Comets' }]}
         title="Comets"
         lede="Which comets are brightest right now, whether you can see them from where you are, and which are expected to brighten over the next year."
       />
@@ -204,7 +204,7 @@ export default function CometsPage() {
         <h3 className="mt-8 font-display text-2xl">How to see one</h3>
         <p className="mt-3">
           Use the best time and direction from the table, from somewhere dark and away from lights, with the Moon out of the way if you can
-          (see <Link to="/sky">tonight’s Moon</Link>). A comet looks like a small fuzzy smudge, not a moving streak: it moves against the stars
+          (see <Link to="/sky-tonight">tonight’s Moon</Link>). A comet looks like a small fuzzy smudge, not a moving streak: it moves against the stars
           only from night to night. Binoculars help with anything fainter than about magnitude 5.
         </p>
       </section>

@@ -159,7 +159,7 @@ export default function EclipseEventPage() {
     locale === 'en'
       ? [
           { label: m.crumbs.home, to: '/' },
-          { label: m.crumbs.sky, to: '/sky' },
+          { label: m.crumbs.sky, to: '/sky-tonight' },
           { label: m.crumbs.eclipses, to: '/eclipses' },
           { label: f.utcDate(e.peak) },
         ]

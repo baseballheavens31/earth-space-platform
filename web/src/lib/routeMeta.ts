@@ -47,10 +47,10 @@ export const STATIC_ROUTES: RouteMeta[] = [
       "Will the northern lights be visible tonight? The Kp index now, NOAA's 3-day aurora and geomagnetic storm forecast, solar wind and a live view of the Sun.",
   },
   {
-    path: '/sky',
-    title: 'Moon phase tonight, sunrise, sunset and planets',
+    path: '/sky-tonight',
+    title: "What's in the sky tonight: planets, Moon and space station",
     description:
-      "Tonight's Moon phase and moonrise, today's sunrise, sunset and twilight, and which planets you can see tonight, calculated for your location.",
+      "Which planets you can see tonight from your place and when, the Moon's phase and moonrise, sunset and twilight, and space station passes.",
   },
   {
     path: '/place',
@@ -798,19 +798,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/dew-point',
     title: 'Humidity and dew point near me: how muggy will it feel?',
     description:
-      'The dew point and relative humidity now at the nearest station, what they feel like, and the comfort forecast for the next two days.',
+      'The dew point and relative humidity now for any place, what they feel like, and the comfort forecast for the next two days.',
   },
   {
     path: '/wind-forecast',
     title: 'Wind forecast near me: speed, gusts and direction by hour',
     description:
-      'Hour-by-hour wind speed, gusts and direction for the next two days from the National Weather Service, with the windiest time and what it feels like.',
+      'Hour-by-hour wind speed, gusts and direction for the next two days for any place, with the windiest time and what each wind speed feels like.',
   },
   {
     path: '/fog-visibility',
     title: 'Fog and visibility near me: now and the next 48 hours',
     description:
-      'How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days.',
+      'How far you can see right now and when fog is expected over the next two days, for any place, with what each level of visibility means.',
   },
   {
     path: '/planet-conjunctions',

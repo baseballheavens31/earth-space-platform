@@ -48,7 +48,7 @@ export default function FullMoonsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Full moons' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Full moons' }]}
         title="Full moon calendar"
         lede="Every full moon of the next twelve months, with the time where you are, its traditional name and how close it comes to Earth."
       />
@@ -189,7 +189,7 @@ export default function FullMoonsPage() {
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Calculated with astronomy-engine. See also <Link to="/sky">tonight’s Moon phase and moonrise</Link>,{' '}
+        Calculated with astronomy-engine. See also <Link to="/sky-tonight">tonight’s Moon phase and moonrise</Link>,{' '}
         <Link to="/eclipses">eclipses</Link> and <Link to="/seasons">solstices and equinoxes</Link>.
       </p>
     </div>

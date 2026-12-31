@@ -169,7 +169,7 @@ export default function SeasonsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Solstices and equinoxes' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Solstices and equinoxes' }]}
         title="Solstices and equinoxes"
         lede="When the seasons turn, to the minute, in your time zone, which season you are in and how many days are left, how the daylight is changing, and how long the day is where you are on each one."
       />
@@ -337,7 +337,7 @@ export default function SeasonsPage() {
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
         Calculated with astronomy-engine, matching the times published by the US Naval Observatory to the minute. See also{' '}
-        <Link to="/sky">today’s sunrise and sunset</Link>, <Link to="/golden-hour">golden hour</Link> and <Link to="/full-moons">full moons</Link>
+        <Link to="/sky-tonight">today’s sunrise and sunset</Link>, <Link to="/golden-hour">golden hour</Link> and <Link to="/full-moons">full moons</Link>
         .
       </p>
     </div>

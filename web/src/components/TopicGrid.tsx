@@ -117,7 +117,7 @@ const ICONS: Record<string, ReactNode> = {
   '/wildlife': <Bird />,
   '/golden-hour': <Rainbow />,
   '/aurora-forecast': <Sun />,
-  '/sky': <MoonStar />,
+  '/sky-tonight': <MoonStar />,
   '/planets': <Orbit />,
   '/meteor-showers': <Sparkles />,
   '/eclipses': <Eclipse />,

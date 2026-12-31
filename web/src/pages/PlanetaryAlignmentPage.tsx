@@ -181,7 +181,7 @@ export default function PlanetaryAlignmentPage() {
         </ul>
         <p className="mt-6">
           See where each planet is today on <Link to="/planetary-positions">planetary positions</Link>, which planets are up tonight on{' '}
-          <Link to="/sky">tonight’s sky</Link>, and when two planets pass close together on{' '}
+          <Link to="/sky-tonight">tonight’s sky</Link>, and when two planets pass close together on{' '}
           <Link to="/planet-conjunctions">planet conjunctions</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">

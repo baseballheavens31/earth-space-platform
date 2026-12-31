@@ -52,7 +52,7 @@ export default function MeteorShowersPage() {
       <PageHeader
         crumbs={
           locale === 'en'
-            ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Meteor showers' }]
+            ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Meteor showers' }]
             : [{ label: Object.values(COMMON_MESSAGES[locale].chrome.nav)[0]!, to: LOCALES[locale].prefix }, { label: m.crumb }]
         }
         title={m.title}
@@ -151,7 +151,7 @@ export default function MeteorShowersPage() {
           <a href="https://www.imo.net/resources/calendar/" target="_blank" rel="noreferrer">
             International Meteor Organization
           </a>
-          . See also <Link to="/eclipses">eclipses</Link> and <Link to="/sky">tonight's Sun, Moon and planets</Link>.
+          . See also <Link to="/eclipses">eclipses</Link> and <Link to="/sky-tonight">tonight's Sun, Moon and planets</Link>.
         </p>
       ) : (
         <>

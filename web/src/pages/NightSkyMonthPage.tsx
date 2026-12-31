@@ -56,7 +56,7 @@ export default function NightSkyMonthPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky' }, { label: 'Night sky this month' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Night sky this month' }]}
         title="Night sky this month"
         lede="What to look for this month from your place: which planets are up after dark and before dawn, the Moon’s phases and close passes, meteor showers and eclipses, worked out for where you are."
       />

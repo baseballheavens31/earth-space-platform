@@ -40,7 +40,7 @@ export default function FogVisibilityPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Fog and visibility' }]}
         title="Fog and visibility near me"
-        lede="How far you can see right now at the nearest weather station, and when the National Weather Service expects fog over the next two days."
+        lede="How far you can see right now and when fog is expected over the next two days, anywhere: from the nearest weather station and the National Weather Service in the US, and a global weather model elsewhere."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -59,7 +59,7 @@ export default function FogVisibilityPage() {
             {last && (
               <p className="mt-2">
                 {spread !== null ? `The air is ${Math.round(spread)}°F above its dew point${spread <= 3 ? ', close enough for fog to form if it cools a little more' : ''}. ` : ''}
-                Reading at {fmt(last.t)}{q.data.station ? `, ${q.data.station.name}` : ''}.
+                {q.data.source === 'model' ? `Model value for ${fmt(last.t)}.` : `Reading at ${fmt(last.t)}${q.data.station ? `, ${q.data.station.name}` : ''}.`}
               </p>
             )}
           </section>
@@ -90,7 +90,7 @@ export default function FogVisibilityPage() {
         <p className="mt-3">
           Driving in fog: use low beams (high beams reflect back), slow down, leave extra room, and never stop in a travel lane. See <Link to="/dew-point">humidity and dew point</Link> and <Link to="/alerts">weather alerts</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Data: National Weather Service station observations and the forecast grid’s visibility layer.</p>
+        {q.data?.source === 'model' ? <p className="mt-3 text-sm text-muted">Outside the US: hourly values from the Open-Meteo weather model (CC BY 4.0) for this spot, not a station reading.</p> : <p className="mt-3 text-sm text-muted">Data: National Weather Service station observations and the forecast grid’s visibility layer.</p>}
       </section>
     </div>
   );

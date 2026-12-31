@@ -68,6 +68,11 @@
       "source": "/world-tides",
       "destination": "/tide-times",
       "permanent": true
+    },
+    {
+      "source": "/sky",
+      "destination": "/sky-tonight",
+      "permanent": true
     }
   ],
   "rewrites": [

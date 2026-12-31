@@ -77,7 +77,7 @@ function Moon({ w }: { w: W }) {
   useEffect(() => setNow(new Date()), []);
   const m = useMemo(() => (now ? moonState(now) : null), [now]);
   return (
-    <Frame title={t.moon} href={back(w.locale, w.locale === 'es' ? '/full-moons' : '/sky')}>
+    <Frame title={t.moon} href={back(w.locale, w.locale === 'es' ? '/full-moons' : '/sky-tonight')}>
       {m && (
         <div className="mt-2 flex items-center gap-4">
           <svg viewBox="-50 -50 100 100" className="h-16 w-16 shrink-0" aria-hidden="true">

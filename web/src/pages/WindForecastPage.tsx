@@ -29,7 +29,7 @@ export default function WindForecastPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Wind forecast' }]}
         title="Wind forecast near me"
-        lede="Hour-by-hour wind speed, gusts and direction for the next two days from the National Weather Service, with the windiest time and what each wind speed feels like."
+        lede="Hour-by-hour wind speed, gusts and direction for the next two days, anywhere (from the National Weather Service in the US and a global weather model elsewhere), with the windiest time and what each wind speed feels like."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -86,7 +86,7 @@ export default function WindForecastPage() {
           Wind direction is where the wind comes from: a north wind blows from the north. Gusts are short bursts, usually 30 to 50% stronger than the average. See
           also the <Link to="/barometric-pressure">barometer</Link> and <Link to="/alerts">weather alerts</Link> for wind advisories.
         </p>
-        <p className="mt-3 text-sm text-muted">Data: National Weather Service forecast grid (2.5 km), converted from km/h. Winds are for 10 m (33 ft) above open ground.</p>
+        {q.data?.source === 'model' ? <p className="mt-3 text-sm text-muted">Outside the US: hourly values from the Open-Meteo weather model (CC BY 4.0) for this spot, not a station reading. Winds are for 10 m (33 ft) above open ground.</p> : <p className="mt-3 text-sm text-muted">Data: National Weather Service forecast grid (2.5 km), converted from km/h. Winds are for 10 m (33 ft) above open ground.</p>}
       </section>
     </div>
   );

@@ -44,7 +44,7 @@ const en: WorldTidesMessages = {
   crumb: 'Tides',
   metaTitle: 'Tide times for any coast: official tables and 3-day forecast',
   description:
-    'High and low tide times and heights for the coming days at any coast: official predictions for Ireland, Norway and New Zealand, and an ocean-model estimate everywhere else.',
+    'High and low tide times for the next days at any coast: official NOAA tables in the US, official tables in Ireland, Norway and New Zealand, a model elsewhere.',
   title: 'Tide times',
   lede: 'High and low tides for the coming days at any coast, and whether the water is rising or falling now: official predictions where a national service publishes them openly, an ocean-model estimate everywhere else.',
   warning:

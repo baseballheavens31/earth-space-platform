@@ -48,7 +48,7 @@ export const MILESTONES: Milestone[] = [
   { date: '07-12', year: 2022, text: 'The first full-colour images from the James Webb Space Telescope were released.' },
   { date: '07-14', year: 2015, text: 'New Horizons flew past Pluto, showing mountains of ice and a heart-shaped plain.' },
   { date: '07-16', year: 1994, text: 'The first pieces of comet Shoemaker–Levy 9 slammed into Jupiter.', link: '/comets' },
-  { date: '07-20', year: 1969, text: 'Apollo 11’s Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon.', link: '/sky' },
+  { date: '07-20', year: 1969, text: 'Apollo 11’s Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon.', link: '/sky-tonight' },
   { date: '07-20', year: 1976, text: 'Viking 1 made the first successful landing on Mars, seven years to the day after Apollo 11.' },
   { date: '08-06', year: 2012, text: 'NASA’s Curiosity rover landed in Gale Crater on Mars (UTC date).' },
   { date: '08-20', year: 1977, text: 'Voyager 2 was launched; it is the only spacecraft to visit Uranus and Neptune.' },
@@ -74,9 +74,9 @@ export const MILESTONES: Milestone[] = [
   { date: '11-26', year: 2018, text: 'NASA’s InSight landed on Mars to listen for marsquakes.' },
   { date: '12-02', year: 1993, text: 'Astronauts launched on the first mission to fix the Hubble Space Telescope’s blurry mirror.' },
   { date: '12-07', year: 1972, text: 'The Apollo 17 crew took “The Blue Marble”, one of the most reproduced photographs ever.', link: '/earth-from-space' },
-  { date: '12-14', year: 1972, text: 'Gene Cernan left the Moon, the last person to walk on it so far.', link: '/sky' },
+  { date: '12-14', year: 1972, text: 'Gene Cernan left the Moon, the last person to walk on it so far.', link: '/sky-tonight' },
   { date: '12-21', year: 1968, text: 'Apollo 8 launched, carrying the first people to leave Earth orbit and circle the Moon.' },
-  { date: '12-24', year: 1968, text: 'Apollo 8’s Bill Anders photographed “Earthrise” over the Moon’s horizon.', link: '/sky' },
+  { date: '12-24', year: 1968, text: 'Apollo 8’s Bill Anders photographed “Earthrise” over the Moon’s horizon.', link: '/sky-tonight' },
   { date: '12-25', year: 2021, text: 'The James Webb Space Telescope was launched.' },
 ];
 

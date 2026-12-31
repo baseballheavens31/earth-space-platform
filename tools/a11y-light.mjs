@@ -8,7 +8,7 @@ const pages = [
   ['monitor', '/earthquakes?period=week'],
   ['event', '/earthquakes/test0001'],
   ['sw', '/aurora-forecast'],
-  ['sky', '/sky?place=new-york'],
+  ['sky-tonight', '/sky-tonight?place=new-york'],
   ['learn', '/learn/magnitude'],
   ['coverage', '/coverage'],
   ['method', '/methodology'],

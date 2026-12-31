@@ -226,14 +226,14 @@ export const SKY: Record<string, Faq[]> = {
   '/night-sky': [
     {
       q: 'What can I see in the night sky this month?',
-      a: 'This page lists the planets in the evening and morning sky, the Moon’s phases, meteor showers, eclipses and close meetings of planets this month. For tonight from your place, see [what’s in the sky tonight](/sky).',
+      a: 'This page lists the planets in the evening and morning sky, the Moon’s phases, meteor showers, eclipses and close meetings of planets this month. For tonight from your place, see [what’s in the sky tonight](/sky-tonight).',
     },
     {
       q: 'What is the brightest thing in the night sky after the Moon?',
       a: 'Venus, when it is up. Next come Jupiter and, at times, Mars. The brightest star is Sirius.',
     },
   ],
-  '/sky': [
+  '/sky-tonight': [
     {
       q: 'What planets can I see tonight?',
       a: 'The table above lists each planet’s visible window tonight from your place, its best time, height and direction, brightness and the constellation it is in. Venus, Jupiter, Mars and Saturn are easy to see with the naked eye when up; Mercury only low in twilight.',
@@ -348,7 +348,7 @@ export const SKY: Record<string, Faq[]> = {
   '/planets': [
     {
       q: 'Which planets are visible tonight?',
-      a: 'See [what’s in the sky tonight](/sky) for each planet’s window from your place. This page lists how far each planet is now and its next best viewing date (opposition for the outer planets, greatest elongation for Mercury and Venus).',
+      a: 'See [what’s in the sky tonight](/sky-tonight) for each planet’s window from your place. This page lists how far each planet is now and its next best viewing date (opposition for the outer planets, greatest elongation for Mercury and Venus).',
     },
     {
       q: 'What is opposition?',

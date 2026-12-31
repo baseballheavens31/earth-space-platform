@@ -107,7 +107,7 @@ export const DIVISIONS: Division[] = [
       'Solar and lunar eclipses, worldwide and from a chosen place',
       'Meteor shower peaks with moonlight and radiant height for a chosen place',
     ],
-    href: '/sky',
+    href: '/sky-tonight',
     targetPhase: 4,
     keywords: ['eclipse', 'meteor shower', 'moon phase', 'comet', 'black hole', 'galaxy', 'constellation'],
   },
