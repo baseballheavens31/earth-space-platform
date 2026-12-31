@@ -219,9 +219,9 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
                     key={i}
                     d={path({ type: 'LineString', coordinates: ring }) ?? ''}
                     fill="none"
-                    stroke="#8cffc8"
-                    strokeOpacity="0.55"
-                    strokeWidth={R * 0.13}
+                    stroke="#9dffcf"
+                    strokeOpacity="0.85"
+                    strokeWidth={R * 0.15}
                     strokeLinecap="round"
                   />
                 ))}
@@ -288,13 +288,15 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
               ],
               [
                 'storms',
-                `Tropical storms${stormsQ.data ? ` (${storms.length})` : ''}`,
+                stormsQ.data && storms.length === 0
+                  ? 'No tropical storms now'
+                  : `Tropical storms${stormsQ.data ? ` (${storms.length})` : ''}`,
                 <span key="s" className="inline-block h-2.5 w-2.5 rounded-full bg-white ring-1 ring-border" aria-hidden="true" />,
               ],
               [
                 'aurora',
                 kpNow ? `Aurora zone, Kp ${kpThirds(kpNow.kp)}` : 'Aurora zone',
-                <span key="a" className="inline-block h-2.5 w-2.5 rounded-full bg-[#8cffc8]" aria-hidden="true" />,
+                <span key="a" className="inline-block h-2.5 w-2.5 rounded-full bg-[#9dffcf]" aria-hidden="true" />,
               ],
             ] as const
           ).map(([k, l, dot]) => (
