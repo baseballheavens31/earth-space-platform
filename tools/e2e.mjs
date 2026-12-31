@@ -2510,7 +2510,7 @@ await step('privacy, terms and about pages, linked from every footer', async () 
 
 await step('city pages in four languages, with local city names and accent-free search', async () => {
   await go('/es/ciudades/united-kingdom/london');
-  await waitMain(/Londres: el Sol, la Luna y el cielo/);
+  await waitMain(/Londres: amanecer, atardecer, Luna y cielo/);
   await waitMain(/Amanecer/);
   await waitMain(/Auroras boreales en Londres/);
   expect(await page.$('main a[href^="/es/eclipses/"]'), 'Spanish city page links to Spanish eclipse pages');
@@ -2518,12 +2518,12 @@ await step('city pages in four languages, with local city names and accent-free 
   await page.type('main input[type="search"]', 'bogota');
   await waitMain(/Bogotá/);
   await go('/pt/cidades/egypt/cairo');
-  await waitMain(/Cairo: o Sol, a Lua e o céu/);
+  await waitMain(/Cairo: nascer e pôr do sol, Lua e céu/);
   await go('/de/staedte/china/beijing');
-  await waitMain(/Peking: Sonne, Mond und Himmel/);
+  await waitMain(/Peking: Sonnenaufgang, Sonnenuntergang, Mond und Himmel/);
   await waitMain(/Sonnenaufgang/);
   await go('/fr/villes/egypt/cairo');
-  await waitMain(/Le Caire : le Soleil, la Lune et le ciel/);
+  await waitMain(/Le Caire : lever et coucher du soleil, Lune et ciel/);
   await go('/fr/villes');
   await page.type('main input[type="search"]', 'pekin');
   await waitMain(/Pékin/);

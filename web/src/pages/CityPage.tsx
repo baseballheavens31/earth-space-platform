@@ -5,8 +5,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { eclipseSlug, lunarEclipseView, solarEclipseAt, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
 import { seasonsOf } from '@esi/core/calendar';
-import { moonRiseSet, moonState, sunDay } from '@esi/core/sky';
+import { moonRiseSet, moonState, nextQuarters, sunDay } from '@esi/core/sky';
+import { offsetMinutes } from '@esi/core/dst';
 import { CityAurora } from '../components/CityAurora';
+import { CitySunMonth } from '../components/CitySunMonth';
+import { CityWeatherNow } from '../components/CityWeatherNow';
+import { changeText, changeWallTimes, nextClockChange, utcOffsetLabel } from '../lib/citySky';
+import { point8, sunAzAlt } from '../lib/sunExtras';
+import { SUN_MESSAGES } from '../i18n/messages/sun';
+import { DST_MESSAGES } from '../i18n/messages/dst';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -49,7 +56,18 @@ export default function CityPage() {
   const today = useMemo(() => {
     if (!city || !mounted) return null;
     const start = startOfLocalDay(now, city.tz);
-    return { sun: sunDay(city.lat, city.lon, start), moon: moonState(now), moonRS: moonRiseSet(city.lat, city.lon, start) };
+    const sun = sunDay(city.lat, city.lon, start);
+    const before = sunDay(city.lat, city.lon, startOfLocalDay(new Date(start.getTime() - 12 * 3_600_000), city.tz)).dayLengthMin;
+    return {
+      sun,
+      change: sun.dayLengthMin !== null && before !== null ? sun.dayLengthMin - before : null,
+      noonAlt: sun.solarNoon ? sunAzAlt(city.lat, city.lon, sun.solarNoon).alt : null,
+      moon: moonState(now),
+      moonRS: moonRiseSet(city.lat, city.lon, start),
+      fullMoon: nextQuarters(now, 4).find((q) => q.quarter === 'full')?.time ?? null,
+      offset: offsetMinutes(city.tz, now),
+      clockChange: nextClockChange(city.tz, now),
+    };
   }, [city, mounted, now]);
 
   // The year's pattern and coming eclipses are fixed astronomy, so they are in the prerendered page.
@@ -89,6 +107,23 @@ export default function CityPage() {
   const en = (to: string) => (locale !== 'en' && !to.startsWith(`/${locale}`) ? m.inEnglish : '');
   const go = (path: string) => `${local(path, locale)}?${q}`;
   const maxMin = Math.max(...yearly.months.map((m) => m.min), 1);
+  const sm = SUN_MESSAGES[locale];
+  const dm = DST_MESSAGES[locale];
+  const dir = (d: Date) => {
+    const az = sunAzAlt(city.lat, city.lon, d).az;
+    return `${sm.dirs[point8(az)]} (${Math.round(az)}°)`;
+  };
+  const wall = (hhmm: string) => {
+    const [h, mi] = hhmm.split(':').map(Number) as [number, number];
+    return new Intl.DateTimeFormat(intl, { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' }).format(
+      new Date(Date.UTC(2000, 0, 1, h, mi)),
+    );
+  };
+  const nowLine = new Intl.DateTimeFormat(intl, { timeZone: city.tz, weekday: 'long', month: 'long', day: 'numeric' }).format(now);
+  const tile = 'border-t border-border pt-3';
+  // The visitor's own clock against the city's: "9 h ahead of you". Only after load (the build has no visitor).
+  const youDiff = today ? today.offset + now.getTimezoneOffset() : null;
+  const diffText = (min: number) => `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
   const north = city.lat >= 0;
 
   return (
@@ -106,30 +141,68 @@ export default function CityPage() {
         {!today ? (
           <p className="mt-3 text-muted">{m.working}</p>
         ) : (
-          <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">{m.sunrise}</dt>
-              <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunrise)}</dd>
-            </div>
-            <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">{m.sunset}</dt>
-              <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunset)}</dd>
-            </div>
-            <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">{m.dayLength}</dt>
-              <dd className="mt-1 font-display text-3xl">
-                {today.sun.dayLengthMin !== null ? hm(today.sun.dayLengthMin) : today.sun.regime === 'polar-day' ? m.allDay : m.noSunrise}
-              </dd>
-            </div>
-            <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">{m.moon}</dt>
-              <dd className="mt-1 font-display text-2xl leading-snug">
-                {w.phases[today.moon.phaseName] ?? today.moon.phaseName},{' '}
-                {m.lit(locale === 'en' ? `${Math.round(today.moon.illuminatedFraction * 100)}%` : f.pct(today.moon.illuminatedFraction))}
-              </dd>
-              <dd className="text-sm text-muted">{m.moonRiseSet(clock(today.moonRS.moonrise), clock(today.moonRS.moonset))}</dd>
-            </div>
-          </dl>
+          <>
+            <p className="mt-3 text-lg" id="city-clock">
+              {m.localTime}: <strong className="font-display text-2xl">{clock(now)}</strong>, {nowLine} ({utcOffsetLabel(today.offset)}
+              {youDiff !== null && `, ${m.vsYou(diffText(Math.abs(youDiff)), youDiff === 0 ? null : youDiff > 0)}`})
+            </p>
+            <p className="mt-1 text-sm text-muted" id="city-clock-change">
+              {today.clockChange
+                ? (today.clockChange.direction === 'forward' ? dm.forward : dm.back)(
+                    day(today.clockChange.at),
+                    wall(changeWallTimes(today.clockChange).before),
+                    wall(changeWallTimes(today.clockChange).after),
+                  )
+                : dm.none(name).replace(/\.$/, '')}
+              . <Link to={dm.path}>{dm.crumb}</Link>
+            </p>
+            <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className={tile}>
+                <dt className="text-sm text-muted">{m.sunrise}</dt>
+                <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunrise)}</dd>
+                {today.sun.sunrise && <dd className="text-sm text-muted">{dir(today.sun.sunrise)}</dd>}
+              </div>
+              <div className={tile}>
+                <dt className="text-sm text-muted">{m.sunset}</dt>
+                <dd className="mt-1 font-display text-3xl">{clock(today.sun.sunset)}</dd>
+                {today.sun.sunset && <dd className="text-sm text-muted">{dir(today.sun.sunset)}</dd>}
+              </div>
+              <div className={tile}>
+                <dt className="text-sm text-muted">{m.dayLength}</dt>
+                <dd className="mt-1 font-display text-3xl">
+                  {today.sun.dayLengthMin !== null ? hm(today.sun.dayLengthMin) : today.sun.regime === 'polar-day' ? m.allDay : m.noSunrise}
+                </dd>
+                {today.change !== null && (
+                  <dd className="text-sm text-muted">{m.vsYesterday(changeText(today.change).slice(1), today.change >= 0)}</dd>
+                )}
+              </div>
+              <div className={tile}>
+                <dt className="text-sm text-muted">{m.moon}</dt>
+                <dd className="mt-1 font-display text-2xl leading-snug">
+                  {w.phases[today.moon.phaseName] ?? today.moon.phaseName},{' '}
+                  {m.lit(locale === 'en' ? `${Math.round(today.moon.illuminatedFraction * 100)}%` : f.pct(today.moon.illuminatedFraction))}
+                </dd>
+                <dd className="text-sm text-muted">{m.moonRiseSet(clock(today.moonRS.moonrise), clock(today.moonRS.moonset))}</dd>
+                {today.fullMoon && <dd className="text-sm text-muted">{m.nextFull(f.day(today.fullMoon, city.tz))}</dd>}
+              </div>
+            </dl>
+            <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className={tile}>
+                <dt className="text-sm text-muted">{sm.cols.firstLight}</dt>
+                <dd className="mt-1 font-display text-xl">{clock(today.sun.civilDawn)}</dd>
+              </div>
+              <div className={tile}>
+                <dt className="text-sm text-muted">{sm.cols.lastLight}</dt>
+                <dd className="mt-1 font-display text-xl">{clock(today.sun.civilDusk)}</dd>
+              </div>
+              <div className={tile}>
+                <dt className="text-sm text-muted">{sm.cols.noon}</dt>
+                <dd className="mt-1 font-display text-xl">{clock(today.sun.solarNoon)}</dd>
+                {today.noonAlt !== null && <dd className="text-sm text-muted">{m.noonHigh(`${Math.round(today.noonAlt)}°`)}</dd>}
+              </div>
+              <CityWeatherNow lat={city.lat} lon={city.lon} forecastLink={go('/world-weather')} fahrenheitFirst={city.country === 'US'} />
+            </dl>
+          </>
         )}
         <p className="mt-4">
           <Link to={go('/sky-tonight')}>{m.skyLink}</Link>
@@ -150,6 +223,8 @@ export default function CityPage() {
           }
         />
       )}
+
+      <CitySunMonth name={name} lat={city.lat} lon={city.lon} tz={city.tz} now={now} sunrisePageLink={go('/sunrise-sunset')} />
 
       <section aria-labelledby="year-heading" className="mt-14">
         <h2 id="year-heading" className="text-3xl">

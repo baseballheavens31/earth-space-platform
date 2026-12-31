@@ -15,7 +15,8 @@ export interface CityMessages {
   title: (name: string, aurora: boolean) => string;
   /** Used when `title` would be over 65 characters (long city names). */
   titleShort: (name: string) => string;
-  description: (label: string, aurora: boolean, south: boolean) => string;
+  /** `short` and `long`: daylight on the year's shortest and longest day, when the caller knows it. */
+  description: (label: string, aurora: boolean, south: boolean, short?: string, long?: string) => string;
   heading: (name: string) => string;
   lede: (label: string, tz: string) => string;
   today: string;
@@ -82,17 +83,35 @@ export interface CityMessages {
   noMatch: string;
   listCredit: string;
   countryTitle: (country: string, n: number) => string;
-  countryDescription: (country: string, n: number) => string;
+  /** `top`: the biggest cities' names, already joined ("Tokyo, Yokohama, Osaka…"). */
+  countryDescription: (country: string, n: number, top: string) => string;
   countryTitleShort: (country: string) => string;
   countryLede: (country: string, n: number) => string;
   countryCols: { city: string; sunrise: string; sunset: string; length: string };
   countryToday: string;
   countryMoon: (phase: string, pct: string) => string;
   countryOther: string;
+  /** Local time and clocks (city page). */
+  localTime: string;
+  /** Difference from the visitor's own clock, e.g. "9 h ahead of you". */
+  vsYou: (diff: string, ahead: boolean | null) => string;
+  vsYesterday: (by: string, longer: boolean) => string;
+  noonHigh: (deg: string) => string;
+  nextFull: (date: string) => string;
+  monthHeading: (name: string) => string;
+  monthNote: string;
+  monthMore: string;
+  /** Country page: clocks now, and each city's shortest to longest day. */
+  countryTimeHeading: string;
+  countryRangeCol: string;
+  countryRangeNote: (year: number) => string;
   ownLocation: string;
 }
 
-const hmLatin: Hm = (min) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
+const hmLatin: Hm = (min) => {
+  const r = Math.round(min);
+  return `${Math.floor(r / 60)} h ${r % 60} min`;
+};
 
 const en: CityMessages = {
   base: '/cities',
@@ -100,13 +119,17 @@ const en: CityMessages = {
   crumb: 'Cities',
   title: (n, a) => (a ? `Sunrise, sunset, moon and aurora in ${n}` : `Sunrise, sunset and moon phase in ${n}`),
   titleShort: (n) => `Sunrise and sunset in ${n}`,
-  description: (l, a, south) =>
-    a
-      ? `Sunrise and sunset in ${l} today, the Moon, the chance of ${south ? 'southern' : 'northern'} lights now, and the next eclipses visible there.`
-      : `Sunrise and sunset in ${l} today, the Moon, day length through the year and the next eclipses visible there.`,
-  heading: (n) => `${n}: Sun, Moon and sky`,
+  description: (l, a, south, short, long) =>
+    short && long
+      ? a
+        ? `Sunrise and sunset in ${l} today, ${short} to ${long} of daylight through the year, the Moon, ${south ? 'southern' : 'northern'} lights and coming eclipses.`
+        : `Sunrise and sunset in ${l} today, ${short} to ${long} of daylight through the year, the Moon and the next eclipses visible there.`
+      : a
+        ? `Sunrise and sunset in ${l} today, the Moon, the chance of ${south ? 'southern' : 'northern'} lights now, and the next eclipses visible there.`
+        : `Sunrise and sunset in ${l} today, the Moon, day length through the year and the next eclipses visible there.`,
+  heading: (n) => `${n}: sunrise, sunset, Moon and sky`,
   lede: (l, tz) =>
-    `Sunrise, sunset and the Moon in ${l} today, how the day length changes through the year, and the next eclipses you can see from there. Times are local (${tz}).`,
+    `Sunrise, sunset, twilight and the Moon in ${l} today, a day-by-day table for any month, how the day length changes through the year, and the next eclipses you can see from there. Times are local (${tz}).`,
   today: 'Today',
   working: 'Working out today’s times…',
   sunrise: 'Sunrise',
@@ -173,8 +196,8 @@ const en: CityMessages = {
   listCredit: 'City locations from',
   ownLocation: 'use your own location',
   countryTitle: (c, n) => `${c}: sunrise, sunset and Moon in ${n === 1 ? 'one city' : `${n} cities`}`,
-  countryDescription: (c, n) =>
-    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `all ${n} cities`} we cover in ${c}, with a Sun, Moon and sky page for each.`,
+  countryDescription: (c, n, top) =>
+    `${c}: today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `all ${n} cities`} we cover (${top}), with local time and a Sun, Moon and sky page for each.`,
   countryTitleShort: (c) => `${c}: sunrise, sunset and Moon by city`,
   countryLede: (c, n) =>
     `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
@@ -182,6 +205,18 @@ const en: CityMessages = {
   countryToday: 'Times are for today, in each city’s own time zone.',
   countryMoon: (p, pct) => `Tonight’s Moon, the same everywhere: ${p}, ${pct} lit.`,
   countryOther: 'Other countries',
+  localTime: 'Local time',
+  vsYou: (d, a) => (a === null ? 'the same time as you' : `${d} ${a ? 'ahead of' : 'behind'} you`),
+  vsYesterday: (by, longer) => `${by} ${longer ? 'longer' : 'shorter'} than yesterday`,
+  noonHigh: (d) => `Sun ${d} high`,
+  nextFull: (d) => `Next full moon ${d}`,
+  monthHeading: (n) => `Sunrise and sunset in ${n} by day`,
+  monthNote:
+    'Local times. First and last light are when the Sun is 6° below the horizon (civil twilight). The degrees after sunrise and sunset show where on the horizon the Sun appears, measured from north: 90° is due east, 270° due west.',
+  monthMore: 'Every twilight, a printable month and the year’s daylight',
+  countryTimeHeading: 'Local time now',
+  countryRangeCol: 'Shortest to longest day',
+  countryRangeNote: (y) => `Shortest to longest day: daylight on the ${y} solstices.`,
 };
 
 const es: CityMessages = {
@@ -190,13 +225,15 @@ const es: CityMessages = {
   crumb: 'Ciudades',
   title: (n, a) => (a ? `Amanecer, atardecer, Luna y auroras en ${n}` : `Amanecer, atardecer y fase lunar en ${n}`),
   titleShort: (n) => `Amanecer y atardecer en ${n}`,
-  description: (l, a, south) =>
-    a
-      ? `Hora del amanecer y del atardecer hoy en ${l}, la Luna, la probabilidad de ver auroras ${south ? 'australes' : 'boreales'} y los próximos eclipses visibles.`
-      : `Hora del amanecer y del atardecer hoy en ${l}, la Luna, la duración del día a lo largo del año y los próximos eclipses visibles.`,
-  heading: (n) => `${n}: el Sol, la Luna y el cielo`,
+  description: (l, a, south, short, long) =>
+    short && long
+      ? `Hora del amanecer y del atardecer hoy en ${l}, de ${short} a ${long} de luz según la época, la Luna${a ? `, las auroras ${south ? 'australes' : 'boreales'}` : ''} y los próximos eclipses.`
+      : a
+        ? `Hora del amanecer y del atardecer hoy en ${l}, la Luna, la probabilidad de ver auroras ${south ? 'australes' : 'boreales'} y los próximos eclipses visibles.`
+        : `Hora del amanecer y del atardecer hoy en ${l}, la Luna, la duración del día a lo largo del año y los próximos eclipses visibles.`,
+  heading: (n) => `${n}: amanecer, atardecer, Luna y cielo`,
   lede: (l, tz) =>
-    `El amanecer, el atardecer y la Luna hoy en ${l}, cómo cambia la duración del día durante el año y los próximos eclipses que se ven desde allí. Horas locales (${tz}).`,
+    `El amanecer, el atardecer, el crepúsculo y la Luna hoy en ${l}, una tabla día a día para cualquier mes, cómo cambia la duración del día durante el año y los próximos eclipses que se ven desde allí. Horas locales (${tz}).`,
   today: 'Hoy',
   working: 'Calculando las horas de hoy…',
   sunrise: 'Amanecer',
@@ -263,8 +300,8 @@ const es: CityMessages = {
   listCredit: 'Ubicación de las ciudades:',
   ownLocation: 'usa tu propia ubicación',
   countryTitle: (c, n) => `${c}: salida y puesta del sol y Luna en ${n === 1 ? 'una ciudad' : `${n} ciudades`}`,
-  countryDescription: (c, n) =>
-    `Salida y puesta del sol de hoy y duración del día en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} que cubrimos en ${c}, con una página de Sol, Luna y cielo para cada una.`,
+  countryDescription: (c, n, top) =>
+    `Salida y puesta del sol hoy en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} de ${c} (${top}), con la hora local, la duración del día y una página para cada una.`,
   countryTitleShort: (c) => `${c}: Sol y Luna por ciudad`,
   countryLede: (c, n) =>
     `La salida y la puesta del sol de hoy y la duración del día en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} de ${c} con página propia. Elige una para ver su mes de horarios, la fase lunar y el cielo nocturno.`,
@@ -272,6 +309,18 @@ const es: CityMessages = {
   countryToday: 'Horas de hoy, en la zona horaria de cada ciudad.',
   countryMoon: (p, pct) => `La Luna de esta noche, igual en todas partes: ${p}, iluminada al ${pct}.`,
   countryOther: 'Otros países',
+  localTime: 'Hora local',
+  vsYesterday: (by, longer) => `${by} ${longer ? 'más' : 'menos'} que ayer`,
+  vsYou: (d, a) => (a === null ? 'la misma hora que tú' : `${d} ${a ? 'más' : 'menos'} que tú`),
+  noonHigh: (d) => `Sol a ${d} de altura`,
+  nextFull: (d) => `Próxima luna llena: ${d}`,
+  monthHeading: (n) => `Amanecer y atardecer en ${n}, día a día`,
+  monthNote:
+    'Horas locales. La primera y la última luz son cuando el Sol está 6° bajo el horizonte (crepúsculo civil). Los grados tras la salida y la puesta indican por dónde aparece el Sol en el horizonte, medidos desde el norte: 90° es el este y 270° el oeste.',
+  monthMore: 'Todos los crepúsculos, el mes para imprimir y la luz del año',
+  countryTimeHeading: 'Hora local ahora',
+  countryRangeCol: 'Del día más corto al más largo',
+  countryRangeNote: (y) => `Del día más corto al más largo: horas de luz en los solsticios de ${y}.`,
 };
 
 const pt: CityMessages = {
@@ -280,13 +329,15 @@ const pt: CityMessages = {
   crumb: 'Cidades',
   title: (n, a) => (a ? `${n}: nascer e pôr do sol, Lua e auroras` : `${n}: nascer e pôr do sol e fase da Lua`),
   titleShort: (n) => `${n}: nascer e pôr do sol`,
-  description: (l, a, south) =>
-    a
-      ? `${l}: horário do nascer e do pôr do sol hoje, a Lua, a chance de ver auroras ${south ? 'austrais' : 'boreais'} e os próximos eclipses visíveis.`
-      : `${l}: horário do nascer e do pôr do sol hoje, a Lua, a duração do dia ao longo do ano e os próximos eclipses visíveis.`,
-  heading: (n) => `${n}: o Sol, a Lua e o céu`,
+  description: (l, a, south, short, long) =>
+    short && long
+      ? `${l}: horário do nascer e do pôr do sol hoje, de ${short} a ${long} de luz ao longo do ano, a Lua${a ? `, as auroras ${south ? 'austrais' : 'boreais'}` : ''} e os próximos eclipses.`
+      : a
+        ? `${l}: horário do nascer e do pôr do sol hoje, a Lua, a chance de ver auroras ${south ? 'austrais' : 'boreais'} e os próximos eclipses visíveis.`
+        : `${l}: horário do nascer e do pôr do sol hoje, a Lua, a duração do dia ao longo do ano e os próximos eclipses visíveis.`,
+  heading: (n) => `${n}: nascer e pôr do sol, Lua e céu`,
   lede: (l, tz) =>
-    `${l}: o nascer e o pôr do sol e a Lua hoje, como a duração do dia muda ao longo do ano e os próximos eclipses visíveis de lá. Horários locais (${tz}).`,
+    `${l}: o nascer e o pôr do sol, o crepúsculo e a Lua hoje, uma tabela dia a dia para qualquer mês, como a duração do dia muda ao longo do ano e os próximos eclipses visíveis de lá. Horários locais (${tz}).`,
   today: 'Hoje',
   working: 'Calculando os horários de hoje…',
   sunrise: 'Nascer do sol',
@@ -353,8 +404,8 @@ const pt: CityMessages = {
   listCredit: 'Localização das cidades:',
   ownLocation: 'use a sua localização',
   countryTitle: (c, n) => `${c}: nascer e pôr do sol e Lua em ${n === 1 ? 'uma cidade' : `${n} cidades`}`,
-  countryDescription: (c, n) =>
-    `Nascer e pôr do sol de hoje e duração do dia ${n === 1 ? 'na cidade' : `nas ${n} cidades`} que cobrimos (${c}), com uma página de Sol, Lua e céu para cada uma.`,
+  countryDescription: (c, n, top) =>
+    `Nascer e pôr do sol hoje ${n === 1 ? 'na cidade' : `nas ${n} cidades`} que cobrimos (${c}: ${top}), com a hora local, a duração do dia e uma página para cada uma.`,
   countryTitleShort: (c) => `${c}: Sol e Lua por cidade`,
   countryLede: (c, n) =>
     `O nascer e o pôr do sol de hoje e a duração do dia ${n === 1 ? 'na cidade' : `nas ${n} cidades`} de ${c} com página própria. Escolha uma para ver o mês de horários, a fase da Lua e o céu noturno.`,
@@ -362,6 +413,18 @@ const pt: CityMessages = {
   countryToday: 'Horários de hoje, no fuso horário de cada cidade.',
   countryMoon: (p, pct) => `A Lua desta noite, igual em todo lugar: ${p}, ${pct} iluminada.`,
   countryOther: 'Outros países',
+  localTime: 'Hora local',
+  vsYesterday: (by, longer) => `${by} ${longer ? 'a mais' : 'a menos'} que ontem`,
+  vsYou: (d, a) => (a === null ? 'a mesma hora que você' : `${d} ${a ? 'a mais' : 'a menos'} que você`),
+  noonHigh: (d) => `Sol a ${d} de altura`,
+  nextFull: (d) => `Próxima lua cheia: ${d}`,
+  monthHeading: (n) => `${n}: nascer e pôr do sol dia a dia`,
+  monthNote:
+    'Horários locais. A primeira e a última luz são quando o Sol está 6° abaixo do horizonte (crepúsculo civil). Os graus após o nascer e o pôr do sol mostram onde o Sol aparece no horizonte, medidos a partir do norte: 90° é o leste e 270° o oeste.',
+  monthMore: 'Todos os crepúsculos, o mês para imprimir e a luz do ano',
+  countryTimeHeading: 'Hora local agora',
+  countryRangeCol: 'Do dia mais curto ao mais longo',
+  countryRangeNote: (y) => `Do dia mais curto ao mais longo: horas de luz nos solstícios de ${y}.`,
 };
 
 const de: CityMessages = {
@@ -370,13 +433,15 @@ const de: CityMessages = {
   crumb: 'Städte',
   title: (n, a) => (a ? `Sonnenaufgang, Mond und Polarlicht in ${n}` : `Sonnenaufgang, Sonnenuntergang und Mond in ${n}`),
   titleShort: (n) => `Sonnenaufgang und -untergang in ${n}`,
-  description: (l, a, south) =>
-    a
-      ? `Sonnenaufgang und -untergang heute in ${l}, der Mond, die Chance auf ${south ? 'Südlicht' : 'Nordlicht'} und die nächsten Finsternisse.`
-      : `Sonnenaufgang und -untergang heute in ${l}, der Mond, die Tageslänge im Jahr und die nächsten sichtbaren Finsternisse.`,
-  heading: (n) => `${n}: Sonne, Mond und Himmel`,
+  description: (l, a, south, short, long) =>
+    short && long
+      ? `Sonnenaufgang und -untergang heute in ${l}, ${short} bis ${long} Tageslicht im Jahreslauf, der Mond${a ? `, ${south ? 'Südlicht' : 'Nordlicht'}` : ''} und die nächsten Finsternisse.`
+      : a
+        ? `Sonnenaufgang und -untergang heute in ${l}, der Mond, die Chance auf ${south ? 'Südlicht' : 'Nordlicht'} und die nächsten Finsternisse.`
+        : `Sonnenaufgang und -untergang heute in ${l}, der Mond, die Tageslänge im Jahr und die nächsten sichtbaren Finsternisse.`,
+  heading: (n) => `${n}: Sonnenaufgang, Sonnenuntergang, Mond und Himmel`,
   lede: (l, tz) =>
-    `Sonnenaufgang, Sonnenuntergang und Mond heute in ${l}, wie sich die Tageslänge im Jahr ändert und welche Finsternisse dort als Nächstes zu sehen sind. Ortszeit (${tz}).`,
+    `Sonnenaufgang, Sonnenuntergang, Dämmerung und Mond heute in ${l}, eine Tabelle Tag für Tag für jeden Monat, wie sich die Tageslänge im Jahr ändert und welche Finsternisse dort als Nächstes zu sehen sind. Ortszeit (${tz}).`,
   today: 'Heute',
   working: 'Die heutigen Zeiten werden berechnet…',
   sunrise: 'Sonnenaufgang',
@@ -430,7 +495,10 @@ const de: CityMessages = {
   nearHeading: 'Städte in der Nähe',
   allCities: (n) => `Alle ${n} Städte`,
   credit: (a, b) => `Berechnet mit astronomy-engine für ${a}°, ${b}°. Lage und Zeitzone der Stadt:`,
-  hm: (min) => `${Math.floor(min / 60)} Std. ${Math.round(min % 60)} Min.`,
+  hm: (min) => {
+    const r = Math.round(min);
+    return `${Math.floor(r / 60)} Std. ${r % 60} Min.`;
+  },
   listTitle: 'Sonnenaufgang, Sonnenuntergang und Mond in 334 Städten',
   listDescription: (n) =>
     `Sonnenaufgang und -untergang, Tageslänge im Jahr, der Mond heute und die nächsten Finsternisse für ${n} Städte: die größten der Welt und der USA.`,
@@ -442,9 +510,9 @@ const de: CityMessages = {
   noMatch: 'Keine Stadt gefunden. Versuchen Sie es mit einem Land.',
   listCredit: 'Lage der Städte:',
   ownLocation: 'den eigenen Standort verwenden',
-  countryTitle: (c, n) => `${c}: Sonnenaufgang, Sonnenuntergang und Mond in ${n === 1 ? 'einer Stadt' : `${n} Städten`}`,
-  countryDescription: (c, n) =>
-    `Sonnenaufgang, -untergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `allen ${n} Städten`} in ${c}, mit eigener Seite zu Sonne, Mond und Himmel.`,
+  countryTitle: (c, n) => `${c}: Sonnenaufgang, -untergang und Mond in ${n === 1 ? 'einer Stadt' : `${n} Städten`}`,
+  countryDescription: (c, n, top) =>
+    `${c}: Sonnenaufgang, -untergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `allen ${n} Städten`} (${top}), mit Ortszeit und eigener Seite zu Sonne, Mond und Himmel.`,
   countryTitleShort: (c) => `${c}: Sonne und Mond nach Stadt`,
   countryLede: (c, n) =>
     `Sonnenaufgang, Sonnenuntergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `den ${n} Städten`} mit eigener Himmelsseite in ${c}. Wählen Sie eine Stadt für den ganzen Monat, die Mondphase und den Nachthimmel.`,
@@ -452,6 +520,18 @@ const de: CityMessages = {
   countryToday: 'Zeiten für heute, in der Zeitzone der jeweiligen Stadt.',
   countryMoon: (p, pct) => `Der Mond heute Nacht, überall gleich: ${p}, zu ${pct} beleuchtet.`,
   countryOther: 'Andere Länder',
+  localTime: 'Ortszeit',
+  vsYou: (d, a) => (a === null ? 'dieselbe Uhrzeit wie bei Ihnen' : `${d} ${a ? 'später' : 'früher'} als bei Ihnen`),
+  vsYesterday: (by, longer) => `${by} ${longer ? 'länger' : 'kürzer'} als gestern`,
+  noonHigh: (d) => `Sonne ${d} hoch`,
+  nextFull: (d) => `Nächster Vollmond: ${d}`,
+  monthHeading: (n) => `Sonnenaufgang und -untergang in ${n} Tag für Tag`,
+  monthNote:
+    'Ortszeit. Erstes und letztes Licht sind die Zeitpunkte, an denen die Sonne 6° unter dem Horizont steht (bürgerliche Dämmerung). Die Gradzahl nach Auf- und Untergang zeigt, wo am Horizont die Sonne erscheint, von Norden gemessen: 90° ist genau Osten, 270° Westen.',
+  monthMore: 'Alle Dämmerungen, ein Monat zum Drucken und das Tageslicht im Jahr',
+  countryTimeHeading: 'Ortszeit jetzt',
+  countryRangeCol: 'Kürzester bis längster Tag',
+  countryRangeNote: (y) => `Kürzester bis längster Tag: Tageslicht an den Sonnenwenden ${y}.`,
 };
 
 const fr: CityMessages = {
@@ -460,13 +540,15 @@ const fr: CityMessages = {
   crumb: 'Villes',
   title: (n, a) => (a ? `${n} : lever et coucher du soleil, Lune et aurores` : `${n} : lever et coucher du soleil, phase de la Lune`),
   titleShort: (n) => `${n} : lever et coucher du soleil`,
-  description: (l, a, south) =>
-    a
-      ? `${l} : heure du lever et du coucher du soleil aujourd’hui, la Lune, la chance de voir des aurores ${south ? 'australes' : 'boréales'} et les prochaines éclipses.`
-      : `${l} : heure du lever et du coucher du soleil aujourd’hui, la Lune, la durée du jour au fil de l’année et les prochaines éclipses.`,
-  heading: (n) => `${n} : le Soleil, la Lune et le ciel`,
+  description: (l, a, south, short, long) =>
+    short && long
+      ? `${l} : lever et coucher du soleil aujourd’hui, de ${short} à ${long} de jour au fil de l’année, la Lune${a ? `, les aurores ${south ? 'australes' : 'boréales'}` : ''} et les prochaines éclipses.`
+      : a
+        ? `${l} : heure du lever et du coucher du soleil aujourd’hui, la Lune, la chance de voir des aurores ${south ? 'australes' : 'boréales'} et les prochaines éclipses.`
+        : `${l} : heure du lever et du coucher du soleil aujourd’hui, la Lune, la durée du jour au fil de l’année et les prochaines éclipses.`,
+  heading: (n) => `${n} : lever et coucher du soleil, Lune et ciel`,
   lede: (l, tz) =>
-    `${l} : le lever et le coucher du soleil et la Lune aujourd’hui, l’évolution de la durée du jour au fil de l’année et les prochaines éclipses visibles. Heures locales (${tz}).`,
+    `${l} : le lever et le coucher du soleil, le crépuscule et la Lune aujourd’hui, un tableau jour par jour pour n’importe quel mois, l’évolution de la durée du jour au fil de l’année et les prochaines éclipses visibles. Heures locales (${tz}).`,
   today: 'Aujourd’hui',
   working: 'Calcul des heures du jour…',
   sunrise: 'Lever du soleil',
@@ -533,8 +615,8 @@ const fr: CityMessages = {
   listCredit: 'Position des villes :',
   ownLocation: 'utiliser votre position',
   countryTitle: (c, n) => `${c} : lever, coucher du soleil et Lune dans ${n === 1 ? 'une ville' : `${n} villes`}`,
-  countryDescription: (c, n) =>
-    `Lever et coucher du soleil d’aujourd’hui et durée du jour ${n === 1 ? 'dans la ville couverte' : `dans les ${n} villes couvertes`} (${c}), avec une page Soleil, Lune et ciel pour chacune.`,
+  countryDescription: (c, n, top) =>
+    `Lever et coucher du soleil aujourd’hui ${n === 1 ? 'dans la ville couverte' : `dans les ${n} villes couvertes`} (${c} : ${top}), avec l’heure locale, la durée du jour et ${n === 1 ? 'sa page' : 'une page par ville'}.`,
   countryTitleShort: (c) => `${c} : Soleil et Lune par ville`,
   countryLede: (c, n) =>
     `${c} : le lever et le coucher du soleil d’aujourd’hui et la durée du jour ${n === 1 ? 'dans la ville' : `dans les ${n} villes`} qui ont leur page. Choisissez-en une pour son mois d’horaires, la phase de la Lune et le ciel nocturne.`,
@@ -542,6 +624,18 @@ const fr: CityMessages = {
   countryToday: 'Horaires d’aujourd’hui, à l’heure locale de chaque ville.',
   countryMoon: (p, pct) => `La Lune ce soir, la même partout : ${p}, éclairée à ${pct}.`,
   countryOther: 'Autres pays',
+  localTime: 'Heure locale',
+  vsYou: (d, a) => (a === null ? 'la même heure que chez vous' : `${d} ${a ? 'de plus' : 'de moins'} que chez vous`),
+  vsYesterday: (by, longer) => `${by} de ${longer ? 'plus' : 'moins'} qu’hier`,
+  noonHigh: (d) => `Soleil à ${d} de hauteur`,
+  nextFull: (d) => `Prochaine pleine lune : ${d}`,
+  monthHeading: (n) => `${n} : lever et coucher du soleil jour par jour`,
+  monthNote:
+    'Heures locales. L’aube et le crépuscule sont les moments où le Soleil est à 6° sous l’horizon (crépuscule civil). Les degrés après le lever et le coucher indiquent où le Soleil apparaît sur l’horizon, mesurés depuis le nord : 90° est plein est, 270° plein ouest.',
+  monthMore: 'Tous les crépuscules, un mois à imprimer et la lumière de l’année',
+  countryTimeHeading: 'Heure locale maintenant',
+  countryRangeCol: 'Du jour le plus court au plus long',
+  countryRangeNote: (y) => `Du jour le plus court au plus long : durée du jour aux solstices de ${y}.`,
 };
 
 export const CITY_MESSAGES: Record<Locale, CityMessages> = { en, es, pt, de, fr };

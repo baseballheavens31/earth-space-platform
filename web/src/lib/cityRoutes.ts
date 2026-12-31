@@ -1,9 +1,41 @@
 /** One prerendered page per city (/cities/london, /es/ciudades/london …). Built only into the build-time renderer. */
 import { CITIES, citiesIn, cityLabel, cityTitle, COUNTRY_CODES } from './cities';
-import type { RouteMeta } from './routeMeta';
+import { Y, type RouteMeta } from './routeMeta';
+import { dayLengthRange } from './citySky';
 import type { Locale } from '../i18n/locales';
 import { CITY_MESSAGES } from '../i18n/messages/city';
-import { cityLabelIn, cityPath, cityTitleIn, countryIn, countryPath } from '../i18n/cityLocale';
+import { cityLabelIn, cityNameIn, cityPath, cityTitleIn, countryIn, countryPath } from '../i18n/cityLocale';
+import { LOCALES } from '../i18n/locales';
+
+/** The year's shortest and longest day for each city, worked out once and shared by every language. */
+const RANGES = new Map<string, { short: number; long: number }>();
+const rangeOf = (c: (typeof CITIES)[number]) => {
+  let r = RANGES.get(c.slug);
+  if (!r) RANGES.set(c.slug, (r = dayLengthRange(c.lat, c.lon, c.tz, Y)));
+  return r;
+};
+
+/** The search description: with the city's own daylight range when it fits in a result (165 characters). */
+function cityDescription(c: (typeof CITIES)[number], locale: Locale): string {
+  const m = CITY_MESSAGES[locale];
+  const label = locale === 'en' ? cityLabel(c) : cityLabelIn(c, locale);
+  const aurora = Math.abs(c.lat) >= 45,
+    south = c.lat < 0;
+  const r = rangeOf(c);
+  // Polar day or night has no clock length to quote; keep the general wording there.
+  if (r.short > 0 && r.long < 1440) {
+    const d = m.description(label, aurora, south, m.hm(r.short), m.hm(r.long));
+    if (d.length <= 165) return d;
+  }
+  return m.description(label, aurora, south);
+}
+
+/** "Tokyo, Yokohama and Osaka" (three or fewer) or "Tokyo, Yokohama, Osaka…": the biggest cities first. */
+function topNames(code: string, locale: Locale, max: number): string {
+  const all = [...citiesIn(code)].sort((a, b) => b.pop - a.pop).map((c) => cityNameIn(c, locale));
+  if (all.length <= max) return new Intl.ListFormat(locale === 'en' ? 'en-GB' : LOCALES[locale].intl, { type: 'conjunction' }).format(all);
+  return `${all.slice(0, max).join(', ')}…`;
+}
 
 export function cityRoutes(locale: Locale = 'en'): RouteMeta[] {
   const m = CITY_MESSAGES[locale];
@@ -11,7 +43,7 @@ export function cityRoutes(locale: Locale = 'en'): RouteMeta[] {
     path: cityPath(c.slug, locale),
     title: locale === 'en' ? cityTitle(c) : cityTitleIn(c, locale),
     place: { name: locale === 'en' ? cityLabel(c) : cityLabelIn(c, locale), lat: c.lat, lon: c.lon },
-    description: m.description(locale === 'en' ? cityLabel(c) : cityLabelIn(c, locale), Math.abs(c.lat) >= 45, c.lat < 0),
+    description: cityDescription(c, locale),
     ...(locale === 'en' ? {} : { lang: locale }),
   }));
 }
@@ -31,7 +63,10 @@ export function countryRoutes(locale: Locale = 'en'): RouteMeta[] {
     return {
       path: countryPath(code, locale),
       title: m.countryTitle(name, n).length <= 65 ? m.countryTitle(name, n) : m.countryTitleShort(name),
-      description: m.countryDescription(name, n),
+      // As many of the biggest cities as fit in a search result.
+      description:
+        [3, 2, 1].map((k) => m.countryDescription(name, n, topNames(code, locale, k))).find((d) => d.length <= 165) ??
+        m.countryDescription(name, n, topNames(code, locale, 1)),
       ...(locale === 'en' ? {} : { lang: locale }),
       // A country with a single city page only repeats that city's sunrise and sunset: keep it out of search.
       ...(n <= 1 ? { noindex: true } : {}),
