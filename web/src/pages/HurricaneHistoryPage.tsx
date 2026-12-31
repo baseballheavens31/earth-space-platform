@@ -7,6 +7,19 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { callRpc } from '../lib/cache';
+import { byMonthIso, oddsWords, yearsWithEvent } from '../lib/stormRecord';
+import seasonData from '../data/hurricane-seasons.json';
+
+/** Last season in the HURDAT2 copy (the record gains a season each spring). */
+const RECORD_END = Math.max(...Object.values(seasonData.basins).map((rows) => Number(rows[rows.length - 1]![0])));
+/** Satellite era: from here on, storms at sea are rarely missed, so yearly odds start here. */
+const ODDS_FROM = 1966;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FILTERS = [
+  { min: 0, label: 'All storms' },
+  { min: 1, label: 'Hurricanes' },
+  { min: 3, label: 'Major hurricanes' },
+] as const;
 
 export interface PastStorm {
   id: string;
@@ -54,6 +67,7 @@ export default function HurricaneHistoryPage() {
   const { place, setPlace } = usePlace();
   const [km, setKm] = useState(160);
   const [showAll, setShowAll] = useState(false);
+  const [minCat, setMinCat] = useState(0);
 
   const storms = usePolled(
     useCallback((signal: AbortSignal) => callRpc<PastStorm[]>('hurricanes_near', { p_lat: place.lat, p_lon: place.lon, p_km: km }, signal), [place.lat, place.lon, km]),
@@ -76,13 +90,23 @@ export default function HurricaneHistoryPage() {
     const lastHurricane = hurricanes[0];
     const recent = all.filter((x) => x.year >= 1991);
     const yearsSince = (x?: PastStorm) => (x ? now.getUTCFullYear() - x.year : null);
-    return { all, hurricanes, major, byCat, decades, strongest, lastHurricane, recent, yearsSince };
+    const end = Math.max(RECORD_END, ...all.map((x) => x.year));
+    const yrs = (l: PastStorm[]) => yearsWithEvent(l.map((x) => x.year), ODDS_FROM, end);
+    const odds = [
+      { label: 'A tropical storm or hurricane', ...yrs(all) },
+      { label: 'A hurricane', ...yrs(hurricanes) },
+      { label: 'A major hurricane (category 3+)', ...yrs(major) },
+    ];
+    const byMonth = byMonthIso(all.map((x) => x.closest_at));
+    return { all, hurricanes, major, byCat, decades, strongest, lastHurricane, recent, yearsSince, odds, byMonth, end };
   }, [storms.data, now]);
 
   const date = (iso: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
   const maxDecade = Math.max(1, ...s.decades.map((d) => d.n));
   const radius = RADII.find((r) => r.km === km)!.label;
-  const list = showAll ? s.all : s.all.slice(0, 25);
+  const filtered = minCat === 0 ? s.all : s.all.filter((x) => strengthAt(x) >= minCat);
+  const list = showAll ? filtered : filtered.slice(0, 25);
+  const maxMonth = Math.max(1, ...s.byMonth);
 
   return (
     <div>
@@ -129,7 +153,7 @@ export default function HurricaneHistoryPage() {
               <dt className="text-sm text-muted">Tropical storms and hurricanes within {radius}</dt>
               <dd className="mt-1 font-display text-3xl">{s.all.length}</dd>
               <dd className="text-sm text-muted">
-                {s.recent.length} since 1991, about {(s.recent.length / Math.max(1, now.getUTCFullYear() - 1990)).toFixed(1)} a year
+                {s.recent.length} from 1991 to {s.end}, about {(s.recent.length / Math.max(1, s.end - 1990)).toFixed(1)} a year
               </dd>
             </div>
             <div className="border-t border-border pt-3">
@@ -155,6 +179,23 @@ export default function HurricaneHistoryPage() {
               {date(s.strongest.closest_at)}.
             </p>
           )}
+
+          <section aria-labelledby="odds-heading" className="mt-12">
+            <h2 id="odds-heading" className="font-display text-2xl">
+              How often in a given year
+            </h2>
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              Share of the {s.end - ODDS_FROM + 1} seasons from {ODDS_FROM} (when weather satellites began to watch every storm) to {s.end} with at least one storm
+              this close.
+            </p>
+            <ul className="mt-4 max-w-2xl list-none space-y-2 p-0">
+              {s.odds.map((o) => (
+                <li key={o.label} className="border-t border-border pt-2">
+                  <span className="font-medium">{o.label}</span> within {radius}: {o.years} of {o.of} years, {oddsWords(o.share)}.
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section aria-labelledby="cat-heading" className="mt-12">
             <h2 id="cat-heading" className="font-display text-2xl">
@@ -199,10 +240,42 @@ export default function HurricaneHistoryPage() {
             </div>
           </section>
 
+          <section aria-labelledby="month-heading" className="mt-12">
+            <h2 id="month-heading" className="font-display text-2xl">
+              When in the year
+            </h2>
+            <p className="mt-2 max-w-prose text-sm text-muted">The month each storm came closest. The Atlantic season officially runs from 1 June to 30 November, the eastern Pacific from 15 May.</p>
+            <ol className="mt-4 max-w-2xl list-none space-y-1.5 p-0">
+              {s.byMonth.map((n, i) => (
+                <li key={MONTHS[i]} className="grid grid-cols-[3rem_1fr_2.5rem] items-center gap-2 text-sm">
+                  <span>{MONTHS[i]}</span>
+                  <span className="h-3 rounded bg-[#5aa9e6]" style={{ width: `${(n / maxMonth) * 100}%`, minWidth: n ? '2px' : 0 }} aria-hidden="true" />
+                  <span className="text-right tabular-nums">{n}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           <section aria-labelledby="list-heading" className="mt-12">
             <h2 id="list-heading" className="font-display text-2xl">
               Every storm, newest first
             </h2>
+            <div role="group" aria-label="Show" className="mt-3 flex flex-wrap gap-2">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.min}
+                  type="button"
+                  aria-pressed={minCat === f.min}
+                  onClick={() => { setMinCat(f.min); setShowAll(false); }}
+                  className={`rounded-full border px-4 py-1.5 text-sm ${minCat === f.min ? 'border-accent bg-accent text-on-accent' : 'border-border hover:border-accent'}`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm" aria-live="polite">
+              {filtered.length} {filtered.length === 1 ? 'storm' : 'storms'}{filtered.length > 25 && !showAll ? ', showing the 25 most recent' : ''}.
+            </p>
             <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Storm table, scrolls sideways">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <thead className="text-muted">
@@ -220,7 +293,10 @@ export default function HurricaneHistoryPage() {
                     return (
                       <tr key={x.id} className="border-b border-border/60">
                         <td className="py-2 pr-3">
-                          {x.name === 'Unnamed' ? 'Unnamed' : x.name} {x.year}
+                          {x.name === 'Unnamed' ? 'Unnamed' : x.name}{' '}
+                          <Link to={`/hurricane-seasons?${x.basin === 'EP' ? 'basin=EP&' : ''}year=${x.year}`} aria-label={`The ${x.year} ${x.basin === 'EP' ? 'eastern Pacific' : 'Atlantic'} season`}>
+                            {x.year}
+                          </Link>
                         </td>
                         <td className="py-2 pr-3">{date(x.closest_at)}</td>
                         <td className="py-2 pr-3 tabular-nums">{Math.round(x.closest_km * 0.621)} mi</td>
@@ -235,9 +311,9 @@ export default function HurricaneHistoryPage() {
                 </tbody>
               </table>
             </div>
-            {s.all.length > 25 && (
+            {filtered.length > 25 && (
               <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-4 rounded-full border border-border px-4 py-1.5 text-sm hover:border-accent">
-                {showAll ? 'Show the 25 most recent' : `Show all ${s.all.length}`}
+                {showAll ? 'Show the 25 most recent' : `Show all ${filtered.length}`}
               </button>
             )}
           </section>
@@ -254,7 +330,7 @@ export default function HurricaneHistoryPage() {
           reach well beyond the centre, so a storm that passed 100 miles away may still have hit hard, and one that passed close may have been weakening.
         </p>
         <p className="mt-3">
-          The archive is updated each spring with the previous season. For storms happening now, see the <Link to="/hurricane-tracker">live hurricane tracker</Link>.
+          The archive runs through {s.end} and is updated each spring with the previous season, so storms of {s.end + 1} appear here after NOAA’s spring update. For storms happening now, see the <Link to="/hurricane-tracker">live hurricane tracker</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Source: NOAA National Hurricane Center, HURDAT2 (public domain).</p>
       </section>

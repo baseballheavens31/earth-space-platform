@@ -271,7 +271,16 @@ export interface Declaration {
   title: string;
   date: string;
   programs: string[];
+  /** Individuals and Households (or Individual Assistance) help was approved. */
+  households: boolean;
+  /** Incident period (YYYY-MM-DD); end is null while FEMA lists it as ongoing. */
+  begin: string | null;
+  end: string | null;
+  /** Last day households could apply (YYYY-MM-DD), when FEMA has set one. */
+  lastIaDate: string | null;
 }
+
+const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null);
 
 export function parseDeclarations(body: unknown): Declaration[] {
   const list = (body as { DisasterDeclarationsSummaries?: unknown })?.DisasterDeclarationsSummaries;
@@ -292,6 +301,10 @@ export function parseDeclarations(body: unknown): Declaration[] {
       title: typeof d.declarationTitle === 'string' ? d.declarationTitle : '',
       date: typeof d.declarationDate === 'string' ? d.declarationDate.slice(0, 10) : '',
       programs,
+      households: d.ihProgramDeclared === true || d.iaProgramDeclared === true,
+      begin: day(d.incidentBeginDate),
+      end: day(d.incidentEndDate),
+      lastIaDate: day(d.lastIAFilingDate),
     });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));

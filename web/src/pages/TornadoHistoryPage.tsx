@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -8,12 +8,21 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { cellsNear, ratingLabel, summarizeTornadoes, tornadoesNear, type Tornado, type TornadoRow } from '../lib/batch12';
+import { oddsWords, tornadoTable, yearsWithEvent, type TornadoSort } from '../lib/stormRecord';
 
 const ShapesMap = lazy(() => import('../components/ShapesMap'));
 
 const RADII = [10, 25, 50] as const;
 /** EF0 to EF5, light to dark, each readable against both map themes. */
 const RATING_COLORS = ['#8fb7d9', '#4f8fc6', '#e3b23c', '#e07b28', '#c0271a', '#6d1a4f'];
+const SORTS: [TornadoSort, string][] = [
+  ['newest', 'Newest first'],
+  ['strongest', 'Strongest first'],
+  ['deadliest', 'Deadliest first'],
+  ['longest', 'Longest track first'],
+  ['closest', 'Closest first'],
+];
+const TABLE_ROWS = 25;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 interface Index {
@@ -78,6 +87,11 @@ export default function TornadoHistoryPage() {
   );
   const list = useMemo(() => (q.data ? tornadoesNear(q.data.rows, place.lat, place.lon, radius) : []), [q.data, place.lat, place.lon, radius]);
   const sum = useMemo(() => (q.data ? summarizeTornadoes(list, q.data.index.first, q.data.index.last) : null), [list, q.data]);
+  const [minRating, setMinRating] = useState<number | null>(null);
+  const [sort, setSort] = useState<TornadoSort>('newest');
+  const [showAll, setShowAll] = useState(false);
+  const table = useMemo(() => tornadoTable(list, minRating, sort), [list, minRating, sort]);
+  const odds = useMemo(() => (q.data ? yearsWithEvent(list.map((t) => t.year), q.data.index.first, q.data.index.last) : null), [list, q.data]);
   const maxDecade = sum ? Math.max(1, ...sum.byDecade.map((d) => d.count)) : 1;
   const maxMonth = sum ? Math.max(1, ...sum.byMonth) : 1;
 
@@ -133,6 +147,14 @@ export default function TornadoHistoryPage() {
                 {` ${sum.byRating[4]! + sum.byRating[5]!} were rated F4/EF4 or stronger.`}
                 {sum.deaths > 0 ? ` Together they killed ${sum.deaths.toLocaleString('en-US')} ${sum.deaths === 1 ? 'person' : 'people'} and injured ${sum.injuries.toLocaleString('en-US')}.` : sum.injuries > 0 ? ` They injured ${sum.injuries.toLocaleString('en-US')} people; none caused a recorded death.` : ''}
                 {sum.busiestYear && sum.busiestYear.count > 1 ? ` The busiest year was ${sum.busiestYear.year}, with ${sum.busiestYear.count}.` : ''}
+              </p>
+            ) : null}
+            {sum.total > 0 && odds ? (
+              <p className="mt-2">
+                At least one tornado came this close in {odds.years} of the {odds.of} years on record, {oddsWords(odds.share)}.
+                {sum.byRating[2]! + sum.byRating[3]! + sum.byRating[4]! + sum.byRating[5]! > 0
+                  ? ` A significant one (rated 2 or higher) came this close in ${yearsWithEvent(list.filter((t) => (t.mag ?? 0) >= 2).map((t) => t.year), q.data.index.first, q.data.index.last).years} of those years.`
+                  : ' None was rated 2 or higher.'}
               </p>
             ) : (
               <p className="mt-2">The record covers the United States from {q.data.index.first} to {q.data.index.last}. Try a wider radius.</p>
@@ -196,9 +218,68 @@ export default function TornadoHistoryPage() {
             </section>
           )}
           {list.length > 0 && (
-            <section aria-labelledby="recent-heading" className="mt-10">
-              <h2 id="recent-heading" className="text-2xl">Most recent</h2>
-              <ul className="mt-3 max-w-4xl list-disc space-y-1.5 pl-5">{list.slice(0, 10).map((t) => <li key={`${t.date}${t.start}`}>{line(t)}</li>)}</ul>
+            <section aria-labelledby="all-heading" className="mt-10">
+              <h2 id="all-heading" className="text-2xl">Every tornado within {radius} miles</h2>
+              <div className="mt-3 flex flex-wrap items-end gap-4">
+                <div>
+                  <label htmlFor="tor-min" className="block text-sm font-medium">Rating</label>
+                  <select id="tor-min" value={minRating === null ? '' : String(minRating)} onChange={(e) => { setMinRating(e.target.value === '' ? null : Number(e.target.value)); setShowAll(false); }} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+                    <option value="">All ratings</option>
+                    {[1, 2, 3, 4].map((r) => <option key={r} value={r}>(E)F{r} or stronger</option>)}
+                    <option value="5">(E)F5 only</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="tor-sort" className="block text-sm font-medium">Order</label>
+                  <select id="tor-sort" value={sort} onChange={(e) => { setSort(e.target.value as TornadoSort); setShowAll(false); }} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+                    {SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                  </select>
+                </div>
+              </div>
+              <p className="mt-3 text-sm" aria-live="polite">
+                {table.length === 0 ? 'None at this rating.' : `${table.length.toLocaleString('en-US')} tornado${table.length === 1 ? '' : 'es'}${table.length > TABLE_ROWS && !showAll ? `, showing the first ${TABLE_ROWS}` : ''}.`}
+              </p>
+              {table.length > 0 && (
+                <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Tornado table, scrolls sideways">
+                  <table className="w-full min-w-[40rem] text-left text-sm">
+                    <thead className="text-muted">
+                      <tr className="border-b border-border">
+                        <th scope="col" className="py-2 pr-3 font-normal">Date</th>
+                        <th scope="col" className="py-2 pr-3 font-normal">Rating</th>
+                        <th scope="col" className="py-2 pr-3 font-normal">State</th>
+                        <th scope="col" className="py-2 pr-3 text-right font-normal">Track</th>
+                        <th scope="col" className="py-2 pr-3 text-right font-normal">Width</th>
+                        <th scope="col" className="py-2 pr-3 text-right font-normal">Closest to {place.name}</th>
+                        <th scope="col" className="py-2 pr-3 text-right font-normal">Deaths</th>
+                        <th scope="col" className="py-2 text-right font-normal">Injured</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(showAll ? table : table.slice(0, TABLE_ROWS)).map((t) => (
+                        <tr key={`${t.date}${t.start}${t.end}`} className="border-b border-border/60">
+                          <td className="py-2 pr-3 whitespace-nowrap">{fmtDate(t.date)}</td>
+                          <td className="py-2 pr-3">
+                            <span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: t.mag === null ? '#8a8f9c' : RATING_COLORS[Math.min(5, t.mag)] }} />
+                            {ratingLabel(t)}
+                          </td>
+                          <td className="py-2 pr-3">{t.state}</td>
+                          <td className="py-2 pr-3 text-right tabular-nums">{t.lengthMi.toFixed(1)} mi</td>
+                          <td className="py-2 pr-3 text-right tabular-nums">{t.widthYd.toLocaleString('en-US')} yd</td>
+                          <td className="py-2 pr-3 text-right tabular-nums">{t.distanceMi < 1 ? 'under 1 mi' : `${t.distanceMi.toFixed(0)} mi`}</td>
+                          <td className="py-2 pr-3 text-right tabular-nums">{t.deaths}</td>
+                          <td className="py-2 text-right tabular-nums">{t.injuries}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {table.length > TABLE_ROWS && (
+                <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-3 rounded-lg border border-border px-4 py-2 hover:border-accent">
+                  {showAll ? `Show the first ${TABLE_ROWS}` : `Show all ${table.length.toLocaleString('en-US')}`}
+                </button>
+              )}
+              <p className="mt-2 text-sm text-muted">Track is the length on the ground; width is the widest part of the damage path. Dates follow NOAA’s record, which keeps time in US Central Standard Time.</p>
             </section>
           )}
         </>

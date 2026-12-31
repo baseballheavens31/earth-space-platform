@@ -786,7 +786,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/disaster-declarations',
     title: 'Disasters declared in my county since 1953',
     description:
-      'Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, and the help approved.',
+      'Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, the help approved and whether you can still apply.',
   },
   {
     path: '/barometric-pressure',
@@ -1004,7 +1004,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/hail-history',
     title: 'Hail history near me: hail reports since 1955',
     description:
-      'Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: the biggest stones, how often each size falls, and the months hail comes.',
+      'Every hail report NOAA has logged within 5, 10 or 25 miles of a US place since 1955: each hail day by date, the biggest stones and the months hail comes.',
   },
   {
     path: '/webb-images',
@@ -1016,7 +1016,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/hurricane-seasons',
     title: 'Hurricane seasons compared: any season vs the average',
     description:
-      'How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average: named storms, hurricanes, majors and storm energy (ACE).',
+      'How any Atlantic or Eastern Pacific hurricane season compares with the 1991\u20132020 average or another year, and every season ranked by storms and energy (ACE).',
   },
   {
     path: '/fireballs',

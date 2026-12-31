@@ -238,6 +238,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'What was the busiest Atlantic season?',
       a: 'By named storms, 2020, with 30. By ACE, 1933 and 2005 are among the most active.',
     },
+    {
+      q: 'Why is the season that just ended not here yet?',
+      a: 'These numbers come from NOAA’s best-track record, which adds a season only after forecasters have reviewed every storm, usually the following spring. Counts reported at the end of a season can still change in that review.',
+    },
   ],
   '/tornado-warnings': [
     {
@@ -279,6 +283,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'Why are hail reports so uneven?',
       a: 'Reports depend on someone seeing the hail and reporting it, so towns and busy roads have far more reports than empty country. Use the counts to compare nearby areas, not as a full record.',
+    },
+    {
+      q: 'Did it hail at my address on a certain date?',
+      a: 'Pick the year in the list of hail days to see every day hail was reported near you, the largest stone that day and how far away the reports were. A report a few miles away does not prove hail fell at your address, and no report does not prove it did not.',
     },
   ],
   '/wildfires': [
@@ -407,6 +415,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'How do I get disaster assistance?',
       a: 'If your county is in a declaration that includes individual assistance, apply at DisasterAssistance.gov or by calling FEMA. Some declarations cover only public repairs, not individuals.',
+    },
+    {
+      q: 'How long do I have to apply for FEMA help?',
+      a: 'Usually 60 days from the date of the declaration, and FEMA sometimes extends it. This page shows the last day to apply for every declaration covering your county that is still open.',
     },
   ],
   '/events': [

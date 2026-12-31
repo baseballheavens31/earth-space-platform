@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -8,10 +8,18 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { hailCellsNear, hailName, hailNear, summarizeHail, type HailReport, type HailRow } from '../lib/batch12';
+import { hailDays, yearsWithEvent } from '../lib/stormRecord';
 
 const ShapesMap = lazy(() => import('../components/ShapesMap'));
 
 const RADII = [5, 10, 25] as const;
+const MIN_SIZES: [number, string][] = [
+  [0, 'Any size'],
+  [1, '1 inch (quarter) or more'],
+  [1.75, '1.75 inches (golf ball) or more'],
+  [2.75, '2.75 inches (baseball) or more'],
+];
+const TABLE_ROWS = 25;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** Under 1 inch, 1 to 2 inches, 2 inches and up. */
 const SIZE_COLORS = ['#4f8fc6', '#e07b28', '#c0271a'];
@@ -70,6 +78,17 @@ export default function HailHistoryPage() {
   );
   const list = useMemo(() => (q.data ? hailNear(q.data.cells, place.lat, place.lon, radius) : []), [q.data, place.lat, place.lon, radius]);
   const sum = useMemo(() => (q.data ? summarizeHail(list, q.data.index.first, q.data.index.last) : null), [list, q.data]);
+  const days = useMemo(() => hailDays(list), [list]);
+  const [year, setYear] = useState<number | null>(null);
+  const [minSize, setMinSize] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const years = useMemo(() => [...new Set(days.map((d) => d.year))], [days]);
+  const shown = useMemo(() => days.filter((d) => (year === null || d.year === year) && d.maxIn + 1e-9 >= minSize), [days, year, minSize]);
+  const recent = useMemo(() => {
+    if (!q.data) return null;
+    const to = q.data.index.last, from = to - 19;
+    return { from, to, big: yearsWithEvent(list.filter((h) => h.sizeIn >= 1).map((h) => h.year), from, to), huge: yearsWithEvent(list.filter((h) => h.sizeIn >= 2).map((h) => h.year), from, to) };
+  }, [list, q.data]);
   const maxDecade = sum ? Math.max(1, ...sum.byDecade.map((d) => d.count)) : 1;
   const maxMonth = sum ? Math.max(1, ...sum.byMonth) : 1;
 
@@ -119,6 +138,12 @@ export default function HailHistoryPage() {
               <p className="mt-2">
                 Hail fell on {sum.days.toLocaleString('en-US')} different days. {sum.atLeast1.toLocaleString('en-US')} reports were quarter size (1 inch) or bigger and{' '}
                 {sum.atLeast2.toLocaleString('en-US')} were hen egg size (2 inches) or bigger. The largest was {item(sum.largest[0])}.
+              </p>
+            ) : null}
+            {sum.total > 0 && recent ? (
+              <p className="mt-2">
+                In the last 20 years ({recent.from} to {recent.to}), hail of 1 inch or more was reported this close in {recent.big.years} of the {recent.big.of} years
+                {recent.huge.years > 0 ? `, and hail of 2 inches or more in ${recent.huge.years}` : ', and never hail of 2 inches or more'}.
               </p>
             ) : (
               <p className="mt-2">The record covers the United States from {q.data.index.first} to {q.data.index.last}. Try a wider radius.</p>
@@ -170,9 +195,62 @@ export default function HailHistoryPage() {
                   </ol>
                 </section>
               </div>
-              <section aria-labelledby="recent-heading" className="mt-10">
-                <h2 id="recent-heading" className="text-2xl">Most recent</h2>
-                <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5">{list.slice(0, 10).map((h) => <li key={`${h.date}${h.lat}${h.lon}${h.sizeIn}`}>{item(h)}</li>)}</ul>
+              <section aria-labelledby="days-heading" className="mt-10">
+                <h2 id="days-heading" className="text-2xl">Every hail day within {radius} miles</h2>
+                <p className="mt-2 max-w-prose text-sm text-muted">Checking a date for an insurance claim or a roof? Pick the year. Each row is one day with the largest stone reported within {radius} miles that day.</p>
+                <div className="mt-3 flex flex-wrap items-end gap-4">
+                  <div>
+                    <label htmlFor="hail-year" className="block text-sm font-medium">Year</label>
+                    <select id="hail-year" value={year === null ? '' : String(year)} onChange={(e) => { setYear(e.target.value === '' ? null : Number(e.target.value)); setShowAll(false); }} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+                      <option value="">All years</option>
+                      {years.map((y) => <option key={y} value={y}>{y}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="hail-min" className="block text-sm font-medium">Largest stone</label>
+                    <select id="hail-min" value={String(minSize)} onChange={(e) => { setMinSize(Number(e.target.value)); setShowAll(false); }} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
+                      {MIN_SIZES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm" aria-live="polite">
+                  {shown.length === 0 ? 'No hail days match.' : `${shown.length.toLocaleString('en-US')} hail day${shown.length === 1 ? '' : 's'}${shown.length > TABLE_ROWS && !showAll ? `, showing the newest ${TABLE_ROWS}` : ''}.`}
+                </p>
+                {shown.length > 0 && (
+                  <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Hail day table, scrolls sideways">
+                    <table className="w-full min-w-[34rem] text-left text-sm">
+                      <thead className="text-muted">
+                        <tr className="border-b border-border">
+                          <th scope="col" className="py-2 pr-3 font-normal">Date</th>
+                          <th scope="col" className="py-2 pr-3 font-normal">Largest hail</th>
+                          <th scope="col" className="py-2 pr-3 text-right font-normal">Reports</th>
+                          <th scope="col" className="py-2 text-right font-normal">Closest report</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(showAll ? shown : shown.slice(0, TABLE_ROWS)).map((d) => (
+                          <tr key={d.date} className="border-b border-border/60">
+                            <td className="py-2 pr-3 whitespace-nowrap">{fmtDate(d.date)}</td>
+                            <td className="py-2 pr-3">
+                              <span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: sizeColor(d.maxIn) }} />
+                              {inches(d.maxIn)} ({hailName(d.maxIn)}), {d.maxAtMi < 1 ? 'within a mile' : `${d.maxAtMi.toFixed(0)} mi away`}
+                            </td>
+                            <td className="py-2 pr-3 text-right tabular-nums">{d.reports}</td>
+                            <td className="py-2 text-right tabular-nums">{d.nearestMi < 1 ? 'under 1 mi' : `${d.nearestMi.toFixed(0)} mi`}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {shown.length > TABLE_ROWS && (
+                  <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-3 rounded-lg border border-border px-4 py-2 hover:border-accent">
+                    {showAll ? `Show the newest ${TABLE_ROWS}` : `Show all ${shown.length.toLocaleString('en-US')}`}
+                  </button>
+                )}
+                <p className="mt-2 max-w-prose text-sm text-muted">
+                  NOAA logs each report on its date in US Central Standard Time, so a storm late in the evening in the East may sit on the next day. No report does not prove no hail: a storm over empty land is often missed. This is a list of reports, not proof of hail or damage at a particular address.
+                </p>
               </section>
             </>
           )}
