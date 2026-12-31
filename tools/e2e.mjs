@@ -1214,6 +1214,28 @@ await step('rainfall totals outside the US: reanalysis with its own normal', asy
   await waitMain(/above normal \(160%\)/);
 });
 
+await step('clock changes: your own time zone first, with the sunrise shift', async () => {
+  await page.emulateTimezone('America/New_York');
+  await go('/daylight-saving-time');
+  await page.waitForSelector('#your-clocks', { timeout: 10000 });
+  const t = await text('#your-clocks');
+  expect(/Your clocks \(New York\)/.test(t) && /Clocks go (forward|back) on [A-Z][a-z]+day, [A-Z][a-z]+ \d+, 20\d\d, at 02:00/.test(t) && /In New York, sunrise moves from .+ the day before to .+, and sunset from/.test(t), 'your clocks: ' + t);
+  await page.emulateTimezone('Asia/Tokyo');
+  await go('/daylight-saving-time');
+  await page.waitForSelector('#your-clocks', { timeout: 10000 });
+  expect(/does not change its clocks/.test(await text('#your-clocks')), 'Tokyo: no changes');
+  await page.emulateTimezone();
+});
+
+await step('moonrise: what the Moon does next, and its highest point each day', async () => {
+  await go('/moonrise-moonset?place=new-york');
+  await page.waitForSelector('#moon-next', { timeout: 10000 });
+  expect(/^(The Moon is up now|Next the Moon rises at)/.test(await text('#moon-next')), 'next: ' + (await text('#moon-next')));
+  const heads = await page.$$eval('main table thead th', (ths) => ths.map((x) => x.textContent?.trim()));
+  expect(heads.includes('Highest'), 'highest column');
+  expect(await page.$$eval('main table tbody td', (tds) => tds.some((x) => /\d+° (N|S|NE|NW|SE|SW|E|W)\)/.test(x.textContent ?? ''))), 'a highest cell with height and direction');
+});
+
 await step('questions people ask: shown on English pages, not on translations', async () => {
   await go('/earthquakes');
   await page.waitForSelector('#faq h3');

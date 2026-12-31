@@ -1181,3 +1181,9 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - City pages: the questions are worked out once per city (cached), with one date formatter per time zone and every third day sampled for the earliest sunset; the eclipse search runs once instead of twice.
 - Lighthouse mobile (local build), total blocking time: London city page 2,170 → 1,270 ms before the eclipse fix, ISS tracker 1,380 → 1,080 ms, sunrise and sunset 1,070 → 630 ms. Hurricane and radar time goes to the map library's basemap work; left for a check against the real basemap.
 - Checks: 354 web and 274 core unit tests, 209/209 e2e, 3475 pages with no broken links. London city page total blocking time now 900 ms (from 2,170).
+
+## Round 161 (2026-12-31): clocks and moonrise answer first
+- /daylight-saving-time (and its four translations): "Your clocks (<zone>)" first, from the browser's time zone: the next change in words, how many days away, and for the zone's city the sunrise and sunset the day before and the day of the change; zones without changes say so.
+- /moonrise-moonset: what the Moon does next from now (if up: highest and sets; if not: rises, highest with height and direction, sets; tomorrow's times name the day), plus a "Highest" column (time, height, direction) in the month table, five languages. moonNext and the highest point come from astronomy-engine (meridian crossing); unit tests check rise < highest < set.
+- Audited against live results: clock changes, moonrise, eclipses, planets, radar (docs/serp-audit.md).
+- Checks: 356 unit tests, 211/211 e2e, 0 accessibility violations on both pages, 3475 pages with no broken links.

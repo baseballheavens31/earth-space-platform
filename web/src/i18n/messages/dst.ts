@@ -14,6 +14,9 @@ export interface DstMessages {
   forward: (date: string, from: string, to: string) => string;
   back: (date: string, from: string, to: string) => string;
   nextChange: (days: number) => string;
+  yours: (zone: string) => string;
+  yourNone: string;
+  yourShift: (place: string, r1: string, r2: string, s1: string, s2: string) => string;
   today: string;
   year: (y: number) => string;
   zone: string;
@@ -38,6 +41,9 @@ const en: DstMessages = {
   forward: (d, a, b) => `Clocks go forward on ${d}, at ${a} (to ${b})`,
   back: (d, a, b) => `Clocks go back on ${d}, at ${a} (to ${b})`,
   nextChange: (n) => (n === 1 ? 'Tomorrow' : `In ${n} days`),
+  yours: (z) => `Your clocks (${z})`,
+  yourNone: 'Your time zone does not change its clocks: the time stays the same all year.',
+  yourShift: (p, r1, r2, s1, s2) => `In ${p}, sunrise moves from ${r1} the day before to ${r2}, and sunset from ${s1} to ${s2}.`,
   today: 'Today',
   year: (y) => `${y}`,
   zone: 'Time zone',
@@ -66,6 +72,9 @@ const es: DstMessages = {
   forward: (d, a, b) => `Los relojes se adelantan el ${d}, a las ${a} (pasan a ser las ${b})`,
   back: (d, a, b) => `Los relojes se atrasan el ${d}, a las ${a} (pasan a ser las ${b})`,
   nextChange: (n) => (n === 1 ? 'Mañana' : `Dentro de ${n} días`),
+  yours: (z) => `Tus relojes (${z})`,
+  yourNone: 'Tu zona horaria no cambia la hora: es la misma todo el año.',
+  yourShift: (p, r1, r2, s1, s2) => `En ${p}, el amanecer pasa de las ${r1} del día anterior a las ${r2}, y el atardecer de las ${s1} a las ${s2}.`,
   today: 'Hoy',
   year: (y) => `${y}`,
   zone: 'Zona horaria',
@@ -94,6 +103,9 @@ const pt: DstMessages = {
   forward: (d, a, b) => `Os relógios adiantam em ${d}, às ${a} (passam para ${b})`,
   back: (d, a, b) => `Os relógios atrasam em ${d}, às ${a} (passam para ${b})`,
   nextChange: (n) => (n === 1 ? 'Amanhã' : `Daqui a ${n} dias`),
+  yours: (z) => `Seus relógios (${z})`,
+  yourNone: 'Seu fuso horário não muda a hora: ela é a mesma o ano todo.',
+  yourShift: (p, r1, r2, s1, s2) => `Em ${p}, o nascer do sol passa de ${r1} na véspera para ${r2}, e o pôr do sol de ${s1} para ${s2}.`,
   today: 'Hoje',
   year: (y) => `${y}`,
   zone: 'Fuso horário',
@@ -122,6 +134,9 @@ const de: DstMessages = {
   forward: (d, a, b) => `Die Uhren werden am ${d} um ${a} vorgestellt (auf ${b})`,
   back: (d, a, b) => `Die Uhren werden am ${d} um ${a} zurückgestellt (auf ${b})`,
   nextChange: (n) => (n === 1 ? 'Morgen' : `In ${n} Tagen`),
+  yours: (z) => `Ihre Uhren (${z})`,
+  yourNone: 'Ihre Zeitzone stellt die Uhren nicht um: Die Zeit bleibt das ganze Jahr gleich.',
+  yourShift: (p, r1, r2, s1, s2) => `In ${p} geht die Sonne an diesem Tag um ${r2} statt um ${r1} auf und um ${s2} statt um ${s1} unter.`,
   today: 'Heute',
   year: (y) => `${y}`,
   zone: 'Zeitzone',
@@ -150,6 +165,9 @@ const fr: DstMessages = {
   forward: (d, a, b) => `On avance les horloges le ${d}, à ${a} (il sera ${b})`,
   back: (d, a, b) => `On recule les horloges le ${d}, à ${a} (il sera ${b})`,
   nextChange: (n) => (n === 1 ? 'Demain' : `Dans ${n} jours`),
+  yours: (z) => `Vos horloges (${z})`,
+  yourNone: 'Votre fuseau horaire ne change pas d’heure : elle reste la même toute l’année.',
+  yourShift: (p, r1, r2, s1, s2) => `À ${p}, le soleil se lève ce jour-là à ${r2} au lieu de ${r1} la veille, et se couche à ${s2} au lieu de ${s1}.`,
   today: 'Aujourd’hui',
   year: (y) => `${y}`,
   zone: 'Fuseau horaire',

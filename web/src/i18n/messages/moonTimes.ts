@@ -18,10 +18,11 @@ export interface MoonTimesMessages {
   chooseMonth: string;
   prevMonth: string;
   nextMonth: string;
-  cols: { day: string; rise: string; set: string; phase: string; lit: string };
+  cols: { day: string; rise: string; set: string; high: string; phase: string; lit: string };
   noRise: string;
   noSet: string;
   today: (rise: string | null, set: string | null) => string;
+  next: (up: boolean, rise: string | null, high: string | null, set: string | null) => string;
   compass: Record<CompassPoint, string>;
   compassNote: string;
   howHeading: string;
@@ -46,10 +47,14 @@ const en: MoonTimesMessages = {
   chooseMonth: 'Choose a month',
   prevMonth: 'Previous month',
   nextMonth: 'Next month',
-  cols: { day: 'Day', rise: 'Moonrise', set: 'Moonset', phase: 'Phase', lit: 'Lit' },
+  cols: { day: 'Day', rise: 'Moonrise', set: 'Moonset', high: 'Highest', phase: 'Phase', lit: 'Lit' },
   noRise: 'No moonrise this day',
   noSet: 'No moonset this day',
   today: (r, s) => `Today the Moon ${r ? `rises at ${r}` : 'does not rise'} and ${s ? `sets at ${s}` : 'does not set'}.`,
+  next: (up, r, h, s) =>
+    up
+      ? `The Moon is up now${h ? `, highest at ${h}` : ''}${s ? `, and sets at ${s}` : ''}.`
+      : `Next the Moon rises at ${r ?? '—'}${h ? `, is highest at ${h}` : ''}${s ? ` and sets at ${s}` : ''}.`,
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
   compassNote: 'The letters after each time show where on the horizon the Moon rises or sets.',
   howHeading: 'Why the times move',
@@ -74,10 +79,14 @@ const es: MoonTimesMessages = {
   chooseMonth: 'Elige un mes',
   prevMonth: 'Mes anterior',
   nextMonth: 'Mes siguiente',
-  cols: { day: 'Día', rise: 'Salida', set: 'Puesta', phase: 'Fase', lit: 'Iluminada' },
+  cols: { day: 'Día', rise: 'Salida', set: 'Puesta', high: 'Más alta', phase: 'Fase', lit: 'Iluminada' },
   noRise: 'La Luna no sale este día',
   noSet: 'La Luna no se pone este día',
   today: (r, s) => `Hoy la Luna ${r ? `sale a las ${r}` : 'no sale'} y ${s ? `se pone a las ${s}` : 'no se pone'}.`,
+  next: (up, r, h, s) =>
+    up
+      ? `La Luna está sobre el horizonte${h ? `, alcanza su punto más alto a las ${h}` : ''}${s ? ` y se pone a las ${s}` : ''}.`
+      : `La Luna sale a las ${r ?? '—'}${h ? `, alcanza su punto más alto a las ${h}` : ''}${s ? ` y se pone a las ${s}` : ''}.`,
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'Las letras tras cada hora indican por qué punto del horizonte sale o se pone la Luna.',
   howHeading: 'Por qué cambian los horarios',
@@ -102,10 +111,14 @@ const pt: MoonTimesMessages = {
   chooseMonth: 'Escolha um mês',
   prevMonth: 'Mês anterior',
   nextMonth: 'Próximo mês',
-  cols: { day: 'Dia', rise: 'Nascer', set: 'Pôr', phase: 'Fase', lit: 'Iluminada' },
+  cols: { day: 'Dia', rise: 'Nascer', set: 'Pôr', high: 'Mais alta', phase: 'Fase', lit: 'Iluminada' },
   noRise: 'A Lua não nasce neste dia',
   noSet: 'A Lua não se põe neste dia',
   today: (r, s) => `Hoje a Lua ${r ? `nasce às ${r}` : 'não nasce'} e ${s ? `se põe às ${s}` : 'não se põe'}.`,
+  next: (up, r, h, s) =>
+    up
+      ? `A Lua está acima do horizonte${h ? `, mais alta às ${h}` : ''}${s ? `, e se põe às ${s}` : ''}.`
+      : `A Lua nasce às ${r ?? '—'}${h ? `, fica mais alta às ${h}` : ''}${s ? ` e se põe às ${s}` : ''}.`,
   compass: { N: 'N', NE: 'NE', E: 'L', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'As letras depois de cada horário mostram em que ponto do horizonte a Lua nasce ou se põe.',
   howHeading: 'Por que os horários mudam',
@@ -130,10 +143,14 @@ const de: MoonTimesMessages = {
   chooseMonth: 'Monat wählen',
   prevMonth: 'Voriger Monat',
   nextMonth: 'Nächster Monat',
-  cols: { day: 'Tag', rise: 'Aufgang', set: 'Untergang', phase: 'Phase', lit: 'Beleuchtet' },
+  cols: { day: 'Tag', rise: 'Aufgang', set: 'Untergang', high: 'Höchststand', phase: 'Phase', lit: 'Beleuchtet' },
   noRise: 'An diesem Tag kein Mondaufgang',
   noSet: 'An diesem Tag kein Monduntergang',
   today: (r, s) => `Heute ${r ? `geht der Mond um ${r} auf` : 'geht der Mond nicht auf'} und ${s ? `um ${s} unter` : 'nicht unter'}.`,
+  next: (up, r, h, s) =>
+    up
+      ? `Der Mond steht jetzt am Himmel${h ? `, am höchsten um ${h}` : ''}${s ? `, und geht um ${s} unter` : ''}.`
+      : `Der Mond geht als Nächstes um ${r ?? '—'} auf${h ? `, steht um ${h} am höchsten` : ''}${s ? ` und geht um ${s} unter` : ''}.`,
   compass: { N: 'N', NE: 'NO', E: 'O', SE: 'SO', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
   compassNote: 'Die Buchstaben hinter jeder Zeit zeigen, wo am Horizont der Mond auf- oder untergeht.',
   howHeading: 'Warum sich die Zeiten verschieben',
@@ -158,10 +175,14 @@ const fr: MoonTimesMessages = {
   chooseMonth: 'Choisir un mois',
   prevMonth: 'Mois précédent',
   nextMonth: 'Mois suivant',
-  cols: { day: 'Jour', rise: 'Lever', set: 'Coucher', phase: 'Phase', lit: 'Éclairée' },
+  cols: { day: 'Jour', rise: 'Lever', set: 'Coucher', high: 'Plus haute', phase: 'Phase', lit: 'Éclairée' },
   noRise: 'Pas de lever de Lune ce jour-là',
   noSet: 'Pas de coucher de Lune ce jour-là',
   today: (r, s) => `Aujourd’hui, la Lune ${r ? `se lève à ${r}` : 'ne se lève pas'} et ${s ? `se couche à ${s}` : 'ne se couche pas'}.`,
+  next: (up, r, h, s) =>
+    up
+      ? `La Lune est levée${h ? `, au plus haut à ${h}` : ''}${s ? `, et se couche à ${s}` : ''}.`
+      : `La Lune se lève à ${r ?? '—'}${h ? `, est au plus haut à ${h}` : ''}${s ? ` et se couche à ${s}` : ''}.`,
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'Les lettres après chaque heure indiquent de quel côté de l’horizon la Lune se lève ou se couche.',
   howHeading: 'Pourquoi les horaires changent',

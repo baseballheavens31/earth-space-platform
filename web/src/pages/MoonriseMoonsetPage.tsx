@@ -5,7 +5,7 @@ import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { daysInMonth, localMidnight, localYearMonth } from '../lib/localDate';
-import { compass8, moonMonth } from '../lib/moonTimes';
+import { compass8, moonMonth, moonNext } from '../lib/moonTimes';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { MOON_TIMES_MESSAGES } from '../i18n/messages/moonTimes';
@@ -51,6 +51,11 @@ export default function MoonriseMoonsetPage() {
     new Date(Date.UTC(year, month - 1, 15)),
   );
   const withDir = (t: Date | null, az: number | null) => (t && az != null ? `${clock(t)} (${m.compass[compass8(az)]})` : null);
+  // Tomorrow's times say which day, so "next" reads right after midnight.
+  const when = (t: Date) => (dayKey(t) === todayKey ? clock(t) : `${weekday(t)} ${clock(t)}`);
+  const highWords = (t: Date, alt: number, az: number, withDay: boolean) =>
+    `${withDay ? when(t) : clock(t)} (${f.int(Math.round(alt))}° ${m.compass[compass8(az)]})`;
+  const nx = useMemo(() => (mounted ? moonNext(place.lat, place.lon, new Date(nowMs)) : null), [mounted, place.lat, place.lon, nowMs]);
 
   return (
     <div>
@@ -61,8 +66,18 @@ export default function MoonriseMoonsetPage() {
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
+      {nx && (
+        <p className="mt-6 max-w-prose font-display text-2xl leading-snug" id="moon-next">
+          {m.next(
+            nx.up,
+            nx.rise && nx.riseAz != null ? `${when(nx.rise)} (${m.compass[compass8(nx.riseAz)]})` : null,
+            nx.high && nx.high.alt > 0 ? highWords(nx.high.at, nx.high.alt, nx.high.az, true) : null,
+            nx.set && nx.setAz != null ? `${when(nx.set)} (${m.compass[compass8(nx.setAz)]})` : null,
+          )}
+        </p>
+      )}
       {today && (
-        <p className="mt-6 max-w-prose font-display text-xl">
+        <p className="mt-2 max-w-prose text-muted">
           {m.today(withDir(today.rise, today.riseAz), withDir(today.set, today.setAz))}
         </p>
       )}
@@ -75,7 +90,7 @@ export default function MoonriseMoonsetPage() {
 
       {mounted && (
         <div className="mt-4 overflow-x-auto" tabIndex={0} aria-label={m.tableRegion}>
-          <table className="w-full min-w-[34rem] border-collapse text-left text-sm tabular-nums">
+          <table className="w-full min-w-[42rem] border-collapse text-left text-sm tabular-nums">
             <caption className="sr-only">{m.caption(monthName, placeName)}</caption>
             <thead className="text-muted">
               <tr className="border-b border-border">
@@ -87,6 +102,9 @@ export default function MoonriseMoonsetPage() {
                 </th>
                 <th scope="col" className="py-2 pr-3 font-normal">
                   {m.cols.set}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-normal">
+                  {m.cols.high}
                 </th>
                 <th scope="col" className="py-2 pr-3 font-normal">
                   {m.cols.phase}
@@ -110,6 +128,9 @@ export default function MoonriseMoonsetPage() {
                     </th>
                     <td className="py-1.5 pr-3">{withDir(r.rise, r.riseAz) ?? <span aria-label={m.noRise}>—</span>}</td>
                     <td className="py-1.5 pr-3">{withDir(r.set, r.setAz) ?? <span aria-label={m.noSet}>—</span>}</td>
+                    <td className="py-1.5 pr-3">
+                      {r.high && r.highAlt != null && r.highAz != null && r.highAlt > 0 ? highWords(r.high, r.highAlt, r.highAz, false) : '—'}
+                    </td>
                     <td className="py-1.5 pr-3">{phases[r.phase] ?? r.phase}</td>
                     <td className="py-1.5">{f.pct(r.illuminated)}</td>
                   </tr>

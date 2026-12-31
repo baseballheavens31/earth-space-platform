@@ -10,6 +10,8 @@ import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { DST_MESSAGES } from '../i18n/messages/dst';
 import { countryIn } from '../i18n/cityLocale';
+import { sunDay } from '@esi/core/sky';
+import { placeForTimeZone, startOfLocalDay } from '../lib/places';
 
 const COUNTRY_ZONES = zones as Record<string, string[]>;
 /** The country shown in the prerendered page for each language, before the visitor's own is known. */
@@ -47,9 +49,12 @@ export default function DstPage() {
   const [sp, setSp] = useSearchParams();
   const asked = (sp.get('country') ?? '').toUpperCase();
   const [viewer, setViewer] = useState<string | null>(null);
+  const [viewerTz, setViewerTz] = useState<string | null>(null);
   useEffect(() => {
     try {
-      setViewer(countryOfZone(Intl.DateTimeFormat().resolvedOptions().timeZone));
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      setViewerTz(tz);
+      setViewer(countryOfZone(tz));
     } catch {
       setViewer(null);
     }
@@ -82,7 +87,9 @@ export default function DstPage() {
         title={m.title}
         lede={m.lede}
       />
-      <label className="block max-w-sm text-sm">
+      {viewerTz && <YourClocks tz={viewerTz} nowMs={nowMs} intl={intl} m={m} date={date} hm={hm} />}
+
+      <label className="mt-8 block max-w-sm text-sm">
         <span className="text-muted">{m.country}</span>
         <select
           value={country}
@@ -149,5 +156,62 @@ export default function DstPage() {
       </section>
       <LocaleNote />
     </article>
+  );
+}
+
+/** The visitor's own time zone first: the next change, how far off, and what it does to sunrise and sunset. */
+function YourClocks({
+  tz,
+  nowMs,
+  intl,
+  m,
+  date,
+  hm,
+}: {
+  tz: string;
+  nowMs: number;
+  intl: string;
+  m: (typeof DST_MESSAGES)['en'];
+  date: (c: ClockChange, tz: string) => string;
+  hm: (h: number, mi: number) => string;
+}) {
+  const y = new Date(nowMs).getUTCFullYear();
+  let next: ClockChange | undefined;
+  try {
+    next = [...clockChanges(tz, y), ...clockChanges(tz, y + 1)].find((c) => c.at.getTime() > nowMs);
+  } catch {
+    return null;
+  }
+  const label = tz.split('/').slice(1).join(' / ').replace(/_/g, ' ') || tz;
+  if (!next)
+    return (
+      <section aria-labelledby="yours-heading" className="mt-8 max-w-3xl border-l-4 border-trace bg-surface px-5 py-5" id="your-clocks">
+        <h2 id="yours-heading" className="text-sm font-medium text-muted">{m.yours(label)}</h2>
+        <p className="mt-1 font-display text-2xl leading-snug">{m.yourNone}</p>
+      </section>
+    );
+  const before = localTimeBefore(next);
+  const afterMin = (((before.hours * 60 + before.minutes + next.to - next.from) % 1440) + 1440) % 1440;
+  const afterH = hm(Math.floor(afterMin / 60), afterMin % 60);
+  const days = Math.max(1, Math.ceil((next.at.getTime() - nowMs) / 86_400_000));
+  const place = placeForTimeZone(tz);
+  let shift: string | null = null;
+  if (place) {
+    const t = (d: Date | null) => (d ? new Intl.DateTimeFormat(intl, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(d) : '—');
+    const day = startOfLocalDay(new Date(next.at.getTime() + 12 * 3_600_000), tz);
+    const prev = startOfLocalDay(new Date(next.at.getTime() - 12 * 3_600_000), tz);
+    const a = sunDay(place.lat, place.lon, prev);
+    const b = sunDay(place.lat, place.lon, day);
+    if (a.sunrise && b.sunrise && a.sunset && b.sunset) shift = m.yourShift(place.name, t(a.sunrise), t(b.sunrise), t(a.sunset), t(b.sunset));
+  }
+  return (
+    <section aria-labelledby="yours-heading" className="mt-8 max-w-3xl border-l-4 border-trace bg-surface px-5 py-5" id="your-clocks">
+      <h2 id="yours-heading" className="text-sm font-medium text-muted">{m.yours(label)}</h2>
+      <p className="mt-1 font-display text-2xl leading-snug">
+        {(next.direction === 'forward' ? m.forward : m.back)(date(next, tz), hm(before.hours, before.minutes), afterH)}.
+      </p>
+      <p className="mt-2 font-medium">{m.nextChange(days)}.</p>
+      {shift && <p className="mt-2">{shift}</p>}
+    </section>
   );
 }

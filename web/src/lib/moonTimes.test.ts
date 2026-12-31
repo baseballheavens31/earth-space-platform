@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compass8, moonMonth } from './moonTimes';
+import { compass8, moonMonth, moonNext } from './moonTimes';
 
 const utcStarts = (y: number, m: number, n: number) => Array.from({ length: n + 1 }, (_, i) => new Date(Date.UTC(y, m - 1, i + 1)));
 
@@ -21,5 +21,34 @@ describe('moonrise and moonset', () => {
   });
   it('names compass points', () => {
     expect([0, 44, 91, 180, 250, 359].map(compass8)).toEqual(['N', 'NE', 'E', 'S', 'W', 'N']);
+  });
+});
+
+describe('moon next and highest', () => {
+  it('rises, then is highest, then sets, over a month of starting times in New York', () => {
+    for (let d = 0; d < 30; d++) {
+      const now = new Date(Date.UTC(2027, 0, 1 + d, 15));
+      const n = moonNext(40.71, -74.0, now);
+      if (!n.up) {
+        expect(n.rise).not.toBeNull();
+        expect(n.rise!.getTime()).toBeGreaterThan(now.getTime());
+      }
+      const start = (n.rise ?? now).getTime();
+      if (n.high) {
+        expect(n.high.at.getTime()).toBeGreaterThanOrEqual(start);
+        if (n.set) expect(n.high.at.getTime()).toBeLessThan(n.set.getTime());
+        expect(n.high.alt).toBeGreaterThan(0);
+        expect(n.high.alt).toBeLessThanOrEqual(90 - 40.71 + 29);
+      }
+    }
+  });
+  it('each day has at most one highest moment, inside the day', () => {
+    const starts = Array.from({ length: 32 }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i, 5)));
+    for (const r of moonMonth(40.71, -74.0, starts)) {
+      if (r.high) {
+        expect(r.high.getTime()).toBeGreaterThanOrEqual(r.start.getTime());
+        expect(r.high.getTime()).toBeLessThan(r.start.getTime() + 86_400_000);
+      }
+    }
   });
 });

@@ -12,17 +12,17 @@ What the leader (timeanddate) had that we did not: today's times at the top with
 
 Added in round 101: a "Today" box (sunrise and sunset with direction and degrees, day length and change from yesterday, the year's shortest and longest day here, the next equinox or solstice); the direction of every sunrise and sunset in the month table; a "show all twilight times" switch adding astronomical and nautical dawn and dusk and the Sun's noon height; a chart of day length through the year with today marked; an explanation of the twilights.
 
-Where we are now ahead: full pages in Spanish, Portuguese, German and French (most rivals are English only or partly translated), printable month, no ads, faster page. Still missing compared with timeanddate: the Sun's distance from Earth (low value) and a live sun-position dial. Golden and blue hour are on /light, linked from the page.
+Where we are now ahead: full pages in Spanish, Portuguese, German and French (most rivals are English only or partly translated), printable month, no ads, faster page. Still missing compared with timeanddate: the Sun's distance from Earth (low value) and a live sun-position dial. Golden and blue hour are on /golden-hour, linked from the page.
 
 ## Moon phase today (/moon-phase-today and four translations) — new page, best
 
-Queries checked: "moon phase today" and "moon phase calendar" (top results: space.com's daily article with an embedded widget, moongiant.com, theskylive.com, timeanddate, Farmers' Almanac, Star Walk, NASA's Dial-A-Moon). The site had no page for "moon phase today" at all; the question was only answered inside /sky and the moon calendar.
+Queries checked: "moon phase today" and "moon phase calendar" (top results: space.com's daily article with an embedded widget, moongiant.com, theskylive.com, timeanddate, Farmers' Almanac, Star Walk, NASA's Dial-A-Moon). The site had no page for "moon phase today" at all; the question was only answered inside /sky-tonight and the moon calendar.
 
 What the top results give: today's phase name, share lit and age, the next full and new Moon, moonrise and moonset, a picture of tonight's Moon, the upcoming phases, sometimes distance and lunar features to see.
 
 Built in round 102: tonight's Moon drawn for the visitor's hemisphere (mirrored south of the equator, with a note), phase, share lit, age, waxing or waning, next full and new Moon with date, time and days to go in the visitor's time zone, moonrise and moonset today and tomorrow with direction, distance in km and miles and how it compares with average, the next four phases, why the Moon has phases, and links to the calendar, moonrise times, full Moons and the Moon map. Ahead of the leaders: full pages in five languages, hemisphere-correct drawing, no ads. The monthly calendar (/moon-calendar) already covers "moon phase calendar" and now links here.
 
-## Aurora (/space-weather, /es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores) — best after round 103
+## Aurora (/aurora-forecast, /es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores) — best after round 103
 
 Query checked: "aurora forecast tonight" (top results: space.com's live blog, NOAA SWPC's OVATION and viewline pages, local TV and the Met Office, aurora map apps). What they give: Kp tonight and next nights, the oval map, a chance for your area, and, from the best ones, tonight's cloud cover, the Moon and when it gets dark. Our pages had the Kp, NOAA's 3-day forecast, the OVATION chance for the place and a map (English), but no clouds, Moon or darkness window, and the translated pages were thinner.
 
@@ -34,13 +34,13 @@ Query checked: "earthquakes today" (top results: USGS's map, earthquaketrack.com
 
 Added in round 106 to all five: "Is today normal?" (M4.5+ in the last 24 hours against the daily average of the past 30 days, with a quiet/normal/busy verdict), "Where the shaking was this month" (top regions with count and largest, country names in the page's language), and "Near you" with a place picker (M4.5+ within 1,000 km in 30 days, nearest first, linking to each quake). Ahead: five languages, a seismogram view and a place-based view in one page. Still behind USGS on felt reports and ShakeMaps, which link from each quake's detail page.
 
-## Hurricanes (/hurricanes, English) — ahead on coverage after round 124
+## Hurricanes (/hurricane-tracker, English) — ahead on coverage after round 124
 
 Queries checked: "hurricane tracker", "tropical storm tracker", "typhoon tracker", "cyclone tracker", "active hurricanes". Leaders: NHC (Atlantic and eastern Pacific only), zoom.earth, Tropical Tidbits, Cyclocane and Windy (every basin), plus national agencies. We showed NHC storms with cones and advisories, and only a line pointing to JTWC for the rest of the world, so between December and May the page said "no storms" even when cyclones were active south of the equator.
 
 Added in round 124: "Elsewhere in the world": every tropical cyclone in EONET's severe storms outside NHC waters, with basin, last reported position and wind (kt, km/h, mph) and strength class, how long ago it was reported (with a warning past 48 hours, since EONET lags), the official warning centre for that basin (JMA, IMD, Météo-France La Réunion, Bureau of Meteorology, Fiji Meteorological Service) and the track source. Behind: no forecast cones or map outside NHC waters (no free licensed source for other agencies' cones), English only.
 
-## ISS passes (/satellites, English) and planets tonight (/sky, English) — best after round 123
+## ISS passes (/iss-tracker, English) and planets tonight (/sky-tonight, English) — best after round 123
 
 Queries checked: "ISS tracker", "when can I see the ISS", "space station tonight", "planets visible tonight", "what planet is that". Leaders: NASA Spot the Station (sightings for weeks ahead, alerts), Heavens-Above (10 days, sky charts, brightness), n2yo; for planets, timeanddate's Night Sky, in-the-sky.org, Sky & Telescope and Star Walk. We had ISS and Tiangong passes for three days with direction and height plus a live map; planets at one moment an hour after dusk.
 
@@ -130,7 +130,7 @@ Queries checked: "uv index today" and "uv index [city]" (top results: EPA's SunW
 
 Added in round 125: UV now comes from Open-Meteo's model forecast (ECMWF and Copernicus CAMS, with cloud and ozone), worldwide, falling back to our own estimate; the highest UV each day for seven days; and "How long before you burn" with six skin types and a plain warning about how rough the guide is. The weather page now shows active NWS watches and warnings at the top, an hour-by-hour table (12 hours, or all 48) with feels like, sky, rain chance, wind, gusts, humidity and dew point, and a rain or melted-snow total for each day. Verdict: UV ahead (none of the leaders combines a model forecast, a week, and a burn guide by skin type for any place); weather level with weather.gov and weather.com for US places. Still English-only.
 
-## Rocket launches (/launches, English) — best after round 126
+## Rocket launches (/rocket-launch-schedule, English) — best after round 126
 
 Queries checked: "rocket launch schedule", "spacex launch schedule" and "florida rocket launch schedule" (top results: RocketLaunch.live, Next Spaceflight, Space Launch Schedule, Florida Today's launch schedule, Spaceflight Now, NASA's launch page). They list many launches with countdowns, windows, filters by provider or site, add-to-calendar, launch-weather odds for Florida, webcast status, and Florida pages add where to watch. We had 25 launches with countdowns and a 500 km "you might see it" note, but no filters, windows, calendar, weather odds, or directions.
 
@@ -142,7 +142,7 @@ Queries checked: "frost dates near me", "last frost date [state]" and "when to p
 
 Added in round 127: "Chance of frost after a date" (pick any date; interpolated between NOAA's 90%, 50% and 10% dates), "When to plant" for 19 common vegetables (start indoors, plant outside, and the last sowing date for a fall crop), a countdown to the average last frost, and a frost warning when this week's NWS forecast has a night at or below 34°F. Verdict: best — the Almanac's calendar uses one frost date, while ours sits next to the station's odds and the live forecast. Outside the US the page still uses the reanalysis version without the calendar; a later round can add it there and translate it.
 
-## Stargazing forecast (/stargazing, English) — best after round 128
+## Stargazing forecast (/stargazing-forecast, English) — best after round 128
 
 Queries checked: "stargazing forecast", "astronomy forecast" and "clear sky chart" (top results: Clear Outside, Astrospheric, the Clear Sky Chart, Meteoblue's astronomy seeing page, timeanddate's night sky). They give hour-by-hour cloud split into low, mid and high, darkness and Moon, dew and wind, for any place; Astrospheric and Meteoblue add seeing and transparency. We had a 7-night score from the NWS cloud forecast (US only), the Moon and true darkness, but no hours, no cloud layers, no dew, and nothing outside the US.
 
@@ -226,11 +226,11 @@ Searches for "planetary k index", "kp index" and "kp now" land on NOAA SWPC's pl
 
 Added in round 142: the latest Kp with its storm level and ap, the Kp needed for aurora overhead and on the horizon at your place (from your geomagnetic latitude) with a verdict against now and the forecast, every 3-hour value for the past week with daily ap, NOAA's 3-day forecast grid, the Kp scale with aurora reach, NOAA's G-scale with how often each level happens, a Kp to ap converter, how the index is made (GFZ and NOAA) and questions. Verdict: best.
 
-## Tides (/world-tides and translations) — best where official data exists; good elsewhere
+## Tides (/tide-times and translations) — best where official data exists; good elsewhere
 
 Rivals such as tide-forecast.com publish harmonic predictions at named ports. Round 147 adds official predictions from every national service we found that allows reuse, including commercial: Ireland (Marine Institute, 38 stations), Norway (Kartverket, 33 permanent gauges) and New Zealand (LINZ, 87 daily-prediction ports), all CC BY 4.0, copied to our server once a day. Near one of those (within 35 to 45 km) the page leads with the official high and low waters, station, distance and datum, with the model curve below for the storm surge. US coasts link to NOAA predictions on /tides.
 
-Not used: Canada (CHS licence forbids commercial use and redistribution), UK (Admiralty needs a signed licence), France (SHOM, paid licence), Australia (BOM copyright). Elsewhere the page stays an ocean-model estimate and says so; keep the non-official coasts in mind before going public. Verdict: best for Ireland, Norway, New Zealand and (via /tides) the US; good elsewhere.
+Not used: Canada (CHS licence forbids commercial use and redistribution), UK (Admiralty needs a signed licence), France (SHOM, paid licence), Australia (BOM copyright). Elsewhere the page stays an ocean-model estimate and says so; keep the non-official coasts in mind before going public. Verdict: best for Ireland, Norway, New Zealand and (via /tide-times) the US; good elsewhere.
 
 ## Planetary nebulae (/planetary-nebula, new) — best after round 148
 Results are encyclopedia pages (Wikipedia, NASA, Britannica) and image galleries. None tells a reader which nebulae are up tonight from their place, at what time and how high, or the best month and maximum altitude for each. We explain what they are just as clearly and add the tonight list and a sortable observing table.
@@ -251,8 +251,23 @@ Queries checked: "tsunami warning", "tsunami today", "was there a tsunami", "rec
 Queries checked: "light pollution map", "dark sky near me", "how dark is my sky", "bortle scale". Leaders: lightpollutionmap.info, Dark Site Finder, Clear Outside. They show maps to read yourself; we say how far and which way the nearest rural and very dark skies are, linked, plus what each Bortle class looks like. Behind: no measured sky brightness (SQM) or World Atlas layer (not licensed for reuse), 2016 imagery.
 
 ## Site-wide pass (rounds 153–154)
-- Addresses: nine pages renamed to their keyword (aurora-forecast, iss-tracker, hurricane-tracker, rocket-launch-schedule, stargazing-forecast, golden-hour, river-levels, barometric-pressure, tornado-warnings) with 308 redirects; /magnetic-field merged into /magnetic-declination. Round 155: /tides and /world-tides merged into /tide-times (NOAA tables for US coasts); US weather, US air quality and snowfall titles told apart from their world or snow-depth twins. 119 single-city country pages marked noindex.
+- Addresses: nine pages renamed to their keyword (aurora-forecast, iss-tracker, hurricane-tracker, rocket-launch-schedule, stargazing-forecast, golden-hour, river-levels, barometric-pressure, tornado-warnings) with 308 redirects; /magnetic-declination merged into /magnetic-declination. Round 155: /tide-times and /tide-times merged into /tide-times (NOAA tables for US coasts); US weather, US air quality and snowfall titles told apart from their world or snow-depth twins. 119 single-city country pages marked noindex.
 - Every main English page answers the questions people search for (Questions people ask). Still thin in the HTML sent first: data pages whose content arrives after load (/events, /asteroids, /launch-history, /wildlife, /satellite-catalog).
+
+## Clock changes (/daylight-saving-time) — best after round 161
+Queries: "when do clocks change 2027", "daylight saving time 2027". Leaders: timeanddate and time.is (per-place next change, worldwide list, sunrise shift), news. We had every country's dates but made the visitor pick and scroll. Now opens with the visitor's own zone: the next change, days to go, and sunrise and sunset the day before and after for their city. Five languages.
+
+## Moonrise and moonset (/moonrise-moonset) — best after round 161
+Queries: "moonrise tonight", "what time does the moon rise". Leaders: timeanddate (month table with direction, meridian passing, distance, illumination), the Almanac, Orbital Radar (best time to look). Added: what the Moon does next from now (rises, highest with height and direction, sets, with the day if after midnight) and a highest-point column. Behind: no distance column (it's on /moon-distance).
+
+## Eclipses (/eclipses) — best
+Queries: "next solar eclipse", "eclipses 2027". Leaders: timeanddate (next eclipse in your city), NASA, news lists. Ours lists every eclipse for five years and works out each one from your place (coverage, totality, Moon up), with a page per eclipse and the 2 August 2027 guide.
+
+## Planets (/planets, /sky-tonight) — good
+Queries: "what planets are visible tonight", "planets tonight". Leaders: Star Walk weekly guides by region, Sky & Telescope almanac, EarthSky. /sky-tonight answers for your exact place and night (window, best time, direction, brightness); /planets covers distances and best dates. Behind: no weekly written guide with photos.
+
+## Weather radar (/radar) — behind
+Queries: "weather radar", "radar near me". Leaders: NWS, weather.com, RainViewer, Windy (worldwide radar and future radar). Ours is a live US radar loop. Worldwide radar needs a source licensed for commercial use (RainViewer's API terms restrict it); not built.
 
 ## Site-wide notes
 
