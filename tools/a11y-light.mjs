@@ -7,15 +7,15 @@ const pages = [
   ['home', '/'],
   ['monitor', '/earthquakes?period=week'],
   ['event', '/earthquakes/test0001'],
-  ['sw', '/space-weather'],
+  ['sw', '/aurora-forecast'],
   ['sky', '/sky?place=new-york'],
   ['learn', '/learn/magnitude'],
   ['coverage', '/coverage'],
   ['method', '/methodology'],
   ['ast', '/asteroids'],
-  ['sat', '/satellites?place=london'],
+  ['sat', '/iss-tracker?place=london'],
   ['events', '/events'],
-  ['climate', '/climate'], ['volcanoes', '/volcanoes'], ['meteors', '/meteor-showers'], ['eclipses', '/eclipses'], ['planets', '/planets'], ['launches', '/launches'], ['efs', '/earth-from-space'], ['magfield', '/magnetic-field'], ['light', '/light'], ['wildlife', '/wildlife'], ['storms', '/severe-storms'], ['hurricanes', '/hurricanes'], ['drought', '/drought'], ['tsunamis', '/tsunamis'], ['floods', '/floods'], ['air', '/air-quality?place=new-york'], ['oceans', '/oceans?place=new-york'],
+  ['climate', '/climate'], ['volcanoes', '/volcanoes'], ['meteors', '/meteor-showers'], ['eclipses', '/eclipses'], ['planets', '/planets'], ['rocket-launch-schedule', '/rocket-launch-schedule'], ['efs', '/earth-from-space'], ['magfield', '/magnetic-declination'], ['golden-hour', '/golden-hour'], ['wildlife', '/wildlife'], ['storms', '/tornado-warnings'], ['hurricane-tracker', '/hurricane-tracker'], ['drought', '/drought'], ['tsunamis', '/tsunamis'], ['floods', '/floods'], ['air', '/air-quality?place=new-york'], ['oceans', '/oceans?place=new-york'],
   ['place', '/place?place=tromso'], ['place-ny', '/place?place=new-york'],
 ];
 const browser = await puppeteer.launch({

@@ -1,0 +1,286 @@
+import type { Faq } from './index';
+
+export const SPACE: Record<string, Faq[]> = {
+  '/aurora-forecast': [
+    {
+      q: 'Will I see the northern lights tonight?',
+      a: 'The forecast above gives the chance of aurora overhead and on the horizon for your place from NOAA’s OVATION model, with tonight’s darkness, cloud and Moon and a one-line verdict. You need a clear, dark sky, and in most places a geomagnetic storm, to see it.',
+    },
+    {
+      q: 'What Kp do I need to see the aurora?',
+      a: 'In northern Scandinavia, Iceland, Alaska and northern Canada, Kp 2 or 3 is often enough. Around 50° to 55° latitude (the UK, Germany, the northern US) you usually need Kp 5 to 7, and further south only big storms reach. See the Kp you need where you live on [planetary K-index](/planetary-k-index).',
+    },
+    {
+      q: 'What is the best time to see the aurora?',
+      a: 'Usually between about 10 p.m. and 2 a.m. local time, around magnetic midnight, on a dark, clear night away from city lights. Aurora can appear at any time it is dark during a storm, so keep checking.',
+    },
+    {
+      q: 'Why does the aurora look brighter in photos?',
+      a: 'Cameras collect light for several seconds and are more sensitive to colour than our eyes. Faint aurora often looks grey or pale green to the eye but bright green and pink in a photo. Try a phone’s night mode pointed north (south in the Southern Hemisphere).',
+    },
+  ],
+  '/sun-today': [
+    {
+      q: 'What does the Sun look like today?',
+      a: 'The images above are the latest from NASA’s Solar Dynamics Observatory in six ultraviolet colours, each showing a different layer and temperature, plus sunspots in visible light. Bright regions are active areas that can produce flares.',
+    },
+    {
+      q: 'Is it safe to look at the Sun?',
+      a: 'No. Looking at the Sun, even briefly or through sunglasses, can permanently damage your eyes. Use certified solar viewers or a telescope with a proper solar filter.',
+    },
+  ],
+  '/solar-cycle': [
+    {
+      q: 'What is the solar cycle?',
+      a: 'The Sun’s activity rises and falls over about 11 years, from solar minimum, with few sunspots, to solar maximum, with many sunspots, flares and storms. The current cycle, number 25, began in December 2019.',
+    },
+    {
+      q: 'Does the solar cycle affect aurora?',
+      a: 'Yes. Strong geomagnetic storms and aurora far from the poles are more common around solar maximum and in the years just after it.',
+    },
+  ],
+  '/radio-blackout': [
+    {
+      q: 'What is a radio blackout?',
+      a: 'When X-rays from a solar flare hit Earth’s upper atmosphere on the sunlit side, they disrupt shortwave (HF) radio used by aircraft, ships and amateurs, for minutes to hours. NOAA rates them R1 to R5.',
+    },
+    {
+      q: 'Do solar flares affect GPS and phones?',
+      a: 'Strong flares and geomagnetic storms can reduce GPS accuracy, especially for precise uses such as surveying and farming. Mobile phones and ordinary GPS navigation are rarely affected noticeably.',
+    },
+  ],
+  '/iss-tracker': [
+    {
+      q: 'When can I see the ISS from my house?',
+      a: 'The list above gives every visible pass over your place in the next 10 days, with when it appears, where to look, how high it gets and how long it lasts. You can add any pass to your calendar with a reminder.',
+    },
+    {
+      q: 'Why can I only see the ISS at dawn or dusk?',
+      a: 'You see it by reflected sunlight, so it must be in sunlight while you are in darkness. That happens for an hour or two after sunset and before sunrise.',
+    },
+    {
+      q: 'How fast does the ISS travel?',
+      a: 'About 28,000 km/h (17,500 mph), circling Earth about every 90 minutes at roughly 400 km up. A visible pass takes up to about six minutes from horizon to horizon.',
+    },
+    {
+      q: 'What does the ISS look like in the sky?',
+      a: 'A bright, steady white light moving smoothly across the sky, with no blinking lights. It is often brighter than any star.',
+    },
+  ],
+  '/iss-transits': [
+    {
+      q: 'What is an ISS transit?',
+      a: 'When the space station passes in front of the Sun or Moon as seen from your place. It lasts under a second and is only visible within a few kilometres of the centre line.',
+    },
+    {
+      q: 'How do I photograph an ISS transit of the Sun?',
+      a: 'With a camera and a proper solar filter, a fast shutter and burst mode started a few seconds before the predicted time. Never look at the Sun without a certified filter.',
+    },
+  ],
+  '/bright-satellites': [
+    {
+      q: 'Can I see Hubble from Earth?',
+      a: 'Yes. The Hubble Space Telescope is bright enough to see with the naked eye on good passes, but its orbit is tilted only 28.5° to the equator, so it is seen from the tropics and lower mid-latitudes; from most of Canada and northern Europe it never rises high enough.',
+    },
+    {
+      q: 'What are the brightest satellites?',
+      a: 'The ISS by far, then China’s Tiangong station, Hubble and some large spent rocket bodies.',
+    },
+  ],
+  '/starlink': [
+    {
+      q: 'What is the line of lights in the sky?',
+      a: 'Almost certainly a Starlink "train": satellites launched together, still close in a row as they raise their orbits in the days after launch. Trains fade as the satellites spread out and turn to reduce glare.',
+    },
+    {
+      q: 'Can I see Starlink tonight?',
+      a: 'The list shows passes of recently launched Starlink groups over your place. Older Starlink satellites are much fainter and hard to see.',
+    },
+  ],
+  '/satellite-catalog': [
+    {
+      q: 'How do I look up a satellite?',
+      a: 'Search by name or catalogue number (NORAD ID) to see the object’s orbit, launch date, country and whether it is still in orbit.',
+    },
+    {
+      q: 'What is a NORAD ID?',
+      a: 'A catalogue number given to every tracked object in orbit by the US Space Force, starting with Sputnik 1’s rocket body as number 1.',
+    },
+  ],
+  '/space-junk': [
+    {
+      q: 'How much space junk is there?',
+      a: 'Tens of thousands of tracked objects larger than about 10 cm, and estimated millions of smaller fragments. The page counts tracked objects by type from the public satellite catalogue.',
+    },
+    {
+      q: 'Does space junk fall to Earth?',
+      a: 'Yes, every day, but almost all of it burns up. Larger objects occasionally survive in pieces, usually falling into the ocean.',
+    },
+  ],
+  '/rocket-launch-schedule': [
+    {
+      q: 'When is the next rocket launch?',
+      a: 'The schedule above lists upcoming launches worldwide with time, rocket, mission and launch site, counting down to the next one. Launch times often slip because of weather and technical checks, so check close to the time.',
+    },
+    {
+      q: 'Can I see a rocket launch from where I live?',
+      a: 'Launches from Florida can be seen hundreds of kilometres away, especially at night or at twilight when the exhaust plume is lit by the Sun. The best views are from the beaches near Cape Canaveral.',
+    },
+  ],
+  '/launch-history': [
+    {
+      q: 'How many rockets are launched each year?',
+      a: 'Over 200 orbital launches a year worldwide recently, more than ever before, led by the United States and China. The page lists recent launches and their results.',
+    },
+  ],
+  '/people-in-space': [
+    {
+      q: 'How many people are in space right now?',
+      a: 'The number and names at the top of this page come from the current crew lists of the International Space Station, China’s Tiangong station and any other crewed flight. Usually there are between about 7 and 14 people in orbit.',
+    },
+    {
+      q: 'How long do astronauts stay on the ISS?',
+      a: 'Usually about six months, sometimes up to a year. The record for the longest single spaceflight is 437 days, set by Valeri Polyakov on Mir in 1994 and 1995.',
+    },
+  ],
+  '/spacecraft': [
+    {
+      q: 'Where is Voyager 1 now?',
+      a: 'Over 160 times as far from the Sun as Earth is, in interstellar space, which it entered in 2012. The counter above shows its distance growing by about 17 km every second. Radio signals take over 22 hours to reach it.',
+    },
+    {
+      q: 'Is Voyager 1 still working?',
+      a: 'Yes, with some instruments switched off to save power. Its nuclear power supply weakens every year, so NASA switches off more instruments as it goes; contact is expected to end within the next few years.',
+    },
+  ],
+  '/asteroids': [
+    {
+      q: 'Is an asteroid going to hit Earth?',
+      a: 'No known asteroid is a real threat in the next 100 years. NASA tracks every object whose orbit cannot yet rule out a hit; the planetary defense section above lists them with their odds and Torino ratings. Almost all fall to zero as more observations come in.',
+    },
+    {
+      q: 'How often do asteroids pass close to Earth?',
+      a: 'Small asteroids pass closer than the Moon several times a month; most are found only days before or after. The table above shows every close approach in the next 60 days.',
+    },
+  ],
+  '/asteroid-impact-calculator': [
+    {
+      q: 'What would happen if an asteroid hit Earth?',
+      a: 'It depends on size. A rock tens of metres across mostly explodes in the air, as at Chelyabinsk in 2013. A few hundred metres could destroy a region; a 10 km asteroid, like the one that ended the dinosaurs, causes global devastation. The calculator works out energy and crater size for any size and speed.',
+    },
+    {
+      q: 'How big was the asteroid that killed the dinosaurs?',
+      a: 'About 10 km across. It made the Chicxulub crater in Mexico, about 180 km wide, 66 million years ago.',
+    },
+  ],
+  '/comets': [
+    {
+      q: 'Is there a comet visible now?',
+      a: 'The list shows comets currently bright enough for binoculars or a telescope, with where to look. Bright naked-eye comets are rare, appearing every few years, and their brightness is hard to predict.',
+    },
+    {
+      q: 'When will Halley’s Comet return?',
+      a: 'In 2061. It comes back about every 76 years; its last visit was in 1986.',
+    },
+  ],
+  '/fireballs': [
+    {
+      q: 'What is a fireball?',
+      a: 'A meteor brighter than the planet Venus. US government sensors detect the biggest ones worldwide; the page lists them with their energy.',
+    },
+    {
+      q: 'I saw a fireball. What should I do?',
+      a: 'Note the time, your location, the direction and height it travelled and how long it lasted, and report it to the American Meteor Society or International Meteor Organization. Several reports help work out where any meteorite fell.',
+    },
+  ],
+  '/exoplanets': [
+    {
+      q: 'How many exoplanets have been found?',
+      a: 'Over 6,000 confirmed planets around other stars, and the count shown above updates from NASA’s Exoplanet Archive. Thousands more candidates await confirmation.',
+    },
+    {
+      q: 'How are exoplanets found?',
+      a: 'Mostly by the transit method, a tiny dip in a star’s light as a planet passes in front of it, and the radial velocity method, a star’s wobble caused by a planet’s pull. A few are photographed directly.',
+    },
+    {
+      q: 'Have we found another Earth?',
+      a: 'Several planets are about Earth’s size and orbit where liquid water could exist, such as some around TRAPPIST-1 and Proxima Centauri b, but none is known to have an Earth-like atmosphere or life.',
+    },
+  ],
+  '/gravitational-waves': [
+    {
+      q: 'What are gravitational waves?',
+      a: 'Ripples in space-time from massive objects accelerating, such as two black holes or neutron stars merging. They were first detected in 2015 by LIGO, which won the 2017 Nobel Prize in Physics.',
+    },
+    {
+      q: 'How often are gravitational waves detected?',
+      a: 'During an observing run, LIGO, Virgo and KAGRA issue candidate alerts every few days. Between runs, when the detectors are being upgraded, there are none.',
+    },
+  ],
+  '/webb-images': [
+    {
+      q: 'What is the James Webb Space Telescope?',
+      a: 'The largest space telescope ever launched, with a 6.5 m mirror, built by NASA, ESA and the Canadian Space Agency. It sees in infrared, through dust and back to the first galaxies, from an orbit about 1.5 million km from Earth.',
+    },
+    {
+      q: 'Are Webb’s images in real colour?',
+      a: 'No. Webb sees infrared light invisible to our eyes, so each filter is assigned a visible colour, usually shortest wavelengths blue and longest red.',
+    },
+  ],
+  '/mars-rover-photos': [
+    {
+      q: 'Which rovers are on Mars now?',
+      a: 'NASA’s Curiosity, which landed in Gale Crater in 2012, and Perseverance, which landed in Jezero Crater in 2021. China’s Zhurong landed in 2021 but has been inactive since 2022.',
+    },
+    {
+      q: 'Why are some Mars photos black and white?',
+      a: 'The navigation and hazard cameras are monochrome, and they take most of the images. The colour photos come from the science cameras.',
+    },
+  ],
+  '/light-travel-time': [
+    {
+      q: 'How long does light take to reach us from the Sun?',
+      a: 'About 8 minutes 20 seconds on average, varying by about 8 seconds through the year as Earth’s distance changes.',
+    },
+    {
+      q: 'How far is a light year?',
+      a: 'About 9.46 trillion km (5.88 trillion miles), the distance light travels in a year.',
+    },
+  ],
+  '/planet-weight-age': [
+    {
+      q: 'How much would I weigh on Mars?',
+      a: 'About 38% of your weight on Earth, because Mars’s surface gravity is 0.38 g. On the Moon you would weigh about 17%, and on Jupiter, if it had a surface, about 2.5 times as much.',
+    },
+    {
+      q: 'How old would I be on other planets?',
+      a: 'Divide your age by the length of the planet’s year in Earth years: a Mars year is 1.88 Earth years, so a 30-year-old is about 16 in Mars years.',
+    },
+  ],
+  '/sunrise-on-other-planets': [
+    {
+      q: 'What colour is a sunset on Mars?',
+      a: 'Blue. Fine Martian dust scatters blue light forward, towards the Sun, so the sky around the setting Sun glows blue while the rest of the daytime sky is butterscotch.',
+    },
+    {
+      q: 'How big does the Sun look from other planets?',
+      a: 'Smaller the farther out you go: from Mars about two thirds as wide as from Earth, from Jupiter about a fifth and from Neptune a bright point about a thirtieth as wide.',
+    },
+  ],
+  '/cosmic-timeline': [
+    {
+      q: 'How old is the universe?',
+      a: 'About 13.8 billion years, from measurements of the cosmic microwave background. On a one-year calendar of cosmic history, humans appear in the last minutes of 31 December.',
+    },
+  ],
+  '/leap-seconds': [
+    {
+      q: 'What is a leap second?',
+      a: 'A second added to clocks, at the end of June or December, to keep atomic time in step with Earth’s slightly irregular rotation. 27 have been added since 1972, the last at the end of 2016.',
+    },
+    {
+      q: 'Are leap seconds being abolished?',
+      a: 'Yes. In 2022 the General Conference on Weights and Measures decided to stop adding them by 2035, letting the difference grow larger before any correction.',
+    },
+  ],
+};

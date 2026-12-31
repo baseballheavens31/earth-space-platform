@@ -271,7 +271,7 @@ export default function SkyChartPage() {
           d3-celestial
         </a>{' '}
         by Olaf Frohn (BSD licence), from the Hipparcos catalogue (ESA). Planets and Moon calculated with astronomy-engine. See also{' '}
-        <Link to="/sky">tonight’s planets and Moon</Link> and <Link to="/stargazing">the stargazing forecast</Link>.
+        <Link to="/sky">tonight’s planets and Moon</Link> and <Link to="/stargazing-forecast">the stargazing forecast</Link>.
       </p>
     </div>
   );

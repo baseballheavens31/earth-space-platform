@@ -30,9 +30,9 @@ const ComingUp = lazy(() => import('../components/ComingUp'));
 /** The few things most visitors come for, one tap from the top of the page. */
 const TOP_TASKS = [
   { to: '/earthquakes', label: 'Earthquakes today' },
-  { to: '/space-weather', label: 'Aurora forecast' },
+  { to: '/aurora-forecast', label: 'Aurora forecast' },
   { to: '/weather', label: 'Weather forecast' },
-  { to: '/hurricanes', label: 'Hurricanes' },
+  { to: '/hurricane-tracker', label: 'Hurricanes' },
   { to: '/night-sky', label: 'Night sky tonight' },
 ];
 
@@ -174,8 +174,8 @@ export default function Home() {
           </Suspense>
         ) : (
           <p className="mt-4 text-muted">
-            Earthquakes, <Link to="/severe-storms">tornado warnings</Link>, <Link to="/hurricanes">hurricanes</Link>,{' '}
-            <Link to="/floods">river floods</Link>, <Link to="/drought">drought</Link>, <Link to="/space-weather">space weather</Link> and{' '}
+            Earthquakes, <Link to="/tornado-warnings">tornado warnings</Link>, <Link to="/hurricane-tracker">hurricanes</Link>,{' '}
+            <Link to="/floods">river floods</Link>, <Link to="/drought">drought</Link>, <Link to="/aurora-forecast">space weather</Link> and{' '}
             <Link to="/sky">the Moon</Link>, updated live.
           </p>
         )}

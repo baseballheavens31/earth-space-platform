@@ -40,7 +40,7 @@ export default function HurricaneSeasonsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes', to: '/hurricanes' }, { label: 'Seasons compared' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes', to: '/hurricane-tracker' }, { label: 'Seasons compared' }]}
         title="Hurricane seasons compared"
         lede="How any hurricane season stacks up against the 1991 to 2020 average: named storms, hurricanes, major hurricanes and total storm energy, from NOAA’s official best-track records."
       />
@@ -124,7 +124,7 @@ export default function HurricaneSeasonsPage() {
         <p className="mt-3">
           The record runs through {last.year}. NOAA adds each season to its best-track database (HURDAT2) after storm-by-storm reviews, usually in the
           spring, and those reviews sometimes change a storm’s peak wind from what was announced at the time. For storms happening now see{' '}
-          <Link to="/hurricanes">hurricanes and tropical storms</Link>; for storms that hit a place, <Link to="/hurricane-history">hurricane history</Link>.
+          <Link to="/hurricane-tracker">hurricanes and tropical storms</Link>; for storms that hit a place, <Link to="/hurricane-history">hurricane history</Link>.
         </p>
         <p className="mt-4 text-sm text-muted">
           Data: NOAA National Hurricane Center, HURDAT2 Atlantic and Northeast Pacific best tracks. Named storms reached 34 knots (39 mph) as a tropical or

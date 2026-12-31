@@ -110,7 +110,7 @@ export default function DeepSkyTonightPage() {
           Messier made this list in the 1700s of fuzzy things that were not comets, which is why it is full of the sky’s best sights.
         </p>
         <p className="mt-3">
-          For a full map of tonight’s sky see the <Link to="/sky-chart">star chart</Link>, and for clouds and moonlight the <Link to="/stargazing">stargazing forecast</Link>.
+          For a full map of tonight’s sky see the <Link to="/sky-chart">star chart</Link>, and for clouds and moonlight the <Link to="/stargazing-forecast">stargazing forecast</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Catalogue: OpenNGC by Mattia Verga (CC BY-SA 4.0). M102 is disputed; we use NGC 5866. Positions computed in your browser; “best seen” is the highest point during full darkness.</p>
       </section>

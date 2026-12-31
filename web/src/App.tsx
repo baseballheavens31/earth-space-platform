@@ -18,7 +18,6 @@ const SeasonsPage = lazyPage(() => import('./pages/SeasonsPage'));
 const FullMoonsPage = lazyPage(() => import('./pages/FullMoonsPage'));
 const StarlinkPage = lazyPage(() => import('./pages/StarlinkPage'));
 const ElNinoPage = lazyPage(() => import('./pages/ElNinoPage'));
-const TidesPage = lazyPage(() => import('./pages/TidesPage'));
 const CometsPage = lazyPage(() => import('./pages/CometsPage'));
 const RingOfFirePage = lazyPage(() => import('./pages/RingOfFirePage'));
 const AlertsPage = lazyPage(() => import('./pages/AlertsPage'));
@@ -105,7 +104,6 @@ const SolarCyclePage = lazyPage(() => import('./pages/SolarCyclePage'));
 const DeepSkyTonightPage = lazyPage(() => import('./pages/DeepSkyTonightPage'));
 const BrightSatellitesPage = lazyPage(() => import('./pages/BrightSatellitesPage'));
 const AstrophotographyPage = lazyPage(() => import('./pages/AstrophotographyPage'));
-const MagneticDeclinationPage = lazyPage(() => import('./pages/MagneticDeclinationPage'));
 const ShadowLengthPage = lazyPage(() => import('./pages/ShadowLengthPage'));
 const SunPathPage = lazyPage(() => import('./pages/SunPathPage'));
 const RocksUnderMePage = lazyPage(() => import('./pages/RocksUnderMePage'));
@@ -197,11 +195,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['earthquakes', EarthquakesPage],
   ['earthquakes/:id', EarthquakeEventPage],
   ['learn/magnitude', MagnitudeLearnPage],
-  ['space-weather', SpaceWeatherPage],
+  ['aurora-forecast', SpaceWeatherPage],
   ['events', EventsPage],
   ['volcanoes', VolcanoesPage],
-  ['severe-storms', SevereStormsPage],
-  ['hurricanes', HurricanesPage],
+  ['tornado-warnings', SevereStormsPage],
+  ['hurricane-tracker', HurricanesPage],
   ['oceans', OceansPage],
   ['drought', DroughtPage],
   ['tsunamis', TsunamisPage],
@@ -209,12 +207,11 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['air-quality', AirQualityPage],
   ['climate', ClimatePage],
   ['earth-from-space', EarthFromSpacePage],
-  ['magnetic-field', MagneticFieldPage],
-  ['light', LightPage],
+  ['golden-hour', LightPage],
   ['wildlife', WildlifePage],
   ['place', PlacePage],
   ['asteroids', AsteroidsPage],
-  ['satellites', SatellitesPage],
+  ['iss-tracker', SatellitesPage],
   ['sky', SkyPage],
   ['meteor-showers', MeteorShowersPage],
   ['meteor-showers/:shower', MeteorShowerPage],
@@ -272,7 +269,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fog-visibility', FogVisibilityPage],
   ['wind-forecast', WindForecastPage],
   ['dew-point', DewPointPage],
-  ['barometer', BarometerPage],
+  ['barometric-pressure', BarometerPage],
   ['disaster-declarations', DisasterDeclarationsPage],
   ['earthquake-risk', EarthquakeRiskPage],
   ['moon-phase-on-my-birthday', MoonOnBirthdayPage],
@@ -284,7 +281,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['rocks-under-me', RocksUnderMePage],
   ['sun-path', SunPathPage],
   ['shadow-length', ShadowLengthPage],
-  ['magnetic-declination', MagneticDeclinationPage],
+  ['magnetic-declination', MagneticFieldPage],
   ['astrophotography-calculator', AstrophotographyPage],
   ['bright-satellites', BrightSatellitesPage],
   ['deep-sky-tonight', DeepSkyTonightPage],
@@ -313,7 +310,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['ozone-layer', OzonePage],
   ['tectonic-plates', TectonicPlatesPage],
   ['sea-level', SeaLevelPage],
-  ['rivers', RiversPage],
+  ['river-levels', RiversPage],
   ['avalanche', AvalanchePage],
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
@@ -389,7 +386,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['pt/fase-da-lua-hoje', MoonTodayPage],
   ['de/mondphase-heute', MoonTodayPage],
   ['fr/phase-de-la-lune-aujourdhui', MoonTodayPage],
-  ['world-tides', WorldTidesPage],
+  ['tide-times', WorldTidesPage],
   ['es/mareas', WorldTidesPage],
   ['pt/tabua-de-mares', WorldTidesPage],
   ['de/gezeiten', WorldTidesPage],
@@ -516,7 +513,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['hurricane-history', HurricaneHistoryPage],
   ['widgets', WidgetsPage],
   ['sky-chart', SkyChartPage],
-  ['stargazing', StargazingPage],
+  ['stargazing-forecast', StargazingPage],
   ['uv-index', UvIndexPage],
   ['weather', WeatherPage],
   ['cities', CitiesPage],
@@ -526,13 +523,12 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['alerts', AlertsPage],
   ['ring-of-fire', RingOfFirePage],
   ['comets', CometsPage],
-  ['tides', TidesPage],
   ['el-nino', ElNinoPage],
   ['starlink', StarlinkPage],
   ['full-moons', FullMoonsPage],
   ['full-moons/:month', FullMoonMonthPage],
   ['planets', SolarSystemPage],
-  ['launches', LaunchesPage],
+  ['rocket-launch-schedule', LaunchesPage],
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
 ];

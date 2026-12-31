@@ -31,7 +31,7 @@ export default function TelescopeCalculatorPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing' }, { label: 'Telescope calculator' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Telescope calculator' }]}
         title="Telescope calculator"
         lede="Enter your telescope and eyepiece to get the magnification, how much sky you will see, the faintest stars it can show and the most power worth using."
       />

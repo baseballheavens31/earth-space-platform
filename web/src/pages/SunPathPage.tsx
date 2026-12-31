@@ -49,7 +49,7 @@ export default function SunPathPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Light and rainbows', to: '/light' }, { label: 'Sun path and solar panels' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Light and rainbows', to: '/golden-hour' }, { label: 'Sun path and solar panels' }]}
         title="Sun path chart and solar panel angle"
         lede="Where the Sun rises, how high it climbs and where it sets at your location through the year, and the best tilt for solar panels facing the Sun."
       />

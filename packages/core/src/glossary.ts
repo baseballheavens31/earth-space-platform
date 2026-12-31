@@ -150,7 +150,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Flares are graded A, B, C, M or X by the peak X-ray brightness that the GOES satellites measure in the 0.1 to 0.8 nm band. Each letter is ten times brighter than the one before, and the number after it is a multiplier: M5 is five times M1, and an X10 is ten times X1. Strong flares are sometimes, but not always, accompanied by a coronal mass ejection, which is what drives geomagnetic storms.',
     related: ['r-scale', 'kp-index'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -160,7 +160,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'R1 starts at an M1 flare, R2 at M5, R3 at X1, R4 at X10 and R5 at X20. The effect lasts about as long as the flare and is felt mainly by aviation, maritime and amateur HF radio users, and by some navigation signals.',
     related: ['solar-flare'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -171,7 +171,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Kp combines readings from ground magnetometers around the world. It is quasi-logarithmic, and values are often written in thirds: 5- (4.67), 5o (5.00), 5+ (5.33). NOAA publishes an estimated Kp in near real time; the definitive Kp is produced later from more stations.',
     related: ['g-scale', 'solar-wind'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -181,7 +181,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'G1 storms are common and can make aurora visible farther from the poles than usual. Strong storms (G3 and above) can affect power grids, satellite operations, radio communication and GPS accuracy. NOAA SWPC issues the official watches, warnings and alerts.',
     related: ['kp-index'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -192,7 +192,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Spacecraft at the L1 point, about 1.5 million km sunward of Earth, give roughly an hour of advance notice of changes. Faster and denser wind, especially with a southward magnetic field, is more likely to drive geomagnetic activity.',
     related: ['kp-index'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -202,7 +202,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Aurora is usually seen near the poles. During geomagnetic storms the auroral zone expands, so it can be seen farther from the poles. Clouds, moonlight and light pollution matter as much as the Kp value. NOAA SWPC publishes a short-term aurora forecast.',
     related: ['kp-index', 'g-scale'],
-    href: '/space-weather',
+    href: '/aurora-forecast',
     topic: 'space-weather',
   },
   {
@@ -212,7 +212,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'The National Weather Service uses the same pattern for tornadoes, severe thunderstorms, floods, hurricanes and tsunamis. An advisory is a step below a warning: the hazard is less serious but still a nuisance or danger, such as dense smoke or minor flooding.',
     related: [],
-    href: '/severe-storms',
+    href: '/tornado-warnings',
   },
   {
     slug: 'saffir-simpson',
@@ -221,7 +221,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     detail:
       'Category 3 and above are called major hurricanes. The scale leaves out storm surge and rain, which cause most hurricane deaths, so a category 1 storm can still be deadly.',
     related: [],
-    href: '/hurricanes',
+    href: '/hurricane-tracker',
   },
   {
     slug: 'flood-stage',

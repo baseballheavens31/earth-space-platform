@@ -152,7 +152,7 @@ export default function NightSkyMonthPage() {
           “degrees up” figures are height above the horizon: your fist at arm’s length covers about 10°.
         </p>
         <p className="mt-3">
-          Use the <Link to="/sky-chart">star chart</Link> to find anything on a given night, and the <Link to="/stargazing">stargazing forecast</Link> for clear skies.
+          Use the <Link to="/sky-chart">star chart</Link> to find anything on a given night, and the <Link to="/stargazing-forecast">stargazing forecast</Link> for clear skies.
         </p>
         <p className="mt-3 text-sm text-muted">Calculated with Astronomy Engine (VSOP87 planetary theory); no data is fetched for this page.</p>
       </section>

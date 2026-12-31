@@ -43,7 +43,7 @@ function Compass({ declination }: { declination: number }) {
 }
 
 export default function MagneticFieldPage() {
-  usePageTitle('Magnetic declination: where your compass points');
+  usePageTitle('Magnetic declination near me: compass vs true north');
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -55,8 +55,8 @@ export default function MagneticFieldPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: "Earth's magnetic field" }]}
-        title="Where your compass points"
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Magnetic declination' }]}
+        title="Magnetic declination near me"
         lede="A compass points to magnetic north, not true north. The difference, called declination, depends on where you are and slowly changes. Here it is for your place, from the World Magnetic Model."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
@@ -81,6 +81,30 @@ export default function MagneticFieldPage() {
             <p className="mt-3 text-sm font-medium">This model expires in November 2029; values after that are extrapolated.</p>
           )}
         </div>
+      </section>
+
+      <section aria-labelledby="use-heading" className="mt-14 max-w-prose" id="correct-bearing">
+        <h2 id="use-heading" className="text-3xl">
+          Correcting a bearing in {place.name}
+        </h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5">
+          <li>
+            Map to compass: {field.declination < 0 ? 'add' : 'subtract'} {Math.abs(field.declination).toFixed(1)}°. A true bearing of 90° (due east) reads{' '}
+            {Math.round((((90 - field.declination) % 360) + 360) % 360)}° on your compass.
+          </li>
+          <li>
+            Compass to map: {field.declination < 0 ? 'subtract' : 'add'} {Math.abs(field.declination).toFixed(1)}°.
+          </li>
+          <li>
+            Over one mile, ignoring a {Math.abs(field.declination).toFixed(1)}° difference puts you about{' '}
+            {Math.round(Math.tan((Math.abs(field.declination) * Math.PI) / 180) * 5280).toLocaleString('en-US')} feet (
+            {Math.round(Math.tan((Math.abs(field.declination) * Math.PI) / 180) * 1609)} m) off course.
+          </li>
+          <li>
+            In ten years the declination here will be about {dir(field.declination + field.declinationPerYear * 10)}, so a map printed long ago
+            needs its printed value updated.
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="world-heading" className="mt-16">
@@ -152,7 +176,7 @@ export default function MagneticFieldPage() {
             <dt className="font-display text-xl">The shield overhead</dt>
             <dd className="mt-1 text-muted">
               The field deflects most of the solar wind. When the Sun disturbs it, we get geomagnetic storms and aurora: see{' '}
-              <Link to="/space-weather">space weather</Link>.
+              <Link to="/aurora-forecast">space weather</Link>.
             </dd>
           </div>
         </dl>

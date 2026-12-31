@@ -214,7 +214,7 @@ export default function UvIndexPage() {
         </ul>
         <p className="mt-4">
           The UV index follows the World Health Organization scale. Fair skin can burn in under 15 minutes at a UV index of 10 or more. UV
-          passes through light cloud, so a hazy day can still burn. See also <Link to="/light">golden hour and the Sun’s height now</Link>.
+          passes through light cloud, so a hazy day can still burn. See also <Link to="/golden-hour">golden hour and the Sun’s height now</Link>.
         </p>
       </section>
     </div>

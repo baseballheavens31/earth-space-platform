@@ -1,22 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
-import zones from '../data/country-zones.json';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { OPEN_METEO_MARINE_BASE } from '../lib/config';
+import { COOPS_BASE, OPEN_METEO_MARINE_BASE } from '../lib/config';
 import { distanceKm } from '../lib/seaTemp';
 import { tidalRange, tideTurns, type TideTurn } from '../lib/worldTides';
-import { fetchCached } from '../lib/cache';
+import { fetchCached, fetchTideStationsNear } from '../lib/cache';
+import { fetchTidePredictions, parseTideStations } from '@esi/core';
 import { nearestStation, parseStations, regionFor, type OfficialStation, type TideRegion } from '../lib/officialTides';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { WORLD_TIDES_MESSAGES } from '../i18n/messages/worldTides';
 
-const US_ZONES = new Set((zones as Record<string, string[]>).US ?? []);
 interface Sea {
   lat: number;
   lon: number;
@@ -38,12 +36,28 @@ export default function WorldTidesPage() {
   const [attempt, setAttempt] = useState(0);
   const [official, setOfficial] = useState<Official | null>(null);
 
-  // Official predictions where an open national source covers this coast (Ireland, Norway, New Zealand).
+  // Official predictions where an open national source covers this coast (Ireland, Norway, New Zealand, the US).
   useEffect(() => {
     const region = regionFor(place.lat, place.lon);
     setOfficial(null);
-    if (!region) return;
     const ctl = new AbortController();
+    if (!region) {
+      // US coasts: NOAA's own predictions at the nearest tide station, when there is one within 100 km.
+      fetchTideStationsNear(place.lat, place.lon, ctl.signal, 100)
+        .then(async (raw) => {
+          const st = parseTideStations(raw).sort((a, b) => a.distanceKm - b.distanceKm)[0];
+          if (!st) return;
+          const ext = await fetchTidePredictions(st.id, new Date(), ctl.signal, COOPS_BASE);
+          if (!ext.length) return;
+          setOfficial({
+            station: { name: st.state ? `${st.name}, ${st.state}` : st.name, lat: st.lat, lon: st.lon, datum: 'MLLW', turns: ext.map((e) => ({ at: Date.parse(e.time), kind: e.type, height: e.heightM })) },
+            km: Number.isFinite(st.distanceKm) ? st.distanceKm : 0,
+            region: { dataset: 'noaa-coops', source: 'NOAA Tides and Currents', sourceUrl: `https://tidesandcurrents.noaa.gov/stationhome.html?id=${st.id}`, box: [0, 0, 0, 0], maxKm: 100 },
+          });
+        })
+        .catch(() => setOfficial(null));
+      return () => ctl.abort();
+    }
     fetchCached(region.dataset, ctl.signal)
       .then((c) => {
         const near = nearestStation(parseStations(c.body), place.lat, place.lon, region.maxKm);
@@ -127,11 +141,6 @@ export default function WorldTidesPage() {
   const offNext = offTurns.find((t) => t.at > nowMs);
   const datumText = (d: string) => (d === 'OD Malin' ? m.datumMalin : m.datumChart);
   const away = sea && Number.isFinite(sea.lat) ? distanceKm([place.lat, place.lon], [sea.lat, sea.lon]) : 0;
-  const inUS = place.tz ? US_ZONES.has(place.tz) : false;
-  const placeQuery =
-    place.id === 'custom'
-      ? `?lat=${place.lat}&lon=${place.lon}&name=${encodeURIComponent(place.name)}`
-      : `?place=${encodeURIComponent(place.id)}`;
 
   // Curve for the next 72 hours.
   const chart = (() => {
@@ -271,11 +280,6 @@ export default function WorldTidesPage() {
         </>
       )}
 
-      {inUS && (
-        <p className="mt-8 max-w-prose">
-          {m.usNote} <Link to={`/tides${placeQuery}`}>{m.usLink}</Link>
-        </p>
-      )}
       <section aria-labelledby="how" className="mt-12 max-w-prose">
         <h2 id="how" className="text-xl">
           {m.howHeading}

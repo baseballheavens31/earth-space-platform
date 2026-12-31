@@ -4,7 +4,71 @@
   "outputDirectory": "web/dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/solar-system-map", "destination": "/planetary-positions", "permanent": true }
+    {
+      "source": "/solar-system-map",
+      "destination": "/planetary-positions",
+      "permanent": true
+    },
+    {
+      "source": "/space-weather",
+      "destination": "/aurora-forecast",
+      "permanent": true
+    },
+    {
+      "source": "/satellites",
+      "destination": "/iss-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/hurricanes",
+      "destination": "/hurricane-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/launches",
+      "destination": "/rocket-launch-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/stargazing",
+      "destination": "/stargazing-forecast",
+      "permanent": true
+    },
+    {
+      "source": "/light",
+      "destination": "/golden-hour",
+      "permanent": true
+    },
+    {
+      "source": "/rivers",
+      "destination": "/river-levels",
+      "permanent": true
+    },
+    {
+      "source": "/barometer",
+      "destination": "/barometric-pressure",
+      "permanent": true
+    },
+    {
+      "source": "/severe-storms",
+      "destination": "/tornado-warnings",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-field",
+      "destination": "/magnetic-declination",
+      "permanent": true
+    },
+    {
+      "source": "/tides",
+      "destination": "/tide-times",
+      "permanent": true
+    },
+    {
+      "source": "/world-tides",
+      "destination": "/tide-times",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {

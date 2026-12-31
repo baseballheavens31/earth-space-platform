@@ -289,8 +289,8 @@ export default function AlertsPage() {
           all of it. Alerts are sent from this site’s server through your browser’s own notification service.
         </p>
         <p className="mt-3">
-          See also <Link to="/space-weather">the aurora forecast</Link>, <Link to="/earthquakes">earthquakes today</Link> and{' '}
-          <Link to="/severe-storms">storm warnings</Link>.
+          See also <Link to="/aurora-forecast">the aurora forecast</Link>, <Link to="/earthquakes">earthquakes today</Link> and{' '}
+          <Link to="/tornado-warnings">storm warnings</Link>.
         </p>
       </section>
     </div>

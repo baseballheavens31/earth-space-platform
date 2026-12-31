@@ -7,7 +7,7 @@ import { QUIZZES, type Quiz } from '../data/quizzes';
 const EXPLAINERS = [
   { to: '/learn/magnitude', title: 'Earthquake magnitude, explained', text: 'What the numbers mean and why each step is 32 times the energy.' },
   { to: '/seasons', title: 'Why we have seasons', text: 'Solstices, equinoxes and daylight through the year.' },
-  { to: '/light', title: 'Why the sky is blue, and rainbows', text: 'Golden hour, sky colours and when to look for a rainbow.' },
+  { to: '/golden-hour', title: 'Why the sky is blue, and rainbows', text: 'Golden hour, sky colours and when to look for a rainbow.' },
   { to: '/ring-of-fire', title: 'The Ring of Fire', text: 'Why most earthquakes and volcanoes circle the Pacific.' },
   { to: '/el-nino', title: 'El Niño and La Niña', text: 'How the Pacific shifts weather around the world.' },
   { to: '/sky-chart', title: 'Find your way around the night sky', text: 'Constellations and planets for any time.' },

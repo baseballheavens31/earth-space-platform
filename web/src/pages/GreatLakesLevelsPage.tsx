@@ -71,7 +71,7 @@ export default function GreatLakesLevelsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Water', to: '/rivers' }, { label: 'Great Lakes levels' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Water', to: '/river-levels' }, { label: 'Great Lakes levels' }]}
         title="Great Lakes water levels now vs normal"
         lede="This month’s level on each Great Lake against its 1991–2020 average for the same month, a year ago and the highs and lows since 1991, from NOAA’s lake gauges."
       />
@@ -133,7 +133,7 @@ export default function GreatLakesLevelsPage() {
           that out.
         </p>
         <p className="mt-3">
-          See river levels on the <Link to="/rivers">rivers page</Link> and the coasts on <Link to="/sea-level">sea level rise near me</Link>.
+          See river levels on the <Link to="/river-levels">rivers page</Link> and the coasts on <Link to="/sea-level">sea level rise near me</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Monthly mean water levels from NOAA CO-OPS (Tides and Currents), IGLD 1985, in feet. One gauge per lake; the lake-wide average can differ by an inch or two.</p>
       </section>

@@ -127,7 +127,7 @@ export default function RadarPage() {
           speckles on clear days.
         </p>
         <p className="mt-3">
-          For warnings see <Link to="/severe-storms">tornadoes and storms</Link>; for the forecast, <Link to="/weather">your weather</Link>.
+          For warnings see <Link to="/tornado-warnings">tornadoes and storms</Link>; for the forecast, <Link to="/weather">your weather</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Source: NOAA National Weather Service, MRMS base reflectivity mosaic (quality controlled), via NOAA’s nowCOAST map service.</p>
       </section>

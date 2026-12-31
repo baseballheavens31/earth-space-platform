@@ -68,7 +68,7 @@ export default function WhereRainGoesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'River levels', to: '/rivers' }, { label: 'Where your rain goes' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'River levels', to: '/river-levels' }, { label: 'Where your rain goes' }]}
         title="Where does my rain go?"
         lede="Follow a raindrop that lands where you are: down the nearest stream, into bigger rivers and on to the sea, traced along the US river network by the USGS."
       />
@@ -107,7 +107,7 @@ export default function WhereRainGoesPage() {
         </p>
         <p className="mt-3">
           The path starts at the nearest mapped stream, so for a hilltop or a spot right on a divide the real first steps may differ. See today’s levels on{' '}
-          <Link to="/rivers">river levels</Link> and how much rain has fallen on <Link to="/rainfall-totals">rainfall totals</Link>.
+          <Link to="/river-levels">river levels</Link> and how much rain has fallen on <Link to="/rainfall-totals">rainfall totals</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Data: USGS Network-Linked Data Index on the NHDPlus river network. River names come from USGS gauges along the way, so small creeks may not be named.</p>
       </section>

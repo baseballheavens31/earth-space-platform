@@ -23,7 +23,7 @@ import { fullMoonBase, monthOfSlug } from '../web/src/lib/fullMoonPages';
 import { showerName } from '../web/src/i18n/messages/meteors';
 
 /** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
-export const HELD = new Set(['/world-tides', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
+export const HELD = new Set(['/tide-times', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
 export const PARENT_CAP = 6;
 export const HOME_CAP = 15;
 

@@ -223,7 +223,7 @@ export default function StargazingPage() {
           </section>
           <p className="mt-6 text-sm text-muted">
             What to look for: <Link to="/sky">planets tonight</Link>, <Link to="/sky-chart">the star chart</Link>,{' '}
-            <Link to="/meteor-showers">meteor showers</Link>, <Link to="/satellites">the space station</Link>.
+            <Link to="/meteor-showers">meteor showers</Link>, <Link to="/iss-tracker">the space station</Link>.
           </p>
         </>
       )}

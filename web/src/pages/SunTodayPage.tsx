@@ -49,7 +49,7 @@ export default function SunTodayPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/space-weather' }, { label: 'The Sun today' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/aurora-forecast' }, { label: 'The Sun today' }]}
         title="The Sun today"
         lede="The Sun right now in six colours of extreme ultraviolet light from NOAA’s GOES weather satellite, each showing gas at a different temperature, from the 50,000-degree chromosphere to flares at 6 million degrees."
       />
@@ -76,7 +76,7 @@ export default function SunTodayPage() {
         </p>
         <p className="mt-3">
           See how active the Sun is over years on the <Link to="/solar-cycle">solar cycle tracker</Link>, and what that means for Earth on{' '}
-          <Link to="/space-weather">aurora and space weather</Link>.
+          <Link to="/aurora-forecast">aurora and space weather</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Images: NOAA GOES-R Solar Ultraviolet Imager (SUVI), via the NOAA Space Weather Prediction Center.</p>
       </section>

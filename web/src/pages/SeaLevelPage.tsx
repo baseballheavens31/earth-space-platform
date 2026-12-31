@@ -156,7 +156,7 @@ export default function SeaLevelPage() {
           about 8 to 9 inches since 1880, and the pace has roughly doubled in the last few decades.
         </p>
         <p className="mt-3">
-          For daily highs and lows see <Link to="/tides">tide times</Link>; for storm surge, the <Link to="/hurricanes">hurricane tracker</Link>.
+          For daily highs and lows see <Link to="/tide-times">tide times</Link>; for storm surge, the <Link to="/hurricane-tracker">hurricane tracker</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Source: NOAA Center for Operational Oceanographic Products and Services, relative sea level trends (linear fit to monthly means).</p>
       </section>

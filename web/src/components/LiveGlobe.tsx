@@ -231,7 +231,7 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
           <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="url(#globe-shade)" pointerEvents="none" />
           {layers.storms &&
             stormDots.map(({ st, xy }) => (
-              <Link key={st.id} to="/hurricanes" aria-label={stormLabel(st)}>
+              <Link key={st.id} to="/hurricane-tracker" aria-label={stormLabel(st)}>
                 <title>{stormLabel(st)}</title>
                 <g transform={`translate(${xy[0]} ${xy[1]})`}>
                   <circle r="11" fill="transparent" />
@@ -312,8 +312,8 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
           ))}
         </span>
         <span className="mt-2 block">
-          Shaded side: night now. Drag to turn; tap a marker to open it. <Link to="/space-weather">Aurora forecast</Link> ·{' '}
-          <Link to="/hurricanes">Storm tracker</Link>
+          Shaded side: night now. Drag to turn; tap a marker to open it. <Link to="/aurora-forecast">Aurora forecast</Link> ·{' '}
+          <Link to="/hurricane-tracker">Storm tracker</Link>
         </span>
       </figcaption>
     </figure>

@@ -1,3 +1,4 @@
+import { Y } from '../lib/routeMeta';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { eclipseSlug, lunarEclipseView, solarEclipseAt, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
@@ -50,7 +51,8 @@ export default function CityPage() {
   }, [city, mounted, now]);
 
   // The year's pattern and coming eclipses are fixed astronomy, so they are in the prerendered page.
-  const year = new Date().getUTCFullYear();
+  // The coming year from mid-December, like every dated page (Y in routeMeta).
+  const year = Y;
   const yearly = useMemo(() => {
     if (!city) return null;
     const months = Array.from({ length: 12 }, (_, m) => {
@@ -128,8 +130,8 @@ export default function CityPage() {
         )}
         <p className="mt-4">
           <Link to={go('/sky')}>{m.skyLink}</Link>
-          {en('/sky')} · <Link to={go('/light')}>{m.lightLink}</Link>
-          {en('/light')}
+          {en('/sky')} · <Link to={go('/golden-hour')}>{m.lightLink}</Link>
+          {en('/golden-hour')}
         </p>
       </section>
 
@@ -236,11 +238,11 @@ export default function CityPage() {
           {(
             [
               ['/place', m.more.place(name)],
-              ['/space-weather', m.more.aurora],
-              ['/satellites', m.more.iss],
+              ['/aurora-forecast', m.more.aurora],
+              ['/iss-tracker', m.more.iss],
               ['/full-moons', m.more.fullMoons],
               ['/meteor-showers', m.more.meteors],
-              ['/tides', m.more.tides],
+              ['/tide-times', m.more.tides],
               ['/wildlife', m.more.wildlife],
               ['/alerts', m.more.alerts(name)],
             ] as const

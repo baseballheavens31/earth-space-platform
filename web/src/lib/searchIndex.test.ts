@@ -7,15 +7,15 @@ const first = (q: string) => searchDocs(q, STATIC_SEARCH_DOCS, 3)[0]?.doc.href;
 describe('site search finds pages by everyday words', () => {
   it.each([
     ['compass', '/magnetic-declination'],
-    ['magnetic poles', '/magnetic-field'],
-    ['rocket launch', '/launches'],
-    ['golden hour', '/light'],
-    ['tides', '/tides'],
+    ['magnetic poles', '/magnetic-declination'],
+    ['rocket launch', '/rocket-launch-schedule'],
+    ['golden hour', '/golden-hour'],
+    ['tides', '/tide-times'],
     ['shooting stars', '/meteor-showers'],
     ['solar eclipse', '/eclipses'],
     ['birds', '/wildlife'],
     ['satellite photo', '/earth-from-space'],
-    ['northern lights', '/space-weather'],
+    ['northern lights', '/aurora-forecast'],
   ])('%s → %s', (q, href) => {
     expect(first(q)).toBe(href);
   });

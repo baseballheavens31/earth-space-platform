@@ -1,0 +1,94 @@
+import type { Faq } from './index';
+
+export const TOOLS: Record<string, Faq[]> = {
+  '/learn': [
+    {
+      q: 'Are these quizzes free?',
+      a: 'Yes. Every quiz and explainer is free, with no sign-up. Scores are kept only in your browser.',
+    },
+  ],
+  '/planetary-science': [
+    {
+      q: 'What is planetary science?',
+      a: 'The study of planets, moons, asteroids, comets and the systems they form, including our own Earth. It draws on astronomy, geology, chemistry and atmospheric science, mostly using data from spacecraft and telescopes.',
+    },
+    {
+      q: 'What is the largest planet?',
+      a: 'Jupiter, about 11 times as wide as Earth and more than twice as massive as all the other planets combined. The smallest is Mercury.',
+    },
+    {
+      q: 'Which planet is the hottest?',
+      a: 'Venus, at about 464 °C on average, hotter than Mercury even though it is farther from the Sun, because its thick carbon dioxide atmosphere traps heat.',
+    },
+  ],
+  '/planetary-mnemonic': [
+    {
+      q: 'What is the most common planet mnemonic?',
+      a: '"My Very Educated Mother Just Served Us Nachos": Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Before Pluto was reclassified in 2006 the classic version ended "…Just Served Us Nine Pizzas".',
+    },
+    {
+      q: 'Why is Pluto not a planet anymore?',
+      a: 'In 2006 the International Astronomical Union defined a planet as a body that orbits the Sun, is round, and has cleared its orbit of other objects. Pluto shares its orbit with many Kuiper Belt objects, so it became a dwarf planet.',
+    },
+  ],
+  '/astrophotography-calculator': [
+    {
+      q: 'What is the 500 rule?',
+      a: 'Divide 500 by your lens’s focal length (times the crop factor) for the longest exposure in seconds before stars start to trail. With a 20 mm lens on a full-frame camera, 500 ÷ 20 = 25 seconds. It was made for film and is too generous for modern high-resolution sensors.',
+    },
+    {
+      q: 'What is the NPF rule?',
+      a: 'A stricter formula that also uses the sensor’s pixel size and the lens aperture, giving sharp stars on today’s cameras. It usually gives about half the 500-rule time.',
+    },
+  ],
+  '/telescope-calculator': [
+    {
+      q: 'How do I work out telescope magnification?',
+      a: 'Divide the telescope’s focal length by the eyepiece’s focal length. A 1,000 mm telescope with a 25 mm eyepiece magnifies 40 times.',
+    },
+    {
+      q: 'What is the maximum useful magnification?',
+      a: 'About twice the aperture in millimetres (50 times the aperture in inches), so about 200x for a 100 mm telescope. Beyond that the image gets dimmer and blurrier, and the air rarely allows more than about 250x anyway.',
+    },
+  ],
+  '/fishing-times': [
+    {
+      q: 'What are solunar times?',
+      a: 'Periods when fish and game are said to be most active, based on the Moon: major periods when the Moon is highest (overhead) and lowest (underfoot), and minor periods around moonrise and moonset. The theory comes from John Alden Knight in the 1920s; evidence for it is mixed, but many anglers use it.',
+    },
+    {
+      q: 'What is the best time of day to fish?',
+      a: 'Dawn and dusk are reliably good for most species, when light is low and many fish feed. Weather, water temperature and tides often matter more than the Moon.',
+    },
+  ],
+  '/wildlife': [
+    {
+      q: 'What animals live near me?',
+      a: 'The list shows species recorded near your place by observers on iNaturalist and other citizen science projects shared through GBIF, with photos. What you see depends on the season and on where people have looked.',
+    },
+    {
+      q: 'How can I add my own sightings?',
+      a: 'Upload a photo to iNaturalist; the community helps identify it and research-grade records are shared with scientists through GBIF.',
+    },
+  ],
+  '/earth-from-space': [
+    {
+      q: 'How can I see a satellite image of my house?',
+      a: 'Choose your place to see the latest daily image from NASA’s satellites. These show areas about 250 metres per pixel: good for clouds, smoke, snow and floods, but too coarse for buildings. Detailed images in map apps are older and come from commercial satellites and aircraft.',
+    },
+    {
+      q: 'How often are new satellite images taken?',
+      a: 'NASA’s MODIS and VIIRS instruments photograph the whole planet every day. Clouds often hide the ground, so a clear view can take days.',
+    },
+  ],
+  '/cloud-types': [
+    {
+      q: 'What are the main types of clouds?',
+      a: 'Ten main types, by height: high clouds (cirrus, cirrocumulus, cirrostratus), middle clouds (altocumulus, altostratus, nimbostratus) and low clouds (stratocumulus, stratus, cumulus and cumulonimbus, the thunderstorm cloud that can reach the top of the troposphere).',
+    },
+    {
+      q: 'Which clouds mean rain?',
+      a: 'Nimbostratus brings steady rain or snow; cumulonimbus brings showers, thunder and sometimes hail. Thickening cirrostratus and altostratus often mean rain within a day.',
+    },
+  ],
+};

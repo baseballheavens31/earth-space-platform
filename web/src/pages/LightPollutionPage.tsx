@@ -148,7 +148,7 @@ export default function LightPollutionPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing' }, { label: 'Light pollution' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Light pollution' }]}
         title="How dark is my sky?"
         lede="How much light pollution there is where you are, seen from space by NASA’s Black Marble images, and how far you need to go for a rural or truly dark sky."
       />
@@ -281,7 +281,7 @@ export default function LightPollutionPage() {
           light if you need one.
         </p>
         <p className="mt-3">
-          Plan a night out with the <Link to="/stargazing">stargazing forecast</Link>, the{' '}
+          Plan a night out with the <Link to="/stargazing-forecast">stargazing forecast</Link>, the{' '}
           <Link to="/milky-way-calendar">Milky Way calendar</Link> and the <Link to="/moon-phase-today">Moon phase today</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">

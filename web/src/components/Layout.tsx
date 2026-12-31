@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { HomeLink } from '../lib/pageLinks';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { PageFaq } from './PageFaq';
 import { InstallButton } from './InstallButton';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { Menu, X } from 'lucide-react';
@@ -241,6 +242,7 @@ export function Layout() {
       <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none">
         <PageErrorBoundary resetKey={pathname}>
           <Outlet />
+          <PageFaq path={pathname} />
         </PageErrorBoundary>
         <HomeLink />
       </main>

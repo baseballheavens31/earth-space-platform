@@ -29,7 +29,7 @@ export default function LaunchHistoryPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Launches', to: '/launches' }, { label: 'Launch history' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Launches', to: '/rocket-launch-schedule' }, { label: 'Launch history' }]}
         title="Recent rocket launches"
         lede="The last 100 orbital launch attempts around the world: which rocket, who launched it, from where, what it carried and whether it reached orbit."
       />
@@ -75,7 +75,7 @@ export default function LaunchHistoryPage() {
         <h2 className="text-2xl">About the list</h2>
         <p className="mt-3">
           Launch rates have soared: the world now attempts several orbital launches a week, most of them SpaceX Falcon 9 flights carrying Starlink
-          satellites, followed by China’s Long March rockets. For what is coming up next, see <Link to="/launches">upcoming launches</Link>, and for what is
+          satellites, followed by China’s Long March rockets. For what is coming up next, see <Link to="/rocket-launch-schedule">upcoming launches</Link>, and for what is
           in orbit now, <Link to="/space-junk">how crowded orbit is</Link>.
         </p>
         <p className="mt-4 text-sm text-muted">Data: Launch Library 2 by The Space Devs, a community-maintained launch database, copied every 6 hours. Outcomes can be updated after a launch.</p>

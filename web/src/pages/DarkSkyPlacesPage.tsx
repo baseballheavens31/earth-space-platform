@@ -41,7 +41,7 @@ export default function DarkSkyPlacesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing' }, { label: 'Dark sky places' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Dark sky places' }]}
         title="Dark sky places near you"
         lede="The nearest of the world’s certified International Dark Sky Places: parks, reserves, sanctuaries and towns recognised for protecting a starry night sky."
       />
@@ -65,7 +65,7 @@ export default function DarkSkyPlacesPage() {
           </h2>
           <p className="mt-2">
             {darkest.type === 'Sanctuary' ? 'A dark sky sanctuary, among the darkest and most remote places on Earth.' : darkest.type === 'Reserve' ? 'A dark sky reserve, with a protected dark core.' : 'A dark sky park, open to visitors after dark.'}{' '}
-            Check the night’s cloud and Moon on the <Link to="/stargazing">stargazing forecast</Link> before you go.
+            Check the night’s cloud and Moon on the <Link to="/stargazing-forecast">stargazing forecast</Link> before you go.
           </p>
         </section>
       )}

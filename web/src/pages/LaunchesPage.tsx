@@ -248,7 +248,7 @@ export default function LaunchesPage() {
           Launch Library 2 by The Space Devs
         </a>
         , copied once an hour. Launch times slip often: check the launch provider before travelling to watch. Satellites already in orbit
-        are on <Link to="/satellites">space stations</Link>.
+        are on <Link to="/iss-tracker">space stations</Link>.
       </p>
     </div>
   );

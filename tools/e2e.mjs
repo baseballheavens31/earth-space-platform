@@ -63,7 +63,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 157 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 155 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -116,7 +116,7 @@ await step('calculator: two magnitudes apart means 1,000 times the energy', asyn
 });
 
 await step('space weather shows a Kp headline and chart', async () => {
-  await go('/space-weather');
+  await go('/aurora-forecast');
   await page.waitForFunction(() => /Kp is/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
 });
 
@@ -168,14 +168,14 @@ await step('earth from space: map loads imagery tiles and the day buttons switch
 });
 
 await step('magnetic field: declination for the place and the world table', async () => {
-  await go('/magnetic-field?place=new-york');
+  await go('/magnetic-declination?place=new-york');
   const h = await text('#here-heading');
   expect(/In New York, a compass points 1\d\.\d° west of true north/.test(h), 'declination heading: ' + h);
   expect(/Sydney/.test(await text('main')) && /add|subtract/.test(await text('main')), 'world table or bearing advice missing');
 });
 
 await step('light page: four light windows, rainbow times and the shadow line', async () => {
-  await go('/light?place=new-york');
+  await go('/golden-hour?place=new-york');
   await page.waitForSelector('#now-heading', { timeout: 10000 });
   const t = await text('main');
   expect(
@@ -204,7 +204,7 @@ await step('wildlife page: headline share, groups with top species, GBIF link', 
 });
 
 await step('severe storms: alerts in force, tornado warning listed, reports switch days', async () => {
-  await go('/severe-storms');
+  await go('/tornado-warnings');
   await page.waitForFunction(() => /1 tornado warning, 1 tornado watch in force/.test(document.querySelector('main')?.textContent ?? ''), {
     timeout: 15000,
   });
@@ -220,7 +220,7 @@ await step('severe storms: alerts in force, tornado warning listed, reports swit
 });
 
 await step('hurricanes: active storms with category, warnings and advisory link', async () => {
-  await go('/hurricanes');
+  await go('/hurricane-tracker');
   await page.waitForFunction(() => /Hurricane Synthetica, category 3/.test(document.querySelector('main')?.textContent ?? ''), {
     timeout: 15000,
   });
@@ -385,10 +385,10 @@ await step('volcanoes: erupting around the world from the weekly report', async 
 });
 
 await step('pictures: live Sun on space weather, storm map key, tsunami diagram, credited wildlife photo', async () => {
-  await go('/space-weather');
+  await go('/aurora-forecast');
   await page.waitForSelector('img[alt^="The Sun in extreme ultraviolet light"]', { timeout: 15000 });
   expect((await page.$$('svg[aria-label^="Kp "]')).length >= 1, 'Kp gauge on space weather');
-  await go('/hurricanes');
+  await go('/hurricane-tracker');
   await page.waitForSelector('[aria-label^="Map of 2 tropical cyclones"]', { timeout: 15000 });
   await go('/tsunamis');
   await page.waitForSelector('svg[aria-labelledby="tsu-title tsu-desc"]', { timeout: 15000 });
@@ -429,7 +429,7 @@ await step('sky page: planets tonight with times, and a slider through the night
 });
 
 await step('stations page lists both stations', async () => {
-  await go('/satellites?place=london');
+  await go('/iss-tracker?place=london');
   await page.waitForFunction(() => document.querySelectorAll('main h2').length >= 3, { timeout: 15000 });
   const h = await page.$$eval('main h2', (els) => els.map((e) => e.textContent));
   expect(h.includes('International Space Station') && h.includes('Tiangong space station'), `headings: ${h.join(', ')}`);
@@ -446,7 +446,7 @@ await step('natural events: filter by kind', async () => {
   const fire = await page.$$eval('button[aria-pressed]', (bs) => bs.findIndex((b) => b.textContent?.startsWith('Wildfires')));
   expect(fire >= 0, 'no wildfire filter');
   await (await page.$$('button[aria-pressed]'))[fire].click();
-  const headings = await page.$$eval('main section h2', (els) => els.map((e) => e.textContent));
+  const headings = await page.$$eval('main section:not(#faq) h2', (els) => els.map((e) => e.textContent));
   expect(headings.length === 1 && headings[0] === 'Wildfires', `headings after filter: ${headings.join(', ')}`);
 });
 
@@ -505,7 +505,7 @@ await step('your place: New York lists the nearby wildfire only', async () => {
 });
 
 await step('launches page: hides flown launches, counts down, and spots nearby launches', async () => {
-  await go('/launches?place=new-york');
+  await go('/rocket-launch-schedule?place=new-york');
   await page.waitForFunction(() => /Next: SYNTHETIC Testbird/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
   const t = await text('main');
   expect(
@@ -550,7 +550,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 67), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 88 : 67), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -571,7 +571,7 @@ await step('climate: CO2 and temperature charts with summaries', async () => {
 });
 
 await step('space weather: X-ray level, flare label and R1 summary', async () => {
-  await go('/space-weather');
+  await go('/aurora-forecast');
   await page.waitForFunction(
     () =>
       /X-ray level is/.test(document.querySelector('main')?.textContent ?? '') &&
@@ -642,7 +642,7 @@ await step('UV index: peak and hours for today', async () => {
 });
 
 await step('stargazing: a score for upcoming nights', async () => {
-  await go('/stargazing?place=new-york');
+  await go('/stargazing-forecast?place=new-york');
   await waitMain(/night/i);
   const t = await mainText();
   expect(/\d+\s*(\/|out of)\s*100|score/i.test(t), 'no stargazing score: ' + t.slice(0, 200));
@@ -662,7 +662,7 @@ await step('sky chart: draws stars and identifies one on click', async () => {
 });
 
 await step('ISS live map appears on the satellites page', async () => {
-  await go('/satellites?place=london');
+  await go('/iss-tracker?place=london');
   await waitMain(/ISS|International Space Station/);
 });
 
@@ -692,7 +692,8 @@ await step('spacecraft: Voyager 1 counter ticks and all craft listed', async () 
 await step('learn: a quiz runs to a score', async () => {
   await go('/learn');
   await page.click('main ul li button');
-  await page.waitForSelector('main h3');
+  await page.waitForFunction(() => location.search.includes('quiz='));
+  await page.waitForSelector('xpath/.//main//button[not(ancestor::*[@id="faq"])]');
   for (let i = 0; i < 6; i++) {
     const opts = await page.$$('main ul li button');
     if (!opts.length) break;
@@ -822,7 +823,7 @@ await step('avalanche: zones, danger scale and centers', async () => {
 });
 
 await step('rivers: nearby gauges with flow and a week chart', async () => {
-  await go('/rivers?place=new-york');
+  await go('/river-levels?place=new-york');
   await waitMain(/Test River near Sampletown/);
   await page.waitForSelector('main figure svg path', { timeout: 15000 });
 });
@@ -905,7 +906,7 @@ await step('hardiness zone: by place and by ZIP', async () => {
   await page.type('input[inputmode=numeric]', '90002');
   await (await page.waitForSelector('xpath/.//button[normalize-space()="Look up"]')).click();
   await waitMain(/Zone 9b/);
-  await page.waitForFunction(() => document.querySelectorAll('#plants-good li').length > 3, { timeout: 10000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelectorAll('#plants-good li').length > 3, { timeout: 30000 });
   expect((await page.$$('#plants-good li')).length > 3, 'plants for the zone');
   expect(!!(await page.$('[aria-label^="Hardiness zone scale"] li.ring-2')), 'zone marked on the scale');
   await go('/hardiness-zone?place=london');
@@ -1143,9 +1144,29 @@ await step('astrophotography: NPF shorter than 500 rule on a 45 MP camera', asyn
   expect(nums.length === 2 && nums[0] < nums[1], `npf ${nums[0]} vs 500 ${nums[1]}`);
 });
 
-await step('magnetic declination: New York about 12° W', async () => {
+await step('constellation questions: worked out from each constellation', async () => {
+  await go('/constellations/crux');
+  await page.waitForSelector('#faq h3');
+  const t = await text('#faq');
+  expect(/When can you see Crux\?/.test(t) && /never rises from the UK and Ireland/.test(t) && /Acrux, at magnitude 0\.8/.test(t), 'Crux answers: ' + t.slice(0, 300));
+  await go('/constellations/ursa-minor');
+  expect(/From north of 24° N it never sets/.test(await text('#faq')), 'circumpolar answer');
+});
+
+await step('questions people ask: shown on English pages, not on translations', async () => {
+  await go('/earthquakes');
+  await page.waitForSelector('#faq h3');
+  expect((await page.$$('#faq h3')).length >= 3, 'earthquake questions');
+  expect(/Can earthquakes be predicted\?/.test(await text('#faq')), 'question text');
+  await go('/es/terremotos');
+  await page.waitForSelector('main h1');
+  expect(!(await page.$('#faq')), 'no English questions on the Spanish page');
+});
+
+await step('magnetic declination: bearing corrections for New York', async () => {
   await go('/magnetic-declination?place=new-york');
-  await waitMain(/Declination in New York: 1[23]\.\d° W/);
+  const t = await text('#correct-bearing');
+  expect(/Map to compass: add 1[23]\.\d°/.test(t) && /feet \(\s*\d+ m\) off course/.test(t) && /In ten years/.test(t), 'bearing section: ' + t.slice(0, 200));
 });
 
 await step('shadow length: changes with the height entered', async () => {
@@ -1226,7 +1247,7 @@ await step('disaster declarations: one per disaster, statewide included', async 
 });
 
 await step('barometer: reading, tendency and chart', async () => {
-  await go('/barometer?place=new-york');
+  await go('/barometric-pressure?place=new-york');
   await waitMain(/30\.06 inHg, falling/);
   expect((await page.$$('main figure polyline')).length === 1, 'chart');
 });
@@ -1868,7 +1889,7 @@ await step('country pages list each country’s cities with today’s Sun', asyn
 });
 
 await step('aurora pages: tonight’s darkness, clouds and Moon, in two languages', async () => {
-  await go('/space-weather?place=london');
+  await go('/aurora-forecast?place=london');
   await page.waitForFunction(() => /(Fully dark from|never gets fully dark|does not get dark enough)/.test(document.querySelector('#aurora-tonight')?.textContent ?? ''));
   await page.waitForFunction(() => /Partly cloudy in the dark hours \(\d+% cloud on average\)/.test(document.querySelector('#aurora-tonight')?.textContent ?? ''));
   await waitMain(/The Moon is \d+% lit tonight/);
@@ -1914,29 +1935,32 @@ await step('sunrise page: today with directions, all twilights, the year curve',
 });
 
 await step('worldwide tide estimate, in five languages', async () => {
-  await go('/world-tides?place=lisbon');
+  await go('/tide-times?place=lisbon');
   await waitMain(/Not for navigation/);
   await page.waitForFunction(() => /The water is (rising|falling) now\. Next (high|low) tide: .*1\.8 m \(-?5\.9 ft\)/.test(document.querySelector('#tide-now')?.textContent ?? ''));
   const rows = await page.$$eval('#tide-turns tr', (r) => r.map((x) => x.textContent));
   expect(rows.length >= 10 && rows.some((r) => /High/.test(r)) && rows.some((r) => /Low/.test(r)), 'highs and lows: ' + rows.length);
   expect(await page.$('main svg[role="img"] path'), 'tide curve drawn');
   // Official predictions where an open national source covers the coast.
-  await go('/world-tides?place=auckland');
+  await go('/tide-times?place=auckland');
   await page.waitForSelector('#official-turns tr', { timeout: 15000 });
   expect(/Official tide predictions for Auckland, \d+ km away/.test(await text('#official')), 'official heading: ' + (await text('#official')));
   expect(/The water is (rising|falling) now\. Next (high|low) tide: .*(3\.0|0\.8) m/.test(await text('#tide-now-official')), 'official headline');
   expect(!(await page.$('#tide-turns')), 'model table hidden when official exists');
   await waitMain(/Land Information New Zealand/);
-  await go('/world-tides?lat=53.27&lon=-9.06&name=Galway');
+  await go('/tide-times?lat=53.27&lon=-9.06&name=Galway');
   await page.waitForSelector('#official-turns tr', { timeout: 15000 });
   expect(/Galway Port/.test(await text('#official')), 'Irish station name tidied');
   await waitMain(/Ordnance Datum Malin/);
   await go('/de/gezeiten?lat=60.39&lon=5.33&name=Bergen');
   await waitMain(/Amtliche Gezeitenvorausberechnung für Bergen/);
-  await go('/world-tides?place=madrid');
+  await go('/tide-times?place=madrid');
   await waitMain(/no sea at this spot/);
-  await go('/world-tides?place=new-york');
-  await waitMain(/NOAA tide predictions/);
+  // US coasts: NOAA's own predictions from the nearest station (merged in from the old /tides page).
+  await go('/tide-times?place=new-york');
+  await page.waitForSelector('#official-turns tr', { timeout: 15000 });
+  expect(/Official tide predictions for .+, \d+ km away/.test(await text('#official')), 'NOAA heading: ' + (await text('#official')));
+  await waitMain(/NOAA Tides and Currents/);
   await go('/es/mareas?place=lisbon');
   await waitMain(/No apto para la navegación/);
   await go('/de/gezeiten?place=lisbon');
@@ -2414,7 +2438,7 @@ await step('aurora pages in Spanish, Portuguese, German and French', async () =>
   await go('/pt/auroras');
   await waitMain(/No Brasil elas praticamente nunca são visíveis/);
   await page.click('header nav[aria-label="Idioma"] a[lang="en"]');
-  await page.waitForFunction(() => location.pathname === '/space-weather');
+  await page.waitForFunction(() => location.pathname === '/aurora-forecast');
 });
 
 await step('earthquake pages in Portuguese, German and French', async () => {

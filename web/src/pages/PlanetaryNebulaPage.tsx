@@ -244,7 +244,7 @@ export default function PlanetaryNebulaPage() {
         <p className="mt-4">
           For everything else up tonight see <Link to="/deep-sky-tonight">deep-sky objects tonight</Link> and{' '}
           <Link to="/night-sky">the night sky this month</Link>; for when it is darkest,{' '}
-          <Link to="/stargazing">the stargazing forecast</Link>.
+          <Link to="/stargazing-forecast">the stargazing forecast</Link>.
         </p>
       </section>
 

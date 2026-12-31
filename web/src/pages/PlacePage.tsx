@@ -172,7 +172,7 @@ export default function PlacePage() {
         {mounted && <RiversCard place={place} nowMs={nowMs} />}
         {mounted && <WildfiresCard place={place} nowMs={nowMs} />}
 
-        <Card title="Next space station pass" to={`/satellites?${q}`} linkLabel="All passes for both stations">
+        <Card title="Next space station pass" to={`/iss-tracker?${q}`} linkLabel="All passes for both stations">
           {!gp.data ? (
             <p className="text-muted">{gp.error ? 'Orbital elements could not be loaded.' : 'Loading…'}</p>
           ) : nextPass ? (

@@ -250,6 +250,10 @@ Queries checked: "tsunami warning", "tsunami today", "was there a tsunami", "rec
 ## Light pollution (/light-pollution, English) — best for "dark sky near me" after round 152
 Queries checked: "light pollution map", "dark sky near me", "how dark is my sky", "bortle scale". Leaders: lightpollutionmap.info, Dark Site Finder, Clear Outside. They show maps to read yourself; we say how far and which way the nearest rural and very dark skies are, linked, plus what each Bortle class looks like. Behind: no measured sky brightness (SQM) or World Atlas layer (not licensed for reuse), 2016 imagery.
 
+## Site-wide pass (rounds 153–154)
+- Addresses: nine pages renamed to their keyword (aurora-forecast, iss-tracker, hurricane-tracker, rocket-launch-schedule, stargazing-forecast, golden-hour, river-levels, barometric-pressure, tornado-warnings) with 308 redirects; /magnetic-field merged into /magnetic-declination. Round 155: /tides and /world-tides merged into /tide-times (NOAA tables for US coasts); US weather, US air quality and snowfall titles told apart from their world or snow-depth twins. 119 single-city country pages marked noindex.
+- Every main English page answers the questions people search for (Questions people ask). Still thin in the HTML sent first: data pages whose content arrives after load (/events, /asteroids, /launch-history, /wildlife, /satellite-catalog).
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

@@ -44,7 +44,7 @@ export default function IssTransitsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space stations', to: '/satellites' }, { label: 'ISS transits' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space stations', to: '/iss-tracker' }, { label: 'ISS transits' }]}
         title="ISS transits of the Sun and Moon"
         lede="Times in the next week when the International Space Station crosses in front of the Sun or the Moon, seen from your place or a short drive away. Each crossing lasts about a second."
       />
@@ -121,7 +121,7 @@ export default function IssTransitsPage() {
         </p>
         <p className="mt-3">
           Predictions use the latest orbit from CelesTrak. The station’s orbit changes with drag and engine burns, so times can shift by seconds and paths by
-          a mile or more; check again the day before. For ordinary passes across the night sky see <Link to="/satellites">space station passes</Link>.
+          a mile or more; check again the day before. For ordinary passes across the night sky see <Link to="/iss-tracker">space station passes</Link>.
         </p>
         <p className="mt-4 text-sm text-muted">
           Computed in your browser: SGP4 orbit propagation (satellite.js) with CelesTrak elements, and Sun and Moon positions from astronomy-engine. The path

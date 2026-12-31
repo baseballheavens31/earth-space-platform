@@ -34,7 +34,7 @@ export default function ShadowLengthPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Light and rainbows', to: '/light' }, { label: 'Shadow length' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Light and rainbows', to: '/golden-hour' }, { label: 'Shadow length' }]}
         title="How long is my shadow right now?"
         lede="The length and direction of the shadow cast by a person, a pole or a tree where you are, at any time today, from the Sun’s exact height in the sky."
       />

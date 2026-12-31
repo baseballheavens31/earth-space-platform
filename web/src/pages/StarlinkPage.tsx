@@ -155,7 +155,7 @@ export default function StarlinkPage() {
             )}
             <p className="mt-3 max-w-3xl text-sm text-muted">
               A new batch is easiest to see as a train in the first few nights after launch, an hour or two after sunset or before sunrise.
-              Come back here after a launch for its passes. All launches: <Link to="/launches">rocket launch schedule</Link>.
+              Come back here after a launch for its passes. All launches: <Link to="/rocket-launch-schedule">rocket launch schedule</Link>.
             </p>
           </section>
 
@@ -215,7 +215,7 @@ export default function StarlinkPage() {
           blink (unlike planes) and fade out when they enter Earth’s shadow. No telescope needed; binoculars help with fainter ones.
         </p>
         <p className="mt-3">
-          For the much brighter International Space Station, see <Link to="/satellites">ISS passes over your place</Link>.
+          For the much brighter International Space Station, see <Link to="/iss-tracker">ISS passes over your place</Link>.
         </p>
       </section>
 

@@ -149,7 +149,7 @@ export default function SolarCyclePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/space-weather' }, { label: 'Solar cycle' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/aurora-forecast' }, { label: 'Solar cycle' }]}
         title="Solar cycle 25 tracker"
         lede="The Sun’s activity rises and falls over about 11 years. Here is this month’s sunspot number, whether solar maximum has passed, how Cycle 25 compares with the cycles before it, and NOAA’s forecast for the years ahead."
       />
@@ -269,7 +269,7 @@ export default function SolarCyclePage() {
         </p>
         <p className="mt-3">
           See today’s Sun on <Link to="/sun-today">The Sun today</Link> and the aurora forecast on{' '}
-          <Link to="/space-weather">aurora and space weather</Link>.
+          <Link to="/aurora-forecast">aurora and space weather</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">
           Data: NOAA SWPC observed solar cycle indices (international sunspot number from SILSO, Royal Observatory of Belgium) and the NOAA

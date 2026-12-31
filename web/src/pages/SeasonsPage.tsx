@@ -337,7 +337,7 @@ export default function SeasonsPage() {
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
         Calculated with astronomy-engine, matching the times published by the US Naval Observatory to the minute. See also{' '}
-        <Link to="/sky">today’s sunrise and sunset</Link>, <Link to="/light">golden hour</Link> and <Link to="/full-moons">full moons</Link>
+        <Link to="/sky">today’s sunrise and sunset</Link>, <Link to="/golden-hour">golden hour</Link> and <Link to="/full-moons">full moons</Link>
         .
       </p>
     </div>

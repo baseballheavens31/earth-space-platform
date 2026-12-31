@@ -106,7 +106,7 @@ export default function PlanetaryKIndexPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space weather', to: '/space-weather' }, { label: 'Planetary K-index' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space weather', to: '/aurora-forecast' }, { label: 'Planetary K-index' }]}
         title="Planetary K-index (Kp) now"
         lede="The latest Kp from NOAA, today’s eight 3-hour values, the 3-day forecast, and the Kp you need to see the aurora where you are."
       />
@@ -203,7 +203,7 @@ export default function PlanetaryKIndexPage() {
         <p className="mt-3 max-w-3xl text-sm text-muted">
           A rule of thumb: the aurora’s edge moves about 2° of geomagnetic latitude towards the equator for each step of Kp. Real storms
           vary, and cameras pick up aurora a little further away than eyes. For tonight’s map see{' '}
-          <Link to={`/space-weather${search}`}>the aurora forecast</Link>, or get a message when it is
+          <Link to={`/aurora-forecast${search}`}>the aurora forecast</Link>, or get a message when it is
           likely with <Link to="/alerts">aurora alerts</Link>.
         </p>
       </section>
@@ -401,8 +401,8 @@ export default function PlanetaryKIndexPage() {
         </p>
         <p className="mt-3">
           High Kp comes from bursts of solar wind hitting the magnetic field: coronal mass ejections and fast streams from coronal holes.
-          Follow the Sun’s side of the story on <Link to="/space-weather">space weather now</Link>, where we are in{' '}
-          <Link to="/solar-cycle">the solar cycle</Link>, and how the field itself works on <Link to="/magnetic-field">Earth’s magnetic field</Link>.
+          Follow the Sun’s side of the story on <Link to="/aurora-forecast">space weather now</Link>, where we are in{' '}
+          <Link to="/solar-cycle">the solar cycle</Link>, and how the field itself works on <Link to="/magnetic-declination">Earth’s magnetic field</Link>.
         </p>
       </section>
 

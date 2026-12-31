@@ -126,7 +126,7 @@ export default function OceanBuoysPage() {
           the surface.
         </p>
         <p className="mt-3">
-          For tides at the shore see <Link to="/tides">tide times</Link>, and for the bigger picture the <Link to="/oceans">ocean conditions page</Link>.
+          For tides at the shore see <Link to="/tide-times">tide times</Link>, and for the bigger picture the <Link to="/oceans">ocean conditions page</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Data: NOAA National Data Buoy Center latest observations, copied every 30 minutes. Not a marine forecast; check NWS marine forecasts before boating.</p>
       </section>

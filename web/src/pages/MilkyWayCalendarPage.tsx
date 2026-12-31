@@ -40,7 +40,7 @@ export default function MilkyWayCalendarPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing' }, { label: 'Milky Way calendar' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Milky Way calendar' }]}
         title="Milky Way calendar"
         lede="The nights over the next year when the bright core of our galaxy is above the horizon in a fully dark sky where you are, with no bright Moon in the way."
       />
@@ -82,7 +82,7 @@ export default function MilkyWayCalendarPage() {
           adjust. In a city you will not see it at all.
         </p>
         <p className="mt-3">
-          Plan with the <Link to="/stargazing">stargazing forecast</Link> for clouds, and set your camera with the <Link to="/astrophotography-calculator">astrophotography calculator</Link>.
+          Plan with the <Link to="/stargazing-forecast">stargazing forecast</Link> for clouds, and set your camera with the <Link to="/astrophotography-calculator">astrophotography calculator</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Computed in your browser: the galactic centre at least 10° up, Sun more than 18° below the horizon, Moon down or under 25% lit, checked every 20 minutes.</p>
       </section>

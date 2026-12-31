@@ -289,7 +289,7 @@ export default function SkyPage() {
                 <Link to="/planets">The planets</Link>: distances now and each planet's next best viewing date.
               </li>
               <li>
-                <Link to="/satellites">Space station passes</Link> over {place.name}.
+                <Link to="/iss-tracker">Space station passes</Link> over {place.name}.
               </li>
             </ul>
           </section>

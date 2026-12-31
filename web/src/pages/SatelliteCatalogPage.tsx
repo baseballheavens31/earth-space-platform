@@ -42,7 +42,7 @@ export default function SatelliteCatalogPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Spaceflight', to: '/satellites' }, { label: 'Satellite catalog' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Spaceflight', to: '/iss-tracker' }, { label: 'Satellite catalog' }]}
         title="Satellite catalog search"
         lede="Look up any of the tens of thousands of objects ever tracked in orbit, from Sputnik to last week’s launches: who owns it, when it launched, its orbit, and whether it has come back down."
       />
@@ -93,7 +93,7 @@ export default function SatelliteCatalogPage() {
           number 1. Objects include working satellites, spent rocket stages and debris from collisions and explosions. Some military satellites are left out.
         </p>
         <p className="mt-3">
-          See which satellites you can spot tonight on <Link to="/bright-satellites">bright satellites</Link> and the space station on the <Link to="/satellites">ISS tracker</Link>.
+          See which satellites you can spot tonight on <Link to="/bright-satellites">bright satellites</Link> and the space station on the <Link to="/iss-tracker">ISS tracker</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Data: CelesTrak SATCAT, from US Space Force public data.</p>
       </section>

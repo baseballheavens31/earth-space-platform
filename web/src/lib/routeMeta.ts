@@ -9,6 +9,8 @@ export interface RouteMeta {
   canonical?: string;
   /** A real place the page is about (city pages), for structured data. */
   place?: { name: string; lat: number; lon: number };
+  /** Kept out of search and the sitemap even when indexing is on: the page only repeats another (e.g. a country with one city). */
+  noindex?: boolean;
 }
 
 export const SITE_NAME = 'Planetary Now';
@@ -39,7 +41,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Every earthquake in the last day, week or month on a live map, from the U.S. Geological Survey: how strong, how deep, where, and whether it was felt.',
   },
   {
-    path: '/space-weather',
+    path: '/aurora-forecast',
     title: 'Aurora forecast tonight and space weather now',
     description:
       "Will the northern lights be visible tonight? The Kp index now, NOAA's 3-day aurora and geomagnetic storm forecast, solar wind and a live view of the Sun.",
@@ -62,7 +64,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,
   },
   {
-    path: '/launches',
+    path: '/rocket-launch-schedule',
     title: 'Rocket launch schedule: upcoming launches',
     description:
       'The next 50 rocket launches worldwide with countdowns, windows and calendar reminders, filters by site, and which you can see from your place.',
@@ -80,13 +82,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Every solar and lunar eclipse in the next five years, and what each looks like from your location: how much of the Sun is covered, totality and times.',
   },
   {
-    path: '/severe-storms',
+    path: '/tornado-warnings',
     title: 'Tornado warnings and storm reports today',
     description:
       "Tornado and severe thunderstorm watches and warnings in force across the US now, today's tornado, wind and hail reports on a map, and the EF scale explained.",
   },
   {
-    path: '/hurricanes',
+    path: '/hurricane-tracker',
     title: 'Hurricane tracker: active storms now',
     description:
       'Every hurricane and tropical storm the National Hurricane Center is tracking, with category, winds, movement, a map and the official advisory.',
@@ -116,7 +118,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/air-quality',
-    title: 'Air quality today: AQI alerts and smoke map',
+    title: 'US air quality today: AirNow AQI, alerts and smoke map',
     description:
       'Air quality at your place now and for the next days, the best hours to be outside, US air alerts, a smoke and haze map, and what each AQI level means.',
   },
@@ -133,16 +135,10 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'The birds, plants, insects and mammals people have recorded near your location in the last two years, with photos, from GBIF.',
   },
   {
-    path: '/light',
+    path: '/golden-hour',
     title: 'Golden hour today, blue hour and rainbow times',
     description:
       "Today's golden hour and blue hour for your location, when a rainbow can form, how long your shadow is now, and halos and sun dogs.",
-  },
-  {
-    path: '/magnetic-field',
-    title: 'Magnetic declination: where your compass points',
-    description:
-      'How far your compass points from true north where you are, how fast that is changing, and the field strength, from the World Magnetic Model 2025.',
   },
   {
     path: '/earth-from-space',
@@ -169,7 +165,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Asteroids and comets passing close to Earth in the next 60 days, plus planetary defense: NASA\u2019s impact risk list with each object\u2019s odds and Torino rating.',
   },
   {
-    path: '/satellites',
+    path: '/iss-tracker',
     title: 'ISS tracker: live map and when to see it',
     description:
       "When the International Space Station and China's Tiangong pass over your location in the next ten days, which passes you can see, and calendar reminders.",
@@ -191,12 +187,6 @@ export const STATIC_ROUTES: RouteMeta[] = [
     title: 'El Niño now: strength, forecast and what it means',
     description:
       "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
-  },
-  {
-    path: '/tides',
-    title: 'Tide times: high and low tides for the next 3 days',
-    description:
-      'High and low tide times and heights for the next three days at the NOAA station nearest you, a tide chart, and why tides rise and fall.',
   },
   {
     path: '/comets',
@@ -224,7 +214,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/weather',
-    title: 'Weather forecast: hourly and 7-day for your place',
+    title: 'US weather forecast: NWS hourly, 7-day and warnings',
     description:
       'The National Weather Service forecast for your place: warnings, conditions now, 48 hours of rain, gusts and humidity, and seven days with rain totals.',
   },
@@ -235,7 +225,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'The UV index at your place hour by hour today and for the next seven days, allowing for cloud and ozone, when to protect your skin, and time to burn.',
   },
   {
-    path: '/stargazing',
+    path: '/stargazing-forecast',
     title: 'Stargazing forecast: the best night this week',
     description:
       'The best night and hours this week to see stars from anywhere, with hourly low, mid and high cloud, the Moon, dew on optics and true darkness.',
@@ -545,7 +535,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Today\u2019s avalanche danger, Low to Extreme, for every US backcountry forecast zone, on a map and by avalanche center, with what each level means.',
   },
   {
-    path: '/rivers',
+    path: '/river-levels',
     title: 'River levels near me: live USGS gauges',
     description:
       'Live water level and flow at the river and stream gauges nearest you, updated about every 15 minutes, with how each river changed over the past week.',
@@ -648,7 +638,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/snowfall-totals',
-    title: 'Snowfall totals and snow depth near me this winter',
+    title: 'Snowfall totals near me: this winter vs normal',
     description:
       'Snow on the ground and snow fallen this season at the nearest NOAA weather station, with the last 7 and 30 days and the 1991-2020 normal.',
   },
@@ -799,7 +789,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Every federal disaster and emergency declaration that has covered your county, from FEMA: what happened, when, and the help approved.',
   },
   {
-    path: '/barometer',
+    path: '/barometric-pressure',
     title: 'Barometric pressure near me: now and the last 48 hours',
     description:
       'Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.',

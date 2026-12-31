@@ -97,7 +97,7 @@ export default function TornadoHistoryPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms', to: '/severe-storms' }, { label: 'Tornado history' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms', to: '/tornado-warnings' }, { label: 'Tornado history' }]}
         title="Tornado history near you"
         lede="Every tornado NOAA has recorded passing near a place since 1950: how strong, how long the track was, and when in the year they happen."
       />
@@ -212,7 +212,7 @@ export default function TornadoHistoryPage() {
           Tracks here are drawn as straight lines from where each tornado touched down to where it lifted; real paths bend.
         </p>
         <p className="mt-3">
-          For today’s risk, see <Link to="/severe-storms">severe storms and tornado warnings</Link>.
+          For today’s risk, see <Link to="/tornado-warnings">severe storms and tornado warnings</Link>.
         </p>
         <p className="mt-4 text-sm text-muted">
           Data: NOAA Storm Prediction Center, Severe Weather Database ({q.data ? `${q.data.index.first} to ${q.data.index.last}` : 'from 1950'}), one entry per tornado. Newer tornadoes are added when NOAA finalizes each year, usually in the spring.

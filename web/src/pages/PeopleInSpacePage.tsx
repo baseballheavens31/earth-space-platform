@@ -56,7 +56,7 @@ export default function PeopleInSpacePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space', to: '/launches' }, { label: 'People in space' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space', to: '/rocket-launch-schedule' }, { label: 'People in space' }]}
         title="How many people are in space right now?"
         lede="Everyone in orbit at this moment, which space station they are on and their role, who they fly for, how long they have been up, and the next crewed launch."
       />
@@ -103,7 +103,7 @@ export default function PeopleInSpacePage() {
                     timeZoneName: 'short',
                   }).format(new Date(nextCrew.net))
                 : `no earlier than ${new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(nextCrew.net))}`}
-              {nextCrew.location ? ` from ${nextCrew.location}` : ''}. <Link to="/launches">All upcoming launches</Link>.
+              {nextCrew.location ? ` from ${nextCrew.location}` : ''}. <Link to="/rocket-launch-schedule">All upcoming launches</Link>.
             </p>
           )}
 
@@ -167,8 +167,8 @@ export default function PeopleInSpacePage() {
           add a few more.
         </p>
         <p className="mt-3">
-          Find out <Link to="/satellites">when you can see the space station</Link> pass over, or see{' '}
-          <Link to="/launches">upcoming launches</Link>.
+          Find out <Link to="/iss-tracker">when you can see the space station</Link> pass over, or see{' '}
+          <Link to="/rocket-launch-schedule">upcoming launches</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">
           Source: Launch Library 2 by The Space Devs, copied hourly. Totals in space are each person’s whole career, as last updated there.

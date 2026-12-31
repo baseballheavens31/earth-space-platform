@@ -47,7 +47,7 @@ export function CityAurora({
           : a.polewardMax >= 10
             ? { headline: w.auroraLow, detail: w.auroraPoleward(a.polewardMax) }
             : { headline: w.auroraUnlikely, detail: a.chance > 0 ? w.auroraTooLow(a.chance) : w.auroraNone };
-  const outlook = locale === 'en' ? '/space-weather' : (twinFor('/space-weather', locale) ?? '/space-weather');
+  const outlook = locale === 'en' ? '/aurora-forecast' : (twinFor('/aurora-forecast', locale) ?? '/aurora-forecast');
   return (
     <section aria-labelledby="aurora-heading" className="mt-14">
       <h2 id="aurora-heading" className="text-3xl">
@@ -62,7 +62,7 @@ export function CityAurora({
           {daylight && <p className="mt-1 max-w-prose text-muted">{m.daylight(name)}</p>}
           <p className="mt-2 text-sm text-muted">
             {m.auroraNote} <Link to={`${outlook}?${query}`}>{m.auroraOutlook}</Link>
-            {outlook === '/space-weather' ? m.inEnglish : ''} {m.auroraOr} <Link to={`/alerts?${query}`}>{m.auroraAlert}</Link>
+            {outlook === '/aurora-forecast' ? m.inEnglish : ''} {m.auroraOr} <Link to={`/alerts?${query}`}>{m.auroraAlert}</Link>
             {m.inEnglish}.
           </p>
         </div>

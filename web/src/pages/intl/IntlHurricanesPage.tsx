@@ -114,7 +114,7 @@ export default function IntlHurricanesPage() {
         <p className="mt-3">{m.categories}</p>
         <p className="mt-3">
           {m.seeAlso}{' '}
-          <Link to="/hurricanes" hrefLang="en" className="underline underline-offset-4">
+          <Link to="/hurricane-tracker" hrefLang="en" className="underline underline-offset-4">
             {m.mapLink}
           </Link>{' '}
           {m.inEnglish} {m.and}{' '}

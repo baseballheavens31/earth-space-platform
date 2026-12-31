@@ -47,7 +47,7 @@ const GROUPS: { title: string; links: { to: string; text: string; why: string }[
     links: [
       { to: '/sun-today', text: 'The Sun today', why: 'Live pictures of the Sun and the sunspots facing Earth.' },
       {
-        to: '/space-weather',
+        to: '/aurora-forecast',
         text: 'Space weather and the aurora forecast',
         why: 'Geomagnetic storms, solar wind and where the aurora may be seen.',
       },

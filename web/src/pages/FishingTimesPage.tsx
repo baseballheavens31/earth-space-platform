@@ -76,7 +76,7 @@ export default function FishingTimesPage() {
           scientific support is mixed; water temperature, light, weather and tides usually matter more.
         </p>
         <p className="mt-3">
-          On the coast, check <Link to="/tides">tide times</Link>; for conditions, the <Link to="/wind-forecast">wind forecast</Link> and <Link to="/barometer">barometer</Link>.
+          On the coast, check <Link to="/tide-times">tide times</Link>; for conditions, the <Link to="/wind-forecast">wind forecast</Link> and <Link to="/barometric-pressure">barometer</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Moon positions computed in your browser with astronomy-engine. Days run midnight to midnight in the place’s time zone; some days have only one major or minor period.</p>
       </section>

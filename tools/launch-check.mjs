@@ -21,7 +21,7 @@ const get = async (path, opts = {}) => {
   return { res, text: opts.body === false ? '' : await res.text() };
 };
 
-const PAGES = ['/', '/earthquakes', '/space-weather', '/eclipses', '/hurricanes', '/cities/united-kingdom/london', '/privacy', '/terms', '/about'];
+const PAGES = ['/', '/earthquakes', '/aurora-forecast', '/eclipses', '/hurricane-tracker', '/cities/united-kingdom/london', '/privacy', '/terms', '/about'];
 for (const p of PAGES) {
   const { res, text } = await get(p);
   ok(`${p} loads`, res.status === 200, `HTTP ${res.status}`);

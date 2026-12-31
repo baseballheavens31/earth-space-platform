@@ -47,7 +47,7 @@ export default function RadioBlackoutPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/space-weather' }, { label: 'Radio blackout map' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/aurora-forecast' }, { label: 'Radio blackout map' }]}
         title="Radio blackouts from solar flares"
         lede="Whether a solar flare is disrupting shortwave radio right now, where on Earth it is worst, and what it means for radio, aircraft and GPS, from NOAA’s live data."
       />
@@ -93,7 +93,7 @@ export default function RadioBlackoutPage() {
         </p>
         <p className="mt-3">
           GPS uses higher frequencies and usually keeps working through a radio blackout; it is geomagnetic storms a day or two later that can degrade GPS accuracy,
-          along with bringing the aurora. See those on <Link to="/space-weather">aurora and space weather</Link>, and the Sun itself on <Link to="/sun-today">the Sun today</Link>.
+          along with bringing the aurora. See those on <Link to="/aurora-forecast">aurora and space weather</Link>, and the Sun itself on <Link to="/sun-today">the Sun today</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Data: GOES X-ray sensor (0.1–0.8 nm) and D-RAP, NOAA Space Weather Prediction Center. R scale per NOAA’s space weather scales.</p>
       </section>

@@ -42,7 +42,8 @@ const robotsMeta = indexing ? '' : '<meta name="robots" content="noindex, nofoll
 // the sitemap and out of hreflang.
 const publicLangs = new Set((process.env.SITE_LANGS ?? SITE_CONFIG.langs.join(',')).split(',').map((x) => x.trim()).filter(Boolean));
 publicLangs.add('en');
-const isPublic = (path) => indexing && publicLangs.has(localeOfPath(path));
+const NOINDEX = new Set(STATIC_ROUTES.filter((r) => r.noindex).map((r) => r.path));
+const isPublic = (path) => indexing && publicLangs.has(localeOfPath(path)) && !NOINDEX.has(path);
 const robotsFor = (path) => (isPublic(path) ? '' : '<meta name="robots" content="noindex, nofollow" />');
 // Speed on phones: the stylesheet (about 11 KB compressed) is inlined so the first paint does not wait for a
 // second download, and the two text fonts are fetched early instead of after the CSS is parsed.
@@ -181,7 +182,7 @@ const PARENT = {
   '/seasons': '/sky',
   '/full-moons': '/sky',
   '/learn/magnitude': '/earthquakes',
-  '/hurricane-history': '/hurricanes',
+  '/hurricane-history': '/hurricane-tracker',
   '/earthquake-history': '/earthquakes',
   '/moon-calendar': '/sky',
   '/sunrise-sunset': '/sky',
@@ -220,7 +221,7 @@ const PARENT = {
 };
 const parentOf = (path) => PARENT[path] ?? (/^\/(full-moons|es\/luna|pt\/fases-da-lua|de\/mondphasen|fr\/phases-de-la-lune)\/(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/((es\/lluvias-de-estrellas|pt\/chuvas-de-meteoros|de\/sternschnuppen|fr\/etoiles-filantes)|meteor-showers)\/[a-z-]+$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)$/.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? (path.split('/').length > 3 ? path.slice(0, path.lastIndexOf('/')) : '/cities') : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
-const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricanes': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
+const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricane-tracker': 'Hurricanes', '/planets': 'Planets', '/sky': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities' };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
 // Structured data (schema.org JSON-LD), one @graph per page, following Google's guidance:
 // - every page: a WebPage (AboutPage, CollectionPage where that is what it is) tied to the WebSite by @id,

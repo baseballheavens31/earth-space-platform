@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const dist = process.argv[2] ?? 'web/dist';
 const here = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(here, '../web/src/data/page-links');
-const HELD = ['/world-tides', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees'];
+const HELD = ['/tide-times', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees'];
 const SKIP = new Set(['/', '/es', '/pt', '/de', '/fr', ...HELD]);
 const PARENT_CAP = 6, HOME_CAP = 15;
 

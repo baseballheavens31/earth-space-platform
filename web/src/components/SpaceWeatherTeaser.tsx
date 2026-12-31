@@ -34,7 +34,7 @@ export function SpaceWeatherTeaser() {
         </p>
       )}
       <p className="mt-3">
-        <Link to="/space-weather" className="font-medium">
+        <Link to="/aurora-forecast" className="font-medium">
           See space weather now
         </Link>
       </p>

@@ -87,7 +87,7 @@ export default function HurricaneHistoryPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes', to: '/hurricanes' }, { label: 'Hurricane history' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes', to: '/hurricane-tracker' }, { label: 'Hurricane history' }]}
         title="Hurricane history near you"
         lede="Every tropical storm and hurricane whose centre passed near your place, from NOAA’s best-track records of the Atlantic since 1851 and the eastern Pacific since 1949."
       />
@@ -254,7 +254,7 @@ export default function HurricaneHistoryPage() {
           reach well beyond the centre, so a storm that passed 100 miles away may still have hit hard, and one that passed close may have been weakening.
         </p>
         <p className="mt-3">
-          The archive is updated each spring with the previous season. For storms happening now, see the <Link to="/hurricanes">live hurricane tracker</Link>.
+          The archive is updated each spring with the previous season. For storms happening now, see the <Link to="/hurricane-tracker">live hurricane tracker</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Source: NOAA National Hurricane Center, HURDAT2 (public domain).</p>
       </section>

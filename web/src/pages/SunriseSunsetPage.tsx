@@ -371,7 +371,7 @@ export default function SunriseSunsetPage() {
         <p className="mt-3">{m.twilightNote}</p>
         {locale === 'en' && (
           <p className="mt-3">
-            For golden hour and blue hour see <Link to="/light">light and rainbows</Link>; for why days lengthen and shorten,{' '}
+            For golden hour and blue hour see <Link to="/golden-hour">light and rainbows</Link>; for why days lengthen and shorten,{' '}
             <Link to="/seasons">the seasons</Link>.
           </p>
         )}

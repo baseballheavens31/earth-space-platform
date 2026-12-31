@@ -61,7 +61,7 @@ export default function EarthLayersPage() {
           molten. Lab experiments that squeeze minerals to deep-Earth pressures fill in the rest.
         </p>
         <p className="mt-3">
-          See the plates the crust is broken into on <Link to="/tectonic-plates">tectonic plates</Link>, the rock at the surface on <Link to="/rocks-under-me">rocks under me</Link>, and the field the core makes on <Link to="/magnetic-field">Earth’s magnetic field</Link>.
+          See the plates the crust is broken into on <Link to="/tectonic-plates">tectonic plates</Link>, the rock at the surface on <Link to="/rocks-under-me">rocks under me</Link>, and the field the core makes on <Link to="/magnetic-declination">Earth’s magnetic field</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Depths from the Preliminary Reference Earth Model; temperatures are rounded estimates with wide uncertainty. The drawing is to scale except the crust, which would be thinner than the outline.</p>
       </section>

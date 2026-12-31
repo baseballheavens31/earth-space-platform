@@ -39,7 +39,7 @@ export interface WorldTidesMessages {
 }
 
 const en: WorldTidesMessages = {
-  path: '/world-tides',
+  path: '/tide-times',
   home: 'Home',
   crumb: 'Tides',
   metaTitle: 'Tide times for any coast: official tables and 3-day forecast',

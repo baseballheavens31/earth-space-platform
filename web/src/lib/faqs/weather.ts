@@ -1,0 +1,336 @@
+import type { Faq } from './index';
+
+export const WEATHER: Record<string, Faq[]> = {
+  '/weather': [
+    {
+      q: 'Will it rain today?',
+      a: 'The hour-by-hour forecast above gives the chance of rain for each hour from the National Weather Service. A 40% chance means that, on days like this one, rain falls at your place on about 4 in 10.',
+    },
+    {
+      q: 'How accurate are weather forecasts?',
+      a: 'A five-day forecast today is about as accurate as a one-day forecast was in 1980. Temperatures for the next three days are usually within a couple of degrees; rain timing and amounts are harder, especially for summer thunderstorms.',
+    },
+    {
+      q: 'Where can I see the weather anywhere in the world?',
+      a: 'Use the [world weather forecast](/world-weather) for 14 days anywhere, in metric or imperial units.',
+    },
+  ],
+  '/world-weather': [
+    {
+      q: 'How far ahead can weather be forecast?',
+      a: 'Useful detail goes out about 7 to 10 days; beyond that, forecasts show general trends only. The 14-day forecast above is most reliable for the first week.',
+    },
+    {
+      q: 'What does "feels like" mean?',
+      a: 'How warm or cold the air feels on bare skin, allowing for wind (wind chill) and humidity (heat index). See the [feels-like temperature](/feels-like-temperature) calculator for the details.',
+    },
+  ],
+  '/radar': [
+    {
+      q: 'How do I read weather radar?',
+      a: 'Colours show how much the radar beam bounces off rain, snow or hail: light green for light rain, yellow and orange for heavy rain, red and purple for very heavy rain or hail. Play the loop to see which way storms are moving.',
+    },
+    {
+      q: 'Why does radar show rain when it is not raining?',
+      a: 'The beam is high above the ground far from the radar, so it can see rain that evaporates before reaching you (virga). Near the radar it can also pick up birds, insects, dust and ground clutter.',
+    },
+  ],
+  '/feels-like-temperature': [
+    {
+      q: 'How is the heat index calculated?',
+      a: 'From air temperature and relative humidity, with a formula from the National Weather Service. Humid air slows sweat evaporating, so the body cools less and it feels hotter.',
+    },
+    {
+      q: 'How is wind chill calculated?',
+      a: 'From air temperature and wind speed, for temperatures of 10 °C (50 °F) and below. Wind strips away the thin layer of warm air next to your skin. Wind chill does not cool objects below the air temperature.',
+    },
+  ],
+  '/dew-point': [
+    {
+      q: 'What dew point feels muggy?',
+      a: 'Below about 13 °C (55 °F) feels dry and comfortable; 16 °C (60 °F) starts to feel sticky; above 18 °C (65 °F) is muggy; and above 21 °C (70 °F) is oppressive.',
+    },
+    {
+      q: 'What is the difference between dew point and humidity?',
+      a: 'Relative humidity is how close the air is to saturation at its current temperature, so it changes as the air warms and cools during the day. Dew point is the temperature the air would have to cool to for dew to form, which says how much moisture there actually is.',
+    },
+  ],
+  '/uv-index': [
+    {
+      q: 'What UV index is high?',
+      a: '0 to 2 is low, 3 to 5 moderate, 6 to 7 high, 8 to 10 very high and 11 or more extreme. From 3 up, use sun protection in the middle of the day.',
+    },
+    {
+      q: 'Can you get sunburned on a cloudy day?',
+      a: 'Yes. Thin or broken clouds let most UV through, and some can even increase it by reflection. The UV index forecast accounts for cloud.',
+    },
+    {
+      q: 'What time is UV strongest?',
+      a: 'Around solar noon, usually between about 11 a.m. and 3 p.m. depending on daylight saving time and your position in the time zone.',
+    },
+  ],
+  '/air-quality': [
+    {
+      q: 'What is a good air quality index?',
+      a: 'On the US AQI, 0 to 50 is good, 51 to 100 moderate, 101 to 150 unhealthy for sensitive groups, 151 to 200 unhealthy, 201 to 300 very unhealthy and over 300 hazardous.',
+    },
+    {
+      q: 'Where does the air quality reading come from?',
+      a: 'From EPA AirNow monitors near your place, which report hourly. Readings can differ from low-cost sensors, which are less accurate in some conditions such as high humidity.',
+    },
+  ],
+  '/world-air-quality': [
+    {
+      q: 'Which pollutant matters most?',
+      a: 'Fine particles (PM2.5) cause the most harm to health worldwide, followed by ozone. The page shows the main pollutant now and compares each with the WHO guidelines.',
+    },
+    {
+      q: 'Where does this air quality data come from?',
+      a: 'From the Copernicus Atmosphere Monitoring Service (CAMS) model, which covers the whole world. It is a forecast model, not a ground monitor, so it can miss very local pollution.',
+    },
+  ],
+  '/pollen': [
+    {
+      q: 'When is pollen season?',
+      a: 'In Europe, tree pollen (birch, alder, olive) peaks in spring, grass pollen from late spring into summer, and weeds such as ragweed and mugwort in late summer and autumn. Exact timing depends on the weather and where you are.',
+    },
+    {
+      q: 'What time of day is pollen highest?',
+      a: 'Often in the late morning and early evening on warm, dry, windy days. Rain washes pollen out of the air for a while, but thunderstorms can briefly make it worse.',
+    },
+  ],
+  '/wind-forecast': [
+    {
+      q: 'What wind speed is too strong to cycle or hike?',
+      a: 'Gusts above about 50 km/h (30 mph) make cycling hard and unsafe in traffic; above 70 km/h (45 mph) exposed ridges are dangerous to walk. Gusts matter more than average wind.',
+    },
+    {
+      q: 'What is the difference between wind speed and gusts?',
+      a: 'Wind speed is the average over a few minutes; gusts are brief peaks, often 30% to 50% stronger. Damage and danger come mostly from gusts.',
+    },
+  ],
+  '/barometric-pressure': [
+    {
+      q: 'What is normal barometric pressure?',
+      a: 'Average sea-level pressure is 1013 hPa (29.92 inches of mercury). Readings from about 980 to 1040 hPa are common; below 1000 usually means stormy weather and above 1020 settled weather.',
+    },
+    {
+      q: 'Does falling pressure mean rain?',
+      a: 'Often. Pressure falling steadily over several hours usually means a low-pressure system and worse weather approaching; rising pressure means it is clearing. The trend matters more than the number.',
+    },
+    {
+      q: 'Can pressure changes cause headaches?',
+      a: 'Many people with migraines report them when pressure drops quickly. Studies suggest a link for some people, though not for everyone.',
+    },
+  ],
+  '/fog-visibility': [
+    {
+      q: 'When does fog form?',
+      a: 'When air cools to its dew point, often on clear, calm nights in valleys and near water. It usually lifts a few hours after sunrise as the ground warms.',
+    },
+    {
+      q: 'What visibility counts as fog?',
+      a: 'Officially, visibility under 1 km. Dense fog warnings are usually issued for visibility under about 400 m (a quarter mile).',
+    },
+  ],
+  '/snowfall-totals': [
+    {
+      q: 'How much snow did we get?',
+      a: 'The totals above come from observers and stations near your place, over the period you choose, with snow depth on the ground. Snowfall is new snow; depth is what is lying there now after melting and settling.',
+    },
+    {
+      q: 'How much rain equals an inch of snow?',
+      a: 'On average about 10 inches of snow melts to 1 inch of water, but it ranges from about 5:1 for wet snow to 20:1 or more for light, fluffy snow.',
+    },
+  ],
+  '/snow-depth': [
+    {
+      q: 'How much snow is on the ground near me?',
+      a: 'The depth above is from the nearest stations and the NOAA snow analysis. It can differ a lot over short distances because of wind drifting, shade and elevation.',
+    },
+  ],
+  '/rainfall-totals': [
+    {
+      q: 'How much rain did we get?',
+      a: 'The totals above are for your place this week, month and year so far, compared with normal. One inch of rain is 25.4 mm.',
+    },
+    {
+      q: 'What counts as heavy rain?',
+      a: 'The US National Weather Service calls rain heavy when it falls at more than 0.3 inches (about 7.6 mm) an hour. In the UK, heavy rain is more than 4 mm an hour.',
+    },
+  ],
+  '/frost-dates': [
+    {
+      q: 'When is the last frost in spring?',
+      a: 'The page gives the average last spring frost and first fall frost for your place, with the chance of frost after each date, from long-term climate records. Gardeners often wait until the date with a 10% chance of a later frost before planting tender plants.',
+    },
+    {
+      q: 'What temperature is a frost?',
+      a: 'A light frost is 0 °C (32 °F) and kills tender plants such as tomatoes and basil. A hard freeze is about −2 °C (28 °F) or colder and damages most plants.',
+    },
+  ],
+  '/hardiness-zone': [
+    {
+      q: 'What is my plant hardiness zone?',
+      a: 'The zone above is from the 2023 USDA Plant Hardiness Zone Map, based on the average coldest winter night of the year from 1991 to 2020. Each zone is 10 °F wide and split into a and b halves.',
+    },
+    {
+      q: 'Did hardiness zones change in 2023?',
+      a: 'Yes. About half the US moved into a half-zone warmer than on the 2012 map, because of warmer winters and better data.',
+    },
+  ],
+  '/climate-normals': [
+    {
+      q: 'What are climate normals?',
+      a: '30-year averages of temperature, rain and snow for each month, currently for 1991 to 2020, updated every ten years. They describe what is typical for a place.',
+    },
+  ],
+  '/this-year-vs-normal': [
+    {
+      q: 'Is this year warmer than normal?',
+      a: 'The chart compares this year’s temperature and rain at your place with the 1991–2020 normal, day by day and so far this year.',
+    },
+  ],
+  '/how-has-my-climate-changed': [
+    {
+      q: 'How much has my town warmed?',
+      a: 'The page compares temperatures at your place since 1950, from a global weather reanalysis, with the trend per decade. Most land areas have warmed by more than the global average.',
+    },
+    {
+      q: 'How much has the world warmed?',
+      a: 'About 1.3 °C above the late 1800s average over the last decade, with recent years the warmest on record. See [global temperature](/global-temperature).',
+    },
+  ],
+  '/global-temperature': [
+    {
+      q: 'Is this the hottest year on record?',
+      a: 'The chart shows the global temperature this year so far against every year since 1940. The ten warmest years on record have all come in the last decade or so, and 2024 was the first calendar year more than 1.5 °C above the pre-industrial average.',
+    },
+    {
+      q: 'What is the 1.5 °C limit?',
+      a: 'The goal in the 2015 Paris Agreement to limit warming to 1.5 °C above pre-industrial levels, measured as a 20-year average, not a single year.',
+    },
+  ],
+  '/climate': [
+    {
+      q: 'What is the CO2 level now?',
+      a: 'The latest monthly carbon dioxide reading from Mauna Loa Observatory is shown above, from NOAA. It has risen from about 315 parts per million in 1958 to over 420 now, and about 280 before the industrial age.',
+    },
+    {
+      q: 'Is Arctic sea ice shrinking?',
+      a: 'Yes. Late-summer Arctic sea ice now covers about 40% less area than in the early satellite years around 1980. Antarctic sea ice varies more and has been unusually low since 2016.',
+    },
+  ],
+  '/methane': [
+    {
+      q: 'Why does methane matter?',
+      a: 'Methane traps about 80 times more heat than CO2 over 20 years, though it breaks down in about a decade. It has caused roughly a third of warming so far. Sources include wetlands, farming, landfills and oil and gas.',
+    },
+  ],
+  '/ozone-layer': [
+    {
+      q: 'Is the ozone hole healing?',
+      a: 'Yes, slowly. Since the 1987 Montreal Protocol banned CFCs, ozone-depleting chemicals in the air have been falling. Scientists expect the Antarctic ozone layer to recover to 1980 levels around 2066.',
+    },
+    {
+      q: 'Why is the ozone hole over Antarctica?',
+      a: 'The extreme cold there forms polar stratospheric clouds, where chlorine from CFCs is turned into a form that destroys ozone when sunlight returns in spring (September to November).',
+    },
+  ],
+  '/el-nino': [
+    {
+      q: 'What is El Niño?',
+      a: 'A warming of the eastern tropical Pacific every few years that shifts weather worldwide: often wetter in the southern US and Peru, drier in Australia and Indonesia, and a warmer world overall. La Niña is the opposite, cooler phase.',
+    },
+    {
+      q: 'How long does El Niño last?',
+      a: 'Usually 9 to 12 months, sometimes longer, recurring every 2 to 7 years.',
+    },
+  ],
+  '/greenland-melt': [
+    {
+      q: 'How fast is Greenland melting?',
+      a: 'The Greenland ice sheet has lost mass every year since the late 1990s, on average a few hundred billion tonnes a year, raising sea level by a little under 1 mm a year. The chart shows this season’s melt against the average.',
+    },
+  ],
+  '/coral-bleaching': [
+    {
+      q: 'What causes coral bleaching?',
+      a: 'Water that stays unusually warm for weeks makes corals expel the algae that live in them and give them colour and food. Bleached corals can recover if the heat passes, but die if it lasts.',
+    },
+    {
+      q: 'What is a degree heating week?',
+      a: 'A measure of heat stress: how much and for how long water has been above the usual summer maximum over 12 weeks. Bleaching is likely from 4 and widespread with death from 8.',
+    },
+  ],
+  '/weather-records-today': [
+    {
+      q: 'What is the record high for today?',
+      a: 'The page shows the warmest and coldest temperatures and the most rain recorded on today’s date near your place, with the year each happened.',
+    },
+  ],
+  '/white-christmas-odds': [
+    {
+      q: 'What counts as a white Christmas?',
+      a: 'In the US, at least 1 inch (2.5 cm) of snow on the ground on the morning of 25 December. The odds here are the share of past years that had it at your place.',
+    },
+  ],
+  '/laundry-drying-forecast': [
+    {
+      q: 'What weather dries laundry best?',
+      a: 'Warm, dry, breezy weather: low humidity and a light wind matter more than sunshine. A sunny but humid, still day dries slowly.',
+    },
+  ],
+  '/thunder-distance': [
+    {
+      q: 'How do I tell how far away lightning is?',
+      a: 'Count the seconds from the flash to the thunder. Divide by 3 for kilometres or by 5 for miles. Sound travels about 343 metres a second.',
+    },
+    {
+      q: 'How close is too close for lightning?',
+      a: 'If you can hear thunder, you can be struck: lightning can reach 15 km (10 miles) from a storm. Go indoors and wait 30 minutes after the last thunder.',
+    },
+  ],
+  '/best-time-to-visit': [
+    {
+      q: 'When is the best time to visit?',
+      a: 'It depends on what you like: the table rates every month for your place by temperature, rain and humidity, with three tastes (warm and sunny, cool for walking and cities, or least rain).',
+    },
+  ],
+  '/sea-temperature': [
+    {
+      q: 'Is the sea warm enough to swim?',
+      a: 'Most people find 20 °C (68 °F) or more comfortable for a long swim; below 16 °C (61 °F) needs a wetsuit, and below 10 °C cold shock is a danger. The page shows the temperature now and by month for your coast.',
+    },
+  ],
+  '/tide-times': [
+    {
+      q: 'When is high tide today?',
+      a: 'The table above comes from the official tide predictions nearest you where a national service publishes them (NOAA on US coasts, and the services of Ireland, Norway and New Zealand), and from a global ocean model elsewhere. Most coasts have two high and two low tides a day, about 12 hours 25 minutes apart.',
+    },
+    {
+      q: 'What are spring and neap tides?',
+      a: 'Spring tides, with the biggest range, come around new and full Moon, when the Sun and Moon pull in line. Neap tides, with the smallest range, come around the quarter Moons. They have nothing to do with the season.',
+    },
+    {
+      q: 'Why are there two high tides a day?',
+      a: 'The Moon’s gravity pulls the ocean into two bulges, one facing the Moon and one on the far side. Earth turns through both every 24 hours 50 minutes, so most coasts get two highs and two lows.',
+    },
+    {
+      q: 'How accurate is the tide forecast?',
+      a: 'Where the page shows an official table from a national agency, times are typically within minutes. Elsewhere it uses a global model, which can be off by more near complex coastlines and in estuaries. Wind and pressure also change the actual water level.',
+    },
+  ],
+  '/ocean-buoys': [
+    {
+      q: 'What do ocean buoys measure?',
+      a: 'Wave height and period, wind speed and direction, air and water temperature and pressure, reported every hour or more often from moored buoys run by NOAA and its partners.',
+    },
+  ],
+  '/oceans': [
+    {
+      q: 'What is significant wave height?',
+      a: 'The average height of the highest third of waves, close to what an observer would estimate. Individual waves can be up to about twice as high.',
+    },
+  ],
+};

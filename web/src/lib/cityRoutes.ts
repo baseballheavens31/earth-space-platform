@@ -33,6 +33,8 @@ export function countryRoutes(locale: Locale = 'en'): RouteMeta[] {
       title: m.countryTitle(name, n).length <= 65 ? m.countryTitle(name, n) : m.countryTitleShort(name),
       description: m.countryDescription(name, n),
       ...(locale === 'en' ? {} : { lang: locale }),
+      // A country with a single city page only repeats that city's sunrise and sunset: keep it out of search.
+      ...(n <= 1 ? { noindex: true } : {}),
     };
   });
 }

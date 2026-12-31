@@ -241,7 +241,7 @@ export default function RightNow({ quakes, nowMs }: { quakes: NormalizedEvent[] 
         )}
         {tornado !== null && tstorm !== null && (
           <Tile
-            to="/severe-storms"
+            to="/tornado-warnings"
             icon={<Tornado className="h-4 w-4" />}
             label="Tornadoes and storms"
             value={tornado === 0 ? 'No tornado warnings' : plural(tornado, 'tornado warning', 'tornado warnings')}
@@ -251,7 +251,7 @@ export default function RightNow({ quakes, nowMs }: { quakes: NormalizedEvent[] 
         )}
         {storms && (
           <Tile
-            to="/hurricanes"
+            to="/hurricane-tracker"
             icon={<CloudLightning className="h-4 w-4" />}
             label="Hurricanes"
             value={top ? (top.category ? `${top.name}, category ${top.category}` : `${top.kind} ${top.name}`) : 'None active'}
@@ -288,7 +288,7 @@ export default function RightNow({ quakes, nowMs }: { quakes: NormalizedEvent[] 
         )}
         {kpNow && (
           <Tile
-            to="/space-weather"
+            to="/aurora-forecast"
             icon={<Sun className="h-4 w-4" />}
             label="Space weather"
             value={`Kp ${kpThirds(kpNow.kp)}, ${activityWord(kpNow.kp)}`}

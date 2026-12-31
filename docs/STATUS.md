@@ -1132,3 +1132,23 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Checked against real NASA tiles (one-off probe function, now retired to a 410 stub, safe to delete): unlit land carries a bluish terrain tint (Nevada desert luminance about 26), so the old luminance thresholds read the darkest US skies as "Rural". Now measures artificial light as red minus half of blue: open sea 0, Nevada at most 2, dark Pennsylvania woods 1.6, Manhattan 136. The headline class uses the same measure (fixes the live page).
 - RasterMap takes extra markers; the test server draws synthetic night-lights tiles.
 - Checks: 340 unit tests, 200/200 e2e, 0 accessibility violations on both pages, 3477 pages with no broken links.
+
+## Round 153 (2026-12-31): keyword addresses, one magnetic page
+- Site-wide audit of all 3,476 built pages (title, description, h1, words in the HTML sent first, links, structured data): scratch script, results summarised in docs/serp-audit.md.
+- Nine pages moved to the address people search for, each with a permanent (308) redirect in vercel.json: /space-weather → /aurora-forecast, /satellites → /iss-tracker, /hurricanes → /hurricane-tracker, /launches → /rocket-launch-schedule, /stargazing → /stargazing-forecast, /light → /golden-hour, /rivers → /river-levels, /barometer → /barometric-pressure, /severe-storms → /tornado-warnings. Every link, menu, search entry, language twin, share image, test and the build scripts follow; the push-alert function now links to /aurora-forecast.
+- /magnetic-field and /magnetic-declination answered the same question; merged into /magnetic-declination (the richer page plus bearing corrections), /magnetic-field redirects.
+
+## Round 154 (2026-12-31): Questions people ask
+- New "Questions people ask" section at the end of every main English page (131 pages; legal and utility pages skipped, and the two pages with their own FAQ). Answers live in web/src/lib/faqs/ (earth, sky, space, weather, tools), written to stay true without a date (no changing counts), linking to related pages. Not added to translations. No FAQPage markup: Google shows it only for a few site types (see prerender.mjs).
+- Text in the HTML sent first: median 282 → 362 words on the main English pages; pages under 250 words 66 → 15.
+- Fact checks done while writing (examples: USGS Yellowstone odds 1 in 730,000; 1991–2020 Atlantic averages 14/7/3; 2 August 2027 is the next total solar eclipse; Hubble's 28.5° orbit).
+
+## Round 155 (2026-12-31): one tide page, search gaps, thin country pages
+- /tides (US, NOAA) and /world-tides both targeted "tide times": merged into /tide-times. The world page now shows NOAA's official high and low tides from the nearest US station within 100 km, alongside the Irish, Norwegian and New Zealand tables and the global model elsewhere. /tides and /world-tides redirect (308); language twins, menus, grid, search and FAQs follow. Old TidesPage removed.
+- Overlapping titles told apart: /weather "US weather forecast: NWS hourly, 7-day and warnings", /air-quality "US air quality today: AirNow AQI, alerts and smoke map", /snowfall-totals "Snowfall totals near me: this winter vs normal".
+- Site search never listed pages registered through the translation tables (moon phase today, tide times, world weather, sea temperature and more); their English versions are now indexed.
+- RouteMeta gains `noindex`: kept out of search and the sitemap even when indexing is switched on. Set on the 119 country pages that have a single city (they only repeat the city page).
+- City pages: the day-length year follows the site's leading year (2027 from mid-December); "Tides (US coasts)" link now "Tide times" in all five languages.
+- Tests: the quiz step no longer mistakes the FAQ headings for the quiz; the hardiness step waits up to 30 s for its plant list.
+- Constellation pages (all 88): "Questions people ask" worked out from each constellation's own star data: when to see it (with the never-setting case for circumpolar ones), from which latitudes it rises, which regions see all, part or none of it, and its brightest stars. Checked on Orion, Crux and Ursa Minor.
+- Checks: 340 unit tests, 202/202 e2e, 0 accessibility violations on the changed pages, 3475 pages with no broken links.

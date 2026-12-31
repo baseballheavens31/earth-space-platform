@@ -209,7 +209,7 @@ export default function OceansPage() {
             on Your place
           </li>
           <li>
-            <Link to="/hurricanes">Hurricanes and tropical storms</Link> being tracked now
+            <Link to="/hurricane-tracker">Hurricanes and tropical storms</Link> being tracked now
           </li>
           <li>
             <Link to="/climate">Sea ice</Link> and global temperature over the years

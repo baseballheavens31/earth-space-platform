@@ -84,7 +84,7 @@ export default function WindForecastPage() {
         </ul>
         <p className="mt-3">
           Wind direction is where the wind comes from: a north wind blows from the north. Gusts are short bursts, usually 30 to 50% stronger than the average. See
-          also the <Link to="/barometer">barometer</Link> and <Link to="/alerts">weather alerts</Link> for wind advisories.
+          also the <Link to="/barometric-pressure">barometer</Link> and <Link to="/alerts">weather alerts</Link> for wind advisories.
         </p>
         <p className="mt-3 text-sm text-muted">Data: National Weather Service forecast grid (2.5 km), converted from km/h. Winds are for 10 m (33 ft) above open ground.</p>
       </section>

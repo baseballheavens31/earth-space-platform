@@ -85,7 +85,7 @@ export default function HailHistoryPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms', to: '/severe-storms' }, { label: 'Hail history' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms', to: '/tornado-warnings' }, { label: 'Hail history' }]}
         title="Hail history near you"
         lede="Every hailstorm report NOAA has logged near a place since 1955: the biggest stones, how often hail of each size falls, and when in the year it comes."
       />
@@ -187,7 +187,7 @@ export default function HailHistoryPage() {
           coins or balls, which is why many reports sit exactly on those sizes.
         </p>
         <p className="mt-3">
-          For today’s storms see <Link to="/severe-storms">severe storms and tornado warnings</Link>; for tornadoes in the past, <Link to="/tornado-history">tornado history</Link>.
+          For today’s storms see <Link to="/tornado-warnings">severe storms and tornado warnings</Link>; for tornadoes in the past, <Link to="/tornado-history">tornado history</Link>.
         </p>
         <p className="mt-4 text-sm text-muted">
           Data: NOAA Storm Prediction Center, Severe Weather Database ({q.data ? `${q.data.index.first} to ${q.data.index.last}` : 'from 1955'}), with exact duplicate reports removed.

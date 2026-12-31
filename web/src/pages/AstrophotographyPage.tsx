@@ -32,7 +32,7 @@ export default function AstrophotographyPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing' }, { label: 'Astrophotography calculator' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Astrophotography calculator' }]}
         title="500 rule and NPF rule calculator"
         lede="The longest exposure you can use for sharp stars without a tracking mount, from your camera, lens and aperture, by the quick 500 rule and the more accurate NPF rule."
       />
@@ -77,7 +77,7 @@ export default function AstrophotographyPage() {
         </p>
         <p className="mt-3">
           Start at the NPF time with the lens wide open and ISO 1600 to 6400, focus on a bright star using live view, and use a two-second timer so pressing the
-          button doesn’t shake the camera. For a dark sky and the Milky Way, check the <Link to="/stargazing">stargazing forecast</Link> and <Link to="/moon-calendar">moon calendar</Link>.
+          button doesn’t shake the camera. For a dark sky and the Milky Way, check the <Link to="/stargazing-forecast">stargazing forecast</Link> and <Link to="/moon-calendar">moon calendar</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Formulas: 500 ÷ (focal length × crop factor); simplified NPF (35 × N + 30 × p) ÷ f, divided by cos(declination). Both are guides; test on your own camera.</p>
       </section>

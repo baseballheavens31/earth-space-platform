@@ -304,7 +304,7 @@ export default function ElNinoPage() {
             <dt className="font-display text-xl">Hurricanes</dt>
             <dd className="mt-1 text-muted">
               Fewer Atlantic hurricanes, because stronger upper winds tear storms apart; more and stronger storms in the eastern and central
-              Pacific. See <Link to="/hurricanes">storms being tracked now</Link>.
+              Pacific. See <Link to="/hurricane-tracker">storms being tracked now</Link>.
             </dd>
           </div>
           <div className="border-t border-border pt-3">

@@ -208,7 +208,7 @@ export default function MoonCalendarPage() {
         {locale === 'en' && (
           <p className="mt-3">
             See the <Link to="/full-moons">full moon calendar</Link> for names, supermoons and moonrise times, or the{' '}
-            <Link to="/stargazing">stargazing forecast</Link> for the best night this week.
+            <Link to="/stargazing-forecast">stargazing forecast</Link> for the best night this week.
           </p>
         )}
       </section>

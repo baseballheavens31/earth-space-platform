@@ -73,7 +73,7 @@ export default function EarthNow({ nowMs }: { nowMs: number }) {
           <li className="border-b border-border py-4 pr-4">
             <p className="text-sm text-muted">Tornadoes and storms</p>
             <p className="mt-1 font-display text-xl">
-              <Link to="/severe-storms">
+              <Link to="/tornado-warnings">
                 {tornado === 0 ? 'No tornado warnings' : plural(tornado, 'tornado warning', 'tornado warnings')}
               </Link>
             </p>
@@ -89,7 +89,7 @@ export default function EarthNow({ nowMs }: { nowMs: number }) {
           <li className="border-b border-border py-4 pr-4">
             <p className="text-sm text-muted">Hurricanes</p>
             <p className="mt-1 font-display text-xl">
-              <Link to="/hurricanes">
+              <Link to="/hurricane-tracker">
                 {top ? (top.category ? `Hurricane ${top.name}, category ${top.category}` : `${top.kind} ${top.name}`) : 'None active'}
               </Link>
             </p>

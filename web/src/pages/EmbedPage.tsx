@@ -58,7 +58,7 @@ function Aurora({ w, lat, lon, name }: { w: W; lat: number; lon: number; name: s
           : { headline: m.auroraUnlikely, detail: a.chance > 0 ? m.auroraTooLow(a.chance) : m.auroraNone }
     : null;
   return (
-    <Frame title={m.aurora(name)} href={`${back(w.locale, '/space-weather')}?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}`}>
+    <Frame title={m.aurora(name)} href={`${back(w.locale, '/aurora-forecast')}?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}`}>
       {d ? (
         <>
           <p className="mt-1 font-display text-2xl leading-snug">{d.headline}</p>

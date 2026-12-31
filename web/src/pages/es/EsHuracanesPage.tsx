@@ -120,7 +120,7 @@ export default function EsHuracanesPage() {
         </p>
         <p className="mt-3">
           También puedes ver el{' '}
-          <Link to="/hurricanes" hrefLang="en" className="underline underline-offset-4">
+          <Link to="/hurricane-tracker" hrefLang="en" className="underline underline-offset-4">
             mapa con el cono de pronóstico
           </Link>{' '}
           y el{' '}

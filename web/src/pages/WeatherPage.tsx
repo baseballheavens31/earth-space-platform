@@ -201,7 +201,7 @@ export default function WeatherPage() {
             worldwide forecast
           </Link>{' '}
           covers it, and your national weather service has one too; this site’s <Link to={`/uv-index`}>UV index</Link> and{' '}
-          <Link to="/stargazing">stargazing</Link> pages still work for any place.
+          <Link to="/stargazing-forecast">stargazing</Link> pages still work for any place.
         </p>
       )}
 

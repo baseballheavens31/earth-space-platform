@@ -1,21 +1,22 @@
 import { DIVISIONS, GLOSSARY, type SearchDoc } from '@esi/core';
 import { STATIC_ROUTES } from './routeMeta';
+import { simpleRoutes } from './simpleRoutes';
 
 /** Extra words people use for each page, beyond its title and description. */
 const PAGE_KEYWORDS: Record<string, string[]> = {
-  '/place': ['my location', 'near me', 'local', 'weather', 'tides', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
-  '/space-weather': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
+  '/place': ['my location', 'near me', 'local', 'weather', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
+  '/aurora-forecast': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
   '/sky': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
   '/meteor-showers': ['shooting stars', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
   '/eclipses': ['solar eclipse', 'lunar eclipse', 'blood moon', 'totality', 'annular'],
   '/seasons': ['solstice', 'equinox', 'shortest day', 'longest day', 'first day of winter', 'first day of spring', 'day length'],
   '/full-moons': ['full moon', 'supermoon', 'blue moon', 'harvest moon', 'moon names', 'wolf moon', 'next full moon'],
   '/planets': ['mars', 'jupiter', 'saturn', 'venus', 'mercury', 'opposition', 'solar system'],
-  '/launches': ['rocket', 'launch', 'spacex', 'nasa', 'countdown', 'falcon'],
-  '/satellites': ['iss', 'space station', 'tiangong', 'satellite pass', 'see the iss'],
+  '/rocket-launch-schedule': ['rocket', 'launch', 'spacex', 'nasa', 'countdown', 'falcon'],
+  '/iss-tracker': ['iss', 'space station', 'tiangong', 'satellite pass', 'see the iss'],
   '/asteroids': ['near earth object', 'close approach', 'asteroid', 'comet', 'planetary defense', 'impact risk', 'sentry', 'torino scale', 'will an asteroid hit earth'],
-  '/severe-storms': ['tornado', 'tornadoes', 'twister', 'hail', 'thunderstorm', 'severe weather', 'storm reports', 'tornado warning'],
-  '/hurricanes': ['hurricane', 'tropical storm', 'typhoon', 'cyclone', 'saffir-simpson', 'category'],
+  '/tornado-warnings': ['tornado', 'tornadoes', 'twister', 'hail', 'thunderstorm', 'severe weather', 'storm reports', 'tornado warning'],
+  '/hurricane-tracker': ['hurricane', 'tropical storm', 'typhoon', 'cyclone', 'saffir-simpson', 'category'],
   '/oceans': ['ocean', 'sea', 'waves', 'surf', 'swell', 'buoy', 'water temperature', 'marine', 'beach'],
   '/drought': ['drought', 'dry', 'water shortage', 'drought monitor', 'rain deficit'],
   '/tsunamis': ['tsunami', 'tidal wave', 'tsunami warning', 'seismic sea wave', 'tsunami today', 'recent tsunamis', 'deadliest tsunami', 'biggest tsunami', 'was there a tsunami'],
@@ -23,13 +24,13 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/air-quality': ['air quality', 'aqi', 'smoke', 'haze', 'pollution', 'pm2.5', 'ozone', 'dust'],
   '/volcanoes': ['volcano', 'eruption', 'lava', 'kilauea', 'alert level'],
   '/events': ['wildfires', 'storms', 'hurricanes', 'icebergs', 'eruptions', 'eonet'],
-  '/tides': ["tide", "tides", "tide times", "high tide", "low tide", "tide chart"],
+  '/tide-times': ["tide", "tides", "tide times", "high tide", "low tide", "tide chart"],
   '/comets': ["comet", "comets", "comet tonight", "visible comet", "comet brightness"],
   '/ring-of-fire': ["ring of fire", "pacific ring of fire", "subduction", "plate tectonics", "trench"],
   '/alerts': ["alert", "alerts", "notification", "aurora alert", "earthquake alert", "warning alert"],
   '/weather': ["weather", "forecast", "weather forecast", "rain", "temperature", "hourly forecast"],
   '/uv-index': ["uv", "uv index", "sunburn", "sun protection", "uv today"],
-  '/stargazing': ["stargazing", "stars tonight", "clear sky", "dark sky", "astronomy forecast", "cloud cover"],
+  '/stargazing-forecast': ["stargazing", "stars tonight", "clear sky", "dark sky", "astronomy forecast", "cloud cover"],
   '/sky-chart': ["star chart", "star map", "night sky", "constellations", "what star is that", "sky map"],
   '/hurricane-history': ["hurricane history", "hurricanes near me", "past hurricanes", "hurdat", "storm history", "how often hurricanes"],
   '/spacecraft': ["voyager", "voyager 1", "where is voyager", "spacecraft distance", "new horizons", "jwst", "parker solar probe", "pioneer"],
@@ -41,7 +42,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/earthquake-history': ["earthquake history", "earthquakes near me", "past earthquakes", "biggest earthquake", "earthquake records"],
   '/wildfires': ["wildfire", "wildfires near me", "fire map", "forest fire", "fires today", "containment"],
   '/avalanche': ["avalanche", "avalanche forecast", "avalanche danger", "backcountry", "snowpack"],
-  '/rivers': ["river levels", "river gauge", "stream flow", "water level", "usgs"],
+  '/river-levels': ["river levels", "river gauge", "stream flow", "water level", "usgs"],
   '/sea-level': ["sea level rise", "sea level", "rising seas", "coastal flooding", "sea level near me"],
   '/tectonic-plates': ["tectonic plates", "plate boundaries", "plate tectonics", "fault lines", "san andreas"],
   '/ozone-layer': ["ozone hole", "ozone layer", "montreal protocol", "antarctica ozone"],
@@ -72,7 +73,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/deep-sky-tonight': ["messier", "deep sky", "galaxies tonight", "nebula", "star cluster", "what to see with a telescope", "binoculars"],
   '/bright-satellites': ["hubble", "see hubble", "satellite passes", "bright satellites", "visible satellites", "satellite tonight"],
   '/astrophotography-calculator': ["500 rule", "npf rule", "astrophotography", "star trails", "milky way photo", "night photography", "exposure"],
-  '/magnetic-declination': ["magnetic declination", "compass", "true north", "magnetic north", "variation", "bearing", "wmm"],
+  '/magnetic-declination': ["magnetic declination", "compass", "true north", "magnetic north", "variation", "bearing", "wmm", "magnetic field", "magnetic poles", "magnetic variation", "declination"],
   '/shadow-length': ["shadow length", "how long is my shadow", "sun angle", "shadow calculator", "sun altitude"],
   '/sun-path': ["sun path", "sun chart", "solar panel angle", "solar panel tilt", "sun position", "solstice sun"],
   '/rocks-under-me': ["rocks under me", "bedrock", "geology map", "what rock is here", "geologic map", "granite", "limestone"],
@@ -84,7 +85,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/moon-phase-on-my-birthday': ["moon phase on my birthday", "moon on birthday", "moon phase date", "what moon was i born under", "moon phase calculator"],
   '/earthquake-risk': ["earthquake risk", "earthquake hazard", "seismic risk", "is my area at risk of earthquakes", "seismic design category", "fault"],
   '/disaster-declarations': ["fema", "disaster declaration", "federal disaster", "county disasters", "disaster history", "emergency declaration"],
-  '/barometer': ["barometric pressure", "barometer", "air pressure", "pressure today", "inches of mercury", "millibars", "falling pressure"],
+  '/barometric-pressure': ["barometric pressure", "barometer", "air pressure", "pressure today", "inches of mercury", "millibars", "falling pressure"],
   '/dew-point': ["dew point", "humidity", "how humid", "muggy", "relative humidity", "comfort"],
   '/wind-forecast': ["wind forecast", "wind speed", "gusts", "how windy", "wind direction", "beaufort"],
   '/fog-visibility': ["fog", "visibility", "fog forecast", "dense fog", "haze", "mist"],
@@ -138,8 +139,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/el-nino': ['el nino', 'la nina', 'enso', 'el niño', 'la niña', 'oni', 'nino 3.4', 'pacific'],
   '/climate': ['carbon dioxide', 'co2', 'global warming', 'temperature', 'sea ice', 'arctic', 'antarctic'],
   '/earth-from-space': ['satellite image', 'satellite photo', 'nasa', 'clouds', 'smoke', 'imagery'],
-  '/magnetic-field': ['compass', 'declination', 'magnetic north', 'true north', 'magnetic variation'],
-  '/light': ['golden hour', 'blue hour', 'rainbow', 'photography', 'shadow', 'halo', 'sun dogs', 'green flash'],
+  '/golden-hour': ['golden hour', 'blue hour', 'rainbow', 'photography', 'shadow', 'halo', 'sun dogs', 'green flash'],
   '/wildlife': ['birds', 'animals', 'plants', 'insects', 'species', 'biodiversity', 'nature'],
 };
 
@@ -148,7 +148,8 @@ const STATUS_LABEL = { live: 'Live', partial: 'Partly live', planned: 'Planned, 
 /** Static pages, tools, concepts and divisions. Events are added at query time. */
 export const STATIC_SEARCH_DOCS: SearchDoc[] = [
   // Every prerendered page, except the ones given hand-written entries below.
-  ...STATIC_ROUTES.filter((r) => r.path !== '/' && !['/earthquakes', '/learn/magnitude', '/coverage', '/methodology'].includes(r.path)).map(
+  // Plus the English versions of pages that have translations (moon phase today, tide times, world weather and others).
+  ...[...STATIC_ROUTES, ...simpleRoutes().filter((r) => !r.lang && !STATIC_ROUTES.some((b) => b.path === r.path))].filter((r) => r.path !== '/' && !['/earthquakes', '/learn/magnitude', '/coverage', '/methodology'].includes(r.path)).map(
     (r): SearchDoc => ({
       id: `page:${r.path}`,
       kind: 'page',
@@ -204,7 +205,7 @@ export const STATIC_SEARCH_DOCS: SearchDoc[] = [
     title: g.term,
     subtitle: g.quick,
     // An entry's own page wins; otherwise its topic page, anchored to the entry.
-    href: g.href ?? `${g.topic === 'space-weather' ? '/space-weather' : '/learn/magnitude'}#${g.slug}`,
+    href: g.href ?? `${g.topic === 'space-weather' ? '/aurora-forecast' : '/learn/magnitude'}#${g.slug}`,
   })),
   ...DIVISIONS.map((d): SearchDoc => ({
     id: `division:${d.slug}`,

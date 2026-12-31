@@ -1,0 +1,464 @@
+import type { Faq } from './index';
+
+export const SKY: Record<string, Faq[]> = {
+  '/moon-phase-today': [
+    {
+      q: 'What phase is the Moon in today?',
+      a: 'The phase, how much of the Moon is lit and the days until the next full and new Moon are shown at the top of this page, worked out for this moment. The phase is the same everywhere on Earth at the same instant; only the Moon’s tilt and the time it rises differ by place.',
+    },
+    {
+      q: 'What are the eight phases of the Moon?',
+      a: 'New Moon, waxing crescent, first quarter, waxing gibbous, full Moon, waning gibbous, last (third) quarter and waning crescent. Waxing means the lit part is growing; waning means it is shrinking. The full cycle takes about 29.5 days.',
+    },
+    {
+      q: 'Is the Moon waxing or waning?',
+      a: 'From the Northern Hemisphere, a Moon lit on the right is waxing and one lit on the left is waning. South of the equator it is the other way round. The page says which it is for today.',
+    },
+    {
+      q: 'Why does the Moon have phases?',
+      a: 'The Sun always lights half of the Moon. As the Moon orbits Earth, we see different amounts of that lit half: none at new Moon, when it is between us and the Sun, and all of it at full Moon, when it is opposite the Sun. Earth’s shadow has nothing to do with phases; that only happens in a lunar eclipse.',
+    },
+  ],
+  '/moon-calendar': [
+    {
+      q: 'When is the next full moon?',
+      a: 'The calendar above marks every full, new and quarter Moon for the month you choose, with the exact time in your time zone. See the whole year, with names and supermoons, on the [full moon calendar](/full-moons).',
+    },
+    {
+      q: 'How long is a lunar month?',
+      a: 'About 29.53 days from one new Moon to the next, so most calendar months have one full Moon and occasionally two. The exact length varies by several hours because the Moon’s orbit is an ellipse.',
+    },
+    {
+      q: 'Can I see the Moon during the day?',
+      a: 'Yes, on most days. The Moon is above the horizon about half of the time, and except near new Moon it is bright enough to see in daylight, especially in the afternoon in the days before full Moon.',
+    },
+  ],
+  '/full-moons': [
+    {
+      q: 'Why do full moons have names?',
+      a: 'The names, such as Wolf Moon in January and Harvest Moon in September, come mostly from North American and European traditions collected by almanacs. They are folk names, not astronomical terms.',
+    },
+    {
+      q: 'What is a supermoon?',
+      a: 'A full Moon close to perigee, the nearest point of the Moon’s orbit. It looks up to about 14% bigger and 30% brighter than a full Moon at its farthest, though the difference is hard to see without a side-by-side comparison. See the distance now on [how far away is the Moon](/moon-distance).',
+    },
+    {
+      q: 'What is a blue moon?',
+      a: 'Either the second full Moon in a calendar month, or the third full Moon in a season that has four. Both happen every two to three years. The Moon does not look blue.',
+    },
+    {
+      q: 'Why does the full Moon look bigger near the horizon?',
+      a: 'It is an illusion: the Moon is the same size, or even slightly farther away, near the horizon. Our brains judge it against trees and buildings and see it as larger. Photograph it at both heights with the same zoom and it measures the same.',
+    },
+  ],
+  '/moonrise-moonset': [
+    {
+      q: 'What time does the Moon rise tonight?',
+      a: 'The times above are for your place, worked out from the Moon’s orbit. The Moon rises about 50 minutes later each day on average, so some days have no moonrise or no moonset.',
+    },
+    {
+      q: 'Why does the Moon rise at a different time every day?',
+      a: 'The Moon moves about 13° eastward around Earth each day, so Earth has to turn a little further, about 50 minutes on average, before the Moon comes up again.',
+    },
+    {
+      q: 'When does the full Moon rise?',
+      a: 'Around sunset, because it is opposite the Sun in the sky. A first quarter Moon rises around noon and a last quarter Moon around midnight.',
+    },
+  ],
+  '/moon-distance': [
+    {
+      q: 'How far away is the Moon?',
+      a: 'On average about 384,400 km (238,855 miles). It varies between about 356,500 km at its closest (perigee) and 406,700 km at its farthest (apogee). The distance right now is shown above.',
+    },
+    {
+      q: 'Is the Moon moving away from Earth?',
+      a: 'Yes, by about 3.8 cm a year, measured by bouncing lasers off reflectors left by the Apollo astronauts. Tides transfer energy from Earth’s spin to the Moon’s orbit.',
+    },
+    {
+      q: 'How long does it take to get to the Moon?',
+      a: 'The Apollo missions took about three days. Light takes about 1.3 seconds. See how long light takes to reach the planets on [light travel time](/light-travel-time).',
+    },
+  ],
+  '/moon-map-tonight': [
+    {
+      q: 'What can I see on the Moon with binoculars?',
+      a: 'The dark seas (maria), the biggest craters such as Tycho and Copernicus, and mountain ranges. The best views are along the terminator, the line between day and night on the Moon, where shadows are long. The map shows what is on it tonight.',
+    },
+    {
+      q: 'Why is the full Moon worst for seeing craters?',
+      a: 'At full Moon the Sun shines straight down on the side facing us, so there are no shadows and craters look flat. Around the quarters, low sunlight throws long shadows that make the relief stand out.',
+    },
+  ],
+  '/moon-landing-sites': [
+    {
+      q: 'Where did Apollo land on the Moon?',
+      a: 'All six crewed landings were on the near side: Apollo 11 in the Sea of Tranquility (1969), 12 in the Ocean of Storms, 14 at Fra Mauro, 15 at Hadley–Apennine, 16 in the Descartes Highlands and 17 at Taurus–Littrow (1972). The map marks them with robotic landers.',
+    },
+    {
+      q: 'Can you see the Apollo landing sites with a telescope?',
+      a: 'No. The largest pieces left behind are a few metres across, far too small for any telescope on Earth. NASA’s Lunar Reconnaissance Orbiter has photographed them from orbit, showing the descent stages and the astronauts’ tracks.',
+    },
+  ],
+  '/moon-phase-on-my-birthday': [
+    {
+      q: 'What was the Moon phase on the day I was born?',
+      a: 'Enter your birth date above to see the phase, how much of the Moon was lit and the next time your birthday falls on the same phase.',
+    },
+    {
+      q: 'When will my birthday have the same Moon phase again?',
+      a: 'Usually after 19 years. The Metonic cycle of 19 years is almost exactly 235 lunar months, so the Moon’s phase repeats on nearly the same calendar date.',
+    },
+  ],
+  '/sunrise-sunset': [
+    {
+      q: 'What time is sunrise and sunset today?',
+      a: 'The times above are worked out for your place from the Sun’s position, with day length and twilight. Sunrise and sunset are when the top edge of the Sun touches the horizon, allowing for the bending of light by the air.',
+    },
+    {
+      q: 'Why is the earliest sunset not on the shortest day?',
+      a: 'Because solar noon drifts through the year, an effect of Earth’s tilted, elliptical orbit. In the Northern Hemisphere the earliest sunset comes in early December and the latest sunrise in early January, either side of the winter solstice.',
+    },
+    {
+      q: 'What is civil twilight?',
+      a: 'The time when the Sun is less than 6° below the horizon, when there is still enough light for most outdoor activity. Nautical twilight runs to 12° and astronomical twilight to 18°, after which the sky is fully dark.',
+    },
+  ],
+  '/golden-hour': [
+    {
+      q: 'When is golden hour today?',
+      a: 'Golden hour is when the Sun is low, from about 6° above the horizon to 4° below it, giving warm, soft light. The times for your place are at the top of the page, with blue hour, when the Sun is between 4° and 6° below the horizon.',
+    },
+    {
+      q: 'How long does golden hour last?',
+      a: 'It depends on where you are and the time of year. Near the equator it lasts 20 to 30 minutes; at high latitudes in summer it can last for hours because the Sun moves along the horizon instead of dropping below it.',
+    },
+    {
+      q: 'Will tonight’s sunset be colourful?',
+      a: 'See the [sunset forecast](/sunset-forecast), which rates each sunset from the cloud forecast: some high cloud with a clear horizon gives the best colour.',
+    },
+  ],
+  '/sunset-forecast': [
+    {
+      q: 'What makes a good sunset?',
+      a: 'High or mid-level clouds that catch the light after the Sun has set at ground level, with a clear horizon to the west so the light can reach them. Total overcast or low cloud on the horizon blocks it; a cloudless sky gives a plain orange glow.',
+    },
+    {
+      q: 'Why are sunsets red?',
+      a: 'At sunset the light travels through much more air. Air scatters blue light away more than red, so mostly red and orange light reaches you. Dust and smoke can deepen the colour.',
+    },
+  ],
+  '/seasons': [
+    {
+      q: 'When is the next solstice and equinox?',
+      a: 'The dates and exact times in your time zone are at the top of the page. In the Northern Hemisphere the June solstice is the longest day and the December solstice the shortest; the equinoxes in March and September have day and night of nearly equal length.',
+    },
+    {
+      q: 'What causes the seasons?',
+      a: 'Earth’s axis is tilted about 23.4° to its orbit. When your hemisphere tilts towards the Sun, sunlight is more direct and days are longer: summer. Distance from the Sun has little to do with it; Earth is closest to the Sun in early January.',
+    },
+    {
+      q: 'Is day and night exactly equal on the equinox?',
+      a: 'Not quite. Because the Sun is a disc, not a point, and the air bends its light, day is a few minutes longer than night on the equinox. The date of equal day and night, the equilux, comes a few days earlier in spring and later in autumn.',
+    },
+  ],
+  '/daylight-saving-time': [
+    {
+      q: 'When do the clocks change?',
+      a: 'In the US and Canada, clocks go forward one hour on the second Sunday in March and back on the first Sunday in November. In the European Union and the UK, they go forward on the last Sunday in March and back on the last Sunday in October. The page shows the next change for your place.',
+    },
+    {
+      q: 'Do we gain or lose an hour?',
+      a: 'In spring the clocks go forward, so you lose an hour of sleep; in autumn they go back and you gain one. "Spring forward, fall back."',
+    },
+    {
+      q: 'Which places do not use daylight saving time?',
+      a: 'Most of the world does not. In the US, Hawaii and most of Arizona stay on standard time all year. Most of Asia, Africa and South America do not change clocks either.',
+    },
+  ],
+  '/eclipses': [
+    {
+      q: 'When is the next solar eclipse?',
+      a: 'The list above gives every coming solar and lunar eclipse with its type and where it can be seen, and opens into a page for each with times for your place. The next total solar eclipse is on 2 August 2027, across southern Spain, North Africa and the Middle East: see [the 2027 eclipse](/eclipse-2027).',
+    },
+    {
+      q: 'What is the difference between a solar and a lunar eclipse?',
+      a: 'In a solar eclipse the Moon passes between the Sun and Earth and hides part or all of the Sun; it is seen only along a narrow path. In a lunar eclipse Earth’s shadow falls on the full Moon, which turns dark or red; it is seen by everyone on the night side of Earth.',
+    },
+    {
+      q: 'Is it safe to look at a solar eclipse?',
+      a: 'Only with certified eclipse glasses (ISO 12312-2) or a solar filter, except during the brief totality when the Sun is completely covered. Sunglasses are not safe. A lunar eclipse is safe to look at with the naked eye.',
+    },
+  ],
+  '/eclipse-2027': [
+    {
+      q: 'Where can I see the total solar eclipse of 2 August 2027?',
+      a: 'The path of totality crosses the Strait of Gibraltar, southern Spain, Morocco, Algeria, Tunisia, Libya, Egypt, Saudi Arabia, Yemen and Somalia. Totality lasts longest, about 6 minutes 23 seconds, near Luxor in Egypt. Most of Europe, Africa and the Middle East see a partial eclipse.',
+    },
+    {
+      q: 'Why is the 2027 eclipse so long?',
+      a: 'The Moon is near its closest to Earth, so it looks large, and Earth is near its farthest from the Sun, so the Sun looks small, and the path crosses close to the equator where Earth’s spin carries you along with the shadow.',
+    },
+  ],
+  '/past-eclipses': [
+    {
+      q: 'When was the last solar eclipse in my city?',
+      a: 'Choose your city above to list every solar eclipse seen from there since 1950, with how much of the Sun was covered.',
+    },
+    {
+      q: 'How often does a total eclipse happen in the same place?',
+      a: 'On average about once every 375 years at any given spot, though some places see two within a few years and others none for over a thousand years.',
+    },
+  ],
+  '/meteor-showers': [
+    {
+      q: 'When is the next meteor shower?',
+      a: 'The list gives every major shower of the year with its peak date, how many meteors to expect and how bright the Moon will be. The Perseids in August and the Geminids in December are usually the best.',
+    },
+    {
+      q: 'What is the best time to watch a meteor shower?',
+      a: 'After midnight and before dawn, when your side of Earth faces into the stream of debris, from somewhere dark, with the Moon down. Give your eyes 20 minutes to adjust and look at a wide area of sky, not just the radiant.',
+    },
+    {
+      q: 'What causes meteor showers?',
+      a: 'Earth passing through the trail of dust left by a comet (or, for the Geminids, an asteroid). The specks burn up in the upper atmosphere about 100 km up, at tens of kilometres per second.',
+    },
+  ],
+  '/night-sky': [
+    {
+      q: 'What can I see in the night sky this month?',
+      a: 'This page lists the planets in the evening and morning sky, the Moon’s phases, meteor showers, eclipses and close meetings of planets this month. For tonight from your place, see [what’s in the sky tonight](/sky).',
+    },
+    {
+      q: 'What is the brightest thing in the night sky after the Moon?',
+      a: 'Venus, when it is up. Next come Jupiter and, at times, Mars. The brightest star is Sirius.',
+    },
+  ],
+  '/sky': [
+    {
+      q: 'What planets can I see tonight?',
+      a: 'The table above lists each planet’s visible window tonight from your place, its best time, height and direction, brightness and the constellation it is in. Venus, Jupiter, Mars and Saturn are easy to see with the naked eye when up; Mercury only low in twilight.',
+    },
+    {
+      q: 'How can I tell a planet from a star?',
+      a: 'Planets usually shine steadily while stars twinkle, especially near the horizon. Planets also stay near the path the Sun and Moon take across the sky. See [what’s that light](/whats-that-light) to identify a bright light.',
+    },
+    {
+      q: 'Can I see the ISS tonight?',
+      a: 'See the [ISS tracker](/iss-tracker) for the space station’s visible passes over your place in the next 10 days.',
+    },
+  ],
+  '/sky-chart': [
+    {
+      q: 'How do I use a star chart?',
+      a: 'The chart shows the whole sky above you, with the horizon around the edge and the point overhead in the centre. Face the direction marked at the bottom and hold it up: what is low on that side of the chart is low in that direction in the sky.',
+    },
+    {
+      q: 'Why do stars move across the sky?',
+      a: 'Earth turns once a day, so stars rise in the east and set in the west, about 15° an hour. Stars near the celestial pole circle it and never set. The stars visible at a given time also shift through the year as Earth orbits the Sun.',
+    },
+  ],
+  '/constellations': [
+    {
+      q: 'How many constellations are there?',
+      a: 'The International Astronomical Union recognises 88 constellations, with official borders that cover the whole sky. Each has its own page here with when and where to see it.',
+    },
+    {
+      q: 'What is the difference between a constellation and an asterism?',
+      a: 'A constellation is an official area of sky. An asterism is a well-known pattern of stars that is not a constellation, such as the Big Dipper, which is part of Ursa Major.',
+    },
+    {
+      q: 'Which constellations can I see tonight?',
+      a: 'It depends on your latitude and the season. Orion dominates winter evenings in the Northern Hemisphere; Scorpius and Sagittarius summer evenings. Open the [star chart](/sky-chart) for the sky above you now.',
+    },
+  ],
+  '/brightest-stars': [
+    {
+      q: 'What is the brightest star in the night sky?',
+      a: 'Sirius, in Canis Major, magnitude about −1.46. It is bright because it is close, 8.6 light years away, and about 25 times as luminous as the Sun. The next brightest are Canopus, Alpha Centauri and Arcturus.',
+    },
+    {
+      q: 'Is the North Star the brightest star?',
+      a: 'No. Polaris is only about the 48th brightest. It is famous because it sits almost exactly above Earth’s North Pole, so it stays still while the rest of the sky turns.',
+    },
+    {
+      q: 'What does magnitude mean for stars?',
+      a: 'A brightness scale where lower numbers are brighter. Each step is about 2.5 times brighter, so a magnitude 1 star is 100 times brighter than a magnitude 6 star, roughly the faintest you can see from a dark site.',
+    },
+  ],
+  '/nearest-stars': [
+    {
+      q: 'What is the nearest star to Earth?',
+      a: 'After the Sun, Proxima Centauri, about 4.24 light years away. It is a small red dwarf too faint to see without a telescope, part of the Alpha Centauri system, whose two brighter stars are about 4.37 light years away.',
+    },
+    {
+      q: 'How long would it take to reach the nearest star?',
+      a: 'Voyager 1, travelling about 17 km a second, would take about 75,000 years to cover the distance to Proxima Centauri.',
+    },
+  ],
+  '/deep-sky-tonight': [
+    {
+      q: 'What deep-sky objects can I see tonight?',
+      a: 'The list shows the galaxies, nebulae and star clusters from the Messier catalogue that are well placed tonight from your place, ranked by how high they get in the dark hours, with whether binoculars or a telescope is needed.',
+    },
+    {
+      q: 'What is the Messier catalogue?',
+      a: 'A list of 110 bright galaxies, nebulae and star clusters compiled by Charles Messier in the 18th century, originally so comet hunters would not mistake them for comets. It is now the standard list for beginners.',
+    },
+  ],
+  '/milky-way-calendar': [
+    {
+      q: 'When is the best time to see the Milky Way?',
+      a: 'The bright core of the Milky Way, towards Sagittarius, is best from about March to October in the Northern Hemisphere, on moonless nights away from city lights. The calendar shows which nights it is up during full darkness with the Moon down.',
+    },
+    {
+      q: 'Why can’t I see the Milky Way?',
+      a: 'Light pollution and moonlight. From most cities it is invisible. See how dark your sky is and the nearest darker sky on [light pollution](/light-pollution).',
+    },
+  ],
+  '/stargazing-forecast': [
+    {
+      q: 'Is tonight a good night for stargazing?',
+      a: 'The forecast above rates each night from cloud cover in the dark hours, the Moon’s brightness and how dark it gets. Clear skies with the Moon down are best; even a clear night near full Moon washes out faint objects.',
+    },
+    {
+      q: 'What is seeing and transparency?',
+      a: 'Seeing is how steady the air is: poor seeing blurs planets and double stars in a telescope. Transparency is how clear the air is: poor transparency from haze or humidity dims faint galaxies and nebulae.',
+    },
+  ],
+  '/light-pollution': [
+    {
+      q: 'What is the Bortle scale?',
+      a: 'A 1 to 9 scale for how dark the night sky is, by what you can see: 1 is a pristine sky where the Milky Way casts shadows; 9 is an inner city where only the brightest stars show. The table above lists what each class looks like.',
+    },
+    {
+      q: 'How far do I need to drive to see the Milky Way?',
+      a: 'From a large city, often 50 to 100 km, away from other towns’ glow. The "Nearest darker skies" section above finds the nearest rural and very dark sky from your place.',
+    },
+  ],
+  '/dark-sky-places': [
+    {
+      q: 'What is a dark sky park?',
+      a: 'A park or reserve certified by DarkSky International for an exceptionally dark night sky and for protecting it with lighting rules and public programmes.',
+    },
+    {
+      q: 'Where are the darkest skies in the US?',
+      a: 'The deserts and mountains of the West have the darkest: parts of Nevada, Utah, Arizona, New Mexico, Idaho, Montana and Texas (Big Bend). Cherry Springs in Pennsylvania is one of the darkest in the East.',
+    },
+  ],
+  '/planets': [
+    {
+      q: 'Which planets are visible tonight?',
+      a: 'See [what’s in the sky tonight](/sky) for each planet’s window from your place. This page lists how far each planet is now and its next best viewing date (opposition for the outer planets, greatest elongation for Mercury and Venus).',
+    },
+    {
+      q: 'What is opposition?',
+      a: 'When an outer planet is on the opposite side of Earth from the Sun. It is then at its closest and brightest, and up all night, rising at sunset and setting at sunrise.',
+    },
+    {
+      q: 'What order are the planets in?',
+      a: 'Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Remember them with a [planetary mnemonic](/planetary-mnemonic).',
+    },
+  ],
+  '/planetary-positions': [
+    {
+      q: 'Where are the planets right now?',
+      a: 'The map and table above show each planet’s position around the Sun and its place in our sky today: the constellation, rise and set times and distance.',
+    },
+    {
+      q: 'What is a heliocentric position?',
+      a: 'A planet’s position as seen from the Sun, measured along the plane of Earth’s orbit. A geocentric position is as seen from Earth, which is what matters for finding it in the sky.',
+    },
+  ],
+  '/planetary-alignment': [
+    {
+      q: 'When is the next planetary alignment?',
+      a: 'The page lists every evening and morning with four or more planets above the horizon together for your place, for the next three years. Planets never line up exactly; a "parade" means several are visible across the sky at once.',
+    },
+    {
+      q: 'Do planetary alignments affect Earth?',
+      a: 'No. The planets’ gravity on Earth is tiny compared with the Moon’s and the Sun’s, and it does not add up in any meaningful way when they appear grouped in the sky.',
+    },
+  ],
+  '/planet-conjunctions': [
+    {
+      q: 'What is a planetary conjunction?',
+      a: 'When two planets, or a planet and the Moon, appear close together in our sky. They are not physically near each other; they just lie in the same direction from Earth.',
+    },
+    {
+      q: 'When was the great conjunction of Jupiter and Saturn?',
+      a: 'The last was on 21 December 2020, when they appeared just 0.1° apart. They meet about every 20 years; the next is in November 2040.',
+    },
+  ],
+  '/retrograde': [
+    {
+      q: 'What does it mean when a planet is retrograde?',
+      a: 'For a few weeks or months the planet seems to move backwards, westward, against the stars. It is an effect of our viewpoint: Earth overtakes an outer planet, or an inner planet overtakes Earth, like passing a slower car on the highway.',
+    },
+    {
+      q: 'When is Mercury retrograde?',
+      a: 'About three times a year for about three weeks each time. The dates for every planet are listed above.',
+    },
+  ],
+  '/whats-that-light': [
+    {
+      q: 'What is the bright star in the west after sunset?',
+      a: 'Usually Venus, when it is in the evening sky: it is much brighter than any star and does not twinkle much. Jupiter can also be very bright. The page checks what is in each direction from your place right now.',
+    },
+    {
+      q: 'What is a moving light in the sky with no blinking lights?',
+      a: 'Probably a satellite, often the ISS, which can be brighter than any star and crosses the sky in a few minutes. A line of moving dots is usually a Starlink train soon after launch: see [Starlink tonight](/starlink).',
+    },
+  ],
+  '/night-sky-on-my-birthday': [
+    {
+      q: 'What did the sky look like when I was born?',
+      a: 'Enter your birth date, time and place above to see the planets, the Moon and the stars as they were overhead at that moment.',
+    },
+  ],
+  '/sun-path': [
+    {
+      q: 'What angle should my solar panels be?',
+      a: 'For the most energy over a year, tilt fixed panels at about your latitude, facing south in the Northern Hemisphere (north in the Southern). Steeper favours winter; flatter favours summer. The page works out the best angles for your place.',
+    },
+    {
+      q: 'Where does the Sun rise and set through the year?',
+      a: 'Due east and west only at the equinoxes. In summer it rises north of east and sets north of west (in the Northern Hemisphere), and in winter south of them. The chart shows the Sun’s path for any date.',
+    },
+  ],
+  '/shadow-length': [
+    {
+      q: 'How do I calculate shadow length?',
+      a: 'Shadow length equals height divided by the tangent of the Sun’s elevation angle. When the Sun is 45° up, a shadow is as long as the object is tall; lower Suns make longer shadows. The calculator does this for your place and time.',
+    },
+    {
+      q: 'When is my shadow shortest?',
+      a: 'At solar noon, when the Sun is highest, which is often not 12:00 on the clock because of time zones and daylight saving time.',
+    },
+  ],
+  '/day-night-map': [
+    {
+      q: 'Where in the world is it daytime now?',
+      a: 'The map shades the night side of Earth right now, with the twilight band and the point where the Sun is directly overhead.',
+    },
+    {
+      q: 'Why is the line between day and night curved?',
+      a: 'The terminator is a great circle on the globe, tilted by the season. On a flat map it shows as a wave; it is straight from pole to pole only at the equinoxes.',
+    },
+  ],
+  '/rainbow-forecast': [
+    {
+      q: 'When can you see a rainbow?',
+      a: 'When the Sun is low, less than 42° above the horizon, and shining on rain falling opposite it. Stand with your back to the Sun and look towards the rain. The forecast finds those hours in the next week.',
+    },
+    {
+      q: 'Why are rainbows curved?',
+      a: 'Each raindrop sends light back at about 42° from the point directly opposite the Sun. All the drops at that angle form a circle around that point; the ground usually hides the lower half.',
+    },
+  ],
+  '/cities': [
+    {
+      q: 'How do I find sunrise and sunset for my city?',
+      a: 'Choose your city from the list for its sunrise, sunset, day length and Moon phase for every day of the year. For any other place, use [sunrise and sunset](/sunrise-sunset) with your own location.',
+    },
+  ],
+};

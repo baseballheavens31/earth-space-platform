@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { FaqSection } from '../components/PageFaq';
+import { constellationFaq } from '../lib/constellationFaq';
 import { bestMonth, constellationBySlug, constellations, projector, visibleLatitudes, type Constellation } from '../lib/constellations';
 import NotFound from './NotFound';
 import { LocaleNote } from '../i18n/LocaleNote';
@@ -155,6 +157,7 @@ export default function ConstellationPage() {
         <p className="mt-6 text-sm text-muted">{m.credit}</p>
       </section>
       <LocaleNote />
+      {locale === 'en' && <FaqSection items={constellationFaq(c)} />}
     </div>
   );
 }

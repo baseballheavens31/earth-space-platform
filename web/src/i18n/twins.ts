@@ -35,7 +35,7 @@ export const TWINS: Twin[] = [
     de: '/de/mondphase-heute',
     fr: '/fr/phase-de-la-lune-aujourdhui',
   },
-  { en: '/world-tides', es: '/es/mareas', pt: '/pt/tabua-de-mares', de: '/de/gezeiten', fr: '/fr/horaires-des-marees' },
+  { en: '/tide-times', es: '/es/mareas', pt: '/pt/tabua-de-mares', de: '/de/gezeiten', fr: '/fr/horaires-des-marees' },
   { en: '/world-air-quality', es: '/es/calidad-del-aire', pt: '/pt/qualidade-do-ar', de: '/de/luftqualitaet', fr: '/fr/qualite-de-l-air' },
   { en: '/world-weather', es: '/es/el-tiempo', pt: '/pt/previsao-do-tempo', de: '/de/wetter', fr: '/fr/meteo' },
   {
@@ -127,8 +127,8 @@ export const TWINS: Twin[] = [
   { en: '/earthquakes', es: '/es/terremotos', pt: '/pt/terremotos', de: '/de/erdbeben', fr: '/fr/seismes' },
   { en: '/full-moons', es: '/es/luna', pt: '/pt/fases-da-lua', de: '/de/mondphasen', fr: '/fr/phases-de-la-lune' },
   ECLIPSES,
-  { en: '/hurricanes', es: '/es/huracanes', fr: '/fr/ouragans' },
-  { en: '/space-weather', es: '/es/auroras', pt: '/pt/auroras', de: '/de/polarlicht', fr: '/fr/aurores' },
+  { en: '/hurricane-tracker', es: '/es/huracanes', fr: '/fr/ouragans' },
+  { en: '/aurora-forecast', es: '/es/auroras', pt: '/pt/auroras', de: '/de/polarlicht', fr: '/fr/aurores' },
   { en: '/moon-calendar', es: '/es/calendario-lunar', pt: '/pt/calendario-lunar', de: '/de/mondkalender', fr: '/fr/calendrier-lunaire' },
   {
     en: '/sunrise-sunset',

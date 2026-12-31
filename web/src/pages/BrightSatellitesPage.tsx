@@ -50,7 +50,7 @@ export default function BrightSatellitesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Spaceflight', to: '/satellites' }, { label: 'Bright satellites tonight' }]}
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Spaceflight', to: '/iss-tracker' }, { label: 'Bright satellites tonight' }]}
         title="Bright satellites to see tonight"
         lede="Visible passes in the next 24 hours of the 100 or so brightest satellites, including the Hubble Space Telescope and old rocket stages, worked out from today’s orbits for where you are."
       />
@@ -108,7 +108,7 @@ export default function BrightSatellitesPage() {
           partway across as they enter Earth’s shadow.
         </p>
         <p className="mt-3">
-          For the space stations see the <Link to="/satellites">ISS tracker</Link>, and for Starlink trains the <Link to="/starlink">Starlink page</Link>.
+          For the space stations see the <Link to="/iss-tracker">ISS tracker</Link>, and for Starlink trains the <Link to="/starlink">Starlink page</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Orbits: CelesTrak “visual” group (US Space Force elements), worked out in your browser with SGP4. Times can drift by a minute or two as orbits age.</p>
       </section>

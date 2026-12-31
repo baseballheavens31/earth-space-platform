@@ -124,7 +124,7 @@ export default function BrightLightsPage() {
           ))}
         </ul>
         <p className="mt-3">
-          <Link to="/satellites">{m.satellitesLink}</Link>
+          <Link to="/iss-tracker">{m.satellitesLink}</Link>
         </p>
       </section>
       <section aria-labelledby="how" className="mt-10 max-w-prose">
