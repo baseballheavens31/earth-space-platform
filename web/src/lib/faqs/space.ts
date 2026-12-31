@@ -22,11 +22,15 @@ export const SPACE: Record<string, Faq[]> = {
   '/sun-today': [
     {
       q: 'What does the Sun look like today?',
-      a: 'The images above are the latest from NASA’s Solar Dynamics Observatory in six ultraviolet colours, each showing a different layer and temperature, plus sunspots in visible light. Bright regions are active areas that can produce flares.',
+      a: 'The images above are the latest from the Solar Ultraviolet Imager on NOAA’s GOES weather satellite, in six ultraviolet colours, each showing a different layer and temperature. Bright regions are active areas over sunspots that can produce flares; dark patches are coronal holes.',
     },
     {
       q: 'Is it safe to look at the Sun?',
       a: 'No. Looking at the Sun, even briefly or through sunglasses, can permanently damage your eyes. Use certified solar viewers or a telescope with a proper solar filter.',
+    },
+    {
+      q: 'Were there any solar flares today?',
+      a: 'The flare section reads the GOES satellite’s X-ray sensor, which NOAA updates every minute: it gives the Sun’s X-ray level now, the highest in the past day and every flare in the past week. Flares are graded A, B, C, M and X, each ten times stronger than the last; M and X flares can black out shortwave radio.',
     },
   ],
   '/solar-cycle': [
@@ -76,6 +80,10 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'How do I photograph an ISS transit of the Sun?',
       a: 'With a camera and a proper solar filter, a fast shutter and burst mode started a few seconds before the predicted time. Never look at the Sun without a certified filter.',
     },
+    {
+      q: 'Can I see Tiangong cross the Sun or Moon too?',
+      a: 'Yes. China’s Tiangong space station makes transits just like the ISS, and the list includes both. Tiangong is smaller, so its silhouette is harder to pick out; use a telescope or a long lens.',
+    },
   ],
   '/bright-satellites': [
     {
@@ -85,6 +93,10 @@ export const SPACE: Record<string, Faq[]> = {
     {
       q: 'What are the brightest satellites?',
       a: 'The ISS by far, then China’s Tiangong station, Hubble and some large spent rocket bodies.',
+    },
+    {
+      q: 'How long is a satellite visible?',
+      a: 'Usually two to six minutes from rising to fading. Each pass in the list says how long it stays in view; many fade partway across the sky as the satellite slips into Earth’s shadow.',
     },
   ],
   '/starlink': [

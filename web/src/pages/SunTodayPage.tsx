@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { SolarFlares } from '../components/SolarFlares';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { SWPC_IMAGES_BASE } from '../lib/config';
@@ -45,6 +46,7 @@ export default function SunTodayPage() {
   usePageTitle('The Sun today: live images in six colours of ultraviolet');
   const nowMs = useNow(15 * 60_000);
   const stamp = Math.floor(nowMs / (15 * 60_000));
+  const clockMs = useNow(60_000);
 
   return (
     <div>
@@ -61,6 +63,17 @@ export default function SunTodayPage() {
       </div>
       <p className="mt-3 text-sm text-muted">Images update about every four minutes; this page refreshes them every 15. Colours are added to show the different wavelengths: ultraviolet light is invisible to the eye.</p>
 
+      <section aria-labelledby="flares-heading" className="mt-12">
+        <h2 id="flares-heading" className="text-2xl">
+          How active is the Sun today?
+        </h2>
+        <p className="mt-2 max-w-3xl text-muted">
+          Flares show as sudden bright flashes in the 9.4 and 13.1 nm pictures above. GOES also measures the Sun’s X-rays every minute, which is how flares are
+          graded: A, B and C are small, M is medium and X is the largest. M and X flares can black out shortwave radio on the sunlit side of Earth.
+        </p>
+        <SolarFlares nowMs={clockMs} />
+      </section>
+
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">What you are looking at</h2>
         <p className="mt-3">
@@ -75,10 +88,10 @@ export default function SunTodayPage() {
           Never look at the Sun directly or through binoculars or a telescope without a proper solar filter: it can blind you in seconds.
         </p>
         <p className="mt-3">
-          See how active the Sun is over years on the <Link to="/solar-cycle">solar cycle tracker</Link>, and what that means for Earth on{' '}
-          <Link to="/aurora-forecast">aurora and space weather</Link>.
+          See how active the Sun is over years on the <Link to="/solar-cycle">solar cycle tracker</Link>, what flares do to radio on the{' '}
+          <Link to="/radio-blackout">radio blackout map</Link>, and what it all means for Earth on <Link to="/aurora-forecast">aurora and space weather</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Images: NOAA GOES-R Solar Ultraviolet Imager (SUVI), via the NOAA Space Weather Prediction Center.</p>
+        <p className="mt-3 text-sm text-muted">Images: NOAA GOES-R Solar Ultraviolet Imager (SUVI); X-rays and flare list: GOES X-Ray Sensor; both via the NOAA Space Weather Prediction Center.</p>
       </section>
     </div>
   );

@@ -256,6 +256,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'Why do stars move across the sky?',
       a: 'Earth turns once a day, so stars rise in the east and set in the west, about 15° an hour. Stars near the celestial pole circle it and never set. The stars visible at a given time also shift through the year as Earth orbits the Sun.',
     },
+    {
+      q: 'Can I see the sky for another date or time?',
+      a: 'Yes. Pick any date and clock time from 1900 to 2100 above the chart; the address changes so you can share that moment. Planets below the horizon are listed with when they next rise.',
+    },
   ],
   '/constellations': [
     {
@@ -298,7 +302,11 @@ export const SKY: Record<string, Faq[]> = {
   '/deep-sky-tonight': [
     {
       q: 'What deep-sky objects can I see tonight?',
-      a: 'The list shows the galaxies, nebulae and star clusters from the Messier catalogue that are well placed tonight from your place, ranked by how high they get in the dark hours, with whether binoculars or a telescope is needed.',
+      a: 'The list shows the galaxies, nebulae and star clusters from the Messier catalogue that climb at least 20° high in the dark hours tonight from your place, brightest first, with when each is highest, how big it looks and whether binoculars or a telescope is needed. Pick a date to plan another night.',
+    },
+    {
+      q: 'What is the best night to see galaxies and nebulae?',
+      a: 'A clear night near new Moon, when the Moon is below the horizon for all of the dark hours. The summary says how long the Moon is down during full darkness on the night you pick, and when the next new Moon is.',
     },
     {
       q: 'What is the Messier catalogue?',

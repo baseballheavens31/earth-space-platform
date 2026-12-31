@@ -6,6 +6,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { altAz, project, starColor } from '../lib/skyChart';
+import { instantFromLocal, localInputs, nextRise } from '../lib/skyChartTime';
 import sky from '../data/sky.json';
 
 type Star = [number, number, number, number, string?];
@@ -44,7 +45,7 @@ export default function SkyChartPage() {
   const [picked, setPicked] = useState<Thing | null>(null);
   const [lines, setLines] = useState(true);
   // ?at=<ISO time> opens the chart at a past or future moment (used by "the sky on your birthday"); otherwise it follows the clock.
-  const [sp] = useSearchParams();
+  const [sp, setSp] = useSearchParams();
   const atParam = sp.get('at');
   const fixedAt = atParam && Number.isFinite(Date.parse(atParam)) ? Date.parse(atParam) : null;
   useEffect(() => {
@@ -117,12 +118,29 @@ export default function SkyChartPage() {
       const eq = A.Equator(A.Body.Sun, t, obs, true, true);
       return A.Horizon(t, obs, eq.ra, eq.dec, 'normal').altitude;
     })();
-    return { stars, planets, segs, labels, sun };
+    // Planets and the Moon that are below the horizon now, with when they next rise.
+    const up = new Set(planets.map((p) => p.name));
+    const below = BODIES.filter((b) => !up.has(b.name)).map((b) => ({ name: b.name, rise: nextRise(b.body, place.lat, place.lon, t) }));
+    return { stars, planets, segs, labels, sun, below };
   }, [mounted, place.lat, place.lon, t, facing, lines]);
 
   const brightest = view ? [...view.planets, ...view.stars.filter((s) => s.name)].sort((a, b) => a.mag - b.mag).slice(0, 12) : [];
   const clock = new Intl.DateTimeFormat('en-US', fixedAt !== null ? { timeZone: place.tz ?? undefined, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' } : { timeZone: place.tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t);
   const cardinal = (deg: number) => project(-2, deg, R + 22, facing);
+  const inputs = localInputs(t, place.tz);
+  // Picking a date or time fixes the chart at that moment and puts it in the address (?at=), so it can be shared.
+  function setMoment(date: string, time: string) {
+    const at = instantFromLocal(date, time, place.tz);
+    if (!at) return;
+    setOffsetH(0);
+    setSp((p) => { const n = new URLSearchParams(p); n.set('at', at.toISOString()); return n; }, { replace: true });
+  }
+  function backToNow() {
+    setOffsetH(0);
+    setSp((p) => { const n = new URLSearchParams(p); n.delete('at'); return n; }, { replace: true });
+  }
+  const riseFmt = (d: Date) =>
+    new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, weekday: d.getTime() - t.getTime() > 20 * 3_600_000 ? 'short' : undefined, hour: 'numeric', minute: '2-digit' }).format(d);
 
   function pick(e: React.MouseEvent<SVGSVGElement>) {
     if (!view) return;
@@ -142,19 +160,44 @@ export default function SkyChartPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Star chart' }]}
         title="Star chart"
-        lede="The whole sky above your place, with the planets, the Moon and the constellations, for any time. Tap a bright point to name it, or turn on phone pointing and hold your phone toward the sky."
+        lede="The whole sky above your place, with the planets, the Moon and the constellations, now or on any date and time you pick. Tap a bright point to name it, or turn on phone pointing and hold your phone toward the sky."
       />
       <PlacePicker place={place} setPlace={setPlace} now={t} />
 
       <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2">
-          <span>Time</span>
+          <span>Date</span>
+          <input
+            type="date"
+            className="rounded-md border border-border bg-surface px-2 py-1"
+            value={mounted ? inputs.date : ''}
+            min="1900-01-01"
+            max="2100-12-31"
+            onChange={(e) => e.target.value && setMoment(e.target.value, inputs.time)}
+          />
+        </label>
+        <label className="flex items-center gap-2">
+          <span>Clock</span>
+          <input
+            type="time"
+            className="rounded-md border border-border bg-surface px-2 py-1"
+            value={mounted ? inputs.time : ''}
+            onChange={(e) => e.target.value && setMoment(inputs.date, e.target.value)}
+          />
+        </label>
+        {fixedAt !== null && (
+          <button type="button" className="rounded-full border border-border px-3 py-1" onClick={backToNow}>
+            Back to now
+          </button>
+        )}
+        <label className="flex items-center gap-2">
+          <span>Shift hours</span>
           <input type="range" min={-12} max={24} step={0.5} value={offsetH} onChange={(e) => setOffsetH(Number(e.target.value))} aria-valuetext={clock} />
         </label>
         <span className="tabular-nums">{clock}</span>
         {offsetH !== 0 && (
           <button type="button" className="rounded-full border border-border px-3 py-1" onClick={() => setOffsetH(0)}>
-            Now
+            {fixedAt !== null ? 'Reset' : 'Now'}
           </button>
         )}
         <label className="flex items-center gap-2">
@@ -263,6 +306,20 @@ export default function SkyChartPage() {
             </li>
           ))}
         </ul>
+        {view && view.below.length > 0 && (
+          <>
+            <h3 className="mt-6 text-xl">Below the horizon at {clock}</h3>
+            <ul className="mt-2 grid max-w-3xl list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">
+              {view.below.map((b) => (
+                <li key={b.name} className="flex justify-between gap-3 border-t border-border py-1.5">
+                  <span>{b.name}</span>
+                  <span className="text-muted">{b.rise ? `rises ${riseFmt(b.rise)}` : 'does not rise in the next 2 days'}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 max-w-3xl text-sm text-muted">A planet that rises in daylight is lost in the Sun’s glare until it is higher in a darker sky; Mercury and Venus are never far from the Sun.</p>
+          </>
+        )}
       </section>
 
       <p className="mt-10 max-w-3xl text-sm text-muted">

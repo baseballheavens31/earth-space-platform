@@ -682,7 +682,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/sun-today',
     title: 'The Sun today: live images in six ultraviolet colours',
     description:
-      'The Sun right now in six wavelengths of extreme ultraviolet light from NOAA\u2019s GOES satellite, with what each shows: flares, loops, coronal holes, prominences.',
+      'The Sun right now in six wavelengths of ultraviolet light from NOAA\u2019s GOES satellite, what each shows, and today\u2019s solar flares from its X-ray sensor.',
   },
   {
     path: '/solar-cycle',
@@ -702,13 +702,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/deep-sky-tonight',
     title: 'Deep-sky objects to see tonight: the Messier list for your sky',
     description:
-      'Which of the 110 Messier galaxies, star clusters and nebulae are well placed in your dark sky tonight, when and where to look, and what gear you need.',
+      'Which of the 110 Messier galaxies, star clusters and nebulae are well placed in your dark sky tonight or any night, when and where to look, and what gear you need.',
   },
   {
     path: '/bright-satellites',
     title: 'Bright satellites to see tonight, including Hubble',
     description:
-      'Visible passes in the next 24 hours of the brightest satellites, including the Hubble Space Telescope and old rocket stages, for where you are.',
+      'Visible passes in the next 24 hours or 3 days of the brightest satellites, including the Hubble Space Telescope and old rocket stages, for where you are.',
   },
   {
     path: '/astrophotography-calculator',
@@ -998,7 +998,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/iss-transits',
     title: 'ISS transits of the Sun and Moon near me',
     description:
-      'When the International Space Station will cross in front of the Sun or the Moon in the next week, and where to stand to see it, worked out from the latest orbit.',
+      'When the ISS or Tiangong will cross in front of the Sun or the Moon in the next week, where to stand to see it and the cloud forecast, from the latest orbits.',
   },
   {
     path: '/hail-history',
