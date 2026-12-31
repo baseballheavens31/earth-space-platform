@@ -1,39 +1,32 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { FAR_SIDE, nextLunarEvent, nightPath, SITES, sunUpAt } from '../lib/landingSites';
 
-// Successful soft landings on the Moon's near side, selenographic latitude and longitude rounded to 0.1°
-// (NASA, CNSA, ISRO, JAXA mission reports). Crewed landings marked.
-const SITES = [
-  { name: 'Luna 9', year: 1966, who: 'Soviet Union', lat: 7.1, lon: -64.4, crew: false, note: 'First soft landing and first photos from the surface' },
-  { name: 'Surveyor 1', year: 1966, who: 'USA', lat: -2.5, lon: -43.3, crew: false, note: 'First US soft landing' },
-  { name: 'Apollo 11', year: 1969, who: 'USA', lat: 0.7, lon: 23.5, crew: true, note: 'Neil Armstrong and Buzz Aldrin, Sea of Tranquility' },
-  { name: 'Apollo 12', year: 1969, who: 'USA', lat: -3.0, lon: -23.4, crew: true, note: 'Landed beside the Surveyor 3 probe' },
-  { name: 'Luna 16', year: 1970, who: 'Soviet Union', lat: -0.5, lon: 56.3, crew: false, note: 'First robotic sample return' },
-  { name: 'Luna 17', year: 1970, who: 'Soviet Union', lat: 38.2, lon: -35.0, crew: false, note: 'Delivered Lunokhod 1, the first rover' },
-  { name: 'Apollo 14', year: 1971, who: 'USA', lat: -3.6, lon: -17.5, crew: true, note: 'Fra Mauro highlands' },
-  { name: 'Apollo 15', year: 1971, who: 'USA', lat: 26.1, lon: 3.6, crew: true, note: 'First lunar rover drive' },
-  { name: 'Apollo 16', year: 1972, who: 'USA', lat: -9.0, lon: 15.5, crew: true, note: 'Descartes highlands' },
-  { name: 'Apollo 17', year: 1972, who: 'USA', lat: 20.2, lon: 30.8, crew: true, note: 'Last crewed landing, Taurus–Littrow valley' },
-  { name: 'Chang’e 3', year: 2013, who: 'China', lat: 44.1, lon: -19.5, crew: false, note: 'Yutu rover' },
-  { name: 'Chang’e 5', year: 2020, who: 'China', lat: 43.1, lon: -51.9, crew: false, note: 'Returned the youngest lunar samples' },
-  { name: 'Chandrayaan-3', year: 2023, who: 'India', lat: -69.4, lon: 32.3, crew: false, note: 'First landing near the south pole' },
-  { name: 'SLIM', year: 2024, who: 'Japan', lat: -13.3, lon: 25.2, crew: false, note: 'Pinpoint landing, ended up on its nose' },
-  { name: 'Intuitive Machines IM-1', year: 2024, who: 'USA (private)', lat: -80.1, lon: 1.4, crew: false, note: 'First private landing; tipped over' },
-  { name: 'Blue Ghost 1', year: 2025, who: 'USA (private)', lat: 18.6, lon: 61.8, crew: false, note: 'Firefly Aerospace, Mare Crisium' },
-];
+const when = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const dayOnly = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const coord = (lat: number, lon: number) => `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : 'W'}`;
 
 export default function MoonLandingSitesPage() {
   usePageTitle('Moon landing sites map: Apollo and every lander');
-  const [sel, setSel] = useState(2);
+  const [sel, setSel] = useState(() => SITES.findIndex((x) => x.name === 'Apollo 11'));
+  const now = useNow(10 * 60_000);
   const R = 150;
+  const t = useMemo(() => new Date(now), [now]);
+  const night = useMemo(() => nightPath(t, R), [t]);
+  const light = useMemo(
+    () => SITES.map((x) => ({ up: sunUpAt(x.lon, t), rise: nextLunarEvent(x.lon, t, 'sunrise'), set: nextLunarEvent(x.lon, t, 'sunset') })),
+    [t],
+  );
   // Orthographic view of the near side; longitude east positive.
   const xy = (lat: number, lon: number) => {
     const D = Math.PI / 180;
     return { x: R * Math.cos(lat * D) * Math.sin(lon * D), y: -R * Math.sin(lat * D) };
   };
   const s = SITES[sel]!;
+  const sl = light[sel]!;
   return (
     <div>
       <PageHeader
@@ -43,7 +36,7 @@ export default function MoonLandingSitesPage() {
       />
 
       <div className="mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,24rem)_1fr]">
-        <svg viewBox={`${-R - 10} ${-R - 10} ${2 * R + 20} ${2 * R + 20}`} className="w-full" role="img" aria-label="The near side of the Moon with landing sites marked; north is up.">
+        <svg viewBox={`${-R - 10} ${-R - 10} ${2 * R + 20} ${2 * R + 20}`} className="w-full" role="img" aria-label="The near side of the Moon with landing sites marked and the part in darkness now shaded; north is up.">
           <defs>
             <radialGradient id="moonShade" cx="45%" cy="40%" r="70%">
               <stop offset="0%" stopColor="#d9d6cc" />
@@ -51,6 +44,7 @@ export default function MoonLandingSitesPage() {
             </radialGradient>
           </defs>
           <circle r={R} fill="url(#moonShade)" />
+          {night && <path d={night} fill="#1c1d22" fillOpacity={0.72} data-testid="moon-night" />}
           {SITES.map((x, i) => {
             const p = xy(x.lat, x.lon);
             return <circle key={x.name} cx={p.x} cy={p.y} r={i === sel ? 7 : 5} fill={x.crew ? '#c0271a' : '#1f6fb2'} stroke="#ffffff" strokeWidth={i === sel ? 2.5 : 1} />;
@@ -67,11 +61,70 @@ export default function MoonLandingSitesPage() {
           <section aria-live="polite" className="mt-4 border-l-4 bg-surface px-5 py-4" style={{ borderColor: s.crew ? '#c0271a' : '#1f6fb2' }}>
             <h2 className="text-2xl">{s.name}, {s.year}</h2>
             <p className="mt-1">{s.who}. {s.note}.</p>
-            <p className="mt-2 text-sm text-muted">{Math.abs(s.lat).toFixed(1)}° {s.lat >= 0 ? 'N' : 'S'}, {Math.abs(s.lon).toFixed(1)}° {s.lon >= 0 ? 'E' : 'W'}</p>
+            <p className="mt-2 text-sm text-muted">{coord(s.lat, s.lon)}</p>
+            <p className="mt-3" data-testid="site-sun">
+              {sl.up
+                ? `The Sun is up at the site now; it sets there ${when.format(sl.set)}.`
+                : `It is night at the site now; the Sun rises there ${when.format(sl.rise)}.`}
+            </p>
+            <p className="mt-1 text-sm">
+              {sl.up && sl.set.getTime() - now > 12.8 * 86_400_000
+                ? 'Sunrise reached it in the last day or so: tonight and tomorrow are good nights to find the area with binoculars or a small telescope, while shadows are long.'
+                : `Best time to find the area with binoculars or a small telescope: the evening of ${dayOnly.format(sl.rise)} and the night or two after, while the line of sunrise is close by and shadows are long.`}
+            </p>
           </section>
-          <p className="mt-3 text-sm"><span className="mr-1 inline-block h-3 w-3 rounded-full bg-[#c0271a] align-middle" aria-hidden="true" /> Crewed <span className="ml-4 mr-1 inline-block h-3 w-3 rounded-full bg-[#1f6fb2] align-middle" aria-hidden="true" /> Robotic</p>
+          <p className="mt-3 text-sm"><span className="mr-1 inline-block h-3 w-3 rounded-full bg-[#c0271a] align-middle" aria-hidden="true" /> Crewed <span className="ml-4 mr-1 inline-block h-3 w-3 rounded-full bg-[#1f6fb2] align-middle" aria-hidden="true" /> Robotic <span className="ml-4 mr-1 inline-block h-3 w-3 rounded-sm bg-[#1c1d22] align-middle" aria-hidden="true" /> Night on the Moon now</p>
         </div>
       </div>
+
+      <section aria-labelledby="all-heading" className="mt-12">
+        <h2 id="all-heading" className="text-2xl">Every landing, oldest first</h2>
+        <p className="mt-2 max-w-prose text-sm text-muted">
+          {SITES.length} soft landings on the near side, {SITES.filter((x) => x.crew).length} of them with crews. Times are in your time zone; a day on the Moon
+          lasts about two weeks, so sunrise reaches each site once a month.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">Moon landings with year, country, coordinates and sunlight at each site now</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-4">Mission</th>
+                <th scope="col" className="py-2 pr-4">Year</th>
+                <th scope="col" className="py-2 pr-4">Who</th>
+                <th scope="col" className="py-2 pr-4">Where</th>
+                <th scope="col" className="py-2 pr-4">At the site now</th>
+                <th scope="col" className="py-2">Next sunrise there</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SITES.map((x, i) => (
+                <tr key={x.name} className="border-b border-border align-top">
+                  <th scope="row" className="py-2 pr-4 font-medium">
+                    <button type="button" onClick={() => setSel(i)} className="text-left underline decoration-dotted underline-offset-2 hover:text-accent" aria-label={`Show ${x.name} on the map`}>
+                      {x.name}
+                    </button>
+                    {x.crew && <span className="ml-1 text-xs text-muted">(crewed)</span>}
+                    <span className="block text-xs font-normal text-muted">{x.note}</span>
+                  </th>
+                  <td className="py-2 pr-4">{x.year}</td>
+                  <td className="py-2 pr-4">{x.who}</td>
+                  <td className="py-2 pr-4 tabular-nums">{coord(x.lat, x.lon)}</td>
+                  <td className="py-2 pr-4">{light[i]!.up ? 'Day' : 'Night'}</td>
+                  <td className="py-2 tabular-nums">{when.format(light[i]!.rise)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 className="mt-8 text-xl">On the far side</h3>
+        <ul className="mt-2 max-w-prose list-disc pl-5">
+          {FAR_SIDE.map((x) => (
+            <li key={x.name}>
+              {x.name} ({x.who}, {x.year}), {coord(x.lat, x.lon)}: {x.note}.
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Can you see them from Earth?</h2>
@@ -81,9 +134,13 @@ export default function MoonLandingSitesPage() {
           find the Sea of Tranquility, the dark patch where Apollo 11 landed, on the Moon’s right side.
         </p>
         <p className="mt-3">
-          Chang’e 4 (2019) and Chang’e 6 (2024) landed on the far side, which never faces Earth, so they are not on this map. See the Moon tonight on the <Link to="/moon-calendar">moon calendar</Link> and its distance on <Link to="/moon-distance">moon distance</Link>.
+          The area around a site is easiest to pick out when the line between day and night on the Moon is close to it, because low sunlight throws long
+          shadows; at full Moon everything looks flat. For the Apollo sites that means from about five days after new Moon (Apollo 17 and 11) to about nine
+          days after (Apollo 14 and 12). See the Moon tonight on the <Link to="/moon-calendar">moon calendar</Link>, which craters are on the line tonight on
+          the <Link to="/moon-map-tonight">Moon map tonight</Link>, and its distance on <Link to="/moon-distance">moon distance</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Coordinates rounded from NASA, CNSA, ISRO, JAXA and company mission reports. The map ignores the small libration wobble.</p>
+        <p className="mt-3 text-sm text-muted">Coordinates rounded from NASA, CNSA, ISRO, JAXA and company mission reports. Sunrise and sunset are worked out from the Moon’s phase with
+          astronomy-engine; the Moon’s slight wobble (libration) can move them by up to about a day, and the map ignores it. Failed and crashed landers are not listed.</p>
       </section>
     </div>
   );

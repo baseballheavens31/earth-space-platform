@@ -106,6 +106,14 @@ export const SKY: Record<string, Faq[]> = {
       q: 'Can you see the Apollo landing sites with a telescope?',
       a: 'No. The largest pieces left behind are a few metres across, far too small for any telescope on Earth. NASA’s Lunar Reconnaissance Orbiter has photographed them from orbit, showing the descent stages and the astronauts’ tracks.',
     },
+    {
+      q: 'When is the best time to see where Apollo 11 landed?',
+      a: 'About five to six days after new Moon, when the line of sunrise on the Moon passes the Sea of Tranquility and low light shows its edges. The landing site is in the dark patch on the Moon’s right side as seen from the northern hemisphere. The page gives the next date for every site.',
+    },
+    {
+      q: 'Has anyone landed on the far side of the Moon?',
+      a: 'Only robots: China’s Chang’e 4 in 2019, the first, and Chang’e 6 in 2024, which brought back the first far-side samples. Every crewed landing was on the near side, which faces Earth.',
+    },
   ],
   '/moon-phase-on-my-birthday': [
     {

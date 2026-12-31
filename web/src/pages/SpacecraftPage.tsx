@@ -8,6 +8,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { instrumentsOn, lightDays, roundTripSeconds, signalDuration, VOYAGER_INSTRUMENTS } from '../lib/spacecraftView';
 
 /** Hand-written notes; keep to facts that won't go stale. */
 const NOTES: Record<string, { blurb: string; launched: number; color: string; prediction?: boolean }> = {
@@ -30,13 +31,7 @@ const NOTES: Record<string, { blurb: string; launched: number; color: string; pr
 };
 const MI_PER_KM = 0.621371;
 
-function duration(sec: number): string {
-  if (sec < 60) return `${sec.toFixed(1)} seconds`;
-  if (sec < 3600) return `${Math.round(sec / 60)} minutes`;
-  const h = Math.floor(sec / 3600);
-  const m = Math.round((sec % 3600) / 60);
-  return `${h} hour${h === 1 ? '' : 's'} ${m} min`;
-}
+const duration = signalDuration;
 
 export default function SpacecraftPage() {
   usePageTitle('Where are Voyager 1 and 2 now?');
@@ -65,6 +60,8 @@ export default function SpacecraftPage() {
   };
   const speed = (kms: number) => (miles ? `${Math.round(Math.abs(kms) * MI_PER_KM * 3600).toLocaleString('en-US')} mph` : `${Math.abs(kms).toFixed(1)} km/s`);
   const v1 = rows.find((r) => r.c.name === 'Voyager 1');
+  const v2 = rows.find((r) => r.c.name === 'Voyager 2');
+  const voyagers = [v1, v2].filter((v): v is NonNullable<typeof v> => Boolean(v));
   const maxLog = Math.log10(Math.max(200, ...rows.map((r) => r.at.earthAu)));
   const minLog = -2.5;
   const pos = (au: number) => ((Math.log10(Math.max(au, 10 ** minLog)) - minLog) / (maxLog - minLog)) * 100;
@@ -94,18 +91,31 @@ export default function SpacecraftPage() {
       {data.loading && !data.data && <LoadingBlock label="Loading spacecraft positions…" />}
       {data.error && !data.data && <ErrorState title="Spacecraft distances are unavailable" message={data.error.message} onRetry={data.refresh} />}
 
-      {v1 && (
-        <section aria-labelledby="v1-heading" className="mt-8 border-l-4 bg-surface px-5 py-5" style={{ borderColor: NOTES['Voyager 1']!.color }}>
-          <h2 id="v1-heading" className="text-sm font-medium text-muted">
-            Voyager 1 is now
-          </h2>
-          <p className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">{dist(v1.at.earthAu)}</p>
-          <p className="mt-1 text-muted">from Earth, {v1.at.earthAu.toFixed(2)} times as far as the Sun</p>
-          <p className="mt-3 max-w-prose">
-            A radio signal from it takes {duration(lightSeconds(v1.at.earthAu))} to reach us. It moves away from the Sun at {speed(v1.at.sunKmS)}; its distance from Earth
-            changes faster or slower through the year as Earth circles the Sun.
-          </p>
-        </section>
+      {voyagers.length > 0 && (
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {voyagers.map((v) => {
+            const ld = lightDays(v.at.earthAu);
+            const one = v.c.name === 'Voyager 1';
+            return (
+              <section key={v.c.id} aria-labelledby={one ? 'v1-heading' : 'v2-heading'} className="border-l-4 bg-surface px-5 py-5" style={{ borderColor: NOTES[v.c.name]?.color }} data-testid={`now-${one ? 'v1' : 'v2'}`}>
+                <h2 id={one ? 'v1-heading' : 'v2-heading'} className="text-sm font-medium text-muted">
+                  {v.c.name} is now
+                </h2>
+                <p className="mt-1 font-display text-3xl tabular-nums sm:text-4xl">{dist(v.at.earthAu)}</p>
+                <p className="mt-1 text-muted">from Earth, {v.at.earthAu.toFixed(2)} times as far as the Sun</p>
+                <p className="mt-3 max-w-prose">
+                  A radio signal from it takes {duration(lightSeconds(v.at.earthAu))} to reach us
+                  {ld >= 1 ? ', more than a full light-day' : ld > 0.97 ? `, just under a light-day (${ld.toFixed(3)})` : ''}; a command sent now gets its
+                  answer back after {duration(roundTripSeconds(v.at.earthAu))}. It moves away from the Sun at {speed(v.at.sunKmS)}
+                  {one ? '; its distance from Earth changes faster or slower through the year as Earth circles the Sun.' : '.'}
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  {instrumentsOn(one ? 'v1' : 'v2')} of its 10 science instruments still on.
+                </p>
+              </section>
+            );
+          })}
+        </div>
       )}
 
       {rows.length > 0 && (
@@ -183,9 +193,76 @@ export default function SpacecraftPage() {
               ))}
             </ul>
           </section>
+          <section aria-labelledby="table-heading" className="mt-12">
+            <h2 id="table-heading" className="font-display text-2xl">
+              At a glance
+            </h2>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[44rem] text-left text-sm">
+                <caption className="sr-only">Distance of each spacecraft from Earth and the Sun, signal times and whether it is getting closer to Earth</caption>
+                <thead>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-2 pr-4">Spacecraft</th>
+                    <th scope="col" className="py-2 pr-4">From Earth</th>
+                    <th scope="col" className="py-2 pr-4">From the Sun</th>
+                    <th scope="col" className="py-2 pr-4">Signal, one way</th>
+                    <th scope="col" className="py-2 pr-4">Round trip</th>
+                    <th scope="col" className="py-2">Distance from Earth</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map(({ c, at }) => (
+                    <tr key={c.id} className="border-b border-border">
+                      <th scope="row" className="py-2 pr-4 font-medium">{c.name}</th>
+                      <td className="py-2 pr-4 tabular-nums">{dist(at.earthAu)}</td>
+                      <td className="py-2 pr-4 tabular-nums">{at.sunAu.toFixed(at.sunAu < 10 ? 2 : 1)} au</td>
+                      <td className="py-2 pr-4">{duration(lightSeconds(at.earthAu))}</td>
+                      <td className="py-2 pr-4">{duration(roundTripSeconds(at.earthAu))}</td>
+                      <td className="py-2">{Math.abs(at.earthKmS) < 0.05 ? 'Steady' : `${at.earthKmS > 0 ? 'Growing' : 'Shrinking'} at ${speed(at.earthKmS)}`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           {data.data && <div className="mt-8"><DataFreshness fetchedAt={data.data.fetchedAt} generatedAt={null} sourceName="NASA JPL Horizons (copied daily)" copyStaleAfterMinutes={36 * 60} refreshing={data.refreshing} onRefresh={data.refresh} /></div>}
         </>
       )}
+
+      <section aria-labelledby="instr-heading" className="mt-14">
+        <h2 id="instr-heading" className="font-display text-2xl">
+          Which Voyager instruments still work?
+        </h2>
+        <p className="mt-2 max-w-prose text-sm text-muted">
+          Each Voyager runs on a nuclear power source that gives about 4 watts less every year, so NASA switches instruments off one by one. As NASA listed them
+          when we checked on 31 December 2026:
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[36rem] text-left text-sm">
+            <caption className="sr-only">State of each Voyager science instrument</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-4">Instrument</th>
+                <th scope="col" className="py-2 pr-4">Voyager 1</th>
+                <th scope="col" className="py-2">Voyager 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VOYAGER_INSTRUMENTS.map((i) => (
+                <tr key={i.name} className="border-b border-border">
+                  <th scope="row" className="py-2 pr-4 font-medium">{i.name}</th>
+                  <td className={`py-2 pr-4 ${i.v1 === 'On' ? 'font-medium' : 'text-muted'}`}>{i.v1}</td>
+                  <td className={`py-2 ${i.v2 === 'On' ? 'font-medium' : 'text-muted'}`}>{i.v2}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-sm text-muted">
+          Source: NASA, <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" rel="noopener">Where are Voyager 1 and Voyager 2 now?</a>
+        </p>
+      </section>
 
       <section aria-labelledby="about-heading" className="mt-14 max-w-prose">
         <h2 id="about-heading" className="font-display text-2xl">
@@ -198,6 +275,8 @@ export default function SpacecraftPage() {
         </p>
         <p className="mt-3">
           The distance from Earth to Voyager 1 rises and falls a little through the year: for part of the year Earth moves toward it faster than Voyager moves away.
+          On 18 November 2026, by NASA’s count, Voyager 1 became the first spacecraft to be one light-day from Earth, about 25.9 billion km (16.1 billion miles),
+          so a message to it and its reply take two days.
           See where the planets are on the <Link to="/planets">planets page</Link>, or the <Link to="/sky-chart">star chart</Link> for what’s in your sky tonight.
         </p>
       </section>

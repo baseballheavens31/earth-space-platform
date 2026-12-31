@@ -118,6 +118,14 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'What is a NORAD ID?',
       a: 'A catalogue number given to every tracked object in orbit by the US Space Force, starting with Sputnik 1’s rocket body as number 1.',
     },
+    {
+      q: 'How do I find every object from one launch?',
+      a: 'Search for the launch part of the international designator, without the letters at the end, such as 1998-067. The results list every satellite, rocket stage and piece of debris catalogued from that launch.',
+    },
+    {
+      q: 'What does a satellite’s inclination mean?',
+      a: 'The tilt of its orbit to the equator. A satellite passes over every latitude up to its inclination: the ISS, at 51.6°, flies over places as far north as 51.6° N and as far south as 51.6° S. Polar orbits, near 90° or a little more, pass over the whole Earth.',
+    },
   ],
   '/space-junk': [
     {
@@ -158,11 +166,19 @@ export const SPACE: Record<string, Faq[]> = {
   '/spacecraft': [
     {
       q: 'Where is Voyager 1 now?',
-      a: 'Over 160 times as far from the Sun as Earth is, in interstellar space, which it entered in 2012. The counter above shows its distance growing by about 17 km every second. Radio signals take over 22 hours to reach it.',
+      a: 'Over 160 times as far from the Sun as Earth is, in interstellar space, which it entered in 2012. The counter above shows its distance growing by about 17 km every second. In November 2026 it became the first spacecraft to be a full light-day from Earth: radio signals take about a day each way.',
     },
     {
       q: 'Is Voyager 1 still working?',
       a: 'Yes, with some instruments switched off to save power. Its nuclear power supply weakens every year, so NASA switches off more instruments as it goes; contact is expected to end within the next few years.',
+    },
+    {
+      q: 'How long does a signal take to reach Voyager 1?',
+      a: 'About a day each way since late 2026, and a little longer every year, so a command and its reply take about two days. The cards above give the one-way and round-trip times for every spacecraft right now.',
+    },
+    {
+      q: 'Which spacecraft is farthest from Earth?',
+      a: 'Voyager 1, then Voyager 2, then Pioneer 10 and 11, which went silent decades ago, then New Horizons. Voyager 1 is also moving away from the Sun faster than any of the others, so it will stay the farthest.',
     },
   ],
   '/asteroids': [
@@ -242,6 +258,14 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'Are Webb’s images in real colour?',
       a: 'No. Webb sees infrared light invisible to our eyes, so each filter is assigned a visible colour, usually shortest wavelengths blue and longest red.',
     },
+    {
+      q: 'Where is the James Webb Space Telescope now?',
+      a: 'In a looping orbit around the Sun–Earth L2 point, about 1.5 million km (930,000 miles) from Earth on the side away from the Sun. The box at the top of this page gives its distance right now, from NASA JPL’s tracking.',
+    },
+    {
+      q: 'What is the difference between NIRCam and MIRI images?',
+      a: 'NIRCam sees near-infrared light, so stars and galaxies look sharp and bright. MIRI sees longer, mid-infrared light given off by warm dust, so nebulae look smoky and most stars almost vanish. Many releases combine both.',
+    },
   ],
   '/mars-rover-photos': [
     {
@@ -251,6 +275,14 @@ export const SPACE: Record<string, Faq[]> = {
     {
       q: 'Why are some Mars photos black and white?',
       a: 'The navigation and hazard cameras are monochrome, and they take most of the images. The colour photos come from the science cameras.',
+    },
+    {
+      q: 'What sol is it on Mars today?',
+      a: 'Each rover counts its own sols from landing day, sol 0, so Curiosity and Perseverance are on different numbers. The cards at the top of this page show today’s sol and the local time at each rover, and the converter turns any sol into an Earth date.',
+    },
+    {
+      q: 'How long is a day on Mars?',
+      a: 'A sol is 24 hours, 39 minutes and 35 seconds, so Mars time slips about 40 minutes later each Earth day. A Mars year is 668.6 sols, nearly two Earth years.',
     },
   ],
   '/light-travel-time': [

@@ -1589,7 +1589,7 @@ await step('past eclipses: totals and list', async () => {
 await step('moon landing sites: map and picker', async () => {
   await go('/moon-landing-sites');
   await waitMain(/Apollo 11, 1969/);
-  await page.select('#site-pick', '12');
+  await page.select('#site-pick', '20');
   await waitMain(/Chandrayaan-3, 2023/);
 });
 

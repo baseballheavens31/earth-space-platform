@@ -950,19 +950,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/moon-landing-sites',
     title: 'Moon landing sites map: Apollo and every lander',
     description:
-      'A map of where every crewed Apollo mission and the robotic landers from Luna 9 to Blue Ghost touched down on the Moon\u2019s near side.',
+      'Where every Apollo crew and robotic lander from Luna 9 to IM-2 touched down on the Moon, with day or night at each site now and its next sunrise.',
   },
   {
     path: '/satellite-catalog',
     title: 'Satellite catalog search: look up any object in orbit',
     description:
-      'Search every tracked object in orbit by name or number: owner, launch date, orbit, and whether it is still up, from the US Space Force catalog via CelesTrak.',
+      'Search every tracked object in orbit by name, number or launch: owner, launch date, orbit and whether it is still up, from the US Space Force catalog.',
   },
   {
     path: '/mars-rover-photos',
     title: 'Latest Mars rover photos from Perseverance and Curiosity',
     description:
-      'The newest raw pictures from NASA\u2019s Perseverance and Curiosity rovers on Mars, usually within a day or two of being taken.',
+      'The newest raw pictures from NASA\u2019s Perseverance and Curiosity rovers, by camera, plus what sol it is on Mars today and a sol to date converter.',
   },
   {
     path: '/radio-blackout',
@@ -1010,7 +1010,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/webb-images',
     title: 'Latest James Webb Space Telescope images',
     description:
-      'The newest pictures released from the James Webb Space Telescope, with what each one shows, straight from ESA/Webb\u2019s image releases.',
+      'The newest James Webb Space Telescope pictures from ESA/Webb, which instrument took each, and how far Webb is from Earth right now.',
   },
   {
     path: '/hurricane-seasons',
