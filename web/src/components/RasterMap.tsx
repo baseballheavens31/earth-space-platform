@@ -26,6 +26,7 @@ export default function RasterMap({
   center,
   zoom,
   marker,
+  extraMarkers,
   ariaLabel,
   className = 'h-[28rem]',
 }: {
@@ -35,12 +36,15 @@ export default function RasterMap({
   center: [number, number];
   zoom: number;
   marker?: [number, number] | null;
+  /** More dots, each with its own colour and a label for its tooltip. */
+  extraMarkers?: { at: [number, number]; color: string; label: string }[];
   ariaLabel: string;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<maplibregl.Marker | null>(null);
+  const extraRef = useRef<maplibregl.Marker[]>([]);
   const [ready, setReady] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
 
@@ -49,7 +53,15 @@ export default function RasterMap({
     if (!el) return;
     let map: maplibregl.Map;
     try {
-      map = new maplibregl.Map({ container: el, style: BASEMAP_STYLE, center, zoom, attributionControl: { compact: true }, cooperativeGestures: true, dragRotate: false });
+      map = new maplibregl.Map({
+        container: el,
+        style: BASEMAP_STYLE,
+        center,
+        zoom,
+        attributionControl: { compact: true },
+        cooperativeGestures: true,
+        dragRotate: false,
+      });
     } catch {
       setUnsupported(true);
       return;
@@ -72,7 +84,13 @@ export default function RasterMap({
     const want = new Set(layers.map((l) => l.id));
     for (const l of layers) {
       if (map.getSource(l.id)) continue;
-      map.addSource(l.id, { type: 'raster', tiles: l.tiles, tileSize: 256, attribution: l.attribution, ...(l.maxzoom !== undefined ? { maxzoom: l.maxzoom } : {}) });
+      map.addSource(l.id, {
+        type: 'raster',
+        tiles: l.tiles,
+        tileSize: 256,
+        attribution: l.attribution,
+        ...(l.maxzoom !== undefined ? { maxzoom: l.maxzoom } : {}),
+      });
       map.addLayer({ id: l.id, type: 'raster', source: l.id, paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 } });
     }
     for (const layer of map.getStyle().layers ?? []) {
@@ -98,6 +116,22 @@ export default function RasterMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [center[0], center[1], zoom, marker?.[0], marker?.[1]]);
 
+  const extraKey = (extraMarkers ?? []).map((m) => `${m.at[0]},${m.at[1]},${m.color}`).join(';');
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    for (const m of extraRef.current) m.remove();
+    extraRef.current = (extraMarkers ?? []).map((m) => {
+      const mk = new maplibregl.Marker({ color: m.color }).setLngLat(m.at).addTo(map);
+      mk.getElement().setAttribute('title', m.label);
+      mk.getElement().setAttribute('aria-label', m.label);
+      return mk;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [extraKey]);
+
   if (unsupported) return <p className="text-muted">This browser cannot show the map (WebGL is unavailable).</p>;
-  return <div ref={ref} role="region" aria-label={ariaLabel} className={`${className} w-full overflow-hidden rounded-md border border-border`} />;
+  return (
+    <div ref={ref} role="region" aria-label={ariaLabel} className={`${className} w-full overflow-hidden rounded-md border border-border`} />
+  );
 }

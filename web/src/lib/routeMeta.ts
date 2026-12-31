@@ -107,7 +107,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/tsunamis',
     title: 'Tsunami warnings now: US alerts and bulletins',
     description:
-      'Tsunami warnings, advisories and watches in force on US coasts, the latest bulletins from the US Tsunami Warning Centers, and what to do.',
+      'Tsunami warnings in force, whether this week\u2019s big earthquakes caused a tsunami, the warning centre for every coast, and recent and deadliest tsunamis.',
   },
   {
     path: '/floods',
@@ -990,7 +990,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/light-pollution',
     title: 'Light pollution near me: how dark is my sky?',
     description:
-      'Night lights around you seen from space in NASA\u2019s Black Marble images, with a rough Bortle-style guide to how many stars you can expect to see.',
+      'How much light pollution there is where you are, from NASA\u2019s night images, and how far to the nearest rural and truly dark sky, with the direction.',
   },
   {
     path: '/tornado-history',

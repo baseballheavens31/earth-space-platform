@@ -244,6 +244,12 @@ Results are NASA's planetary defense pages, JPL's Sentry table and news. Sentry 
 ## Planetary systems (/exoplanets, section) — good
 Results are Wikipedia's list of multiplanetary systems and NASA's archive. Ours adds a picture of the biggest systems against the Solar System, refreshed weekly from the archive. Wikipedia remains deeper on each system's history.
 
+## Tsunamis (/tsunamis, English) — best after round 151
+Queries checked: "tsunami warning", "tsunami today", "was there a tsunami", "recent tsunamis", "deadliest tsunami". Leaders: tsunami.gov (US bulletins, map), national agencies, news after big quakes, Wikipedia lists. Added: each big quake this week matched to its bulletin and to NOAA's tsunami record, the warning centre for every major coast, NOAA's recent and deadliest tsunamis. Behind: no wave-arrival map during events, English only.
+
+## Light pollution (/light-pollution, English) — best for "dark sky near me" after round 152
+Queries checked: "light pollution map", "dark sky near me", "how dark is my sky", "bortle scale". Leaders: lightpollutionmap.info, Dark Site Finder, Clear Outside. They show maps to read yourself; we say how far and which way the nearest rural and very dark skies are, linked, plus what each Bortle class looks like. Behind: no measured sky brightness (SQM) or World Atlas layer (not licensed for reuse), 2016 imagery.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

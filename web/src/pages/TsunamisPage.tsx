@@ -5,6 +5,7 @@ import { fetchNwsAlertsByEvent, parseTsunamiBulletins, TSUNAMI_EVENTS, type Tsun
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
 import { TsunamiDiagram } from '../components/TsunamiDiagram';
+import { QuakeCheck, TsunamiCentres, TsunamiRecords } from '../components/TsunamiHistory';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -83,7 +84,7 @@ export default function TsunamisPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Tsunamis' }]}
         title="Tsunamis"
-        lede="Tsunami warnings, advisories and watches in force for US coasts, and the latest bulletin from each US Tsunami Warning Center."
+        lede="Tsunami warnings in force for US coasts, whether this week\u2019s big earthquakes caused a tsunami, the official warning centre for every coast, and NOAA\u2019s record of recent and deadly tsunamis."
       />
       <div className="max-w-3xl border-l-4 border-[#b3261e] pl-5">
         <p className="font-medium">Natural warnings come first. Don't wait for an official one.</p>
@@ -130,6 +131,8 @@ export default function TsunamisPage() {
         )}
       </section>
 
+      <QuakeCheck bulletins={bulletins.data?.list ?? null} nowMs={nowMs} />
+
       <section aria-labelledby="latest-heading" className="mt-14">
         <h2 id="latest-heading" className="text-3xl">
           Latest bulletins
@@ -164,6 +167,10 @@ export default function TsunamisPage() {
           </>
         )}
       </section>
+
+      <TsunamiCentres />
+
+      <TsunamiRecords />
 
       <section aria-labelledby="how-heading" className="mt-16">
         <h2 id="how-heading" className="text-3xl">

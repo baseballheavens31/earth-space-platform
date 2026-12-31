@@ -288,6 +288,13 @@ await step('tsunamis: US advisory in force and latest bulletins', async () => {
       /There is NO tsunami threat/.test(t),
     'tsunami page: ' + t.slice(0, 400),
   );
+  await page.waitForSelector('#quake-check-list li, #quake-check-none', { timeout: 10000 });
+  await page.waitForSelector('#deadliest-table tbody tr', { timeout: 10000 });
+  const recent = await text('#recent-summary');
+  expect(/NOAA has recorded 3 tsunamis since the start of 2024\. None caused deaths\./.test(recent) && /4\.5 m \(15 ft\), at Kamchatka on July 29, 2025/.test(recent), 'recent: ' + recent);
+  const dead = await text('#deadliest-table tbody tr');
+  expect(/December 26, 2004/.test(dead) && /Off W\. Coast of Northern Sumatra/.test(dead) && /227,899/.test(dead) && /51 m \(167 ft\)/.test(dead), 'deadliest: ' + dead);
+  expect((await page.$$('#centres li')).length === 8, 'eight warning centres');
 });
 
 await step('river floods: counts, lists by severity, odd thresholds hidden, state filter', async () => {
@@ -1405,8 +1412,15 @@ await step('moon map tonight: phase and terminator features', async () => {
 
 await step('light pollution: sky class from the night-lights tile', async () => {
   await go('/light-pollution?place=new-york');
-  await waitMain(/sky, about Bortle|Could not read the night-lights image/);
-  expect(!/Could not read/.test(await text('main')), 'night-lights image unreadable');
+  await waitMain(/sky, about Bortle|Could not read the night-lights images/);
+  expect(!/Could not read/.test(await text('main')), 'night-lights images unreadable');
+  expect(/^City sky/.test(await text('#sum-heading')), 'synthetic city is a city sky');
+  await page.waitForFunction(() => /to the (north|south|east|west)/.test(document.querySelector('#dark-very')?.textContent ?? ''), { timeout: 15000 });
+  const km = async (sel) => Number(((await text(sel)).match(/about (\d+) km/) ?? [])[1]);
+  const rural = await km('#dark-rural');
+  const dark = await km('#dark-very');
+  expect(rural >= 40 && rural <= 90 && dark >= 50 && dark <= 110 && dark >= rural, `distances ${rural} km, ${dark} km`);
+  expect((await page.$$('#bortle-table tbody tr')).length === 6, 'Bortle table');
 });
 
 await step('tornado history: Moore, Oklahoma record and radius buttons', async () => {

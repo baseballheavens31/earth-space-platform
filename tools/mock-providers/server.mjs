@@ -16,6 +16,7 @@
  */
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
+import zlib from 'node:zlib';
 const MSEED = readFileSync(new URL('../../packages/core/test/fixtures/mseed/steim2_be.mseed', import.meta.url));
 
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4010);
@@ -858,6 +859,18 @@ Object.assign(CACHE, {
     { pl_name: 'Test Many f', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 2.5, pl_bmasse: null, pl_orbper: 12, sy_dist: 40, pl_eqt: null },
     { pl_name: 'Hot Thing b', hostname: 'Hot Thing', disc_year: 2015, discoverymethod: 'Transit', pl_rade: 14, pl_bmasse: 300, pl_orbper: 0.9, sy_dist: 210, pl_eqt: 2100 },
   ]),
+  'ncei-tsunamis': cacheRow('ncei-tsunamis', {
+    fromYear: 2024,
+    recent: [
+      { id: 6202, year: 2026, month: 11, day: 30, hour: 3, minute: 7, country: 'USA', locationName: 'RAT ISLANDS, ALEUTIAN ISLANDS, AK', latitude: 51.769, longitude: 177.149, causeCode: 1, eqMagnitude: 7.4, maxWaterHeight: 0.18, eventValidity: 3, numRunups: 1 },
+      { id: 6100, year: 2025, month: 7, day: 29, hour: 23, minute: 24, country: 'RUSSIA', locationName: 'KAMCHATKA', latitude: 52.5, longitude: 160.3, causeCode: 1, eqMagnitude: 8.8, maxWaterHeight: 4.5, eventValidity: 4, numRunups: 40 },
+      { id: 5971, year: 2025, month: 2, country: 'ANTARCTICA', locationName: 'DALK GLACIER', latitude: -69.417, longitude: 76.45, causeCode: 8, maxWaterHeight: 1, eventValidity: 3 },
+    ],
+    deadliest: [
+      { id: 5413, year: 2004, month: 12, day: 26, country: 'INDONESIA', locationName: 'OFF W. COAST OF NORTHERN SUMATRA', causeCode: 1, eqMagnitude: 9.1, deaths: 227899, maxWaterHeight: 50.9, eventValidity: 4 },
+      { id: 5650, year: 2011, month: 3, day: 11, country: 'JAPAN', locationName: 'HONSHU', causeCode: 1, eqMagnitude: 9.1, deaths: 18423, maxWaterHeight: 39.26, eventValidity: 4 },
+    ],
+  }),
   'jpl-sentry-summary': cacheRow('jpl-sentry-summary', {
     count: 1500, torinoAbove0: 0, over140m: 12, over1km: 1,
     highest: [
@@ -887,6 +900,33 @@ Object.assign(CACHE, {
     byOrbit: { leo: 29000, meo: 1000, geo: 1400, heo: 2600 }, decayed: 35000, beyondEarth: 300, topOwners: [['US', 18000], ['PRC', 6500], ['CIS', 6400]],
   }),
 });
+
+/** SYNTHETIC night-lights tile (PNG, grey): one bright "city" at New York fading out over about 60 km, dark elsewhere. */
+function nightTile(z, y, x) {
+  const size = 256 * 2 ** z;
+  const r = (40.71 * Math.PI) / 180;
+  const cx = ((-74.0 + 180) / 360) * size;
+  const cy = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * size;
+  const sigma = 60 * 2 ** (z - 8);
+  const raw = Buffer.alloc(256 * (256 * 3 + 1));
+  for (let j = 0; j < 256; j++) {
+    raw[j * (256 * 3 + 1)] = 0;
+    for (let i = 0; i < 256; i++) {
+      const d2 = (x * 256 + i - cx) ** 2 + (y * 256 + j - cy) ** 2;
+      const v = Math.round(255 * Math.exp(-d2 / (2 * sigma * sigma)));
+      const o = j * (256 * 3 + 1) + 1 + i * 3;
+      raw[o] = v; raw[o + 1] = v; raw[o + 2] = Math.round(v * 0.6);
+    }
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(td) >>> 0);
+    return Buffer.concat([len, td, crc]);
+  };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(256, 0); ihdr.writeUInt32BE(256, 4); ihdr[8] = 8; ihdr[9] = 2;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
@@ -1316,6 +1356,11 @@ const server = http.createServer((req, res) => {
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
   }
   if (url.pathname.startsWith('/gibs/')) {
+    const night = url.pathname.match(/VIIRS_Black_Marble\/.*\/(\d+)\/(\d+)\/(\d+)\.png$/);
+    if (night) {
+      res.writeHead(200, { 'content-type': 'image/png', 'access-control-allow-origin': '*' });
+      return res.end(nightTile(Number(night[1]), Number(night[2]), Number(night[3])));
+    }
     // The base already stands for .../wmts/epsg3857/best; a second copy of that path is a bug, as on the real service (HTTP 400).
     if (url.pathname.includes('/wmts/')) { res.writeHead(400, { 'Access-Control-Allow-Origin': '*' }); return res.end('bad path'); }
     // SYNTHETIC imagery tile: the same labelled grid for every tile, so maps load without NASA.

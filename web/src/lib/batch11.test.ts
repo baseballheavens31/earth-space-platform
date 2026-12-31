@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nearTerminator, nightLightClass, orbitClass, parseCuriosity, parsePerseverance, parseSatcat, rScale, satQuery, subsolarSelenographic, tilePixel } from './batch11';
+import { artificialLight, nearTerminator, nightLightClass, orbitClass, parseCuriosity, parsePerseverance, parseSatcat, rScale, satQuery, subsolarSelenographic, tilePixel } from './batch11';
 
 describe('satellite catalog', () => {
   it('turns typed text into a query', () => {
@@ -60,6 +60,11 @@ describe('light pollution and radio blackouts', () => {
   it('classes night lights', () => {
     expect(nightLightClass(5).label).toBe('Very dark');
     expect(nightLightClass(200).label).toBe('City');
+    // Real Black Marble colours: Nevada desert terrain, open sea, a lit suburb, a city core.
+    expect(nightLightClass(artificialLight(17, 17, 37)).label).toBe('Very dark');
+    expect(nightLightClass(artificialLight(4, 5, 15)).label).toBe('Very dark');
+    expect(nightLightClass(artificialLight(60, 51, 46)).label).toBe('Suburban');
+    expect(nightLightClass(artificialLight(242, 221, 190)).label).toBe('City');
   });
   it('maps X-ray flux to the R scale', () => {
     expect(rScale(3e-6)).toEqual({ r: 0, flare: 'C3.0' });
