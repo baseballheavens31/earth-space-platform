@@ -37,6 +37,9 @@ function topNames(code: string, locale: Locale, max: number): string {
   return `${all.slice(0, max).join(', ')}…`;
 }
 
+/** Boroughs and townships a few miles from a bigger city page, with the same clock and times within a minute or two: kept online, out of search. */
+const NEAR_DUPLICATES = new Set(['queens', 'staten-island', 'soweto']);
+
 export function cityRoutes(locale: Locale = 'en'): RouteMeta[] {
   const m = CITY_MESSAGES[locale];
   return CITIES.map((c) => ({
@@ -45,6 +48,7 @@ export function cityRoutes(locale: Locale = 'en'): RouteMeta[] {
     place: { name: locale === 'en' ? cityLabel(c) : cityLabelIn(c, locale), lat: c.lat, lon: c.lon },
     description: cityDescription(c, locale),
     ...(locale === 'en' ? {} : { lang: locale }),
+    ...(NEAR_DUPLICATES.has(c.slug) ? { noindex: true } : {}),
   }));
 }
 

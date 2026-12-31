@@ -9,7 +9,8 @@ const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowe
 // Drop duplicates of the same place (GeoNames sometimes lists a city and its district both large).
 const out = [];
 // Official names newer than the GeoNames data.
-const RENAMED = { 'Nur-Sultan': 'Astana' };
+// GeoNames files Mosul's population under the new-town name.
+const RENAMED = { 'Nur-Sultan': 'Astana', 'Al Mawşil al Jadīdah': 'Mosul' };
 for (const c of pick.sort((a, b) => b.population - a.population)) {
   const [lon, lat] = c.loc.coordinates;
   if (out.some((o) => o.country === c.country && Math.abs(o.lat - lat) < 0.15 && Math.abs(o.lon - lon) < 0.15)) continue;
