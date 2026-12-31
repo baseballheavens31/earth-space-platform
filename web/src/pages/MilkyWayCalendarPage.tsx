@@ -80,7 +80,7 @@ export default function MilkyWayCalendarPage() {
 
           <section aria-labelledby="cal-heading" className="mt-10">
             <h2 id="cal-heading" className="text-2xl">Month by month</h2>
-            <div className="mt-3 overflow-x-auto">
+            <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Milky Way month by month, scrolls sideways">
               <table className="w-full min-w-[40rem] max-w-4xl border-collapse text-left">
                 <caption className="sr-only">Milky Way core visibility by month from {place.name}</caption>
                 <thead>

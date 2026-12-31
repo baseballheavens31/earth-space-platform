@@ -121,7 +121,7 @@ export default function ShadowLengthPage() {
       <section aria-labelledby="table-heading" className="mt-10">
         <h2 id="table-heading" className="text-2xl">Hour by hour{dayWord ? `, ${dayWord}` : ' today'}</h2>
         <p className="mt-2 text-sm text-muted">For a {shown}-{word} object in {place.name}. Hours with the Sun down are left out.</p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Shadow hour by hour, scrolls sideways">
           <table className="min-w-[30rem] text-left tabular-nums">
             <caption className="sr-only">Shadow length through the day</caption>
             <thead>

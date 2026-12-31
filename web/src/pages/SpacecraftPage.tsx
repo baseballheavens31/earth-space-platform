@@ -197,7 +197,7 @@ export default function SpacecraftPage() {
             <h2 id="table-heading" className="font-display text-2xl">
               At a glance
             </h2>
-            <div className="mt-4 overflow-x-auto">
+            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Spacecraft at a glance, scrolls sideways">
               <table className="w-full min-w-[44rem] text-left text-sm">
                 <caption className="sr-only">Distance of each spacecraft from Earth and the Sun, signal times and whether it is getting closer to Earth</caption>
                 <thead>
@@ -238,7 +238,7 @@ export default function SpacecraftPage() {
           Each Voyager runs on a nuclear power source that gives about 4 watts less every year, so NASA switches instruments off one by one. As NASA listed them
           when we checked on 31 December 2026:
         </p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Voyager instruments, scrolls sideways">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">State of each Voyager science instrument</caption>
             <thead>

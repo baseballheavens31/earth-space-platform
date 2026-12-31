@@ -143,7 +143,7 @@ export default function RingOfFirePage() {
           Going round the Pacific from southern Chile: the countries on each arc, volcanoes to know, what each arc has done this month, and its largest earthquake
           since 1900.
         </p>
-        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="arcs-heading">
+        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Ring of Fire arcs table, scrolls sideways">
           <table className="w-full min-w-[56rem] text-left text-sm">
             <thead>
               <tr className="border-b border-border text-muted">

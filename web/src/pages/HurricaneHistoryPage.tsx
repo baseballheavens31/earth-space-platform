@@ -294,7 +294,7 @@ export default function HurricaneHistoryPage() {
                       <tr key={x.id} className="border-b border-border/60">
                         <td className="py-2 pr-3">
                           {x.name === 'Unnamed' ? 'Unnamed' : x.name}{' '}
-                          <Link to={`/hurricane-seasons?${x.basin === 'EP' ? 'basin=EP&' : ''}year=${x.year}`} aria-label={`The ${x.year} ${x.basin === 'EP' ? 'eastern Pacific' : 'Atlantic'} season`}>
+                          <Link to={`/hurricane-seasons?${x.basin === 'EP' ? 'basin=EP&' : ''}year=${x.year}`} className="underline" aria-label={`The ${x.year} ${x.basin === 'EP' ? 'eastern Pacific' : 'Atlantic'} season`}>
                             {x.year}
                           </Link>
                         </td>

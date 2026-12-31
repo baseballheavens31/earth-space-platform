@@ -1177,7 +1177,7 @@ const server = http.createServer((req, res) => {
       }
       return send(res, 200, JSON.stringify({ daily: { time, precipitation_sum } }));
     }
-    if (url.searchParams.get('daily') === 'snowfall_sum') {
+    if (url.searchParams.get('daily') === 'snowfall_sum' && !url.searchParams.has('hourly')) {
       // SYNTHETIC snow record for places without a US station: 1 cm on each of 1-5 December, January and February in 1991-2020, 2 cm since; the last 5 days not yet analysed.
       const end = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
       const time = [], snowfall_sum = [];

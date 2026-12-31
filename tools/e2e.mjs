@@ -329,7 +329,11 @@ await step('river floods: counts, lists by severity, odd thresholds hidden, stat
     /Devils Lake, ND \(NOAA gauge page with forecast, opens in a new tab\)Level 49\.76 ft\. Read/.test(t),
     'Devils Lake without thresholds',
   );
-  await page.select('main select', 'NY');
+  await page.evaluate(() => {
+    const sel = [...document.querySelectorAll('main select')].find((x) => [...x.options].some((o) => o.value === 'NY'));
+    sel.value = 'NY';
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await page.waitForFunction(
     () => /1 gauge is in flood in New York: 0 major, 0 moderate and 1 minor\./.test(document.querySelector('main')?.textContent ?? ''),
     { timeout: 5000 },
@@ -960,6 +964,583 @@ await step('golden hour: plan another day', async () => {
   await waitMain(/Today's light/);
 });
 
+await step('ring-of-fire: arc by arc table', async () => {
+  await go('/ring-of-fire');
+  await waitMain(/The ring, arc by arc/);
+  const rows = await page.$$eval('table tbody tr', (r) => r.length);
+  expect(rows === 12, 'twelve arcs listed');
+  const t = await mainText();
+  expect(/Andes \(South America\)/.test(t) && /New Zealand/.test(t) && /Krakatau/.test(t), 'arcs and volcanoes named');
+});
+
+await step('earthquake-history: sort buttons and yearly chance', async () => {
+  await go('/earthquake-history?place=new-york');
+  await waitMain(/Earthquake history near you/);
+  const btn = await page.$('button[aria-pressed]::-p-text(Biggest first)');
+  if (btn) {
+    await btn.click();
+    await waitMain(/Every earthquake, biggest first/);
+  } else {
+    await waitMain(/No magnitude 5\+ earthquakes on record|Every earthquake/);
+  }
+});
+
+await step('seismograph: 24-hour helicorder', async () => {
+  await go('/seismograph?place=new-york');
+  await waitMain(/Station \w+\.\w+/);
+  const day = await page.$('button::-p-text(Last 24 hours)');
+  expect(!!day, '24-hour button present');
+  await day.click();
+  await waitMain(/Each line is one hour|has not sent the last 24 hours/);
+  expect(await page.$eval('button::-p-text(Last 24 hours)', (b) => b.getAttribute('aria-pressed') === 'true'), '24-hour view selected');
+});
+
+await step('did-you-feel-it: answer and newest recorded quake', async () => {
+  await go('/did-you-feel-it?place=new-york');
+  await waitMain(/Yes, probably: the latest felt near|No felt earthquakes within 300 miles/);
+  const fresh = await page.$('#fresh-heading');
+  if (fresh) expect(/Newest quake recorded nearby: M/.test(await fresh.evaluate((h) => h.textContent)), 'newest recorded quake shown');
+});
+
+await step('earthquake-size-comparer: typed magnitude', async () => {
+  await go('/earthquake-size-comparer?a=m6&b=m8');
+  await waitMain(/is the bigger one/);
+  await page.$eval('input[type="number"]', (e) => { e.focus(); e.select(); });
+  await page.keyboard.type('6.4');
+  await waitMain(/Magnitude 6\.4/);
+  expect(page.url().includes('a=m6.4'), 'typed magnitude kept in the URL');
+  const t = await mainText();
+  expect(/1,000 Hiroshima bombs/.test(t), 'M8 shown as about 1,000 Hiroshima bombs');
+  expect(/about once a year/.test(t), 'M8 frequency from USGS yearly averages');
+});
+
+await step('VEI: calculator, comparer and famous list', async () => {
+  await go('/volcano-vei');
+  await waitMain(/VEI from an eruption’s volume/);
+  expect(/VEI 5/.test(await page.$eval('#vei-result', (e) => e.textContent)), '1 km³ is VEI 5');
+  await page.$eval('#calc-heading ~ form input[type=number]', (e) => { e.focus(); e.select(); });
+  await page.keyboard.type('150');
+  await page.waitForFunction(() => /VEI 7/.test(document.querySelector('#vei-result')?.textContent ?? ''), { timeout: 5000 });
+  expect(/Tambora.*roughly 100 times as much rock and ash as Mount St. Helens/.test(await page.$eval('#cmp-result', (e) => e.textContent)), 'default comparison');
+  expect((await page.$$('#famous-list li')).length === 17, '17 famous eruptions');
+  expect((await page.$$('main tbody tr')).length === 9, 'still nine table rows');
+});
+
+await step('Earth’s layers: depth explorer and layer table', async () => {
+  await go('/earth-layers');
+  await waitMain(/Go down: what it is like at any depth/);
+  expect(/At 2,891 km.*outer core.*liquid/.test(await page.$eval('#depth-result', (e) => e.textContent)), 'default depth at the core');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="The centre"]')).click();
+  await page.waitForFunction(() => /364\.1 GPa/.test(document.querySelector('#depth-result')?.textContent ?? ''), { timeout: 5000 });
+  expect(/inner core/.test(await page.$eval('#depth-result', (e) => e.textContent)), 'centre is inner core');
+  expect(/Share of mass/.test(await mainText()), 'layer table');
+});
+
+await step('rocks under me: rock kind and age in Earth’s story', async () => {
+  await go('/rocks-under-me?place=new-york');
+  await waitMain(/Metamorphic rock/);
+  await waitMain(/Formed after the first plants reached land and before the first dinosaurs/);
+  expect(/How old, in Earth’s story/.test(await mainText()), 'timeline heading');
+});
+
+await step('fossils near me: through time and collecting rules', async () => {
+  await go('/fossils-near-me?place=new-york');
+  await waitMain(/Through time: what the world was like/);
+  const p = await page.$eval('#periods', (e) => e.textContent);
+  expect(/Paleogene/.test(p) && /Cretaceous20 records/.test(p) && /Ordovician/.test(p), 'periods counted');
+  expect(p.indexOf('Paleogene') < p.indexOf('Ordovician'), 'youngest first');
+  expect(/Can I collect fossils\?/.test(await mainText()), 'collecting rules');
+});
+
+await step('elevation: the land around you', async () => {
+  await go('/elevation?place=new-york');
+  await waitMain(/The land around you/);
+  const a = await page.$eval('#around', (e) => e.textContent);
+  expect(/587 ft \(179 m\)/.test(a) && /north/.test(a), 'highest point and direction from the mock grid');
+  expect(/right here/.test(a) && /0% of the land around/.test(a), 'lowest is here');
+});
+
+await step('tornado history: full table with rating filter', async () => {
+  await go('/tornado-history?place=denver');
+  await waitMain(/Every tornado within 25 miles/);
+  expect((await page.$('#tor-min')) !== null && (await page.$('#tor-sort')) !== null, 'rating and order pickers exist');
+  expect((await page.$$eval('[aria-label="Tornado table, scrolls sideways"] tbody tr', (r) => r.length)) > 0, 'table has rows');
+  expect(/years on record/.test(await mainText()), 'yearly odds line shown');
+  await page.select('#tor-min', '5');
+  await waitMain(/tornado(es)? *\.|None at this rating\./);
+});
+
+await step('hail history: hail days table filters by year', async () => {
+  await go('/hail-history?place=denver');
+  await waitMain(/Every hail day within 10 miles/);
+  const years = await page.$$eval('#hail-year option', (o) => o.map((x) => x.value).filter(Boolean));
+  expect(years.length > 0, 'year picker lists years');
+  await page.select('#hail-year', years[0]);
+  await waitMain(/hail days?(, showing the newest 25)?\.|No hail days match\./);
+  expect(/In the last 20 years/.test(await mainText()), 'last-20-years line shown');
+});
+
+await step('disaster declarations: can I still apply box, decade chart, type filter', async () => {
+  await go('/disaster-declarations?place=new-york');
+  await waitMain(/Can people in Test County still apply for FEMA help\?/);
+  await waitMain(/By decade/);
+  expect((await page.$('#decl-kind')) !== null, 'event type filter exists');
+  await page.select('#decl-kind', 'Hurricane');
+  await waitMain(/Remnants of hurricane ida/i);
+});
+
+await step('hurricane history: yearly odds, months, strength filter', async () => {
+  await go('/hurricane-history?place=new-york');
+  await waitMain(/How often in a given year/);
+  await waitMain(/When in the year/);
+  const btn = (await page.$$('main button[aria-pressed]')).at(-1);
+  await btn.click();
+  await waitMain(/\d+ storms?(, showing the 25 most recent)?\./);
+  expect((await page.$('a[href^="/hurricane-seasons?"]')) !== null, 'storm years link to their season');
+});
+
+await step('hurricane seasons: compare with another season and ranked table', async () => {
+  await go('/hurricane-seasons?year=2024&vs=2005');
+  await waitMain(/Against 2005: 2024 had/);
+  await waitMain(/Every Atlantic season, ranked/);
+  const first = await page.$eval('[aria-label="Season table, scrolls sideways"] tbody tr td:nth-child(2)', (t) => t.textContent.trim());
+  expect(first === '1933' || first === '2005', 'top season by energy is 1933 or 2005');
+  expect(/is not here yet|has not yet added|under way|ended on/.test(await mainText()), 'pending-season note');
+});
+
+await step('floods: near your place', async () => {
+  await go('/floods?place=new-york');
+  await waitMain(/Near New York/);
+  const t = await page.$eval('#near-heading', (h) => h.closest('section').textContent);
+  expect(/within 155 miles/.test(t), 'nearby flood answer names the 155-mile range');
+  expect(/flash floods/i.test(t), 'nearby section warns about ungauged flash floods');
+});
+
+await step('oceans: wetsuit guide', async () => {
+  await go('/oceans?place=new-york');
+  await waitMain(/What to wear in the water/);
+  const rows = await page.$$eval('table tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.some((r) => /24°C \(75°F\) and up/.test(r)) && rows.some((r) => /Below 10°C \(50°F\)/.test(r)), 'wetsuit table has warm and cold ends');
+  expect(rows.some((r) => /3\/2 mm full suit/.test(r)), 'wetsuit table uses the sea-temperature wording');
+});
+
+await step('sea level rise map: when NOAA scenarios reach the slider height', async () => {
+  await go('/sea-level-rise-map?place=new-york');
+  await waitMain(/When could the sea be 3 feet higher\?/);
+  const t = await page.$eval('#when-heading', (h) => h.closest('section').textContent);
+  expect(/by 2100 under the Intermediate, Intermediate-High and High scenarios; by 2150 under the Intermediate-Low too; not by 2150 under Low\./.test(t), 'NOAA scenario summary for 3 ft');
+  expect((await page.$$eval('table td.font-semibold', (c) => c.length)) === 7, 'seven table cells reach 3 ft (NOAA 2022 contiguous US)');
+});
+
+await step('sea level: ranked against US gauges and the world', async () => {
+  await go('/sea-level?place=new-york');
+  await waitMain(/Sea level rise near me/);
+  const t = await mainText();
+  expect(!/Nearest tide gauge/.test(t) || /worldwide average was about 0.6 inches per decade/.test(t), 'nearest-gauge box compares with the global average');
+});
+
+await step('great lakes: at-a-glance table, monthly change and rank', async () => {
+  await go('/great-lakes-water-levels');
+  await waitMain(/lakes are above their usual level|lakes are below their usual level/);
+  const rows = await page.$$('#glance-h ~ div table tbody tr');
+  expect(rows.length === 4, `four lakes in the table: ${rows.length}`);
+  const t = await mainText();
+  expect(/ m\b/.test(t) && /since last month/i.test(t), 'metres and since-last-month column');
+  expect(/of the \d+ since 1991/.test(t), 'rank among the same month');
+  expect(/(rose|fell) \d+ inch|held steady/.test(t), 'change since last month');
+});
+
+await step('coral bleaching: nearest reefs, search and global events', async () => {
+  await go('/coral-bleaching?place=new-york');
+  await waitMain(/Reefs nearest/);
+  const near = await page.$$eval('#near-heading ~ ul > li', (els) => els.map((e) => e.textContent));
+  expect(near.length === 3 && /Mock Keys/.test(near[0]) && /km \(\d[\d,]* mi\) away/.test(near[0]), `nearest first: ${near[0]}`);
+  await page.type('#reef-search', 'atoll');
+  await waitMain(/1 reef region matches/);
+  const items = await page.$$eval('#list-heading ~ ul > li', (els) => els.map((e) => e.textContent));
+  expect(items.length === 1 && /Fixture Atoll/.test(items[0]), `search result: ${items.length}`);
+  expect(/Global bleaching events/.test(await mainText()) && /about 84%/.test(await mainText()), 'global events table');
+});
+
+await step('where your rain goes: miles along the way', async () => {
+  await go('/where-does-my-rain-go?place=new-york');
+  await waitMain(/Along the way/);
+  const legs = await page.$$eval('#legs-heading ~ ol > li', (els) => els.map((e) => e.textContent));
+  expect(legs.length === 5, `start, three rivers, outlet: ${legs.length}`);
+  expect(/Mile 0/.test(legs[0]) && /Mile 32/.test(legs[1]) && /Yahara River/.test(legs[1]), `first leg: ${legs[1]}`);
+  expect(/Mile 127/.test(legs[2]) && /Rock River/.test(legs[2]) && /Mile 636/.test(legs[3]) && /Mississippi River/.test(legs[3]), 'rivers with miles');
+  expect(/Mile 938/.test(legs[4]) && /Reaches the Gulf of Mexico/.test(legs[4]), `outlet: ${legs[4]}`);
+});
+
+await step('water cycle: diagram, yearly flows and residence times', async () => {
+  await go('/water-cycle');
+  await waitMain(/How much water moves each year/);
+  expect(!!(await page.$('main svg[role="img"][aria-label^="Diagram of the yearly water cycle"]')), 'labelled diagram');
+  const t = await mainText();
+  expect(/486,000 km³/.test(t) && /95 cm/.test(t) && /every 9 to 10 days/.test(t), 'flows worked out');
+  expect((await page.$$('#stay-heading ~ table tbody tr')).length === 10 && /20,000 years/.test(t), 'residence table');
+});
+
+await step('carbon cycle: carbon in the air now and natural flows', async () => {
+  await go('/carbon-cycle');
+  await waitMain(/billion tonnes of carbon/);
+  const t = await mainText();
+  expect(/Carbon in the air now/.test(t) && /more than at 280 ppm before industry/.test(t), 'live air carbon box');
+  expect((await page.$$('#moves-heading ~ ul > li')).length === 7, 'seven natural processes');
+  expect(/37,000 GtC/.test(t) && /15 to 40%/.test(t), 'stores kept, lifetime added');
+});
+
+await step('methane: growth chart, decades and full table', async () => {
+  await go('/methane');
+  await waitMain(/How fast it is rising/);
+  expect(await page.$('svg[aria-label^="Yearly rise in methane"]') !== null, 'yearly rise chart is drawn');
+  expect(await page.$eval('main', (m) => /Average rise per year, by decade/.test(m.textContent)), 'decade list shown');
+  expect(await page.$eval('main', (m) => /Show every year since \d{4}/.test(m.textContent)), 'every-year table toggle present');
+});
+
+await step('greenland-melt: seasons compared table', async () => {
+  await go('/greenland-melt');
+  await waitMain(/Seasons compared/);
+  const rows = await page.$$eval('[aria-label="Melt seasons compared, scrollable"] tbody tr', (r) => r.map((x) => x.querySelector('th').textContent));
+  expect(rows.includes('2012 (record)') && rows.includes('1981–2010 median'), 'table has 2012 and median rows');
+  expect(rows.length >= 3, 'at least three seasons compared');
+});
+
+await step('global-temperature: month by month and warming rate', async () => {
+  await go('/global-temperature');
+  await waitMain(/month by month/);
+  const n = await page.$$eval('[aria-label$="month by month, scrollable"] tbody tr', (r) => r.length);
+  expect(n >= 1 && n <= 12, 'one row per month of the latest year');
+  expect(await page.$eval('main', (m) => /How fast the world is warming/.test(m.textContent) && /per decade/.test(m.textContent)), 'warming rate section shown');
+});
+
+await step('climate: CO2 growth figures and links to climate pages', async () => {
+  await go('/climate');
+  await waitMain(/Against before the industrial age/);
+  expect(await page.$eval('main', (m) => /How fast carbon dioxide is rising, by decade/.test(m.textContent)), 'CO2 decade list shown');
+  for (const href of ['/methane', '/global-temperature', '/ozone-layer', '/greenland-melt']) {
+    expect(await page.$(`main a[href="${href}"]`) !== null, `links to ${href}`);
+  }
+});
+
+await step('ozone-layer: latest year rank and every-year table', async () => {
+  await go('/ozone-layer');
+  await waitMain(/largest ozone hole in \d+ years of records/);
+  const n = await page.$$eval('[aria-label="Ozone hole every year, scrollable"] tbody tr', (r) => r.length);
+  expect(n > 40, 'table lists every year since 1979');
+});
+
+await step('sky-chart: date and time picker fixes the moment', async () => {
+  await go('/sky-chart?place=new-york&at=2027-01-15T02:30:00.000Z');
+  await waitMain(/Back to now/);
+  const v = await page.$eval('main input[type="date"]', (e) => e.value);
+  expect(v === '2027-01-14', 'date input shows the local date of ?at= (New York)');
+  const t = await page.$eval('main input[type="time"]', (e) => e.value);
+  expect(t === '21:30', 'time input shows the local clock time');
+});
+await step('sky-chart: planets below the horizon with rise times', async () => {
+  await go('/sky-chart?place=new-york&at=2027-01-15T17:00:00.000Z');
+  await waitMain(/Below the horizon at/);
+  const txt = await page.$eval('main', (e) => e.textContent);
+  expect(/rises \d/.test(txt), 'at least one body lists a rise time');
+});
+await step('sun-today: flare activity section', async () => {
+  await go('/sun-today');
+  await waitMain(/How active is the Sun today\?/);
+  await waitMain(/X-ray level is/);
+  expect(!!(await page.$('#flares-heading')), 'flares section heading present');
+});
+await step('deep-sky-tonight: night picker, moon-down time and size column', async () => {
+  await go('/deep-sky-tonight?place=new-york&date=2027-01-07');
+  await waitMain(/on the night of Thursday, January 7, 2027/);
+  await waitMain(/Moon stays below the horizon all through the dark hours/);
+  const ths = await page.$$eval('main table th[scope="col"]', (a) => a.map((e) => e.textContent));
+  expect(ths.includes('Size'), 'Size column present');
+});
+await step('deep-sky-tonight: full-Moon night offers next new Moon', async () => {
+  await go('/deep-sky-tonight?place=new-york&date=2027-01-22');
+  await waitMain(/The Moon is up for all of the dark hours/);
+  await waitMain(/The next new Moon is on/);
+  expect(!!(await page.$('main button.underline')), 'Show that night button present');
+});
+await step('bright-satellites: 3-day switch', async () => {
+  await go('/bright-satellites?place=new-york&days=3');
+  await waitMain(/Next 3 days/);
+  const pressed = await page.$eval('main [aria-label="How far ahead"] button[aria-pressed="true"]', (e) => e.textContent);
+  expect(pressed === 'Next 3 days', '3-day button is pressed');
+  await waitMain(/in the next 3 days/);
+});
+await step('iss-transits: Tiangong included and 100-mile option', async () => {
+  await go('/iss-transits?place=new-york&r=100');
+  await waitMain(/International Space Station or China’s Tiangong station/);
+  const pressed = await page.$eval('main [aria-label="How far you would travel"] button[aria-pressed="true"]', (e) => e.textContent);
+  expect(pressed === '100 miles', '100-mile button pressed from ?r=100');
+  await waitMain(/within 100 miles of New York in the next 7 days/);
+});
+
+await step('planet-conjunctions: where to look from your place', async () => {
+  await go('/planet-conjunctions?place=new-york');
+  await waitMain(/you can see from New York in the next two years/);
+  const t = await mainText();
+  expect(/From New York: (best around|too low in the twilight)/.test(t), 'per-place viewing line on each pairing');
+  expect(/in the (evening|morning) sky, in [A-Z]/.test(t), 'morning/evening sky and constellation shown');
+  expect(/The Moon passing the planets, next 12 months/.test(t), 'Moon passes section present');
+  expect(!!(await page.$('input[type="checkbox"]')), 'Uranus and Neptune checkbox present');
+});
+
+await step('retrograde: check a date', async () => {
+  await go('/retrograde?d=2027-02-20');
+  await waitMain(/On Saturday, February 20, 2027: .*retrograde/);
+  const t = await mainText();
+  expect(/Mercury: Feb 9, 2027 to Mar 3, 2027/.test(t), 'Mercury loop for that date');
+  expect(/Mars: Jan 10, 2027 to Apr 1, 2027/.test(t), 'Mars loop for that date');
+});
+
+await step('milky-way-calendar: season and monthly table', async () => {
+  await go('/milky-way-calendar?place=new-york');
+  await waitMain(/Milky Way core season from New York/);
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) >= 12, 'a row for each month');
+});
+
+await step('moon-distance: distance on another date', async () => {
+  await go('/moon-distance?t=2016-11-14T06:23');
+  await waitMain(/On Monday, November 14, 2016 at 6:23/);
+  const t = await mainText();
+  expect(/Previous perigee: Nov 14, 2016/.test(t), 'apsides either side of the chosen moment');
+  expect(/(Moving away|Coming closer) at about [\d,]+ mph/.test(t), 'rate of change shown');
+  expect(/Closest of the next 12 months/.test(t), 'year extremes shown');
+});
+
+await step('moon-map-tonight: another night and southern view', async () => {
+  await go('/moon-map-tonight?d=2027-01-15&view=south');
+  await waitMain(/Friday, January 15, 2027: First quarter/);
+  const t = await mainText();
+  expect(/The week ahead on the terminator/.test(t), 'week-ahead list present');
+  expect(/Ptolemaeus \(sunrise\)/.test(t), 'central craters on the sunrise line at first quarter');
+  expect(/South up/.test(await page.$eval('main svg[role="img"]', (s) => s.getAttribute('aria-label'))), 'map turned for the southern hemisphere');
+});
+
+await step('brightest-stars: up tonight from your place', async () => {
+  await go('/brightest-stars?place=new-york');
+  await waitMain(/From New York: \d+ of the 25 (is|are) up/);
+  const t = await mainText();
+  expect(/never rise this far north: .*Canopus/.test(t), 'Canopus listed as never rising from New York');
+  expect(t.includes('Alpha Centauri') && !/\d+\s*Toliman/.test(t), 'Alpha Centauri counted once, Toliman not ranked on its own');
+  expect(t.includes('arc to Arcturus'), 'how-to-find notes shown');
+});
+
+await step('nearest-stars: table of all systems within 13 light years', async () => {
+  await go('/nearest-stars?place=new-york');
+  await waitMain(/All 27, nearest first/);
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) === 27, 'table has 27 systems');
+  const t = await mainText();
+  expect(t.includes('DX Cancri') && t.includes('GJ 1061'), 'missing systems added');
+  expect(/Alpha Centauri \(incl\. Proxima\).*Never rises here/s.test(await page.$eval('main table', (x) => x.textContent)), 'Alpha Centauri never rises from New York');
+});
+
+await step('dark-sky-places: forecast link for each place', async () => {
+  await go('/dark-sky-places?place=new-york');
+  await waitMain(/Closest to New York/);
+  expect((await page.$$eval('main a[href^="/stargazing-forecast?lat="]', (a) => a.length)) >= 13, 'a stargazing forecast link per listed place');
+});
+
+await step('night-sky-on-my-birthday: Sun constellation and later planets', async () => {
+  await go('/night-sky-on-my-birthday?place=new-york&d=2000-12-05&t=21:00');
+  await waitMain(/The Sun was in front of Ophiuchus/);
+  expect(/The Sun set at .* and rose again at /.test(await mainText()), 'sunset and sunrise shown');
+});
+
+await step('past-eclipses: local times and last eclipse answer', async () => {
+  await go('/past-eclipses?place=new-york');
+  await page.waitForFunction(() => /Last solar eclipse: /.test(document.querySelector('main')?.textContent ?? ''), { timeout: 60000 });
+  const t = await mainText();
+  expect(/April 8, 2024.*Partial solar eclipse, [89]\d% of the Sun covered/s.test(t), '2024 eclipse listed with coverage');
+  expect(/greatest at \d{1,2}:\d{2}\s?[AP]M with the Sun \d+° up/.test(t), 'local time and Sun height shown');
+  expect(/No total or annular solar eclipse has passed over New York since 1950/.test(t), 'no central eclipse over New York');
+});
+
+await step('planet-weight-age: answer, jump column and more worlds', async () => {
+  await go('/planet-weight-age?w=150&u=lb&more=1');
+  await waitMain(/150 lb on Earth is 24 lb on the Moon, 57 lb on Mars and 354 lb on Jupiter/);
+  const t = await mainText();
+  expect(t.includes('4,194 lb') && t.includes('Titan (moon of Saturn)'), 'Sun and big moons added with the switch');
+  expect(/jump reaches/.test(t) && t.includes('10 ft'), 'jump column');
+});
+
+await step('light-travel-time: date picker and closest/farthest table', async () => {
+  await go('/light-travel-time?date=2035-09-11&u=km');
+  await waitMain(/On September 11, 2035, sunlight took/);
+  await page.waitForFunction(() => !document.querySelector('main').textContent.includes('Working out'), { timeout: 20000 });
+  const t = await mainText();
+  expect(t.includes('Radio there and back') && t.includes('Sunlight reaches it in'), 'round-trip and sunlight columns');
+  expect(/Closest and farthest, \d{4} to \d{4}/.test(t) && t.includes(' km'), 'range table rendered in km');
+});
+
+await step('cosmic-timeline: converter and lifetime', async () => {
+  await go('/cosmic-timeline');
+  await waitMain(/66 million years ago falls on December 30/);
+  const t = await mainText();
+  expect(t.includes('Your 30 years take up the last 0.07 seconds'), 'lifetime on the calendar');
+  expect(t.includes('The first flowering plants'), 'new milestones listed');
+});
+
+await step('sunrise-on-other-planets: comparison table', async () => {
+  await go('/sunrise-on-other-planets');
+  await waitMain(/Sunrise on each world at a glance/);
+  expect((await page.$$eval('#compare-heading ~ div table tbody tr', (r) => r.length)) === 10, 'ten worlds in the comparison table');
+  const t = await mainText();
+  expect(t.includes('2.1 minutes') && t.includes('west'), 'Earth sunrise length and west-rising worlds');
+});
+
+await step('leap-seconds: clocks and full table', async () => {
+  await go('/leap-seconds');
+  await waitMain(/Atomic time, GPS time and UTC right now/);
+  const t = await mainText();
+  expect(t.includes('18 s ahead of UTC') && t.includes('37 s ahead of UTC'), 'GPS and TAI offsets');
+  expect((await page.$$eval('details table tbody tr', (r) => r.length)) === 27, 'all 27 leap seconds in the table');
+});
+
+await step('astrophotography: lens table and target picker', async () => {
+  await go('/astrophotography-calculator?s=ff&f=24&n=2.8&mp=24&d=0');
+  await waitMain(/Every lens on this camera/);
+  const t = await mainText();
+  expect(/NPF rule \(sharp at full size\)12 s/.test(t) && /500 rule \(fine for small prints and phones\)21 s/.test(t), 'NPF 12 s and 500 rule 21 s');
+  expect(/6\.1 px/.test(t), '500-rule drift of about 6 pixels shown');
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) === 9, 'nine lenses in the table');
+  expect((await page.$$('main select')).length === 2, 'sensor and target pickers present');
+});
+await step('shadow-length: chosen date, hourly table, height finder', async () => {
+  await go('/shadow-length?place=new-york&d=2026-06-21');
+  await waitMain(/Hour by hour, Sunday, June 21, 2026/);
+  const t = await mainText();
+  expect(/solar noon/.test(t), 'solar noon line shown');
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) >= 12, 'daylight hours listed');
+  expect(/How tall is it\?/.test(t), 'height-from-shadow tool present');
+  await go('/shadow-length?place=new-york&u=m');
+  await waitMain(/Height of the object \(meters\)/);
+});
+await step('telescope-calculator: Barlow and eyepiece table', async () => {
+  await go('/telescope-calculator?a=130&f=650&e=6&v=52&b=2');
+  await waitMain(/Every eyepiece on this telescope/);
+  const t = await mainText();
+  expect(/217×/.test(t), '2x Barlow with 6 mm gives 217x');
+  expect(/What fits in the view/.test(t) && /Full Moon/.test(t), 'field-fit list shown');
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) === 9, 'nine eyepieces listed');
+});
+await step('asteroid-impact-calculator: ground impact and air burst preset', async () => {
+  await go('/asteroid-impact-calculator?d=1000&v=17&t=stony&a=45');
+  await waitMain(/How far the air blast does damage/);
+  const t = await mainText();
+  expect(/magnitude 7\.8/.test(t), 'seismic magnitude 7.8 for 1 km at 17 km/s');
+  expect(/once every 537,000 years/.test(t), 'recurrence shown');
+  expect(/Windows shatter/.test(t), 'blast table shown');
+  await go('/asteroid-impact-calculator');
+  await waitMain(/Try:/);
+  await page.evaluate(() => [...document.querySelectorAll('main button')].find((b) => /Chelyabinsk/.test(b.textContent ?? ''))?.click());
+  await waitMain(/Tunguska blast of\s+1908 flattened/);
+  expect(page.url().includes('d=19'), 'preset sets diameter in URL');
+});
+await step('moon-phase-on-my-birthday: nearest phases and next birthdays', async () => {
+  await go('/moon-phase-on-my-birthday?d=1969-07-20');
+  await waitMain(/The Moon on your next birthdays/);
+  const t = await mainText();
+  expect(/new Moon of July 14, 1969/.test(t), 'nearest new Moon named');
+  expect(/full Moons have passed since then/.test(t), 'full-Moon count shown');
+  expect((await page.$$eval('main table tbody tr', (r) => r.length)) === 10, 'ten birthdays listed');
+});
+
+await step('spacecraft: Voyager 2 card, at-a-glance table, instrument status', async () => {
+  await go('/spacecraft');
+  await waitMain(/Voyager 2 is now/);
+  expect((await page.$$('#table-heading + div tbody tr')).length === 16, 'at-a-glance table has 16 rows');
+  expect((await page.$$('#instr-heading ~ div tbody tr')).length === 10, '10 Voyager instruments');
+  await waitMain(/of its 10 science instruments still on/);
+});
+
+await step('moon landing sites: sunlight at the site, full table', async () => {
+  await go('/moon-landing-sites');
+  await waitMain(/Apollo 11, 1969/);
+  expect(/^(The Sun is up at the site now; it sets there|It is night at the site now; the Sun rises there) /.test(await text('[data-testid="site-sun"]')), 'site sunlight line');
+  expect((await page.$$('#all-heading ~ div tbody tr')).length === 25, '25 near-side landings in the table');
+  await waitMain(/Chang’e 6 \(China, 2024\)/);
+  await page.evaluate(() => [...document.querySelectorAll('main tbody th button')].find((b) => /Apollo 17/.test(b.textContent ?? ''))?.click());
+  await waitMain(/Apollo 17, 1972/);
+});
+
+await step('satellite catalog: examples, years in orbit and inclination', async () => {
+  await go('/satellite-catalog');
+  await waitMain(/Every piece of the ISS’s first launch/);
+  await go('/satellite-catalog?q=hubble');
+  await waitMain(/1 result for “hubble”/);
+  await waitMain(/\d+ years in orbit/);
+  await waitMain(/tilted 28\.5° to the equator/);
+});
+
+await step('mars rover photos: sol today and sol/date converter', async () => {
+  await go('/mars-rover-photos');
+  await waitMain(/Perseverance in Jezero Crater today/);
+  expect(/Sol \d/.test(await text('[data-testid="sol-now-Curiosity"]')), 'Curiosity sol today');
+  expect(/sol 1000 ran from .*2023/.test(await text('[data-testid="sol-to-date"]')), 'Perseverance sol 1000 is in 2023');
+});
+
+await step('webb images: where Webb is now, instrument filter', async () => {
+  await go('/webb-images');
+  await waitMain(/Test Galaxy Field \(NIRCam Image\)/);
+  await page.waitForFunction(() => /\d[\d,]+ km/.test(document.querySelector('[data-testid="webb-where"]')?.textContent ?? ''), { timeout: 15000 });
+  await waitMain(/What each instrument sees/);
+  await page.evaluate(() => [...document.querySelectorAll('main [role=group] button')].find((b) => b.textContent === 'MIRI')?.click());
+  expect((await page.$$('main ul li img')).length === 1, 'MIRI filter leaves one release');
+});
+
+await step('radio blackout: bands at your place, flare list and R scale', async () => {
+  await go('/radio-blackout?place=new-york');
+  await waitMain(/Shortwave radio at your place/);
+  await waitMain(/(It is night in New York|The Sun is \d+° up in New York)/);
+  await waitMain(/Flares in the past 7 days/);
+  await waitMain(/R3 Strong/);
+});
+
+await step('fireballs: nearest to your place and the year table', async () => {
+  await go('/fireballs?place=new-york');
+  await waitMain(/The closest one on record to New York exploded 7,401 km to the west on Nov 2, 2026/);
+  await waitMain(/None in the record came within 1,000 km/);
+  await waitMain(/2 fireballs in 2026/);
+  await page.select('#fb-year', '2013');
+  await waitMain(/1 fireball in 2013/);
+  await page.select('#fb-year', 'all');
+  await page.select('#fb-sort', 'energy');
+  const first = await page.$eval('main [aria-label="Fireball reports, scrollable"] tbody tr', (el) => el.textContent ?? '');
+  expect(/440 kilotons/.test(first), 'most energetic first');
+});
+
+await step('gravitational waves: catalogue totals, months and all alerts', async () => {
+  await go('/gravitational-waves');
+  await waitMain(/490 confident detections in all, as of the GWTC-6\.0 catalogue/);
+  await waitMain(/Alerts per month/);
+  await waitMain(/Show all 2 alerts, weak ones included/);
+  expect(!(await text('main')).includes('S250901x'), 'retracted alert still hidden');
+});
+
+await step('launch history: tallies and filters', async () => {
+  await go('/launch-history');
+  await waitMain(/launches a week/);
+  await waitMain(/By rocket/);
+  await waitMain(/By launch company/);
+  await page.select('#launch-outcome', 'failed');
+  await waitMain(/1 launch shown/);
+  await page.select('#launch-outcome', 'all');
+  await page.select('#launch-company', 'Test Launch Company');
+  await waitMain(/1 launch shown/);
+});
+
+await step('space junk: shares and untracked debris by size', async () => {
+  await go('/space-junk');
+  await waitMain(/Dead satellites: 3,000 \(9%\)/);
+  await waitMain(/below 2,000 km: 29,000 \(83%\)/);
+  await waitMain(/230 million/);
+  await waitMain(/The worst single events/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
@@ -1006,7 +1587,7 @@ await step('ocean buoys: nearest stations and station lookup', async () => {
 await step('great lakes: four lakes against normal', async () => {
   await go('/great-lakes-water-levels');
   await waitMain(/Lake Ontario/);
-  expect((await page.$$('main section[aria-labelledby$="-h"]')).length === 4, 'four lake cards');
+  expect((await page.$$('main section[aria-labelledby$="-h"]:not([aria-labelledby="glance-h"])')).length === 4, 'four lake cards');
   expect(/the usual/.test(await mainText()), 'normal comparison');
 });
 
@@ -1447,8 +2028,8 @@ await step('fog and visibility: reading and fog spell', async () => {
 
 await step('planet conjunctions: list appears after calculation', async () => {
   await go('/planet-conjunctions');
-  await waitMain(/close pairings you can see in the next two years/, 30000);
-  expect((await page.$$('#list-heading + ol > li')).length > 0, 'pairings listed');
+  await waitMain(/Planet pairs: \d+ you can see from New York in the next two years/, 30000);
+  expect((await page.$$('#list-heading ~ ol > li')).length > 0, 'pairings listed');
 });
 
 await step('retrograde: now and upcoming', async () => {
@@ -1460,7 +2041,7 @@ await step('retrograde: now and upcoming', async () => {
 await step('Milky Way calendar: months listed', async () => {
   await go('/milky-way-calendar?place=new-york');
   await waitMain(/Month by month/, 45000);
-  expect((await page.$$('#cal-heading + ul > li')).length >= 12, '12 months');
+  expect((await page.$$('#cal-heading ~ div table tbody tr, #cal-heading ~ table tbody tr')).length >= 12, '12 months');
 });
 
 await step('moon distance: now, apsides and full moons', async () => {
@@ -1472,7 +2053,7 @@ await step('moon distance: now, apsides and full moons', async () => {
 await step('sunrise on other planets: eight worlds', async () => {
   await go('/sunrise-on-other-planets');
   await waitMain(/Mars/);
-  expect((await page.$$('main section[aria-labelledby$="-h"]')).length === 8, 'eight cards');
+  expect((await page.$$('main section[aria-labelledby$="-h"]')).length === 10, 'ten worlds, the Moon and Pluto included');
 });
 
 await step('telescope calculator: 26x and 2 degrees from defaults', async () => {
@@ -1546,7 +2127,7 @@ await step('water and carbon cycles: stores listed', async () => {
 await step('leap seconds: 27 dates and the 2027 change', async () => {
   await go('/leap-seconds');
   await waitMain(/May 20, 2027/);
-  expect(/List all 27 dates/.test(await mainText()), '27');
+  expect((await page.$$eval('details table tbody tr', (r) => r.length)) === 27, '27');
 });
 
 await step('constellations: index filter and a constellation page', async () => {
@@ -1582,8 +2163,8 @@ await step('sky on your birthday: summary and star chart link', async () => {
 
 await step('past eclipses: totals and list', async () => {
   await go('/past-eclipses?place=new-york');
-  await waitMain(/solar and \d+ lunar eclipses since 1950/, 45000);
-  expect((await page.$$('main ul.max-w-3xl > li')).length > 20, 'many eclipses');
+  await waitMain(/\d+ solar and \d+ lunar eclipses seen from New York since 1950/, 45000);
+  expect((await page.$$('main ul.max-w-4xl > li')).length > 20, 'many eclipses');
 });
 
 await step('moon landing sites: map and picker', async () => {
@@ -2692,8 +3273,8 @@ await step('Moon calendar in four languages, and the More menu', async () => {
 await step('methane: latest level and yearly table', async () => {
   await go('/methane');
   await waitMain(/parts per billion in August 2026/);
-  expect((await page.$$('main table tbody tr')).length === 12, 'twelve yearly rows');
-  await waitMain(/2025\s*1953\.7\s*8\.0/);
+  expect((await page.$$eval('main table', (t) => t[0].querySelectorAll('tbody tr').length)) === 12, 'twelve yearly rows');
+  await waitMain(/2025\s*1953\.7\s*\+8\.0/);
 });
 
 await step('iss transits: safety note and a computed answer', async () => {
