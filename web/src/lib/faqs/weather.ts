@@ -196,11 +196,19 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What are climate normals?',
       a: '30-year averages of temperature, rain and snow for each month, currently for 1991 to 2020, updated every ten years. They describe what is typical for a place.',
     },
+    {
+      q: 'Are there climate normals outside the US?',
+      a: 'National weather services publish normals for their main stations. For places without a US station, this page averages 1991–2020 from ERA5, a reconstruction of past weather, so you get a typical high, low and rainfall for each month anywhere in the world.',
+    },
   ],
   '/this-year-vs-normal': [
     {
       q: 'Is this year warmer than normal?',
-      a: 'The chart compares this year’s temperature and rain at your place with the 1991–2020 normal, day by day and so far this year.',
+      a: 'The page compares each month’s average temperature and rain at the nearest long-running US station with the 1991–2020 normal, and adds up the year so far. You can also look back at the last five years.',
+    },
+    {
+      q: 'Is this the warmest year on record where I live?',
+      a: 'The page ranks the year against every year in the station’s record over the same complete months, for example January to November, both for temperature and for rain and melted snow.',
     },
   ],
   '/how-has-my-climate-changed': [

@@ -1884,6 +1884,17 @@ const server = http.createServer((req, res) => {
         rows.push([`${y}-${mm}-${dd}`, String(y === 2015 ? 71 : 40 + (y % 7)), String(y === 1880 ? -2 : 28 + (y % 5)), y === 1990 ? '2.41' : 'T', y === 1947 ? '14.2' : '0.0', '44', '31']);
       return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
     }
+    if (p.elems?.[0]?.interval === 'mly' && p.elems.length === 2) {
+      // Whole record, monthly mean temperature and rain (SYNTHETIC): every year since 1871 cooler than this one, 1900 the wettest.
+      const nowD = new Date(NOW); const end = Number(p.edate.slice(0, 4)); const rows = [];
+      for (let y = Math.max(1871, Number(p.sdate.slice(0, 4))); y <= end; y++)
+        for (let m = 1; m <= 12; m++) {
+          const future = y === nowD.getUTCFullYear() && m > nowD.getUTCMonth();
+          const n = 33 + 22 * Math.sin(((m - 4) / 12) * 2 * Math.PI) + 22;
+          rows.push([`${y}-${String(m).padStart(2, '0')}`, future ? 'M' : (n - 3 + (y - 1871) * 0.01).toFixed(2), future ? 'M' : y === 1900 ? '9.00' : '3.50']);
+        }
+      return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+    }
     if (p.elems?.[0]?.interval === 'mly') {
       const y = Number(p.sdate.slice(0, 4)); const nowD = new Date(NOW);
       const rows = [];

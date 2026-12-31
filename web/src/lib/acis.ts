@@ -139,3 +139,21 @@ export async function loadMonthly(uid: number, year: number, signal: AbortSignal
     signal,
   );
 }
+
+/** Monthly mean temperature and total precipitation for the station's whole record, to the end of `endYear`; months with more than two missing days are left out. */
+export async function loadMonthlyRecord(uid: number, endYear: number, signal: AbortSignal) {
+  return acis(
+    'StnData',
+    {
+      uid,
+      // Before any station began, as loadSameDay does; years before the record starts come back missing.
+      sdate: '1840-01',
+      edate: `${endYear}-12`,
+      elems: [
+        { name: 'avgt', interval: 'mly', reduce: 'mean', maxmissing: 2 },
+        { name: 'pcpn', interval: 'mly', reduce: 'sum', maxmissing: 2 },
+      ],
+    },
+    signal,
+  );
+}

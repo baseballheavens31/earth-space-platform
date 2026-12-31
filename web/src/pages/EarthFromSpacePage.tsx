@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { GIBS_SATELLITES, gibsTileTemplate, recentImageryDays, type GibsSatellite } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -9,6 +9,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { GIBS_BASE } from '../lib/config';
 
 const ImageryMap = lazy(() => import('../components/ImageryMap'));
+/** Earliest day offered for each satellite: kept well inside each layer's archive on NASA GIBS. */
+const FIRST_DAY: Record<GibsSatellite, string> = { 'noaa-20': '2020-01-01', 'noaa-21': '2025-01-01' };
 const dayLabel = (iso: string) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(
     new Date(`${iso}T12:00:00Z`),
@@ -22,22 +24,31 @@ export default function EarthFromSpacePage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const days = useMemo(() => recentImageryDays(now, 7), [now]);
-  const [day, setDay] = useState<string | null>(null);
+  const [sp, setSp] = useSearchParams();
+  const dateId = useId();
   const [sat, setSat] = useState<GibsSatellite>('noaa-20');
-  const chosen = day && days.includes(day) ? day : days[0]!;
+  const asked = sp.get('d') ?? '';
+  // Any day from the satellite's first to yesterday; ISO dates compare correctly as text.
+  const chosen = /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= FIRST_DAY[sat] && asked <= days[0]! ? asked : days[0]!;
+  const setDay = (d: string | null) => {
+    const next = new URLSearchParams(sp);
+    if (d && d !== days[0]) next.set('d', d);
+    else next.delete('d');
+    setSp(next, { replace: true });
+  };
 
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Earth from space' }]}
         title="Earth from space"
-        lede="A true-colour picture of your part of the world, taken by weather satellites in the last week. Clouds, snow, smoke, dust, flooding and blooms all show up."
+        lede="A true-colour picture of your part of the world, taken by weather satellites yesterday, in the last week or on any day back to 2020. Clouds, snow, smoke, dust, flooding and blooms all show up."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       <section aria-labelledby="view-heading" className="mt-10">
         <h2 id="view-heading" className="text-3xl">
-          {mounted ? `${place.name} on ${dayLabel(chosen)}` : 'Your place from space'}
+          {mounted ? `${place.name} on ${dayLabel(chosen)}${days.includes(chosen) ? '' : `, ${chosen.slice(0, 4)}`}` : 'Your place from space'}
         </h2>
         <div className="mt-4 flex flex-wrap items-end gap-6">
           <fieldset>
@@ -56,6 +67,18 @@ export default function EarthFromSpacePage() {
               ))}
             </div>
           </fieldset>
+          <label htmlFor={dateId} className="text-sm">
+            <span className="block text-muted">Or any date (UTC)</span>
+            <input
+              id={dateId}
+              type="date"
+              min={FIRST_DAY[sat]}
+              max={days[0]}
+              value={mounted ? chosen : ''}
+              onChange={(e) => setDay(e.target.value || null)}
+              className="mt-1 rounded-md border border-border bg-surface px-2 py-1.5"
+            />
+          </label>
           <label className="text-sm">
             <span className="block text-muted">Satellite</span>
             <select

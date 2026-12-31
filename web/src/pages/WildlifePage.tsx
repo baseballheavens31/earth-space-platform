@@ -1,4 +1,5 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { fetchWildlifeNear } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
@@ -9,6 +10,9 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { GBIF_BASE } from '../lib/config';
+import { fetchWildlifeInMonth } from '../lib/wildlifeSeason';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const n = (x: number) => x.toLocaleString('en-US');
 
@@ -17,15 +21,31 @@ export default function WildlifePage() {
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const [sp, setSp] = useSearchParams();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // "This time of year": the current calendar month at the place, in each of the last five years.
+  const seasonal = sp.get('when') === 'month';
+  const month = Number(new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, month: 'numeric' }).format(now));
+  const setSeasonal = (on: boolean) => {
+    const next = new URLSearchParams(sp);
+    if (on) next.set('when', 'month');
+    else next.delete('when');
+    setSp(next, { replace: true });
+  };
   const q = usePolled(
     useCallback(
-      (signal: AbortSignal) => fetchWildlifeNear(place.lat, place.lon, new Date(), { signal, base: GBIF_BASE }),
-      [place.lat, place.lon],
+      (signal: AbortSignal) =>
+        seasonal
+          ? fetchWildlifeInMonth(place.lat, place.lon, new Date(), month, { signal, base: GBIF_BASE })
+          : fetchWildlifeNear(place.lat, place.lon, new Date(), { signal, base: GBIF_BASE }),
+      [place.lat, place.lon, seasonal, month],
     ),
     24 * 3_600_000,
     'wildlife records',
-    `${place.lat},${place.lon}`,
+    `${place.lat},${place.lon},${seasonal ? month : 'all'}`,
   );
+  const span = q.data ? (seasonal ? `in ${MONTHS[month - 1]} of the last five years (${q.data.years[0]} to ${q.data.years[1]})` : `in ${q.data.years[0]} and ${q.data.years[1]}`) : '';
   const top = q.data?.groups[0];
   const share = top && q.data!.totalRecords > 0 ? Math.round((top.records / q.data!.totalRecords) * 100) : 0;
 
@@ -34,9 +54,29 @@ export default function WildlifePage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Wildlife near you' }]}
         title="Wildlife near you"
-        lede="The birds, plants, insects and other life people have recorded within about 20 km of your place in the last two years, from the Global Biodiversity Information Facility."
+        lede="The birds, plants, insects and other life people have recorded within about 20 km of your place in the last two years, or only at this time of year, from the Global Biodiversity Information Facility."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
+
+      <fieldset className="mt-6">
+        <legend className="text-sm text-muted">Which records</legend>
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          {[
+            { on: false, label: 'All year, last two years' },
+            { on: true, label: mounted ? `This time of year: ${MONTHS[month - 1]}, last five years` : 'This time of year, last five years' },
+          ].map((o) => (
+            <button
+              key={String(o.on)}
+              type="button"
+              aria-pressed={seasonal === o.on}
+              onClick={() => setSeasonal(o.on)}
+              className={`rounded-md border px-2.5 py-1.5 text-sm ${seasonal === o.on ? 'border-trace bg-surface-2 font-medium' : 'border-border'}`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
 
       {q.loading && <LoadingBlock className="mt-8" label="Collecting records from GBIF…" />}
       {!q.data && q.error && !q.loading && (
@@ -47,12 +87,13 @@ export default function WildlifePage() {
       {q.data && (
         <>
           <p
+            aria-live="polite"
             className="mt-10 max-w-3xl border-l-4 border-trace-soft pl-5 font-display text-2xl leading-snug sm:text-3xl"
             style={{ fontWeight: 420 }}
           >
             {q.data.totalRecords === 0
-              ? `No openly licensed records within about 20 km of ${place.name} in ${q.data.years[0]} and ${q.data.years[1]}.`
-              : `${n(q.data.totalRecords)} records within about 20 km of ${place.name} in ${q.data.years[0]} and ${q.data.years[1]}${
+              ? `No openly licensed records within about 20 km of ${place.name} ${span}.`
+              : `${n(q.data.totalRecords)} records within about 20 km of ${place.name} ${span}${
                   top ? `, ${share}% of them ${top.name.toLowerCase()}` : ''
                 }.`}
           </p>
@@ -104,6 +145,13 @@ export default function WildlifePage() {
                 <dd className="mt-1 text-muted">
                   The counts show where people looked and what they reported, not how many animals or plants live there. Birds lead because
                   millions of birdwatchers log checklists; insects and fungi are under-recorded.
+                </dd>
+              </div>
+              <div className="border-t border-border pt-4">
+                <dt className="font-display text-xl">This time of year</dt>
+                <dd className="mt-1 text-muted">
+                  Migrant birds, insects and flowers come and go with the seasons. The month view counts only records from this calendar
+                  month, over five years so that quiet months still have enough, to show what people usually find now.
                 </dd>
               </div>
               <div className="border-t border-border pt-4">

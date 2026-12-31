@@ -70,15 +70,19 @@ export const TOOLS: Record<string, Faq[]> = {
       q: 'How can I add my own sightings?',
       a: 'Upload a photo to iNaturalist; the community helps identify it and research-grade records are shared with scientists through GBIF.',
     },
+    {
+      q: 'What wildlife can I see near me this month?',
+      a: 'Choose “This time of year” to count only records from the current calendar month in each of the last five years. Migrant birds, butterflies and wildflowers that are about now rise to the top.',
+    },
   ],
   '/earth-from-space': [
     {
       q: 'How can I see a satellite image of my house?',
-      a: 'Choose your place to see the latest daily image from NASA’s satellites. These show areas about 250 metres per pixel: good for clouds, smoke, snow and floods, but too coarse for buildings. Detailed images in map apps are older and come from commercial satellites and aircraft.',
+      a: 'Choose your place to see the latest daily image from NASA’s satellites. These show areas about 375 metres per pixel: good for clouds, smoke, snow and floods, but too coarse for buildings. Detailed images in map apps are older and come from commercial satellites and aircraft.',
     },
     {
       q: 'How often are new satellite images taken?',
-      a: 'NASA’s MODIS and VIIRS instruments photograph the whole planet every day. Clouds often hide the ground, so a clear view can take days.',
+      a: 'The VIIRS instruments on the NOAA-20 and NOAA-21 satellites photograph the whole planet every day, each crossing most places once around 1:30 p.m. local time. Clouds often hide the ground, so a clear view can take days.',
     },
   ],
   '/cloud-types': [

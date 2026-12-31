@@ -174,6 +174,13 @@ await step('earth from space: map loads imagery tiles and the day buttons switch
   expect((await buttons[2].evaluate((b) => b.getAttribute('aria-pressed'))) === 'true', 'day button not pressed');
 });
 
+await step('earth from space: any date from the address', async () => {
+  await go('/earth-from-space?place=tokyo&d=2024-03-15');
+  await page.waitForFunction(() => /Tokyo on Fri, Mar 15, 2024/.test(document.querySelector('#view-heading')?.textContent ?? ''), { timeout: 15000 });
+  expect((await page.$eval('main input[type="date"]', (i) => i.value)) === '2024-03-15', 'date input shows the day');
+  expect((await page.$$('main fieldset button[aria-pressed="true"]')).length === 0, 'no week button pressed');
+});
+
 await step('magnetic field: declination for the place and the world table', async () => {
   await go('/magnetic-declination?place=new-york');
   const h = await text('#here-heading');
@@ -404,6 +411,12 @@ await step('pictures: live Sun on space weather, storm map key, tsunami diagram,
   const cap = await text('figure figcaption');
   expect(/Photo: Test Photographer \(CC BY 4\.0\)/.test(cap), 'photo credit: ' + cap);
   expect((await page.$$('figure img[alt^="Photo of"]')).length === 1, 'only licensed photos shown');
+});
+
+await step('wildlife: this time of year', async () => {
+  await go('/wildlife?place=new-york&when=month');
+  await page.waitForFunction(() => /records within about 20 km of New York in \w+ of the last five years/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+  expect(/This time of year/.test(await page.$eval('main fieldset button[aria-pressed="true"]', (b) => b.textContent)), 'month view pressed');
 });
 
 await step('asteroids table lists approaches', async () => {
@@ -1360,12 +1373,32 @@ await step('weather records today: record cards with years', async () => {
 await step('climate normals: table of twelve months and chart', async () => {
   await go('/climate-normals?place=new-york');
   await waitMain(/A year at Testville International Airport/);
-  expect((await page.$$('main tbody tr')).length === 12, '12 months');
+  expect((await page.$$('main tbody tr')).length === 13, '12 months and the year');
+});
+
+await step('climate normals: worldwide averages, units switch and year row', async () => {
+  await go('/climate-normals?place=london');
+  await waitMain(/No US station here, so these are 1991–2020 averages from the ERA5 reanalysis/);
+  expect((await page.$$('main tbody tr')).length === 13, '12 months and the year');
+  expect(/°C/.test(await text('main table')), 'Celsius by default outside the US');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="°F and inches"]')).click();
+  await page.waitForFunction(() => /°F/.test(document.querySelector('main table')?.textContent ?? ''), { timeout: 5000 });
 });
 
 await step('this year vs normal: summary and month bars', async () => {
   await go('/this-year-vs-normal?place=new-york');
   await waitMain(/months ran warmer than normal/);
+});
+
+await step('this year vs normal: past year, rank on record and the numbers', async () => {
+  const ly = new Date().getFullYear() - 1;
+  await go(`/this-year-vs-normal?place=new-york&y=${ly}`);
+  await waitMain(/In the station’s record back to 1871/);
+  const t = await mainText();
+  expect(new RegExp(`${ly} vs normal`).test(t), 'past-year title');
+  expect(/warmest on record/.test(t) && /2nd wettest/.test(t), 'synthetic record: warmest, second wettest');
+  expect((await page.$$('#table-heading ~ div tbody tr')).length === 12, 'twelve months in the table');
+  expect((await page.$eval('main fieldset button[aria-pressed="true"]', (b) => b.textContent)) === String(ly), 'year button pressed');
 });
 
 await step('moon on your birthday: phase from the address and returns', async () => {
@@ -1458,7 +1491,22 @@ await step('asteroid impact: airburst for 20 m, crater for 1 km', async () => {
 await step('day and night map: map, night shading and place status', async () => {
   await go('/day-night-map?place=new-york');
   await waitMain(/New York is in/);
-  expect((await page.$$('main figure svg path')).length === 2, 'land and night');
+  expect((await page.$$('main figure svg path')).length === 5, 'land, night and three twilight bands');
+});
+
+await step('day and night map: another time, solstice jump and world cities', async () => {
+  await go('/day-night-map?place=new-york&t=2026-06-21T12:00');
+  await waitMain(/Showing Sun, Jun 21, 2026, 12:00\sPM in New York/);
+  expect(/New York (was|will be) in daylight/.test(await mainText()), 'noon in June is daylight');
+  const rows = await page.$$eval('#cities-heading ~ div tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 17, `17 cities: ${rows.length}`);
+  expect(rows.some((r) => /^Sydney.*Night/.test(r)) && rows.some((r) => /^London.*Daylight/.test(r)), 'Sydney at night, London in daylight');
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="1 hour later"]')).click();
+  await waitMain(/Showing Sun, Jun 21, 2026, 1:00\sPM in New York/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="December solstice"]')).click();
+  await waitMain(/Showing Mon, Dec 21, 2026, 3:50\sPM in New York/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Now"]')).click();
+  await waitMain(/Showing now/);
 });
 
 await step('fishing times: today and the week', async () => {

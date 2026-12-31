@@ -762,13 +762,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/climate-normals',
     title: 'Climate normals by month near me (1991\u20132020)',
     description:
-      'The typical high, low, rain and snow for every month at the nearest long-running weather station: NOAA\u2019s official 1991\u20132020 normals.',
+      'The typical high, low, rain and snow for every month: NOAA\u2019s official 1991\u20132020 normals at the nearest US station, and 1991\u20132020 averages anywhere else.',
   },
   {
     path: '/this-year-vs-normal',
     title: 'This year vs normal: temperature and rain near me',
     description:
-      'Month by month, how much warmer or cooler and wetter or drier this year has been at the nearest weather station, against the 1991\u20132020 normals.',
+      'Month by month, how much warmer or wetter this year has been at the nearest weather station than the 1991\u20132020 normals, and where it ranks on record.',
   },
   {
     path: '/moon-phase-on-my-birthday',
@@ -872,7 +872,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/day-night-map',
     title: 'Day and night world map: where the Sun is up right now',
     description:
-      'A live world map of where it is day and night right now, the point where the Sun is overhead, and whether your place is in daylight or twilight.',
+      'A live world map of day, twilight and night right now or at any date and time, the point where the Sun is overhead, and day or night in world cities.',
   },
   {
     path: '/fishing-times',

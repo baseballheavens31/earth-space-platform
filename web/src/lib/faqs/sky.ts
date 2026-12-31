@@ -444,6 +444,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'Why is the line between day and night curved?',
       a: 'The terminator is a great circle on the globe, tilted by the season. On a flat map it shows as a wave; it is straight from pole to pole only at the equinoxes.',
     },
+    {
+      q: 'Can I see day and night for another date or time?',
+      a: 'Yes. Pick a date and a time in your place’s time zone, step an hour at a time, or jump to this year’s solstices and equinoxes; the map and the table of world cities follow.',
+    },
   ],
   '/rainbow-forecast': [
     {
