@@ -52,6 +52,10 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'Do solar flares affect GPS and phones?',
       a: 'Strong flares and geomagnetic storms can reduce GPS accuracy, especially for precise uses such as surveying and farming. Mobile phones and ordinary GPS navigation are rarely affected noticeably.',
     },
+    {
+      q: 'Will a radio blackout affect shortwave where I am?',
+      a: 'Only if the Sun is up where you are, or your signal path crosses the sunlit side. Pick your place above to see the Sun’s height there and which ham bands are being absorbed now; lower frequencies and low-angle long-distance paths suffer most.',
+    },
   ],
   '/iss-tracker': [
     {
@@ -136,6 +140,10 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'Does space junk fall to Earth?',
       a: 'Yes, every day, but almost all of it burns up. Larger objects occasionally survive in pieces, usually falling into the ocean.',
     },
+    {
+      q: 'How many pieces of space debris are too small to track?',
+      a: 'The European Space Agency estimates about 1.5 million objects between 1 and 10 cm and about 230 million between 1 mm and 1 cm, all from a statistical model, since only objects around 10 cm and larger can be followed.',
+    },
   ],
   '/rocket-launch-schedule': [
     {
@@ -151,6 +159,10 @@ export const SPACE: Record<string, Faq[]> = {
     {
       q: 'How many rockets are launched each year?',
       a: 'Over 200 orbital launches a year worldwide recently, more than ever before, led by the United States and China. The page lists recent launches and their results.',
+    },
+    {
+      q: 'Which rocket launches the most?',
+      a: 'SpaceX’s Falcon 9, by a wide margin, mostly carrying Starlink satellites. The tables above count the last 100 launches by rocket and by company, with how many reached orbit.',
     },
   ],
   '/people-in-space': [
@@ -224,6 +236,10 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'I saw a fireball. What should I do?',
       a: 'Note the time, your location, the direction and height it travelled and how long it lasted, and report it to the American Meteor Society or International Meteor Organization. Several reports help work out where any meteorite fell.',
     },
+    {
+      q: 'Has a fireball exploded near me?',
+      a: 'Pick your place above to see the fireballs in the US government record nearest to you, with distance, direction, date and energy. Most explode over the ocean, so the nearest is often hundreds of kilometres away.',
+    },
   ],
   '/exoplanets': [
     {
@@ -243,6 +259,10 @@ export const SPACE: Record<string, Faq[]> = {
     {
       q: 'What are gravitational waves?',
       a: 'Ripples in space-time from massive objects accelerating, such as two black holes or neutron stars merging. They were first detected in 2015 by LIGO, which won the 2017 Nobel Prize in Physics.',
+    },
+    {
+      q: 'How many gravitational waves have been detected?',
+      a: 'About 490 confident detections, as of the GWTC-6.0 catalogue released in December 2026, which completes the fourth observing run (May 2023 to November 2025). Almost all are merging pairs of black holes.',
     },
     {
       q: 'How often are gravitational waves detected?',

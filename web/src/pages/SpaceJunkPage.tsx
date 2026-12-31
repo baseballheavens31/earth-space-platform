@@ -7,8 +7,11 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { OWNER_NAMES, parseSatcatCounts } from '../lib/serverCopies';
+import { BREAKUPS, ESA_SIZES, ESA_TOTALS, ESA_UPDATED, LIFETIMES, modelledPerTracked, shares } from '../lib/spaceJunk';
 
 const n = (v: number) => v.toLocaleString('en-US');
+const big = (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })} million` : n(v));
+const esaDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ESA_UPDATED}T00:00:00Z`));
 
 export default function SpaceJunkPage() {
   usePageTitle('Space junk: how many objects are in orbit around Earth');
@@ -24,6 +27,9 @@ export default function SpaceJunkPage() {
         ['Unknown', c.byType.UNK ?? 0, '#8a8f9c'],
       ] as [string, number, string][])
     : [];
+  const orbitPct = c ? shares([c.byOrbit.leo, c.byOrbit.meo, c.byOrbit.geo, c.byOrbit.heo], c.inOrbit) : [];
+  const partPct = c ? shares(parts.map((p) => p[1]), c.inOrbit) : [];
+  const perTracked = c ? modelledPerTracked(c.inOrbit) : null;
 
   return (
     <div>
@@ -55,7 +61,7 @@ export default function SpaceJunkPage() {
               {parts.map(([l, v, col]) => (
                 <li key={l} className="flex items-center gap-2">
                   <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm" style={{ background: col }} />
-                  {l}: <span className="tabular-nums">{n(v)}</span>
+                  {l}: <span className="tabular-nums">{n(v)}</span> <span className="text-sm text-muted">({partPct[parts.findIndex((p) => p[0] === l)]}%)</span>
                 </li>
               ))}
             </ul>
@@ -65,10 +71,10 @@ export default function SpaceJunkPage() {
             <section aria-labelledby="orbit-heading">
               <h2 id="orbit-heading" className="text-2xl">By orbit</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5">
-                <li>Low Earth orbit, below 2,000 km: {n(c.byOrbit.leo)}</li>
-                <li>Medium orbits, including GPS: {n(c.byOrbit.meo)}</li>
-                <li>Geostationary ring, about 35,786 km up: {n(c.byOrbit.geo)}</li>
-                <li>Long, stretched orbits: {n(c.byOrbit.heo)}</li>
+                <li>Low Earth orbit, below 2,000 km: {n(c.byOrbit.leo)} ({orbitPct[0]}%)</li>
+                <li>Medium orbits, including GPS: {n(c.byOrbit.meo)} ({orbitPct[1]}%)</li>
+                <li>Geostationary ring, about 35,786 km up: {n(c.byOrbit.geo)} ({orbitPct[2]}%)</li>
+                <li>Long, stretched orbits: {n(c.byOrbit.heo)} ({orbitPct[3]}%)</li>
               </ul>
             </section>
             <section aria-labelledby="own-heading">
@@ -81,12 +87,67 @@ export default function SpaceJunkPage() {
           </div>
         </>
       )}
+      <section aria-labelledby="size-heading" className="mt-12">
+        <h2 id="size-heading" className="text-2xl">Including what is too small to track</h2>
+        <p className="mt-3 max-w-prose">
+          Radar and telescopes can follow objects down to about 10 cm in low orbit. The European Space Agency estimates the rest with a statistical model of
+          every known launch, break-up and collision{perTracked ? `: about ${perTracked} objects of 1 cm or more for every object counted above` : ''}.
+        </p>
+        <div className="mt-4 max-w-3xl overflow-x-auto" role="region" aria-label="Estimated debris by size, scrollable" tabIndex={0}>
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">Estimated number of objects in Earth orbit by size, from ESA</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-3 font-medium">Size</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Estimated number</th>
+                <th scope="col" className="py-1 font-medium">What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ESA_SIZES.map((r) => (
+                <tr key={r.size} className="border-t border-border">
+                  <th scope="row" className="py-1.5 pr-3 font-medium">{r.size}</th>
+                  <td className="py-1.5 pr-3 tabular-nums">{big(r.count)}</td>
+                  <td className="py-1.5">{r.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-prose text-sm text-muted">
+          ESA Space Debris Office, figures updated {esaDate}. ESA also puts the total mass in orbit at more than {n(ESA_TOTALS.massTonnes)} tonnes, from more than{' '}
+          {ESA_TOTALS.fragmentations} break-ups, explosions and collisions so far. Its count of working satellites uses a different definition from the catalog above.
+        </p>
+      </section>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-2">
+        <section aria-labelledby="life-heading">
+          <h2 id="life-heading" className="text-2xl">How long it stays up</h2>
+          <p className="mt-3">The thin upper air slowly drags objects down, faster when the Sun is active. Height decides almost everything:</p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5">
+            {LIFETIMES.map((l) => <li key={l.height}>{l.height}: {l.stays}.</li>)}
+          </ul>
+          <p className="mt-3 text-sm text-muted">Figures from NASA’s Orbital Debris Program Office. Satellites in the geostationary ring never come down; at the end of their lives they are pushed a few hundred kilometres higher, out of the way.</p>
+        </section>
+        <section aria-labelledby="break-heading">
+          <h2 id="break-heading" className="text-2xl">The worst single events</h2>
+          <ul className="mt-3 list-none space-y-3 p-0">
+            {BREAKUPS.map((b) => (
+              <li key={b.year}>
+                <span className="font-medium">{b.year}:</span> {b.what}, leaving {b.pieces} tracked pieces.
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-muted">Many of those pieces are still in orbit, and the 2007 cloud, at around 850 km, will take decades to centuries to clear.</p>
+        </section>
+      </div>
+
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Why it matters</h2>
         <p className="mt-3">
           At orbital speed, about 28,000 km/h in low orbit, even a paint fleck can pit a window, and a bolt can wreck a satellite. Every collision or
           explosion makes more fragments, which is why operators now steer satellites out of the way of debris and lower old ones so they burn up.
-          Pieces smaller than about 10 cm are too small to track and are not counted here; there are thought to be around a million larger than 1 cm.
+          Pieces smaller than about 10 cm are too small to track and are not counted in the catalog figures above.
         </p>
         <p className="mt-3">Look up any object in the <Link to="/satellite-catalog">satellite catalog</Link>, or see <Link to="/starlink">Starlink trains</Link> tonight.</p>
         <p className="mt-4 text-sm text-muted">Data: CelesTrak satellite catalog (SATCAT), based on US Space Force tracking; counted daily on our server. Classified objects are not listed.</p>

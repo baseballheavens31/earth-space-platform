@@ -968,7 +968,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/radio-blackout',
     title: 'Radio blackout and GPS impact from solar flares right now',
     description:
-      'Whether a solar flare is causing a radio blackout now, the R1 to R5 level, a map of where shortwave radio is absorbed, and what it means for GPS.',
+      'Whether a solar flare is causing a radio blackout now, its R1 to R5 level, which shortwave bands are absorbed at your place, the absorption map and recent flares.',
   },
   {
     path: '/moon-map-tonight',
@@ -1022,7 +1022,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/fireballs',
     title: 'Fireballs: big meteors seen by US government sensors',
     description:
-      'Bright fireballs detected by US government sensors since 1988: where and how high each one exploded, how fast it was going and how much energy it released.',
+      'Bright fireballs seen by US government sensors since 1988: the ones nearest you, every report by year, and how high, fast and powerful each explosion was.',
   },
   {
     path: '/greenland-melt',
@@ -1040,19 +1040,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/gravitational-waves',
     title: 'Gravitational waves: the latest LIGO, Virgo and KAGRA alerts',
     description:
-      'Public alerts from the LIGO, Virgo and KAGRA gravitational-wave detectors: when black holes or neutron stars merged and how sure scientists are it was real.',
+      'Public LIGO, Virgo and KAGRA alerts: when black holes or neutron stars merged, how sure scientists are, alerts per month and how many have been detected.',
   },
   {
     path: '/launch-history',
     title: 'Recent rocket launches worldwide and how they went',
     description:
-      'The last 100 orbital rocket launches around the world: rocket, launch company, site, mission and whether each one reached orbit, with this year\u2019s total.',
+      'The last 100 orbital launches worldwide, with this year\u2019s total, success rates by rocket and company, and filters by country, company and outcome.',
   },
   {
     path: '/space-junk',
     title: 'Space junk: how many objects are in orbit around Earth',
     description:
-      'How many tracked objects circle Earth today, how many are working satellites, dead satellites, rocket stages and debris, which orbits they use and who owns them.',
+      'How many tracked objects circle Earth today: working and dead satellites, rocket stages and debris, by orbit and owner, plus the millions too small to track.',
   },
   {
     path: '/dark-sky-places',
