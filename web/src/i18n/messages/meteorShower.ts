@@ -25,8 +25,13 @@ export interface MeteorShowerMessages {
   loading: string;
 }
 
+/** The first text that fits the limit (60 characters for titles, 165 for descriptions), else the last. */
+const fit = (long: string, short: string, max = 60) => (long.length <= max ? long : short);
+/** German adjectives change after an article: "die Südlichen Delta-Aquariiden". */
+const deAfterArticle = (n: string) => n.replace(/^Südliche /, 'Südlichen ');
+
 const en: MeteorShowerMessages = {
-  metaTitle: (n, y) => `${n} ${y}: peak, best time and where to look`,
+  metaTitle: (n, y) => fit(`${n} ${y}: peak, best time and where to look`, `${n} ${y}: peak and best time to watch`),
   description: (n, y, z) =>
     (`When the ${n} meteor shower peaks in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.`.length <= 165 ? `When the ${n} meteor shower peaks in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.` : `When the ${n} peak in ${y}, the best time to watch from your place, how many meteors to expect (up to ${z} an hour) and the Moon and clouds.`),
   title: (n, y) => `${n} ${y}`,
@@ -57,9 +62,13 @@ const en: MeteorShowerMessages = {
 };
 
 const es: MeteorShowerMessages = {
-  metaTitle: (n, y) => `${n} ${y}: máximo, mejor hora y dónde mirar`,
+  metaTitle: (n, y) => fit(`${n} ${y}: máximo, mejor hora y dónde mirar`, `${n} ${y}: máximo y mejor hora`),
   description: (n, y, z) =>
-    `Cuándo es el máximo de las ${n} en ${y}, la mejor hora para verlas desde tu lugar, cuántos meteoros esperar (hasta ${z} por hora) y la Luna y las nubes.`,
+    fit(
+      `Cuándo es el máximo de las ${n} en ${y}, la mejor hora para verlas desde tu lugar, cuántos meteoros esperar (hasta ${z} por hora) y la Luna y las nubes.`,
+      `Cuándo es el máximo de las ${n} en ${y}, la mejor hora para verlas desde tu lugar, cuántos meteoros esperar (hasta ${z} por hora), Luna y nubes.`,
+      165,
+    ),
   title: (n, y) => `${n} ${y}`,
   lede: (n, p) =>
     `Las ${n} alcanzan su máximo hacia el ${p}. Aquí verás cuándo mirar desde tu lugar, cuántos meteoros esperar y cómo estarán la Luna y las nubes.`,
@@ -91,7 +100,7 @@ const es: MeteorShowerMessages = {
 };
 
 const pt: MeteorShowerMessages = {
-  metaTitle: (n, y) => `${n} ${y}: pico, melhor horário e onde olhar`,
+  metaTitle: (n, y) => fit(`${n} ${y}: pico, melhor horário e onde olhar`, `${n} ${y}: pico e melhor horário`),
   description: (n, y, z) =>
     `Quando é o pico das ${n} em ${y}, o melhor horário para ver do seu lugar, quantos meteoros esperar (até ${z} por hora) e a Lua e as nuvens.`,
   title: (n, y) => `${n} ${y}`,
@@ -124,12 +133,16 @@ const pt: MeteorShowerMessages = {
 };
 
 const de: MeteorShowerMessages = {
-  metaTitle: (n, y) => `${n} ${y}: Maximum, beste Zeit und Richtung`,
+  metaTitle: (n, y) => fit(`${n} ${y}: Maximum, beste Zeit und Richtung`, `${n} ${y}: Maximum und beste Zeit`),
   description: (n, y, z) =>
-    `Wann die ${n} ${y} ihr Maximum erreichen, die beste Zeit an Ihrem Ort, wie viele Sternschnuppen zu erwarten sind (bis ${z} pro Stunde), Mond und Wolken.`,
+    fit(
+      `Wann die ${deAfterArticle(n)} ${y} ihr Maximum erreichen, die beste Zeit an Ihrem Ort, wie viele Sternschnuppen zu erwarten sind (bis ${z} pro Stunde), Mond und Wolken.`,
+      `Wann die ${deAfterArticle(n)} ${y} ihr Maximum erreichen, die beste Zeit an Ihrem Ort, wie viele Sternschnuppen kommen (bis ${z} pro Stunde), Mond und Wolken.`,
+      165,
+    ),
   title: (n, y) => `${n} ${y}`,
   lede: (n, p) =>
-    `Die ${n} erreichen um den ${p} ihr Maximum. Hier sehen Sie, wann Sie an Ihrem Ort schauen sollten, wie viele Sternschnuppen kommen und wie Mond und Wolken stehen.`,
+    `Die ${deAfterArticle(n)} erreichen um den ${p} ihr Maximum. Hier sehen Sie, wann Sie an Ihrem Ort schauen sollten, wie viele Sternschnuppen kommen und wie Mond und Wolken stehen.`,
   facts: { peak: 'Maximum', active: 'Aktiv', rate: 'Rate im Maximum', speed: 'Geschwindigkeit', parent: 'Herkunft', radiant: 'Radiant' },
   activeRange: (a, b) => `${a} bis ${b}`,
   rateValue: (z) => `bis zu ${z} pro Stunde bei perfektem Himmel`,
@@ -158,9 +171,13 @@ const de: MeteorShowerMessages = {
 };
 
 const fr: MeteorShowerMessages = {
-  metaTitle: (n, y) => `${n} ${y} : pic, meilleure heure et où regarder`,
+  metaTitle: (n, y) => fit(`${n} ${y} : pic, meilleure heure et où regarder`, `${n} ${y} : pic et meilleure heure`),
   description: (n, y, z) =>
-    `Quand les ${n} culminent en ${y}, la meilleure heure pour les voir de chez vous, combien de météores attendre (jusqu’à ${z} par heure), la Lune et les nuages.`,
+    fit(
+      `Quand les ${n} culminent en ${y}, la meilleure heure pour les voir de chez vous, combien de météores attendre (jusqu’à ${z} par heure), la Lune et les nuages.`,
+      `Quand les ${n} culminent en ${y}, la meilleure heure pour les voir de chez vous, combien de météores (jusqu’à ${z} par heure), Lune et nuages.`,
+      165,
+    ),
   title: (n, y) => `${n} ${y}`,
   lede: (n, p) =>
     `Les ${n} culminent vers le ${p}. Voici quand regarder de chez vous, combien de météores attendre et comment seront la Lune et les nuages.`,

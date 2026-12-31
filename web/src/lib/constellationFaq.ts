@@ -1,7 +1,11 @@
 import type { Faq } from './faqs';
-import { bestMonthIndex, visibleLatitudes, type Constellation } from './constellations';
+import { bestMonthIndex, constellations, LATIN, visibleLatitudes, type Constellation } from './constellations';
+import { deepSkyIn, neighbours, ORIGIN, signpost, sizeRank } from './constellationGuide';
+import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** One decimal, with −0.01 shown as 0.0. */
+const mag1 = (x: number) => (Math.round(x * 10) / 10 || 0).toFixed(1);
 const lat = (x: number) => `${Math.abs(Math.round(x))}° ${x >= 0 ? 'N' : 'S'}`;
 
 /** Places people ask about, by latitude range of the populated area. */
@@ -65,12 +69,47 @@ export function constellationFaq(c: Constellation): Faq[] {
         (partly.length ? ` From ${list(partly)}, only part of it rises, or it rises only from the ${anyNorth < 90 ? 'southern' : 'northern'} part of the area, low on the horizon.` : ''),
     },
   ];
+  const en = CONSTELLATION_MESSAGES.en;
+  const size = sizeRank(c.abbr);
+  const next = neighbours(c.abbr).map((a) => LATIN[a] ?? a);
+  faqs.push({
+    q: `How big is ${c.latin}, and what is next to it?`,
+    a: `${c.latin} covers ${en.areaValue(Math.round(size.area).toLocaleString('en-US'), size.rank)} constellations. ${next.length ? `It borders ${list(next)}.` : ''}`.trim(),
+  });
+  const sp = signpost(c, constellations());
+  if (sp) {
+    const deg = Math.round(sp.sep);
+    const fists = Math.max(1, Math.round(sp.sep / 5) / 2);
+    faqs.push({
+      q: `How do you find ${c.latin}?`,
+      a:
+        (sp.own
+          ? `Start from ${sp.name}, its brightest star at magnitude ${mag1(sp.mag)}; the rest of the pattern is around it. `
+          : `Start from ${sp.name}, the nearest bright star: the middle of ${c.latin} is about ${deg}° away, roughly ${fists} ${fists === 1 ? 'fist' : 'fists'} held at arm’s length. `) +
+        `It is best placed on ${MONTHS[best]} evenings. The section above works out where it is tonight from your place, and the [star chart](/sky-chart) shows the whole sky.`,
+    });
+  }
+  const dso = deepSkyIn(c.abbr);
+  if (dso.length) {
+    const names = dso.slice(0, 4).map((d) => `${d.label}${d.name ? ` (${d.name})` : ''}`);
+    faqs.push({
+      q: `What deep-sky objects are in ${c.latin}?`,
+      a: `${dso.length === 1 ? 'The one on our list is' : `The ${dso.length > 4 ? 'brightest of the ' + dso.length + ' on our list are' : dso.length + ' on our list are'}`} ${list(names)}. ${dso[0]!.mag !== null && dso[0]!.mag <= 4.5 ? `${dso[0]!.label} can be seen without a telescope from a dark site; binoculars show it better.` : 'Binoculars or a small telescope and a dark sky are needed for most of them.'}`,
+    });
+  }
+  const origin = ORIGIN[c.abbr];
+  if (origin) {
+    faqs.push({
+      q: `Where does the name ${c.latin} come from?`,
+      a: `${c.english !== c.latin ? `The name means “the ${c.english}”. ` : ''}${en.origins[origin]}`,
+    });
+  }
   if (top) {
     faqs.push({
       q: `What is the brightest star in ${c.latin}?`,
       a: top.name
-        ? `${top.name}, at magnitude ${top.mag.toFixed(1)}${top.mag < 1.5 ? ', one of the brightest stars in the whole sky' : top.mag < 4 ? ', easy to see with the naked eye' : top.mag < 5 ? ', visible to the naked eye from a dark site' : ''}.${named.length > 1 ? ` Its other named stars include ${list(named.slice(1, 4).map((s) => s.name!))}.` : ''} ${c.latin} has ${c.stars.length} stars brighter than magnitude 5.`
-        : `Its brightest star has no traditional name; it shines at magnitude ${top.mag.toFixed(1)}${top.mag < 5 ? ', visible to the naked eye from a dark site' : ''}. ${c.latin} has ${c.stars.length} stars brighter than magnitude 5, so it is ${c.stars.length < 10 ? 'a faint constellation, best found from somewhere dark' : 'reasonably easy to trace away from city lights'}.`,
+        ? `${top.name}, at magnitude ${mag1(top.mag)}${top.mag < 1.5 ? ', one of the brightest stars in the whole sky' : top.mag < 4 ? ', easy to see with the naked eye' : top.mag < 5 ? ', visible to the naked eye from a dark site' : ''}.${named.length > 1 ? ` Its other named stars include ${list(named.slice(1, 4).map((s) => s.name!))}.` : ''} ${c.latin} has ${c.stars.length} stars brighter than magnitude 5.`
+        : `Its brightest star has no traditional name; it shines at magnitude ${mag1(top.mag)}${top.mag < 5 ? ', visible to the naked eye from a dark site' : ''}. ${c.latin} has ${c.stars.length} stars brighter than magnitude 5, so it is ${c.stars.length < 10 ? 'a faint constellation, best found from somewhere dark' : 'reasonably easy to trace away from city lights'}.`,
     });
   }
   return faqs;
