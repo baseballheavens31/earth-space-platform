@@ -184,6 +184,10 @@ export const SPACE: Record<string, Faq[]> = {
       q: 'How big was the asteroid that killed the dinosaurs?',
       a: 'About 10 km across. It made the Chicxulub crater in Mexico, about 180 km wide, 66 million years ago.',
     },
+    {
+      q: 'How far would the blast from an asteroid reach?',
+      a: 'For a rock that reaches the ground, the calculator gives the distances at which the air blast collapses buildings and breaks windows, using the method of the Earth Impact Effects Program. A 100-meter stony asteroid at 17 km/s would break windows out to about 45 km; a 1 km one, out to more than 400 km.',
+    },
   ],
   '/comets': [
     {

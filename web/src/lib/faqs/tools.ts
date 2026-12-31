@@ -40,6 +40,10 @@ export const TOOLS: Record<string, Faq[]> = {
       q: 'What is the NPF rule?',
       a: 'A stricter formula that also uses the sensor’s pixel size and the lens aperture, giving sharp stars on today’s cameras. It usually gives about half the 500-rule time.',
     },
+    {
+      q: 'Why do my stars still trail with the 500 rule?',
+      a: 'The 500 rule lets a star drift the same number of pixels whatever the lens, about 6 on a 24-megapixel full-frame camera and more on higher-resolution sensors. That shows as short lines when you zoom in. The NPF rule allows for pixel size and keeps the drift to about half that.',
+    },
   ],
   '/telescope-calculator': [
     {
@@ -49,6 +53,10 @@ export const TOOLS: Record<string, Faq[]> = {
     {
       q: 'What is the maximum useful magnification?',
       a: 'About twice the aperture in millimetres (50 times the aperture in inches), so about 200x for a 100 mm telescope. Beyond that the image gets dimmer and blurrier, and the air rarely allows more than about 250x anyway.',
+    },
+    {
+      q: 'What does a Barlow lens do?',
+      a: 'It multiplies the telescope’s focal length, by 2 for a 2× Barlow, so every eyepiece gives twice the power and half the field of view. It is a cheap way to double an eyepiece set, but it cannot raise the maximum useful power set by the aperture.',
     },
   ],
   '/fishing-times': [

@@ -726,7 +726,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/shadow-length',
     title: 'Shadow length calculator: how long is my shadow now?',
     description:
-      'The length and direction of the shadow cast by a person, pole or tree where you are, at any time today, from the Sun\u2019s exact height.',
+      'The length and direction of the shadow cast by a person, pole or tree where you are, at any time on any date, hour by hour, and a height from a shadow.',
   },
   {
     path: '/sun-path',
@@ -774,7 +774,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/moon-phase-on-my-birthday',
     title: 'What was the Moon phase on my birthday?',
     description:
-      'The Moon\u2019s phase on any date from 1700 to 2200, how much of it was lit, and the future birthdays when the same Moon returns.',
+      'The Moon\u2019s phase on any date from 1700 to 2200, how much was lit, the nearest full and new Moon, and the Moon on your next ten birthdays.',
   },
   {
     path: '/earthquake-risk',
@@ -860,13 +860,13 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/telescope-calculator',
     title: 'Telescope calculator: magnification, field of view and limits',
     description:
-      'Magnification, true field of view, exit pupil, faintest stars and finest detail for your telescope and eyepiece, with what each means.',
+      'Magnification, true field of view, exit pupil, faintest stars and finest detail for your telescope, eyepieces and Barlow, with what each eyepiece is good for.',
   },
   {
     path: '/asteroid-impact-calculator',
     title: 'Asteroid impact calculator: energy and crater size',
     description:
-      'Choose an asteroid\u2019s size, speed and type to see the energy it would release, whether it would explode in the air, and the crater it would leave.',
+      'Pick an asteroid\u2019s size, speed and type to see its energy, air burst or crater, the quake, how far the blast reaches and how often such impacts happen.',
   },
   {
     path: '/day-night-map',

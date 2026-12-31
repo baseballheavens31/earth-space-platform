@@ -116,6 +116,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'When will my birthday have the same Moon phase again?',
       a: 'Usually after 19 years. The Metonic cycle of 19 years is almost exactly 235 lunar months, so the Moon’s phase repeats on nearly the same calendar date.',
     },
+    {
+      q: 'Was there a full Moon when I was born?',
+      a: 'Enter your birth date: the page names the phase and how many days you were born from the nearest full and new Moon. A full Moon happens on only about one day in 29, so most birthdays fall on another phase.',
+    },
   ],
   '/sunrise-sunset': [
     {
@@ -477,6 +481,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'When is my shadow shortest?',
       a: 'At solar noon, when the Sun is highest, which is often not 12:00 on the clock because of time zones and daylight saving time.',
+    },
+    {
+      q: 'How can I find the height of a tree from its shadow?',
+      a: 'Measure the tree’s shadow, then either multiply it by the tangent of the Sun’s altitude at that moment, or measure the shadow of something of known height at the same time and scale: tree height = tree shadow × (known height ÷ its shadow). The calculator does both.',
     },
   ],
   '/day-night-map': [
