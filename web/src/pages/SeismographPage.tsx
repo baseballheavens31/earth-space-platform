@@ -260,7 +260,7 @@ export default function SeismographPage() {
             Station {r.station.net}.{r.station.sta}, {Math.round(r.station.km * 0.621371)} miles from {place.name}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {time(r.trace.startMs)} to {time(r.endMs)}, vertical broadband sensor.{' '}
+            {view === 'day' && day.data ? `${time(day.data.fromMs)} yesterday to ${time(day.data.endMs)} today` : `${time(r.trace.startMs)} to ${time(r.endMs)}`}, vertical broadband sensor.{' '}
             <a href={`https://ds.iris.edu/mda/${r.station.net}/${r.station.sta}/`} rel="noopener">
               About this station
             </a>

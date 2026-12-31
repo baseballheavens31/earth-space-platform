@@ -9,7 +9,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
 
-const SITE = 'https://earth-space-platform.vercel.app';
+const SITE = 'https://planetarynow.com';
 const WARNING_EVENTS = new Set([
   'Tornado Warning', 'Severe Thunderstorm Warning', 'Flash Flood Warning', 'Hurricane Warning', 'Tropical Storm Warning',
   'Storm Surge Warning', 'Tsunami Warning', 'Extreme Wind Warning', 'Blizzard Warning', 'Excessive Heat Warning', 'Extreme Heat Warning',
@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
   for (const s of (subs ?? []) as Record<string, string & number>[]) {
     try {
       const res = await fetch(`https://api.weather.gov/alerts/active?point=${s.lat},${s.lon}&status=actual`, {
-        headers: { Accept: 'application/geo+json', 'User-Agent': '(earth-space-platform.vercel.app, alerts)' },
+        headers: { Accept: 'application/geo+json', 'User-Agent': '(planetarynow.com, alerts)' },
       });
       if (!res.ok) continue;
       const json = await res.json();
