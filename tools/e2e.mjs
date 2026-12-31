@@ -1200,6 +1200,13 @@ await step('elevation outside the US: from the terrain model', async () => {
   await waitMain(/Copernicus 90 m terrain model/);
 });
 
+await step('rainfall totals outside the US: reanalysis with its own normal', async () => {
+  await go('/rainfall-totals?place=london');
+  await waitMain(/reanalysis estimates \(ERA5\) for London/);
+  await waitMain(/inches so far in \d{4}/);
+  await waitMain(/above normal \(160%\)/);
+});
+
 await step('questions people ask: shown on English pages, not on translations', async () => {
   await go('/earthquakes');
   await page.waitForSelector('#faq h3');

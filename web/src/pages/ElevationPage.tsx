@@ -7,7 +7,7 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { EPQS_BASE } from '../lib/config';
+import { EPQS_BASE, OPEN_METEO_FORECAST_BASE } from '../lib/config';
 
 // For scale: well-known heights in feet.
 const COMPARE: [string, number][] = [
@@ -27,7 +27,13 @@ export default function ElevationPage() {
   const q = usePolled(
     useCallback(
       async (signal: AbortSignal) => {
-        if (!covered) return null;
+        if (!covered) {
+          // Outside the US: Open-Meteo's elevation service (Copernicus 90 m terrain model, CC BY 4.0).
+          const r = await fetch(`${OPEN_METEO_FORECAST_BASE}/v1/elevation?latitude=${place.lat.toFixed(5)}&longitude=${place.lon.toFixed(5)}`, { signal });
+          if (!r.ok) throw new ProviderError('http', `The elevation service responded with an error (HTTP ${r.status}).`, r.status);
+          const m = Number(((await r.json()) as { elevation?: unknown[] }).elevation?.[0]);
+          return Number.isFinite(m) && m > -500 ? { ft: m / 0.3048, resolution: 90, source: 'copernicus' as const } : null;
+        }
         let res: Response;
         try {
           res = await fetch(`${EPQS_BASE}/json?x=${place.lon.toFixed(5)}&y=${place.lat.toFixed(5)}&units=Feet&wkid=4326`, { signal });
@@ -37,7 +43,7 @@ export default function ElevationPage() {
         if (!res.ok) throw new ProviderError('http', `The USGS elevation service responded with an error (HTTP ${res.status}).`, res.status);
         const j = (await res.json()) as { value?: unknown; resolution?: unknown };
         const ft = Number(j.value);
-        return Number.isFinite(ft) && ft > -1000 ? { ft, resolution: Number(j.resolution) || null } : null;
+        return Number.isFinite(ft) && ft > -1000 ? { ft, resolution: Number(j.resolution) || null, source: 'usgs' as const } : null;
       },
       [place.lat, place.lon, covered],
     ),
@@ -54,14 +60,13 @@ export default function ElevationPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Your place', to: '/place' }, { label: 'Elevation' }]}
         title="Elevation: how high am I?"
-        lede="The height above sea level of any spot in the US, from the US Geological Survey’s national elevation data, with what that height means for air, cooking and weather."
+        lede="The height above sea level of any spot in the world, from the US Geological Survey’s national elevation data in the US and the Copernicus terrain model elsewhere, with what that height means for air, cooking and weather."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {!covered && <p className="mt-8 text-muted">This uses USGS elevation data, which covers the US. Choose a US place, or enter its latitude and longitude.</p>}
-      {covered && q.loading && !q.data && <LoadingBlock label="Looking up the elevation…" />}
-      {covered && q.error && !q.data && <ErrorState title="Elevation is unavailable" message={q.error.message} onRetry={q.refresh} />}
-      {covered && q.data === null && !q.loading && !q.error && <p className="mt-8 text-muted">No elevation for this exact spot (it may be over water).</p>}
+      {q.loading && !q.data && <LoadingBlock label="Looking up the elevation…" />}
+      {q.error && !q.data && <ErrorState title="Elevation is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.data === null && !q.loading && !q.error && <p className="mt-8 text-muted">No elevation for this exact spot (it may be over water).</p>}
 
       {ft !== null && (
         <>
@@ -116,13 +121,17 @@ export default function ElevationPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">About the numbers</h2>
         <p className="mt-3">
-          Elevation is the ground height above mean sea level (NAVD 88), from the USGS 3D Elevation Program, mostly from aircraft laser scans accurate to within a
-          foot or two. Air pressure and boiling point are standard-atmosphere estimates; weather changes them a little day to day.
+          {q.data?.source === 'copernicus'
+            ? 'Elevation is the ground height above mean sea level from the Copernicus 90 m terrain model, made from satellite radar; in cities and forests it can include some of the height of buildings or trees, so it may be off by a few metres.'
+            : 'Elevation is the ground height above mean sea level (NAVD 88), from the USGS 3D Elevation Program, mostly from aircraft laser scans accurate to within a foot or two.'}{' '}
+          Air pressure and boiling point are standard-atmosphere estimates; weather changes them a little day to day.
         </p>
         <p className="mt-3">
           Near the coast, see the <Link to="/sea-level-rise-map">sea level rise map</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Source: US Geological Survey, Elevation Point Query Service (3D Elevation Program).</p>
+        <p className="mt-3 text-sm text-muted">
+          Sources: US Geological Survey, Elevation Point Query Service (3D Elevation Program), in the US; elsewhere the Copernicus DEM (90 m) via Open-Meteo (CC BY 4.0).
+        </p>
       </section>
     </div>
   );

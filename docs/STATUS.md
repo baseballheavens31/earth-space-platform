@@ -1165,3 +1165,7 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - /sky moved to /sky-tonight (308 redirect): "What's in the sky tonight: planets, Moon and space station". It no longer competes with /moon-phase-today for "moon phase tonight".
 - Barometer chart: day labels at the edges no longer cut off.
 - Checks for rounds 156–157: 352 unit tests, 207/207 e2e, 0 accessibility violations on the changed pages, 3475 pages with no broken links.
+
+## Round 158 (2026-12-31): elevation and rainfall for any place
+- /elevation: outside the US, Open-Meteo's elevation service (Copernicus DEM, 90 m, CC BY 4.0) instead of a dead end; the notes say which source and how accurate (satellite radar can include some building or tree height). Search description now "any spot in the world".
+- /rainfall-totals: where no US station reports (and everywhere outside the US), ERA5 reanalysis daily rain since 1991 (Open-Meteo archive) builds the same rows as the station data, each day with its own 1991–2020 normal, so the latest day, last 7 and 30 days, month and year so far all compare with normal. The page says these are reanalysis estimates (about five days behind, smoothing local downpours).

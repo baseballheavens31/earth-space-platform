@@ -574,7 +574,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/elevation',
     title: 'Elevation: how high above sea level am I?',
     description:
-      'Height above sea level for any spot in the US from USGS data, with what it means for air, boiling water and temperature, and how it compares.',
+      'Height above sea level for any spot in the world, from USGS data in the US and a satellite terrain model elsewhere, and what it means for air and boiling water.',
   },
   {
     path: '/sea-level-rise-map',

@@ -1,3 +1,4 @@
+import { inNwsCoverage } from '@esi/core';
 import { useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
@@ -7,10 +8,15 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { loadStationClimate } from '../lib/acis';
+import { OPEN_METEO_ARCHIVE_BASE } from '../lib/config';
+import { MODEL_STATION, rainRowsFromArchive } from '../lib/rainGlobal';
 import { lastReading, pctOfNormal, tidyAcisName, windowTotal, type DailyClimate, type WindowTotal } from '../lib/batch3';
 
 const inch = (v: number) => (v === 0 ? '0' : v < 0.01 ? 'trace' : v.toFixed(2));
-const dayName = (iso: string) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+const dayName = (iso: string) =>
+  new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${iso}T12:00:00Z`),
+  );
 
 function versus(t: WindowTotal | null): string {
   const p = pctOfNormal(t);
@@ -23,7 +29,9 @@ function versus(t: WindowTotal | null): string {
 function Bars({ rows }: { rows: DailyClimate[] }) {
   const last = rows.slice(-30);
   const max = Math.max(0.25, ...last.map((r) => r.pcpn ?? 0));
-  const W = 600, H = 140, bw = W / last.length;
+  const W = 600,
+    H = 140,
+    bw = W / last.length;
   return (
     <figure className="mt-4 max-w-2xl">
       <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full" role="img" aria-label="Daily rain and melted snow over the last 30 days.">
@@ -39,10 +47,16 @@ function Bars({ rows }: { rows: DailyClimate[] }) {
           );
         })}
         <line x1="0" x2={W} y1={H} y2={H} className="stroke-border" />
-        <text x="0" y={H + 16} className="fill-muted text-[12px]">{dayName(last[0]!.date)}</text>
-        <text x={W} y={H + 16} textAnchor="end" className="fill-muted text-[12px]">{dayName(last[last.length - 1]!.date)}</text>
+        <text x="0" y={H + 16} className="fill-muted text-[12px]">
+          {dayName(last[0]!.date)}
+        </text>
+        <text x={W} y={H + 16} textAnchor="end" className="fill-muted text-[12px]">
+          {dayName(last[last.length - 1]!.date)}
+        </text>
       </svg>
-      <figcaption className="text-sm text-muted">Each bar is one day’s rain and melted snow; the tallest is {max.toFixed(2)} in. Grey ticks are days with no report.</figcaption>
+      <figcaption className="text-sm text-muted">
+        Each bar is one day’s rain and melted snow; the tallest is {max.toFixed(2)} in. Grey ticks are days with no report.
+      </figcaption>
     </figure>
   );
 }
@@ -54,11 +68,21 @@ export default function RainfallTotalsPage() {
   const { place, setPlace } = usePlace();
   const q = usePolled(
     useCallback(
-      (s: AbortSignal) => {
+      async (s: AbortSignal) => {
         const t = new Date();
         const jan1 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
         const from = new Date(Math.min(jan1.getTime(), t.getTime() - 35 * 86_400_000));
-        return loadStationClimate(place.lat, place.lon, from, s);
+        const station = inNwsCoverage(place.lat, place.lon) ? await loadStationClimate(place.lat, place.lon, from, s).catch(() => null) : null;
+        if (station) return { ...station, source: 'station' as const };
+        // No US station (or outside the US): ERA5 reanalysis for this spot, with its own 1991–2020 daily normals.
+        const end = new Date(t.getTime() - 86_400_000).toISOString().slice(0, 10);
+        const r = await fetch(
+          `${OPEN_METEO_ARCHIVE_BASE}/v1/archive?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&start_date=1991-01-01&end_date=${end}&daily=precipitation_sum&precipitation_unit=inch&timezone=auto`,
+          { signal: s },
+        );
+        if (!r.ok) throw new Error(`Rain records unavailable (HTTP ${r.status})`);
+        const rows = rainRowsFromArchive(await r.json(), from.toISOString().slice(0, 10));
+        return rows ? { station: MODEL_STATION, rows, source: 'model' as const } : null;
       },
       [place.lat, place.lon],
     ),
@@ -76,7 +100,11 @@ export default function RainfallTotalsPage() {
       last: lastReading(d.rows, 'pcpn'),
       w7: windowTotal(d.rows, 'pcpn', 7),
       w30: windowTotal(d.rows, 'pcpn', 30),
-      mtd: windowTotal(d.rows.filter((r) => r.date.startsWith(monthKey)), 'pcpn', 'all'),
+      mtd: windowTotal(
+        d.rows.filter((r) => r.date.startsWith(monthKey)),
+        'pcpn',
+        'all',
+      ),
       ytd: windowTotal(ytdRows, 'pcpn', 'all'),
       wettest: d.rows.filter((r) => r.date.startsWith(year) && r.pcpn !== null).sort((a, b) => b.pcpn! - a.pcpn!)[0] ?? null,
       year,
@@ -88,7 +116,7 @@ export default function RainfallTotalsPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Rainfall totals' }]}
         title="Rainfall totals near me"
-        lede="How much rain fell at the nearest official weather station: yesterday, the last week and month, and so far this year, each against the 1991–2020 normal, from NOAA’s daily station records."
+        lede="How much rain fell at the nearest official weather station (or, outside the US, in reanalysis data for your spot): yesterday, the last week and month, and so far this year, each against the 1991–2020 normal, from NOAA’s daily station records."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -96,7 +124,7 @@ export default function RainfallTotalsPage() {
       {q.error && !d && <ErrorState title="Rain totals are unavailable" message={q.error.message} onRetry={q.refresh} />}
       {!q.loading && !q.error && d === null && (
         <p className="mt-6 max-w-prose border-l-4 border-border bg-surface px-5 py-4">
-          No reporting weather station near {place.name}. These daily records cover the United States and its territories.
+          No rain records for {place.name}: it may be over the sea.
         </p>
       )}
 
@@ -108,7 +136,9 @@ export default function RainfallTotalsPage() {
             </h2>
             {stats.ytd && versus(stats.ytd) && <p className="mt-1 text-lg">{versus(stats.ytd)} for the date.</p>}
             <p className="mt-2 text-sm text-muted">
-              {tidyAcisName(d.station.name)}, {Math.round(d.station.km * 0.621371)} miles from {place.name}
+              {d.source === 'model'
+                ? `No rain gauge reports here, so these are reanalysis estimates (ERA5) for ${place.name}`
+                : `${tidyAcisName(d.station.name)}, ${Math.round(d.station.km * 0.621371)} miles from ${place.name}`}
               {stats.last && `. Latest report: ${dayName(stats.last.date)}`}.
             </p>
           </section>
@@ -120,16 +150,30 @@ export default function RainfallTotalsPage() {
             <table className="mt-3 w-full max-w-2xl border-collapse text-left">
               <thead>
                 <tr className="border-b border-border text-sm text-muted">
-                  <th scope="col" className="py-2 font-medium">Period</th>
-                  <th scope="col" className="py-2 font-medium">Rain (in)</th>
-                  <th scope="col" className="py-2 font-medium">Normal (in)</th>
-                  <th scope="col" className="py-2 font-medium">Compared with normal</th>
+                  <th scope="col" className="py-2 font-medium">
+                    Period
+                  </th>
+                  <th scope="col" className="py-2 font-medium">
+                    Rain (in)
+                  </th>
+                  <th scope="col" className="py-2 font-medium">
+                    Normal (in)
+                  </th>
+                  <th scope="col" className="py-2 font-medium">
+                    Compared with normal
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {(
                   [
-                    [stats.last ? `Latest day (${dayName(stats.last.date)})` : 'Latest day', (() => { const t = windowTotal(d.rows, 'pcpn', 1); return t && { ...t, normal: null }; })()],
+                    [
+                      stats.last ? `Latest day (${dayName(stats.last.date)})` : 'Latest day',
+                      (() => {
+                        const t = windowTotal(d.rows, 'pcpn', 1);
+                        return t && { ...t, normal: null };
+                      })(),
+                    ],
                     ['Last 7 days', stats.w7],
                     ['Last 30 days', stats.w30],
                     ['This month so far', stats.mtd],
@@ -137,8 +181,13 @@ export default function RainfallTotalsPage() {
                   ] as [string, WindowTotal | null][]
                 ).map(([label, t]) => (
                   <tr key={label} className="border-b border-border">
-                    <th scope="row" className="py-2 pr-3 font-normal">{label}</th>
-                    <td className="py-2 tabular-nums">{t ? inch(t.total) : '—'}{t && t.reported < t.days ? '*' : ''}</td>
+                    <th scope="row" className="py-2 pr-3 font-normal">
+                      {label}
+                    </th>
+                    <td className="py-2 tabular-nums">
+                      {t ? inch(t.total) : '—'}
+                      {t && t.reported < t.days ? '*' : ''}
+                    </td>
                     <td className="py-2 tabular-nums">{t?.normal != null ? t.normal.toFixed(2) : '—'}</td>
                     <td className="py-2">{versus(t) || '—'}</td>
                   </tr>
@@ -161,14 +210,20 @@ export default function RainfallTotalsPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">About these totals</h2>
         <p className="mt-3">
-          Totals include melted snow and ice, the way official records count precipitation. Many stations read their gauge once a day in the morning, so a day’s
-          number can include rain from the evening before. Rain is patchy: a thunderstorm can drop an inch on one side of town and nothing on the other.
+          Totals include melted snow and ice, the way official records count precipitation. Many stations read their gauge once a day in the
+          morning, so a day’s number can include rain from the evening before. Rain is patchy: a thunderstorm can drop an inch on one side
+          of town and nothing on the other.
         </p>
         <p className="mt-3">
-          Normals are 1991–2020 averages for the station, added up day by day. For the forecast see <Link to="/weather">weather</Link>, for longer dry spells the{' '}
-          <Link to="/drought">drought monitor</Link> and <Link to="/drought-outlook">drought outlook</Link>, and for snow the <Link to="/snowfall-totals">snowfall totals</Link>.
+          Normals are 1991–2020 averages for the station, added up day by day. For the forecast see <Link to="/weather">weather</Link>, for
+          longer dry spells the <Link to="/drought">drought monitor</Link> and <Link to="/drought-outlook">drought outlook</Link>, and for
+          snow the <Link to="/snowfall-totals">snowfall totals</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Data: NOAA Regional Climate Centers (ACIS), daily station observations. Recent days are preliminary.</p>
+        <p className="mt-3 text-sm text-muted">
+          Data: NOAA Regional Climate Centers (ACIS), daily station observations, recent days preliminary. Where no station reports (and
+          outside the US): ERA5 reanalysis from the Copernicus Climate Change Service via Open-Meteo (CC BY 4.0), which runs about five days
+          behind and smooths out local downpours.
+        </p>
       </section>
     </div>
   );

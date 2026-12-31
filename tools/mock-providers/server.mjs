@@ -1151,6 +1151,17 @@ const server = http.createServer((req, res) => {
     return send(res, 200, JSON.stringify({ hourly: { time, ...hourly } }));
   }
   if (url.pathname === '/openmeteo/v1/archive') {
+    if (url.searchParams.get('daily') === 'precipitation_sum') {
+      // SYNTHETIC rain record for places without a US station: 0.05 in a day in 1991-2020, 0.08 a day since; the last 5 days not yet analysed.
+      const end = Date.parse(`${url.searchParams.get('end_date')}T00:00:00Z`);
+      const time = [], precipitation_sum = [];
+      for (let t = Date.UTC(1991, 0, 1); t <= end; t += 86400000) {
+        const iso = new Date(t).toISOString().slice(0, 10);
+        time.push(iso);
+        precipitation_sum.push(end - t < 5 * 86400000 ? null : Number(iso.slice(0, 4)) <= 2020 ? 0.05 : 0.08);
+      }
+      return send(res, 200, JSON.stringify({ daily: { time, precipitation_sum } }));
+    }
     if ((url.searchParams.get('daily') ?? '').includes('sunshine_duration')) {
       // Ten years with a Mediterranean pattern: June and September best for "mild", July and August for "warm".
       const HI = [12, 13, 16, 19, 23, 25, 31, 31, 25, 20, 15, 12], WET = [8, 7, 6, 5, 4, 2, 1, 1, 3, 6, 8, 9], SUN = [4, 5, 6, 8, 9, 11, 12, 11, 9, 6, 4, 3];
