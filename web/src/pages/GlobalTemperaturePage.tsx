@@ -4,6 +4,7 @@ import { PageHeader } from '../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
+import { monthRanks, ordinal, rankWords, trendPerDecade } from '../lib/climateRecords';
 import { MONTHS_LONG, loadGlobalTemp, preindustrialOffset, yearToDate, yearlyMeans, type TempYear } from '../lib/batch13';
 
 
@@ -53,7 +54,18 @@ export default function GlobalTemperaturePage() {
     const complete = years.filter((y) => y.months === 12);
     const ytd = yearToDate(months);
     const warmest = [...complete].sort((a, b) => b.anomaly - a.anomaly).slice(0, 10);
-    return { offset, complete, ytd, warmest, last: months.at(-1)! };
+    const last = months.at(-1)!;
+    const byMonth = monthRanks(months.map((m) => ({ year: m.year, month: m.month, value: m.anomaly })), last.year);
+    const pts = complete.map((y) => ({ year: y.year, value: y.anomaly }));
+    const lastFull = complete.at(-1)?.year ?? last.year - 1;
+    const since1975 = trendPerDecade(pts, 1975, lastFull);
+    const since1850 = trendPerDecade(pts, complete[0]?.year ?? 1850, lastFull);
+    const decades: { decade: number; anomaly: number }[] = [];
+    for (let d = Math.floor((complete[0]?.year ?? 1850) / 10) * 10; d + 9 <= lastFull; d += 10) {
+      const v = complete.filter((y) => y.year >= d && y.year <= d + 9);
+      if (v.length === 10) decades.push({ decade: d, anomaly: v.reduce((a, y) => a + y.anomaly, 0) / 10 });
+    }
+    return { offset, complete, ytd, warmest, last, byMonth, since1975, since1850, lastFull, decades: decades.slice(-6) };
   }, [months]);
 
   return (
@@ -73,7 +85,7 @@ export default function GlobalTemperaturePage() {
               {stats.ytd.through === 12 ? stats.ytd.year : `January to ${MONTHS_LONG[stats.ytd.through - 1]} ${stats.ytd.year}`}: {fmt(stats.ytd.anomaly - stats.offset)} warmer than before the industrial age
             </h2>
             <p className="mt-2">
-              That is {fmt(stats.ytd.anomaly)} ({fmtF(stats.ytd.anomaly)}) above the 20th-century average and the {stats.ytd.rank === 1 ? '' : `${ordinal(stats.ytd.rank)} `}warmest such stretch in {stats.ytd.of} years of
+              That is {fmt(stats.ytd.anomaly)} ({fmtF(stats.ytd.anomaly)}) above the 20th-century average and {rankWords(stats.ytd.rank, 'warmest')} such stretch in {stats.ytd.of} years of
               records. {MONTHS_LONG[stats.last.month - 1]} {stats.last.year} alone was {fmt(stats.last.anomaly - stats.offset)} above pre-industrial.
             </p>
           </section>
@@ -84,6 +96,56 @@ export default function GlobalTemperaturePage() {
               Each bar is one year’s global average against NOAA’s 1901–2000 average: blue cooler, red warmer. The dashed line marks the 1850–1900 average, the usual stand-in for pre-industrial.
             </figcaption>
           </figure>
+
+          {stats.byMonth.length > 0 && (
+            <section aria-labelledby="month-heading" className="mt-10">
+              <h2 id="month-heading" className="text-2xl">{stats.last.year} month by month</h2>
+              <p className="mt-2 max-w-prose">Each month against the same month of every year since {stats.complete[0]?.year ?? 1850}.</p>
+              <div className="mt-3 max-w-2xl overflow-x-auto" tabIndex={0} role="region" aria-label={`${stats.last.year} month by month, scrollable`}>
+                <table className="w-full text-left text-sm tabular-nums">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th scope="col" className="py-2 pr-4">Month</th>
+                      <th scope="col" className="py-2 pr-4">Above pre-industrial</th>
+                      <th scope="col" className="py-2 pr-4">Against 1901–2000</th>
+                      <th scope="col" className="py-2">Rank</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.byMonth.map((m) => (
+                      <tr key={m.month} className="border-b border-border">
+                        <th scope="row" className="py-1.5 pr-4 font-normal">{MONTHS_LONG[m.month - 1]}</th>
+                        <td className="py-1.5 pr-4">{fmt(m.value - stats.offset)}</td>
+                        <td className="py-1.5 pr-4">{fmt(m.value)}</td>
+                        <td className="py-1.5">{m.rank === 1 ? `Warmest ${MONTHS_LONG[m.month - 1]} on record` : `${ordinal(m.rank)} warmest of ${m.of}`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {stats.since1975 !== null && (
+            <section aria-labelledby="rate-heading" className="mt-10">
+              <h2 id="rate-heading" className="text-2xl">How fast the world is warming</h2>
+              <p className="mt-2 max-w-prose">
+                Since 1975 the trend has been {fmt(stats.since1975).replace('+', '')} per decade ({fmtF(stats.since1975).replace('+', '')}), against{' '}
+                {fmt(stats.since1850 ?? 0).replace('+', '')} per decade over the whole record since {stats.complete[0]?.year}
+                {stats.since1850 && stats.since1850 > 0 && stats.since1975 > stats.since1850 * 1.5 ? `, so recent warming is about ${(stats.since1975 / stats.since1850).toFixed(1)} times as fast` : ''}. These are straight-line trends through every complete year up to {stats.lastFull}.
+              </p>
+              {stats.decades.length > 0 && (
+                <ul className="mt-3 max-w-md space-y-1 tabular-nums">
+                  {stats.decades.map((d) => (
+                    <li key={d.decade} className="flex justify-between border-b border-border py-1">
+                      <span>{d.decade}s average</span>
+                      <span>{fmt(d.anomaly - stats.offset)} above pre-industrial</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           <section aria-labelledby="warm-heading" className="mt-10">
             <h2 id="warm-heading" className="text-2xl">Warmest years on record</h2>
@@ -114,7 +176,3 @@ export default function GlobalTemperaturePage() {
   );
 }
 
-function ordinal(n: number): string {
-  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
-}

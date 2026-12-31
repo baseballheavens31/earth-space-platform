@@ -7,6 +7,7 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { ordinal, rankOf } from '../lib/climateRecords';
 
 const NORTH_AMERICA_MKM2 = 24.7; // for scale: North America's area, million km²
 
@@ -28,7 +29,12 @@ export default function OzonePage() {
     const peak = ys.filter((y) => y.year >= 1995 && y.year <= 2010);
     const recent = ys.slice(-10);
     const avg = (a: typeof ys) => a.reduce((t, y) => t + y.areaMkm2, 0) / a.length;
-    return { latest, biggest, peakAvg: avg(peak), recentAvg: avg(recent), recentFrom: recent[0]!.year };
+    const areaRank = rankOf(ys, latest.year, (y) => y.areaMkm2)!;
+    const depthRank = rankOf(ys, latest.year, (y) => y.minDu, true)!;
+    const since1992 = ys.filter((y) => y.year >= 1992);
+    const smallRank = rankOf(since1992, latest.year, (y) => y.areaMkm2, true);
+    const lowest = [...ys].sort((a, b) => a.minDu - b.minDu)[0]!;
+    return { latest, biggest, lowest, areaRank, depthRank, smallRank, n1992: since1992.length, peakAvg: avg(peak), recentAvg: avg(recent), recentFrom: recent[0]!.year };
   }, [ys]);
 
   // Chart: bars of hole area per year.
@@ -75,6 +81,22 @@ export default function OzonePage() {
             </div>
           </dl>
 
+          <section aria-labelledby="rank-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
+            <h2 id="rank-heading" className="text-2xl">
+              {s.latest.year}: the {ordinal(s.areaRank.rank)} largest ozone hole in {s.areaRank.of} years of records
+            </h2>
+            <p className="mt-2">
+              {s.smallRank && s.smallRank.rank <= s.n1992 / 2
+                ? s.smallRank.rank === 1
+                  ? 'No year since 1992, when the hole reached its modern size, has had a smaller one. '
+                  : `Since 1992, when the hole reached its modern size, only ${s.smallRank.rank - 1} ${s.smallRank.rank - 1 === 1 ? 'year has' : 'years have'} had a smaller one. `
+                : ''}
+              The lowest ozone measured over Antarctica that season was {s.latest.minDu.toFixed(0)} Dobson units, the {ordinal(s.depthRank.rank)} lowest
+              on record (the lowest of all was {s.lowest.minDu.toFixed(0)} in {s.lowest.year}; about 220 is where scientists start calling it a hole).
+              {s.areaRank.rank <= 10 && ' A large hole is not by itself a sign the recovery has stalled: a cold, steady polar vortex makes a big hole even as the chemicals that cause it decline.'}
+            </p>
+          </section>
+
           <section aria-labelledby="chart-heading" className="mt-10">
             <h2 id="chart-heading" className="text-2xl">
               Size each year
@@ -109,6 +131,32 @@ export default function OzonePage() {
               ))}
             </svg>
           </section>
+          <details className="mt-6">
+            <summary className="cursor-pointer text-accent">Show every year as a table</summary>
+            <div className="mt-3 max-h-96 max-w-xl overflow-auto" tabIndex={0} role="region" aria-label="Ozone hole every year, scrollable">
+              <table className="w-full text-left text-sm tabular-nums">
+                <caption className="sr-only">Antarctic ozone hole each year: average area and lowest ozone, with ranks</caption>
+                <thead>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-2 pr-4">Year</th>
+                    <th scope="col" className="py-2 pr-4">Area (million km²)</th>
+                    <th scope="col" className="py-2 pr-4">Size rank</th>
+                    <th scope="col" className="py-2">Lowest ozone (DU)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...ys].reverse().map((y) => (
+                    <tr key={y.year} className="border-b border-border">
+                      <th scope="row" className="py-1.5 pr-4 font-normal">{y.year}</th>
+                      <td className="py-1.5 pr-4">{y.areaMkm2.toFixed(1)}</td>
+                      <td className="py-1.5 pr-4">{ordinal(rankOf(ys, y.year, (v) => v.areaMkm2)!.rank)} largest</td>
+                      <td className="py-1.5">{y.minDu.toFixed(0)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
           <div className="mt-4">
             <DataFreshness fetchedAt={q.data!.fetchedAt} generatedAt={null} sourceName="NASA Ozone Watch" copyStaleAfterMinutes={10 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
           </div>

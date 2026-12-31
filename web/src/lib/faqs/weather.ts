@@ -210,6 +210,10 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What is the 1.5 °C limit?',
       a: 'The goal in the 2015 Paris Agreement to limit warming to 1.5 °C above pre-industrial levels, measured as a 20-year average, not a single year.',
     },
+    {
+      q: 'How fast is the world warming?',
+      a: 'Roughly 0.2 °C per decade since the mid-1970s, several times the average rate since 1850. The page works out both trends from NOAA’s yearly record and shows each recent decade against pre-industrial.',
+    },
   ],
   '/climate': [
     {
@@ -220,11 +224,19 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'Is Arctic sea ice shrinking?',
       a: 'Yes. Late-summer Arctic sea ice now covers about 40% less area than in the early satellite years around 1980. Antarctic sea ice varies more and has been unusually low since 2016.',
     },
+    {
+      q: 'How fast is CO2 rising?',
+      a: 'More than 2 ppm a year on average since the 2010s, against under 1 ppm a year in the early 1960s. The page lists the average yearly rise for every decade at Mauna Loa and the rise of each year in its table.',
+    },
   ],
   '/methane': [
     {
       q: 'Why does methane matter?',
       a: 'Methane traps about 80 times more heat than CO2 over 20 years, though it breaks down in about a decade. It has caused roughly a third of warming so far. Sources include wetlands, farming, landfills and oil and gas.',
+    },
+    {
+      q: 'How fast is methane rising?',
+      a: 'The yearly rise fell close to zero around 2000, picked up again from 2007 and hit records in 2020 and 2021. The bar chart shows the rise of every year since NOAA’s global record began, and the list gives the average for each decade.',
     },
   ],
   '/ozone-layer': [
@@ -235,6 +247,10 @@ export const WEATHER: Record<string, Faq[]> = {
     {
       q: 'Why is the ozone hole over Antarctica?',
       a: 'The extreme cold there forms polar stratospheric clouds, where chlorine from CFCs is turned into a form that destroys ozone when sunlight returns in spring (September to November).',
+    },
+    {
+      q: 'How is the size of the ozone hole measured?',
+      a: 'As the area where the total ozone overhead falls below 220 Dobson units, averaged over 7 September to 13 October, when the hole is largest. NASA works it out from satellite measurements; the table above gives every year since 1979 with its rank.',
     },
   ],
   '/el-nino': [
@@ -251,6 +267,10 @@ export const WEATHER: Record<string, Faq[]> = {
     {
       q: 'How fast is Greenland melting?',
       a: 'The Greenland ice sheet has lost mass every year since the late 1990s, on average a few hundred billion tonnes a year, raising sea level by a little under 1 mm a year. The chart shows this season’s melt against the average.',
+    },
+    {
+      q: 'Is surface melt the same as ice loss?',
+      a: 'No. The chart counts the area where the surface is melting on a given day. Some meltwater refreezes in the snow, and Greenland also loses ice where glaciers break off into the sea, so a big melt season and a big loss of ice usually, but not always, go together.',
     },
   ],
   '/coral-bleaching': [

@@ -1,11 +1,13 @@
 import { useCallback, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { co2YearOnYear, decadeMean, fetchCo2, fetchGlobalTemperature, warmestYears, type Co2Month, type YearAnomaly } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { SeaIce } from '../components/SeaIce';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
+import { completeYears, decadeRises, PREINDUSTRIAL_CO2_PPM, sameMonthChanges } from '../lib/climateRecords';
 import { CLIMATE_CO2_URL, CLIMATE_TEMP_URL } from '../lib/config';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -150,12 +152,10 @@ export default function ClimatePage() {
   const lastYear = temp.data?.years.at(-1);
   const recent = temp.data && lastYear ? decadeMean(temp.data.years, lastYear.year - 9, lastYear.year) : null;
   const early = temp.data ? decadeMean(temp.data.years, 1880, 1909) : null;
-  const yearly = useMemo(() => {
-    if (!co2.data) return [];
-    const by = new Map<number, number[]>();
-    for (const m of co2.data.months) by.set(m.year, [...(by.get(m.year) ?? []), m.ppm]);
-    return [...by.entries()].filter(([, v]) => v.length === 12).map(([year, v]) => ({ year, ppm: v.reduce((a, b) => a + b, 0) / 12 }));
-  }, [co2.data]);
+  const co2Rows = useMemo(() => (co2.data ? co2.data.months.map((m) => ({ year: m.year, month: m.month, value: m.ppm })) : []), [co2.data]);
+  const yearly = useMemo(() => completeYears(co2Rows), [co2Rows]);
+  const co2Decades = useMemo(() => decadeRises(yearly), [yearly]);
+  const co2Change = useMemo(() => sameMonthChanges(co2Rows), [co2Rows]);
 
   return (
     <div>
@@ -185,9 +185,45 @@ export default function ClimatePage() {
               dioxide, {yoy.changePpm.toFixed(1)} ppm more than a year earlier and up from {co2.data.months[0]!.ppm.toFixed(0)} ppm when
               measurements began in {co2.data.months[0]!.year}.
             </p>
+            <dl className="mt-6 grid max-w-4xl gap-x-10 gap-y-4 sm:grid-cols-3">
+              <div className="border-t border-border pt-3">
+                <dt className="text-sm text-muted">Against before the industrial age</dt>
+                <dd className="mt-1 font-display text-2xl">{Math.round(((yoy.latest.ppm - PREINDUSTRIAL_CO2_PPM) / PREINDUSTRIAL_CO2_PPM) * 100)}% higher</dd>
+                <dd className="text-sm text-muted">about {PREINDUSTRIAL_CO2_PPM} ppm in 1750</dd>
+              </div>
+              {co2Change?.tenYears != null && (
+                <div className="border-t border-border pt-3">
+                  <dt className="text-sm text-muted">In ten years</dt>
+                  <dd className="mt-1 font-display text-2xl">+{co2Change.tenYears.toFixed(1)} ppm</dd>
+                  <dd className="text-sm text-muted">since {MONTHS[yoy.latest.month - 1]} {yoy.latest.year - 10}</dd>
+                </div>
+              )}
+              {co2Decades.length > 0 && (
+                <div className="border-t border-border pt-3">
+                  <dt className="text-sm text-muted">Average rise per year</dt>
+                  <dd className="mt-1 font-display text-2xl">
+                    {co2Decades.at(-1)!.meanRise.toFixed(1)} ppm in the {co2Decades.at(-1)!.decade}s
+                  </dd>
+                  <dd className="text-sm text-muted">against {co2Decades[0]!.meanRise.toFixed(1)} ppm in the {co2Decades[0]!.decade}s</dd>
+                </div>
+              )}
+            </dl>
             <div className="mt-8">
               <Co2Chart months={co2.data.months} />
             </div>
+            {co2Decades.length > 1 && (
+              <div className="mt-6">
+                <h3 className="text-xl">How fast carbon dioxide is rising, by decade</h3>
+                <ul className="mt-2 max-w-md space-y-1 tabular-nums">
+                  {co2Decades.map((d) => (
+                    <li key={d.decade} className="flex justify-between border-b border-border py-1">
+                      <span>{d.decade}s{d.partial ? ` (${d.years} years so far)` : ''}</span>
+                      <span>+{d.meanRise.toFixed(2)} ppm a year</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <details className="mt-4">
               <summary className="cursor-pointer text-accent">Show yearly averages as a table</summary>
               <div
@@ -206,13 +242,17 @@ export default function ClimatePage() {
                       <th scope="col" className="px-3 py-2 font-medium">
                         Average (ppm)
                       </th>
+                      <th scope="col" className="px-3 py-2 font-medium">
+                        Rise on year before (ppm)
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {[...yearly].reverse().map((r) => (
                       <tr key={r.year} className="border-t border-border">
                         <td className="px-3 py-1.5 tabular-nums">{r.year}</td>
-                        <td className="px-3 py-1.5 tabular-nums">{r.ppm.toFixed(2)}</td>
+                        <td className="px-3 py-1.5 tabular-nums">{r.mean.toFixed(2)}</td>
+                        <td className="px-3 py-1.5 tabular-nums">{r.rise === null ? '–' : `${r.rise >= 0 ? '+' : '−'}${Math.abs(r.rise).toFixed(2)}`}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -305,6 +345,22 @@ export default function ClimatePage() {
           September and Antarctic ice in February.
         </p>
         <SeaIce />
+      </section>
+
+      <section aria-labelledby="more-heading" className="mt-16">
+        <h2 id="more-heading" className="text-3xl">
+          More climate records
+        </h2>
+        <ul className="mt-4 grid max-w-4xl gap-x-10 gap-y-3 sm:grid-cols-2">
+          <li><Link to="/global-temperature">Global temperature</Link>: this year so far, month by month, and how fast the world is warming</li>
+          <li><Link to="/methane">Methane</Link>: the second greenhouse gas, and how fast it is rising</li>
+          <li><Link to="/ozone-layer">Ozone hole</Link>: its size every year since 1979</li>
+          <li><Link to="/greenland-melt">Greenland melt</Link>: this season’s surface melt against the record</li>
+          <li><Link to="/el-nino">El Niño and La Niña</Link>: the state of the Pacific now</li>
+          <li><Link to="/coral-bleaching">Coral bleaching</Link>: ocean heat stress on reefs</li>
+          <li><Link to="/sea-level-rise-map">Sea level rise map</Link>: what a higher sea would cover</li>
+          <li><Link to="/carbon-cycle">Carbon cycle</Link>: where the carbon goes</li>
+        </ul>
       </section>
 
       <section aria-labelledby="read-heading" className="mt-16">

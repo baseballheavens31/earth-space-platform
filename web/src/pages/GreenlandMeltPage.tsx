@@ -6,6 +6,7 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { meltSeasonSummary } from '../lib/climateRecords';
 import { doyToDate, meltTotal, parseMelt, peak } from '../lib/serverCopies';
 
 const dayFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -24,6 +25,17 @@ export default function GreenlandMeltPage() {
   // A season is over once it reaches late October, or when NSIDC has not published a newer year.
   const complete = lastDoy >= 300 || (cur !== undefined && cur < thisYear);
   const ratio = m && curSeries.length ? meltTotal(curSeries) / meltTotal(m.median.filter(([d]) => d <= lastDoy)) : null;
+
+  const compare = m && cur !== undefined
+    ? ([
+        [String(cur), curSeries],
+        ...(prev !== undefined ? [[String(prev), m.years[String(prev)] ?? []]] : []),
+        ['2012 (record)', m.years['2012'] ?? []],
+        ['1981–2010 median', m.median],
+      ] as [string, [number, number][]][])
+        .map(([label, series]) => ({ label, s: meltSeasonSummary(series, m.median, m.iceSheetKm2), year: label === '1981–2010 median' ? 2001 : Number(label.slice(0, 4)) }))
+        .filter((r) => r.s)
+    : [];
 
   const W = 760, H = 300, L = 56, R = 12, T = 12, B = 30;
   const maxKm2 = m ? Math.max(...Object.values(m.years).flat().map(([, v]) => v), ...m.median.map(([, v]) => v)) : 1;
@@ -88,6 +100,38 @@ export default function GreenlandMeltPage() {
               <span className="text-muted">Area with surface melt, square kilometres.</span>
             </figcaption>
           </figure>
+          {compare.length > 1 && (
+            <section aria-labelledby="cmp-heading" className="mt-10">
+              <h2 id="cmp-heading" className="text-2xl">Seasons compared</h2>
+              <p className="mt-2 max-w-prose text-muted">
+                Total melt adds up the melting area of every day {complete ? 'of the season' : `to ${dayFmt.format(doyToDate(cur, lastDoy))}`}, against the median season over the same days.
+              </p>
+              <div className="mt-3 max-w-3xl overflow-x-auto" tabIndex={0} role="region" aria-label="Melt seasons compared, scrollable">
+                <table className="w-full text-left text-sm tabular-nums">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th scope="col" className="py-2 pr-4">Season</th>
+                      <th scope="col" className="py-2 pr-4">Total melt vs median</th>
+                      <th scope="col" className="py-2 pr-4">Biggest melt day</th>
+                      <th scope="col" className="py-2 pr-4">Share of ice sheet</th>
+                      <th scope="col" className="py-2">Days with 10%+ melting</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {compare.map(({ label, s, year }) => (
+                      <tr key={label} className="border-b border-border">
+                        <th scope="row" className="py-1.5 pr-4 font-normal">{label}</th>
+                        <td className="py-1.5 pr-4">{s!.totalVsMedian === null ? '–' : `${Math.round(s!.totalVsMedian * 100)}%`}</td>
+                        <td className="py-1.5 pr-4">{dayFmt.format(doyToDate(year, s!.peakDoy))}, {Math.round(s!.peakKm2).toLocaleString('en-US')} km²</td>
+                        <td className="py-1.5 pr-4">{Math.round(s!.peakShare * 100)}%</td>
+                        <td className="py-1.5">{s!.daysOverTenth}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
         </>
       )}
       <section className="mt-12 max-w-prose">
