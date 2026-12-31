@@ -281,6 +281,18 @@ Queries: "comets visible now", "comet tonight". Leaders: TheSkyLive, In-The-Sky,
 ## Drought (/drought) — level
 Queries: "drought map", "drought monitor this week". Leaders: US Drought Monitor, drought.gov. Ours has the weekly national and state shares, change and level meanings from USDM. No change.
 
+## Constellations (/constellations) — improved (round 163)
+Queries: "constellations visible tonight", "constellations tonight". Leaders: Sky-Tonight.com, TheSkyLive, Constellation Guide, Star Walk. The top pages list what is up from your place with direction and set times; ours listed all 88 by best month and pointed to the star chart. Added "Up tonight from <place>": every constellation at least 20° up now (or 90 minutes after sunset), highest first, with height, direction and when it sets, in all five languages.
+
+## Starlink (/starlink) — ahead
+Queries: "starlink tonight", "starlink tracker". Leaders: FindStarlink, Star Walk, local news. Ours gives passes of the newest batches for your place, the next launch and the count in orbit. No change.
+
+## Yellowstone (/yellowstone) — ahead
+Queries: "yellowstone volcano status", "yellowstone earthquakes". Leaders: USGS YVO pages. Ours puts the alert level, the last 30 days of earthquakes and Old Faithful's predictions on one page. No change.
+
+## Sun path (/sun-path) — level
+Queries: "sun path calculator", "sun path chart". Leaders: SunCalc, University of Oregon SRML, Omni. Ours draws the year's paths for your place with solar panel tilt, and links the shadow length calculator. No change.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

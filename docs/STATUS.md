@@ -1189,3 +1189,5 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Checks: 356 unit tests, 211/211 e2e, 0 accessibility violations on both pages, 3475 pages with no broken links.
 
 - Round 162: night sky this month and /month pages show each full Moon's distance, mark the year's closest full Moon as the supermoon, and list Earth's perihelion and aphelion (all five languages). SERP notes for night sky, El Niño, comets and drought.
+
+- Round 163: /constellations opens with "Up tonight from <place>": constellations 20° or more up now or 90 minutes after sunset, with height, direction and setting time (five languages, e2e step). SERP notes for constellations, Starlink, Yellowstone and sun path.

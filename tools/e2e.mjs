@@ -907,6 +907,16 @@ await step('frost dates: nearest station and safe planting date', async () => {
   expect(/Tonight \(low 31°\)/.test(await page.$eval('#frost-forecast', (e) => e.textContent)), 'frost in the forecast');
 });
 
+await step('constellations: up tonight from your place', async () => {
+  await go('/constellations?place=sydney');
+  await waitMain(/Up tonight from Sydney/);
+  const items = await page.$$eval('#up-tonight li', (l) => l.map((x) => x.innerText));
+  expect(items.length > 5, 'several constellations listed');
+  expect(items.every((t) => /up in the|almost overhead/.test(t) && /sets |never sets/.test(t)), 'height, direction and setting time on each');
+  await go('/es/constelaciones?place=london');
+  await waitMain(/Visibles esta noche desde Londres/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

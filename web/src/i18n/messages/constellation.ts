@@ -52,6 +52,15 @@ export interface ConstellationMessages {
   and: string;
   listCredit: string;
   inEnglish: string;
+  tonightHeading: (place: string) => string;
+  tonightLede: (when: string, isNow: boolean) => string;
+  height: (deg: number, dir: string) => string;
+  sets: (time: string) => string;
+  neverSets: string;
+  overhead: string;
+  tonightNone: string;
+  dirs: Record<'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW', string>;
+  tonightNote: string;
 }
 
 const en: ConstellationMessages = {
@@ -102,6 +111,15 @@ const en: ConstellationMessages = {
   and: 'and the stars themselves on',
   listCredit: 'Star and line data: d3-celestial (BSD-3), stars to magnitude 5. Boundaries from the IAU, via astronomy-engine.',
   inEnglish: '',
+  tonightHeading: (p) => `Up tonight from ${p}`,
+  tonightLede: (w, now) => (now ? `Constellations at least 20° above the horizon right now (${w}), highest first.` : `Constellations at least 20° above the horizon at ${w}, about an hour and a half after sunset, highest first.`),
+  height: (d, dir) => `${d}° up in the ${dir}`,
+  sets: (t) => `sets ${t}`,
+  neverSets: 'never sets from here',
+  overhead: 'almost overhead',
+  tonightNone: 'No constellation centre is 20° up at that time from here.',
+  dirs: { N: 'north', NE: 'north-east', E: 'east', SE: 'south-east', S: 'south', SW: 'south-west', W: 'west', NW: 'north-west' },
+  tonightNote: 'Heights and directions are for the middle of each constellation; big ones such as Hydra or Eridanus spread far either side.',
 };
 
 const es: ConstellationMessages = {
@@ -153,6 +171,15 @@ const es: ConstellationMessages = {
   and: 'y las estrellas en sí en',
   listCredit: 'Datos de estrellas y figuras: d3-celestial (BSD-3), estrellas hasta magnitud 5. Límites de la UAI, vía astronomy-engine.',
   inEnglish: ' (en inglés)',
+  tonightHeading: (p) => `Visibles esta noche desde ${p}`,
+  tonightLede: (w, now) => (now ? `Constelaciones a 20° o más sobre el horizonte ahora mismo (${w}), de la más alta a la más baja.` : `Constelaciones a 20° o más sobre el horizonte a las ${w}, una hora y media después de la puesta de sol, de la más alta a la más baja.`),
+  height: (d, dir) => `a ${d}° de altura, hacia el ${dir}`,
+  sets: (t) => `se pone a las ${t}`,
+  neverSets: 'no se pone nunca desde aquí',
+  overhead: 'casi en el cenit',
+  tonightNone: 'A esa hora ningún centro de constelación está a 20° de altura desde aquí.',
+  dirs: { N: 'norte', NE: 'noreste', E: 'este', SE: 'sureste', S: 'sur', SW: 'suroeste', W: 'oeste', NW: 'noroeste' },
+  tonightNote: 'Alturas y direcciones del centro de cada constelación; las grandes, como Hidra o Erídano, se extienden mucho a ambos lados.',
 };
 
 const pt: ConstellationMessages = {
@@ -204,6 +231,15 @@ const pt: ConstellationMessages = {
   and: 'e as próprias estrelas em',
   listCredit: 'Dados de estrelas e figuras: d3-celestial (BSD-3), estrelas até magnitude 5. Limites da UAI, via astronomy-engine.',
   inEnglish: ' (em inglês)',
+  tonightHeading: (p) => `Visíveis esta noite em ${p}`,
+  tonightLede: (w, now) => (now ? `Constelações a 20° ou mais acima do horizonte agora (${w}), da mais alta para a mais baixa.` : `Constelações a 20° ou mais acima do horizonte às ${w}, cerca de uma hora e meia após o pôr do sol, da mais alta para a mais baixa.`),
+  height: (d, dir) => `a ${d}° de altura, a ${dir}`,
+  sets: (t) => `se põe às ${t}`,
+  neverSets: 'nunca se põe daqui',
+  overhead: 'quase no zênite',
+  tonightNone: 'Nesse horário, nenhum centro de constelação está a 20° de altura daqui.',
+  dirs: { N: 'norte', NE: 'nordeste', E: 'leste', SE: 'sudeste', S: 'sul', SW: 'sudoeste', W: 'oeste', NW: 'noroeste' },
+  tonightNote: 'Alturas e direções do centro de cada constelação; as grandes, como Hidra ou Erídano, se estendem bastante para os dois lados.',
 };
 
 const de: ConstellationMessages = {
@@ -255,6 +291,15 @@ const de: ConstellationMessages = {
   and: 'die Sterne selbst zeigt die Seite über',
   listCredit: 'Stern- und Liniendaten: d3-celestial (BSD-3), Sterne bis Größenklasse 5. Grenzen der IAU, über astronomy-engine.',
   inEnglish: ' (auf Englisch)',
+  tonightHeading: (p) => `Heute Nacht sichtbar von ${p}`,
+  tonightLede: (w, now) => (now ? `Sternbilder mindestens 20° über dem Horizont, jetzt gerade (${w}), das höchste zuerst.` : `Sternbilder mindestens 20° über dem Horizont um ${w}, etwa anderthalb Stunden nach Sonnenuntergang, das höchste zuerst.`),
+  height: (d, dir) => `${d}° hoch im ${dir}`,
+  sets: (t) => `geht um ${t} unter`,
+  neverSets: 'geht von hier nie unter',
+  overhead: 'fast im Zenit',
+  tonightNone: 'Zu dieser Zeit steht von hier kein Sternbildzentrum 20° hoch.',
+  dirs: { N: 'Norden', NE: 'Nordosten', E: 'Osten', SE: 'Südosten', S: 'Süden', SW: 'Südwesten', W: 'Westen', NW: 'Nordwesten' },
+  tonightNote: 'Höhe und Richtung gelten für die Mitte jedes Sternbilds; große wie Wasserschlange oder Eridanus reichen weit nach beiden Seiten.',
 };
 
 /** "de février", "d’octobre". */
@@ -309,6 +354,15 @@ const fr: ConstellationMessages = {
   and: 'et les étoiles elles-mêmes sur',
   listCredit: 'Données des étoiles et des figures : d3-celestial (BSD-3), étoiles jusqu’à la magnitude 5. Limites de l’UAI, via astronomy-engine.',
   inEnglish: ' (en anglais)',
+  tonightHeading: (p) => `Visibles cette nuit depuis ${p}`,
+  tonightLede: (w, now) => (now ? `Constellations à 20° ou plus au-dessus de l’horizon en ce moment (${w}), de la plus haute à la plus basse.` : `Constellations à 20° ou plus au-dessus de l’horizon à ${w}, environ une heure et demie après le coucher du Soleil, de la plus haute à la plus basse.`),
+  height: (d, dir) => `à ${d}° de hauteur, vers le ${dir}`,
+  sets: (t) => `se couche à ${t}`,
+  neverSets: 'ne se couche jamais d’ici',
+  overhead: 'presque au zénith',
+  tonightNone: 'À cette heure, aucun centre de constellation n’est à 20° de hauteur d’ici.',
+  dirs: { N: 'nord', NE: 'nord-est', E: 'est', SE: 'sud-est', S: 'sud', SW: 'sud-ouest', W: 'ouest', NW: 'nord-ouest' },
+  tonightNote: 'Hauteurs et directions du centre de chaque constellation ; les grandes, comme l’Hydre ou l’Éridan, s’étendent loin de part et d’autre.',
 };
 
 export const CONSTELLATION_MESSAGES: Record<Locale, ConstellationMessages> = { en, es, pt, de, fr };
