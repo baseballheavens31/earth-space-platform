@@ -9,10 +9,11 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { intensity } from '../lib/batch2';
 import { USGS_BASE } from '../lib/config';
+import { feltWords, newerThanFelt } from '../lib/feltCheck';
 import { formatMag, formatRelative } from '../lib/format';
 
-async function query(params: Record<string, string>, signal: AbortSignal): Promise<EarthquakeEvent[]> {
-  const url = `${USGS_BASE}/fdsnws/event/1/query?${new URLSearchParams({ format: 'geojson', minfelt: '1', ...params }).toString()}`;
+async function query(params: Record<string, string>, signal: AbortSignal, felt = true): Promise<EarthquakeEvent[]> {
+  const url = `${USGS_BASE}/fdsnws/event/1/query?${new URLSearchParams({ format: 'geojson', ...(felt ? { minfelt: '1' } : {}), ...params }).toString()}`;
   let r: Response;
   try {
     r = await fetch(url, { signal });
@@ -22,7 +23,7 @@ async function query(params: Record<string, string>, signal: AbortSignal): Promi
   }
   if (!r.ok) throw new ProviderError('http', `The USGS catalogue responded with an error (HTTP ${r.status}).`, r.status);
   const events = parseUsgsFeed(await r.json(), { fetchedAt: new Date().toISOString(), sourceUrl: url }).events;
-  return events.filter((e) => (e.ext.feltReports ?? 0) > 0);
+  return felt ? events.filter((e) => (e.ext.feltReports ?? 0) > 0) : events;
 }
 
 function Badge({ cdi }: { cdi: number | null }) {
@@ -76,14 +77,18 @@ export default function DidYouFeelItPage() {
         const weekStart = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 19);
         // USGS can only sort by time or magnitude, so fetch the week's widely felt quakes and sort by reports here.
         // The worldwide list is extra: if it fails, still show what was felt near the place.
-        const [near, world] = await Promise.all([
+        const dayStart = new Date(Date.now() - 86_400_000).toISOString().slice(0, 19);
+        const soft = (e: unknown): EarthquakeEvent[] => {
+          if (s.aborted) throw e;
+          return [];
+        };
+        const [near, world, recorded] = await Promise.all([
           query({ latitude: place.lat.toFixed(3), longitude: place.lon.toFixed(3), maxradiuskm: '500', starttime: start, orderby: 'time', limit: '30' }, s),
-          query({ starttime: weekStart, orderby: 'time', limit: '200', minfelt: '25' }, s).catch((e: unknown) => {
-            if (s.aborted) throw e;
-            return [];
-          }),
+          query({ starttime: weekStart, orderby: 'time', limit: '200', minfelt: '25' }, s).catch(soft),
+          // Everything recorded nearby in the last day, felt reports or not: a quake from minutes ago has none yet.
+          query({ latitude: place.lat.toFixed(3), longitude: place.lon.toFixed(3), maxradiuskm: '500', starttime: dayStart, orderby: 'time', limit: '20', minmagnitude: '1' }, s, false).catch(soft),
         ]);
-        return { near, world: world.sort((a, b) => (b.ext.feltReports ?? 0) - (a.ext.feltReports ?? 0)).slice(0, 8) };
+        return { near, recorded, world: world.sort((a, b) => (b.ext.feltReports ?? 0) - (a.ext.feltReports ?? 0)).slice(0, 8) };
       },
       [place.lat, place.lon],
     ),
@@ -92,6 +97,12 @@ export default function DidYouFeelItPage() {
     `${place.lat},${place.lon}`,
   );
   const latest = q.data?.near[0];
+  const fresh = q.data
+    ? newerThanFelt(
+        q.data.recorded.map((e) => ({ ...e, feltReports: e.ext.feltReports })),
+        latest && { id: latest.id, occurredAt: latest.occurredAt, feltReports: latest.ext.feltReports },
+      )
+    : null;
 
   return (
     <div>
@@ -124,6 +135,28 @@ export default function DidYouFeelItPage() {
               </p>
             )}
           </section>
+
+          {fresh && (
+            <section aria-labelledby="fresh-heading" aria-live="polite" className="mt-6 max-w-prose border-l-4 border-border px-5 py-4">
+              <h2 id="fresh-heading" className="text-xl">
+                Newest quake recorded nearby: M {formatMag(fresh.ext.magnitude)}, {formatRelative(fresh.occurredAt, nowMs)}
+              </h2>
+              <p className="mt-2">
+                <Link to={`/earthquakes/${fresh.providerEventId}`}>{fresh.place ?? 'Earthquake'}</Link>,{' '}
+                {Math.round(haversineKm(place.lat, place.lon, fresh.location.lat, fresh.location.lon) * 0.621371).toLocaleString()} miles from {place.name}
+                {fresh.location.depthKm != null ? `, ${Math.round(fresh.location.depthKm)} km deep` : ''}.{' '}
+                {(fresh.ext.feltReports ?? 0) > 0
+                  ? `${(fresh.ext.feltReports ?? 0).toLocaleString()} felt ${fresh.ext.feltReports === 1 ? 'report' : 'reports'} so far.`
+                  : 'No felt reports yet.'}{' '}
+                {feltWords(fresh.ext.magnitude)}
+              </p>
+              <p className="mt-2 text-sm">
+                <a href={`https://earthquake.usgs.gov/earthquakes/eventpage/${fresh.providerEventId}/tellus`} rel="noopener">
+                  Felt it? Tell the USGS
+                </a>
+              </p>
+            </section>
+          )}
 
           {q.data.near.length > 0 && (
             <section aria-labelledby="near-heading" className="mt-10">

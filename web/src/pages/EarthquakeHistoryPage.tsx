@@ -8,6 +8,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { USGS_BASE } from '../lib/config';
+import { chanceWords, sortHistory, yearlyChance, type HistorySort } from '../lib/quakeHistory';
 
 const RADII = [
   { km: 100, label: '60 miles (100 km)' },
@@ -15,6 +16,11 @@ const RADII = [
   { km: 500, label: '310 miles (500 km)' },
 ];
 const MAGS = [5, 6, 7];
+const SORTS: { id: HistorySort; label: string }[] = [
+  { id: 'newest', label: 'Newest' },
+  { id: 'biggest', label: 'Biggest' },
+  { id: 'closest', label: 'Closest' },
+];
 const LIMIT = 2000;
 const magColor = (m: number) => (m >= 7 ? '#c81d25' : m >= 6 ? '#e4572e' : '#f28c28');
 
@@ -26,6 +32,7 @@ export default function EarthquakeHistoryPage() {
   const [km, setKm] = useState(250);
   const [minMag, setMinMag] = useState(5);
   const [showAll, setShowAll] = useState(false);
+  const [sortBy, setSortBy] = useState<HistorySort>('newest');
   const days = Math.ceil((nowMs - Date.UTC(1900, 0, 1)) / 86_400_000);
 
   const q = usePolled(
@@ -57,8 +64,10 @@ export default function EarthquakeHistoryPage() {
   const mi = (k: number) => Math.round(k * 0.621);
   const maxD = Math.max(1, ...s.decades.map((d) => d.n));
   const radius = RADII.find((r) => r.km === km)!.label;
-  const list = showAll ? s.ev : s.ev.slice(0, 30);
+  const sorted = useMemo(() => sortHistory(s.ev, sortBy), [s.ev, sortBy]);
+  const list = showAll ? sorted : sorted.slice(0, 30);
   const years = now.getUTCFullYear() - 1975 + 1;
+  const chance = yearlyChance(s.since1975, years);
 
   return (
     <div>
@@ -133,6 +142,7 @@ export default function EarthquakeHistoryPage() {
               <dd className="text-sm text-muted">
                 {s.since1975} since 1975, about {(s.since1975 / years).toFixed(s.since1975 / years < 1 ? 2 : 1)} a year
               </dd>
+              {s.since1975 > 0 && <dd className="text-sm text-muted">Chance of at least one in a given year at that rate: {chanceWords(chance)}</dd>}
             </div>
             {s.biggest && (
               <div className="border-t border-border pt-3">
@@ -183,8 +193,21 @@ export default function EarthquakeHistoryPage() {
 
           <section aria-labelledby="eq-list-heading" className="mt-12">
             <h2 id="eq-list-heading" className="text-2xl">
-              Every earthquake, newest first
+              Every earthquake, {SORTS.find((x) => x.id === sortBy)!.label.toLowerCase()} first
             </h2>
+            <div role="group" aria-label="Sort the list" className="mt-3 flex flex-wrap gap-2">
+              {SORTS.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  aria-pressed={sortBy === o.id}
+                  onClick={() => setSortBy(o.id)}
+                  className={`rounded-full border px-4 py-1.5 text-sm ${sortBy === o.id ? 'border-accent bg-accent text-on-accent' : 'border-border hover:border-accent'}`}
+                >
+                  {o.label} first
+                </button>
+              ))}
+            </div>
             <ul className="mt-4 list-none divide-y divide-border p-0">
               {list.map(({ e, km: d, mag, t }) => (
                 <li key={e.id} className="flex items-center gap-4 py-2.5">
@@ -196,7 +219,7 @@ export default function EarthquakeHistoryPage() {
                       {e.place ?? e.title}
                     </Link>
                     <span className="block text-sm text-muted">
-                      {date(t)} · {mi(d)} miles away
+                      {date(t)} · {mi(d)} miles away{e.location.depthKm != null ? ` · ${Math.round(e.location.depthKm)} km deep` : ''}
                     </span>
                   </span>
                 </li>
@@ -204,7 +227,7 @@ export default function EarthquakeHistoryPage() {
             </ul>
             {s.ev.length > 30 && (
               <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-4 rounded-full border border-border px-4 py-1.5 text-sm hover:border-accent">
-                {showAll ? 'Show the 30 most recent' : `Show all ${s.ev.length.toLocaleString('en-US')}`}
+                {showAll ? 'Show the first 30' : `Show all ${s.ev.length.toLocaleString('en-US')}`}
               </button>
             )}
           </section>

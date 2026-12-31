@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { parseWeeklyVolcanoes } from '@esi/core';
+import { parseUsgsFeed, parseWeeklyVolcanoes, ProviderError, type EarthquakeEvent } from '@esi/core';
 import { onRingOfFire } from '@esi/core/ring-of-fire';
 import { PageHeader } from '../components/PageHeader';
 import { ErrorState, LoadingBlock } from '../components/States';
@@ -8,6 +8,22 @@ import { useEarthquakeFeed } from '../hooks/useEarthquakeFeed';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { USGS_BASE } from '../lib/config';
+import { tallyBySegment } from '../lib/ringSegments';
+
+async function loadGreat(signal: AbortSignal): Promise<EarthquakeEvent[]> {
+  const url = `${USGS_BASE}/fdsnws/event/1/query?format=geojson&starttime=1900-01-01&minmagnitude=8&orderby=magnitude&limit=400`;
+  let r: Response;
+  try {
+    r = await fetch(url, { signal });
+  } catch (e) {
+    if ((e as Error).name === 'AbortError') throw e;
+    throw new ProviderError('network', 'Could not reach the USGS earthquake catalogue.');
+  }
+  if (!r.ok) throw new ProviderError('http', `The USGS catalogue responded with an error (HTTP ${r.status}).`, r.status);
+  return parseUsgsFeed(await r.json(), { fetchedAt: new Date().toISOString(), sourceUrl: url }).events;
+}
+const year = (iso: string) => new Date(iso).getUTCFullYear();
 
 const StormMap = lazy(() => import('../components/StormMap'));
 const COLORS = { ring: '#e4572e', off: '#8a94a6', volcano: '#7c3aed' };
@@ -21,6 +37,16 @@ export default function RingOfFirePage() {
     6 * 3_600_000,
     'this week’s volcanoes',
   );
+
+  const great = usePolled(useCallback((signal: AbortSignal) => loadGreat(signal), []), 24 * 3_600_000, 'great earthquakes since 1900');
+
+  const arcs = useMemo(() => {
+    const pt = (e: EarthquakeEvent) => ({ lat: e.location.lat, lon: e.location.lon, mag: e.ext.magnitude ?? 0, e });
+    const month = tallyBySegment((quakes.data?.events ?? []).map(pt));
+    const vol = tallyBySegment((volcanoes.data ?? []).map((v) => ({ lat: v.lat, lon: v.lon, mag: 0 })));
+    const big = tallyBySegment((great.data ?? []).filter((e) => e.ext.magnitude != null).map(pt));
+    return month.map((m, i) => ({ ...m, volcanoes: vol[i]!.count, great: big[i]! }));
+  }, [quakes.data, volcanoes.data, great.data]);
 
   const stats = useMemo(() => {
     const qs = quakes.data?.events ?? [];
@@ -108,6 +134,58 @@ export default function RingOfFirePage() {
           </section>
         </>
       )}
+
+      <section aria-labelledby="arcs-heading" className="mt-16">
+        <h2 id="arcs-heading" className="text-3xl">
+          The ring, arc by arc
+        </h2>
+        <p className="mt-3 max-w-3xl">
+          Going round the Pacific from southern Chile: the countries on each arc, volcanoes to know, what each arc has done this month, and its largest earthquake
+          since 1900.
+        </p>
+        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="arcs-heading">
+          <table className="w-full min-w-[56rem] text-left text-sm">
+            <thead>
+              <tr className="border-b border-border text-muted">
+                <th scope="col" className="py-2 pr-4 font-normal">Arc</th>
+                <th scope="col" className="py-2 pr-4 font-normal">Countries and territories</th>
+                <th scope="col" className="py-2 pr-4 font-normal">Volcanoes to know</th>
+                <th scope="col" className="py-2 pr-4 text-right font-normal">M4.5+ quakes, 30 days</th>
+                <th scope="col" className="py-2 pr-4 text-right font-normal">Volcanoes active this week</th>
+                <th scope="col" className="py-2 font-normal">Largest quake since 1900</th>
+              </tr>
+            </thead>
+            <tbody>
+              {arcs.map((a) => (
+                <tr key={a.segment.id} className="border-b border-border align-top">
+                  <th scope="row" className="py-2.5 pr-4 font-medium">{a.segment.name}</th>
+                  <td className="py-2.5 pr-4">{a.segment.countries}</td>
+                  <td className="py-2.5 pr-4">{a.segment.volcanoes}</td>
+                  <td className="py-2.5 pr-4 text-right tabular-nums">{quakes.data ? a.count : '…'}</td>
+                  <td className="py-2.5 pr-4 text-right tabular-nums">{volcanoes.data ? a.volcanoes : '…'}</td>
+                  <td className="py-2.5">
+                    {!great.data ? (
+                      great.error ? 'Unavailable' : '…'
+                    ) : a.great.largest ? (
+                      <Link to={`/earthquakes/${a.great.largest.e.providerEventId}`}>
+                        M {a.great.largest.mag.toFixed(1)}, {year(a.great.largest.e.occurredAt)}
+                        {a.great.largest.e.place ? ` (${a.great.largest.e.place})` : ''}
+                      </Link>
+                    ) : (
+                      'None of magnitude 8 or more'
+                    )}
+                    {great.data && a.great.count > 1 && <span className="block text-muted">{a.great.count} of magnitude 8 or more</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm text-muted">
+          Each earthquake and volcano is put on the nearest arc of the traced line, if it is within 400 km of it. Largest quakes from the USGS catalogue of magnitude 8
+          and above since 1900; the Cascadia quake of January 1700, about magnitude 9, predates instruments and is not in it.
+        </p>
+      </section>
 
       <section aria-labelledby="what-heading" className="mt-16 max-w-3xl">
         <h2 id="what-heading" className="text-3xl">

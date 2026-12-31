@@ -198,7 +198,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/ring-of-fire',
     title: 'Ring of Fire: map of this month\u2019s quakes and volcanoes',
     description:
-      'What the Ring of Fire is and why it has most of the world\u2019s earthquakes and volcanoes, with a live map of this month\u2019s earthquakes and this week\u2019s eruptions.',
+      'The Ring of Fire arc by arc: countries, volcanoes, largest quakes since 1900, and a live map of this month\u2019s earthquakes and this week\u2019s eruptions.',
   },
   {
     path: '/alerts',
@@ -598,19 +598,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/seismograph',
     title: 'Live seismograph near me: the last hour of ground motion',
     description:
-      'The last hour of ground motion at the nearest live seismic station, from EarthScope, with each recent earthquake marked where its waves arrive.',
+      'The last hour or 24 hours of ground motion at the nearest live seismic station, from EarthScope, with each earthquake marked where its waves arrive.',
   },
   {
     path: '/did-you-feel-it',
     title: 'Did you feel that earthquake? Felt reports near you',
     description:
-      'Earthquakes people felt near you in the last 30 days, from the USGS "Did You Feel It?" reports: how strong the shaking was and how to add your report.',
+      'The newest quake recorded near you, and those people felt in the last 30 days from USGS "Did You Feel It?" reports: how strong the shaking was, and how to report.',
   },
   {
     path: '/earthquake-size-comparer',
     title: 'Earthquake size comparer: how much bigger is one quake?',
     description:
-      'Compare any two earthquakes, from this month to the largest on record: how many times the energy, shaking and fault length, drawn to scale.',
+      'Compare any two earthquakes or type any magnitude: how many times the energy, shaking and fault length, in Hiroshima bombs, and how often each size happens.',
   },
   {
     path: '/ocean-buoys',

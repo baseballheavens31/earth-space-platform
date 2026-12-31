@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { compareMagnitudes, formatRatio, formatTntTons, energyTonsTnt, magnitudeClass, parseUsgsFeed, ProviderError, fetchUsgsFeed, type EarthquakeEvent } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
@@ -7,6 +7,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { rupture } from '../lib/batch2';
 import { USGS_BASE } from '../lib/config';
+import { frequencyWords, hiroshimaWords, magKey, parseMagKey, perYearAtLeast } from '../lib/quakeCompare';
 
 interface Option {
   key: string;
@@ -46,8 +47,26 @@ async function loadOptions(signal: AbortSignal): Promise<{ biggest: Option[]; re
   };
 }
 
-function Picker({ label, value, options, onChange }: { label: string; value: string; options: { biggest: Option[]; recent: Option[] }; onChange: (v: string) => void }) {
+function Picker({
+  label,
+  value,
+  typed,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  typed: Option | null;
+  options: { biggest: Option[]; recent: Option[] };
+  onChange: (v: string) => void;
+}) {
   const id = useId();
+  const numId = useId();
+  const current = parseMagKey(value);
+  const [text, setText] = useState(current !== null ? String(current) : '');
+  useEffect(() => setText(current !== null ? String(current) : ''), [current]);
+  const n = Number(text.replace(',', '.'));
+  const bad = text.trim() !== '' && !(n >= 1 && n <= 10);
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-medium">
@@ -72,6 +91,11 @@ function Picker({ label, value, options, onChange }: { label: string; value: str
             ))}
           </optgroup>
         )}
+        {typed && (
+          <optgroup label="Typed in">
+            <option value={typed.key}>{typed.label}</option>
+          </optgroup>
+        )}
         <optgroup label="Round numbers">
           {BENCHMARKS.map((o) => (
             <option key={o.key} value={o.key}>
@@ -80,6 +104,31 @@ function Picker({ label, value, options, onChange }: { label: string; value: str
           ))}
         </optgroup>
       </select>
+      <label htmlFor={numId} className="mt-3 block text-sm text-muted">
+        Or type any magnitude (1 to 10)
+      </label>
+      <input
+        id={numId}
+        type="number"
+        inputMode="decimal"
+        min={1}
+        max={10}
+        step={0.1}
+        value={text}
+        aria-invalid={bad}
+        aria-describedby={bad ? `${numId}-err` : undefined}
+        onChange={(e) => {
+          setText(e.target.value);
+          const v = Number(e.target.value);
+          if (e.target.value.trim() !== '' && v >= 1 && v <= 10) onChange(magKey(Math.round(v * 10) / 10));
+        }}
+        className="mt-1 w-32 rounded-lg border border-border bg-transparent px-3 py-2"
+      />
+      {bad && (
+        <p id={`${numId}-err`} className="mt-1 text-sm text-danger">
+          Enter a number from 1 to 10.
+        </p>
+      )}
     </div>
   );
 }
@@ -89,7 +138,11 @@ export default function QuakeSizeComparerPage() {
   const [sp, setSp] = useSearchParams();
   const q = usePolled(useCallback((s: AbortSignal) => loadOptions(s), []), 6 * 3_600_000, 'earthquake catalogue');
   const all = useMemo(() => (q.data ? [...q.data.recent, ...q.data.biggest, ...BENCHMARKS] : BENCHMARKS), [q.data]);
-  const find = (k: string | null, fallback: Option) => all.find((o) => o.key === k) ?? fallback;
+  const typedOpt = (k: string | null): Option | null => {
+    const m = parseMagKey(k);
+    return m === null || all.some((o) => o.key === k) ? null : { key: magKey(m), label: `Magnitude ${m.toFixed(1)}`, mag: m };
+  };
+  const find = (k: string | null, fallback: Option) => all.find((o) => o.key === k) ?? typedOpt(k) ?? fallback;
   const a = find(sp.get('a'), q.data?.recent[0] ?? BENCHMARKS[3]!);
   const b = find(sp.get('b'), q.data?.biggest[0] ?? BENCHMARKS[6]!);
   const set = (k: 'a' | 'b', v: string) => {
@@ -116,8 +169,8 @@ export default function QuakeSizeComparerPage() {
       {q.error && !q.data && <ErrorState title="The catalogue is unavailable" message={`${q.error.message} The round-number comparisons below still work.`} onRetry={q.refresh} />}
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Picker label="First earthquake" value={a.key} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('a', v)} />
-        <Picker label="Second earthquake" value={b.key} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('b', v)} />
+        <Picker label="First earthquake" value={a.key} typed={typedOpt(a.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('a', v)} />
+        <Picker label="Second earthquake" value={b.key} typed={typedOpt(b.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('b', v)} />
       </div>
 
       <section aria-labelledby="result-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
@@ -165,8 +218,9 @@ export default function QuakeSizeComparerPage() {
           <div key={i} className="border-t border-border pt-4">
             <h3 className="text-xl">{o.label}</h3>
             <p className="mt-1">
-              {magnitudeClass(o.mag).label}. Energy about {formatTntTons(energyTonsTnt(o.mag))}. {magnitudeClass(o.mag).typicalEffects}
+              {magnitudeClass(o.mag).label}. Energy about {formatTntTons(energyTonsTnt(o.mag))}, {hiroshimaWords(o.mag)}. {magnitudeClass(o.mag).typicalEffects}
             </p>
+            <p className="mt-1 text-sm text-muted">Worldwide, earthquakes this size or bigger happen {frequencyWords(perYearAtLeast(o.mag))}.</p>
             {o.id && (
               <p className="mt-1 text-sm">
                 <Link to={`/earthquakes/${o.id}`}>Details for this earthquake</Link>
@@ -186,7 +240,11 @@ export default function QuakeSizeComparerPage() {
           Magnitude is not shaking. How hard the ground shakes where you are depends on distance, depth and the ground under you. For that, see{' '}
           <Link to="/did-you-feel-it">what people felt</Link>, or read <Link to="/learn/magnitude">earthquake magnitude explained</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">Earthquakes and magnitudes from the USGS catalogue. Energy from the standard moment-magnitude relation.</p>
+        <p className="mt-3 text-sm text-muted">
+          Earthquakes and magnitudes from the USGS catalogue. Energy from the standard moment-magnitude relation; the Hiroshima bomb is taken as 15,000 tons of TNT.
+          How often each size happens is from the USGS yearly averages (1 of magnitude 8 or more, about 15 from 7 to 7.9, about 134 from 6 to 6.9, about 1,300 from 5 to
+          5.9) and the five of magnitude 9 or more since 1900.
+        </p>
       </section>
     </div>
   );

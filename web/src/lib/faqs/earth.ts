@@ -32,6 +32,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'Does a recent big quake make another one less likely?',
       a: 'Not in the short term. A large quake is followed by aftershocks for weeks to years, and it can raise stress on nearby faults. Over centuries the stress on the fault that broke has to build up again, but that does not protect neighbouring faults.',
     },
+    {
+      q: 'What is the chance of a strong earthquake near me this year?',
+      a: 'The page works it out from the past rate: if quakes of the size and distance you chose kept coming as often as they have since 1975, it gives the chance of at least one in a year. It is a long-run average, not a forecast. For the official hazard model, see [earthquake risk](/earthquake-risk).',
+    },
   ],
   '/earthquake-risk': [
     {
@@ -59,6 +63,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'Is the Richter scale still used?',
       a: 'Not for large quakes. Charles Richter’s 1935 scale saturates above about magnitude 7. Agencies now use moment magnitude (Mw), built to agree with Richter’s numbers for moderate quakes but accurate for the largest ones. News reports often still say "Richter".',
+    },
+    {
+      q: 'How many Hiroshima bombs is an earthquake?',
+      a: 'A magnitude 6 releases roughly the energy of the Hiroshima bomb, about 15,000 tons of TNT. Each step up multiplies that by about 32: a magnitude 7 is about 32 bombs, an 8 about 1,000 and a 9 about 32,000. Most of a quake’s energy goes into breaking and heating rock, not into shaking.',
     },
   ],
   '/did-you-feel-it': [
@@ -88,6 +96,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'Can I see an earthquake on the other side of the world?',
       a: 'Yes. Waves from a magnitude 6.5 or larger quake cross the whole planet. They reach the far side about 20 minutes later and show as long, slow swings.',
     },
+    {
+      q: 'What is a helicorder?',
+      a: 'A day of seismograph recording cut into rows, one per hour, like the paper drums observatories used. Choose "Last 24 hours" above to see one: every row shares one scale, so the hour with an earthquake or a storm at sea stands out from the quiet ones.',
+    },
   ],
   '/ring-of-fire': [
     {
@@ -101,6 +113,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'Is the Ring of Fire more active than usual?',
       a: 'Its activity goes up and down from month to month, but there is no sign of a long-term change. Clusters of quakes and eruptions in the same month are usually coincidence: the boundaries are long and always active.',
+    },
+    {
+      q: 'Is the United States on the Ring of Fire?',
+      a: 'Parts of it: Alaska and the Aleutian Islands, and the West Coast, where the Cascade volcanoes (Mount St. Helens, Rainier, Hood) sit above the Cascadia subduction zone. Hawaii is not on the ring; its volcanoes come from a hotspot in the middle of the Pacific plate.',
     },
   ],
   '/tectonic-plates': [
