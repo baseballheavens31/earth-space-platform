@@ -1106,3 +1106,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - lib/officialTides.ts with tests; mock server has one synthetic station per region; end-to-end checks for Auckland, Galway and Bergen (German).
 - Licences checked and rejected: Canada CHS (non-commercial only), UK Admiralty (signed licence), SHOM, BOM.
 
+
+## Round 148 (2026-12-30): planetary nebulae (/planetary-nebula)
+- New page for "planetary nebula": what they are (and why the name has nothing to do with planets), a life-cycle drawing, and the 13 best to see (M27, M57, M97, M76 from OpenNGC plus nine hand-checked NGC objects).
+- "Tonight from <place>" lists the ones well placed in tonight's dark hours, with the time each is highest, its altitude and direction, and binoculars or telescope. The table gives each one's best month and how high it can get from your place; southern objects show "Never rises" or "Low" where they should.
+- Also: the hardiness-zone e2e step now waits for the plant list (fixes a timing flake).
+
+## Round 149 (2026-12-30): planetary science hub (/planetary-science)
+- New hub page for "planetary science": which planets are in tonight's evening and morning sky from your place, the next planet parade, the eight planets compared (NASA fact sheet values; moon counts left out because they keep changing), and 22 planetary pages grouped with a line on what each gives you.
+- In the Space menu under "Solar system and beyond", in the topic grid and site search, and linked from /planets.
+- Checks: 329 unit tests, 199/199 e2e, 0 accessibility violations on both new pages, link check 3477 pages with nothing broken.

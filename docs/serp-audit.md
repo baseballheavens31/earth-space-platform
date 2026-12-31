@@ -232,6 +232,12 @@ Rivals such as tide-forecast.com publish harmonic predictions at named ports. Ro
 
 Not used: Canada (CHS licence forbids commercial use and redistribution), UK (Admiralty needs a signed licence), France (SHOM, paid licence), Australia (BOM copyright). Elsewhere the page stays an ocean-model estimate and says so; keep the non-official coasts in mind before going public. Verdict: best for Ireland, Norway, New Zealand and (via /tides) the US; good elsewhere.
 
+## Planetary nebulae (/planetary-nebula, new) — best after round 148
+Results are encyclopedia pages (Wikipedia, NASA, Britannica) and image galleries. None tells a reader which nebulae are up tonight from their place, at what time and how high, or the best month and maximum altitude for each. We explain what they are just as clearly and add the tonight list and a sortable observing table.
+
+## Planetary science (/planetary-science, new) — good, best for the "planets tonight" intent
+Results are university departments, NASA's science division and Wikipedia, which answer "what is the field". We answer that briefly and add what those pages don't: live sky tonight, the next parade and a planet comparison table, then route to every deeper page. Academic intent (degrees, research groups) we don't serve and shouldn't pretend to.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

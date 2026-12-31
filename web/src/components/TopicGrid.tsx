@@ -193,6 +193,8 @@ const ICONS: Record<string, ReactNode> = {
   '/astrophotography-calculator': <Camera />,
   '/bright-satellites': <SatelliteDish />,
   '/deep-sky-tonight': <Sparkles />,
+  '/planetary-nebula': <Sparkles />,
+  '/planetary-science': <Orbit />,
   '/solar-cycle': <Activity />,
   '/sun-today': <Sun />,
   '/cosmic-timeline': <History />,

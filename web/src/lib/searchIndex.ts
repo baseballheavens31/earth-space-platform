@@ -67,6 +67,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/cosmic-timeline': ["cosmic timeline", "cosmic calendar", "history of the universe", "big bang", "age of the universe", "timeline of earth"],
   '/sun-today': ["sun today", "sun images", "live sun", "solar images", "sun right now", "suvi", "sunspots today"],
   '/solar-cycle': ["solar cycle", "solar cycle 25", "sunspot number", "solar maximum", "solar minimum", "sunspot cycle"],
+  '/planetary-science': ["planetary science", "planetary sciences", "solar system", "compare the planets", "planet facts", "planetology"],
+  '/planetary-nebula': ["planetary nebula", "planetary nebulae", "ring nebula", "helix nebula", "cat's eye nebula", "dumbbell nebula", "dying star"],
   '/deep-sky-tonight': ["messier", "deep sky", "galaxies tonight", "nebula", "star cluster", "what to see with a telescope", "binoculars"],
   '/bright-satellites': ["hubble", "see hubble", "satellite passes", "bright satellites", "visible satellites", "satellite tonight"],
   '/astrophotography-calculator': ["500 rule", "npf rule", "astrophotography", "star trails", "milky way photo", "night photography", "exposure"],

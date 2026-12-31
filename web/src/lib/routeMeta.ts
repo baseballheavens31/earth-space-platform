@@ -701,6 +701,14 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'This month\u2019s sunspot number, whether solar maximum has passed, Cycle 25 against cycles 21 to 24, radio flux and NOAA\u2019s forecast.',
   },
   {
+    path: '/planetary-science',
+    title: 'Planetary science: the planets, the Sun and small worlds, live',
+    description: 'Which planets are up tonight, the next planet parade, the eight planets compared side by side, and every planetary page on the site in one place.',
+  },  {
+    path: '/planetary-nebula',
+    title: 'Planetary nebulae: what they are and the best ones to see',
+    description: 'What a planetary nebula is and why it has nothing to do with planets, the 13 best ones for small telescopes, and which are up tonight from your place.',
+  },  {
     path: '/deep-sky-tonight',
     title: 'Deep-sky objects to see tonight: the Messier list for your sky',
     description:

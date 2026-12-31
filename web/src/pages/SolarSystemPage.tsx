@@ -107,7 +107,7 @@ export default function SolarSystemPage() {
         )}
         <p className="mt-3 text-sm text-muted">
           Whether a planet is above your horizon tonight depends on where you are: see <Link to="/sky">tonight's sky</Link>. To remember
-          them in order from the Sun, try a <Link to="/planetary-mnemonic">planetary mnemonic</Link>.
+          them in order from the Sun, try a <Link to="/planetary-mnemonic">planetary mnemonic</Link>. Everything about the planets on this site is gathered on <Link to="/planetary-science">planetary science</Link>.
         </p>
       </section>
 

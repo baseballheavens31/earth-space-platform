@@ -63,7 +63,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 155 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 157 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -530,7 +530,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 65), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 67), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -885,6 +885,7 @@ await step('hardiness zone: by place and by ZIP', async () => {
   await page.type('input[inputmode=numeric]', '90002');
   await (await page.waitForSelector('xpath/.//button[normalize-space()="Look up"]')).click();
   await waitMain(/Zone 9b/);
+  await page.waitForFunction(() => document.querySelectorAll('#plants-good li').length > 3, { timeout: 10000 }).catch(() => {});
   expect((await page.$$('#plants-good li')).length > 3, 'plants for the zone');
   expect(!!(await page.$('[aria-label^="Hardiness zone scale"] li.ring-2')), 'zone marked on the scale');
   await go('/hardiness-zone?place=london');
@@ -1012,6 +1013,29 @@ await step('planetary K-index: now, Kp needed for a place, history, forecast, co
   await go('/planetary-k-index?place=new-york');
   await page.waitForSelector('#kp-horizon');
   expect((await text('#kp-horizon')) === 'Kp 6' && (await text('#kp-overhead')) === 'Kp 9', 'New York needs: ' + (await text('#kp-horizon')) + ' / ' + (await text('#kp-overhead')));
+});
+
+await step('planetary nebula: tonight, table, life cycle', async () => {
+  await go('/planetary-nebula?place=new-york');
+  await page.waitForSelector('#pn-table tbody tr');
+  expect(/Planetary nebulae/.test(await text('h1')), 'heading');
+  expect((await page.$$('#pn-table tbody tr')).length === 13, 'thirteen nebulae');
+  const t = await mainText();
+  expect(/Ring Nebula/.test(t) && /Helix Nebula/.test(t) && /M57 · NGC 6720/.test(t), 'names and labels');
+  expect(/Never rises|Low, at most|Up to \d+°/.test(t), 'visibility from place');
+  expect(!!(await page.$('svg[aria-label^="Life of a Sun-like star"]')), 'life cycle drawing');
+  await go('/planetary-nebula?place=sydney');
+  await page.waitForSelector('#pn-table tbody tr');
+  expect(/Southern Ring Nebula/.test(await mainText()), 'southern list');
+});
+
+await step('planetary science hub: tonight, planets compared, every planetary page', async () => {
+  await go('/planetary-science?place=london');
+  await page.waitForSelector('#hub-compare tbody tr');
+  expect((await page.$$('#hub-compare tbody tr')).length === 8, 'eight planets');
+  expect(/Evening sky:|No bright planet in the evening sky/.test(await text('#hub-tonight')), 'tonight line');
+  const links = await page.$$eval('main section[aria-label] a', (as) => as.map((a) => a.getAttribute('href')));
+  expect(links.includes('/planetary-nebula') && links.includes('/planetary-k-index') && links.length >= 20, 'hub links: ' + links.length);
 });
 
 await step('planetary alignment: next parade, sky view and three-year list', async () => {
