@@ -1116,3 +1116,9 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - New hub page for "planetary science": which planets are in tonight's evening and morning sky from your place, the next planet parade, the eight planets compared (NASA fact sheet values; moon counts left out because they keep changing), and 22 planetary pages grouped with a line on what each gives you.
 - In the Space menu under "Solar system and beyond", in the topic grid and site search, and linked from /planets.
 - Checks: 329 unit tests, 199/199 e2e, 0 accessibility violations on both new pages, link check 3477 pages with nothing broken.
+
+## Round 150 (2026-12-31): planetary systems on /exoplanets, planetary defense on /asteroids
+- /exoplanets: new "Planetary systems with the most planets" section. Every star with three or more confirmed planets (top 10) drawn as a strip by orbit length on a log scale, dot size by width, with the Solar System on top for comparison; counts of multi-planet systems. Built from the existing archive copy, no new source.
+- /asteroids: new "Planetary defense" section from the JPL Sentry impact-risk list (new datasets jpl-sentry and jpl-sentry-summary, same provider and terms as the close-approach data). ops.refresh_sentry() fetches the 660 KB list twice a day (cron cache-jpl-sentry, watchdog 26 h) and writes a 4.5 KB summary the page reads: headline from Torino ratings, counts (all, 140 m+, 1 km+), and tables of highest risk (Palermo), largest and soonest, each linking to JPL's detail page. Plus plain explanations of the Torino and Palermo scales, why risks fall to zero (Apophis), and DART.
+- First live run: 2,284 objects, none above Torino 0, 21 of 140 m or more, 2 of 1 km or more; top by Palermo 1950 DA (2880), Bennu, 2008 JL3.
+- Checks: 333 unit tests, 200/200 e2e, 0 accessibility violations on both pages, 3477 pages with no broken links.

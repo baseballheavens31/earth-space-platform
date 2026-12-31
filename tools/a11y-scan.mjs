@@ -15,6 +15,7 @@ const pages = [
   '/space-weather',
   '/sky?place=sydney',
   '/asteroids',
+  '/exoplanets',
   '/satellites?place=london',
   '/events',
   '/climate', '/volcanoes', '/meteor-showers', '/eclipses', '/planets', '/launches', '/earth-from-space', '/magnetic-field', '/light', '/wildlife', '/severe-storms', '/hurricanes', '/drought', '/tsunamis', '/floods', '/air-quality?place=new-york', '/oceans?place=new-york',

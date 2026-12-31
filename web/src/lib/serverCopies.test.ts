@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { earthLike, falseAlarmWords, fireballsPerYear, gpsToDate, meltTotal, parseFireballs, parseGw, parseLaunches, parsePlanets, parseSatcatCounts, peak, sizeClass, tnt } from './serverCopies';
+import { earthLike, falseAlarmWords, fireballsPerYear, gpsToDate, meltTotal, parseFireballs, parseGw, parseLaunches, parsePlanets, parseSatcatCounts, peak, planetSystems, SOLAR_SYSTEM, type Planet, sizeClass, tnt } from './serverCopies';
 
 describe('fireballs', () => {
   const body = { fields: ['date', 'energy', 'impact-e', 'lat', 'lat-dir', 'lon', 'lon-dir', 'alt', 'vel'], data: [['2013-02-15 03:20:33', '3750', '440', '54.8', 'N', '61.1', 'E', '23.3', '18.6'], ['2026-06-10 22:01:00', '3.1', '0.11', null, null, null, null, null, null]] };
@@ -68,5 +68,20 @@ describe('launches and space junk', () => {
   it('accepts only complete counts', () => {
     expect(parseSatcatCounts({ inOrbit: 35471, byType: {}, byOrbit: {} })).not.toBeNull();
     expect(parseSatcatCounts({ tracked: 1 })).toBeNull();
+  });
+});
+
+describe('planet systems', () => {
+  const p = (name: string, host: string, periodDays: number | null, distancePc: number | null = 10): Planet => ({ name, host, year: 2020, method: 'Transit', radiusEarth: 1, massEarth: null, periodDays, distancePc, tempK: null });
+  it('groups by host, busiest first, then nearest, and orders planets by period', () => {
+    const r = planetSystems([p('A c', 'A', 9), p('A b', 'A', 2), p('B b', 'B', 5, 3), p('C b', 'C', 4, 50), p('C c', 'C', null, 50), p('D b', 'D', 1, 1)]);
+    expect(r.systems.map((s) => s.host)).toEqual(['A', 'C', 'D', 'B']);
+    expect(r.systems[0]!.planets.map((x) => x.name)).toEqual(['A b', 'A c']);
+    expect(r.systems[1]!.planets.map((x) => x.name)).toEqual(['C b', 'C c']);
+    expect(r.multi).toBe(2);
+    expect(r.inMulti).toBe(4);
+  });
+  it('the Solar System reference is in order', () => {
+    expect(SOLAR_SYSTEM.map((s) => s.periodDays)).toEqual([...SOLAR_SYSTEM.map((s) => s.periodDays)].sort((a, b) => a - b));
   });
 });

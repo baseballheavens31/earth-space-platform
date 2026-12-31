@@ -6,7 +6,8 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
-import { earthLike, LY_PER_PC, parsePlanets, sizeClass, tally, type Planet } from '../lib/serverCopies';
+import { PlanetSystems } from '../components/PlanetSystems';
+import { earthLike, LY_PER_PC, parsePlanets, planetSystems, sizeClass, tally, type Planet } from '../lib/serverCopies';
 
 const ly = (p: Planet) => (p.distancePc === null ? 'distance unknown' : `${Math.round(p.distancePc * LY_PER_PC).toLocaleString('en-US')} light years away`);
 const describe = (p: Planet) =>
@@ -32,6 +33,7 @@ export default function ExoplanetsPage() {
       earthish: all.filter(earthLike).sort((a, b) => (a.distancePc ?? 1e9) - (b.distancePc ?? 1e9)).slice(0, 10),
       newest: all.filter((p) => p.year === thisYear).length,
       systems: new Set(all.map((p) => p.host)).size,
+      grouped: planetSystems(all),
     };
   }, [all]);
   const hits = useMemo(() => {
@@ -81,6 +83,8 @@ export default function ExoplanetsPage() {
               <p className="mt-2 text-sm text-muted">0.5 to 1.6 times Earth’s width with an estimated temperature of −90°C to 40°C. Nobody yet knows whether any has air or water.</p>
             </section>
           </div>
+
+          <PlanetSystems systems={stats.grouped.systems} multi={stats.grouped.multi} inMulti={stats.grouped.inMulti} total={all.length} />
 
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <section aria-labelledby="year-heading">

@@ -166,7 +166,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/asteroids',
     title: 'Asteroids passing Earth: next close approaches',
     description:
-      'Every asteroid and comet NASA/JPL expects to pass close to Earth in the next 60 days: when, how close, how fast and how big.',
+      'Asteroids and comets passing close to Earth in the next 60 days, plus planetary defense: NASA\u2019s impact risk list with each object\u2019s odds and Torino rating.',
   },
   {
     path: '/satellites',
@@ -1044,7 +1044,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/exoplanets',
     title: 'Exoplanets: every confirmed planet beyond the Solar System',
     description:
-      'How many planets have been found around other stars, how they were discovered, the nearest ones and the few rocky, temperate worlds, from NASA\u2019s Exoplanet Archive.',
+      'Every planet found around other stars: how many, how they were found, the nearest, the planetary systems with the most planets and the rocky, temperate few.',
   },
   {
     path: '/gravitational-waves',

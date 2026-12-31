@@ -395,6 +395,19 @@ await step('pictures: live Sun on space weather, storm map key, tsunami diagram,
 await step('asteroids table lists approaches', async () => {
   await go('/asteroids');
   await page.waitForSelector('main table tbody tr', { timeout: 10000 });
+  await page.waitForSelector('#sentry-highest tbody tr', { timeout: 10000 });
+  expect(/No known asteroid is a real threat in the next 100 years/.test(await text('#defense-summary')), 'defense headline');
+  expect(/1,500 objects/.test(await text('#defense-summary')) && /12 are 140 metres/.test(await text('#defense-summary')), 'defense counts');
+  const row = await text('#sentry-highest tbody tr');
+  expect(/Test Rock/.test(row) && /1 in 4,000/.test(row) && /2850/.test(row) && /not rated/.test(row), 'risk row: ' + row);
+});
+
+await step('exoplanets: planetary systems drawn beside the Solar System', async () => {
+  await go('/exoplanets');
+  await page.waitForSelector('#systems-list svg', { timeout: 10000 });
+  const labels = await page.$$eval('#systems-list svg', (s) => s.map((x) => x.getAttribute('aria-label')));
+  expect(labels.length === 2 && /^The Solar System: Mercury/.test(labels[0]) && /^Test Many: Test Many b, a year of 36 hours/.test(labels[1]), 'systems: ' + labels.join(' | '));
+  expect(/2 stars are known to have more than one planet, holding 7 of the 9/.test(await text('main')), 'multi count');
 });
 
 await step('sky page: planets tonight with times, and a slider through the night', async () => {
@@ -1448,7 +1461,7 @@ await step('server copies: fireballs, Greenland, exoplanets, gravitational waves
   await go('/greenland-melt');
   await waitMain(/2026: \d+% of a normal season’s melt/);
   await go('/exoplanets');
-  await waitMain(/4 confirmed planets around 3 stars/);
+  await waitMain(/9 confirmed planets around 4 stars/);
   await page.type('main input', 'prime');
   await waitMain(/Test Prime c: Neptune-like/);
   await go('/gravitational-waves');

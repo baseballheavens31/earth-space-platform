@@ -262,3 +262,40 @@ export const OWNER_NAMES: Record<string, string> = {
   US: 'United States', CIS: 'Russia and the former Soviet Union', PRC: 'China', UK: 'United Kingdom', FR: 'France', JPN: 'Japan', IND: 'India',
   ESA: 'European Space Agency', ITSO: 'Intelsat', TBD: 'Owner not yet known', GER: 'Germany', CA: 'Canada', IT: 'Italy', SES: 'SES', EUME: 'EUMETSAT', GLOB: 'Globalstar', ORB: 'ORBCOMM', IRID: 'Iridium',
 };
+
+export interface PlanetSystem {
+  host: string;
+  planets: Planet[];
+  distancePc: number | null;
+}
+
+/** Groups planets by host star. Systems are sorted by planet count, then nearest first; planets inside a system by orbital period. */
+export function planetSystems(all: Planet[]): { systems: PlanetSystem[]; multi: number; inMulti: number } {
+  const by = new Map<string, Planet[]>();
+  for (const p of all) {
+    if (!p.host) continue;
+    const list = by.get(p.host);
+    if (list) list.push(p);
+    else by.set(p.host, [p]);
+  }
+  const systems = [...by.entries()].map(([host, planets]) => ({
+    host,
+    planets: [...planets].sort((a, b) => (a.periodDays ?? Infinity) - (b.periodDays ?? Infinity)),
+    distancePc: planets.find((p) => p.distancePc !== null)?.distancePc ?? null,
+  }));
+  systems.sort((a, b) => b.planets.length - a.planets.length || (a.distancePc ?? 1e9) - (b.distancePc ?? 1e9) || a.host.localeCompare(b.host));
+  const multiSystems = systems.filter((s) => s.planets.length > 1);
+  return { systems, multi: multiSystems.length, inMulti: multiSystems.reduce((k, s) => k + s.planets.length, 0) };
+}
+
+/** Our own system on the same footing, for comparison (NASA fact sheet periods in days, radii in Earth radii). */
+export const SOLAR_SYSTEM: { name: string; periodDays: number; radiusEarth: number }[] = [
+  { name: 'Mercury', periodDays: 88, radiusEarth: 0.38 },
+  { name: 'Venus', periodDays: 224.7, radiusEarth: 0.95 },
+  { name: 'Earth', periodDays: 365.2, radiusEarth: 1 },
+  { name: 'Mars', periodDays: 687, radiusEarth: 0.53 },
+  { name: 'Jupiter', periodDays: 4331, radiusEarth: 11.2 },
+  { name: 'Saturn', periodDays: 10747, radiusEarth: 9.45 },
+  { name: 'Uranus', periodDays: 30589, radiusEarth: 4.01 },
+  { name: 'Neptune', periodDays: 59800, radiusEarth: 3.88 },
+];

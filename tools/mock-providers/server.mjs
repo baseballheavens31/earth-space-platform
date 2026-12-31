@@ -851,8 +851,22 @@ Object.assign(CACHE, {
     { pl_name: 'Test Prime b', hostname: 'Test Prime', disc_year: 2026, discoverymethod: 'Transit', pl_rade: 1.1, pl_bmasse: 1.3, pl_orbper: 12.4, sy_dist: 12.2, pl_eqt: 255 },
     { pl_name: 'Test Prime c', hostname: 'Test Prime', disc_year: 2026, discoverymethod: 'Transit', pl_rade: 3.0, pl_bmasse: 9, pl_orbper: 40, sy_dist: 12.2, pl_eqt: 180 },
     { pl_name: 'Nearby Giant b', hostname: 'Nearby Giant', disc_year: 2001, discoverymethod: 'Radial Velocity', pl_rade: 12, pl_bmasse: 600, pl_orbper: 1200, sy_dist: 3.2, pl_eqt: null },
+    { pl_name: 'Test Many b', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 1.2, pl_bmasse: null, pl_orbper: 1.5, sy_dist: 40, pl_eqt: null },
+    { pl_name: 'Test Many c', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 1.0, pl_bmasse: null, pl_orbper: 2.4, sy_dist: 40, pl_eqt: null },
+    { pl_name: 'Test Many d', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 0.8, pl_bmasse: null, pl_orbper: 4, sy_dist: 40, pl_eqt: null },
+    { pl_name: 'Test Many e', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 1.4, pl_bmasse: null, pl_orbper: 6.1, sy_dist: 40, pl_eqt: null },
+    { pl_name: 'Test Many f', hostname: 'Test Many', disc_year: 2018, discoverymethod: 'Transit', pl_rade: 2.5, pl_bmasse: null, pl_orbper: 12, sy_dist: 40, pl_eqt: null },
     { pl_name: 'Hot Thing b', hostname: 'Hot Thing', disc_year: 2015, discoverymethod: 'Transit', pl_rade: 14, pl_bmasse: 300, pl_orbper: 0.9, sy_dist: 210, pl_eqt: 2100 },
   ]),
+  'jpl-sentry-summary': cacheRow('jpl-sentry-summary', {
+    count: 1500, torinoAbove0: 0, over140m: 12, over1km: 1,
+    highest: [
+      { des: '9001', fullname: '9001 Test Rock (1999 TT)', ip: 2.5e-4, ps: -1.2, ts: null, d: 1.1, rng: '2850-2850', n: 1, last_obs: '2026-11-01' },
+      { des: '2001 TQ', fullname: '(2001 TQ)', ip: 4e-5, ps: -2.9, ts: 0, d: 0.05, rng: '2040-2110', n: 30, last_obs: '2001-10-02' },
+    ],
+    largest: [{ des: '9001', fullname: '9001 Test Rock (1999 TT)', ip: 2.5e-4, ps: -1.2, ts: null, d: 1.1, rng: '2850-2850', n: 1, last_obs: '2026-11-01' }],
+    soonest: [{ des: '2015 TS', fullname: '(2015 TS)', ip: 3e-6, ps: -7.1, ts: 0, d: 0.004, rng: '2027-2060', n: 9, last_obs: '2015-03-03' }],
+  }),
   'gracedb-superevents': cacheRow('gracedb-superevents', {
     numRows: 3, superevents: [
       { superevent_id: 'S251118cm', category: 'Production', t_0: 1447504872.73, far: 5.9e-6, labels: ['LOW_SIGNIF_LOCKED'], preferred_event_data: { group: 'CBC', instruments: 'H1,L1', far: 5.9e-6 } },

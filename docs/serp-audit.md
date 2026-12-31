@@ -238,6 +238,12 @@ Results are encyclopedia pages (Wikipedia, NASA, Britannica) and image galleries
 ## Planetary science (/planetary-science, new) — good, best for the "planets tonight" intent
 Results are university departments, NASA's science division and Wikipedia, which answer "what is the field". We answer that briefly and add what those pages don't: live sky tonight, the next parade and a planet comparison table, then route to every deeper page. Academic intent (degrees, research groups) we don't serve and shouldn't pretend to.
 
+## Planetary defense and impact risk (/asteroids, section) — best after round 150
+Results are NASA's planetary defense pages, JPL's Sentry table and news. Sentry is authoritative but a raw table of 2,000+ rows in specialist units; NASA's pages explain the program but not today's list. We give a plain answer first (is anything a real threat), the few rows that matter in words ("1 in 4,000", "about 490 m"), and the scales explained, linking each row to JPL.
+
+## Planetary systems (/exoplanets, section) — good
+Results are Wikipedia's list of multiplanetary systems and NASA's archive. Ours adds a picture of the biggest systems against the Solar System, refreshed weekly from the archive. Wikipedia remains deeper on each system's history.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.

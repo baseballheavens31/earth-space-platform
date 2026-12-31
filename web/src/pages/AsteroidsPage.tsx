@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { LD_KM, parseCad, type CloseApproach } from '@esi/core/jpl';
 import { PageHeader } from '../components/PageHeader';
+import { PlanetaryDefense } from '../components/PlanetaryDefense';
 import { DataFreshness } from '../components/DataFreshness';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
@@ -251,6 +252,8 @@ export default function AsteroidsPage() {
               </table>
             </div>
           </section>
+
+          <PlanetaryDefense />
 
           <section aria-labelledby="read-heading" className="mt-14">
             <h2 id="read-heading" className="text-3xl">
