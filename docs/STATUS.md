@@ -1087,3 +1087,9 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Smaller Earth photo on phones so the place picker and today's conditions come first.
 - End-to-end tests updated (197 steps pass). Still noindex.
 
+## Round 145 (2026-12-30): live globe on the homepage
+
+- The hero now shows a live globe (default) with a switch to the NASA EPIC photo. Real coastlines (Natural Earth 110m via world-atlas), the night side now, and every magnitude 4.5+ earthquake of the past 24 hours as a yellow dot (size by magnitude, a ring around those from the last 3 hours). Each dot links to its earthquake page.
+- Drag or arrow keys turn it; it spins gently only while on screen and the tab is visible, stops after a minute, and never spins with reduced motion. Pause button.
+- lib/globe.ts with tests. Accessibility scan clean on the homepage; 197 end-to-end steps pass. Still noindex.
+

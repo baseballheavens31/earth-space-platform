@@ -48,6 +48,10 @@ await step('home shows the headline and the live timeline', async () => {
   await page.waitForSelector('#live-pulse');
   expect(/Live: \d+ earthquakes? of magnitude 4\.5 or above in the past 24 hours, the largest M\d\.\d/.test(await text('#live-pulse')), 'live line: ' + (await text('#live-pulse')));
   expect((await page.$$('nav[aria-label="Popular right now"] a')).length === 5, 'top tasks');
+  await page.waitForSelector('svg[aria-label^="Globe showing"]', { timeout: 15000 });
+  expect(/Globe showing \d+ earthquakes? of magnitude 4\.5/.test(await page.$eval('svg[aria-label^="Globe showing"]', (e) => e.getAttribute('aria-label'))), 'live globe label');
+  await page.$$eval('button', (bs) => bs.find((b) => b.textContent?.trim() === 'Photo from space')?.click());
+  await page.waitForFunction(() => !document.querySelector('svg[aria-label^="Globe showing"]'));
   await page.waitForSelector('.paper .burst', { timeout: 10000 });
   await page.waitForFunction(() => /Next meteor shower/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
   // Live NASA Earth photo, facing the viewer's side of the planet, with a caption and a real description.

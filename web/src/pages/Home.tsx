@@ -15,12 +15,15 @@ import { useEarthquakeFeed } from '../hooks/useEarthquakeFeed';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { sortEvents } from '../lib/feeds';
 import { formatRelative } from '../lib/format';
+import { placeForTimeZone } from '../lib/places';
+import { viewerTz } from '../components/PlacePicker';
 import type { EarthEvent, EarthquakeExt } from '@esi/core';
 
 const OnThisDay = lazy(() => import('../components/OnThisDay'));
 
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const EarthPhoto = lazy(() => import('../components/EarthPhoto'));
+const LiveGlobe = lazy(() => import('../components/LiveGlobe'));
 const RightNow = lazy(() => import('../components/RightNow'));
 const ComingUp = lazy(() => import('../components/ComingUp'));
 
@@ -85,6 +88,7 @@ export default function Home() {
   // Live tiles, the Earth photo and imagery dates depend on today, so they are left out of the prerendered page.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const [view, setView] = useState<'globe' | 'photo'>('globe');
   const imageryDay = mounted ? new Date(nowMs - 2 * 86_400_000).toISOString().slice(0, 10) : null;
 
   return (
@@ -118,14 +122,43 @@ export default function Home() {
             </ul>
           </nav>
         </div>
-        <div className="mx-auto w-full max-w-[15rem] sm:max-w-sm lg:max-w-md">
-          {mounted ? (
-            <Suspense fallback={<div className="aspect-square rounded-full bg-[#03060d]" />}>
-              <EarthPhoto />
-            </Suspense>
-          ) : (
-            <div className="aspect-square rounded-full bg-[#03060d]" aria-hidden="true" />
-          )}
+        <div className="mx-auto w-full max-w-[20rem] sm:max-w-sm lg:max-w-md">
+          <div
+            role="group"
+            aria-label="Earth view"
+            className="mb-3 flex justify-center gap-1 rounded-full border border-border bg-surface p-1"
+          >
+            {(
+              [
+                ['globe', 'Live globe'],
+                ['photo', 'Photo from space'],
+              ] as const
+            ).map(([k, l]) => (
+              <button
+                key={k}
+                type="button"
+                id={`view-${k}`}
+                aria-pressed={view === k}
+                onClick={() => setView(k)}
+                className={`min-h-10 flex-1 rounded-full px-3 text-sm font-medium ${view === k ? 'bg-accent text-on-accent' : 'text-muted hover:text-text'}`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+          <div id="earth-view">
+            {!mounted ? (
+              <div className="aspect-square rounded-full bg-brand-sea/40" aria-hidden="true" />
+            ) : view === 'globe' ? (
+              <Suspense fallback={<div className="aspect-square rounded-full bg-brand-sea/40" aria-hidden="true" />}>
+                <LiveGlobe events={feed.data ? feed.data.events : []} nowMs={nowMs} viewerLon={placeForTimeZone(viewerTz)?.lon ?? null} />
+              </Suspense>
+            ) : (
+              <Suspense fallback={<div className="aspect-square rounded-full bg-[#03060d]" />}>
+                <EarthPhoto />
+              </Suspense>
+            )}
+          </div>
         </div>
       </section>
 

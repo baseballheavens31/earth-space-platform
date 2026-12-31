@@ -272,3 +272,17 @@ h2 {
     radial-gradient(1px 1px at 90% 58%, #fff 60%, transparent 61%), radial-gradient(1px 1px at 46% 36%, #9fd6ff 60%, transparent 61%),
     radial-gradient(120% 80% at 50% 120%, rgba(106, 168, 255, 0.2), transparent 60%);
 }
+
+/* Live globe: a short ring that grows and fades around earthquakes of the last three hours. */
+@keyframes globe-ping {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(3); }
+}
+.globe-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-ping 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-ping { animation: none; display: none; }
+}
