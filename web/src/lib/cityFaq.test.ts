@@ -8,11 +8,18 @@ describe('city questions', () => {
     expect(f[1]!.a).toMatch(/Around December (\d|1[0-5]), at about 3:5\d PM/);
     expect(f[2]!.q).toBe('Does it get fully dark in London in summer?');
     expect(f[2]!.a).toMatch(/Truly dark nights return around July 2\d/);
+    // UK summer time 2027: last Sunday of March (28th) to last Sunday of October (31st).
+    expect(f[3]!.a).toBe(
+      'London is on Greenwich Mean Time (time zone Europe/London): UTC+0, with the clocks going forward an hour on March 28 and back on October 31, 2027. Every time on this page is local time there.',
+    );
   });
   it('Singapore: day length hardly changes, no earliest-sunset question', () => {
     const f = cityFaq({ name: 'Singapore', lat: 1.29, lon: 103.85, tz: 'Asia/Singapore' }, 2027);
-    expect(f).toHaveLength(1);
+    expect(f).toHaveLength(2);
     expect(f[0]!.a).toMatch(/hardly changes/);
+    expect(f[1]!.a).toBe(
+      'Singapore is on Singapore Standard Time (time zone Asia/Singapore): UTC+8 all year, with no daylight saving time. Every time on this page is local time there.',
+    );
   });
   it('Sydney: longest day in December', () => {
     const f = cityFaq({ name: 'Sydney', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' }, 2027);

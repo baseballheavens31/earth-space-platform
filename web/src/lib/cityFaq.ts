@@ -2,6 +2,7 @@ import { seasonsOf } from '@esi/core/calendar';
 import { sunDay } from '@esi/core/sky';
 import type { Faq } from './faqs';
 import { startOfLocalDay } from './places';
+import { zoneName, zoneYearWords } from './citySky';
 
 interface CityLike {
   name: string;
@@ -10,7 +11,10 @@ interface CityLike {
   tz: string;
 }
 
-const hm = (min: number) => `${Math.floor(min / 60)} hours ${Math.round(min % 60)} minutes`;
+const hm = (min: number) => {
+  const r = Math.round(min);
+  return `${Math.floor(r / 60)} hours ${r % 60} minutes`;
+};
 
 // Building an Intl formatter is slow; keep one per zone.
 const HM = new Map<string, Intl.DateTimeFormat>();
@@ -101,12 +105,18 @@ function cityFaqUncached(c: CityLike, year: number): Faq[] {
     const k = (72 - Math.abs(c.lat)) / 23.44;
     const darkAgain =
       k > -1 && k < 1
-        ? new Intl.DateTimeFormat('en-US', { timeZone: c.tz, month: 'long', day: 'numeric' }).format(new Date(longD.getTime() + ((Math.acos(k) * 365.24) / (2 * Math.PI)) * 86_400_000))
+        ? new Intl.DateTimeFormat('en-US', { timeZone: c.tz, month: 'long', day: 'numeric' }).format(
+            new Date(longD.getTime() + ((Math.acos(k) * 365.24) / (2 * Math.PI)) * 86_400_000),
+          )
         : null;
     faqs.push({
       q: `Does it get fully dark in ${c.name} in summer?`,
       a: `No, not around the ${north ? 'June' : 'December'} solstice. The Sun sets at ${clock(long.sunset!)} but at midnight is only about ${Math.round(dip)}° below the horizon, and the sky is fully dark only when it is 18° below, so a glow of twilight stays in the ${north ? 'north' : 'south'} all night${dip < 6 ? ' and it stays light enough to read outside (white nights)' : ''}. ${darkAgain ? `Truly dark nights return around ${darkAgain}.` : ''}`,
     });
   }
+  faqs.push({
+    q: `What time zone is ${c.name} in?`,
+    a: `${c.name} is on ${zoneName(c.tz, year)} (time zone ${c.tz.replace(/_/g, ' ')}): ${zoneYearWords(c.tz, year)}. Every time on this page is local time there.`,
+  });
   return faqs;
 }

@@ -3,7 +3,12 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { moonState, sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { citiesIn, cityBySlug, COUNTRY_CODES, countryBySlug } from '../lib/cities';
+import { useNow } from '../hooks/useNow';
+import { citiesIn, cityBySlug, COUNTRY_CODES, countryBySlug, countryName } from '../lib/cities';
+import { dayLengthRange, utcOffsetLabel, zoneGroups } from '../lib/citySky';
+import { countryFaq } from '../lib/countryFaq';
+import { Y } from '../lib/routeMeta';
+import { FaqSection } from '../components/PageFaq';
 import { localMidnight } from '../lib/localDate';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
@@ -13,7 +18,12 @@ import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
 import { cityNameIn, cityPath, countryIn, countryPath } from '../i18n/cityLocale';
 import NotFound from './NotFound';
 
-const hm = (min: number) => `${Math.floor(min / 60)}h ${String(Math.round(min % 60)).padStart(2, '0')}m`;
+const hm = (min: number) => {
+  const r = Math.round(min);
+  return `${Math.floor(r / 60)}h ${String(r % 60).padStart(2, '0')}m`;
+};
+/** English country names that read with "the": "What time zone is the United States in?" */
+const WITH_THE = new Set(['AE', 'BS', 'CF', 'DO', 'GB', 'NL', 'PH', 'US']);
 
 export default function CountryCitiesPage() {
   const { locale, f } = useI18n();
@@ -47,6 +57,10 @@ export default function CountryCitiesPage() {
     });
   }, [mounted, list]);
   const moon = useMemo(() => (mounted ? moonState(new Date()) : null), [mounted]);
+  // The year's shortest and longest day is fixed astronomy, so it is in the prerendered page.
+  const ranges = useMemo(() => list.map((c) => dayLengthRange(c.lat, c.lon, c.tz, Y)), [list]);
+  const nowMs = useNow(60_000);
+  const clocks = useMemo(() => (mounted ? zoneGroups(list, new Date(nowMs)) : null), [mounted, list, nowMs]);
   const others = useMemo(() => {
     const collate = new Intl.Collator(locale === 'en' ? 'en' : LOCALES[locale].intl);
     return COUNTRY_CODES.filter((c) => c !== code).sort((a, b) => collate.compare(countryIn(a, locale), countryIn(b, locale)));
@@ -76,7 +90,7 @@ export default function CountryCitiesPage() {
         lede={m.countryLede(name, list.length)}
       />
       <div className="mt-6 overflow-x-auto" tabIndex={0} aria-label={m.countryTitle(name, list.length)}>
-        <table id="country-cities" className="min-w-[28rem] text-left tabular-nums">
+        <table id="country-cities" className="min-w-[36rem] text-left tabular-nums">
           <thead>
             <tr className="text-sm text-muted">
               <th scope="col" className="py-2 pr-6 font-normal">
@@ -88,8 +102,11 @@ export default function CountryCitiesPage() {
               <th scope="col" className="py-2 pr-6 font-normal">
                 {m.countryCols.sunset}
               </th>
-              <th scope="col" className="py-2 font-normal">
+              <th scope="col" className="py-2 pr-6 font-normal">
                 {m.countryCols.length}
+              </th>
+              <th scope="col" className="py-2 font-normal">
+                {m.countryRangeCol}
               </th>
             </tr>
           </thead>
@@ -104,18 +121,39 @@ export default function CountryCitiesPage() {
                   </th>
                   <td className="py-2 pr-6">{s ? clock(s.sunrise, c.tz) : '…'}</td>
                   <td className="py-2 pr-6">{s ? clock(s.sunset, c.tz) : '…'}</td>
-                  <td className="py-2">{s?.dayLengthMin != null ? hm(s.dayLengthMin) : s ? '—' : '…'}</td>
+                  <td className="py-2 pr-6">{s?.dayLengthMin != null ? hm(s.dayLengthMin) : s ? '—' : '…'}</td>
+                  <td className="py-2">
+                    {hm(ranges[i]!.short)} – {hm(ranges[i]!.long)}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-sm text-muted">{m.countryToday}</p>
+      <p className="mt-2 text-sm text-muted">
+        {m.countryToday} {m.countryRangeNote(Y)}
+      </p>
       {moon && (
         <p className="mt-4">
           {m.countryMoon(WIDGET_MESSAGES[locale].phases[moon.phaseName] ?? moon.phaseName, f.pct(moon.illuminatedFraction))}
         </p>
+      )}
+
+      {clocks && (
+        <section aria-labelledby="country-time" className="mt-10" id="country-time-now">
+          <h2 id="country-time" className="text-xl">
+            {m.countryTimeHeading}
+          </h2>
+          <ul className="mt-3 list-none space-y-2 p-0">
+            {clocks.map((g) => (
+              <li key={g.offset}>
+                <strong className="font-display text-lg">{clock(new Date(nowMs), g.cities[0]!.tz)}</strong> ({utcOffsetLabel(g.offset)}):{' '}
+                {g.cities.map((c) => cityNameIn(c, locale)).join(', ')}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section aria-labelledby="other-countries" className="mt-12">
@@ -131,6 +169,7 @@ export default function CountryCitiesPage() {
         </ul>
       </section>
       <LocaleNote />
+      {locale === 'en' && <FaqSection items={countryFaq(WITH_THE.has(code) ? `the ${countryName(code)}` : countryName(code), list, Y)} />}
     </article>
   );
 }
