@@ -1,16 +1,32 @@
 /** One prerendered page per constellation (/constellations/orion, /es/constelaciones/orion …). Build-time only. */
-import { constellations } from './constellations';
+import { constellations, type Constellation } from './constellations';
 import type { RouteMeta } from './routeMeta';
-import type { Locale } from '../i18n/locales';
+import { LOCALES, type Locale } from '../i18n/locales';
 import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
 import { conMonth, conName, conPath, conTitle } from '../i18n/constellationLocale';
 
-export function constellationRoutes(locale: Locale = 'en'): RouteMeta[] {
+/** English search title, keyword first and at most 60 characters. */
+export function conTitleEn(c: Constellation): string {
+  const options = [`${c.latin} constellation: how to find it and its brightest stars`, `${c.latin} constellation: how to find it and its stars`];
+  return options.find((t) => t.length <= 60) ?? `${c.latin} constellation: how to find it`;
+}
+
+/** Meta description, at most 165 characters: drops the second name if the full one is too long. */
+export function conDescription(c: Constellation, locale: Locale): string {
   const m = CONSTELLATION_MESSAGES[locale];
+  const top = c.stars[0];
+  const mag = top ? new Intl.NumberFormat(LOCALES[locale].intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Math.round(top.mag * 10) / 10 || 0) : null;
+  const name = conName(c, locale);
+  const full = m.description(name, c.latin, conMonth(c, locale), top?.name ?? null, mag);
+  if (full.length <= 165) return full;
+  return locale === 'en' ? m.description(c.latin, c.latin, conMonth(c, locale), top?.name ?? null, mag) : m.description(name, name, conMonth(c, locale), top?.name ?? null, mag);
+}
+
+export function constellationRoutes(locale: Locale = 'en'): RouteMeta[] {
   return constellations().map((c) => ({
     path: conPath(c.slug, locale),
-    title: locale === 'en' ? (`${c.latin} constellation: how to find it and its brightest stars`.length <= 65 ? `${c.latin} constellation: how to find it and its brightest stars` : `${c.latin} constellation: how to find it and its stars`) : conTitle(c, locale),
-    description: m.description(conName(c, locale), c.latin, conMonth(c, locale)),
+    title: locale === 'en' ? conTitleEn(c) : conTitle(c, locale),
+    description: conDescription(c, locale),
     ...(locale === 'en' ? {} : { lang: locale }),
   }));
 }

@@ -59,7 +59,7 @@ const en: MonthMessages = {
   base: '/month',
   home: 'Home',
   crumb: 'Month by month',
-  title: (l) => `${l}: the month on Earth and in the sky`,
+  title: (l) => `${l} night sky: Moon, meteors, planets and quakes`,
   description: (l) =>
     `Moon phases, meteor showers, eclipses and planets in ${l}, with the month’s strongest earthquakes and how warm the world was, on one page.`,
   heading: (l) => `${l} on Earth and in the sky`,
@@ -115,7 +115,7 @@ const es: MonthMessages = {
   base: '/es/mes',
   home: 'Inicio',
   crumb: 'Mes a mes',
-  title: (l) => `${cap(l)}: el mes en la Tierra y en el cielo`,
+  title: (l) => `Cielo de ${l}: Luna, meteoros y terremotos`,
   description: (l) =>
     `Fases de la Luna, lluvias de estrellas, eclipses y planetas en ${l}, con los terremotos más fuertes del mes y la temperatura del planeta.`,
   heading: (l) => `${cap(l)} en la Tierra y en el cielo`,
@@ -212,7 +212,7 @@ const pt: MonthMessages = {
   base: '/pt/mes',
   home: 'Início',
   crumb: 'Mês a mês',
-  title: (l) => `${cap(l)}: o mês na Terra e no céu`,
+  title: (l) => `Céu de ${l}: Lua, meteoros e terremotos`,
   description: (l) =>
     `Fases da Lua, chuvas de meteoros, eclipses e planetas em ${l}, com os terremotos mais fortes do mês e a temperatura do planeta.`,
   heading: (l) => `${cap(l)} na Terra e no céu`,
@@ -309,7 +309,7 @@ const de: MonthMessages = {
   base: '/de/monat',
   home: 'Startseite',
   crumb: 'Monat für Monat',
-  title: (l) => `${l}: der Monat auf der Erde und am Himmel`,
+  title: (l) => `Himmel im ${l}: Mond, Sternschnuppen, Erdbeben`,
   description: (l) =>
     `Mondphasen, Sternschnuppen, Finsternisse und Planeten im ${l}, dazu die stärksten Erdbeben des Monats und wie warm die Welt war.`,
   heading: (l) => `${l} auf der Erde und am Himmel`,
@@ -402,7 +402,7 @@ const fr: MonthMessages = {
   base: '/fr/mois',
   home: 'Accueil',
   crumb: 'Mois par mois',
-  title: (l) => `${cap(l)} : le mois sur Terre et dans le ciel`,
+  title: (l) => `Ciel ${/^[aeiouéâ]/i.test(l) ? 'd’' : 'de '}${l} : Lune, étoiles filantes, séismes`,
   description: (l) =>
     `Phases de la Lune, étoiles filantes, éclipses et planètes en ${l}, avec les plus forts séismes du mois et la température de la planète.`,
   heading: (l) => `${cap(l)} sur Terre et dans le ciel`,
