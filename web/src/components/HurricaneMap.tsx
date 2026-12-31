@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -50,8 +50,10 @@ export default function HurricaneMap({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const dataRef = useRef(layersData(storms, forecasts));
-  dataRef.current = layersData(storms, forecasts);
+  // Built once per data change, not on every render of the page around it.
+  const data = useMemo(() => layersData(storms, forecasts), [storms, forecasts]);
+  const dataRef = useRef(data);
+  dataRef.current = data;
   const [unsupported, setUnsupported] = useState(false);
 
   useEffect(() => {
@@ -128,12 +130,12 @@ export default function HurricaneMap({
   useEffect(() => {
     const m = mapRef.current;
     if (!m?.getSource('cones')) return;
-    const d = layersData(storms, forecasts);
+    const d = data;
     (m.getSource('cones') as maplibregl.GeoJSONSource).setData(d.cones as never);
     (m.getSource('tracks') as maplibregl.GeoJSONSource).setData(d.tracks as never);
     (m.getSource('past') as maplibregl.GeoJSONSource).setData(d.past as never);
     (m.getSource('points') as maplibregl.GeoJSONSource).setData(d.points as never);
-  }, [storms, forecasts]);
+  }, [data]);
 
   if (unsupported) return <p className="text-muted">This browser cannot show the map (WebGL is unavailable).</p>;
   return <div ref={ref} role="region" aria-label={ariaLabel} className="h-[28rem] w-full overflow-hidden rounded-md border border-border" />;

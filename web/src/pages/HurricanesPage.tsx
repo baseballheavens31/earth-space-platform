@@ -5,6 +5,7 @@ import { inHurricaneSeason, ProviderError, parseStormForecasts, parseStorms, typ
 import { compassPoint } from '@esi/core/sky';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
+import { WhenVisible } from '../components/WhenVisible';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -13,7 +14,8 @@ import { fetchCachedMany } from '../lib/cache';
 import { formatRelative } from '../lib/format';
 import { BASIN_AGENCY, parseGlobalStorms, stormClass, type Basin } from '../lib/globalStorms';
 
-const HurricaneMap = lazy(() => import('../components/HurricaneMap'));
+const loadHurricaneMap = () => import('../components/HurricaneMap');
+const HurricaneMap = lazy(loadHurricaneMap);
 const CAT_COLORS = ['#ffe066', '#ffb347', '#ff7f50', '#e0412b', '#9b1c4f'];
 const mph = (kt: number) => Math.round((kt * 1.15078) / 5) * 5;
 const pos = (lat: number, lon: number) =>
@@ -129,6 +131,7 @@ export default function HurricanesPage() {
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const atlantic = inHurricaneSeason(now, 'Atlantic');
   const pacific = inHurricaneSeason(now, 'Eastern Pacific');
+  const mapLabel = `Map of ${q.data?.storms.length ?? 0} tropical cyclones with their forecast cones and tracks. The list below describes each one.`;
 
   return (
     <div>
@@ -178,13 +181,20 @@ export default function HurricanesPage() {
           ) : (
             <>
               <div className="mt-5">
-                <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
-                  <HurricaneMap
-                    storms={q.data.storms}
-                    forecasts={q.data.forecasts}
-                    ariaLabel={`Map of ${q.data.storms.length} tropical cyclones with their forecast cones and tracks. The list below describes each one.`}
-                  />
-                </Suspense>
+                {/* The map sits just below the fold on phones: mount it when it scrolls into view (its code loads at idle). */}
+                <WhenVisible
+                  margin="0px"
+                  prefetch={loadHurricaneMap}
+                  placeholder={
+                    <div role="region" aria-label={mapLabel}>
+                      <LoadingBlock label="Loading the map…" className="h-[28rem]" />
+                    </div>
+                  }
+                >
+                  <Suspense fallback={<LoadingBlock label="Loading the map…" className="h-[28rem]" />}>
+                    <HurricaneMap storms={q.data.storms} forecasts={q.data.forecasts} ariaLabel={mapLabel} />
+                  </Suspense>
+                </WhenVisible>
               </div>
               <p className="mt-3 max-w-3xl text-sm text-muted">
                 The white area is the National Hurricane Center's cone: the centre of the storm is expected to stay inside it about two

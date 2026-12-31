@@ -91,7 +91,17 @@ export default function RasterMap({
         attribution: l.attribution,
         ...(l.maxzoom !== undefined ? { maxzoom: l.maxzoom } : {}),
       });
-      map.addLayer({ id: l.id, type: 'raster', source: l.id, paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 } });
+      map.addLayer({
+        id: l.id,
+        type: 'raster',
+        source: l.id,
+        paint: {
+          'raster-opacity': 0,
+          'raster-fade-duration': 0,
+          // Switch frames at once: the default 300 ms cross-fade redraws the map ~18 times per step.
+          'raster-opacity-transition': { duration: 0, delay: 0 },
+        },
+      });
     }
     for (const layer of map.getStyle().layers ?? []) {
       if (layer.id.startsWith('rl-') && !want.has(layer.id)) {
