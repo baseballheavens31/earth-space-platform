@@ -1187,3 +1187,5 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - /moonrise-moonset: what the Moon does next from now (if up: highest and sets; if not: rises, highest with height and direction, sets; tomorrow's times name the day), plus a "Highest" column (time, height, direction) in the month table, five languages. moonNext and the highest point come from astronomy-engine (meridian crossing); unit tests check rise < highest < set.
 - Audited against live results: clock changes, moonrise, eclipses, planets, radar (docs/serp-audit.md).
 - Checks: 356 unit tests, 211/211 e2e, 0 accessibility violations on both pages, 3475 pages with no broken links.
+
+- Round 162: night sky this month and /month pages show each full Moon's distance, mark the year's closest full Moon as the supermoon, and list Earth's perihelion and aphelion (all five languages). SERP notes for night sky, El Niño, comets and drought.
