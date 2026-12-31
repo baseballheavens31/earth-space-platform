@@ -1541,6 +1541,52 @@ await step('space junk: shares and untracked debris by size', async () => {
   await waitMain(/The worst single events/);
 });
 
+await step('city page: local time, clock change, twilight and weather tile', async () => {
+  await go('/cities/united-kingdom/london');
+  await waitMain(/London: sunrise, sunset, Moon and sky/);
+  await page.waitForFunction(() => /^Local time: \d{1,2}:\d\d [AP]M, .*\(UTC\+[01]/.test(document.querySelector('#city-clock')?.textContent ?? ''), { timeout: 15000 });
+  expect(/Clocks go (forward|back) on/.test(await text('#city-clock-change')), 'next clock change');
+  await waitMain(/First light/);
+  await waitMain(/Solar noon/);
+  await waitMain(/(longer|shorter) than yesterday/);
+  await waitMain(/Next full moon/);
+  expect(await page.$('#city-weather'), 'weather tile');
+  await go('/cities/japan/tokyo');
+  await page.waitForFunction(() => /Tokyo does not change its clocks/.test(document.querySelector('#city-clock-change')?.textContent ?? ''), { timeout: 15000 });
+});
+
+await step('city page: day-by-day month table with month buttons', async () => {
+  await go('/cities/united-kingdom/london?month=2027-06');
+  await page.waitForSelector('#city-month tbody tr', { timeout: 15000 });
+  const rows = await page.$$eval('#city-month tbody tr', (r) => r.length);
+  expect(rows === 30, 'June rows: ' + rows);
+  const june21 = await page.$eval('#city-month tbody tr:nth-child(21)', (r) => r.textContent ?? '');
+  expect(/4:4\d AM \(4\d°\)/.test(june21) && /16 h 3\d min/.test(june21), 'London 21 June: ' + june21);
+  await page.click('#city-month button:last-of-type');
+  await page.waitForFunction(() => document.querySelectorAll('#city-month tbody tr').length === 31);
+  await go('/es/ciudades/spain/madrid');
+  await waitMain(/Amanecer y atardecer en Madrid, día a día/);
+});
+
+await step('city page: time zone question', async () => {
+  await go('/cities/united-kingdom/london');
+  await page.waitForSelector('#faq h3');
+  const t = await text('#faq');
+  expect(/What time zone is London in\?/.test(t) && /London is on Greenwich Mean Time .*forward an hour on March 28 and back on October 31, 2027/.test(t), 'London zone: ' + t.slice(0, 400));
+});
+
+await step('country page: yearly daylight range, clocks now and questions', async () => {
+  await go('/cities/japan');
+  await waitMain(/Shortest to longest day/);
+  expect(/Sapporo.*9h 0\dm – 15h 2\dm/.test(await text('#country-cities')), 'Sapporo range');
+  await page.waitForFunction(() => /\(UTC\+9\): Kobe, Nagoya, Osaka, Sapporo, Tokyo, Yokohama/.test(document.querySelector('#country-time-now')?.textContent ?? ''), { timeout: 15000 });
+  const t = await text('#faq');
+  expect(/Which city in Japan has the longest days\?/.test(t) && /All 6 cities on this page are on Japan Standard Time: UTC\+9 all year/.test(t), 'Japan answers');
+  await go('/cities/united-states');
+  await page.waitForFunction(() => document.querySelectorAll('#country-time-now li').length >= 5, { timeout: 15000 });
+  expect(/What time zone is the United States in\?/.test(await text('#faq')), 'US question');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
