@@ -100,8 +100,14 @@ export interface MilkyWayNight {
   minutes: number;
   /** Minutes of that with the Moon down or under 25% lit. */
   moonFree: number;
+  /** Highest moment of the core in moon-free darkness (or in any darkness when the Moon is always in the way). */
   bestTime: Date | null;
   bestAlt: number;
+  /** Compass bearing of the core at `bestTime`, degrees. */
+  bestAz: number;
+  /** First and last moon-free dark moments with the core up (to the 20-minute step). */
+  start: Date | null;
+  end: Date | null;
 }
 
 /** Each night from `from` for `nights` nights, sampled every 20 minutes from 6 pm to 6 am local solar time. */
@@ -111,23 +117,49 @@ export function milkyWayNights(lat: number, lon: number, from: Date, nights: num
   const solarOffset = (lon / 15) * 3_600_000;
   for (let n = 0; n < nights; n++) {
     const noon = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate() + n, 12) - solarOffset;
-    let minutes = 0, moonFree = 0, best = { t: null as Date | null, alt: -90 };
+    let minutes = 0, moonFree = 0;
+    let best = { t: null as Date | null, alt: -90, az: 0 }, bestFree = { t: null as Date | null, alt: -90, az: 0 };
+    let start: Date | null = null, end: Date | null = null;
     for (let m = 360; m <= 1080; m += 20) {
       const t = new Date(noon + m * 60_000);
-      const sunAlt = A.Horizon(t, obs, A.Equator(A.Body.Sun, t, obs, true, true).ra, A.Equator(A.Body.Sun, t, obs, true, true).dec, 'normal').altitude;
+      const se = A.Equator(A.Body.Sun, t, obs, true, true);
+      const sunAlt = A.Horizon(t, obs, se.ra, se.dec, 'normal').altitude;
       if (sunAlt > -18) continue;
-      const alt = A.Horizon(t, obs, CORE.raH, CORE.dec, 'normal').altitude;
-      if (alt < 10) continue;
+      const h = A.Horizon(t, obs, CORE.raH, CORE.dec, 'normal');
+      if (h.altitude < 10) continue;
       minutes += 20;
+      if (h.altitude > best.alt) best = { t, alt: h.altitude, az: h.azimuth };
       const me = A.Equator(A.Body.Moon, t, obs, true, true);
       const moonAlt = A.Horizon(t, obs, me.ra, me.dec, 'normal').altitude;
       const lit = A.Illumination(A.Body.Moon, t).phase_fraction;
-      if (moonAlt < 0 || lit < 0.25) moonFree += 20;
-      if (alt > best.alt) best = { t, alt };
+      if (moonAlt < 0 || lit < 0.25) {
+        moonFree += 20;
+        start ??= t;
+        end = t;
+        if (h.altitude > bestFree.alt) bestFree = { t, alt: h.altitude, az: h.azimuth };
+      }
     }
-    out.push({ date: new Date(noon), minutes, moonFree, bestTime: best.t, bestAlt: best.alt });
+    const b = bestFree.t ? bestFree : best;
+    out.push({ date: new Date(noon), minutes, moonFree, bestTime: b.t, bestAlt: b.alt, bestAz: b.az, start, end });
   }
   return out;
+}
+
+/**
+ * The core's seasons from a place: runs of nights with at least an hour of it in full darkness (Moon or not), joining runs split by
+ * fewer than 15 nights. Over a year there is usually one run, or two when the year starts mid-season.
+ */
+export function milkyWaySeasons(nights: MilkyWayNight[]): { from: MilkyWayNight; to: MilkyWayNight }[] {
+  const out: { from: MilkyWayNight; to: MilkyWayNight; i: number }[] = [];
+  nights.forEach((n, i) => {
+    if (n.minutes < 60) return;
+    const last = out[out.length - 1];
+    if (last && i - last.i < 15) {
+      last.to = n;
+      last.i = i;
+    } else out.push({ from: n, to: n, i });
+  });
+  return out.map(({ from, to }) => ({ from, to }));
 }
 
 // ---------- Moon distance ----------

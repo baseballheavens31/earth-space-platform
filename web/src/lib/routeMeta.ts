@@ -816,7 +816,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/planet-conjunctions',
     title: 'Planet conjunctions calendar: when planets meet in the sky',
     description:
-      'When two bright planets pass close together in the sky over the next two years, how close they get and whether they can be seen.',
+      'When two planets, or the Moon and a planet, pass close together in the next two years: how close, morning or evening sky, and when and where to look from your place.',
   },  {
     path: '/planetary-alignment',
     title: `Planetary alignment ${Y}: next planet parade dates`,
@@ -836,19 +836,19 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/retrograde',
     title: 'Planet retrograde dates and why planets seem to go backwards',
     description:
-      'When each planet appears to move backwards against the stars over the next two years, and the simple geometry behind it. Astronomy, not astrology.',
+      'Every planet\u2019s retrograde dates for the next two years to the minute, how far each slides back, a checker for any date, and why it happens. Astronomy, not astrology.',
   },
   {
     path: '/milky-way-calendar',
     title: 'Milky Way calendar: best nights to see the galactic core',
     description:
-      'The nights over the next year when the Milky Way\u2019s core is up in a fully dark sky where you are, with no bright Moon in the way.',
+      'The nights over the next year when the Milky Way\u2019s core is up in a moonless dark sky where you are: the season, best nights each month, what time and where to look.',
   },
   {
     path: '/moon-distance',
     title: 'How far away is the Moon right now? Distance and supermoons',
     description:
-      'The Moon\u2019s distance from Earth this minute, the next perigee and apogee, and which full moons in the year ahead are supermoons.',
+      'The Moon\u2019s distance from Earth this minute and on any date you pick, the next perigee and apogee, the closest of the year, and which full moons are supermoons.',
   },
   {
     path: '/sunrise-on-other-planets',
@@ -974,7 +974,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/moon-map-tonight',
     title: 'Moon map tonight: craters and seas to see on the terminator',
     description:
-      'Which seas and craters are sunlit on the Moon tonight, and which sit on the terminator, where long shadows make them easy to see in binoculars.',
+      'Which seas and craters are sunlit on the Moon tonight or any night you pick, which sit on the terminator where shadows are long, and the week ahead.',
   },
   {
     path: '/light-pollution',

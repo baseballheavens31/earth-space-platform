@@ -78,6 +78,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'How long does it take to get to the Moon?',
       a: 'The Apollo missions took about three days. Light takes about 1.3 seconds. See how long light takes to reach the planets on [light travel time](/light-travel-time).',
     },
+    {
+      q: 'How far away was the Moon on my birthday?',
+      a: 'Pick the date and time under “Distance on another date” and the page works out the distance for that moment, from 1900 to 2100, with how wide the Moon looked and the perigee and apogee either side.',
+    },
   ],
   '/moon-map-tonight': [
     {
@@ -87,6 +91,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'Why is the full Moon worst for seeing craters?',
       a: 'At full Moon the Sun shines straight down on the side facing us, so there are no shadows and craters look flat. Around the quarters, low sunlight throws long shadows that make the relief stand out.',
+    },
+    {
+      q: 'Why does the Moon look upside down from Australia?',
+      a: 'From the southern hemisphere you face north to see the Moon, so its north pole points down compared with the view from Europe or North America. Tick the southern view on the map to turn it.',
     },
   ],
   '/moon-landing-sites': [
@@ -322,6 +330,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'Why can’t I see the Milky Way?',
       a: 'Light pollution and moonlight. From most cities it is invisible. See how dark your sky is and the nearest darker sky on [light pollution](/light-pollution).',
     },
+    {
+      q: 'What time can I see the Milky Way tonight?',
+      a: 'It depends on the month and your latitude. The calendar gives, for each month, the hours when the core is up in full darkness with the Moon out of the way, and how high and in which direction it is at its best.',
+    },
   ],
   '/stargazing-forecast': [
     {
@@ -396,6 +408,10 @@ export const SKY: Record<string, Faq[]> = {
       q: 'When was the great conjunction of Jupiter and Saturn?',
       a: 'The last was on 21 December 2020, when they appeared just 0.1° apart. They meet about every 20 years; the next is in November 2040.',
     },
+    {
+      q: 'Can I see a conjunction from where I live?',
+      a: 'Usually, if the pair is far enough from the Sun and clear of your horizon. The list gives, for your place, the best time to look, how high the pair is and in which direction, or says when it is too low in the twilight.',
+    },
   ],
   '/retrograde': [
     {
@@ -405,6 +421,10 @@ export const SKY: Record<string, Faq[]> = {
     {
       q: 'When is Mercury retrograde?',
       a: 'About three times a year for about three weeks each time. The dates for every planet are listed above.',
+    },
+    {
+      q: 'Was Mercury retrograde on my birthday?',
+      a: 'Enter the date under “Check a date” to see which planets were moving backwards that day, with the start and end of each loop. It works for any date from 1900 to 2100.',
     },
   ],
   '/whats-that-light': [

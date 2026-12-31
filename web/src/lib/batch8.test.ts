@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conjunctions, fullMoons, impact, milkyWayNights, moonDistanceKm, nextApsides, retrogrades, scope, sunFrom } from './batch8';
+import { conjunctions, fullMoons, impact, milkyWayNights, milkyWaySeasons, moonDistanceKm, nextApsides, retrogrades, scope, sunFrom } from './batch8';
 
 describe('conjunctions and retrogrades', () => {
   it('finds the Venus–Jupiter pairing of 1–2 March 2023', () => {
@@ -30,6 +30,22 @@ describe('moon', () => {
     expect(jul.some((n) => n.minutes >= 60)).toBe(true);
     const dec = milkyWayNights(40.71, -74.01, new Date('2026-12-20T00:00:00Z'), 3);
     expect(dec.every((n) => n.minutes === 0)).toBe(true);
+  });
+  it('gives the window, height and direction of the core, and its season', () => {
+    // From 40.71° N the core (dec −29.0°) culminates 90 − 40.71 − 29.01 = 20.3° up, due south.
+    const jun = milkyWayNights(40.71, -74.01, new Date('2027-06-05T00:00:00Z'), 3);
+    const n = jun.find((x) => x.moonFree >= 60)!;
+    expect(n.bestAlt).toBeGreaterThan(19.5);
+    expect(n.bestAlt).toBeLessThan(20.5);
+    expect(Math.abs(n.bestAz - 180)).toBeLessThan(10);
+    expect(n.start!.getTime()).toBeLessThan(n.bestTime!.getTime() + 1);
+    expect(n.end!.getTime()).toBeGreaterThanOrEqual(n.bestTime!.getTime());
+    expect((n.end!.getTime() - n.start!.getTime()) / 60_000 + 20).toBe(n.moonFree);
+    const year = milkyWayNights(40.71, -74.01, new Date('2027-01-01T00:00:00Z'), 365);
+    const s = milkyWaySeasons(year);
+    expect(s).toHaveLength(1);
+    expect(['2027-02', '2027-03']).toContain(s[0]!.from.date.toISOString().slice(0, 7));
+    expect(['2027-09', '2027-10']).toContain(s[0]!.to.date.toISOString().slice(0, 7));
   });
 });
 

@@ -4,7 +4,8 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { milkyWayNights, type MilkyWayNight } from '../lib/batch8';
+import { compassWord } from '../lib/planetParade';
+import { milkyWayNights, milkyWaySeasons, type MilkyWayNight } from '../lib/batch8';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -34,15 +35,26 @@ export default function MilkyWayCalendarPage() {
     return [...m.values()];
   }, [nights]);
   const next = nights?.find((n) => n.moonFree >= 60);
+  const seasons = useMemo(() => (nights ? milkyWaySeasons(nights) : []), [nights]);
+  /** A month's best nights: most moon-free time first, then the core highest. */
+  const top = (good: MilkyWayNight[]) => [...good].sort((a, b) => b.moonFree - a.moonFree || b.bestAlt - a.bestAlt);
+  const hours = (min: number) => `${Math.round((min / 60) * 10) / 10} h`;
+  const hoursLong = (min: number) => {
+    const v = Math.round((min / 60) * 10) / 10;
+    return `${v} ${v === 1 ? 'hour' : 'hours'}`;
+  };
   const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: place.tz ?? undefined }).format(d);
   const time = (d: Date) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: place.tz ?? undefined }).format(d);
+  const dayFmt = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: place.tz ?? undefined }).format(d);
+  // The window ends at the last 20-minute check, so it runs 20 minutes past it.
+  const span = (n: MilkyWayNight) => (n.start && n.end ? `${time(n.start)} to ${time(new Date(n.end.getTime() + 20 * 60_000))}` : '');
 
   return (
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Milky Way calendar' }]}
         title="Milky Way calendar"
-        lede="The nights over the next year when the bright core of our galaxy is above the horizon in a fully dark sky where you are, with no bright Moon in the way."
+        lede="The nights over the next year when the bright core of our galaxy is above the horizon in a fully dark sky where you are, with no bright Moon in the way: the season, the best nights each month, what time to look and in which direction."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -55,21 +67,51 @@ export default function MilkyWayCalendarPage() {
             </h2>
             {next?.bestTime && (
               <p className="mt-2">
-                Highest at about {time(next.bestTime)}, {Math.round(next.bestAlt)}° above the {place.lat >= 0 ? 'southern' : 'northern'} horizon, with {Math.round(next.moonFree / 60 * 10) / 10} hours of moon-free darkness.
+                Core up in moon-free darkness from {span(next)}, highest at about {time(next.bestTime)}, {Math.round(next.bestAlt)}° up in the {compassWord(next.bestAz)}: {hoursLong(next.moonFree)} in all.
+              </p>
+            )}
+            {seasons.length > 0 && (
+              <p className="mt-2">
+                Milky Way core season from {place.name}:{' '}
+                {seasons.map((r) => `${dayFmt(r.from.date)} to ${dayFmt(r.to.date)}`).join(', then again ')}, the nights it is at least 10° up for an hour or more of full darkness.
               </p>
             )}
           </section>
 
           <section aria-labelledby="cal-heading" className="mt-10">
             <h2 id="cal-heading" className="text-2xl">Month by month</h2>
-            <ul className="mt-3 max-w-3xl list-none p-0">
-              {byMonth.map((m) => (
-                <li key={m.key} className="border-t border-border py-3">
-                  <span className="font-medium">{m.label}</span>:{' '}
-                  {m.good.length === 0 ? (m.visible ? 'core up in darkness, but the Moon gets in the way' : 'core not visible at night') : `${m.good.length} good nights, best around ${m.good.slice(0, 3).map((n) => fmt(n.date)).join(', ')}`}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[40rem] max-w-4xl border-collapse text-left">
+                <caption className="sr-only">Milky Way core visibility by month from {place.name}</caption>
+                <thead>
+                  <tr className="border-b border-border text-sm text-muted">
+                    <th scope="col" className="py-2 pr-4 font-medium">Month</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Good nights</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Best nights</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">Core visible (best night)</th>
+                    <th scope="col" className="py-2 font-medium">Highest</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byMonth.map((m) => {
+                    const best = top(m.good);
+                    const b = best[0];
+                    return (
+                      <tr key={m.key} className="border-b border-border align-top">
+                        <th scope="row" className="py-2 pr-4 font-medium">{m.label}</th>
+                        <td className="py-2 pr-4 tabular-nums">{m.good.length}</td>
+                        <td className="py-2 pr-4">
+                          {b ? best.slice(0, 3).sort((x, y) => x.date.getTime() - y.date.getTime()).map((n) => fmt(n.date)).join(', ') : m.visible ? 'Moon in the way' : 'Core not up at night'}
+                        </td>
+                        <td className="py-2 pr-4 tabular-nums">{b ? `${span(b)} (${hours(b.moonFree)})` : '—'}</td>
+                        <td className="py-2 tabular-nums">{b?.bestTime ? `${Math.round(b.bestAlt)}° ${compassWord(b.bestAz)}, ${time(b.bestTime)}` : '—'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-sm text-muted">A good night has at least an hour with the core 10° or more up, the Sun 18° below the horizon and the Moon down or less than a quarter lit. Times in {place.name}’s time zone.</p>
           </section>
         </>
       )}
