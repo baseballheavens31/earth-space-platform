@@ -262,6 +262,10 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What is a degree heating week?',
       a: 'A measure of heat stress: how much and for how long water has been above the usual summer maximum over 12 weeks. Bleaching is likely from 4 and widespread with death from 8.',
     },
+    {
+      q: 'Is there a coral reef near me with bleaching?',
+      a: 'Pick your place and the page lists the three nearest NOAA reef regions with their alert level, water temperature and heating weeks. You can also search any reef region by name.',
+    },
   ],
   '/weather-records-today': [
     {

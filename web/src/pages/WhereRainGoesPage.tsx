@@ -9,6 +9,9 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { flowPath, outletName, riversAlong } from '../lib/batch6';
 import { NLDI_BASE } from '../lib/config';
+import { daysWords, riverLegs } from '../lib/rainPath';
+
+const mi = (km: number) => Math.round(km * 0.621371).toLocaleString('en-US');
 
 async function get(url: string, signal: AbortSignal): Promise<unknown> {
   let r: Response;
@@ -33,7 +36,7 @@ async function loadPath(lat: number, lon: number, signal: AbortSignal) {
   ]);
   const path = flowPath(lines);
   if (path.points.length < 2) return null;
-  return { ...path, rivers: riversAlong(sites, path.points), outlet: outletName(path.points[path.points.length - 1]) };
+  return { ...path, rivers: riversAlong(sites, path.points), legs: riverLegs(sites, path.points), outlet: outletName(path.points[path.points.length - 1]) };
 }
 
 function PathMap({ points }: { points: [number, number][] }) {
@@ -93,8 +96,39 @@ export default function WhereRainGoesPage() {
             )}
             <p className="mt-2 text-sm text-muted">At a typical river speed of 2 to 3 miles an hour, that trip takes roughly {Math.max(1, Math.round(miles / 2.5 / 24))} days, longer through lakes and dams.</p>
           </section>
-          <div className="mt-8">
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <PathMap points={d.points} />
+            <section aria-labelledby="legs-heading">
+              <h2 id="legs-heading" className="text-2xl">
+                Along the way
+              </h2>
+              <ol className="mt-3 list-none p-0">
+                <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-t border-border py-2">
+                  <span className="tabular-nums text-muted">Mile 0</span>
+                  <span>
+                    <span className="font-medium">Starts near {place.name}</span>
+                    <span className="block text-sm text-muted">in the nearest mapped stream</span>
+                  </span>
+                </li>
+                {d.legs.map((l) => (
+                  <li key={l.name} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-t border-border py-2">
+                    <span className="tabular-nums text-muted">Mile {mi(l.km)}</span>
+                    <span>
+                      <span className="font-medium">{l.name}</span>
+                      <span className="block text-sm text-muted">first gauge on it, {daysWords(l.km)} from you</span>
+                    </span>
+                  </li>
+                ))}
+                <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-t border-border py-2">
+                  <span className="tabular-nums text-muted">Mile {mi(d.km)}</span>
+                  <span>
+                    <span className="font-medium">Reaches {d.outlet}</span>
+                    <span className="block text-sm text-muted">{daysWords(d.km)} from you</span>
+                  </span>
+                </li>
+              </ol>
+              <p className="mt-2 text-sm text-muted">Miles along the river from where your rain first reaches a stream. Times assume 2.5 miles an hour without stops in lakes or reservoirs.</p>
+            </section>
           </div>
         </>
       )}

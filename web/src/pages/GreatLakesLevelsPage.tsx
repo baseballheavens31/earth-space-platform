@@ -7,12 +7,27 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { LAKES, parseMonthlyMeans, summarizeLake, type LakeSummary, type MonthLevel } from '../lib/batch2';
 import { COOPS_BASE } from '../lib/config';
+import { FT_TO_M, monthChange, rankForMonth, rankWords } from '../lib/greatLakes';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const mon = (r: MonthLevel) => `${MONTHS[r.month - 1]} ${r.year}`;
 const inches = (ft: number) => {
   const i = Math.round(ft * 12);
   return i === 0 ? 'right at' : `${Math.abs(i)} ${Math.abs(i) === 1 ? 'inch' : 'inches'} ${i > 0 ? 'above' : 'below'}`;
+};
+/** Signed inches for the table, e.g. "+5 in", "−3 in", "0 in". */
+const signedIn = (ft: number) => {
+  const i = Math.round(ft * 12);
+  return `${i > 0 ? '+' : i < 0 ? '\u2212' : ''}${Math.abs(i)} in`;
+};
+/** "rose 3 inches", "fell 1 inch", "held steady". */
+const moved = (ft: number) => {
+  const i = Math.round(ft * 12);
+  return i === 0 ? 'held steady' : `${i > 0 ? 'rose' : 'fell'} ${Math.abs(i)} ${Math.abs(i) === 1 ? 'inch' : 'inches'}`;
+};
+const usualMove = (ft: number) => {
+  const i = Math.round(ft * 12);
+  return i === 0 ? 'usually changes little' : `usually ${i > 0 ? 'rises' : 'falls'} about ${Math.abs(i)} ${Math.abs(i) === 1 ? 'inch' : 'inches'}`;
 };
 
 async function loadLake(station: string, signal: AbortSignal): Promise<{ rows: MonthLevel[]; s: LakeSummary | null }> {
@@ -66,7 +81,21 @@ export default function GreatLakesLevelsPage() {
     12 * 3_600_000,
     'Great Lakes levels',
   );
-  const lakes = useMemo(() => q.data ?? [], [q.data]);
+  const lakes = useMemo(
+    () => (q.data ?? []).map((l) => ({ ...l, change: monthChange(l.rows), rank: rankForMonth(l.rows) })),
+    [q.data],
+  );
+  const known = lakes.filter((l) => l.s && l.s.normal !== null);
+  const above = known.filter((l) => Math.round((l.s!.latest.ft - l.s!.normal!) * 12) > 0).length;
+  const below = known.filter((l) => Math.round((l.s!.latest.ft - l.s!.normal!) * 12) < 0).length;
+  const headline =
+    known.length === 0
+      ? null
+      : above === known.length
+        ? `All ${known.length} lakes are above their usual level`
+        : below === known.length
+          ? `All ${known.length} lakes are below their usual level`
+          : `${above} of ${known.length} lakes are above their usual level, ${below} below`;
 
   return (
     <div>
@@ -79,6 +108,48 @@ export default function GreatLakesLevelsPage() {
       {q.loading && !q.data && <LoadingBlock label="Reading the lake gauges…" />}
       {q.error && !q.data && <ErrorState title="Lake levels are unavailable" message={q.error.message} onRetry={q.refresh} />}
 
+      {headline && (
+        <section aria-labelledby="glance-h" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
+          <h2 id="glance-h" className="text-2xl">
+            {headline}
+          </h2>
+          <p className="mt-1 text-sm text-muted">Latest monthly average on each lake against the 1991–2020 average for the same month.</p>
+          <div className="mt-4 overflow-x-auto" role="region" aria-label="Great Lakes levels at a glance, scrollable" tabIndex={0}>
+            <table className="w-full min-w-[34rem] text-left">
+              <thead>
+                <tr className="border-b border-border text-sm text-muted">
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Lake</th>
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Level</th>
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Vs usual</th>
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Vs a year ago</th>
+                  <th scope="col" className="py-1.5 font-medium">Since last month</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lakes.map((l) =>
+                  l.s ? (
+                    <tr key={l.id} className="border-b border-border">
+                      <th scope="row" className="py-1.5 pr-3 font-medium">
+                        <a href={`#${l.id}-h`}>{l.name}</a>
+                        <span className="block text-sm font-normal text-muted">{mon(l.s.latest)}</span>
+                      </th>
+                      <td className="py-1.5 pr-3 tabular-nums">
+                        {l.s.latest.ft.toFixed(2)} ft
+                        <span className="block text-sm text-muted">{(l.s.latest.ft * FT_TO_M).toFixed(2)} m</span>
+                      </td>
+                      <td className="py-1.5 pr-3 tabular-nums">{l.s.normal !== null ? signedIn(l.s.latest.ft - l.s.normal) : '—'}</td>
+                      <td className="py-1.5 pr-3 tabular-nums">{l.s.yearAgo ? signedIn(l.s.latest.ft - l.s.yearAgo.ft) : '—'}</td>
+                      <td className="py-1.5 tabular-nums">{l.change ? signedIn(l.change.changeFt) : '—'}</td>
+                    </tr>
+                  ) : null,
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-sm text-muted">Inches above (+) or below (−). Levels are above sea level on the IGLD 1985 datum.</p>
+        </section>
+      )}
+
       <div className="mt-8 grid gap-8 md:grid-cols-2">
         {lakes.map((l) =>
           l.s ? (
@@ -89,7 +160,9 @@ export default function GreatLakesLevelsPage() {
               <p className="mt-1 text-sm text-muted">
                 {mon(l.s.latest)} average at {l.gauge}
               </p>
-              <p className="mt-3 font-display text-4xl tabular-nums">{l.s.latest.ft.toFixed(2)} ft</p>
+              <p className="mt-3 font-display text-4xl tabular-nums">
+                {l.s.latest.ft.toFixed(2)} ft <span className="text-xl text-muted">({(l.s.latest.ft * FT_TO_M).toFixed(2)} m)</span>
+              </p>
               <ul className="mt-3 list-none space-y-1 p-0">
                 {l.s.normal !== null && (
                   <li>
@@ -97,6 +170,21 @@ export default function GreatLakesLevelsPage() {
                   </li>
                 )}
                 {l.s.yearAgo && <li>{inches(l.s.latest.ft - l.s.yearAgo.ft)} a year ago</li>}
+                {l.change && (
+                  <li>
+                    {moved(l.change.changeFt)} since {MONTHS[l.change.prev.month - 1]}
+                    {l.change.usualFt !== null && (
+                      <>
+                        ; between {MONTHS[l.change.prev.month - 1]} and {MONTHS[l.s.latest.month - 1]} it {usualMove(l.change.usualFt)}
+                      </>
+                    )}
+                  </li>
+                )}
+                {l.rank && (
+                  <li>
+                    The {rankWords(l.rank.rank, l.rank.of)} {MONTHS[l.s.latest.month - 1]} of the {l.rank.of} since {l.rank.since}
+                  </li>
+                )}
                 <li>
                   Highest since 1991: {l.s.highest.ft.toFixed(2)} ft in {mon(l.s.highest)}
                 </li>
@@ -125,7 +213,7 @@ export default function GreatLakesLevelsPage() {
         <h2 className="text-2xl">Why the lakes rise and fall</h2>
         <p className="mt-3">
           Lake levels follow a yearly rhythm: lowest in winter, when evaporation is high and water is locked up as snow, and highest in summer after the spring melt and
-          rain. Over years they swing by several feet as wet and dry spells come and go; the record highs of 2019 and 2020 followed some of the wettest years on record.
+          rain. Over years they swing by several feet as wet and dry spells come and go; the record highs of 2019 and 2020 followed some of the wettest years on record, only a few years after Lakes Michigan and Huron hit their lowest level on record in January 2013.
         </p>
         <p className="mt-3">
           Levels are heights above a common reference, the International Great Lakes Datum, so the lakes can be compared. Lakes Michigan and Huron are joined at the

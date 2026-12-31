@@ -536,7 +536,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/great-lakes-water-levels': [
     {
       q: 'Are the Great Lakes high or low right now?',
-      a: 'The chart compares each lake with its long-term average for the month. Levels change slowly, by a few centimetres a month, with the seasons, and over years with rain, snow and evaporation.',
+      a: 'The table at the top compares each lake’s latest monthly average with its 1991–2020 average for the same month, a year ago and last month. Levels change slowly, by a few inches a month with the seasons, and by feet over years with rain, snow and evaporation.',
     },
     {
       q: 'Why do Great Lakes levels change?',
@@ -544,6 +544,10 @@ export const EARTH: Record<string, Faq[]> = {
     },
   ],
   '/where-does-my-rain-go': [
+    {
+      q: 'How long does it take rain to reach the ocean?',
+      a: 'At a typical river speed of 2 to 3 miles an hour, about a day for every 60 miles of river, so days to weeks across the US, and longer where the water sits in lakes, reservoirs or the ground. The list above gives the miles and rough days for your place.',
+    },
     {
       q: 'Where does rain go after it falls?',
       a: 'Some soaks into the ground, some is used by plants or evaporates, and the rest runs off into streams and rivers. The path above follows the downhill route from your place to the sea.',
@@ -562,6 +566,10 @@ export const EARTH: Record<string, Faq[]> = {
       q: 'How long does water stay in each part of the cycle?',
       a: 'About nine days in the air, weeks to months in rivers, decades to centuries in lakes and groundwater, and thousands of years in the deep ocean and ice sheets.',
     },
+    {
+      q: 'How much rain falls on Earth in a year?',
+      a: 'About 486,000 cubic kilometres, enough to cover the whole planet roughly 95 cm (37 inches) deep. The same amount evaporates each year.',
+    },
   ],
   '/carbon-cycle': [
     {
@@ -571,6 +579,10 @@ export const EARTH: Record<string, Faq[]> = {
     {
       q: 'Why is CO2 in the air going up?',
       a: 'Mainly from burning coal, oil and gas, plus cutting down forests. Natural sources and sinks were roughly in balance before industry; human emissions tipped it.',
+    },
+    {
+      q: 'How long does CO2 stay in the atmosphere?',
+      a: 'There is no single lifetime. Oceans and plants take up most of an emission within a few centuries, but 15 to 40% is still in the air after a thousand years.',
     },
   ],
 };
