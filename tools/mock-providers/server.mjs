@@ -792,6 +792,30 @@ const CACHE = {
     fetched_at: new Date(NOW - 3 * 3_600_000).toISOString(),
     body: { note: 'SYNTHETIC TEST DATA (mock server)', north: seaIce(65, 15, 6, 1.2), south: seaIce(258, 18, 3, 0.8) },
   },
+  // Official tide predictions (Ireland, Norway, New Zealand): one synthetic station each, a turn every ~6 h 12 min.
+  ...Object.fromEntries(
+    [
+      ['ie-tide-highlow', 'Galway_Port', 53.269, -9.048, 'OD Malin', -1.9, 2.1],
+      ['no-tide-highlow', 'Bergen', 60.398, 5.320, 'chart datum', 0.6, 1.4],
+      ['nz-tide-highlow', 'Auckland', -36.85, 174.7667, 'chart datum', 0.8, 3.0],
+    ].map(([id, name, lat, lon, datum, lo, hi]) => [
+      id,
+      {
+        dataset_id: id,
+        source_url: 'mock',
+        fetched_at: new Date(NOW - 5 * 3_600_000).toISOString(),
+        body: {
+          note: 'SYNTHETIC TEST DATA (mock server)',
+          stations: [
+            {
+              name, lat, lon, datum,
+              turns: Array.from({ length: 30 }, (_, i) => [new Date(NOW - 20 * 3_600_000 + i * 22_350_000).toISOString(), i % 2 ? 'high' : 'low', i % 2 ? hi : lo]),
+            },
+          ],
+        },
+      },
+    ]),
+  ),
   'eonet-open-30d': {
     dataset_id: 'eonet-open-30d',
     source_url: 'mock',

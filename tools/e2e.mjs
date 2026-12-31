@@ -1869,6 +1869,19 @@ await step('worldwide tide estimate, in five languages', async () => {
   const rows = await page.$$eval('#tide-turns tr', (r) => r.map((x) => x.textContent));
   expect(rows.length >= 10 && rows.some((r) => /High/.test(r)) && rows.some((r) => /Low/.test(r)), 'highs and lows: ' + rows.length);
   expect(await page.$('main svg[role="img"] path'), 'tide curve drawn');
+  // Official predictions where an open national source covers the coast.
+  await go('/world-tides?place=auckland');
+  await page.waitForSelector('#official-turns tr', { timeout: 15000 });
+  expect(/Official tide predictions for Auckland, \d+ km away/.test(await text('#official')), 'official heading: ' + (await text('#official')));
+  expect(/The water is (rising|falling) now\. Next (high|low) tide: .*(3\.0|0\.8) m/.test(await text('#tide-now-official')), 'official headline');
+  expect(!(await page.$('#tide-turns')), 'model table hidden when official exists');
+  await waitMain(/Land Information New Zealand/);
+  await go('/world-tides?lat=53.27&lon=-9.06&name=Galway');
+  await page.waitForSelector('#official-turns tr', { timeout: 15000 });
+  expect(/Galway Port/.test(await text('#official')), 'Irish station name tidied');
+  await waitMain(/Ordnance Datum Malin/);
+  await go('/de/gezeiten?lat=60.39&lon=5.33&name=Bergen');
+  await waitMain(/Amtliche Gezeitenvorausberechnung für Bergen/);
   await go('/world-tides?place=madrid');
   await waitMain(/no sea at this spot/);
   await go('/world-tides?place=new-york');

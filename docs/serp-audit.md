@@ -226,9 +226,11 @@ Searches for "planetary k index", "kp index" and "kp now" land on NOAA SWPC's pl
 
 Added in round 142: the latest Kp with its storm level and ap, the Kp needed for aurora overhead and on the horizon at your place (from your geomagnetic latitude) with a verdict against now and the forecast, every 3-hour value for the past week with daily ap, NOAA's 3-day forecast grid, the Kp scale with aurora reach, NOAA's G-scale with how often each level happens, a Kp to ap converter, how the index is made (GFZ and NOAA) and questions. Verdict: best.
 
-## Tides (/world-tides and translations) — behind
+## Tides (/world-tides and translations) — best where official data exists; good elsewhere
 
-Rivals such as tide-forecast.com publish harmonic predictions from tide-gauge measurements at named ports, which are more accurate in harbours than our ocean-model estimate. The page states this plainly. To reach "best": either a licensed harmonic-constant source for non-US ports, or narrow the page to coasts without official predictions. Until then it should stay out of search when the site goes public.
+Rivals such as tide-forecast.com publish harmonic predictions at named ports. Round 147 adds official predictions from every national service we found that allows reuse, including commercial: Ireland (Marine Institute, 38 stations), Norway (Kartverket, 33 permanent gauges) and New Zealand (LINZ, 87 daily-prediction ports), all CC BY 4.0, copied to our server once a day. Near one of those (within 35 to 45 km) the page leads with the official high and low waters, station, distance and datum, with the model curve below for the storm surge. US coasts link to NOAA predictions on /tides.
+
+Not used: Canada (CHS licence forbids commercial use and redistribution), UK (Admiralty needs a signed licence), France (SHOM, paid licence), Australia (BOM copyright). Elsewhere the page stays an ocean-model estimate and says so; keep the non-official coasts in mind before going public. Verdict: best for Ireland, Norway, New Zealand and (via /tides) the US; good elsewhere.
 
 ## Site-wide notes
 

@@ -1099,3 +1099,10 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Three buttons turn each layer on or off. The globe's description names the counts and the Kp.
 - lib/globe.ts: destination(), auroraRings(), stormLabel() with tests (323 unit tests). 197 end-to-end steps pass; accessibility scan clean. Still noindex.
 
+## Round 147 (2026-12-30): official tide predictions on /world-tides
+
+- New daily server copies (migration 20261231000100_official_tides.sql): ie-tide-highlow (Marine Institute ERDDAP, 38 stations), no-tide-highlow (Kartverket API, 33 permanent gauges, chart datum), nz-tide-highlow (LINZ yearly CSV files for 87 ports, kept in ops.nz_tide_csv and refreshed monthly; converted from NZ local time to UTC). All CC BY 4.0, credited on the page and in the providers table.
+- /world-tides and its four translations lead with the nearest official station's high and low waters when one is within range, with the datum explained and a "not for navigation" note for official data; the model curve stays below.
+- lib/officialTides.ts with tests; mock server has one synthetic station per region; end-to-end checks for Auckland, Galway and Bergen (German).
+- Licences checked and rejected: Canada CHS (non-commercial only), UK Admiralty (signed licence), SHOM, BOM.
+

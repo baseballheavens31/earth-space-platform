@@ -9,6 +9,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { OPEN_METEO_MARINE_BASE } from '../lib/config';
 import { distanceKm } from '../lib/seaTemp';
 import { tidalRange, tideTurns, type TideTurn } from '../lib/worldTides';
+import { fetchCached } from '../lib/cache';
+import { nearestStation, parseStations, regionFor, type OfficialStation, type TideRegion } from '../lib/officialTides';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -23,6 +25,7 @@ interface Sea {
   level: number[];
   turns: TideTurn[];
 }
+type Official = { station: OfficialStation; km: number; region: TideRegion };
 type State = { kind: 'loading' } | { kind: 'error' } | { kind: 'none' } | { kind: 'ok'; sea: Sea };
 
 export default function WorldTidesPage() {
@@ -33,6 +36,22 @@ export default function WorldTidesPage() {
   const { place, setPlace } = usePlace();
   const [state, setState] = useState<State>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const [official, setOfficial] = useState<Official | null>(null);
+
+  // Official predictions where an open national source covers this coast (Ireland, Norway, New Zealand).
+  useEffect(() => {
+    const region = regionFor(place.lat, place.lon);
+    setOfficial(null);
+    if (!region) return;
+    const ctl = new AbortController();
+    fetchCached(region.dataset, ctl.signal)
+      .then((c) => {
+        const near = nearestStation(parseStations(c.body), place.lat, place.lon, region.maxKm);
+        setOfficial(near ? { ...near, region } : null);
+      })
+      .catch(() => setOfficial(null));
+    return () => ctl.abort();
+  }, [place.lat, place.lon]);
 
   useEffect(() => {
     const ctl = new AbortController();
@@ -94,6 +113,19 @@ export default function WorldTidesPage() {
       ? m.today
       : new Intl.DateTimeFormat(intl, { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(ms));
   const height = (x: number) => (en ? `${f.num(x, 1)} m (${f.num(x * 3.28084, 1)} ft)` : `${f.num(x, 1)} m`);
+  const tzOpt = place.tz ? { timeZone: place.tz } : {};
+  const clockTz = (ms: number) =>
+    new Intl.DateTimeFormat(intl, { hour: 'numeric', minute: '2-digit', ...tzOpt, ...(en ? {} : { hourCycle: 'h23' as const }) }).format(
+      new Date(ms),
+    );
+  const dayTz = (ms: number) => new Intl.DateTimeFormat('en-CA', { ...tzOpt }).format(new Date(ms));
+  const dayNameTz = (ms: number) =>
+    dayTz(ms) === dayTz(nowMs)
+      ? m.today
+      : new Intl.DateTimeFormat(intl, { weekday: 'long', day: 'numeric', month: 'short', ...tzOpt }).format(new Date(ms));
+  const offTurns = official ? official.station.turns.filter((t) => t.at >= nowMs - 3 * 3_600_000).slice(0, 12) : [];
+  const offNext = offTurns.find((t) => t.at > nowMs);
+  const datumText = (d: string) => (d === 'OD Malin' ? m.datumMalin : m.datumChart);
   const away = sea && Number.isFinite(sea.lat) ? distanceKm([place.lat, place.lon], [sea.lat, sea.lon]) : 0;
   const inUS = place.tz ? US_ZONES.has(place.tz) : false;
   const placeQuery =
@@ -134,23 +166,65 @@ export default function WorldTidesPage() {
         title={m.title}
         lede={m.lede}
       />
-      <p className="mt-4 max-w-prose rounded-lg border-l-4 border-[#e08a1e] bg-surface-2 px-4 py-3 font-medium">{m.warning}</p>
+      <p className="mt-4 max-w-prose rounded-lg border-l-4 border-[#e08a1e] bg-surface-2 px-4 py-3 font-medium">{official ? m.warningOfficial : m.warning}</p>
       <PlacePicker place={place} setPlace={setPlace} now={new Date(nowMs)} />
 
+      {official && (
+        <section aria-labelledby="official" className="mt-8">
+          {offNext && (
+            <p id="tide-now-official" className="max-w-prose font-display text-2xl">
+              {offNext.kind === 'high'
+                ? m.nowRising(`${clockTz(offNext.at)}, ${height(offNext.height)}`)
+                : m.nowFalling(`${clockTz(offNext.at)}, ${height(offNext.height)}`)}
+            </p>
+          )}
+          <h2 id="official" className="mt-6 text-xl">
+            {m.officialHeading(official.station.name, `${f.int(Math.max(1, Math.round(official.km)))} km`)}
+          </h2>
+          <table id="official-turns" className="mt-3 min-w-[22rem] text-left tabular-nums">
+            <tbody>
+              {offTurns.map((t) => (
+                <tr key={t.at} className={`border-t border-border ${t.at < nowMs ? 'text-muted' : ''}`}>
+                  <th scope="row" className="py-1.5 pr-6 font-normal">
+                    {dayNameTz(t.at)}
+                  </th>
+                  <td className="py-1.5 pr-6 font-medium">{t.kind === 'high' ? m.high : m.low}</td>
+                  <td className="py-1.5 pr-6">{clockTz(t.at)}</td>
+                  <td className="py-1.5">{height(t.height)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 max-w-prose text-sm text-muted">
+            {m.officialNote(official.region.source, datumText(official.station.datum))}{' '}
+            <a href={official.region.sourceUrl} rel="noopener">
+              {official.region.source}
+            </a>
+          </p>
+        </section>
+      )}
       {state.kind === 'loading' && <LoadingBlock label={m.loading} />}
       {state.kind === 'error' && <ErrorState title={m.unavailable} message={m.retry} onRetry={() => setAttempt((a) => a + 1)} />}
       {state.kind === 'none' && <p className="mt-8 max-w-prose">{m.noSea}</p>}
       {sea && (
         <>
-          <p id="tide-now" className="mt-8 max-w-prose font-display text-2xl">
-            {tidalRange(sea.turns) < 0.3
-              ? m.small
-              : next
-                ? next.kind === 'high'
-                  ? m.nowRising(`${clock(next.at)}, ${height(next.height)}`)
-                  : m.nowFalling(`${clock(next.at)}, ${height(next.height)}`)
-                : null}
-          </p>
+          {!official && (
+            <p id="tide-now" className="mt-8 max-w-prose font-display text-2xl">
+              {tidalRange(sea.turns) < 0.3
+                ? m.small
+                : next
+                  ? next.kind === 'high'
+                    ? m.nowRising(`${clock(next.at)}, ${height(next.height)}`)
+                    : m.nowFalling(`${clock(next.at)}, ${height(next.height)}`)
+                  : null}
+            </p>
+          )}
+          {official && (
+            <>
+              <h2 className="mt-10 text-xl">{m.modelHeading}</h2>
+              <p className="mt-1 max-w-prose text-sm text-muted">{m.modelNote}</p>
+            </>
+          )}
           {away >= 3 && <p className="mt-2 text-sm text-muted">{m.offshore(`${f.int(Math.round(away))} km`)}</p>}
 
           {chart && (
@@ -173,25 +247,27 @@ export default function WorldTidesPage() {
             </svg>
           )}
 
-          <section aria-labelledby="turns" className="mt-8">
-            <h2 id="turns" className="text-xl">
-              {m.turnsHeading}
-            </h2>
-            <table id="tide-turns" className="mt-3 min-w-[22rem] text-left tabular-nums">
-              <tbody>
-                {turns.map((t) => (
-                  <tr key={t.at} className={`border-t border-border ${t.at < localNow ? 'text-muted' : ''}`}>
-                    <th scope="row" className="py-1.5 pr-6 font-normal">
-                      {dayName(t.at)}
-                    </th>
-                    <td className="py-1.5 pr-6 font-medium">{t.kind === 'high' ? m.high : m.low}</td>
-                    <td className="py-1.5 pr-6">{clock(t.at)}</td>
-                    <td className="py-1.5">{height(t.height)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
+          {!official && (
+            <section aria-labelledby="turns" className="mt-8">
+              <h2 id="turns" className="text-xl">
+                {m.turnsHeading}
+              </h2>
+              <table id="tide-turns" className="mt-3 min-w-[22rem] text-left tabular-nums">
+                <tbody>
+                  {turns.map((t) => (
+                    <tr key={t.at} className={`border-t border-border ${t.at < localNow ? 'text-muted' : ''}`}>
+                      <th scope="row" className="py-1.5 pr-6 font-normal">
+                        {dayName(t.at)}
+                      </th>
+                      <td className="py-1.5 pr-6 font-medium">{t.kind === 'high' ? m.high : m.low}</td>
+                      <td className="py-1.5 pr-6">{clock(t.at)}</td>
+                      <td className="py-1.5">{height(t.height)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
         </>
       )}
 
@@ -206,6 +282,7 @@ export default function WorldTidesPage() {
         </h2>
         <p className="mt-3">{m.how}</p>
         <p className="mt-3 text-sm text-muted">{m.credit}</p>
+        <p className="mt-1 text-sm text-muted">{m.officialCredit}</p>
       </section>
       <LocaleNote />
     </article>
