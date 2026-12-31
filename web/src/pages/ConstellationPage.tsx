@@ -254,7 +254,7 @@ export default function ConstellationPage() {
         </p>
       </section>
 
-      <section aria-labelledby="stars-heading" className="mt-12">
+      <section className="mt-12">
         <h2 id="stars-heading" className="text-2xl">
           {m.brightest}
         </h2>
@@ -294,7 +294,7 @@ export default function ConstellationPage() {
       </section>
 
       {dso.length > 0 && (
-        <section aria-labelledby="dso-heading" className="mt-12">
+        <section className="mt-12">
           <h2 id="dso-heading" className="text-2xl">
             {m.dsoHeading}
           </h2>

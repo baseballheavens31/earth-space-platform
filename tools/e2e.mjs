@@ -1587,6 +1587,35 @@ await step('country page: yearly daylight range, clocks now and questions', asyn
   expect(/What time zone is the United States in\?/.test(await text('#faq')), 'US question');
 });
 
+await step('constellation: tonight from your place and facts', async () => {
+  await go('/constellations/orion?place=new-york');
+  await waitMain(/Tonight from New York/);
+  const t = await mainText();
+  expect(/594 square degrees, the 26th largest of the 88/.test(t), 'size and rank shown');
+  expect(/Bordering constellations/.test(t) && /Monoceros/.test(t), 'neighbours listed');
+  expect(/Rigel\s*0\.2\s*blue-white\s*about 860 light years/.test(t), 'star table with distance');
+  expect(/M42/.test(t) && /Orion Nebula/.test(t), 'deep-sky table');
+  expect(!!(await page.$('#con-tonight[aria-live="polite"]')), 'tonight result is a live region');
+});
+await step('constellation: never rises, and the signpost hop', async () => {
+  await go('/constellations/crux?place=new-york');
+  await waitMain(/None of it rises from here\. It can be seen from south of 34° N\./);
+  await go('/constellations/lynx?place=new-york');
+  await waitMain(/about 18° from Castor/);
+});
+await step('constellation: faint constellation and translated page', async () => {
+  await go('/constellations/mensa?place=new-york');
+  await waitMain(/None of its stars is brighter than magnitude 5/);
+  await go('/de/sternbilder/crux?place=new-york');
+  await waitMain(/Benachbarte Sternbilder/);
+  const t = await mainText();
+  expect(/Offener Sternhaufen/.test(t) && /Heute Nacht von New York aus/.test(t), 'German words on the new sections');
+});
+await step('month page: keyword-first title', async () => {
+  await go('/month/2026-12');
+  expect(/December 2026 night sky/.test(await page.title()), 'title leads with the month night sky');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
