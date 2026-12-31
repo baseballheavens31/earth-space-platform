@@ -1080,3 +1080,10 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Site colours match the logo: brand blue for links and buttons, green for "ok", yellow for warnings in the dark theme. Every pair checked for WCAG AA (lowest: light-theme "ok" green 4.6:1 on the grey surface).
 - Design canvas: "Planetary Now brand concepts" artifact.
 
+## Round 144 (2026-12-30): homepage
+
+- Headline "The planet, right now." (matches the name), with a live line under it: how many magnitude 4.5+ earthquakes in the past 24 hours and the largest, linked.
+- Five one-tap buttons for the most visited pages (earthquakes, aurora, weather, hurricanes, night sky).
+- Smaller Earth photo on phones so the place picker and today's conditions come first.
+- End-to-end tests updated (197 steps pass). Still noindex.
+

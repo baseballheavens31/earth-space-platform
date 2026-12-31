@@ -14,6 +14,8 @@ import { UsgsAttribution } from '../components/Attribution';
 import { useEarthquakeFeed } from '../hooks/useEarthquakeFeed';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { sortEvents } from '../lib/feeds';
+import { formatRelative } from '../lib/format';
+import type { EarthEvent, EarthquakeExt } from '@esi/core';
 
 const OnThisDay = lazy(() => import('../components/OnThisDay'));
 
@@ -21,6 +23,59 @@ const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const EarthPhoto = lazy(() => import('../components/EarthPhoto'));
 const RightNow = lazy(() => import('../components/RightNow'));
 const ComingUp = lazy(() => import('../components/ComingUp'));
+
+/** The few things most visitors come for, one tap from the top of the page. */
+const TOP_TASKS = [
+  { to: '/earthquakes', label: 'Earthquakes today' },
+  { to: '/space-weather', label: 'Aurora forecast' },
+  { to: '/weather', label: 'Weather forecast' },
+  { to: '/hurricanes', label: 'Hurricanes' },
+  { to: '/night-sky', label: 'Night sky tonight' },
+];
+
+/** A live line under the headline: how many sizeable earthquakes in the past day and the largest, so the page proves it is live. */
+function LivePulse({
+  events,
+  loading,
+  nowMs,
+  mounted,
+}: {
+  events: EarthEvent<EarthquakeExt>[];
+  loading: boolean;
+  nowMs: number;
+  mounted: boolean;
+}) {
+  if (!mounted) return null;
+  if (loading && !events.length) return <p className="mt-5 text-sm text-muted">Checking the planet…</p>;
+  const biggest = events.reduce<EarthEvent<EarthquakeExt> | null>(
+    (a, e) => ((e.ext.magnitude ?? 0) > (a?.ext.magnitude ?? -1) ? e : a),
+    null,
+  );
+  return (
+    <p className="mt-5 flex max-w-xl items-start gap-2.5 text-base" id="live-pulse">
+      <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-pulse opacity-60 motion-reduce:hidden" />
+        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-pulse" />
+      </span>
+      <span>
+        <span className="font-medium">Live:</span>{' '}
+        {events.length === 0
+          ? 'no earthquakes of magnitude 4.5 or above in the past 24 hours.'
+          : `${events.length} earthquake${events.length === 1 ? '' : 's'} of magnitude 4.5 or above in the past 24 hours`}
+        {biggest && biggest.ext.magnitude !== null && (
+          <>
+            , the largest{' '}
+            <Link to={`/earthquakes/${biggest.providerEventId}`}>
+              M{biggest.ext.magnitude.toFixed(1)}
+              {biggest.place ? ` ${biggest.place}` : ''}
+            </Link>{' '}
+            {formatRelative(biggest.occurredAt, nowMs)}.
+          </>
+        )}
+      </span>
+    </p>
+  );
+}
 
 export default function Home() {
   usePageTitle(null);
@@ -36,19 +91,34 @@ export default function Home() {
     <div>
       <section className="grid items-center gap-8 pb-10 pt-6 sm:pt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
         <div>
-          <h1 className="max-w-3xl text-5xl leading-[1.02] sm:text-7xl">Earth is never still.</h1>
+          <h1 className="max-w-3xl text-5xl leading-[1.02] sm:text-7xl">The planet, right now.</h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Earthquakes, storms, floods, the sky over you and the space weather around the planet, live from NASA, NOAA and USGS, and
-            explained in plain language.
+            Earthquakes, storms, floods, the sky over you and the space weather around Earth, live from NASA, NOAA and USGS, and explained
+            in plain language.
           </p>
+          <LivePulse events={events} loading={feed.loading} nowMs={nowMs} mounted={mounted} />
           <div className="mt-6 max-w-xl">
             <LocationCta />
           </div>
           <div className="mt-4 max-w-xl">
             <SearchBox large placeholder="Search: tornado, aurora, tides…" />
           </div>
+          <nav aria-label="Popular right now" className="mt-4 max-w-xl">
+            <ul className="flex list-none flex-wrap gap-2 p-0">
+              {TOP_TASKS.map((t) => (
+                <li key={t.to}>
+                  <Link
+                    to={t.to}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-medium text-text no-underline hover:border-accent hover:text-accent"
+                  >
+                    {t.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div className="mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-md">
+        <div className="mx-auto w-full max-w-[15rem] sm:max-w-sm lg:max-w-md">
           {mounted ? (
             <Suspense fallback={<div className="aspect-square rounded-full bg-[#03060d]" />}>
               <EarthPhoto />

@@ -44,7 +44,10 @@ const go = (path) => page.goto(B + path, { waitUntil: 'networkidle2', timeout: 3
 
 await step('home shows the headline and the live timeline', async () => {
   await go('/');
-  expect((await text('h1')).includes('Earth is never still'), 'missing headline');
+  expect((await text('h1')).includes('The planet, right now'), 'missing headline');
+  await page.waitForSelector('#live-pulse');
+  expect(/Live: \d+ earthquakes? of magnitude 4\.5 or above in the past 24 hours, the largest M\d\.\d/.test(await text('#live-pulse')), 'live line: ' + (await text('#live-pulse')));
+  expect((await page.$$('nav[aria-label="Popular right now"] a')).length === 5, 'top tasks');
   await page.waitForSelector('.paper .burst', { timeout: 10000 });
   await page.waitForFunction(() => /Next meteor shower/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 10000 });
   // Live NASA Earth photo, facing the viewer's side of the planet, with a caption and a real description.
