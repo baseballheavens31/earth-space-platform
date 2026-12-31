@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useId, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { lightDay, rainbowNow, shadowRatio, sunAltitude, type Window } from '@esi/core/light';
 import { compassPoint } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -49,13 +49,33 @@ export default function LightPage() {
   const tz = place.tz;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const dayStart = useMemo(() => startOfLocalDay(now, tz), [now, tz]);
+  const [sp, setSp] = useSearchParams();
+  const dateId = useId();
+  const picked = /^\d{4}-\d{2}-\d{2}$/.test(sp.get('d') ?? '') ? sp.get('d')! : null;
+  const ymd = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? undefined }).format(d);
+  const todayYmd = ymd(now);
+  const chosen = picked && picked !== todayYmd ? picked : null;
+  const dayStart = useMemo(() => {
+    if (!chosen) return startOfLocalDay(now, tz);
+    const [y, m, d] = chosen.split('-').map(Number) as [number, number, number];
+    // Local noon of the chosen day, roughly, then back to that day's local midnight.
+    return startOfLocalDay(new Date(Date.UTC(y, m - 1, d, 12) - (place.lon / 15) * 3_600_000), tz);
+  }, [chosen, now, tz, place.lon]);
+  const dayWord = chosen
+    ? new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(dayStart.getTime() + 12 * 3_600_000))
+    : null;
+  const setDate = (v: string) => {
+    const next = new URLSearchParams(sp);
+    if (v && v !== todayYmd) next.set('d', v);
+    else next.delete('d');
+    setSp(next, { replace: true });
+  };
   const day = useMemo(() => (mounted ? lightDay(place.lat, place.lon, dayStart) : null), [mounted, place.lat, place.lon, dayStart]);
   const alt = mounted ? sunAltitude(place.lat, place.lon, now) : null;
   const shadow = alt !== null ? shadowRatio(alt) : null;
   const bow = mounted ? rainbowNow(place.lat, place.lon, now) : null;
   const t = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d);
-  const span = (w: Window | null) => (w ? `${t(w.start)} to ${t(w.end)}` : 'Not today');
+  const span = (w: Window | null) => (w ? `${t(w.start)} to ${t(w.end)}` : chosen ? 'Not on this day' : 'Not today');
 
   const rows: { label: string; w: Window | null; note: string }[] = day
     ? [
@@ -75,7 +95,7 @@ export default function LightPage() {
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Light and rainbows' }]}
         title="Golden hour, blue hour and rainbows"
-        lede="When the light is best for photographs today, when a rainbow can form, and how long your shadow is right now, worked out from the Sun's height above your horizon."
+        lede="When the light is best for photographs today or on any day you plan, when a rainbow can form, and how long your shadow is right now, worked out from the Sun's height above your horizon."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
@@ -93,8 +113,19 @@ export default function LightPage() {
 
           <section aria-labelledby="windows-heading" className="mt-12">
             <h2 id="windows-heading" className="text-3xl">
-              Today's light
+              {dayWord ? `Light on ${dayWord}` : "Today's light"}
             </h2>
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              <label htmlFor={dateId} className="flex flex-col text-sm">
+                Plan another day
+                <input id={dateId} type="date" min="1900-01-01" max="2100-12-31" value={chosen ?? todayYmd} onChange={(e) => setDate(e.target.value)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2 text-base" />
+              </label>
+              {chosen && (
+                <button type="button" onClick={() => setDate('')} className="rounded-lg border border-border px-3 py-2">
+                  Back to today
+                </button>
+              )}
+            </div>
             <ul className="mt-6 list-none space-y-4 p-0">
               {rows.map((r) => (
                 <li key={r.label} className="grid gap-1 border-t border-border pt-3 sm:grid-cols-[14rem_12rem_minmax(0,1fr)] sm:gap-6">
@@ -117,9 +148,9 @@ export default function LightPage() {
             </h2>
             <p className="mt-3 max-w-3xl text-lg">
               {day.rainbow.length === 0
-                ? `Not today in ${place.name}: the Sun does not rise.`
+                ? `Not ${chosen ? 'on this day' : 'today'} in ${place.name}: the Sun does not rise.`
                 : day.maxSunAltitude <= 42
-                  ? `All day today, from ${t(day.rainbow[0]!.start)} to ${t(day.rainbow[0]!.end)}: the Sun stays below 42°.`
+                  ? `All day ${chosen ? 'on this day' : 'today'}, from ${t(day.rainbow[0]!.start)} to ${t(day.rainbow[0]!.end)}: the Sun stays below 42°.`
                   : `${day.rainbow.map((w) => `${t(w.start)} to ${t(w.end)}`).join(' and ')}. Around midday the Sun is higher than 42°, so the bow would be below the horizon.`}
             </p>
             <p className="mt-4 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3">

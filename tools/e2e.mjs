@@ -936,6 +936,13 @@ await step('dew point: calculator and comfort chart', async () => {
   expect((await page.$$('#comfort-chart-h + table tbody tr')).length === 7, 'seven comfort bands');
 });
 
+await step('golden hour: plan another day', async () => {
+  await go('/golden-hour?place=london&d=2027-06-21');
+  await waitMain(/Light on Monday, June 21, 2027/);
+  await (await page.waitForSelector('xpath/.//button[normalize-space()="Back to today"]')).click();
+  await waitMain(/Today's light/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

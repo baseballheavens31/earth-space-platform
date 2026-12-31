@@ -305,6 +305,36 @@ Queries: "tectonic plates map". Leaders: Geology.com, Wikipedia, NPS, IRIS. They
 ## Cloud types (/cloud-types) — level
 Queries: "types of clouds chart". Leaders: NOAA JetStream cloud chart, UCAR, Cloud Appreciation Society. Ours covers the ten WMO types with height, look and weather, plus a quiz. Leaders have photographs; we would need licensed photos. No change.
 
+## Golden hour (/golden-hour) — improved (round 165)
+Queries: "golden hour calculator", "golden hour today". Leaders: DQYDJ, Brilliant Maps, Alpenglow, PhotoPills, MiniWebtool. All let you pick another date; ours only did today. Added "Plan another day" (date picker, ?d= in the address, back to today), with the windows and rainbow times for that day. Ours also has the Sun's height and shadow now, and rainbow times.
+
+## River levels (/river-levels) — ahead (improved round 157)
+Queries: "river levels near me". Leaders: NWS/NWPS gauge maps, USGS NWIS tables, state DNR pages. Ours finds the gauges nearest you and says whether each river is high, normal or low for the date (USGS statistics), with the past week. No change.
+
+## Barometric pressure (/barometric-pressure) — ahead (improved round 157)
+Queries: "barometric pressure today", "barometric pressure near me". Leaders: NWS definitions, university weather stations, raw buoy files. Ours gives the nearest station's reading, the trend and a three-day outlook chart for anywhere. No change.
+
+## Magnetic declination (/magnetic-declination) — level (merged round 155)
+Queries: "magnetic declination calculator". Leaders: NOAA NCEI calculator, Omni, Online Compass. Ours gives declination, its yearly change, dip and strength from the World Magnetic Model for your place, plus a compass-to-true bearing converter. NOAA remains the reference for surveying. No change.
+
+## Tornado warnings (/tornado-warnings) — ahead (improved round 156)
+Queries: "tornado warning", "tornado warning near me". Leaders: NWS, SPC, local TV. Ours checks warnings for your exact place first, then lists every watch and warning and today's storm reports. No change.
+
+## Heat risk (/heat-risk) — level
+Queries: "heat risk forecast". Leaders: NWS WPC HeatRisk, local NWS offices, CNN. Ours gives NWS HeatRisk for your place for seven days with the level meanings. US only, as is the source. No change.
+
+## Wind forecast (/wind-forecast) — level
+Queries: "wind forecast hourly". Leaders: Windy, apps. Ours gives hourly speed, gusts and direction for two days anywhere, the windiest time and what each speed feels like. Windy has more models and a map. No change.
+
+## Smoke forecast (/smoke-forecast) — level
+Queries: "smoke forecast map". Leaders: NOAA HRRR-Smoke, AirNow Fire and Smoke Map, state DEQs. Ours turns NOAA's model into an hour-by-hour figure for your place with EPA categories, plus the map. No change.
+
+## Snow depth (/snow-depth) — level
+Queries: "snow depth map". Leaders: NOAA NOHRSC, Forest Service map, OpenSnow, Yandex (worldwide). Ours reads NOAA's SNODAS for your place in the lower 48. Worldwide depth would need another source. No change.
+
+## Fog and visibility (/fog-visibility) — level
+Queries: "fog forecast", "visibility near me". Leaders: NWS, weather apps. Ours gives the current visibility and when fog is expected for two days anywhere. No change.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.
