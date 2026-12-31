@@ -12,9 +12,17 @@ interface CityLike {
 
 const hm = (min: number) => `${Math.floor(min / 60)} hours ${Math.round(min % 60)} minutes`;
 
+// Building an Intl formatter is slow; keep one per zone.
+const HM = new Map<string, Intl.DateTimeFormat>();
+const hmFormat = (tz: string) => {
+  let f = HM.get(tz);
+  if (!f) HM.set(tz, (f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })));
+  return f;
+};
+
 /** Clock time of the day (minutes after local midnight) in the city's own zone. */
 function localMinutes(d: Date, tz: string): number {
-  const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const p = hmFormat(tz).formatToParts(d);
   return Number(p.find((x) => x.type === 'hour')!.value) * 60 + Number(p.find((x) => x.type === 'minute')!.value);
 }
 
@@ -25,7 +33,8 @@ function extremes(c: CityLike, year: number) {
   const startMonth = north ? 10 : 4;
   let earliestSet: { d: Date; m: number } | null = null;
   let latestRise: { d: Date; m: number } | null = null;
-  for (let i = 0; i < 92; i++) {
+  // Every third day: these dates move by seconds a day near their extremes, and the answer says "around".
+  for (let i = 0; i < 92; i += 3) {
     const day = new Date(Date.UTC(north ? year - 1 : year, startMonth, 1 + i, 12));
     const s = sunDay(c.lat, c.lon, startOfLocalDay(day, c.tz));
     if (s.regime !== 'normal' || !s.sunrise || !s.sunset) continue;
@@ -38,7 +47,17 @@ function extremes(c: CityLike, year: number) {
 }
 
 /** Questions people search for about sunrise, sunset and daylight in one city, worked out for that city. */
+const DONE = new Map<string, Faq[]>();
 export function cityFaq(c: CityLike, year: number): Faq[] {
+  const key = `${c.name}|${c.lat}|${c.lon}|${c.tz}|${year}`;
+  const hit = DONE.get(key);
+  if (hit) return hit;
+  const out = cityFaqUncached(c, year);
+  DONE.set(key, out);
+  return out;
+}
+
+function cityFaqUncached(c: CityLike, year: number): Faq[] {
   const date = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: c.tz, month: 'long', day: 'numeric' }).format(d);
   const clock = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: c.tz, hour: 'numeric', minute: '2-digit' }).format(d);
   const ss = seasonsOf(year);

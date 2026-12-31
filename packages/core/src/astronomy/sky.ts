@@ -95,16 +95,47 @@ export function sunDay(lat: number, lon: number, dayStart: Date): SunDay {
     const alt = A.Horizon(noon, observer(lat, lon), ...equ(noon, lat, lon), 'normal').altitude;
     regime = alt > 0 ? 'polar-day' : 'polar-night';
   }
+  // Twilight times cost six more searches; many callers only need sunrise, sunset and day length, so they are
+  // worked out the first time they are read (and kept).
+  const once = (f: () => Date | null) => {
+    let done = false;
+    let v: Date | null = null;
+    return () => {
+      if (!done) {
+        v = f();
+        done = true;
+      }
+      return v;
+    };
+  };
+  const cDawn = once(() => altitudeCrossing(lat, lon, 1, dayStart, -6));
+  const cDusk = once(() => altitudeCrossing(lat, lon, -1, dayStart, -6));
+  const nDawn = once(() => altitudeCrossing(lat, lon, 1, dayStart, -12));
+  const nDusk = once(() => altitudeCrossing(lat, lon, -1, dayStart, -12));
+  const aDawn = once(() => altitudeCrossing(lat, lon, 1, dayStart, -18));
+  const aDusk = once(() => altitudeCrossing(lat, lon, -1, dayStart, -18));
   return {
     sunrise,
     sunset,
     solarNoon: noon,
-    civilDawn: altitudeCrossing(lat, lon, 1, dayStart, -6),
-    civilDusk: altitudeCrossing(lat, lon, -1, dayStart, -6),
-    nauticalDawn: altitudeCrossing(lat, lon, 1, dayStart, -12),
-    nauticalDusk: altitudeCrossing(lat, lon, -1, dayStart, -12),
-    astronomicalDawn: altitudeCrossing(lat, lon, 1, dayStart, -18),
-    astronomicalDusk: altitudeCrossing(lat, lon, -1, dayStart, -18),
+    get civilDawn() {
+      return cDawn();
+    },
+    get civilDusk() {
+      return cDusk();
+    },
+    get nauticalDawn() {
+      return nDawn();
+    },
+    get nauticalDusk() {
+      return nDusk();
+    },
+    get astronomicalDawn() {
+      return aDawn();
+    },
+    get astronomicalDusk() {
+      return aDusk();
+    },
     dayLengthMin: sunrise && sunset && sunset > sunrise ? (sunset.getTime() - sunrise.getTime()) / 60_000 : null,
     regime,
   };

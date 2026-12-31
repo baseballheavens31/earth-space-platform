@@ -135,12 +135,18 @@ export function predictPasses(omm: OmmRecord, lat: number, lon: number, start: D
   const passes: Pass[] = [];
   let cur: { start: PassPoint; peak: PassPoint; last: PassPoint; visFrom: PassPoint | null; visPeak: PassPoint | null; visUntil: PassPoint | null; afterVis: { lit: boolean; dark: boolean } | null } | null = null;
 
-  for (let s = 0; s <= hours * 3600; s += stepSec) {
+  // Far below the horizon the satellite can't reach the pass threshold for a while, so step further: a low orbit's
+  // elevation changes by well under 10° a minute while below the horizon. Near the horizon, the normal step,
+  // so pass times are exactly as with the normal step everywhere.
+  let next = stepSec;
+  for (let s = 0; s <= hours * 3600; s += next) {
+    next = stepSec;
     const t = new Date(start.getTime() + s * 1000);
     const pv = S.propagate(rec, t);
     if (!pv || typeof pv.position === 'boolean' || !pv.position) continue;
     const look = S.ecfToLookAngles(observerGd, S.eciToEcf(pv.position, S.gstime(t)));
     const pt: PassPoint = { time: t, altitudeDeg: look.elevation * RAD, azimuthDeg: ((look.azimuth * RAD) % 360 + 360) % 360 };
+    if (!cur && pt.altitudeDeg < minAltitudeDeg - 15) next = stepSec * Math.min(24, Math.max(1, Math.floor((minAltitudeDeg - 5 - pt.altitudeDeg) / 3)));
     if (pt.altitudeDeg >= minAltitudeDeg) {
       if (!cur) cur = { start: pt, peak: pt, last: pt, visFrom: null, visPeak: null, visUntil: null, afterVis: null };
       if (pt.altitudeDeg > cur.peak.altitudeDeg) cur.peak = pt;

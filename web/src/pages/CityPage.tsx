@@ -80,7 +80,8 @@ export default function CityPage() {
       .filter((x) => x.v.visibility !== 'none')
       .slice(0, 3);
     return { solar, lunar };
-  }, [city, mounted]);
+    // Computed once: the first render in the browser already uses today's date (the prerendered page used the build day).
+  }, [city]);
 
   if (!city || !yearly || !eclipses) return <NotFound />;
   const q = cityQuery(city);
