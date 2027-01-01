@@ -320,7 +320,6 @@ export default function CityPage() {
               ['/iss-tracker', m.more.iss],
               ['/full-moons', m.more.fullMoons],
               ['/meteor-showers', m.more.meteors],
-              ['/tide-times', m.more.tides],
               ['/wildlife', m.more.wildlife],
               ['/alerts', m.more.alerts(name)],
             ] as const
