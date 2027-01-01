@@ -9,6 +9,7 @@ import { SPACE } from './space';
 import { WEATHER } from './weather';
 import { TOOLS } from './tools';
 import { T12_FAQS } from '../../i18n/batches/t12';
+import { T09_FAQS } from '../../i18n/batches/t09Faqs';
 
 export const FAQS: Record<string, Faq[]> = {
   ...EARTH,
@@ -18,6 +19,7 @@ export const FAQS: Record<string, Faq[]> = {
   ...TOOLS,
   // translation batches
   ...T12_FAQS,
+  ...T09_FAQS,
 };
 
 export function faqFor(path: string): Faq[] {

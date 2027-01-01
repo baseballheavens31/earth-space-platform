@@ -16,6 +16,7 @@ import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
 import { T12_REVIEW } from '../web/src/i18n/batches/t12.review';
+import { T09_REVIEW } from '../web/src/i18n/batches/t09';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -77,6 +78,7 @@ const items: Item[] = [
   { what: 'Place picker: privacy', en: COMMON_MESSAGES.en.picker.privacy, get: (l) => COMMON_MESSAGES[l].picker.privacy },
   // translation batches
   ...T12_REVIEW,
+  ...T09_REVIEW,
 ];
 
 const esc = (s: string) => s.replace(/\|/g, '\\|');

@@ -21,11 +21,14 @@ export function ErrorState({
   title,
   message,
   onRetry,
+  retryLabel,
   children,
 }: {
   title: string;
   message: string;
   onRetry?: () => void;
+  /** The button's words on translated pages. */
+  retryLabel?: string;
   children?: ReactNode;
 }) {
   const locale = useLocale();
@@ -44,7 +47,7 @@ export function ErrorState({
               className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm font-medium hover:border-accent"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              {TRY_AGAIN[locale]}
+              {retryLabel ?? TRY_AGAIN[locale]}
             </button>
           )}
         </div>

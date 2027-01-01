@@ -4,6 +4,7 @@
  */
 import { MONTH_MESSAGES } from './month';
 import { T12_CARDS } from '../batches/t12';
+import { T09_HUB } from '../batches/t09';
 
 type HubLocale = 'pt' | 'de' | 'fr';
 /** This month's page; the build runs at least monthly, so the link stays inside the prerendered months. */
@@ -158,6 +159,7 @@ const pt = {
     { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
     // translation batches
     ...T12_CARDS.pt,
+    ...T09_HUB.pt,
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede:
@@ -333,6 +335,7 @@ const de: HubMessages = {
     },
     // translation batches
     ...T12_CARDS.de,
+    ...T09_HUB.de,
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
@@ -505,6 +508,7 @@ const fr: HubMessages = {
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
     // translation batches
     ...T12_CARDS.fr,
+    ...T09_HUB.fr,
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede:

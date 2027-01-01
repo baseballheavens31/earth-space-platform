@@ -4,6 +4,7 @@
  */
 import { T12_NAV } from '../batches/t12';
 import type { Locale } from '../locales';
+import { T09_NAV } from '../batches/t09';
 
 const en = {
   skip: 'Skip to main content',
@@ -111,6 +112,7 @@ const es: CommonMessages = {
       '/es/amanecer-y-atardecer': 'Sol',
       // translation batches
       ...T12_NAV.es,
+      ...T09_NAV.es,
     },
   },
   languageSwitch: 'Idioma',
@@ -195,6 +197,7 @@ const pt: CommonMessages = {
       '/pt/nascer-e-por-do-sol': 'Sol',
       // translation batches
       ...T12_NAV.pt,
+      ...T09_NAV.pt,
     },
   },
   languageSwitch: 'Idioma',
@@ -279,6 +282,7 @@ const de: CommonMessages = {
       '/de/sonnenaufgang': 'Sonne',
       // translation batches
       ...T12_NAV.de,
+      ...T09_NAV.de,
     },
   },
   languageSwitch: 'Sprache',
@@ -364,6 +368,7 @@ const fr: CommonMessages = {
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
       // translation batches
       ...T12_NAV.fr,
+      ...T09_NAV.fr,
     },
   },
   languageSwitch: 'Langue',

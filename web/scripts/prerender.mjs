@@ -218,6 +218,8 @@ const PARENT = {
   '/pt/calendario-lunar': '/pt',
   '/de/mondkalender': '/de',
   '/fr/calendrier-lunaire': '/fr',
+  // translation batches
+  ...(await import('./batches/t09.mjs')).T09_PARENT,
 };
 const parentOf = (path) => PARENT[path] ?? (/^\/(full-moons|es\/luna|pt\/fases-da-lua|de\/mondphasen|fr\/phases-de-la-lune)\/(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/((es\/lluvias-de-estrellas|pt\/chuvas-de-meteoros|de\/sternschnuppen|fr\/etoiles-filantes)|meteor-showers)\/[a-z-]+$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)$/.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? (path.split('/').length > 3 ? path.slice(0, path.lastIndexOf('/')) : '/cities') : path.startsWith('/constellations/') ? '/constellations' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
