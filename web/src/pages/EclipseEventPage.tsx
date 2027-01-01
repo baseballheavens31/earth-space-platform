@@ -29,6 +29,10 @@ import { eclipseBase } from '../i18n/twins';
 import NotFound from './NotFound';
 
 import { EclipseLocalExtras } from '../components/EclipseLocalExtras';
+import { FaqSection } from '../components/PageFaq';
+import { eclipseRegion, regionText } from '../lib/eclipseRegions';
+import { REGION_WORDS } from '../i18n/messages/eclipseRegions';
+import { eclipseFaq } from '../lib/skyEventFaq';
 const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
 
 type Ctx = { m: EclipseMessages; f: Formats; locale: Locale };
@@ -151,6 +155,9 @@ export default function EclipseEventPage() {
 
   if (!found || !title || !cities) return <NotFound />;
   const e = found.eclipse;
+  const rw = REGION_WORDS[locale];
+  const regionData = eclipseRegion(date);
+  const region = regionData ? regionText(regionData, locale) : null;
   const past = e.peak.getTime() < now.getTime();
   const local = mounted && found.body === 'solar' ? solarEclipseAt(e.peak, place.lat, place.lon) : null;
   const localLunar = mounted && found.body === 'lunar' ? lunarEclipseView(e as LunarEclipse, place.lat, place.lon) : null;
@@ -172,13 +179,31 @@ export default function EclipseEventPage() {
         title={title}
         lede={found.body === 'solar' ? m.solarLede[e.kind as keyof typeof m.solarLede] : m.lunarLede[e.kind as keyof typeof m.lunarLede]}
       />
-      {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">{m.past}</p>}
       {found.body === 'lunar' && e.kind === 'penumbral' && lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime() < 2 * 3_600_000 && (
         // Under about two hours in the outer shadow the Moon is less than a fifth of the way in (penumbral magnitude
-        // below about 0.15): no one sees that by eye, so say so before the times.
-        <p className="mb-6 max-w-3xl border-l-4 border-border px-4 py-2" id="eclipse-shallow">
+        // below about 0.15): no one sees that by eye, so it is the first thing the page says.
+        <p className="mb-6 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3 font-medium" id="eclipse-shallow">
           {m.penumbralShallow(Math.round((lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime()) / 60_000))}
         </p>
+      )}
+      {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">{m.past}</p>}
+      {region && (
+        <section aria-labelledby="world-heading" className="mb-10 max-w-3xl" id="eclipse-regions">
+          <h2 id="world-heading" className="text-2xl">
+            {rw.heading}
+          </h2>
+          <p className="mt-2">
+            {region.seenLabel} {region.seen}.
+          </p>
+          {region.path && (
+            <p className="mt-2">
+              {region.pathLabel ? `${region.pathLabel} ` : ''}
+              {region.path}.
+            </p>
+          )}
+          {cities.seen.length === 0 && <p className="mt-2">{rw.noCity(ECLIPSE_CITIES.length)}</p>}
+          <p className="mt-2 text-sm text-muted">{rw.source}</p>
+        </section>
       )}
 
       <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -415,6 +440,8 @@ export default function EclipseEventPage() {
         <Link to={eclipsesHome}>{m.allEclipses}</Link>
         {neighbours?.next ? <Link to={`${eclipsesHome}/${eclipseSlug(neighbours.next.peak)}`}>{neighbours.next.label} →</Link> : <span />}
       </nav>
+
+      <FaqSection items={eclipseFaq(date, locale, now)} locale={locale} />
 
       <p className="mt-10 max-w-3xl text-sm text-muted">
         {m.creditCalc}{' '}

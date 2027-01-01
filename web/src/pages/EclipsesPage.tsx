@@ -6,8 +6,14 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { eclipseRegion, regionText } from '../lib/eclipseRegions';
 
 const fmtUtc = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+/** Where in the world it can be seen (NASA's regions); for lunar eclipses, where the Moon is up for it. */
+const seenFrom = (d: Date) => {
+  const r = eclipseRegion(eclipseSlug(d));
+  return r ? regionText(r, 'en').short : '';
+};
 const WORD = { partial: 'Partial', annular: 'Annular', total: 'Total', hybrid: 'Hybrid', penumbral: 'Penumbral' } as const;
 
 export default function EclipsesPage() {
@@ -54,8 +60,8 @@ export default function EclipsesPage() {
           aria-label="Five-year eclipse list, scrolls sideways on small screens"
           tabIndex={0}
         >
-          <table className="w-full min-w-[28rem] text-left">
-            <caption className="sr-only">Solar and lunar eclipses in date order, greatest eclipse date in UTC, each linking to its own page with local times</caption>
+          <table className="w-full min-w-[40rem] text-left">
+            <caption className="sr-only">Solar and lunar eclipses in date order, greatest eclipse date in UTC, where in the world each can be seen, each linking to its own page with local times</caption>
             <thead className="text-sm text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">
@@ -64,8 +70,11 @@ export default function EclipsesPage() {
                 <th scope="col" className="py-2 pr-4 font-medium">
                   Eclipse
                 </th>
-                <th scope="col" className="py-2 font-medium">
+                <th scope="col" className="py-2 pr-4 font-medium">
                   Type
+                </th>
+                <th scope="col" className="py-2 font-medium">
+                  Seen from
                 </th>
               </tr>
             </thead>
@@ -76,7 +85,8 @@ export default function EclipsesPage() {
                   <td className="py-2 pr-4">
                     <Link to={`/eclipses/${eclipseSlug(e.when)}`}>{e.body} eclipse</Link>
                   </td>
-                  <td className="py-2">{WORD[e.kind]}</td>
+                  <td className="py-2 pr-4">{WORD[e.kind]}</td>
+                  <td className="py-2 text-sm">{seenFrom(e.when)}</td>
                 </tr>
               ))}
             </tbody>

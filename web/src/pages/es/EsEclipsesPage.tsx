@@ -6,6 +6,7 @@ import { useNow } from '../../hooks/useNow';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { dateEs, useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { eclipseRegion, regionText } from '../../lib/eclipseRegions';
 
 const SOLAR = { partial: 'parcial de Sol', annular: 'anular de Sol', total: 'total de Sol', hybrid: 'híbrido de Sol' } as const;
 const LUNAR = { penumbral: 'penumbral de Luna', partial: 'parcial de Luna', total: 'total de Luna' } as const;
@@ -50,6 +51,7 @@ export default function EsEclipsesPage() {
                 <span className="first-letter:uppercase">{dateEs(e.peak, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, 'UTC')}</span>, máximo a las{' '}
                 {dateEs(e.peak, { hour: '2-digit', minute: '2-digit' }, 'UTC')} UTC
               </p>
+              {eclipseRegion(slug) && <p className="mt-1 max-w-prose text-sm">{regionText(eclipseRegion(slug)!, 'es').seenLabel} {regionText(eclipseRegion(slug)!, 'es').seen}.</p>}
               {NOTES[slug] && <p className="mt-2 max-w-prose">{NOTES[slug]}</p>}
               <p className="mt-1 text-sm">
                 <Link to={`/es/eclipses/${slug}`} className="underline underline-offset-4">
