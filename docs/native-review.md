@@ -168,6 +168,39 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
 
+## Sources and methodology: not an official warning system
+
+**English:** This site is for understanding and monitoring. It does not issue warnings and has not been validated as an emergency system. In an emergency follow your local authorities and official warning services.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Este sitio sirve para entender y seguir lo que pasa. No emite alertas y no se ha validado como sistema de emergencias. En una emergencia, sigue las indicaciones de las autoridades locales y de los servicios oficiales de alerta. | ☐ |
+| Brazilian Portuguese | Este site serve para entender e acompanhar. Ele não emite alertas e não foi validado como sistema de emergência. Numa emergência, siga as autoridades locais e os serviços oficiais de alerta (no Brasil, a Defesa Civil). | ☐ |
+| German | Diese Website dient dem Verstehen und Beobachten. Sie gibt keine Warnungen heraus und ist nicht als Notfallsystem geprüft. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden und der offiziellen Warndienste. | ☐ |
+| French | Ce site sert à comprendre et à suivre. Il n’émet pas d’alertes et n’a pas été validé comme système d’urgence. En cas d’urgence, suivez les consignes des autorités locales et des services d’alerte officiels. | ☐ |
+
+## Sources and methodology: what the tsunami flag means
+
+**English:** The USGS tsunami flag only means an ocean-region earthquake large enough that tsunami warning centres should be consulted. It does not mean a tsunami happened.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | La marca de tsunami del USGS solo significa que un terremoto en una zona oceánica es lo bastante grande como para consultar a los centros de alerta de tsunamis. No significa que haya habido un tsunami. | ☐ |
+| Brazilian Portuguese | A marcação de tsunami do USGS só significa que um terremoto numa região oceânica é grande o bastante para que os centros de alerta de tsunami sejam consultados. Não significa que houve um tsunami. | ☐ |
+| German | Der Tsunami-Hinweis des USGS bedeutet nur, dass ein Erdbeben in einer Meeresregion stark genug ist, dass Tsunami-Warnzentren befragt werden sollten. Er bedeutet nicht, dass es einen Tsunami gab. | ☐ |
+| French | L’indicateur tsunami de l’USGS signifie seulement qu’un séisme en zone océanique est assez fort pour qu’il faille consulter les centres d’alerte aux tsunamis. Il ne signifie pas qu’un tsunami a eu lieu. | ☐ |
+
+## Light pollution: check the dark-sky spot before you go
+
+**English:** Straight-line distance to the nearest point on land where the light within about 5 km is low enough, from 2016 satellite images. Check the spot before you go: it may be private land, a lake or have no road, and new lighting since 2016 won’t show. Pick a place a little farther in the same direction, away from any town’s glow.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Distancia en línea recta hasta el punto de tierra más cercano donde la luz en unos 5 km a la redonda es lo bastante baja, según imágenes de satélite de 2016. Revisa el lugar antes de ir: puede ser un terreno privado, un lago o no tener camino, y no aparece la iluminación nueva desde 2016. Elige un sitio algo más lejos en la misma dirección, lejos del resplandor de cualquier pueblo. | ☐ |
+| Brazilian Portuguese | Distância em linha reta até o ponto em terra mais próximo onde a luz num raio de cerca de 5 km é baixa o suficiente, por imagens de satélite de 2016. Confira o lugar antes de ir: pode ser terreno particular, um lago ou não ter estrada, e a iluminação nova depois de 2016 não aparece. Escolha um lugar um pouco mais longe na mesma direção, longe do brilho de qualquer cidade. | ☐ |
+| German | Luftlinie bis zum nächsten Punkt an Land, an dem das Licht im Umkreis von etwa 5 km niedrig genug ist, nach Satellitenbildern von 2016. Prüfen Sie den Ort, bevor Sie losfahren: Er kann Privatgrund oder ein See sein oder keine Straße haben, und neue Beleuchtung seit 2016 fehlt. Wählen Sie einen Ort etwas weiter in derselben Richtung, weg vom Lichtschein jeder Ortschaft. | ☐ |
+| French | Distance à vol d’oiseau jusqu’au point de terre ferme le plus proche où la lumière dans un rayon d’environ 5 km est assez faible, d’après des images satellite de 2016. Vérifiez l’endroit avant de partir : ce peut être un terrain privé ou un lac, ou un lieu sans route, et l’éclairage installé depuis 2016 n’apparaît pas. Choisissez un endroit un peu plus loin dans la même direction, à l’écart de la lueur de toute ville. | ☐ |
+
 ## Also to review (not safety)
 
 Meteor shower and comet names (`messages/meteors.ts`), Moon phase names (`messages/widgets.ts`), Moon page text (`messages/moon.ts`), eclipse notes per country (`messages/hub.ts`), and the privacy, terms and about pages (`messages/legal.ts`), which need a lawyer as well; each translation says the English version applies.

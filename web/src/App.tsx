@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { lazyPage, type LazyPage } from './lib/lazyPage';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
+import { t06Routes } from './i18n/batches/t06';
 
 // Every page but the home page is its own download, so a visitor only pays for what they open.
 const EarthquakesPage = lazyPage(() => import('./pages/EarthquakesPage'));
@@ -532,6 +533,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
 ];
+// translation batches
+ROUTES.push(...t06Routes(ROUTES));
 
 /** Preload the code for the page at this address (no-op for the home page and unknown addresses). */
 export function preloadRoute(pathname: string): Promise<void> {

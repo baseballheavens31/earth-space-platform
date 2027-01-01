@@ -1,19 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { compassWord } from '../lib/planetParade';
 import { milkyWayNights, milkyWaySeasons, type MilkyWayNight } from '../lib/batch8';
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+import { useI18n } from '../i18n/useLocale';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { MILKY_WAY_MESSAGES } from '../i18n/messages/milkyWay';
+import { Rich, T06Faq, t06Crumbs } from '../i18n/batches/t06Ui';
 
 export default function MilkyWayCalendarPage() {
-  usePageTitle('Milky Way calendar: best nights to see the galactic core');
+  const { locale } = useI18n();
+  const t = MILKY_WAY_MESSAGES[locale];
+  usePageTitle(t.metaTitle);
   const nowMs = useNow(6 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const [nights, setNights] = useState<MilkyWayNight[] | null>(null);
   const day = Math.floor(nowMs / 86_400_000);
   useEffect(() => {
@@ -27,69 +31,69 @@ export default function MilkyWayCalendarPage() {
     for (const n of nights) {
       const d = n.date;
       const key = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
-      const e = m.get(key) ?? { key, label: `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`, visible: 0, good: [] };
+      const e = m.get(key) ?? { key, label: t.month(d), visible: 0, good: [] };
       if (n.minutes >= 60) e.visible++;
       if (n.moonFree >= 60) e.good.push(n);
       m.set(key, e);
     }
     return [...m.values()];
-  }, [nights]);
+  }, [nights, t]);
   const next = nights?.find((n) => n.moonFree >= 60);
   const seasons = useMemo(() => (nights ? milkyWaySeasons(nights) : []), [nights]);
   /** A month's best nights: most moon-free time first, then the core highest. */
   const top = (good: MilkyWayNight[]) => [...good].sort((a, b) => b.moonFree - a.moonFree || b.bestAlt - a.bestAlt);
-  const hours = (min: number) => `${Math.round((min / 60) * 10) / 10} h`;
-  const hoursLong = (min: number) => {
-    const v = Math.round((min / 60) * 10) / 10;
-    return `${v} ${v === 1 ? 'hour' : 'hours'}`;
-  };
-  const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: place.tz ?? undefined }).format(d);
-  const time = (d: Date) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: place.tz ?? undefined }).format(d);
-  const dayFmt = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: place.tz ?? undefined }).format(d);
+  const hours = t.hours;
+  const hoursLong = t.hoursLong;
+  const tz = place.tz ?? undefined;
+  const fmt = (d: Date) => t.day(d, tz);
+  const time = (d: Date) => t.time(d, tz);
+  const dayFmt = (d: Date) => t.dayYear(d, tz);
   // The window ends at the last 20-minute check, so it runs 20 minutes past it.
-  const span = (n: MilkyWayNight) => (n.start && n.end ? `${time(n.start)} to ${time(new Date(n.end.getTime() + 20 * 60_000))}` : '');
+  const span = (n: MilkyWayNight) => (n.start && n.end ? t.span(time(n.start), time(new Date(n.end.getTime() + 20 * 60_000))) : '');
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Milky Way calendar' }]}
-        title="Milky Way calendar"
-        lede="The nights over the next year when the bright core of our galaxy is above the horizon in a fully dark sky where you are, with no bright Moon in the way: the season, the best nights each month, what time to look and in which direction."
+        crumbs={t06Crumbs(locale, [{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Milky Way calendar' }], t.crumb)}
+        title={t.title}
+        lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {!nights && <p className="mt-6">Working out a year of nights…</p>}
+      {!nights && <p className="mt-6">{t.working}</p>}
       {nights && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {next ? `Next good night: ${fmt(next.date)}` : `The galactic core does not rise high enough from ${place.name}`}
+              {next ? t.nextGood(fmt(next.date)) : t.notHigh(placeName)}
             </h2>
             {next?.bestTime && (
-              <p className="mt-2">
-                Core up in moon-free darkness from {span(next)}, highest at about {time(next.bestTime)}, {Math.round(next.bestAlt)}° up in the {compassWord(next.bestAz)}: {hoursLong(next.moonFree)} in all.
-              </p>
+              <p className="mt-2">{t.nextLine(span(next), time(next.bestTime), next.bestAlt, t.toward(next.bestAz), hoursLong(next.moonFree))}</p>
             )}
             {seasons.length > 0 && (
               <p className="mt-2">
-                Milky Way core season from {place.name}:{' '}
-                {seasons.map((r) => `${dayFmt(r.from.date)} to ${dayFmt(r.to.date)}`).join(', then again ')}, the nights it is at least 10° up for an hour or more of full darkness.
+                {t.season(
+                  placeName,
+                  seasons.map((r) => t.range(dayFmt(r.from.date), dayFmt(r.to.date))),
+                )}
               </p>
             )}
           </section>
 
           <section aria-labelledby="cal-heading" className="mt-10">
-            <h2 id="cal-heading" className="text-2xl">Month by month</h2>
-            <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Milky Way month by month, scrolls sideways">
+            <h2 id="cal-heading" className="text-2xl">
+              {t.monthHeading}
+            </h2>
+            <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t.region}>
               <table className="w-full min-w-[40rem] max-w-4xl border-collapse text-left">
-                <caption className="sr-only">Milky Way core visibility by month from {place.name}</caption>
+                <caption className="sr-only">{t.caption(placeName)}</caption>
                 <thead>
                   <tr className="border-b border-border text-sm text-muted">
-                    <th scope="col" className="py-2 pr-4 font-medium">Month</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Good nights</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Best nights</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Core visible (best night)</th>
-                    <th scope="col" className="py-2 font-medium">Highest</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">{t.cols.month}</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">{t.cols.good}</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">{t.cols.best}</th>
+                    <th scope="col" className="py-2 pr-4 font-medium">{t.cols.visible}</th>
+                    <th scope="col" className="py-2 font-medium">{t.cols.highest}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -101,33 +105,31 @@ export default function MilkyWayCalendarPage() {
                         <th scope="row" className="py-2 pr-4 font-medium">{m.label}</th>
                         <td className="py-2 pr-4 tabular-nums">{m.good.length}</td>
                         <td className="py-2 pr-4">
-                          {b ? best.slice(0, 3).sort((x, y) => x.date.getTime() - y.date.getTime()).map((n) => fmt(n.date)).join(', ') : m.visible ? 'Moon in the way' : 'Core not up at night'}
+                          {b ? best.slice(0, 3).sort((x, y) => x.date.getTime() - y.date.getTime()).map((n) => fmt(n.date)).join(', ') : m.visible ? t.moonInWay : t.notUp}
                         </td>
                         <td className="py-2 pr-4 tabular-nums">{b ? `${span(b)} (${hours(b.moonFree)})` : '—'}</td>
-                        <td className="py-2 tabular-nums">{b?.bestTime ? `${Math.round(b.bestAlt)}° ${compassWord(b.bestAz)}, ${time(b.bestTime)}` : '—'}</td>
+                        <td className="py-2 tabular-nums">{b?.bestTime ? t.highest(b.bestAlt, t.compass(b.bestAz), time(b.bestTime)) : '—'}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-sm text-muted">A good night has at least an hour with the core 10° or more up, the Sun 18° below the horizon and the Moon down or less than a quarter lit. Times in {place.name}’s time zone.</p>
+            <p className="mt-2 text-sm text-muted">{t.goodNote(placeName)}</p>
           </section>
         </>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Seeing the Milky Way</h2>
+        <h2 className="text-2xl">{t.seeingHeading}</h2>
+        <p className="mt-3">{t.seeing1}</p>
         <p className="mt-3">
-          The core, the brightest part of the Milky Way, lies in Sagittarius. From mid-northern latitudes it is best from about April to September, low in the south;
-          in spring it rises before dawn, and by late summer it is up at dusk. You need a dark site away from city lights and about 20 minutes for your eyes to
-          adjust. In a city you will not see it at all.
+          <Rich text={t.seeing2} />
         </p>
-        <p className="mt-3">
-          Plan with the <Link to="/stargazing-forecast">stargazing forecast</Link> for clouds, and set your camera with the <Link to="/astrophotography-calculator">astrophotography calculator</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Computed in your browser: the galactic centre at least 10° up, Sun more than 18° below the horizon, Moon down or under 25% lit, checked every 20 minutes.</p>
+        <p className="mt-3 text-sm text-muted">{t.credit}</p>
       </section>
+      <T06Faq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }
