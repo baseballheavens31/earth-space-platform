@@ -1,21 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { nextBestViewing, planetNow, PLANETS } from '@esi/core/solarsystem';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useI18n } from '../i18n/useLocale';
+import { twinFor } from '../i18n/twins';
+import type { Locale } from '../i18n/locales';
+import { constellationName } from '../i18n/constellationNames';
+import { PLANETS_NOW_MESSAGES } from '../i18n/messages/planetsNow';
+import { homePath, intlOf, longDate, SiteLink } from '../i18n/batches/t08Util';
+import { LATIN } from '../lib/constellations';
 
-const fmtDate = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(d);
 const brightness = (mag: number) =>
-  mag < -2 ? 'Brilliant' : mag < 0 ? 'Very bright' : mag < 2 ? 'Bright' : mag < 6 ? 'Faint; dark sky needed' : 'Binoculars or telescope';
-const VIEW: Record<string, string> = {
-  opposition: 'Opposition: up all night and at its brightest',
-  'evening elongation': 'Greatest evening elongation: best after sunset',
-  'morning elongation': 'Greatest morning elongation: best before sunrise',
-};
+  mag < -2 ? 'brilliant' : mag < 0 ? 'veryBright' : mag < 2 ? 'bright' : mag < 6 ? 'faint' : ('optics' as const);
+/** IAU abbreviation of a constellation from its Latin name (astronomy-engine gives the Latin name). */
+const ABBR = new Map(Object.entries(LATIN).map(([abbr, latin]) => [latin, abbr]));
+const conIn = (latin: string, locale: Locale) => (ABBR.has(latin) ? constellationName(ABBR.get(latin)!, locale) : null) ?? latin;
 
 export default function SolarSystemPage() {
-  usePageTitle('The planets now: distances and best viewing dates');
+  const { locale, f } = useI18n();
+  const m = PLANETS_NOW_MESSAGES[locale];
+  usePageTitle(m.tab);
   const nowMs = useNow(10 * 60_000);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -27,13 +32,18 @@ export default function SolarSystemPage() {
     return PLANETS.map((n) => ({ now: planetNow(n, t), best: nextBestViewing(n, from) }));
   }, [mounted, nowMs, day]);
   const soonest = [...rows].sort((a, b) => a.best.time.getTime() - b.best.time.getTime())[0];
+  const fmtDate = (d: Date) => longDate(locale, d);
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'The planets' }]}
-        title="The planets now"
-        lede="Where each planet is, how far away it is, how long its light takes to reach us, and the next date it is best placed for viewing."
+        crumbs={[
+          { label: m.home, to: homePath(locale) },
+          { label: m.sky, to: twinFor('/sky-tonight', locale) ?? '/sky-tonight' },
+          { label: m.crumb },
+        ]}
+        title={m.title}
+        lede={m.lede}
       />
 
       {soonest && (
@@ -41,37 +51,36 @@ export default function SolarSystemPage() {
           className="mt-2 max-w-3xl border-l-4 border-trace-soft pl-5 font-display text-2xl leading-snug sm:text-3xl"
           style={{ fontWeight: 420 }}
         >
-          Next best view: {soonest.now.name}, {soonest.best.kind === 'opposition' ? 'at opposition' : `at greatest ${soonest.best.kind}`} on{' '}
-          {fmtDate(soonest.best.time)}.
+          {m.nextBest(m.names[soonest.now.name], soonest.best.kind, fmtDate(soonest.best.time))}
         </p>
       )}
 
       <section aria-labelledby="now-heading" className="mt-12">
         <h2 id="now-heading" className="text-3xl">
-          Right now
+          {m.nowHeading}
         </h2>
         {!mounted ? (
-          <p className="mt-2 text-muted">Calculating planet positions…</p>
+          <p className="mt-2 text-muted">{m.calculating}</p>
         ) : (
-          <div className="mt-6 overflow-x-auto" role="region" aria-label="Planets now, scrolls sideways on small screens" tabIndex={0}>
+          <div className="mt-6 overflow-x-auto" role="region" aria-label={m.scrollLabel} tabIndex={0}>
             <table className="w-full min-w-[44rem] text-left">
-              <caption className="sr-only">Distance, light travel time, brightness and constellation of each planet now</caption>
+              <caption className="sr-only">{m.caption}</caption>
               <thead className="text-sm text-muted">
                 <tr>
                   <th scope="col" className="py-2 pr-4 font-medium">
-                    Planet
+                    {m.cols.planet}
                   </th>
                   <th scope="col" className="py-2 pr-4 font-medium">
-                    Distance from Earth
+                    {m.cols.distance}
                   </th>
                   <th scope="col" className="py-2 pr-4 font-medium">
-                    Light takes
+                    {m.cols.light}
                   </th>
                   <th scope="col" className="py-2 pr-4 font-medium">
-                    Brightness
+                    {m.cols.brightness}
                   </th>
                   <th scope="col" className="py-2 font-medium">
-                    In the constellation
+                    {m.cols.constellation}
                   </th>
                 </tr>
               </thead>
@@ -79,26 +88,27 @@ export default function SolarSystemPage() {
                 {rows.map(({ now }) => (
                   <tr key={now.name} className="border-t border-border align-top">
                     <th scope="row" className="py-2 pr-4 font-display text-lg font-semibold">
-                      {now.name}
+                      {m.names[now.name]}
                     </th>
                     <td className="py-2 pr-4 tabular-nums">
-                      {(now.distanceKm / 1e6).toLocaleString('en-US', { maximumFractionDigits: 0 })} million km
+                      {m.millionKm((now.distanceKm / 1e6).toLocaleString(intlOf(locale), { maximumFractionDigits: 0 }))}
                     </td>
                     <td className="py-2 pr-4 tabular-nums">
                       {now.lightMinutes < 60
-                        ? `${now.lightMinutes.toFixed(1)} minutes`
-                        : `${Math.floor(now.lightMinutes / 60)} h ${Math.round(now.lightMinutes % 60)} min`}
+                        ? m.lightMin(f.num(now.lightMinutes, 1))
+                        : m.lightHours(Math.floor(now.lightMinutes / 60), Math.round(now.lightMinutes % 60))}
                     </td>
                     <td className="py-2 pr-4">
                       {now.elongation < 12 ? (
-                        <span className="text-muted">Lost in the Sun's glare</span>
+                        <span className="text-muted">{m.glare}</span>
                       ) : (
                         <>
-                          {brightness(now.magnitude)} <span className="text-sm text-muted">(magnitude {now.magnitude.toFixed(1)})</span>
+                          {m.brightness[brightness(now.magnitude)]}{' '}
+                          <span className="text-sm text-muted">{m.magnitude(f.num(now.magnitude, 1))}</span>
                         </>
                       )}
                     </td>
-                    <td className="py-2">{now.constellation}</td>
+                    <td className="py-2">{conIn(now.constellation, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -106,26 +116,37 @@ export default function SolarSystemPage() {
           </div>
         )}
         <p className="mt-3 text-sm text-muted">
-          Whether a planet is above your horizon tonight depends on where you are: see <Link to="/sky-tonight">tonight's sky</Link>. To remember
-          them in order from the Sun, try a <Link to="/planetary-mnemonic">planetary mnemonic</Link>. Everything about the planets on this site is gathered on <Link to="/planetary-science">planetary science</Link>.
+          {m.linksBefore}
+          <SiteLink to="/sky-tonight" locale={locale}>
+            {m.tonightLink}
+          </SiteLink>
+          {m.linksMid}
+          <SiteLink to="/planetary-mnemonic" locale={locale}>
+            {m.mnemonicLink}
+          </SiteLink>
+          {m.linksMid2}
+          <SiteLink to="/planetary-science" locale={locale}>
+            {m.scienceLink}
+          </SiteLink>
+          {m.linksEnd}
         </p>
       </section>
 
       {mounted && (
         <section aria-labelledby="best-heading" className="mt-16">
           <h2 id="best-heading" className="text-3xl">
-            Next best viewing dates
+            {m.bestHeading}
           </h2>
           <ul className="mt-6 list-none space-y-3 p-0">
             {[...rows]
               .sort((a, b) => a.best.time.getTime() - b.best.time.getTime())
               .map(({ now, best }) => (
                 <li key={now.name} className="grid gap-1 border-t border-border pt-3 sm:grid-cols-[10rem_12rem_minmax(0,1fr)] sm:gap-6">
-                  <span className="font-display text-lg">{now.name}</span>
+                  <span className="font-display text-lg">{m.names[now.name]}</span>
                   <span className="tabular-nums">{fmtDate(best.time)}</span>
                   <span className="text-muted">
-                    {VIEW[best.kind]}
-                    {best.elongation ? `, ${Math.round(best.elongation)}° from the Sun` : ''}.
+                    {m.view[best.kind]}
+                    {best.elongation ? m.fromSun(Math.round(best.elongation)) : ''}.
                   </span>
                 </li>
               ))}
@@ -135,44 +156,19 @@ export default function SolarSystemPage() {
 
       <section aria-labelledby="terms-heading" className="mt-16">
         <h2 id="terms-heading" className="text-3xl">
-          When to look for each planet
+          {m.termsHeading}
         </h2>
         <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Opposition (Mars to Neptune)</dt>
-            <dd className="mt-1 text-muted">
-              Earth passes between the Sun and the planet. The planet rises at sunset, is highest around midnight and is at its brightest.
-              The weeks around opposition are the best time to look.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Greatest elongation (Mercury and Venus)</dt>
-            <dd className="mt-1 text-muted">
-              The inner planets never stray far from the Sun. They are easiest to see when furthest from it: after sunset at an evening
-              elongation, before sunrise at a morning one.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Magnitude</dt>
-            <dd className="mt-1 text-muted">
-              Astronomers' brightness scale runs backwards: smaller numbers are brighter. Venus can reach about −4.6; the faintest stars
-              visible from a dark site are about 6.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Light travel time</dt>
-            <dd className="mt-1 text-muted">
-              Light from Neptune left more than four hours ago, so you see each planet as it was a little while back. It is also why signals
-              to spacecraft take so long.
-            </dd>
-          </div>
+          {m.terms.map((t) => (
+            <div key={t.term} className="border-t border-border pt-4">
+              <dt className="font-display text-xl">{t.term}</dt>
+              <dd className="mt-1 text-muted">{t.text}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
-      <p className="mt-12 max-w-3xl text-sm text-muted">
-        Calculated in your browser with astronomy-engine. Opposition times are checked against the National Astronomical Observatory of
-        Japan's almanac and agree within 30 minutes.
-      </p>
+      <p className="mt-12 max-w-3xl text-sm text-muted">{m.credit}</p>
     </div>
   );
 }

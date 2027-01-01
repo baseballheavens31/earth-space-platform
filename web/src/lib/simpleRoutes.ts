@@ -22,6 +22,8 @@ import { HAZARD_RISK_MESSAGES } from '../i18n/messages/hazardRisk';
 import { LOCAL_CLIMATE_MESSAGES } from '../i18n/messages/localClimate';
 import { SUPPORT_MESSAGES } from '../i18n/messages/support';
 import type { RouteMeta } from './routeMeta';
+// translation batches
+import { T08_PAGES } from '../i18n/batches/t08Meta';
 
 type Meta = { path: string; metaTitle: string; description: string };
 /** [messages, English page already listed in routeMeta?] */
@@ -46,6 +48,8 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   [WORLD_AIR_MESSAGES, false],
   [WORLD_TIDES_MESSAGES, false],
   [MOON_TODAY_MESSAGES, false],
+  // translation batches
+  ...T08_PAGES,
   // The support page exists only once there is a tip link.
   ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
 ];

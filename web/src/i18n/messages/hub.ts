@@ -2,6 +2,8 @@
  * Home page and eclipse list for languages that have no hand-written pages (Portuguese, German, French).
  * Notes are hand-checked against the site's own eclipse calculation (coverage = share of the Sun's disc covered).
  */
+// translation batches
+import { T08_HUB } from '../batches/t08Nav';
 import { MONTH_MESSAGES } from './month';
 
 type HubLocale = 'pt' | 'de' | 'fr';
@@ -155,6 +157,8 @@ const pt = {
       text: 'Os horários do nascer e do pôr do sol e a duração do dia para cada dia do mês na sua cidade.',
     },
     { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
+    // translation batches
+    ...T08_HUB.pt,
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede:
@@ -328,6 +332,8 @@ const de: HubMessages = {
       title: 'Polarlicht',
       text: 'Wie wahrscheinlich heute Nacht Polarlicht an Ihrem Ort ist und wie unruhig das Erdmagnetfeld ist.',
     },
+    // translation batches
+    ...T08_HUB.de,
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
@@ -498,6 +504,8 @@ const fr: HubMessages = {
       text: 'Les ouragans et tempêtes tropicales suivis par le NHC, avec leur catégorie, leur vent et leur déplacement.',
     },
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
+    // translation batches
+    ...T08_HUB.fr,
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede:
