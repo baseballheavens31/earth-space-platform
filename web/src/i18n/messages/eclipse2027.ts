@@ -218,7 +218,7 @@ const de: Eclipse2027Messages = {
     `Oberägypten hat zugleich die längste Totalität und den klarsten Himmel: ${l} waren zur Finsterniszeit an mindestens 95 von 100 Tagen überwiegend klar. Südspanien und Nordmarokko liegen für Reisende aus Europa näher, mit klaren Vormittagen an etwa drei von vier Tagen.`,
   cautionsHeading: 'Bevor Sie eine Reise planen',
   cautions: [
-    'Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber nehmen Sie Wasser und Schatten mit.',
+    'Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber sorgen Sie für Wasser und Schatten.',
     'Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes.',
   ],
   safetyHeading: 'Sicher beobachten',

@@ -1832,6 +1832,35 @@ await step('translations t11', async () => {
   await go('/pt/tsunamis'); await waitMain(/Os sinais da natureza vêm primeiro/);
 });
 
+await step('translations: constellation FAQ', async () => {
+  await go('/es/constelaciones/orion'); await waitMain(/Preguntas frecuentes/);
+  { const t = await mainText(); expect(t.includes('¿Cómo encontrar Orión en el cielo?') && t.includes('M42 (Nebulosa de Orión)'), 'es Orion FAQ translated'); }
+  expect(await page.$('main a[href="/es/mapa-estelar"]') !== null, 'es sky chart link goes to the Spanish chart');
+  await go('/pt/constelacoes/crux'); await waitMain(/Perguntas frequentes/);
+  { const t = await mainText(); expect(t.includes('Dá para vê-la inteira a partir do Brasil') && t.includes('significa “Cruz”'), 'pt Crux FAQ with hemisphere and meaning'); }
+});
+
+await step('translations: sections added after translation', async () => {
+  await go('/fr/lancements-recents'); await waitMain(/Où vont les fusées : les types d’orbite/);
+  { const t = await mainText(); expect(/Ce que dit un taux de réussite/.test(t) && /son vrai taux d’échec pourrait encore atteindre \d+\s?%/.test(t) && !/Where the rockets go/.test(t), 'fr orbit and success-rate sections'); }
+  await go('/es/asteroides-cerca-de-la-tierra'); await waitMain(/¿Qué significa «cerca»\?/);
+  { const t = await mainText(); expect(/una DL es la distancia media de la Luna, 384\.400 km/.test(t) && !/How close is close/.test(t), 'es distance scale'); }
+  await go('/de/astrowetter'); await waitMain(/Wie Wolken, Mond und Dunkelheit zusammenwirken/);
+  { const t = await mainText(); expect(/Wann es wirklich dunkel ist/.test(t) && !/Cloud from Open-Meteo|How cloud, Moon/.test(t), 'de stargazing sections'); }
+  await go('/de/hellste-sterne');
+  { const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join('')); expect(/"name":"Sternbilder","item":"[^"]*\/de\/sternbilder"/.test(ld), 'de breadcrumb data names the parent'); }
+  await go('/es/no-existe-esta-pagina'); await waitMain(/./);
+  expect(!/Page not found|Nothing recorded at this address/.test(await mainText()), 'Spanish not-found page');
+});
+
+await step('translations: city and country FAQ', async () => {
+  await go('/es/ciudades/spain/madrid'); await waitMain(/¿Cuándo es el día más largo del año en Madrid\?/);
+  expect(/el 2[01] de junio de 20\d\d, con 15 horas y \d+ minutos de luz/.test(await mainText()), 'es city FAQ answer');
+  await go('/de/staedte/united-states'); await waitMain(/Vereinigte Staaten: Welche Zeitzone gilt dort\?/);
+  expect(/die Uhren werden am \d+\. März eine Stunde vorgestellt/.test(await mainText()), 'de country FAQ clocks');
+  await go('/fr/villes/egypt/cairo'); await waitMain(/au Caire/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
@@ -3419,7 +3448,7 @@ await step('translated pages: own menu, no English search, translated footer and
   await waitBody(/Créditos de los datos/);
   await waitBody(/No es un sistema oficial de alertas/);
   await waitBody(/Apariencia/);
-  await page.click('footer nav[aria-label="Footer"] a[lang="en"]');
+  await page.click('footer nav[aria-label="Pie de página"] a[lang="en"]');
   await page.waitForFunction(() => location.pathname === '/' && document.documentElement.lang === 'en', { timeout: 10000 });
   await go('/fr/eclipses');
   const fr = await page.$$eval('header nav[aria-label="Navigation principale"] a', (as) => as.map((a) => a.textContent.trim()));

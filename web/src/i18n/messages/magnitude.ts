@@ -286,7 +286,7 @@ const es: MagnitudeMessages = {
       term: 'Tsunami',
       quick: 'Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro.',
       detail:
-        'La primera ola no suele ser la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato.',
+        'La primera ola a menudo no es la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato.',
     },
   ],
   footer: [

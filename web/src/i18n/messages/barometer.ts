@@ -140,7 +140,7 @@ const es: BarometerMessages = {
         'La presión se mantendrá estable durante el próximo día: pocos cambios en el tiempo',
       ][i]
     } (${c} hPa en 24 horas).`,
-  sharpDrop: (d, day, t) => ` Atención a una caída brusca de ${d} hPa en tres horas a partir del ${day} a las ${t}, señal de una tormenta o de un frente fuerte.`,
+  sharpDrop: (d, day, t) => ` Atención a una caída brusca de ${d} hPa en tres horas a partir del ${day} hacia las ${t}, señal de una tormenta o de un frente fuerte.`,
   outlookLabel: (h, d) => `Presión al nivel del mar desde hace dos días hasta dentro de tres; la más baja prevista, ${h} hPa, el ${d}.`,
   outlookCaption: (p) =>
     `Presión al nivel del mar en hectopascales: los dos últimos días (línea continua) y la previsión (discontinua), del modelo meteorológico Open-Meteo para ${p}.`,
@@ -193,7 +193,7 @@ const pt: BarometerMessages = {
         'A pressão deve ficar estável no próximo dia: pouca mudança no tempo',
       ][i]
     } (${c} hPa em 24 horas).`,
-  sharpDrop: (d, day, t) => ` Atenção a uma queda brusca de ${d} hPa em três horas a partir de ${day}, às ${t}, sinal de tempestade ou de uma frente forte.`,
+  sharpDrop: (d, day, t) => ` Atenção a uma queda brusca de ${d} hPa em três horas a partir de ${day}, por volta das ${t}, sinal de tempestade ou de uma frente forte.`,
   outlookLabel: (h, d) => `Pressão ao nível do mar de dois dias atrás até daqui a três dias; a mais baixa prevista é de ${h} hPa (${d}).`,
   outlookCaption: (p) =>
     `Pressão ao nível do mar em hectopascais: os dois últimos dias (linha contínua) e a previsão (tracejada), do modelo meteorológico Open-Meteo. Local: ${p}.`,
@@ -246,7 +246,7 @@ const de: BarometerMessages = {
         'Der Luftdruck bleibt im Lauf des nächsten Tages gleich: Das Wetter ändert sich kaum',
       ][i]
     } (${c} hPa in 24 Stunden).`,
-  sharpDrop: (d, day, t) => ` Achtung: Ab ${day} gegen ${t} Uhr fällt der Druck in drei Stunden um ${d} hPa, ein Zeichen für einen Sturm oder eine kräftige Front.`,
+  sharpDrop: (d, day, t) => ` Achten Sie auf einen starken Druckabfall um ${d} hPa in drei Stunden ab ${day} gegen ${t} Uhr, ein Zeichen für einen Sturm oder eine kräftige Front.`,
   outlookLabel: (h, d) => `Luftdruck auf Meereshöhe von vor zwei Tagen bis in drei Tagen; der tiefste erwartete Wert ist ${h} hPa am ${d}.`,
   outlookCaption: (p) =>
     `Luftdruck auf Meereshöhe in Hektopascal: die letzten zwei Tage (durchgezogen) und die Vorhersage (gestrichelt), aus dem Wettermodell Open-Meteo. Ort: ${p}.`,

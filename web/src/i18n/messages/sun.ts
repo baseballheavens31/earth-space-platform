@@ -53,6 +53,8 @@ const en = {
   },
   yearHeading: (place: string) => `Daylight through the year in ${place}`,
   yearChart: (short: string, long: string) => `Day length through the year, from ${short} to ${long}`,
+  /** Links under the twilight note, split around the golden hour and seasons links. */
+  seeAlso: ['For golden hour and blue hour see ', 'light and rainbows', '; for why days lengthen and shorten, ', 'the seasons', '.'] as [string, string, string, string, string],
   twilightNote:
     'Nautical twilight ends when the Sun is 12° below the horizon and the horizon at sea can no longer be seen; astronomical twilight ends at 18°, when the sky is fully dark for stargazing. The direction is where on the horizon the Sun rises or sets, in degrees from north.',
 };
@@ -116,6 +118,7 @@ const es: SunMessages = {
   },
   yearHeading: (place) => `Horas de luz a lo largo del año en ${place}`,
   yearChart: (short, long) => `Duración del día a lo largo del año, de ${short} a ${long}`,
+  seeAlso: ['Para la hora dorada y la hora azul, consulta ', 'la página de la hora dorada', '; para saber por qué los días se alargan y se acortan, ', 'los solsticios y equinoccios', '.'],
   twilightNote:
     'El crepúsculo náutico termina cuando el Sol está 12° bajo el horizonte y ya no se distingue el horizonte en el mar; el astronómico termina a 18°, cuando el cielo está totalmente oscuro para observar las estrellas. La dirección es el punto del horizonte por el que sale o se pone el Sol, en grados desde el norte.',
 };
@@ -177,6 +180,7 @@ const pt: SunMessages = {
   },
   yearHeading: (place) => `Horas de luz ao longo do ano em ${place}`,
   yearChart: (short, long) => `Duração do dia ao longo do ano, de ${short} a ${long}`,
+  seeAlso: ['Para a hora dourada e a hora azul, veja ', 'a página da hora dourada', '; para entender por que os dias ficam mais longos e mais curtos, ', 'os solstícios e equinócios', '.'],
   twilightNote:
     'O crepúsculo náutico termina quando o Sol está 12° abaixo do horizonte e já não se vê o horizonte no mar; o astronômico termina a 18°, quando o céu fica totalmente escuro para observar as estrelas. A direção é o ponto do horizonte onde o Sol nasce ou se põe, em graus a partir do norte.',
 };
@@ -238,6 +242,7 @@ const de: SunMessages = {
   },
   yearHeading: (place) => `Tageslicht im Jahresverlauf in ${place}`,
   yearChart: (short, long) => `Tageslänge im Jahresverlauf, von ${short} bis ${long}`,
+  seeAlso: ['Goldene und blaue Stunde finden Sie unter ', 'Goldene Stunde', '; warum die Tage länger und kürzer werden, erklärt die Seite ', 'Sonnenwende und Tagundnachtgleiche', '.'],
   twilightNote:
     'Die nautische Dämmerung endet, wenn die Sonne 12° unter dem Horizont steht und der Horizont auf See nicht mehr zu sehen ist; die astronomische endet bei 18°, wenn der Himmel für die Sternbeobachtung ganz dunkel ist. Die Richtung ist der Punkt am Horizont, an dem die Sonne auf- oder untergeht, in Grad von Norden.',
 };
@@ -294,6 +299,7 @@ const fr: SunMessages = {
   },
   yearHeading: (place) => `La durée du jour au fil de l’année à ${place}`,
   yearChart: (short, long) => `Durée du jour au fil de l’année, de ${short} à ${long}`,
+  seeAlso: ['Pour l’heure dorée et l’heure bleue, voyez ', 'la page de l’heure dorée', ' ; pour comprendre pourquoi les jours rallongent et raccourcissent, ', 'les solstices et équinoxes', '.'],
   twilightNote:
     'Le crépuscule nautique se termine quand le Soleil est à 12° sous l’horizon et qu’on ne distingue plus l’horizon en mer ; le crépuscule astronomique se termine à 18°, quand le ciel est entièrement noir pour observer les étoiles. La direction est le point de l’horizon où le Soleil se lève ou se couche, en degrés depuis le nord.',
 };

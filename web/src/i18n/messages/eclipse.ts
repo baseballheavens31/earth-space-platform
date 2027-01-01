@@ -389,7 +389,7 @@ const de: EclipseMessages = {
   safety1:
     'Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht.',
   safetyTotal:
-    'Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setz die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt.',
+    'Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setzen Sie die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt.',
   safetyNoSafeMoment: 'Es gibt keinen Moment, in dem man ohne Schutz hinsehen darf: Selbst der Ring einer ringförmigen Finsternis ist zu hell.',
   safetyOptics: 'Kameras, Ferngläser und Teleskope brauchen vorne einen geeigneten Sonnenfilter.',
   lunarSafety:

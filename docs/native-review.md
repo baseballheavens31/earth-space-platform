@@ -23,7 +23,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Solo durante la totalidad, cuando el Sol está completamente tapado, se puede mirar sin protección. Vuelve a ponerte las gafas en cuanto reaparezca el primer punto brillante de Sol. | ☐ |
 | Brazilian Portuguese | Só durante a totalidade, quando o Sol está completamente coberto, é seguro olhar sem proteção. Coloque os óculos de volta assim que o primeiro ponto brilhante de Sol reaparecer. | ☐ |
-| German | Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setz die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt. | ☐ |
+| German | Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setzen Sie die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt. | ☐ |
 | French | Ce n’est que pendant la totalité, quand le Soleil est entièrement caché, qu’on peut regarder sans protection. Remettez les lunettes dès que le premier point lumineux du Soleil réapparaît. | ☐ |
 
 ## Eclipse: no safe moment (annular)
@@ -113,7 +113,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | — | ☐ |
 | Brazilian Portuguese | — | ☐ |
 | German | — | ☐ |
-| French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique est commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
+| French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
 
 ## 2027 eclipse: heat and travel advice
 
@@ -123,7 +123,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | A principios de agosto, el Alto Egipto y Libia superan a menudo los 40 °C a mediodía. La totalidad es por la mañana, pero lleva agua y busca sombra. Parte de la franja cruza países a los que los gobiernos desaconsejan viajar, como Libia, Yemen y Somalia. Consulta las recomendaciones de viaje de tu gobierno antes de reservar. | ☐ |
 | Brazilian Portuguese | No início de agosto, o Alto Egito e a Líbia passam muitas vezes dos 40 °C ao meio-dia. A totalidade é de manhã, mas leve água e procure sombra. Parte da faixa cruza países para os quais os governos desaconselham viagens, como Líbia, Iêmen e Somália. Consulte as recomendações de viagem do seu governo antes de reservar. | ☐ |
-| German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber nehmen Sie Wasser und Schatten mit. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
+| German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber sorgen Sie für Wasser und Schatten. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
 | French | Début août, la Haute-Égypte et la Libye dépassent souvent 40 °C à midi. La totalité a lieu le matin, mais prévoyez de l’eau et de l’ombre. Une partie de la bande traverse des pays où les gouvernements déconseillent de se rendre, dont la Libye, le Yémen et la Somalie. Consultez les conseils aux voyageurs de votre pays avant de réserver. | ☐ |
 
 ## Eclipse: where to buy safe glasses
@@ -144,7 +144,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | El índice Kp va de 0 a 9 y mide cuánto se agita el campo magnético de la Tierra. Con Kp 5 o más hay tormenta geomagnética y las auroras bajan hacia latitudes medias; con Kp 7 o más pueden verse en lugares donde son raras. | ☐ |
 | Brazilian Portuguese | O índice Kp vai de 0 a 9 e mede o quanto o campo magnético da Terra está agitado. Com Kp 5 ou mais há tempestade geomagnética e as auroras descem para latitudes médias. No Brasil elas praticamente nunca são visíveis; quem quer ver precisa viajar para o extremo sul da América do Sul ou para o norte da Europa e da América do Norte. | ☐ |
 | German | Der Kp-Index reicht von 0 bis 9 und misst, wie stark das Erdmagnetfeld gestört ist. Ab Kp 5 herrscht ein geomagnetischer Sturm und Polarlichter reichen in mittlere Breiten; in Norddeutschland sind sie dann manchmal tief am Nordhorizont zu sehen, ab Kp 7 auch weiter südlich. | ☐ |
-| French | L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, elles restent rares et basses sur l’horizon nord, surtout à partir de Kp 7. | ☐ |
+| French | L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, on ne les voit que rarement, basses sur l’horizon nord, en général à partir de Kp 7. | ☐ |
 
 ## Site: not an official warning system
 
@@ -242,7 +242,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Datos de lanzamientos de [Launch Library 2, de The Space Devs](https://thespacedevs.com/llapi), copiados cada hora. Las horas de lanzamiento se retrasan a menudo: consulta a la empresa que lanza antes de desplazarte para verlo. Los satélites que ya están en órbita aparecen en [estaciones espaciales](/iss-tracker) (en inglés). | ☐ |
 | Brazilian Portuguese | Dados de lançamentos do [Launch Library 2, da The Space Devs](https://thespacedevs.com/llapi), copiados a cada hora. Os horários de lançamento mudam com frequência: confira com a empresa responsável antes de se deslocar para assistir. Os satélites já em órbita estão em [estações espaciais](/iss-tracker) (em inglês). | ☐ |
-| German | Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Prüfen Sie beim Betreiber nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch). | ☐ |
+| German | Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Fragen Sie beim Startanbieter nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch). | ☐ |
 | French | Données de lancement de [Launch Library 2, de The Space Devs](https://thespacedevs.com/llapi), copiées toutes les heures. Les heures de lancement changent souvent : vérifiez auprès de l’opérateur avant de vous déplacer pour regarder. Les satellites déjà en orbite sont sur [stations spatiales](/iss-tracker) (en anglais). | ☐ |
 
 ## Sun today: never look at the Sun
@@ -465,7 +465,7 @@ For each language, check that the wording is natural, correct for the audience (
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro. La primera ola no suele ser la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato. | ☐ |
+| Spanish | Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro. La primera ola a menudo no es la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato. | ☐ |
 | Brazilian Portuguese | Uma série de ondas, quase sempre causada por um terremoto submarino, que pode inundar o litoral até bem longe da praia. A primeira onda muitas vezes não é a maior, e o perigo pode durar horas. Um tremor forte no litoral, ou o mar recuando muito mais que o normal, é um aviso natural: vá para um lugar alto imediatamente. | ☐ |
 | German | Eine Folge von Meereswellen, meist durch ein Seebeben ausgelöst, die Küsten weit ins Landesinnere überfluten kann. Die erste Welle ist oft nicht die größte, und die Gefahr kann Stunden andauern. Starkes Beben an der Küste oder ein ungewöhnlich weit zurückweichendes Meer sind natürliche Warnzeichen: Gehen Sie sofort auf höher gelegenes Gelände. | ☐ |
 | French | Une série de vagues, le plus souvent déclenchée par un séisme sous-marin, qui peut inonder les côtes loin à l’intérieur des terres. La première vague n’est souvent pas la plus haute, et le danger peut durer des heures. Une forte secousse sur la côte, ou une mer qui se retire anormalement loin, est une alerte naturelle : gagnez immédiatement les hauteurs. | ☐ |
@@ -490,7 +490,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | Agáchate apoyándote en manos y rodillas, cúbrete bajo una mesa resistente o junto a una pared interior lejos de las ventanas, y sujétate hasta que pare el temblor. No salgas corriendo mientras tiembla. Si estás en la cama, quédate en ella y protégete la cabeza con la almohada. En la costa, si la sacudida es fuerte o larga, sube a un lugar alto después, por si llega un tsunami. | ☐ |
 | Brazilian Portuguese | Abaixe-se apoiando as mãos e os joelhos no chão, proteja-se embaixo de uma mesa resistente ou junto a uma parede interna longe das janelas e segure-se até o tremor parar. Não saia correndo durante o tremor. Se estiver na cama, fique nela e proteja a cabeça com o travesseiro. No litoral, se o tremor for forte ou longo, vá depois para um lugar alto, por causa do risco de tsunami. | ☐ |
 | German | Gehen Sie auf Hände und Knie, suchen Sie Deckung unter einem stabilen Tisch oder an einer Innenwand fern von Fenstern, und halten Sie sich fest, bis das Beben aufhört. Laufen Sie während des Bebens nicht ins Freie. Wenn Sie im Bett liegen, bleiben Sie dort und schützen Sie den Kopf mit dem Kissen. An der Küste gehen Sie nach einem starken oder langen Beben auf höher gelegenes Gelände, falls ein Tsunami kommt. | ☐ |
-| French | Mettez-vous à genoux sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami. | ☐ |
+| French | Mettez-vous à genoux en appui sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami. | ☐ |
 
 ## Earthquake risk FAQ: am I in an earthquake zone (translations add a pointer to the national authority or zones; check it)
 
@@ -615,10 +615,43 @@ For each language, check that the wording is natural, correct for the audience (
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish |  Atención a una caída brusca de 5 hPa en tres horas a partir del … a las 15:00, señal de una tormenta o de un frente fuerte. | ☐ |
-| Brazilian Portuguese |  Atenção a uma queda brusca de 5 hPa em três horas a partir de …, às 15:00, sinal de tempestade ou de uma frente forte. | ☐ |
-| German |  Achtung: Ab … gegen 15:00 Uhr fällt der Druck in drei Stunden um 5 hPa, ein Zeichen für einen Sturm oder eine kräftige Front. | ☐ |
+| Spanish |  Atención a una caída brusca de 5 hPa en tres horas a partir del … hacia las 15:00, señal de una tormenta o de un frente fuerte. | ☐ |
+| Brazilian Portuguese |  Atenção a uma queda brusca de 5 hPa em três horas a partir de …, por volta das 15:00, sinal de tempestade ou de uma frente forte. | ☐ |
+| German |  Achten Sie auf einen starken Druckabfall um 5 hPa in drei Stunden ab … gegen 15:00 Uhr, ein Zeichen für einen Sturm oder eine kräftige Front. | ☐ |
 | French |  Attention à une chute brutale de 5 hPa en trois heures à partir de …, vers 15:00, signe d’une tempête ou d’un front actif. | ☐ |
+
+## Asteroids: what “potentially hazardous” means (a label, not a warning)
+
+**English:** What “potentially hazardous” means: A label about the orbit, not a warning. An asteroid is potentially hazardous when its orbit comes within 0.05 au of Earth’s orbit at some point (the minimum orbit intersection distance) and it is bright enough, absolute magnitude 22 or less, to be roughly 140 metres or wider. Both have to be true. Most such asteroids will not come near Earth for centuries, because Earth and the asteroid are rarely at that point of their orbits at the same time.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Qué significa «potencialmente peligroso»: Es una etiqueta sobre la órbita, no una alerta. Un asteroide es potencialmente peligroso cuando su órbita pasa en algún punto a menos de 0,05 ua de la órbita de la Tierra (la distancia mínima de intersección orbital) y es lo bastante brillante, con una magnitud absoluta de 22 o menos, como para medir unos 140 metros o más. Tienen que cumplirse las dos condiciones. La mayoría de estos asteroides no se acercarán a la Tierra en siglos, porque la Tierra y el asteroide rara vez están a la vez en ese punto de sus órbitas. | ☐ |
+| Brazilian Portuguese | O que quer dizer “potencialmente perigoso”: Um rótulo sobre a órbita, não um alerta. Um asteroide é potencialmente perigoso quando a órbita dele chega, em algum ponto, a menos de 0,05 ua da órbita da Terra (a distância mínima de interseção orbital) e ele é brilhante o bastante, com magnitude absoluta de 22 ou menos, para ter cerca de 140 metros ou mais. As duas condições precisam ser verdadeiras. A maioria desses asteroides não vai chegar perto da Terra por séculos, porque a Terra e o asteroide raramente estão nesse ponto das órbitas ao mesmo tempo. | ☐ |
+| German | Was „potenziell gefährlich“ bedeutet: Eine Angabe über die Bahn, keine Warnung. Ein Asteroid gilt als potenziell gefährlich, wenn seine Bahn der Erdbahn an irgendeiner Stelle näher als 0,05 AE kommt (der minimale Bahnabstand, englisch MOID) und er hell genug ist, mit einer absoluten Helligkeit von 22 mag oder weniger, um etwa 140 Meter oder größer zu sein. Beides muss zutreffen. Die meisten solchen Asteroiden kommen der Erde jahrhundertelang nicht nahe, weil Erde und Asteroid selten gleichzeitig an dieser Stelle ihrer Bahnen sind. | ☐ |
+| French | Ce que veut dire « potentiellement dangereux »: Une étiquette qui décrit l’orbite, pas une alerte. Un astéroïde est potentiellement dangereux quand son orbite passe, en un point, à moins de 0,05 ua de celle de la Terre (la distance minimale d’intersection des orbites) et qu’il est assez brillant, de magnitude absolue 22 ou moins, pour mesurer environ 140 mètres ou plus. Les deux conditions doivent être réunies. La plupart de ces astéroïdes ne s’approcheront pas de la Terre avant des siècles, car la Terre et l’astéroïde se trouvent rarement en même temps à ce point de leurs orbites. | ☐ |
+
+## Asteroids: near-Earth objects and the damage they could cause
+
+**English:** Near-Earth objects: Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the 140-metre ones, which could destroy a region, are not yet.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Objetos cercanos a la Tierra: Cualquier asteroide o cometa cuya órbita lo acerque a menos de 1,3 ua del Sol, algo más allá de la órbita terrestre. Se conocen más de 35.000 asteroides cercanos a la Tierra. Se cree que ya se han encontrado casi todos los de 1 km o más, que podrían causar daños en todo el planeta; la mayoría de los de 140 metros, que podrían destruir una región, todavía no. | ☐ |
+| Brazilian Portuguese | Objetos próximos da Terra: Qualquer asteroide ou cometa cuja órbita o leve a menos de 1,3 ua do Sol, um pouco além da órbita da Terra. Já se conhecem mais de 35.000 asteroides próximos da Terra. Acredita-se que quase todos os de 1 km ou mais, que poderiam causar danos no mundo inteiro, já foram encontrados; a maioria dos de 140 metros, que poderiam destruir uma região, ainda não. | ☐ |
+| German | Erdnahe Objekte: Jeder Asteroid und jeder Komet, dessen Bahn ihn der Sonne näher als 1,3 AE bringt, also bis knapp außerhalb der Erdbahn. Über 35.000 erdnahe Asteroiden sind bekannt. Die mit 1 km und mehr, die weltweit Schäden anrichten könnten, gelten als fast vollständig entdeckt; die meisten 140-Meter-Objekte, die eine ganze Region zerstören könnten, noch nicht. | ☐ |
+| French | Géocroiseurs: Tout astéroïde ou comète dont l’orbite l’amène à moins de 1,3 ua du Soleil, un peu au-delà de l’orbite terrestre. On connaît plus de 35 000 astéroïdes géocroiseurs. On pense avoir trouvé presque tous ceux de 1 km et plus, qui pourraient causer des dégâts à l’échelle mondiale ; la plupart de ceux de 140 mètres, qui pourraient détruire une région, restent à découvrir. | ☐ |
+
+## Asteroids: the Torino scale colours
+
+**English:** The Torino scale in colours: White is 0, green is 1, yellow is 2 to 4 (worth astronomers’ attention), orange is 5 to 7 (threatening) and red is 8 to 10 (a certain collision). The highest rating any object has had is 4, for Apophis in December 2004, before older images found later ruled out a hit in 2029.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los colores de la escala de Turín: El blanco es 0, el verde es 1, el amarillo va de 2 a 4 (merece la atención de los astrónomos), el naranja de 5 a 7 (amenazante) y el rojo de 8 a 10 (colisión segura). La calificación más alta que ha tenido un objeto es 4, para Apophis en diciembre de 2004, hasta que imágenes más antiguas encontradas después descartaron un impacto en 2029. | ☐ |
+| Brazilian Portuguese | As cores da escala de Turim: Branco é 0, verde é 1, amarelo vai de 2 a 4 (merece a atenção dos astrônomos), laranja de 5 a 7 (ameaçador) e vermelho de 8 a 10 (colisão certa). A maior classificação que um objeto já teve foi 4, para o Apophis em dezembro de 2004, antes que imagens mais antigas, encontradas depois, descartassem um impacto em 2029. | ☐ |
+| German | Die Farben der Turiner Skala: Weiß ist 0, Grün 1, Gelb 2 bis 4 (verdient die Aufmerksamkeit von Astronomen), Orange 5 bis 7 (bedrohlich) und Rot 8 bis 10 (sicherer Zusammenstoß). Die höchste Einstufung, die ein Objekt je hatte, war 4, für Apophis im Dezember 2004, bevor später gefundene ältere Aufnahmen einen Einschlag im Jahr 2029 ausschlossen. | ☐ |
+| French | Les couleurs de l’échelle de Turin: Blanc pour 0, vert pour 1, jaune de 2 à 4 (mérite l’attention des astronomes), orange de 5 à 7 (menaçant) et rouge de 8 à 10 (collision certaine). La note la plus élevée jamais attribuée à un objet est 4, pour Apophis en décembre 2004, avant que des images plus anciennes retrouvées ensuite n’écartent un impact en 2029. | ☐ |
 
 ## Also to review (not safety)
 

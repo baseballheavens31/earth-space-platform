@@ -482,7 +482,7 @@ const fr: QuakeRiskMessages = {
     },
     {
       q: 'Que faire pendant un séisme ?',
-      a: 'Mettez-vous à genoux sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami.',
+      a: 'Mettez-vous à genoux en appui sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami.',
     },
     {
       q: 'La probabilité d’un séisme est-elle une prévision ?',

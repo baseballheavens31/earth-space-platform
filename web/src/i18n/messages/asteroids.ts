@@ -43,6 +43,16 @@ export interface AsteroidsMessages {
   dataApi: string;
   newTab: string;
   dataNote: string;
+  /** "How close is close?": the distance scale and the terms under it. */
+  close: {
+    heading: string;
+    intro: (ldKm: string) => string;
+    caption: string;
+    cols: [string, string, string];
+    /** In the page's order: 2020 VT4, geostationary satellites, Apophis 2029, the Moon, 0.05 au, the Sun. */
+    rows: [string, string, string, string, string, string];
+    terms: [term: string, text: string][];
+  };
   defense: {
     heading: string;
     loading: string;
@@ -151,6 +161,39 @@ const en: AsteroidsMessages = {
   dataApi: 'NASA/JPL SBDB Close Approach Data API',
   newTab: '(opens in a new tab)',
   dataNote: ". Size ranges are calculated here from JPL's brightness values, assuming surface reflectivity between 5% and 25%.",
+  close: {
+    heading: 'How close is close?',
+    intro: (km) =>
+      `Distances here are from the centre of the Earth, in lunar distances (LD): one LD is the Moon’s average distance, ${km} km. The list stops at 0.05 au, one twentieth of the Earth–Sun distance, because that is the line astronomers use for “potentially hazardous”.`,
+    caption: 'Distances from Earth compared, in kilometres and lunar distances',
+    cols: ['What', 'From Earth’s centre', 'Lunar distances'],
+    rows: [
+      'Asteroid 2020 VT4 on 13 November 2020, one of the closest known misses (about 400 km up)',
+      'Geostationary satellites (35,786 km up)',
+      'Apophis on 13 April 2029 (about 32,000 km up)',
+      'The Moon, on average',
+      '0.05 au: this list’s limit and the “potentially hazardous” line',
+      'The Sun (1 au)',
+    ],
+    terms: [
+      [
+        'What “potentially hazardous” means',
+        'A label about the orbit, not a warning. An asteroid is potentially hazardous when its orbit comes within 0.05 au of Earth’s orbit at some point (the minimum orbit intersection distance) and it is bright enough, absolute magnitude 22 or less, to be roughly 140 metres or wider. Both have to be true. Most such asteroids will not come near Earth for centuries, because Earth and the asteroid are rarely at that point of their orbits at the same time.',
+      ],
+      [
+        'Near-Earth objects',
+        'Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the 140-metre ones, which could destroy a region, are not yet.',
+      ],
+      [
+        'How NASA’s Sentry works',
+        'Every time a near-Earth object is observed, Sentry works out the range of orbits that fit all the sightings so far, follows them 100 years ahead, and lists any that meet Earth, with the chance of each. ESA runs its own system, Aegis, and the two lists are compared. An object is removed once new sightings rule out every possible impact.',
+      ],
+      [
+        'The Torino scale in colours',
+        'White is 0, green is 1, yellow is 2 to 4 (worth astronomers’ attention), orange is 5 to 7 (threatening) and red is 8 to 10 (a certain collision). The highest rating any object has had is 4, for Apophis in December 2004, before older images found later ruled out a hit in 2029.',
+      ],
+    ],
+  },
   defense: {
     heading: 'Planetary defense: is anything going to hit us?',
     loading: 'Loading NASA’s impact risk list…',
@@ -258,6 +301,39 @@ const es: AsteroidsMessages = {
   dataApi: 'NASA/JPL SBDB Close Approach Data API',
   newTab: '(se abre en una pestaña nueva)',
   dataNote: '. Los intervalos de tamaño se calculan aquí con los valores de brillo del JPL, suponiendo que la superficie refleja entre el 5 % y el 25 % de la luz.',
+  close: {
+    heading: '¿Qué significa «cerca»?',
+    intro: (km) =>
+      `Aquí las distancias se miden desde el centro de la Tierra, en distancias lunares (DL): una DL es la distancia media de la Luna, ${km} km. La lista se detiene en 0,05 ua (unidades astronómicas), una vigésima parte de la distancia entre la Tierra y el Sol, porque ese es el límite que usan los astrónomos para hablar de asteroides «potencialmente peligrosos».`,
+    caption: 'Distancias desde la Tierra comparadas, en kilómetros y en distancias lunares',
+    cols: ['Qué', 'Desde el centro de la Tierra', 'Distancias lunares'],
+    rows: [
+      'El asteroide 2020 VT4 el 13 de noviembre de 2020, uno de los pasos más cercanos conocidos (a unos 400 km de altura)',
+      'Satélites geoestacionarios (a 35.786 km de altura)',
+      'Apophis el 13 de abril de 2029 (a unos 32.000 km de altura)',
+      'La Luna, a su distancia media',
+      '0,05 ua: el límite de esta lista y la línea de «potencialmente peligroso»',
+      'El Sol (1 ua)',
+    ],
+    terms: [
+      [
+        'Qué significa «potencialmente peligroso»',
+        'Es una etiqueta sobre la órbita, no una alerta. Un asteroide es potencialmente peligroso cuando su órbita pasa en algún punto a menos de 0,05 ua de la órbita de la Tierra (la distancia mínima de intersección orbital) y es lo bastante brillante, con una magnitud absoluta de 22 o menos, como para medir unos 140 metros o más. Tienen que cumplirse las dos condiciones. La mayoría de estos asteroides no se acercarán a la Tierra en siglos, porque la Tierra y el asteroide rara vez están a la vez en ese punto de sus órbitas.',
+      ],
+      [
+        'Objetos cercanos a la Tierra',
+        'Cualquier asteroide o cometa cuya órbita lo acerque a menos de 1,3 ua del Sol, algo más allá de la órbita terrestre. Se conocen más de 35.000 asteroides cercanos a la Tierra. Se cree que ya se han encontrado casi todos los de 1 km o más, que podrían causar daños en todo el planeta; la mayoría de los de 140 metros, que podrían destruir una región, todavía no.',
+      ],
+      [
+        'Cómo funciona Sentry, de la NASA',
+        'Cada vez que se observa un objeto cercano a la Tierra, Sentry calcula el abanico de órbitas compatibles con todas las observaciones hasta la fecha, las sigue 100 años hacia el futuro y enumera las que se cruzan con la Tierra, con la probabilidad de cada una. La ESA tiene su propio sistema, Aegis, y las dos listas se comparan. Un objeto sale de la lista cuando nuevas observaciones descartan cualquier impacto posible.',
+      ],
+      [
+        'Los colores de la escala de Turín',
+        'El blanco es 0, el verde es 1, el amarillo va de 2 a 4 (merece la atención de los astrónomos), el naranja de 5 a 7 (amenazante) y el rojo de 8 a 10 (colisión segura). La calificación más alta que ha tenido un objeto es 4, para Apophis en diciembre de 2004, hasta que imágenes más antiguas encontradas después descartaron un impacto en 2029.',
+      ],
+    ],
+  },
   defense: {
     heading: 'Defensa planetaria: ¿va a chocar algo contra la Tierra?',
     loading: 'Cargando la lista de riesgo de impacto de la NASA…',
@@ -365,6 +441,39 @@ const pt: AsteroidsMessages = {
   dataApi: 'NASA/JPL SBDB Close Approach Data API',
   newTab: '(abre numa nova aba)',
   dataNote: '. As faixas de tamanho são calculadas aqui com os valores de brilho do JPL, supondo que a superfície reflete entre 5% e 25% da luz.',
+  close: {
+    heading: 'O que é “perto”?',
+    intro: (km) =>
+      `Aqui as distâncias são medidas a partir do centro da Terra, em distâncias lunares (DL): uma DL é a distância média da Lua, ${km} km. A lista para em 0,05 ua (unidades astronômicas), um vinte avos da distância entre a Terra e o Sol, porque esse é o limite que os astrônomos usam para “potencialmente perigoso”.`,
+    caption: 'Distâncias da Terra comparadas, em quilômetros e em distâncias lunares',
+    cols: ['O quê', 'Do centro da Terra', 'Distâncias lunares'],
+    rows: [
+      'O asteroide 2020 VT4 em 13 de novembro de 2020, uma das passagens mais próximas já registradas (a cerca de 400 km de altitude)',
+      'Satélites geoestacionários (a 35.786 km de altitude)',
+      'Apophis em 13 de abril de 2029 (a cerca de 32.000 km de altitude)',
+      'A Lua, em média',
+      '0,05 ua: o limite desta lista e a linha do “potencialmente perigoso”',
+      'O Sol (1 ua)',
+    ],
+    terms: [
+      [
+        'O que quer dizer “potencialmente perigoso”',
+        'Um rótulo sobre a órbita, não um alerta. Um asteroide é potencialmente perigoso quando a órbita dele chega, em algum ponto, a menos de 0,05 ua da órbita da Terra (a distância mínima de interseção orbital) e ele é brilhante o bastante, com magnitude absoluta de 22 ou menos, para ter cerca de 140 metros ou mais. As duas condições precisam ser verdadeiras. A maioria desses asteroides não vai chegar perto da Terra por séculos, porque a Terra e o asteroide raramente estão nesse ponto das órbitas ao mesmo tempo.',
+      ],
+      [
+        'Objetos próximos da Terra',
+        'Qualquer asteroide ou cometa cuja órbita o leve a menos de 1,3 ua do Sol, um pouco além da órbita da Terra. Já se conhecem mais de 35.000 asteroides próximos da Terra. Acredita-se que quase todos os de 1 km ou mais, que poderiam causar danos no mundo inteiro, já foram encontrados; a maioria dos de 140 metros, que poderiam destruir uma região, ainda não.',
+      ],
+      [
+        'Como funciona o Sentry, da NASA',
+        'Cada vez que um objeto próximo da Terra é observado, o Sentry calcula a gama de órbitas compatíveis com todas as observações até agora, acompanha essas órbitas por 100 anos e lista as que cruzam com a Terra, com a probabilidade de cada uma. A ESA tem o próprio sistema, o Aegis, e as duas listas são comparadas. Um objeto sai da lista quando novas observações descartam qualquer impacto possível.',
+      ],
+      [
+        'As cores da escala de Turim',
+        'Branco é 0, verde é 1, amarelo vai de 2 a 4 (merece a atenção dos astrônomos), laranja de 5 a 7 (ameaçador) e vermelho de 8 a 10 (colisão certa). A maior classificação que um objeto já teve foi 4, para o Apophis em dezembro de 2004, antes que imagens mais antigas, encontradas depois, descartassem um impacto em 2029.',
+      ],
+    ],
+  },
   defense: {
     heading: 'Defesa planetária: algo vai bater na Terra?',
     loading: 'Carregando a lista de risco de impacto da NASA…',
@@ -472,6 +581,39 @@ const de: AsteroidsMessages = {
   dataApi: 'NASA/JPL SBDB Close Approach Data API',
   newTab: '(öffnet in einem neuen Tab)',
   dataNote: '. Die Größenspannen werden hier aus den Helligkeitswerten des JPL berechnet, bei einem Rückstrahlvermögen der Oberfläche zwischen 5 % und 25 %.',
+  close: {
+    heading: 'Wie nah ist nah?',
+    intro: (km) =>
+      `Die Entfernungen hier gelten vom Erdmittelpunkt aus, in Mondentfernungen (LD, von englisch „lunar distance“): Eine LD ist die mittlere Entfernung des Mondes, ${km} km. Die Liste endet bei 0,05 AE (Astronomischen Einheiten), einem Zwanzigstel der Entfernung zwischen Erde und Sonne, denn das ist die Grenze, die Astronomen für „potenziell gefährlich“ verwenden.`,
+    caption: 'Entfernungen von der Erde im Vergleich, in Kilometern und Mondentfernungen',
+    cols: ['Was', 'Vom Erdmittelpunkt', 'Mondentfernungen'],
+    rows: [
+      'Asteroid 2020 VT4 am 13. November 2020, einer der knappsten bekannten Vorbeiflüge (etwa 400 km hoch)',
+      'Geostationäre Satelliten (35.786 km hoch)',
+      'Apophis am 13. April 2029 (etwa 32.000 km hoch)',
+      'Der Mond, im Mittel',
+      '0,05 AE: die Grenze dieser Liste und die Linie für „potenziell gefährlich“',
+      'Die Sonne (1 AE)',
+    ],
+    terms: [
+      [
+        'Was „potenziell gefährlich“ bedeutet',
+        'Eine Angabe über die Bahn, keine Warnung. Ein Asteroid gilt als potenziell gefährlich, wenn seine Bahn der Erdbahn an irgendeiner Stelle näher als 0,05 AE kommt (der minimale Bahnabstand, englisch MOID) und er hell genug ist, mit einer absoluten Helligkeit von 22 mag oder weniger, um etwa 140 Meter oder größer zu sein. Beides muss zutreffen. Die meisten solchen Asteroiden kommen der Erde jahrhundertelang nicht nahe, weil Erde und Asteroid selten gleichzeitig an dieser Stelle ihrer Bahnen sind.',
+      ],
+      [
+        'Erdnahe Objekte',
+        'Jeder Asteroid und jeder Komet, dessen Bahn ihn der Sonne näher als 1,3 AE bringt, also bis knapp außerhalb der Erdbahn. Über 35.000 erdnahe Asteroiden sind bekannt. Die mit 1 km und mehr, die weltweit Schäden anrichten könnten, gelten als fast vollständig entdeckt; die meisten 140-Meter-Objekte, die eine ganze Region zerstören könnten, noch nicht.',
+      ],
+      [
+        'Wie Sentry der NASA arbeitet',
+        'Jedes Mal, wenn ein erdnahes Objekt beobachtet wird, berechnet Sentry die Bandbreite der Bahnen, die zu allen bisherigen Beobachtungen passen, verfolgt sie 100 Jahre in die Zukunft und listet alle auf, die die Erde treffen, jeweils mit ihrer Wahrscheinlichkeit. Die ESA betreibt ein eigenes System, Aegis, und beide Listen werden abgeglichen. Ein Objekt wird gestrichen, sobald neue Beobachtungen jeden möglichen Einschlag ausschließen.',
+      ],
+      [
+        'Die Farben der Turiner Skala',
+        'Weiß ist 0, Grün 1, Gelb 2 bis 4 (verdient die Aufmerksamkeit von Astronomen), Orange 5 bis 7 (bedrohlich) und Rot 8 bis 10 (sicherer Zusammenstoß). Die höchste Einstufung, die ein Objekt je hatte, war 4, für Apophis im Dezember 2004, bevor später gefundene ältere Aufnahmen einen Einschlag im Jahr 2029 ausschlossen.',
+      ],
+    ],
+  },
   defense: {
     heading: 'Planetare Verteidigung: Trifft uns etwas?',
     loading: 'Die Einschlagrisiko-Liste der NASA wird geladen…',
@@ -579,6 +721,39 @@ const fr: AsteroidsMessages = {
   dataApi: 'NASA/JPL SBDB Close Approach Data API',
   newTab: '(ouvre dans un nouvel onglet)',
   dataNote: '. Les fourchettes de taille sont calculées ici d’après les valeurs d’éclat du JPL, en supposant que la surface réfléchit entre 5 % et 25 % de la lumière.',
+  close: {
+    heading: 'Proche, c’est-à-dire ?',
+    intro: (km) =>
+      `Les distances sont mesurées ici depuis le centre de la Terre, en distances lunaires (DL) : une DL est la distance moyenne de la Lune, ${km} km. La liste s’arrête à 0,05 ua (unité astronomique), un vingtième de la distance Terre–Soleil, car c’est la limite qu’utilisent les astronomes pour parler d’objet « potentiellement dangereux ».`,
+    caption: 'Distances depuis la Terre comparées, en kilomètres et en distances lunaires',
+    cols: ['Quoi', 'Depuis le centre de la Terre', 'Distances lunaires'],
+    rows: [
+      'L’astéroïde 2020 VT4 le 13 novembre 2020, l’un des passages les plus proches connus (à environ 400 km d’altitude)',
+      'Satellites géostationnaires (à 35 786 km d’altitude)',
+      'Apophis le 13 avril 2029 (à environ 32 000 km d’altitude)',
+      'La Lune, en moyenne',
+      '0,05 ua : la limite de cette liste et le seuil « potentiellement dangereux »',
+      'Le Soleil (1 ua)',
+    ],
+    terms: [
+      [
+        'Ce que veut dire « potentiellement dangereux »',
+        'Une étiquette qui décrit l’orbite, pas une alerte. Un astéroïde est potentiellement dangereux quand son orbite passe, en un point, à moins de 0,05 ua de celle de la Terre (la distance minimale d’intersection des orbites) et qu’il est assez brillant, de magnitude absolue 22 ou moins, pour mesurer environ 140 mètres ou plus. Les deux conditions doivent être réunies. La plupart de ces astéroïdes ne s’approcheront pas de la Terre avant des siècles, car la Terre et l’astéroïde se trouvent rarement en même temps à ce point de leurs orbites.',
+      ],
+      [
+        'Géocroiseurs',
+        'Tout astéroïde ou comète dont l’orbite l’amène à moins de 1,3 ua du Soleil, un peu au-delà de l’orbite terrestre. On connaît plus de 35 000 astéroïdes géocroiseurs. On pense avoir trouvé presque tous ceux de 1 km et plus, qui pourraient causer des dégâts à l’échelle mondiale ; la plupart de ceux de 140 mètres, qui pourraient détruire une région, restent à découvrir.',
+      ],
+      [
+        'Comment fonctionne Sentry, de la NASA',
+        'Chaque fois qu’un géocroiseur est observé, Sentry calcule l’éventail des orbites compatibles avec toutes les observations disponibles, les suit sur 100 ans et liste celles qui croisent la Terre, avec la probabilité de chacune. L’ESA a son propre système, Aegis, et les deux listes sont comparées. Un objet est retiré de la liste dès que de nouvelles observations écartent tout impact possible.',
+      ],
+      [
+        'Les couleurs de l’échelle de Turin',
+        'Blanc pour 0, vert pour 1, jaune de 2 à 4 (mérite l’attention des astronomes), orange de 5 à 7 (menaçant) et rouge de 8 à 10 (collision certaine). La note la plus élevée jamais attribuée à un objet est 4, pour Apophis en décembre 2004, avant que des images plus anciennes retrouvées ensuite n’écartent un impact en 2029.',
+      ],
+    ],
+  },
   defense: {
     heading: 'Défense planétaire : quelque chose va-t-il nous percuter ?',
     loading: 'Chargement de la liste des risques d’impact de la NASA…',

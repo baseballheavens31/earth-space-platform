@@ -2,6 +2,8 @@ import type { Faq } from './faqs';
 import { bestMonthIndex, constellations, LATIN, visibleLatitudes, type Constellation } from './constellations';
 import { deepSkyIn, neighbours, ORIGIN, signpost, sizeRank } from './constellationGuide';
 import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
+import type { Locale } from '../i18n/locales';
+import { localFaq } from './constellationFaqLocal';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** One decimal, with −0.01 shown as 0.0. */
@@ -19,8 +21,12 @@ const REGIONS: { name: string; south: number; north: number }[] = [
   { name: 'South Africa', south: -35, north: -22 },
 ];
 
-/** The questions people search for about one constellation, answered from its own star data. */
-export function constellationFaq(c: Constellation): Faq[] {
+/** The questions people search for about one constellation, answered from its own star data, in the page's language. */
+export function constellationFaq(c: Constellation, locale: Locale = 'en'): Faq[] {
+  return locale === 'en' ? englishFaq(c) : localFaq(c, locale);
+}
+
+function englishFaq(c: Constellation): Faq[] {
   const best = bestMonthIndex(c.ra);
   const from = MONTHS[(best + 10) % 12]!;
   const to = MONTHS[(best + 2) % 12]!;
