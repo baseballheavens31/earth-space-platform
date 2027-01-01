@@ -1970,6 +1970,25 @@ await step('search: index loads on first use and finds a page', async () => {
   await page.waitForFunction(() => /Feels-like temperature/i.test(document.querySelector('[role=listbox]')?.textContent ?? ''), { timeout: 10000 });
 });
 
+await step('earth-sun distance: now, the table and another date', async () => {
+  await go('/earth-sun-distance');
+  await waitMain(/The Sun is [\d,]+ km \([\d,]+ miles\) from Earth right now/);
+  const rows = await page.$$eval('main table', (ts) => ts[0]?.querySelectorAll('tbody tr').length ?? 0);
+  expect(rows === 11, `11 years of perihelion and aphelion, got ${rows}`);
+  await go('/earth-sun-distance?d=2027-01-03');
+  await waitMain(/On Sunday, January 3, 2027 the Sun was 147,1\d\d,\d{3} km/);
+});
+
+await step('zodiac constellation dates: today, 13 constellations and a birthday', async () => {
+  await go('/zodiac-constellation-dates');
+  await waitMain(/The Sun is in [A-Z][a-z]+ today\./);
+  const names = await page.$$eval('main table tbody th', (ths) => ths.map((t) => t.textContent.replace(/\s*\(now\)$/, '')));
+  expect(new Set(names).size === 13 && names.includes('Ophiuchus'), `13 constellations with Ophiuchus, got ${names.join(', ')}`);
+  await go('/zodiac-constellation-dates?d=2000-12-05');
+  await waitMain(/On Tuesday, December 5, 2000 the Sun was in front of Ophiuchus/);
+  await waitMain(/traditionally given for December 5 is Sagittarius/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

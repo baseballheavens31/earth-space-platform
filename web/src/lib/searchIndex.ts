@@ -98,6 +98,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/planetary-alignment': ["planetary alignment", "planet parade", "planets align", "planets in a line", "alignment of planets", "six planets"],
   '/retrograde': ["retrograde", "mercury retrograde", "mars retrograde", "is mercury in retrograde", "retrograde dates", "apparent motion"],
   '/milky-way-calendar': ["milky way", "see the milky way", "galactic core", "milky way season", "milky way photography", "when is the milky way visible"],
+  '/earth-sun-distance': ["earth sun distance", "how far is the sun", "distance to the sun", "perihelion", "aphelion", "closest to the sun", "astronomical unit"],
+  '/zodiac-constellation-dates': ["zodiac constellation dates", "sun constellation", "what constellation is the sun in", "ophiuchus", "13th zodiac sign", "true zodiac dates", "sidereal zodiac"],
   '/moon-distance': ["moon distance", "how far is the moon", "supermoon", "perigee", "apogee", "micromoon"],
   '/sunrise-on-other-planets': ["sunrise on mars", "sunset on mars", "blue sunset", "sun from other planets", "sky color on mars", "day length on planets"],
   '/telescope-calculator': ["telescope calculator", "magnification", "field of view", "eyepiece", "exit pupil", "limiting magnitude"],

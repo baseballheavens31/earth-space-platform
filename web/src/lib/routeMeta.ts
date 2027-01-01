@@ -865,6 +865,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'The Moon\u2019s distance from Earth this minute and on any date you pick, the next perigee and apogee, the closest of the year, and which full moons are supermoons.',
   },
   {
+    path: '/earth-sun-distance',
+    title: 'How far is the Sun from Earth today? Perihelion and aphelion',
+    description:
+      'The Sun\u2019s distance from Earth this minute and on any date, every perihelion and aphelion for ten years in your time zone, and why closest is not summer.',
+  },
+  {
+    path: '/zodiac-constellation-dates',
+    title: 'Zodiac constellation dates: which one is the Sun in today?',
+    description:
+      'The constellation the Sun is in today and the real dates it enters all 13 along its path, Ophiuchus included, against the sign dates, with a birthday checker.',
+  },
+  {
     path: '/sunrise-on-other-planets',
     title: 'What does sunrise look like on other planets?',
     description:

@@ -234,7 +234,7 @@ export function astroCalendar(
         time: ap.time.date,
         title: w.apsis(peri),
         detail: w.apsisDetail(kmL(Math.round(ap.dist_km / 1000) * 1000)),
-        path: '/seasons',
+        path: en ? '/earth-sun-distance' : '/seasons',
       });
     }
   }

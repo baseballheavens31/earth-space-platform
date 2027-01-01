@@ -122,6 +122,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Tonight’s sky', to: '/moon-phase-on-my-birthday', label: "Moon on your birthday", hint: "The phase on any date" },
   { group: 'Tonight’s sky', to: '/milky-way-calendar', label: "Milky Way calendar", hint: "Best nights for the galactic core" },
   { group: 'Tonight’s sky', to: '/moon-distance', label: "Moon distance", hint: "Distance now and supermoons" },
+  { group: 'Tonight’s sky', to: '/earth-sun-distance', label: "Sun distance", hint: "Perihelion and aphelion" },
+  { group: 'Tonight’s sky', to: '/zodiac-constellation-dates', label: "Zodiac constellation dates", hint: "The Sun's constellation today" },
   { group: 'Tonight’s sky', to: '/telescope-calculator', label: "Telescope calculator", hint: "Power, field and limits" },
   { group: 'Tonight’s sky', to: '/fishing-times', label: "Fishing and hunting times", hint: "Solunar periods for the week" },
   { group: 'Tonight’s sky', to: '/constellations', label: "The 88 constellations", hint: "Every constellation, and when to look" },

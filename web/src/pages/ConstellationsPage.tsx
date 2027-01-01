@@ -120,6 +120,11 @@ export default function ConstellationsPage() {
           {m.inEnglish}, {m.and} <Link to="/brightest-stars">{m.brightestStarsLink}</Link>
           {m.inEnglish}.
         </p>
+        {locale === 'en' && (
+          <p className="mt-3">
+            The Sun passes through 13 of them in a year, Ophiuchus included: see the <Link to="/zodiac-constellation-dates">zodiac constellation dates</Link> and which one the Sun is in today.
+          </p>
+        )}
         <p className="mt-3 text-sm text-muted">{m.listCredit}</p>
       </section>
       <LocaleNote />

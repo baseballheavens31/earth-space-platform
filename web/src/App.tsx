@@ -145,6 +145,8 @@ const PlanetaryMnemonicPage = lazyPage(() => import('./pages/PlanetaryMnemonicPa
 const RetrogradePage = lazyPage(() => import('./pages/RetrogradePage'));
 const MilkyWayCalendarPage = lazyPage(() => import('./pages/MilkyWayCalendarPage'));
 const MoonDistancePage = lazyPage(() => import('./pages/MoonDistancePage'));
+const EarthSunDistancePage = lazyPage(() => import('./pages/EarthSunDistancePage'));
+const ZodiacConstellationDatesPage = lazyPage(() => import('./pages/ZodiacConstellationDatesPage'));
 const SunriseOtherPlanetsPage = lazyPage(() => import('./pages/SunriseOtherPlanetsPage'));
 const TelescopeCalculatorPage = lazyPage(() => import('./pages/TelescopeCalculatorPage'));
 const AsteroidImpactPage = lazyPage(() => import('./pages/AsteroidImpactPage'));
@@ -277,6 +279,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['telescope-calculator', TelescopeCalculatorPage],
   ['sunrise-on-other-planets', SunriseOtherPlanetsPage],
   ['moon-distance', MoonDistancePage],
+  ['earth-sun-distance', EarthSunDistancePage],
+  ['zodiac-constellation-dates', ZodiacConstellationDatesPage],
   ['milky-way-calendar', MilkyWayCalendarPage],
   ['retrograde', RetrogradePage],
   ['planet-conjunctions', ConjunctionsPage],

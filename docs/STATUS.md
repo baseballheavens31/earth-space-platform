@@ -1251,3 +1251,9 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
 - Share images: pages without their own card use the parent section's card (only 404.html has none).
 - Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
+
+## Round 172 (1 Jan 2027): two new sky pages (branch np-h1)
+
+- /earth-sun-distance: Sun's distance now and on any date, perihelion/aphelion for 11 years, year curve, season lengths (`lib/earthSunDistance.ts`, tested against thesuntoday.org and EarthSky). Astronomy-calendar perihelion/aphelion events now open it (English).
+- /zodiac-constellation-dates: the Sun's constellation today, this year's 13 stretches vs sign dates, birthday checker (`lib/sunZodiac.ts`, tested against Ottewell's dates via EarthSky). Linked from /constellations (English).
+- English only; share cards made for both; a11y list and two e2e steps added.

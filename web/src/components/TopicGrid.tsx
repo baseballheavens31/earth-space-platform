@@ -167,6 +167,8 @@ const ICONS: Record<string, ReactNode> = {
   '/telescope-calculator': <Telescope />,
   '/sunrise-on-other-planets': <Sunrise />,
   '/moon-distance': <Ruler />,
+  '/earth-sun-distance': <Sun />,
+  '/zodiac-constellation-dates': <Sparkles />,
   '/milky-way-calendar': <Sparkle />,
   '/retrograde': <Undo2 />,
   '/planet-conjunctions': <GitMerge />,
