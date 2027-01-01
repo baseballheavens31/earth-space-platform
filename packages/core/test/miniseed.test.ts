@@ -14,7 +14,7 @@ describe('miniSEED reader (files written by ObsPy)', () => {
     it(`decodes ${f}`, () => {
       const recs = parseMseed(load(`${f}.mseed`));
       expect(recs[0]).toMatchObject({ network: 'IU', station: 'HRV', location: '00', channel: 'LHZ', sampleRate: 1 });
-      expect(recs[0].startMs).toBe(Date.parse('2026-12-20T20:00:00Z'));
+      expect(recs[0]?.startMs).toBe(Date.parse('2026-12-20T20:00:00Z'));
       const t = mergeMseed(recs)!;
       expect(t.values.length).toBe(expected.n);
       expect(Array.from(t.values.slice(0, 5))).toEqual(expected.first);
