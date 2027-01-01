@@ -107,5 +107,5 @@ describe('city and country questions in every language', () => {
         }
       expect(bad, l).toEqual([]);
     }
-  }, 120_000);
+  }, 300_000); // about 4,000 FAQs: well under a minute on a quiet machine, slower when tests run in parallel
 });
