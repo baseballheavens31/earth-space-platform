@@ -727,15 +727,41 @@ await step('learn: a quiz runs to a score', async () => {
   await page.click('main ul li button');
   await page.waitForFunction(() => location.search.includes('quiz='));
   await page.waitForSelector('xpath/.//main//button[not(ancestor::*[@id="faq"])]');
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
     const opts = await page.$$('main ul li button');
     if (!opts.length) break;
     await opts[0].click();
     const next = await page.waitForSelector('xpath/.//button[contains(., "Next question") or contains(., "See your score")]');
     await next.click();
   }
-  await waitMain(/You got \d of \d/);
+  await waitMain(/You got \d+ of \d+/);
   expect(page.url().includes('quiz=earthquakes'), 'quiz not in URL');
+});
+
+await step('learn: twelve quizzes of ten or more questions', async () => {
+  await go('/learn');
+  await waitMain(/Earth and space quizzes/);
+  const counts = await page.$$eval('#quiz-heading + ul > li', (li) => li.map((l) => Number((l.textContent.match(/(\d+) questions/) || [])[1] || 0)));
+  expect(counts.length >= 12, `only ${counts.length} quizzes`);
+  expect(counts.every((n) => n >= 10), `a quiz has under 10 questions: ${counts}`);
+});
+
+await step('radar: colour key table with dBZ and rain rates', async () => {
+  await go('/radar?place=new-york');
+  await waitMain(/Radar colours: what they mean/);
+  const rows = await page.$$eval('#radar-key ~ div table tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 6, `${rows.length} key rows`);
+  expect(/Orange/.test(rows[3]) && /45 dBZ/.test(rows[3]) && /24 mm/.test(rows[3]), 'orange row: 45 dBZ, about 24 mm an hour');
+});
+
+await step('methodology: every data source in one table', async () => {
+  await go('/methodology');
+  await waitMain(/Every data source/);
+  const n = (await page.$$('#all-sources ~ div table tbody tr')).length;
+  expect(n >= 40, `only ${n} sources`);
+  expect(!!(await page.$('#all-sources ~ div table a[href="/radar"]')), 'links the radar page');
+  await go('/es/fuentes-y-metodologia');
+  await waitMain(/Todas las fuentes de datos/);
 });
 
 await step('for teachers: lessons, grade filter and lesson anchors', async () => {

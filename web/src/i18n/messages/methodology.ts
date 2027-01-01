@@ -33,7 +33,7 @@ const en: MethodologyMessages = {
     {
       title: 'Where the data comes from',
       paras: [
-        "Almost every page shows live or freshly computed data, and each one names its source beside the numbers, with a link. The main sources are the USGS (earthquakes, rivers), NOAA and the National Weather Service (space weather, alerts, tides, buoys, climate records), NASA and JPL (asteroids, spacecraft), Open-Meteo (weather and air-quality forecasts), CelesTrak (satellite orbits) and astronomy-engine, which works out the Sun, Moon and planets in your browser. The two oldest data sets, earthquakes and space weather, are described in detail below; the [coverage page](/coverage) lists every page.",
+        "Almost every page shows live or freshly computed data, and each one names its source beside the numbers, with a link. The main sources are the USGS (earthquakes, rivers), NOAA and the National Weather Service (space weather, alerts, tides, buoys, climate records), NASA and JPL (asteroids, spacecraft), Open-Meteo (weather and air-quality forecasts), CelesTrak (satellite orbits) and astronomy-engine, which works out the Sun, Moon and planets in your browser. The two oldest data sets, earthquakes and space weather, are described in detail below; the table at the end lists every source, its licence, how often it updates and the pages that use it.",
       ],
     },
     {
@@ -112,7 +112,7 @@ const es: MethodologyMessages = {
     {
       title: 'De dónde salen los datos',
       paras: [
-        "Casi todas las páginas muestran datos en directo o calculados al momento, y cada una cita su fuente junto a las cifras, con un enlace. Las fuentes principales son el USGS (terremotos, ríos), la NOAA y el Servicio Meteorológico Nacional de EE. UU. (meteorología espacial, alertas, mareas, boyas, registros climáticos), la NASA y el JPL (asteroides, naves espaciales), Open-Meteo (previsiones del tiempo y de la calidad del aire), CelesTrak (órbitas de satélites) y astronomy-engine, que calcula el Sol, la Luna y los planetas en tu navegador. Los dos conjuntos de datos más antiguos del sitio, terremotos y meteorología espacial, se describen en detalle abajo; la [página de cobertura (en inglés)](/coverage) enumera todas las páginas.",
+        "Casi todas las páginas muestran datos en directo o calculados al momento, y cada una cita su fuente junto a las cifras, con un enlace. Las fuentes principales son el USGS (terremotos, ríos), la NOAA y el Servicio Meteorológico Nacional de EE. UU. (meteorología espacial, alertas, mareas, boyas, registros climáticos), la NASA y el JPL (asteroides, naves espaciales), Open-Meteo (previsiones del tiempo y de la calidad del aire), CelesTrak (órbitas de satélites) y astronomy-engine, que calcula el Sol, la Luna y los planetas en tu navegador. Los dos conjuntos de datos más antiguos del sitio, terremotos y meteorología espacial, se describen en detalle abajo; la tabla del final recoge cada fuente, su licencia, cada cuánto se actualiza y las páginas que la usan.",
       ],
     },
     {
@@ -200,7 +200,7 @@ const pt: MethodologyMessages = {
     {
       title: 'De onde vêm os dados',
       paras: [
-        "Quase todas as páginas mostram dados ao vivo ou calculados na hora, e cada uma cita a fonte ao lado dos números, com um link. As principais fontes são o USGS (terremotos, rios), a NOAA e o Serviço Nacional de Meteorologia dos EUA (clima espacial, alertas, marés, boias, registros climáticos), a NASA e o JPL (asteroides, naves espaciais), o Open-Meteo (previsões do tempo e da qualidade do ar), o CelesTrak (órbitas de satélites) e o astronomy-engine, que calcula o Sol, a Lua e os planetas no seu navegador. Os dois conjuntos de dados mais antigos do site, terremotos e clima espacial, são descritos em detalhe abaixo; a [página de cobertura (em inglês)](/coverage) lista todas as páginas.",
+        "Quase todas as páginas mostram dados ao vivo ou calculados na hora, e cada uma cita a fonte ao lado dos números, com um link. As principais fontes são o USGS (terremotos, rios), a NOAA e o Serviço Nacional de Meteorologia dos EUA (clima espacial, alertas, marés, boias, registros climáticos), a NASA e o JPL (asteroides, naves espaciais), o Open-Meteo (previsões do tempo e da qualidade do ar), o CelesTrak (órbitas de satélites) e o astronomy-engine, que calcula o Sol, a Lua e os planetas no seu navegador. Os dois conjuntos de dados mais antigos do site, terremotos e clima espacial, são descritos em detalhe abaixo; a tabela no fim lista cada fonte, a licença, a frequência de atualização e as páginas que a usam.",
       ],
     },
     {
@@ -288,7 +288,7 @@ const de: MethodologyMessages = {
     {
       title: 'Woher die Daten kommen',
       paras: [
-        "Fast jede Seite zeigt Live-Daten oder frisch berechnete Werte, und jede nennt ihre Quelle neben den Zahlen, mit einem Link. Die wichtigsten Quellen sind der USGS (Erdbeben, Flüsse), die NOAA und der US-Wetterdienst (Weltraumwetter, Warnungen, Gezeiten, Bojen, Klimadaten), NASA und JPL (Asteroiden, Raumsonden), Open-Meteo (Wetter- und Luftqualitätsvorhersagen), CelesTrak (Satellitenbahnen) und astronomy-engine, das Sonne, Mond und Planeten in Ihrem Browser berechnet. Die beiden ältesten Datensätze der Website, Erdbeben und Weltraumwetter, sind unten genau beschrieben; die [Übersichtsseite (auf Englisch)](/coverage) führt jede Seite auf.",
+        "Fast jede Seite zeigt Live-Daten oder frisch berechnete Werte, und jede nennt ihre Quelle neben den Zahlen, mit einem Link. Die wichtigsten Quellen sind der USGS (Erdbeben, Flüsse), die NOAA und der US-Wetterdienst (Weltraumwetter, Warnungen, Gezeiten, Bojen, Klimadaten), NASA und JPL (Asteroiden, Raumsonden), Open-Meteo (Wetter- und Luftqualitätsvorhersagen), CelesTrak (Satellitenbahnen) und astronomy-engine, das Sonne, Mond und Planeten in Ihrem Browser berechnet. Die beiden ältesten Datensätze der Website, Erdbeben und Weltraumwetter, sind unten genau beschrieben; die Tabelle am Ende nennt jede Quelle, ihre Lizenz, wie oft sie aktualisiert wird und welche Seiten sie nutzen.",
       ],
     },
     {
@@ -376,7 +376,7 @@ const fr: MethodologyMessages = {
     {
       title: 'D’où viennent les données',
       paras: [
-        "Presque chaque page montre des données en direct ou calculées à l’instant, et chacune cite sa source à côté des chiffres, avec un lien. Les sources principales sont l’USGS (séismes, rivières), la NOAA et le service météorologique national des États-Unis (météo spatiale, alertes, marées, bouées, relevés climatiques), la NASA et le JPL (astéroïdes, sondes), Open-Meteo (prévisions météo et qualité de l’air), CelesTrak (orbites des satellites) et astronomy-engine, qui calcule le Soleil, la Lune et les planètes dans votre navigateur. Les deux jeux de données les plus anciens du site, séismes et météo spatiale, sont décrits en détail ci-dessous ; la [page de couverture (en anglais)](/coverage) liste toutes les pages.",
+        "Presque chaque page montre des données en direct ou calculées à l’instant, et chacune cite sa source à côté des chiffres, avec un lien. Les sources principales sont l’USGS (séismes, rivières), la NOAA et le service météorologique national des États-Unis (météo spatiale, alertes, marées, bouées, relevés climatiques), la NASA et le JPL (astéroïdes, sondes), Open-Meteo (prévisions météo et qualité de l’air), CelesTrak (orbites des satellites) et astronomy-engine, qui calcule le Soleil, la Lune et les planètes dans votre navigateur. Les deux jeux de données les plus anciens du site, séismes et météo spatiale, sont décrits en détail ci-dessous ; le tableau à la fin liste chaque source, sa licence, sa fréquence de mise à jour et les pages qui l’utilisent.",
       ],
     },
     {
@@ -454,3 +454,37 @@ const fr: MethodologyMessages = {
 };
 
 export const METHODOLOGY_MESSAGES: Record<Locale, MethodologyMessages> = { en, es, pt, de, fr };
+
+/** Words around the data sources table (rows: lib/dataSources.ts). */
+export const SOURCE_TABLE_WORDS: Record<Locale, { title: string; intro: string; caption: string; cols: [string, string, string, string, string] }> = {
+  en: {
+    title: 'Every data source',
+    intro: 'Each outside source the site reads, with its licence as we understand it from the provider’s own terms, how often it updates and the main pages that use it. Pages computed in your browser say so.',
+    caption: 'Data sources: what each gives, provider, licence, how often it updates and pages that use it',
+    cols: ['What', 'Provider', 'Licence', 'Updates', 'Pages'],
+  },
+  es: {
+    title: 'Todas las fuentes de datos',
+    intro: 'Cada fuente externa que usa el sitio, con su licencia tal como la entendemos según las condiciones del propio proveedor, cada cuánto se actualiza y las páginas principales que la usan. Lo que se calcula en tu navegador también se indica.',
+    caption: 'Fuentes de datos: qué da cada una, proveedor, licencia, frecuencia de actualización y páginas que la usan',
+    cols: ['Qué', 'Proveedor', 'Licencia', 'Actualización', 'Páginas'],
+  },
+  pt: {
+    title: 'Todas as fontes de dados',
+    intro: 'Cada fonte externa que o site usa, com a licença como a entendemos pelos termos do próprio provedor, a frequência de atualização e as principais páginas que a usam. O que é calculado no seu navegador também aparece.',
+    caption: 'Fontes de dados: o que cada uma fornece, provedor, licença, frequência de atualização e páginas que a usam',
+    cols: ['O quê', 'Provedor', 'Licença', 'Atualização', 'Páginas'],
+  },
+  de: {
+    title: 'Alle Datenquellen',
+    intro: 'Jede externe Quelle, die die Website liest, mit ihrer Lizenz, wie wir sie aus den Bedingungen des Anbieters verstehen, wie oft sie aktualisiert wird und welche Hauptseiten sie nutzen. Was in Ihrem Browser berechnet wird, ist ebenfalls aufgeführt.',
+    caption: 'Datenquellen: was jede liefert, Anbieter, Lizenz, Aktualisierung und Seiten, die sie nutzen',
+    cols: ['Was', 'Anbieter', 'Lizenz', 'Aktualisierung', 'Seiten'],
+  },
+  fr: {
+    title: 'Toutes les sources de données',
+    intro: 'Chaque source extérieure que lit le site, avec sa licence telle que nous la comprenons d’après les conditions du fournisseur, sa fréquence de mise à jour et les principales pages qui l’utilisent. Ce qui est calculé dans votre navigateur est aussi indiqué.',
+    caption: 'Sources de données : ce que chacune fournit, fournisseur, licence, fréquence de mise à jour et pages qui l’utilisent',
+    cols: ['Quoi', 'Fournisseur', 'Licence', 'Mise à jour', 'Pages'],
+  },
+};
