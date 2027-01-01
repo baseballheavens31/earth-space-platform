@@ -12,6 +12,20 @@ import { fetchCached } from '../lib/cache';
 import { formatRelative } from '../lib/format';
 
 const REFRESH_MS = 30 * 60_000;
+const AU_KM = 149_597_870.7;
+/** Reference distances from Earth's centre (Earth's radius, 6,371 km, added to heights above the ground). */
+const DISTANCES = [
+  { what: 'Asteroid 2020 VT4 on 13 November 2020, one of the closest known misses (about 400 km up)', km: 6_371 + 400 },
+  { what: 'Geostationary satellites (35,786 km up)', km: 6_378 + 35_786 },
+  { what: 'Apophis on 13 April 2029 (about 32,000 km up)', km: 6_371 + 32_000 },
+  { what: 'The Moon, on average', km: 384_400 },
+  { what: '0.05 au: this list’s limit and the “potentially hazardous” line', km: 0.05 * AU_KM },
+  { what: 'The Sun (1 au)', km: AU_KM },
+];
+const ldText = (km: number) => {
+  const ld = km / LD_KM;
+  return ld < 1 ? ld.toFixed(ld < 0.05 ? 3 : 2) : ld < 100 ? ld.toFixed(1) : Math.round(ld).toLocaleString('en-US');
+};
 const MAX_LD = 20;
 
 function size(a: CloseApproach): string {
@@ -253,52 +267,122 @@ export default function AsteroidsPage() {
             </div>
           </section>
 
-          <PlanetaryDefense />
-
-          <section aria-labelledby="read-heading" className="mt-14">
-            <h2 id="read-heading" className="text-3xl">
-              How to read this
-            </h2>
-            <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              <div className="border-t border-border pt-4">
-                <dt className="font-display text-xl">Lunar distance</dt>
-                <dd className="mt-1 text-muted">
-                  The Moon's average distance from Earth, about 384,400 km. 0.5 LD is half the way to the Moon.
-                </dd>
-              </div>
-              <div className="border-t border-border pt-4">
-                <dt className="font-display text-xl">Why sizes are ranges</dt>
-                <dd className="mt-1 text-muted">
-                  Most of these objects have only been seen as points of light. Their size is worked out from brightness, which depends on
-                  how dark or shiny the surface is, so the honest answer is a range.
-                </dd>
-              </div>
-              <div className="border-t border-border pt-4">
-                <dt className="font-display text-xl">Small and close is common</dt>
-                <dd className="mt-1 text-muted">
-                  Objects a few metres across pass closer than the Moon many times a year. Most are only found days before, which is why the
-                  list grows.
-                </dd>
-              </div>
-              <div className="border-t border-border pt-4">
-                <dt className="font-display text-xl">Times</dt>
-                <dd className="mt-1 text-muted">
-                  JPL gives times in TDB, about a minute ahead of UTC. Shown here in your time zone, to the minute.
-                </dd>
-              </div>
-            </dl>
-          </section>
-
-          <p className="mt-12 max-w-3xl text-sm text-muted">
-            Data:{' '}
-            <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
-              NASA/JPL SBDB Close Approach Data API <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-            . Size ranges are calculated here from JPL's brightness values, assuming surface reflectivity between 5% and 25%.
-          </p>
         </>
       )}
+
+      <section aria-labelledby="close-heading" className="mt-14">
+        <h2 id="close-heading" className="text-3xl">
+          How close is close?
+        </h2>
+        <p className="mt-3 max-w-3xl">
+          Distances here are from the centre of the Earth, in lunar distances (LD): one LD is the Moon’s average distance,{' '}
+          {LD_KM.toLocaleString('en-US')} km. The list stops at 0.05 au, one twentieth of the Earth–Sun distance, because that is the line
+          astronomers use for “potentially hazardous”.
+        </p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="close-heading" tabIndex={0}>
+          <table className="w-full max-w-3xl text-left text-sm" id="distance-scale">
+            <caption className="sr-only">Distances from Earth compared, in kilometres and lunar distances</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  What
+                </th>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  From Earth’s centre
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  Lunar distances
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {DISTANCES.map((d) => (
+                <tr key={d.what} className="border-t border-border">
+                  <th scope="row" className="py-1.5 pr-4 text-left font-normal">
+                    {d.what}
+                  </th>
+                  <td className="py-1.5 pr-4 tabular-nums">{Math.round(d.km).toLocaleString('en-US')} km</td>
+                  <td className="py-1.5 tabular-nums">{ldText(d.km)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">What “potentially hazardous” means</dt>
+            <dd className="mt-1 text-muted">
+              A label about the orbit, not a warning. An asteroid is potentially hazardous when its orbit comes within 0.05 au of Earth’s
+              orbit at some point (the minimum orbit intersection distance) and it is bright enough, absolute magnitude 22 or less, to be
+              roughly 140 metres or wider. Both have to be true. Most such asteroids will not come near Earth for centuries, because Earth and
+              the asteroid are rarely at that point of their orbits at the same time.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Near-Earth objects</dt>
+            <dd className="mt-1 text-muted">
+              Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth
+              asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the
+              140-metre ones, which could destroy a region, are not yet.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">How NASA’s Sentry works</dt>
+            <dd className="mt-1 text-muted">
+              Every time a near-Earth object is observed, Sentry works out the range of orbits that fit all the sightings so far, follows
+              them 100 years ahead, and lists any that meet Earth, with the chance of each. ESA runs its own system, Aegis, and the two lists
+              are compared. An object is removed once new sightings rule out every possible impact.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">The Torino scale in colours</dt>
+            <dd className="mt-1 text-muted">
+              White is 0, green is 1, yellow is 2 to 4 (worth astronomers’ attention), orange is 5 to 7 (threatening) and red is 8 to 10
+              (a certain collision). The highest rating any object has had is 4, for Apophis in December 2004, before older images found
+              later ruled out a hit in 2029.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <PlanetaryDefense />
+
+      <section aria-labelledby="read-heading" className="mt-14">
+        <h2 id="read-heading" className="text-3xl">
+          How to read this
+        </h2>
+        <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Why sizes are ranges</dt>
+            <dd className="mt-1 text-muted">
+              Most of these objects have only been seen as points of light. Their size is worked out from brightness, which depends on
+              how dark or shiny the surface is, so the honest answer is a range.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Small and close is common</dt>
+            <dd className="mt-1 text-muted">
+              Objects a few metres across pass closer than the Moon many times a year. Most are only found days before, which is why the
+              list grows.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Times</dt>
+            <dd className="mt-1 text-muted">
+              JPL gives times in TDB, about a minute ahead of UTC. Shown here in your time zone, to the minute.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <p className="mt-12 max-w-3xl text-sm text-muted">
+        Data:{' '}
+        <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
+          NASA/JPL SBDB Close Approach Data API <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        . Size ranges are calculated here from JPL's brightness values, assuming surface reflectivity between 5% and 25%.
+      </p>
     </div>
   );
 }

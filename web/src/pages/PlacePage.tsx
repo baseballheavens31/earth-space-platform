@@ -8,9 +8,9 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { AuroraCard } from '../components/AuroraCard';
 import { TidesCard } from '../components/TidesCard';
-import { RiversCard } from '../components/RiversCard';
+import { MAX_KM as RIVER_KM, RiversCard } from '../components/RiversCard';
 import { BuoysCard } from '../components/BuoysCard';
-import { WildfiresCard } from '../components/WildfiresCard';
+import { MAX_KM as FIRE_KM, WildfiresCard } from '../components/WildfiresCard';
 import { WeatherCard } from '../components/WeatherCard';
 import { MagnitudeBadge } from '../components/MagnitudeBadge';
 import { useNow } from '../hooks/useNow';
@@ -24,6 +24,20 @@ import { CATEGORY_STYLE } from '../lib/naturalEvents';
 
 const QUAKE_RADIUS_KM = 500;
 const EVENT_RADIUS_KM = 1000;
+const km = (n: number) => `${n.toLocaleString('en-US')} km`;
+/** What each part of the page is, where it comes from and how far from the place it looks. */
+const PARTS: { part: string; source: string; reach: string }[] = [
+  { part: 'Aurora chance', source: 'NOAA Space Weather Prediction Center, OVATION model', reach: 'Your spot, about 30 to 90 minutes ahead' },
+  { part: 'Weather and warnings', source: 'National Weather Service', reach: 'Your spot; US and territories only' },
+  { part: 'Tonight’s sky', source: 'Calculated on this page', reach: 'Your spot: Moon phase, sunset, full darkness, sunrise, and the next eclipses visible here' },
+  { part: 'Tides', source: 'NOAA tide predictions', reach: `Nearest tide station within ${km(40)}; US coasts` },
+  { part: 'Out at sea', source: 'NOAA National Data Buoy Center', reach: `Nearest buoys within ${km(250)}` },
+  { part: 'Rivers and streams', source: 'NWS river gauges and flood stages', reach: `Gauges within ${km(RIVER_KM)}; US` },
+  { part: 'Wildfires', source: 'National Interagency Fire Center', reach: `Active fires within ${km(FIRE_KM)}; US` },
+  { part: 'Space station pass', source: 'CelesTrak orbits, pass worked out on this page', reach: 'Next visible ISS pass in the coming 3 days' },
+  { part: 'Earthquakes', source: 'U.S. Geological Survey', reach: `Magnitude 2.5 and up within ${km(QUAKE_RADIUS_KM)}, past 30 days` },
+  { part: 'Natural events', source: 'NASA EONET', reach: `Open wildfires, eruptions, storms and icebergs within ${km(EVENT_RADIUS_KM)}` },
+];
 
 function Card({ title, to, linkLabel, children }: { title: string; to: string; linkLabel: string; children: React.ReactNode }) {
   return (
@@ -249,6 +263,52 @@ export default function PlacePage() {
           )}
         </Card>
       </div>
+
+      <section aria-labelledby="parts-heading" className="mt-14">
+        <h2 id="parts-heading" className="text-3xl">
+          What this page covers, and how far it looks
+        </h2>
+        <p className="mt-3 max-w-3xl">
+          Each part appears only where it applies: an inland place has no tides or buoys, and outside the US there are no National Weather
+          Service, river or wildfire cards. Choose any place above, by name or with your location; the address keeps the place, so a saved or
+          shared link opens the same place.
+        </p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="parts-heading" tabIndex={0}>
+          <table className="w-full min-w-[40rem] max-w-4xl text-left text-sm" id="place-parts">
+            <caption className="sr-only">Parts of this page, their sources and how far from the place each looks</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  Part
+                </th>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  Source
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  Looks at
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {PARTS.map((p) => (
+                <tr key={p.part} className="border-t border-border align-top">
+                  <th scope="row" className="py-1.5 pr-3 text-left font-medium">
+                    {p.part}
+                  </th>
+                  <td className="py-1.5 pr-3">{p.source}</td>
+                  <td className="py-1.5">{p.reach}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-3xl">
+          Why these distances: magnitude 2.5 is about the smallest earthquake people commonly feel, and a strong one can be felt several
+          hundred kilometres away, so {km(QUAKE_RADIUS_KM)} catches what might have shaken you. Tide times and heights change over short
+          distances along a coast, so a station farther than {km(40)} away would mislead, and a river gauge only speaks for its own stretch of
+          river. Storms move hundreds of kilometres a day, and wildfire smoke and volcanic ash drift farther, which is why natural events are searched out to {km(EVENT_RADIUS_KM)}.
+        </p>
+      </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
         Sources: NOAA SWPC (aurora), U.S. Geological Survey (earthquakes), CelesTrak (orbits), NASA EONET (natural events); the sky is

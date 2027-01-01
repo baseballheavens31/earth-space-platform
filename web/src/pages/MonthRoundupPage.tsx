@@ -11,6 +11,9 @@ import { usePolled } from '../hooks/usePolled';
 import { loadGlobalTemp } from '../lib/batch13';
 import { USGS_BASE } from '../lib/config';
 import { formatMag } from '../lib/format';
+import { monthLookFor } from '../lib/monthLookFor';
+import { MonthLookFor, MonthPlanets } from '../components/MonthLookFor';
+import { LOOK_FOR_MESSAGES } from '../i18n/messages/lookFor';
 import {
   monthBounds,
   monthLabel,
@@ -40,6 +43,13 @@ const dayFmts = new Map<string, Intl.DateTimeFormat>();
 const dayFmt = (intl: string) => {
   let f = dayFmts.get(intl);
   if (!f) dayFmts.set(intl, (f = new Intl.DateTimeFormat(intl, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })));
+  return f;
+};
+const longDays = new Map<string, Intl.DateTimeFormat>();
+/** "3 January", "3 de enero", "3. Januar": for dates inside a sentence. */
+const longDay = (intl: string) => {
+  let f = longDays.get(intl);
+  if (!f) longDays.set(intl, (f = new Intl.DateTimeFormat(intl, { timeZone: 'UTC', day: 'numeric', month: 'long' })));
   return f;
 };
 const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -112,6 +122,8 @@ export default function MonthRoundupPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ym]);
 
+  const look = useMemo(() => (ref && sky ? monthLookFor(ref, sky) : null), [ym, sky]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const status = ref ? monthStatus(ref, now) : 'future';
   const quakes = usePolled(
     useCallback((s: AbortSignal) => (ref && status !== 'future' ? loadQuakes(ref, s) : Promise.resolve(null)), [ym, status]), // eslint-disable-line react-hooks/exhaustive-deps
@@ -124,7 +136,7 @@ export default function MonthRoundupPage() {
     'temperature record',
   );
 
-  if (!ref || !sky) return <NotFound />;
+  if (!ref || !sky || !look) return <NotFound />;
   const prev = shiftMonth(ref, -1);
   const next = shiftMonth(ref, 1);
   const temp = temps.data ? monthTemperature(temps.data, ref) : null;
@@ -144,7 +156,16 @@ export default function MonthRoundupPage() {
         lede={m.lede(label, status)}
       />
 
-      <section aria-labelledby="sky-heading">
+      <MonthLookFor
+        look={look}
+        locale={locale}
+        date={(d) => longDay(intl).format(d)}
+        eventTitle={(e) => word(e).title}
+        heading={LOOK_FOR_MESSAGES[locale].heading}
+        withFullMoon
+      />
+
+      <section aria-labelledby="sky-heading" className="mt-12">
         <h2 id="sky-heading" className="text-3xl">
           {m.skyHeading}
         </h2>
@@ -182,6 +203,7 @@ export default function MonthRoundupPage() {
             </li>
           ))}
         </ul>
+        <MonthPlanets look={look} locale={locale} month={monthNameIn(ref.month, locale)} />
         <p className="mt-3 text-sm text-muted">
           {m.utcNote} <Link to={`/night-sky?month=${ymOf(ref)}`}>{m.nightSkyLink}</Link>
           {m.inEnglish}.
