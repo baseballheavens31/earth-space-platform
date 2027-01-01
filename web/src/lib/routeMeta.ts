@@ -103,7 +103,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/oceans',
-    title: 'Wave height and water temperature now',
+    title: 'Buoy data near me: waves, wind and water temperature',
     description:
       'Wave height, wind and water temperature from the buoys nearest you, updated every 30 minutes, and the biggest waves reported right now.',
   },

@@ -7,7 +7,7 @@ import { FAINT, findParades, type Parade, type ParadeNight } from '../lib/planet
 import { useI18n } from '../i18n/useLocale';
 import { twinFor } from '../i18n/twins';
 import { ALIGNMENT_MESSAGES, type AlignmentMessages } from '../i18n/messages/alignment';
-import { clockTime, homePath, longDate, placeLabel, shortDate, SiteLink } from '../i18n/batches/t08Util';
+import { clockTime, homePath, intlOf, longDate, placeLabel, shortDate, SiteLink } from '../i18n/batches/t08Util';
 
 const point = (az: number) => Math.round(az / 45) % 8;
 
@@ -80,6 +80,9 @@ export default function PlanetaryAlignmentPage() {
   const date = (d: Date) => longDate(locale, d, tz);
   const short = (d: Date) => shortDate(locale, d, tz);
   const clock = (d: Date) => clockTime(locale, d, tz);
+  // "Feb 4 – 11, 2027", "Nov 4, 2027 – Jan 26, 2028": the year shows, and a range across New Year reads right.
+  const range = (a: Date, b: Date) =>
+    new Intl.DateTimeFormat(intlOf(locale), { month: 'short', day: 'numeric', year: 'numeric', ...(tz ? { timeZone: tz } : {}) }).formatRange(a, b);
   const current = parades.find((p) => p.to.getTime() >= nowMs - 86_400_000) ?? null;
   const biggest = parades.reduce<Parade | null>(
     (a, p) => (!a || p.most > a.most || (p.most === a.most && p.bright > a.bright) ? p : a),
@@ -147,7 +150,7 @@ export default function PlanetaryAlignmentPage() {
               >
                 <div>
                   <p className="font-medium">
-                    {short(p.from)} – {date(p.to)}
+                    {range(p.from, p.to)}
                   </p>
                   <p className="text-sm text-muted">
                     {m.sessionLabel[p.session]} · {m.upTo(p.most)}

@@ -116,7 +116,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'Where does the air quality reading come from?',
-      a: 'From EPA AirNow monitors near your place, which report hourly. Readings can differ from low-cost sensors, which are less accurate in some conditions such as high humidity.',
+      a: 'Where an EPA AirNow monitor reports near your place, the page shows its hourly reading, which is preliminary until checked. The hour-by-hour outlook for the next days, and the reading where no monitor is near, come from the Copernicus (CAMS) air quality model via Open-Meteo: an estimate for the area, not a measurement. Both can differ from low-cost sensors, which are less accurate in some conditions such as high humidity.',
     },
   ],
   '/world-air-quality': [
@@ -194,7 +194,11 @@ export const WEATHER: Record<string, Faq[]> = {
   '/snow-depth': [
     {
       q: 'How much snow is on the ground near me?',
-      a: 'The depth above is from the nearest stations and the NOAA snow analysis. It can differ a lot over short distances because of wind drifting, shade and elevation.',
+      a: 'The depth above is NOAA’s daily snow analysis (SNODAS) for the 1 km square your place falls in, which blends station and volunteer reports with satellite views and a snow model. Your own yard can differ a lot because of wind drifting, shade and elevation. It covers the lower 48 states only.',
+    },
+    {
+      q: 'How much water is in the snow?',
+      a: 'It varies with the snow: fresh, fluffy snow can hold an inch of water in 15 inches or more, a typical fall about an inch in 10, and wet or old, packed snow an inch in 3 to 5. The page gives the water the snow near you holds as well as its depth, because the water is what matters for spring runoff and the weight on roofs.',
     },
   ],
   '/rainfall-totals': [
@@ -426,7 +430,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'What wetsuit do I need for this water temperature?',
-      a: 'As a rule of thumb: none from 24°C (75°F), a shorty or 2 mm suit from 19 to 22°C (66 to 72°F), a 3/2 mm full suit from 16 to 19°C (61 to 66°F), a 4/3 mm suit from 13 to 16°C (55 to 61°F), and 5/4 mm or thicker with boots below that. The page matches the water temperature at the buoy nearest you to this guide.',
+      a: 'As a rule of thumb: none from 24°C (75°F), a rash vest or thin top from 22 to 24°C (72 to 75°F), a shorty or 2 mm suit from 19 to 22°C (66 to 72°F), a 3/2 mm full suit from 16 to 19°C (61 to 66°F), a 4/3 mm suit from 13 to 16°C (55 to 61°F), a 5/4 mm suit with boots and gloves from 10 to 13°C (50 to 55°F), and a 6/5 mm suit with a hood below 10°C. The page matches the water temperature at the buoy nearest you to this guide.',
     },
   ],
 };

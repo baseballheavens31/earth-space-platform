@@ -161,7 +161,7 @@ const es: MilkyWayMessages = (() => {
     faq: [
       {
         q: '¿Cuándo es mejor ver la Vía Láctea?',
-        a: 'El núcleo brillante de la Vía Láctea, hacia Sagitario, se ve mejor más o menos de marzo a octubre, en noches sin Luna y lejos de las luces de la ciudad. El calendario muestra qué noches está arriba con el cielo totalmente oscuro y la Luna puesta.',
+        a: 'El núcleo brillante de la Vía Láctea, hacia Sagitario, se ve mejor más o menos de abril a septiembre en el hemisferio norte (de marzo a octubre en el sur), en noches sin Luna y lejos de las luces de la ciudad. El calendario muestra qué noches está arriba con el cielo totalmente oscuro y la Luna puesta.',
       },
       {
         q: '¿Por qué no veo la Vía Láctea?',
@@ -221,7 +221,7 @@ const pt: MilkyWayMessages = (() => {
     faq: [
       {
         q: 'Qual é a melhor época para ver a Via Láctea?',
-        a: 'O núcleo brilhante da Via Láctea, na direção de Sagitário, aparece melhor de março a outubro, em noites sem Lua e longe das luzes da cidade. O calendário mostra as noites em que ele está no céu com escuridão total e a Lua abaixo do horizonte.',
+        a: 'O núcleo brilhante da Via Láctea, na direção de Sagitário, aparece melhor de março a outubro no hemisfério sul (de abril a setembro no norte), em noites sem Lua e longe das luzes da cidade. O calendário mostra as noites em que ele está no céu com escuridão total e a Lua abaixo do horizonte.',
       },
       {
         q: 'Por que não consigo ver a Via Láctea?',
@@ -281,7 +281,7 @@ const de: MilkyWayMessages = (() => {
     faq: [
       {
         q: 'Wann sieht man die Milchstraße am besten?',
-        a: 'Das helle Zentrum der Milchstraße im Sternbild Schütze ist auf der Nordhalbkugel etwa von März bis Oktober am besten zu sehen, in mondlosen Nächten fern der Stadtlichter. Der Kalender zeigt, in welchen Nächten es bei völliger Dunkelheit und untergegangenem Mond am Himmel steht.',
+        a: 'Das helle Zentrum der Milchstraße im Sternbild Schütze ist auf der Nordhalbkugel etwa von April bis September am besten zu sehen (auf der Südhalbkugel von März bis Oktober), in mondlosen Nächten fern der Stadtlichter. Der Kalender zeigt, in welchen Nächten es bei völliger Dunkelheit und untergegangenem Mond am Himmel steht.',
       },
       {
         q: 'Warum sehe ich die Milchstraße nicht?',
@@ -341,7 +341,7 @@ const fr: MilkyWayMessages = (() => {
     faq: [
       {
         q: 'Quand voir le mieux la Voie lactée ?',
-        a: 'Le cœur brillant de la Voie lactée, vers le Sagittaire, se voit le mieux dans l’hémisphère Nord de mars à octobre environ, les nuits sans Lune, loin des lumières des villes. Le calendrier indique les nuits où il est levé en pleine nuit noire, Lune couchée.',
+        a: 'Le cœur brillant de la Voie lactée, vers le Sagittaire, se voit le mieux dans l’hémisphère Nord d’avril à septembre environ (de mars à octobre dans l’hémisphère Sud), les nuits sans Lune, loin des lumières des villes. Le calendrier indique les nuits où il est levé en pleine nuit noire, Lune couchée.',
       },
       {
         q: 'Pourquoi je ne vois pas la Voie lactée ?',

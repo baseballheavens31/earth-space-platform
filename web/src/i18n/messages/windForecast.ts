@@ -58,7 +58,9 @@ const en: WindForecastMessages = {
   feelHeading: 'What wind speeds feel like',
   feel: [
     'Under 8 mph: leaves rustle; you feel it on your face.',
+    '8 to 12 mph: leaves and small twigs move all the time; a light flag stretches out.',
     '13 to 18 mph: small branches move, dust and loose paper blow about.',
+    '19 to 24 mph: small trees in leaf begin to sway; whitecaps form on lakes.',
     '25 to 31 mph: large branches sway; umbrellas are hard to use.',
     '32 to 46 mph: whole trees move and walking is difficult.',
     '47 mph and up: branches break and some damage to roofs is possible.',
@@ -111,7 +113,9 @@ const es: WindForecastMessages = {
   feelHeading: 'Qué se siente con cada velocidad del viento',
   feel: [
     'Menos de 13 km/h: las hojas susurran y notas el aire en la cara.',
+    'De 13 a 19 km/h: las hojas y las ramitas se mueven sin parar; una bandera ligera se extiende.',
     'De 20 a 29 km/h: se mueven las ramas pequeñas y vuelan el polvo y los papeles.',
+    'De 30 a 39 km/h: los árboles pequeños con hojas empiezan a balancearse y se forman crestas blancas en los lagos.',
     'De 40 a 50 km/h: se balancean las ramas grandes y cuesta usar el paraguas.',
     'De 51 a 74 km/h: se mueven árboles enteros y cuesta caminar.',
     '75 km/h o más: se rompen ramas y pueden producirse daños en algunos tejados.',
@@ -164,7 +168,9 @@ const pt: WindForecastMessages = {
   feelHeading: 'O que cada velocidade de vento significa',
   feel: [
     'Menos de 13 km/h: as folhas farfalham e você sente o vento no rosto.',
+    'De 13 a 19 km/h: folhas e raminhos se mexem o tempo todo, e uma bandeira leve se estende.',
     'De 20 a 29 km/h: os galhos finos se mexem, e poeira e papéis soltos voam.',
+    'De 30 a 39 km/h: árvores pequenas com folhas começam a balançar, e surgem cristas brancas nos lagos.',
     'De 40 a 50 km/h: os galhos grossos balançam e fica difícil usar guarda-chuva.',
     'De 51 a 74 km/h: árvores inteiras se movem e fica difícil caminhar.',
     '75 km/h ou mais: galhos se quebram e pode haver danos em alguns telhados.',
@@ -217,7 +223,9 @@ const de: WindForecastMessages = {
   feelHeading: 'Wie sich Windgeschwindigkeiten anfühlen',
   feel: [
     'Unter 13 km/h: Blätter rascheln, man spürt den Wind im Gesicht.',
+    '13 bis 19 km/h: Blätter und dünne Zweige bewegen sich ständig, eine leichte Fahne streckt sich.',
     '20 bis 29 km/h: dünne Zweige bewegen sich, Staub und loses Papier wirbeln auf.',
+    '30 bis 39 km/h: kleine belaubte Bäume beginnen zu schwanken, auf Seen bilden sich Schaumkronen.',
     '40 bis 50 km/h: große Äste schwanken, Regenschirme sind kaum zu benutzen.',
     '51 bis 74 km/h: ganze Bäume bewegen sich, das Gehen wird schwierig.',
     'Ab 75 km/h: Äste brechen, an manchen Dächern sind Schäden möglich.',
@@ -271,7 +279,9 @@ const fr: WindForecastMessages = {
   feelHeading: 'Ce que l’on ressent selon la vitesse du vent',
   feel: [
     'Moins de 13 km/h : les feuilles bruissent, on sent l’air sur le visage.',
+    'De 13 à 19 km/h : les feuilles et les brindilles bougent sans arrêt, un drapeau léger se déploie.',
     'De 20 à 29 km/h : les petites branches bougent, la poussière et les papiers s’envolent.',
+    'De 30 à 39 km/h : les petits arbres feuillus commencent à se balancer, des moutons se forment sur les lacs.',
     'De 40 à 50 km/h : les grosses branches se balancent, le parapluie devient difficile à tenir.',
     'De 51 à 74 km/h : les arbres entiers bougent et la marche devient difficile.',
     '75 km/h et plus : des branches cassent et certains toits peuvent être endommagés.',

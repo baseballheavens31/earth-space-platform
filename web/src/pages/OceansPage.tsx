@@ -33,7 +33,7 @@ const fmtDay = (d: string) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).format(new Date(`${d}T12:00:00Z`));
 
 export default function OceansPage() {
-  usePageTitle('Ocean conditions: waves, wind and water temperature');
+  usePageTitle('Buoy data near me: waves, wind and water temperature');
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -70,7 +70,7 @@ export default function OceansPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Oceans' }]}
-        title="Ocean conditions"
+        title="Buoy data: waves, wind and water temperature"
         lede="Waves, wind and water temperature measured in the last few hours by buoys and coastal stations, nearest to your place first."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />

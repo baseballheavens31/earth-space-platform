@@ -362,7 +362,7 @@ export const SKY: Record<string, Faq[]> = {
   '/milky-way-calendar': [
     {
       q: 'When is the best time to see the Milky Way?',
-      a: 'The bright core of the Milky Way, towards Sagittarius, is best from about March to October in the Northern Hemisphere, on moonless nights away from city lights. The calendar shows which nights it is up during full darkness with the Moon down.',
+      a: 'The bright core of the Milky Way, towards Sagittarius, is best from about April to September in the Northern Hemisphere (March to October in the Southern), on moonless nights away from city lights. The calendar shows which nights it is up during full darkness with the Moon down.',
     },
     {
       q: 'Why can’t I see the Milky Way?',
