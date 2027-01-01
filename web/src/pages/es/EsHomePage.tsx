@@ -4,6 +4,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { T12_CARDS } from '../../i18n/batches/t12';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
 
 const PAGES = [
@@ -154,6 +155,8 @@ const PAGES = [
     title: 'Auroras',
     text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.',
   },
+  // translation batches
+  ...T12_CARDS.es,
 ];
 
 export default function EsHomePage() {
