@@ -14,7 +14,10 @@ interface CityLike {
 
 const hm = (min: number) => {
   const r = Math.round(min);
-  return `${Math.floor(r / 60)} hours ${r % 60} minutes`;
+  const h = Math.floor(r / 60),
+    m = r % 60;
+  const hours = `${h} hour${h === 1 ? '' : 's'}`;
+  return m === 0 ? hours : `${hours} ${m} minute${m === 1 ? '' : 's'}`;
 };
 const list = (xs: string[]) => new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(xs);
 /** "Tokyo, Yokohama and Osaka" or "Tokyo, Yokohama, Osaka and 3 more". */
@@ -45,7 +48,7 @@ export function countryFaq(country: string, cities: CityLike[], year: number, lo
     out.push({
       q: `Which city in ${country} has the longest days?`,
       a:
-        `Of the ${cities.length} cities on this page, ${longest.c.name} has the longest day of ${year}: ${hm(longest.long)} of daylight around the ${season(longest.c.lat, true)} solstice. ` +
+        `${cities.length === 2 ? 'Of the two cities on this page' : `Of the ${cities.length} cities on this page`}, ${longest.c.name} has the longest day of ${year}: ${hm(longest.long)} of daylight around the ${season(longest.c.lat, true)} solstice. ` +
         (shortest.c === longest.c
           ? `It also has the shortest, ${hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice, because it is the farthest from the equator.`
           : `${shortest.c.name} has the shortest, ${hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice.`) +
@@ -67,7 +70,7 @@ export function countryFaq(country: string, cities: CityLike[], year: number, lo
     q: `What time zone is ${country} in?`,
     a:
       clocks.size === 1
-        ? `${cities.length === 1 ? 'The city' : `All ${cities.length} cities`} on this page ${cities.length === 1 ? 'is' : 'are'} on ${only}.`
+        ? `${cities.length === 1 ? 'The city' : cities.length === 2 ? 'Both cities' : `All ${cities.length} cities`} on this page ${cities.length === 1 ? 'is' : 'are'} on ${only}.`
         : `The cities on this page keep ${clocks.size} different clocks. ${parts.join(' ')}`,
   });
   DONE.set(key, out);

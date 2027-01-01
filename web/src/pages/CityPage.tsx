@@ -25,7 +25,7 @@ import { useI18n } from '../i18n/useLocale';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { CITY_MESSAGES } from '../i18n/messages/city';
 import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
-import { cityLabelIn, cityNameIn, cityPath, cityTitleIn } from '../i18n/cityLocale';
+import { cityLabelIn, cityNameIn, cityPath, cityTitleIn, countryIn, countryPath } from '../i18n/cityLocale';
 import { eclipseBase, twinFor } from '../i18n/twins';
 
 /** The page in this language where it has been translated, otherwise the English one. */
@@ -91,7 +91,7 @@ export default function CityPage() {
     const from = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
     const solar = upcomingSolarEclipses(from, 10)
       .map((e) => ({ e, v: solarEclipseAt(e.peak, city.lat, city.lon) }))
-      .filter((x) => x.v)
+      .filter((x) => x.v && (x.v.central || Math.round(x.v.obscuration * 100) >= 1))
       .slice(0, 3);
     const lunar = upcomingLunarEclipses(from, 10)
       .map((e) => ({ e, v: lunarEclipseView(e, city.lat, city.lon) }))
@@ -129,7 +129,12 @@ export default function CityPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.crumb, to: m.base }, { label: name }]}
+        crumbs={[
+          { label: m.home, to: locale === 'en' ? '/' : `/${locale}` },
+          { label: m.crumb, to: m.base },
+          { label: countryIn(city.country, locale), to: countryPath(city.country, locale) },
+          { label: name },
+        ]}
         title={m.heading(name)}
         lede={m.lede(locale === 'en' ? cityLabel(city) : cityLabelIn(city, locale), city.tz.replace(/_/g, ' '))}
       />

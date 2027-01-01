@@ -15,7 +15,10 @@ interface CityLike {
 
 const hm = (min: number) => {
   const r = Math.round(min);
-  return `${Math.floor(r / 60)} hours ${r % 60} minutes`;
+  const h = Math.floor(r / 60),
+    m = r % 60;
+  const hours = `${h} hour${h === 1 ? '' : 's'}`;
+  return m === 0 ? hours : `${hours} ${m} minute${m === 1 ? '' : 's'}`;
 };
 
 // Building an Intl formatter is slow; keep one per zone.

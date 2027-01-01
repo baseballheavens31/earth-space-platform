@@ -12,6 +12,7 @@ import { BRIGHTEST_STARS_MESSAGES } from '../i18n/messages/brightestStars';
 import { SKY_CHART_MESSAGES } from '../i18n/messages/skyChart';
 import { conWith, dsoLocal, FAQ_REGIONS, frDe, meaningSentence, type FaqLocale } from '../i18n/messages/constellationFaq';
 import { LOCALES } from '../i18n/locales';
+import { storyLead } from './constellationStories';
 import { constellationName } from '../i18n/constellationNames';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -338,7 +339,7 @@ export function localFaq(c: Constellation, locale: FaqLocale): Faq[] {
   }
   const origin = ORIGIN[c.abbr];
   if (origin) {
-    faqs.push({ q: w.nameQ(constellationName(c.abbr, locale) ?? c.latin), a: `${meaningSentence(c, locale)}${m.origins[origin]}` });
+    faqs.push({ q: w.nameQ(constellationName(c.abbr, locale) ?? c.latin), a: `${meaningSentence(c, locale) || (c.english === c.latin ? storyLead(c.slug, locale) : '')}${m.origins[origin]}` });
   }
   if (top) {
     faqs.push({

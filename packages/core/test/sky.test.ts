@@ -60,3 +60,15 @@ describe('planets', () => {
     expect(compassPoint(225)).toBe('south-west');
   });
 });
+
+describe('sunDay when the Sun sets after midnight', () => {
+  it('Reykjavík on the June solstice: sunrise about 02:55, sunset about 00:04 the next day', () => {
+    // Iceland keeps UTC all year, so local midnight is 00:00 UTC. Almanacs give 02:55 and 00:04 (next day).
+    const s = sunDay(64.1466, -21.9426, new Date('2027-06-21T00:00:00Z'));
+    expect(s.regime).toBe('normal');
+    expect(Math.abs(s.sunrise!.getTime() - Date.parse('2027-06-21T02:55:00Z'))).toBeLessThan(3 * 60_000);
+    expect(Math.abs(s.sunset!.getTime() - Date.parse('2027-06-22T00:04:00Z'))).toBeLessThan(3 * 60_000);
+    expect(s.dayLengthMin! / 60).toBeGreaterThan(21);
+    expect(s.dayLengthMin! / 60).toBeLessThan(21.3);
+  });
+});

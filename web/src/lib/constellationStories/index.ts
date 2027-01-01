@@ -13,3 +13,11 @@ export const CONSTELLATION_STORIES: Record<string, ConstellationStory> = { ...ST
 
 /** The story in one language, or null if that constellation has none yet. */
 export const constellationStory = (slug: string, locale: Locale): string | null => CONSTELLATION_STORIES[slug]?.[locale] ?? null;
+
+/** The story's first sentence ("Orion is named after a giant hunter of Greek myth…"), for answers about the name. */
+export const storyLead = (slug: string, locale: Locale): string => {
+  const s = constellationStory(slug, locale);
+  if (!s) return '';
+  const m = /^.+?[.!?](?=\s|$)/.exec(s);
+  return m ? `${m[0]} ` : '';
+};

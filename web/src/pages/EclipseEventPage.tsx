@@ -173,6 +173,13 @@ export default function EclipseEventPage() {
         lede={found.body === 'solar' ? m.solarLede[e.kind as keyof typeof m.solarLede] : m.lunarLede[e.kind as keyof typeof m.lunarLede]}
       />
       {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">{m.past}</p>}
+      {found.body === 'lunar' && e.kind === 'penumbral' && lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime() < 2 * 3_600_000 && (
+        // Under about two hours in the outer shadow the Moon is less than a fifth of the way in (penumbral magnitude
+        // below about 0.15): no one sees that by eye, so say so before the times.
+        <p className="mb-6 max-w-3xl border-l-4 border-border px-4 py-2" id="eclipse-shallow">
+          {m.penumbralShallow(Math.round((lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime()) / 60_000))}
+        </p>
+      )}
 
       <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="border-t border-border pt-3">

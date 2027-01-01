@@ -159,6 +159,19 @@ export default function MeteorShowerPage() {
         )}
       </section>
 
+      {/* What is special about this shower this year, and where on Earth it is worth looking: in the prerendered page. */}
+      <div className="mt-8 max-w-prose space-y-3" id="shower-outlook">
+        <p>
+          {(() => {
+            const next = years.slice(1);
+            const darkest = next.reduce((a, b) => (b.moon < a.moon ? b : a), next[0]!);
+            const better = darkest.moon < years[0]!.moon - 0.2 && years[0]!.moon >= 0.3;
+            return m.outlook(year, f.pct(years[0]!.moon), years[0]!.moon, better ? darkest.t.getUTCFullYear() : null, f.pct(darkest.moon));
+          })()}
+        </p>
+        <p>{m.hemisphere(s.decDeg, Math.round(90 - Math.abs(s.decDeg)))}</p>
+      </div>
+
       <section aria-labelledby="years" className="mt-10 max-w-prose">
         <h2 id="years" className="text-2xl">
           {m.yearsHeading}

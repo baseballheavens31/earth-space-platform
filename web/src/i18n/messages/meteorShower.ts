@@ -23,6 +23,10 @@ export interface MeteorShowerMessages {
   tipsHeading: string;
   tips: string[];
   loading: string;
+  /** The year's Moon at the peak, and the darkest of the next five years ("2029", "10%"). */
+  outlook: (year: number, pct: string, frac: number, bestYear: number | null, bestPct: string) => string;
+  /** Where on Earth the radiant rises: `limit` is the latitude beyond which it never does. */
+  hemisphere: (dec: number, limit: number) => string;
 }
 
 /** The first text that fits the limit (60 characters for titles, 165 for descriptions), else the last. */
@@ -59,6 +63,12 @@ const en: MeteorShowerMessages = {
     'The hours after midnight are usually best, when your side of the Earth faces the way it is moving.',
   ],
   loading: 'Working out the peak night…',
+  outlook: (y, p, f, b, bp) =>
+    `In ${y} the Moon is ${p} lit at the peak, ${f < 0.3 ? 'so the sky stays dark: a good year to watch.' : f < 0.7 ? 'so its light washes out the fainter meteors for part of the night.' : 'so its glare hides all but the brightest meteors.'}${b ? ` Of the next five years, ${b} has the darkest sky at the peak (Moon ${bp} lit).` : ''}`,
+  hemisphere: (d, l) =>
+    Math.abs(d) < 25
+      ? `The radiant is not far from the celestial equator, so the shower can be seen from both hemispheres; the radiant climbs a little higher from the ${d >= 0 ? 'northern' : 'southern'} one.`
+      : `The radiant is far ${d > 0 ? 'north' : 'south'} in the sky, so the shower is best from the ${d > 0 ? 'northern' : 'southern'} hemisphere; ${d > 0 ? 'south' : 'north'} of about ${l}° ${d > 0 ? 'S' : 'N'} the radiant never rises and few meteors are seen.`,
 };
 
 const es: MeteorShowerMessages = {
@@ -97,6 +107,12 @@ const es: MeteorShowerMessages = {
     'Las horas después de medianoche suelen ser las mejores, cuando tu lado de la Tierra mira hacia donde avanza.',
   ],
   loading: 'Calculando la noche del máximo…',
+  outlook: (y, p, f, b, bp) =>
+    `En ${y} la Luna está iluminada al ${p} en el máximo, ${f < 0.3 ? 'así que el cielo queda oscuro: un buen año para verlas.' : f < 0.7 ? 'así que su luz apaga los meteoros más débiles durante parte de la noche.' : 'así que su brillo oculta todos los meteoros salvo los más brillantes.'}${b ? ` De los próximos cinco años, ${b} es el de cielo más oscuro en el máximo (Luna iluminada al ${bp}).` : ''}`,
+  hemisphere: (d, l) =>
+    Math.abs(d) < 25
+      ? `El radiante está cerca del ecuador celeste, así que la lluvia se ve desde los dos hemisferios; el radiante sube un poco más desde el hemisferio ${d >= 0 ? 'norte' : 'sur'}.`
+      : `El radiante está muy al ${d > 0 ? 'norte' : 'sur'} del cielo, así que la lluvia se ve mejor desde el hemisferio ${d > 0 ? 'norte' : 'sur'}; al ${d > 0 ? 'sur' : 'norte'} de unos ${l}° ${d > 0 ? 'S' : 'N'} el radiante no llega a salir y se ven pocos meteoros.`,
 };
 
 const pt: MeteorShowerMessages = {
@@ -130,6 +146,12 @@ const pt: MeteorShowerMessages = {
     'As horas depois da meia-noite costumam ser as melhores, quando o seu lado da Terra está voltado para onde ela avança.',
   ],
   loading: 'Calculando a noite do pico…',
+  outlook: (y, p, f, b, bp) =>
+    `Em ${y} a Lua está ${p} iluminada no pico, ${f < 0.3 ? 'então o céu fica escuro: um bom ano para observar.' : f < 0.7 ? 'então a luz dela apaga os meteoros mais fracos durante parte da noite.' : 'então o brilho dela esconde todos os meteoros, menos os mais brilhantes.'}${b ? ` Dos próximos cinco anos, ${b} tem o céu mais escuro no pico (Lua ${bp} iluminada).` : ''}`,
+  hemisphere: (d, l) =>
+    Math.abs(d) < 25
+      ? `O radiante fica perto do equador celeste, então a chuva pode ser vista dos dois hemisférios; o radiante sobe um pouco mais no hemisfério ${d >= 0 ? 'norte' : 'sul'}.`
+      : `O radiante fica bem ao ${d > 0 ? 'norte' : 'sul'} no céu, então a chuva é vista melhor do hemisfério ${d > 0 ? 'norte' : 'sul'}; ao ${d > 0 ? 'sul' : 'norte'} de cerca de ${l}° ${d > 0 ? 'S' : 'N'} o radiante nunca nasce e poucos meteoros aparecem.`,
 };
 
 const de: MeteorShowerMessages = {
@@ -168,6 +190,12 @@ const de: MeteorShowerMessages = {
     'Die Stunden nach Mitternacht sind meist die besten, wenn Ihre Seite der Erde in Flugrichtung zeigt.',
   ],
   loading: 'Die Nacht des Maximums wird berechnet…',
+  outlook: (y, p, f, b, bp) =>
+    `${y} ist der Mond im Maximum zu ${p} beleuchtet, ${f < 0.3 ? 'der Himmel bleibt also dunkel: ein gutes Jahr zum Beobachten.' : f < 0.7 ? 'sein Licht überstrahlt also einen Teil der Nacht die schwächeren Meteore.' : 'sein Licht verdeckt also alle außer den hellsten Meteoren.'}${b ? ` Von den nächsten fünf Jahren hat ${b} im Maximum den dunkelsten Himmel (Mond zu ${bp} beleuchtet).` : ''}`,
+  hemisphere: (d, l) =>
+    Math.abs(d) < 25
+      ? `Der Radiant liegt nicht weit vom Himmelsäquator, daher ist der Strom von beiden Erdhälften aus zu sehen; von der ${d >= 0 ? 'Nord' : 'Süd'}halbkugel steht der Radiant etwas höher.`
+      : `Der Radiant steht weit im ${d > 0 ? 'Norden' : 'Süden'} des Himmels, daher ist der Strom am besten von der ${d > 0 ? 'Nord' : 'Süd'}halbkugel aus zu sehen; ${d > 0 ? 'südlich' : 'nördlich'} von etwa ${l}° ${d > 0 ? 'S' : 'N'} geht der Radiant nie auf, und man sieht nur wenige Meteore.`,
 };
 
 const fr: MeteorShowerMessages = {
@@ -205,6 +233,12 @@ const fr: MeteorShowerMessages = {
     'Les heures après minuit sont souvent les meilleures, quand votre côté de la Terre fait face à sa direction de déplacement.',
   ],
   loading: 'Calcul de la nuit du pic…',
+  outlook: (y, p, f, b, bp) =>
+    `En ${y}, la Lune est éclairée à ${p} au moment du pic, ${f < 0.3 ? 'le ciel reste donc sombre\u00a0: une bonne année pour observer.' : f < 0.7 ? 'sa lumière efface donc les météores les plus faibles pendant une partie de la nuit.' : 'son éclat cache donc tous les météores sauf les plus brillants.'}${b ? ` Sur les cinq prochaines années, c’est en ${b} que le ciel est le plus sombre au pic (Lune éclairée à ${bp}).` : ''}`,
+  hemisphere: (d, l) =>
+    Math.abs(d) < 25
+      ? `Le radiant est proche de l’équateur céleste, l’essaim se voit donc depuis les deux hémisphères\u00a0; le radiant monte un peu plus haut depuis l’hémisphère ${d >= 0 ? 'nord' : 'sud'}.`
+      : `Le radiant est loin au ${d > 0 ? 'nord' : 'sud'} du ciel, l’essaim se voit donc mieux depuis l’hémisphère ${d > 0 ? 'nord' : 'sud'}\u00a0; au ${d > 0 ? 'sud' : 'nord'} d’environ ${l}° ${d > 0 ? 'S' : 'N'}, le radiant ne se lève jamais et on voit peu de météores.`,
 };
 
 export const METEOR_SHOWER_MESSAGES: Record<Locale, MeteorShowerMessages> = { en, es, pt, de, fr };
