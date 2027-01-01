@@ -38,6 +38,9 @@ export interface BestMonthMessages {
   seaPre: string;
   seaLink: string;
   bestBadge: string;
+  /** Shown without the weather records too (so in the prerendered page): how to read the table. */
+  readHeading: string;
+  read: string;
   howHeading: string;
   how: string;
   limits: string;
@@ -85,6 +88,9 @@ const en: BestMonthMessages = {
   chartKey: { high: 'Average high', low: 'Average low', rain: 'Rain (mm)' },
   seaPre: 'Going to the coast? See ',
   seaLink: 'the sea temperature in every month',
+  readHeading: 'Reading the table',
+  read:
+    'The table gives ten-year averages for each calendar month: the daily high and low, the number of days with at least 1 mm of rain, the month’s total rain, hours of sunshine and of daylight a day, and the share of muggy days (a daily mean dew point of 16 °C, 61 °F, or more, when most people find the air sticky). Months marked Best score within half a point of the top month. Sunshine far below daylight means a cloudy month. South of the equator the seasons are reversed, and in much of the tropics the rainy season, more than the temperature, decides the best months.',
   howHeading: 'How the months are scored',
   how: 'Each month gets up to 10 points: up to 5 for highs in the range you chose (half a point less for every degree outside it), up to 2.5 for few days with 1 mm of rain or more, and up to 2.5 for sunshine (9 hours a day or more scores full marks). The averages come from the ERA5 reanalysis for 2016 to 2025, a reconstruction of past weather on a grid of about 25 km.',
   limits:
@@ -133,6 +139,9 @@ const es: BestMonthMessages = {
   chartKey: { high: 'Máxima media', low: 'Mínima media', rain: 'Lluvia (mm)' },
   seaPre: '¿Vas a la costa? Mira ',
   seaLink: 'la temperatura del mar de cada mes',
+  readHeading: 'Cómo leer la tabla',
+  read:
+    'La tabla da las medias de diez años de cada mes del calendario: la máxima y la mínima diarias, los días con al menos 1 mm de lluvia, la lluvia total del mes, las horas de sol y de luz al día, y la parte de días bochornosos (con un punto de rocío medio diario de 16 °C o más, cuando la mayoría nota el aire pegajoso). Los meses marcados como Mejor quedan a medio punto o menos del mes con más puntos. Si las horas de sol quedan muy por debajo de las de luz, el mes es nuboso. Al sur del ecuador las estaciones van al revés, y en gran parte de los trópicos la época de lluvias, más que la temperatura, decide los mejores meses.',
   howHeading: 'Cómo se puntúan los meses',
   how: 'Cada mes recibe hasta 10 puntos: hasta 5 por máximas dentro del rango elegido (medio punto menos por cada grado fuera), hasta 2,5 por tener pocos días con 1 mm de lluvia o más, y hasta 2,5 por el sol (9 horas al día o más da la puntuación completa). Las medias proceden del reanálisis ERA5 de 2016 a 2025, una reconstrucción del tiempo pasado en una malla de unos 25 km.',
   limits:
@@ -181,6 +190,9 @@ const pt: BestMonthMessages = {
   chartKey: { high: 'Máxima média', low: 'Mínima média', rain: 'Chuva (mm)' },
   seaPre: 'Vai para o litoral? Veja ',
   seaLink: 'a temperatura do mar em cada mês',
+  readHeading: 'Como ler a tabela',
+  read:
+    'A tabela traz as médias de dez anos de cada mês do calendário: a máxima e a mínima diárias, os dias com pelo menos 1 mm de chuva, a chuva total do mês, as horas de sol e de luz por dia e a parte de dias abafados (ponto de orvalho médio diário de 16 °C ou mais, quando a maioria sente o ar pegajoso). Os meses marcados como Melhor ficam a meio ponto ou menos do mês com mais pontos. Se as horas de sol ficam muito abaixo das de luz, o mês é nublado. Ao sul do equador as estações são invertidas, e em boa parte dos trópicos a estação das chuvas, mais que a temperatura, decide os melhores meses.',
   howHeading: 'Como os meses são pontuados',
   how: 'Cada mês recebe até 10 pontos: até 5 por máximas dentro da faixa escolhida (meio ponto a menos por grau fora dela), até 2,5 por ter poucos dias com 1 mm de chuva ou mais, e até 2,5 pelo sol (9 horas por dia ou mais vale a nota máxima). As médias vêm da reanálise ERA5 de 2016 a 2025, uma reconstrução do tempo passado numa grade de cerca de 25 km.',
   limits:
@@ -229,6 +241,9 @@ const de: BestMonthMessages = {
   chartKey: { high: 'Mittleres Maximum', low: 'Mittleres Minimum', rain: 'Niederschlag (mm)' },
   seaPre: 'Ans Meer? Hier ist ',
   seaLink: 'die Wassertemperatur in jedem Monat',
+  readHeading: 'So lesen Sie die Tabelle',
+  read:
+    'Die Tabelle zeigt für jeden Kalendermonat Mittelwerte aus zehn Jahren: Tageshöchst- und Tiefstwert, die Tage mit mindestens 1 mm Regen, die Regenmenge des Monats, Sonnenstunden und Tageslicht pro Tag und den Anteil schwüler Tage (mittlerer Taupunkt des Tages 16 °C oder mehr, wenn die meisten Menschen die Luft als drückend empfinden). Als Beste markierte Monate liegen höchstens einen halben Punkt hinter dem besten Monat. Liegen die Sonnenstunden weit unter dem Tageslicht, ist der Monat bewölkt. Südlich des Äquators sind die Jahreszeiten umgekehrt, und in weiten Teilen der Tropen entscheidet eher die Regenzeit als die Temperatur über die besten Monate.',
   howHeading: 'So werden die Monate bewertet',
   how: 'Jeder Monat erhält bis zu 10 Punkte: bis zu 5 für Höchstwerte im gewählten Bereich (pro Grad außerhalb einen halben Punkt weniger), bis zu 2,5 für wenige Tage mit 1 mm Regen oder mehr und bis zu 2,5 für Sonne (ab 9 Stunden am Tag die volle Punktzahl). Die Mittelwerte stammen aus der Reanalyse ERA5 für 2016 bis 2025, einer Rekonstruktion des vergangenen Wetters auf einem Raster von etwa 25 km.',
   limits:
@@ -277,6 +292,9 @@ const fr: BestMonthMessages = {
   chartKey: { high: 'Maximale moyenne', low: 'Minimale moyenne', rain: 'Pluie (mm)' },
   seaPre: 'Vous allez au bord de la mer ? Voir ',
   seaLink: 'la température de la mer chaque mois',
+  readHeading: 'Lire le tableau',
+  read:
+    'Le tableau donne les moyennes sur dix ans de chaque mois du calendrier : maximale et minimale du jour, jours avec au moins 1 mm de pluie, pluie totale du mois, heures de soleil et de jour par jour, et part des jours lourds (point de rosée moyen du jour de 16 °C ou plus, quand la plupart des gens trouvent l’air moite). Les mois marqués Meilleur sont à un demi-point ou moins du mois le mieux noté. Si les heures de soleil restent bien en dessous des heures de jour, le mois est nuageux. Au sud de l’équateur les saisons sont inversées, et dans une grande partie des tropiques c’est la saison des pluies, plus que la température, qui fait les meilleurs mois.',
   howHeading: 'Comment les mois sont notés',
   how: 'Chaque mois reçoit jusqu’à 10 points : jusqu’à 5 pour des maximales dans la plage choisie (un demi-point de moins par degré en dehors), jusqu’à 2,5 pour peu de jours avec 1 mm de pluie ou plus, et jusqu’à 2,5 pour le soleil (9 heures par jour ou plus donne la note maximale). Les moyennes viennent de la réanalyse ERA5 pour 2016 à 2025, une reconstitution du temps passé sur une grille d’environ 25 km.',
   limits:

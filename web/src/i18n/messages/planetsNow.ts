@@ -18,6 +18,16 @@ export interface PlanetsNowMessages {
   names: Record<PlanetName, string>;
   /** "Next best view: Mars, at opposition on …" (planet, kind, date). */
   nextBest: (planet: string, kind: Kind, date: string) => string;
+  /** "Up tonight from New York": the five bright planets above the horizon after dusk, for the visitor's place. */
+  upHeading: (place: string) => string;
+  /** One planet: its name and the first and last times it is at least 5° up between dusk and dawn. */
+  upRow: (planet: string, from: string, until: string) => string;
+  /** The bright planets not up in the dark tonight, as a list. */
+  upNot: (planets: string) => string;
+  upNone: (place: string) => string;
+  upNoDark: (place: string) => string;
+  /** What "up" means here (dusk: Sun 6° below the horizon; at least 5° up). */
+  upNote: string;
   nowHeading: string;
   calculating: string;
   scrollLabel: string;
@@ -60,6 +70,12 @@ const en: PlanetsNowMessages = {
   lede: 'Where each planet is, how far away it is, how long its light takes to reach us, and the next date it is best placed for viewing.',
   names: { Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptune' },
   nextBest: (p, k, d) => `Next best view: ${p}, ${k === 'opposition' ? 'at opposition' : `at greatest ${k}`} on ${d}.`,
+  upHeading: (p) => `Up tonight from ${p}`,
+  upRow: (n, a, b) => `${n}: from ${a} to ${b}`,
+  upNot: (l) => `Not up in the dark tonight: ${l}.`,
+  upNone: (p) => `None of the five bright planets is up in the dark tonight from ${p}.`,
+  upNoDark: (p) => `The sky does not get dark tonight in ${p}, so no planet is up in the dark.`,
+  upNote: 'The five planets you can see without a telescope, between dusk (the Sun 6° below the horizon) and dawn, while at least 5° above the horizon. Times are local.',
   nowHeading: 'Right now',
   calculating: 'Calculating planet positions…',
   scrollLabel: 'Planets now, scrolls sideways on small screens',
@@ -134,6 +150,12 @@ const es: PlanetsNowMessages = {
   names: { Mercury: 'Mercurio', Venus: 'Venus', Mars: 'Marte', Jupiter: 'Júpiter', Saturn: 'Saturno', Uranus: 'Urano', Neptune: 'Neptuno' },
   nextBest: (p, k, d) =>
     `Próxima mejor ocasión: ${p}, ${k === 'opposition' ? 'en oposición' : `en su máxima elongación ${k === 'evening elongation' ? 'vespertina' : 'matutina'}`}, el ${d}.`,
+  upHeading: (p) => `Sobre el horizonte esta noche desde ${p}`,
+  upRow: (n, a, b) => `${n}: de ${a} a ${b}`,
+  upNot: (l) => `No se ven de noche hoy: ${l}.`,
+  upNone: (p) => `Ninguno de los cinco planetas brillantes está sobre el horizonte esta noche desde ${p}.`,
+  upNoDark: (p) => `Esta noche no llega a oscurecer en ${p}, así que ningún planeta se ve de noche.`,
+  upNote: 'Los cinco planetas que se ven sin telescopio, entre el anochecer (el Sol 6° bajo el horizonte) y el amanecer, mientras están al menos 5° sobre el horizonte. Horas locales.',
   nowHeading: 'Ahora mismo',
   calculating: 'Calculando las posiciones de los planetas…',
   scrollLabel: 'Los planetas ahora; en pantallas pequeñas se desplaza hacia los lados',
@@ -208,6 +230,12 @@ const pt: PlanetsNowMessages = {
   names: { Mercury: 'Mercúrio', Venus: 'Vênus', Mars: 'Marte', Jupiter: 'Júpiter', Saturn: 'Saturno', Uranus: 'Urano', Neptune: 'Netuno' },
   nextBest: (p, k, d) =>
     `Próxima melhor chance: ${p}, ${k === 'opposition' ? 'em oposição' : `na máxima elongação ${k === 'evening elongation' ? 'vespertina' : 'matutina'}`}, em ${d}.`,
+  upHeading: (p) => `Acima do horizonte esta noite em ${p}`,
+  upRow: (n, a, b) => `${n}: das ${a} às ${b}`,
+  upNot: (l) => `Não aparecem no céu escuro hoje: ${l}.`,
+  upNone: (p) => `Nenhum dos cinco planetas brilhantes está acima do horizonte esta noite em ${p}.`,
+  upNoDark: (p) => `O céu não escurece esta noite em ${p}, então nenhum planeta aparece no escuro.`,
+  upNote: 'Os cinco planetas visíveis sem telescópio, entre o anoitecer (o Sol 6° abaixo do horizonte) e o amanhecer, enquanto estão pelo menos 5° acima do horizonte. Horários locais.',
   nowHeading: 'Agora',
   calculating: 'Calculando a posição dos planetas…',
   scrollLabel: 'Os planetas agora; em telas pequenas, role para o lado',
@@ -276,6 +304,12 @@ const de: PlanetsNowMessages = {
   names: { Mercury: 'Merkur', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptun' },
   nextBest: (p, k, d) =>
     `Nächste beste Gelegenheit: ${p}, ${k === 'opposition' ? 'in Opposition' : `in größter ${k === 'evening elongation' ? 'östlicher Elongation (Abendsichtbarkeit)' : 'westlicher Elongation (Morgensichtbarkeit)'}`}, am ${d}.`,
+  upHeading: (p) => `Heute Nacht am Himmel über ${p}`,
+  upRow: (n, a, b) => `${n}: von ${a} bis ${b}`,
+  upNot: (l) => `Heute Nacht nicht im Dunkeln zu sehen: ${l}.`,
+  upNone: (p) => `Keiner der fünf hellen Planeten steht heute Nacht in ${p} im Dunkeln über dem Horizont.`,
+  upNoDark: (p) => `In ${p} wird es heute Nacht nicht dunkel, daher steht kein Planet im Dunkeln am Himmel.`,
+  upNote: 'Die fünf Planeten, die Sie ohne Teleskop sehen, zwischen Abenddämmerung (Sonne 6° unter dem Horizont) und Morgendämmerung, solange sie mindestens 5° hoch stehen. Ortszeit.',
   nowHeading: 'Gerade jetzt',
   calculating: 'Die Planetenpositionen werden berechnet…',
   scrollLabel: 'Die Planeten jetzt, auf kleinen Bildschirmen seitlich scrollbar',
@@ -350,6 +384,12 @@ const fr: PlanetsNowMessages = {
   names: { Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne', Uranus: 'Uranus', Neptune: 'Neptune' },
   nextBest: (p, k, d) =>
     `Prochaine meilleure occasion : ${p}, ${k === 'opposition' ? 'à l’opposition' : `à sa plus grande élongation ${k === 'evening elongation' ? 'du soir' : 'du matin'}`}, le ${d}.`,
+  upHeading: (p) => `Au-dessus de l’horizon ce soir depuis ${p}`,
+  upRow: (n, a, b) => `${n} : de ${a} à ${b}`,
+  upNot: (l) => `Pas visibles de nuit ce soir : ${l}.`,
+  upNone: (p) => `Aucune des cinq planètes brillantes n’est au-dessus de l’horizon de nuit ce soir depuis ${p}.`,
+  upNoDark: (p) => `La nuit ne tombe pas ce soir à ${p} : aucune planète n’est visible dans le noir.`,
+  upNote: 'Les cinq planètes visibles sans télescope, entre le crépuscule (le Soleil 6° sous l’horizon) et l’aube, tant qu’elles sont à 5° au moins au-dessus de l’horizon. Heures locales.',
   nowHeading: 'En ce moment',
   calculating: 'Calcul de la position des planètes…',
   scrollLabel: 'Les planètes en ce moment, défilement horizontal sur petit écran',

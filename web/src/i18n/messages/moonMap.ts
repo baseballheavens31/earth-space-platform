@@ -34,7 +34,8 @@ export interface MoonMapMessages {
   noSeas: string;
   weekHeading: string;
   weekIntro: string;
-  weekDay: (d: Date) => string;
+  /** `tz`: the zone to read the date in (the prerendered page's New York); the device's zone when left out. */
+  weekDay: (d: Date, tz?: string | null) => string;
   weekFull: string;
   weekNew: string;
   weekNone: string;
@@ -91,7 +92,7 @@ const en: MoonMapMessages = {
   noSeas: 'None: it is near new Moon.',
   weekHeading: 'The week ahead on the terminator',
   weekIntro: 'Each evening at 9 pm the line moves about 12° across the Moon, so a different set of craters stands out every night.',
-  weekDay: (d) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).format(d),
+  weekDay: (d, tz) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...(tz ? { timeZone: tz } : {}) }).format(d),
   weekFull: 'Full Moon: no shadows',
   weekNew: 'New Moon: not visible',
   weekNone: 'No major craters on the line',
@@ -145,7 +146,7 @@ const es: MoonMapMessages = {
   noSeas: 'Ninguno: es casi luna nueva.',
   weekHeading: 'La semana que viene en el terminador',
   weekIntro: 'Cada noche a las 21:00 la línea avanza unos 12° sobre la Luna, así que cada noche resaltan cráteres distintos.',
-  weekDay: (d) => shortDay('es', d),
+  weekDay: (d, tz) => shortDay('es', d, tz),
   weekFull: 'Luna llena: sin sombras',
   weekNew: 'Luna nueva: no se ve',
   weekNone: 'Ningún cráter grande en la línea',
@@ -210,7 +211,7 @@ const pt: MoonMapMessages = {
   noSeas: 'Nenhum: é quase lua nova.',
   weekHeading: 'A próxima semana no terminador',
   weekIntro: 'A cada noite, às 21:00, a linha avança cerca de 12° pela Lua, então crateras diferentes se destacam a cada noite.',
-  weekDay: (d) => shortDay('pt', d),
+  weekDay: (d, tz) => shortDay('pt', d, tz),
   weekFull: 'Lua cheia: sem sombras',
   weekNew: 'Lua nova: não aparece',
   weekNone: 'Nenhuma cratera grande na linha',
@@ -275,7 +276,7 @@ const de: MoonMapMessages = {
   noSeas: 'Keine: Es ist fast Neumond.',
   weekHeading: 'Die kommende Woche am Terminator',
   weekIntro: 'Von Abend zu Abend (jeweils 21:00 Uhr) wandert die Linie etwa 12° über den Mond, deshalb treten jede Nacht andere Krater hervor.',
-  weekDay: (d) => shortDay('de', d),
+  weekDay: (d, tz) => shortDay('de', d, tz),
   weekFull: 'Vollmond: keine Schatten',
   weekNew: 'Neumond: nicht zu sehen',
   weekNone: 'Keine großen Krater auf der Linie',
@@ -340,7 +341,7 @@ const fr: MoonMapMessages = {
   noSeas: 'Aucune : c’est presque la nouvelle lune.',
   weekHeading: 'La semaine à venir sur le terminateur',
   weekIntro: 'D’un soir à l’autre (à 21 h), la ligne avance d’environ 12° sur la Lune : chaque nuit, d’autres cratères ressortent.',
-  weekDay: (d) => shortDay('fr', d),
+  weekDay: (d, tz) => shortDay('fr', d, tz),
   weekFull: 'Pleine lune : pas d’ombres',
   weekNew: 'Nouvelle lune : invisible',
   weekNone: 'Aucun grand cratère sur la ligne',

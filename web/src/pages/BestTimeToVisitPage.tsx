@@ -195,7 +195,15 @@ export default function BestTimeToVisitPage() {
         </>
       )}
 
-      <section aria-labelledby="how" className="mt-12 max-w-prose">
+      {/* True without the weather records, so it is in the prerendered HTML too. */}
+      <section aria-labelledby="read" className="mt-12 max-w-prose" id="visit-read">
+        <h2 id="read" className="text-xl">
+          {m.readHeading}
+        </h2>
+        <p className="mt-3">{m.read}</p>
+      </section>
+
+      <section aria-labelledby="how" className="mt-10 max-w-prose">
         <h2 id="how" className="text-xl">
           {m.howHeading}
         </h2>

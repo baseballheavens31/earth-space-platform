@@ -21,6 +21,7 @@ import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
 import { FaqSection } from '../components/PageFaq';
 import { meteorShowerFaq } from '../lib/skyEventFaq';
+import { useReady } from '../lib/prerender';
 
 const CONS = new Map(constellations().map((c) => [c.slug, c]));
 
@@ -33,8 +34,8 @@ export default function MeteorShowerPage() {
   const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
   const nowMs = useNow(60_000);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const today = new Date(new Date(nowMs).toISOString().slice(0, 10) + 'T00:00:00Z');
   const peak = s ? nextPeak(s, today) : null;
   const name = s ? showerName(s.name, locale) : '';

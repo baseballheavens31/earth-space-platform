@@ -15,6 +15,7 @@ import { STARGAZING_MESSAGES } from '../i18n/messages/stargazing';
 import { dt } from '../i18n/messages/t10Shared';
 import { cityName } from '../i18n/places';
 import { TwinLink, twinOr } from '../i18n/batches/t10Ui';
+import { isPrerender, useReady } from '../lib/prerender';
 
 const meanCloud = (s: SeriesValue[], a: Date, b: Date): number | null => {
   const vals: number[] = [];
@@ -43,8 +44,10 @@ export default function StargazingPage() {
   const nowMs = useNow(30 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too, but only what needs no forecast: each night's darkness and Moon for New York (or the
+  // address's place) from the build day. A score there would treat unknown cloud as a clear sky (lib/prerender.ts).
+  const mounted = useReady();
+  const pre = isPrerender();
   const wx = useNwsWeather(place.lat, place.lon);
   const [sky, setSky] = useState<SkyHour[] | null>(null);
   const [skyFailed, setSkyFailed] = useState(false);
@@ -108,6 +111,31 @@ export default function StargazingPage() {
 
       {!scored ? (
         <p className="mt-8 text-muted">{m.working}</p>
+      ) : pre ? (
+        <section aria-labelledby="week-heading" className="mt-8" id="dark-nights">
+          <h2 id="week-heading" className="text-3xl">
+            {m.weekHeading}
+          </h2>
+          <p className="mt-2 max-w-3xl text-muted">{m.darkOnly}</p>
+          <ul className="mt-5 list-none p-0">
+            {scored.map((s) => (
+              <li key={s.n.noon.toISOString()} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-border py-3 sm:grid-cols-[9rem_1fr]">
+                <span className="font-medium">{fmt(s.n.noon, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+                <span className="text-sm">
+                  {s.n.darkStart && s.n.darkEnd
+                    ? m.darkLine(
+                        fmt(s.n.darkStart, { hour: 'numeric', minute: '2-digit' }),
+                        fmt(s.n.darkEnd, { hour: 'numeric', minute: '2-digit' }),
+                        null,
+                        share(s.n.moonLit),
+                        s.n.moonUpShare > 0.05 ? share(s.n.moonUpShare) : null,
+                      )
+                    : m.noDark}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : (
         <>
           {best && (
