@@ -291,7 +291,7 @@ export default function AsteroidsPage() {
 
       {/* Distance scale and definitions: English only until translated. */}
       {locale === 'en' && (
-        <section aria-labelledby="close-heading" className="mt-14">
+        <section className="mt-14">
           <h2 id="close-heading" className="text-3xl">
             How close is close?
           </h2>

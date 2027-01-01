@@ -361,7 +361,7 @@ export default function LaunchHistoryPage() {
       {/* Orbit types and success rates: English only until translated. */}
       {locale === 'en' && (
         <>
-          <section aria-labelledby="orbits-heading" className="mt-12">
+          <section className="mt-12">
             <h2 id="orbits-heading" className="text-2xl">
               Where the rockets go: orbit types
             </h2>
