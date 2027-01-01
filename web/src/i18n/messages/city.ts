@@ -184,7 +184,7 @@ const en: CityMessages = {
   allCities: (n) => `All ${n} cities`,
   credit: (a, b) => `Calculated with astronomy-engine for ${a}°, ${b}°. City location and time zone from`,
   hm: hmLatin,
-  listTitle: 'Sunrise, sunset and moon phase in 990 cities',
+  listTitle: 'Sunrise, sunset and moon phase in 989 cities',
   listDescription: () =>
     'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
   listHeading: 'Sun, Moon and sky by city',
@@ -288,7 +288,7 @@ const es: CityMessages = {
   allCities: (n) => `Las ${n} ciudades`,
   credit: (a, b) => `Calculado con astronomy-engine para ${a}°, ${b}°. Ubicación y zona horaria de la ciudad:`,
   hm: hmLatin,
-  listTitle: 'Amanecer, atardecer y fase lunar en 990 ciudades',
+  listTitle: 'Amanecer, atardecer y fase lunar en 989 ciudades',
   listDescription: (n) =>
     `Amanecer y atardecer, duración del día, la Luna de hoy y los próximos eclipses en ${n} ciudades: las más grandes del mundo y de EE. UU.`,
   listHeading: 'El Sol, la Luna y el cielo por ciudad',
@@ -392,7 +392,7 @@ const pt: CityMessages = {
   allCities: (n) => `Todas as ${n} cidades`,
   credit: (a, b) => `Calculado com astronomy-engine para ${a}°, ${b}°. Localização e fuso horário da cidade:`,
   hm: hmLatin,
-  listTitle: 'Nascer e pôr do sol e fase da Lua em 990 cidades',
+  listTitle: 'Nascer e pôr do sol e fase da Lua em 989 cidades',
   listDescription: (n) =>
     `Nascer e pôr do sol, duração do dia, a Lua de hoje e os próximos eclipses em ${n} cidades: as maiores do mundo e as grandes cidades dos EUA.`,
   listHeading: 'O Sol, a Lua e o céu por cidade',
@@ -499,7 +499,7 @@ const de: CityMessages = {
     const r = Math.round(min);
     return `${Math.floor(r / 60)} Std. ${r % 60} Min.`;
   },
-  listTitle: 'Sonnenaufgang, Sonnenuntergang und Mond in 990 Städten',
+  listTitle: 'Sonnenaufgang, Sonnenuntergang und Mond in 989 Städten',
   listDescription: (n) =>
     `Sonnenaufgang und -untergang, Tageslänge im Jahr, der Mond heute und die nächsten Finsternisse für ${n} Städte: die größten der Welt und der USA.`,
   listHeading: 'Sonne, Mond und Himmel nach Stadt',
@@ -603,7 +603,7 @@ const fr: CityMessages = {
   allCities: (n) => `Les ${n} villes`,
   credit: (a, b) => `Calculé avec astronomy-engine pour ${a}°, ${b}°. Position et fuseau horaire de la ville :`,
   hm: hmLatin,
-  listTitle: 'Lever et coucher du soleil et phase de la Lune : 990 villes',
+  listTitle: 'Lever et coucher du soleil et phase de la Lune : 989 villes',
   listDescription: (n) =>
     `Lever et coucher du soleil, durée du jour, la Lune du jour et les prochaines éclipses pour ${n} villes : les plus grandes du monde et des États-Unis.`,
   listHeading: 'Le Soleil, la Lune et le ciel par ville',

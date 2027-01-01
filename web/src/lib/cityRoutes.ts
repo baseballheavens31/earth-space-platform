@@ -41,7 +41,7 @@ function topNames(code: string, locale: Locale, max: number): string {
 }
 
 /** Boroughs and townships a few miles from a bigger city page, with the same clock and times within a minute or two: kept online, out of search. */
-const NEAR_DUPLICATES = new Set(['queens', 'staten-island', 'soweto']);
+const NEAR_DUPLICATES = new Set(['queens', 'staten-island', 'soweto', 'quezon-city']);
 
 export function cityRoutes(locale: Locale = 'en'): RouteMeta[] {
   const m = CITY_MESSAGES[locale];

@@ -45,6 +45,8 @@ const RENAMED = {
 };
 // GeoNames places left out: districts of a bigger city on the list, and towns filed with their whole district's population.
 const DROP = new Set([
+  // Its clocks run on a time the tz database does not record; left out like Sevastopol and Simferopol.
+  709717, // Donetsk
   1262111, 1261809, 1275248, // Najafgarh, Narela (Delhi), Borivli (Mumbai)
   1802875, 1802204, 1809412, 1817720, 1793424, // Guankou (Changsha), Luancheng (Shijiazhuang), Guli, Shangyu (Shaoxing), Tanggu (Tianjin)
   738377, 1707174, 100077, 3517270, 949880, 1020098, 6948711, 288967, 3439214, 3875024, // Ümraniye, Las Piñas, Abu Ghraib, Chimalhuacán, Tembisa, Benoni, Scarborough, Seeb, Capiatá, Puente Alto

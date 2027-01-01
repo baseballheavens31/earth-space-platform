@@ -128,7 +128,7 @@ const PAGES = [
     title: 'Constelaciones',
     text: 'Las 88 constelaciones: cuándo ver cada una, sus estrellas más brillantes y un mapa de cada figura.',
   },
-  { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 990 ciudades del mundo.' },
+  { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 989 ciudades del mundo.' },
   {
     to: monthPath(monthOfDate(new Date()), 'es'),
     title: 'Este mes en la Tierra y en el cielo',
