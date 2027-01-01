@@ -200,6 +200,8 @@ const ICONS: Record<string, ReactNode> = {
   '/sun-today': <Sun />,
   '/cosmic-timeline': <History />,
   '/light-travel-time': <Zap />,
+  '/how-long-to-get-to-mars': <Rocket />,
+  '/escape-velocity-calculator': <Gauge />,
   '/planet-weight-age': <Scale />,
   '/planetary-positions': <Orbit />,
   '/drought-outlook': <SunDim />,

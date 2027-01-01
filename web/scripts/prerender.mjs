@@ -199,6 +199,8 @@ const PARENT = {
   '/night-sky': '/sky-tonight',
   '/astronomy-calendar': '/sky-tonight',
   '/spacecraft': '/planets',
+  '/how-long-to-get-to-mars': '/planets',
+  '/escape-velocity-calculator': '/planets',
   '/es/terremotos': '/es',
   '/es/luna': '/es',
   '/es/eclipses': '/es',

@@ -147,6 +147,8 @@ export const SPACE_LINKS: MenuLink[] = [
   { group: 'Solar system and beyond', to: '/planetary-positions', label: "Planetary positions", hint: "Where the planets are now" },
   { group: 'Solar system and beyond', to: '/planet-weight-age', label: "Weight and age on planets", hint: "Your weight and age elsewhere" },
   { group: 'Solar system and beyond', to: '/light-travel-time', label: "Light travel time", hint: "How old the light you see is" },
+  { group: 'Solar system and beyond', to: '/how-long-to-get-to-mars', label: 'How long to get to Mars', hint: 'Travel time and launch windows' },
+  { group: 'Solar system and beyond', to: '/escape-velocity-calculator', label: 'Escape velocity calculator', hint: 'Speed to leave any world' },
   { group: 'Solar system and beyond', to: '/cosmic-timeline', label: "Cosmic timeline", hint: "The universe in one year" },
   { group: 'Solar system and beyond', to: '/asteroids', label: 'Asteroids', hint: 'Close approaches in the next 60 days' },
   { group: 'Solar system and beyond', to: '/planet-conjunctions', label: "Planet conjunctions", hint: "When planets meet in the sky" },

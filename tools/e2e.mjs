@@ -66,7 +66,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 156 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 158 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -577,7 +577,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 88 : 68), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 88 : 70), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1987,6 +1987,21 @@ await step('zodiac constellation dates: today, 13 constellations and a birthday'
   await go('/zodiac-constellation-dates?d=2000-12-05');
   await waitMain(/On Tuesday, December 5, 2000 the Sun was in front of Ophiuchus/);
   await waitMain(/traditionally given for December 5 is Sagittarius/);
+await step('how long to get to Mars: answer, launch windows and missions (computed locally)', async () => {
+  await go('/how-long-to-get-to-mars');
+  await waitMain(/About 7 months: robotic missions have taken 131 to 323 days/);
+  expect((await page.$$('#windows-heading ~ div tbody tr')).length === 3, 'three launch windows');
+  expect(/Perseverance rover[\s\S]*203 days/.test(await text('#missions-heading ~ div table')), 'Perseverance 203 days');
+  expect(/million km/.test(await text('#answer-heading ~ p:last-of-type')), 'distance today');
+await step('escape velocity calculator: Earth answer, body picker and custom mass', async () => {
+  await go('/escape-velocity-calculator');
+  await waitMain(/Earth’s escape velocity is 11\.2 km\/s/);
+  expect((await page.$$('#table-heading ~ div tbody tr')).length === 19, 'bodies table');
+  await go('/escape-velocity-calculator?b=moon');
+  await waitMain(/Escape velocity at the surface of the Moon: 2\.38 km\/s/);
+  await go('/escape-velocity-calculator?b=custom&m=1&r=6371&h=420');
+  await waitMain(/Escape velocity 420 km above its surface: 10\.8\d km\/s/);
+  expect(/7\.66 km\/s/.test(await text('#res-heading ~ div')), 'orbit speed at ISS height');
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {

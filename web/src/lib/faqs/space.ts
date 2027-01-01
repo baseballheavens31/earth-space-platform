@@ -387,4 +387,48 @@ export const SPACE: Record<string, Faq[]> = {
       a: 'TAI is pure atomic time with no leap seconds. UTC is TAI minus 37 seconds, the 10-second gap set in 1972 plus the 27 leap seconds since. GPS time matched UTC in 1980 and has had no leap seconds since, so it runs 18 seconds ahead of UTC.',
     },
   ],
+  '/how-long-to-get-to-mars': [
+    {
+      q: 'How long does it take to get to Mars?',
+      a: 'About seven months for a robotic spacecraft. Missions since the 1960s have taken between about 4 and 11 months; Perseverance took 203 days in 2020 and 2021. The cheapest possible path, half an orbit around the Sun, takes about 259 days.',
+    },
+    {
+      q: 'Why can we only launch to Mars every two years?',
+      a: 'The cheapest path needs Mars to be about 44 degrees ahead of Earth on launch day, so that it reaches the far end of the ship’s path at the same time. Earth catches up with Mars and lines up like that once every 26 months or so.',
+    },
+    {
+      q: 'How long would a round trip to Mars take?',
+      a: 'About two years and eight months on the cheapest paths: roughly nine months out, about fifteen months waiting on Mars for the planets to line up again, and nine months back. Faster paths cost much more fuel.',
+    },
+    {
+      q: 'How far away is Mars?',
+      a: 'Between about 55 and 400 million km (35 to 250 million miles), depending on where the two planets are in their orbits. The page shows today’s distance, worked out from the planets’ positions.',
+    },
+    {
+      q: 'How long would it take to drive to Mars?',
+      a: 'At 100 km/h without stopping, several decades to a few centuries, depending on the distance that day: the page works it out for today. In reality you could not go in a straight line, as both planets move around the Sun.',
+    },
+  ],
+  '/escape-velocity-calculator': [
+    {
+      q: 'What is the escape velocity of Earth?',
+      a: 'About 11.2 km/s at the surface, which is about 25,000 mph or 40,200 km/h. Higher up it is lower: at the height of the space station, about 420 km, it is about 10.8 km/s.',
+    },
+    {
+      q: 'What is the formula for escape velocity?',
+      a: 'v = √(2GM / r): the square root of two times the gravitational constant times the mass of the body, divided by the distance from its centre. It is √2, about 1.41, times the speed of a circular orbit at the same distance.',
+    },
+    {
+      q: 'Does escape velocity depend on the mass of the object leaving?',
+      a: 'No. A pebble and a spaceship need the same speed to escape from the same place. A heavier object needs more energy to reach that speed, but the speed itself depends only on the body being left and the distance from its centre.',
+    },
+    {
+      q: 'What is the escape velocity of the Moon and Mars?',
+      a: 'About 2.4 km/s for the Moon and 5.0 km/s for Mars, compared with 11.2 km/s for Earth. Jupiter’s is about 59.5 km/s and the Sun’s about 618 km/s at its visible surface.',
+    },
+    {
+      q: 'Do rockets need to reach escape velocity?',
+      a: 'Only to leave Earth for the Moon, the planets or beyond. Reaching orbit needs about 7.8 km/s, not 11.2. Rockets also do not reach it at the ground: they climb above the air and keep firing their engines, which a thrown object cannot do.',
+    },
+  ],
 };

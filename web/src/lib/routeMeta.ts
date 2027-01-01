@@ -687,6 +687,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'How long light and radio take from the Moon, the Sun and every planet today or on any date, closest and farthest times, and light from stars and galaxies.',
   },
   {
+    path: '/how-long-to-get-to-mars',
+    title: 'How long does it take to get to Mars? Travel time today',
+    description:
+      'About 7 months: the next Mars launch windows from the real orbits, today\u2019s distance at everyday speeds, and the flight time of every mission that got there.',
+  },
+  {
+    path: '/escape-velocity-calculator',
+    title: 'Escape velocity calculator: Earth, Moon, planets, any mass',
+    description:
+      'Escape velocity of Earth (11.2 km/s), the Moon, the Sun and every planet, or any mass and radius, at any height, with orbit speed, orbit time and gravity.',
+  },
+  {
     path: '/cosmic-timeline',
     title: 'Cosmic timeline: the history of the universe in one year',
     description:
