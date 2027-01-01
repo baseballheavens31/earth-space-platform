@@ -65,10 +65,10 @@ const en: FishingMessages = {
   weatherLoading: 'Loading the weather…',
   weekHeading: 'The week ahead',
   aboutHeading: 'About solunar tables',
-  about: 
+  about: [
     'The solunar theory was put forward by John Alden Knight in 1926: fish and game are said to be most active when the Moon is overhead or underfoot (major periods, about two hours) and when it rises or sets (minor periods, about an hour), especially near new and full Moon. Many anglers swear by it, but scientific support is mixed; water temperature, light, weather and tides usually matter more.',
     'How the days are rated: best within about three days of new or full Moon, good a little further out, poor around the quarter Moons and average in between. A period that falls within half an hour of sunrise or sunset, when fish feed most anyway, lifts the day one step. The weather comes from the Open-Meteo forecast; a stable barometer and light wind usually beat any table.',
-    'On the coast, check [tide times; for conditions, the [wind forecast](/wind-forecast) and [barometer](/barometric-pressure).',
+    'On the coast, check the local tide tables; for conditions, the [wind forecast](/wind-forecast) and [barometer](/barometric-pressure).',
   ],
   credit:
     'Moon positions computed in your browser with astronomy-engine. Days run midnight to midnight in the place’s time zone; some days have only one major or minor period.',
@@ -102,10 +102,10 @@ const es: FishingMessages = {
   weatherLoading: 'Cargando el tiempo…',
   weekHeading: 'La semana que viene',
   aboutHeading: 'Sobre las tablas solunares',
-  about: 
+  about: [
     'La teoría solunar la propuso John Alden Knight en 1926: según ella, peces y animales de caza están más activos cuando la Luna está en lo más alto o bajo nuestros pies (periodos mayores, de unas dos horas) y cuando sale o se pone (periodos menores, de una hora más o menos), sobre todo cerca de la luna nueva y la luna llena. Muchos pescadores confían en ella, pero las pruebas científicas son dispares; la temperatura del agua, la luz, el tiempo y las mareas suelen pesar más.',
     'Cómo se puntúan los días: excelentes a unos tres días de la luna nueva o llena, buenos un poco más lejos, flojos en torno a los cuartos y normales entre medias. Un periodo que cae a menos de media hora de la salida o la puesta del sol, cuando los peces comen más de todos modos, sube el día un escalón. El tiempo viene de la previsión de Open-Meteo; un barómetro estable y poco viento suelen valer más que cualquier tabla.',
-    'En la costa, consulta las [mareas; para las condiciones, la [previsión del viento](/wind-forecast) y el [barómetro](/barometric-pressure).',
+    'En la costa, consulta las mareas; para las condiciones, la [previsión del viento](/wind-forecast) y el [barómetro](/barometric-pressure).',
   ],
   credit:
     'Posiciones de la Luna calculadas en tu navegador con astronomy-engine. Los días van de medianoche a medianoche en la zona horaria del lugar; algunos días solo tienen un periodo mayor o menor.',
@@ -148,10 +148,10 @@ const pt: FishingMessages = {
   weatherLoading: 'Carregando o tempo…',
   weekHeading: 'A próxima semana',
   aboutHeading: 'Sobre as tábuas solunares',
-  about: 
+  about: [
     'A teoria solunar foi proposta por John Alden Knight em 1926: peixes e animais de caça estariam mais ativos quando a Lua está no alto ou sob os nossos pés (períodos principais, de cerca de duas horas) e quando ela nasce ou se põe (períodos secundários, de cerca de uma hora), principalmente perto da lua nova e da lua cheia. Muitos pescadores juram por ela, mas o apoio científico é dividido; temperatura da água, luz, tempo e marés costumam pesar mais.',
     'Como os dias são avaliados: ótimos até uns três dias da lua nova ou cheia, bons um pouco mais longe, fracos perto dos quartos e regulares entre eles. Um período que cai a menos de meia hora do nascer ou do pôr do sol, quando os peixes comem mais de qualquer jeito, sobe o dia um degrau. O tempo vem da previsão do Open-Meteo; barômetro estável e pouco vento costumam valer mais que qualquer tábua.',
-    'No litoral, veja a [tábua de marés; para as condições, a [previsão do vento](/wind-forecast) e o [barômetro](/barometric-pressure).',
+    'No litoral, veja a tábua de marés; para as condições, a [previsão do vento](/wind-forecast) e o [barômetro](/barometric-pressure).',
   ],
   credit:
     'Posições da Lua calculadas no seu navegador com astronomy-engine. Os dias vão de meia-noite a meia-noite no fuso horário do local; alguns dias têm só um período principal ou secundário.',
@@ -194,10 +194,10 @@ const de: FishingMessages = {
   weatherLoading: 'Das Wetter wird geladen …',
   weekHeading: 'Die kommende Woche',
   aboutHeading: 'Über Solunar-Tabellen',
-  about: 
+  about: [
     'Die Solunar-Theorie stellte John Alden Knight 1926 auf: Fische und Wild seien am aktivsten, wenn der Mond am höchsten steht oder unter unseren Füßen durchgeht (Hauptzeiten, etwa zwei Stunden), und wenn er auf- oder untergeht (Nebenzeiten, etwa eine Stunde), besonders um Neu- und Vollmond. Viele Angler schwören darauf, die Wissenschaft ist gespalten; Wassertemperatur, Licht, Wetter und Gezeiten zählen meist mehr.',
     'So werden die Tage bewertet: sehr gut bis etwa drei Tage um Neu- oder Vollmond, gut etwas weiter davon entfernt, schwach um die Halbmonde und mittel dazwischen. Fällt eine Zeit in die halbe Stunde um Sonnenauf- oder -untergang, wenn Fische ohnehin am meisten fressen, steigt der Tag eine Stufe. Das Wetter stammt aus der Open-Meteo-Vorhersage; ein stabiles Barometer und wenig Wind schlagen meist jede Tabelle.',
-    'An der Küste lohnt ein Blick auf die [Gezeiten; für die Bedingungen auf die [Windvorhersage](/wind-forecast) und das [Barometer](/barometric-pressure).',
+    'An der Küste lohnt ein Blick auf die Gezeiten; für die Bedingungen auf die [Windvorhersage](/wind-forecast) und das [Barometer](/barometric-pressure).',
   ],
   credit:
     'Mondpositionen berechnet in Ihrem Browser mit astronomy-engine. Die Tage laufen von Mitternacht bis Mitternacht in der Zeitzone des Ortes; manche Tage haben nur eine Haupt- oder Nebenzeit.',
@@ -240,10 +240,10 @@ const fr: FishingMessages = {
   weatherLoading: 'Chargement de la météo…',
   weekHeading: 'La semaine à venir',
   aboutHeading: 'À propos des tables solunaires',
-  about: 
+  about: [
     'La théorie solunaire a été proposée par John Alden Knight en 1926 : poissons et gibier seraient plus actifs quand la Lune passe au plus haut ou sous nos pieds (périodes majeures, environ deux heures) et quand elle se lève ou se couche (périodes mineures, environ une heure), surtout près de la nouvelle et de la pleine Lune. Beaucoup de pêcheurs ne jurent que par elle, mais les preuves scientifiques sont partagées ; la température de l’eau, la lumière, la météo et les marées comptent en général davantage.',
     'Comment les journées sont notées : excellentes à environ trois jours de la nouvelle ou de la pleine Lune, bonnes un peu plus loin, faibles autour des quartiers et moyennes entre les deux. Une période qui tombe à moins d’une demi-heure du lever ou du coucher du soleil, quand les poissons mangent de toute façon le plus, fait monter la journée d’un cran. La météo vient de la prévision Open-Meteo ; un baromètre stable et peu de vent valent souvent mieux que n’importe quelle table.',
-    'Sur la côte, consultez les [horaires des marées ; pour les conditions, la [prévision du vent](/wind-forecast) et le [baromètre](/barometric-pressure).',
+    'Sur la côte, consultez les horaires des marées ; pour les conditions, la [prévision du vent](/wind-forecast) et le [baromètre](/barometric-pressure).',
   ],
   credit:
     'Positions de la Lune calculées dans votre navigateur avec astronomy-engine. Les journées vont de minuit à minuit dans le fuseau horaire du lieu ; certains jours n’ont qu’une période majeure ou mineure.',
