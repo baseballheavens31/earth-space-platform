@@ -66,7 +66,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 160 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 162 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -577,7 +577,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 88 : 72), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 90 : 72), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -2006,6 +2006,8 @@ await step('zodiac constellation dates: today, 13 constellations and a birthday'
   await go('/zodiac-constellation-dates?d=2000-12-05');
   await waitMain(/On Tuesday, December 5, 2000 the Sun was in front of Ophiuchus/);
   await waitMain(/traditionally given for December 5 is Sagittarius/);
+});
+
 await step('wet bulb temperature: calculator, chart and 48-hour forecast', async () => {
   await go('/wet-bulb-temperature?place=new-york');
   await waitMain(/Wet bulb temperature calculator/);
@@ -2019,6 +2021,8 @@ await step('wet bulb temperature: calculator, chart and 48-hour forecast', async
   expect((await page.$$('#wb-chart-h ~ div table tbody tr')).length === 11, 'chart has 70 to 120 °F rows');
   await waitMain(/Wet bulb forecast, next 48 hours/, 30000);
   expect((await page.$$('#wb-fc-h ~ div table tbody tr')).length >= 10, 'forecast rows every three hours');
+});
+
 await step('growing degree days: station totals, month table and calculator', async () => {
   await go('/growing-degree-days?place=new-york');
   await waitMain(/growing degree days (since|from)/i, 30000);
