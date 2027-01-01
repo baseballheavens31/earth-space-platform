@@ -1872,6 +1872,28 @@ await step('translations: city and country FAQ', async () => {
   await go('/fr/villes/egypt/cairo'); await waitMain(/au Caire/);
 });
 
+await step('astronomy calendar: year list, filters and next up', async () => {
+  await go('/astronomy-calendar?place=new-york');
+  await waitMain(/Astronomy calendar 20\d\d/);
+  await waitMain(/Showing \d+ of \d+ events/);
+  const t = await mainText();
+  expect(/Next up/.test(t) && /March equinox/.test(t) && /Full Moon: /.test(t) && /meteor shower peaks/.test(t), 'next up and event kinds');
+  expect(/America\/New York time zone/.test(t), 'time zone note');
+  const before = (await page.$$('li button[aria-label^="Add "]')).length;
+  await page.click('fieldset label:first-of-type input[type=checkbox]');
+  const after = (await page.$$('li button[aria-label^="Add "]')).length;
+  expect(after < before, `moon filter hides events (${before} -> ${after})`);
+});
+
+await step('astronomy calendar: next year button', async () => {
+  await go('/astronomy-calendar?place=london');
+  await waitMain(/Astronomy calendar 20\d\d/);
+  const y = Number((await page.$eval('h1', (h) => h.textContent ?? '')).match(/\d{4}/)[0]);
+  await page.click('button[aria-label^="Next year"]');
+  await waitMain(new RegExp(`Astronomy calendar ${y + 1}`));
+  expect(page.url().includes(`year=${y + 1}`), 'year in the address');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
