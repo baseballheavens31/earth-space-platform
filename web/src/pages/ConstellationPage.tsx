@@ -17,6 +17,7 @@ import { compass8 } from '../lib/moonTimes';
 import { constellationTonight, deepSkyIn, dsoGear, hopAt, neighbours, ORIGIN, signpost, sizeRank, type Relative } from '../lib/constellationGuide';
 import { tonightMoment } from '../lib/constellationsTonight';
 import { constellationStory } from '../lib/constellationStories';
+import { dsoLocal, meaningSentence } from '../i18n/messages/constellationFaq';
 import { starColour, starDistance } from '../lib/starFacts';
 
 function Chart({ c, label }: { c: Constellation; label: string }) {
@@ -193,7 +194,7 @@ export default function ConstellationPage() {
             <>
               <h3 className="mt-6 text-xl">{m.originLabel}</h3>
               <p className="mt-2">
-                {locale === 'en' && c.english !== c.latin ? `The name means “the ${c.english}”. ` : ''}
+                {locale === 'en' ? (c.english !== c.latin ? `The name means “the ${c.english}”. ` : '') : meaningSentence(c, locale)}
                 {m.origins[origin]}
               </p>
             </>
@@ -322,18 +323,22 @@ export default function ConstellationPage() {
                 </tr>
               </thead>
               <tbody>
-                {dso.map((d) => (
-                  <tr key={d.label} className="border-t border-border">
-                    <th scope="row" className="py-2 pr-3 font-normal">
-                      <span className="font-medium">{d.label}</span>
-                      {locale === 'en' && d.name ? ` ${d.name}` : ''}
-                      {d.also && <span className="block text-sm text-muted">{d.also}</span>}
-                    </th>
-                    <td className="py-2 pr-3">{m.dsoTypes[d.type]}</td>
-                    <td className="py-2 pr-3 tabular-nums">{d.mag !== null ? mag(d.mag) : '—'}</td>
-                    <td className="py-2">{m.gear[dsoGear(d.mag)]}</td>
-                  </tr>
-                ))}
+                {dso.map((d) => {
+                  // Other languages show the object's usual local name, or only its catalogue label.
+                  const shown = locale === 'en' ? d : dsoLocal(d, locale);
+                  return (
+                    <tr key={d.label} className="border-t border-border">
+                      <th scope="row" className="py-2 pr-3 font-normal">
+                        <span className="font-medium">{shown.label}</span>
+                        {shown.name ? ` ${shown.name}` : ''}
+                        {d.also && <span className="block text-sm text-muted">{d.also}</span>}
+                      </th>
+                      <td className="py-2 pr-3">{m.dsoTypes[d.type]}</td>
+                      <td className="py-2 pr-3 tabular-nums">{d.mag !== null ? mag(d.mag) : '—'}</td>
+                      <td className="py-2">{m.gear[dsoGear(d.mag)]}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -355,7 +360,7 @@ export default function ConstellationPage() {
         </p>
       </section>
       <LocaleNote />
-      {locale === 'en' && <FaqSection items={constellationFaq(c)} />}
+      <FaqSection items={constellationFaq(c, locale)} />
     </div>
   );
 }
