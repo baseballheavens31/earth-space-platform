@@ -183,6 +183,7 @@ export default function EarthLayersPage() {
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.howHeading}</h2>
         <p className="mt-3">{m.how}</p>
+        <p className="mt-3">{m.behaves}</p>
         <p className="mt-3">
           <Rich text={m.seeAlso} />
         </p>

@@ -1,6 +1,38 @@
 import type { Faq } from './index';
 
 export const TOOLS: Record<string, Faq[]> = {
+  '/widgets': [
+    {
+      q: 'How do I add a widget to my website?',
+      a: 'Copy the code under the widget you want and paste it into your page’s HTML where it should appear. In WordPress use a Custom HTML block; most site builders have an “embed” or “code” block that takes the same code.',
+    },
+    {
+      q: 'Are the widgets really free?',
+      a: 'Yes, with no sign-up and no key. The only request is that you keep the small link to Planetary Now at the bottom of each widget.',
+    },
+    {
+      q: 'Can I show a different place?',
+      a: 'Yes. The aurora, sunrise and eclipse widgets take the place from the code’s address (latitude, longitude and name). Choose another place on any page with a place picker before copying, or change those three values in the code yourself.',
+    },
+    {
+      q: 'Do the widgets track my visitors?',
+      a: 'No. They set no cookies and load no advertising or tracking code, so adding one does not change what your own privacy notice needs to say about tracking.',
+    },
+  ],
+  '/place': [
+    {
+      q: 'What can I see for my place on this page?',
+      a: 'Tonight’s aurora chance, the Moon, sunset and darkness, the next visible space station pass, earthquakes within 500 km in the past 30 days and natural events within 1,000 km. In the US it adds weather warnings, tides, river gauges and wildfires where they apply.',
+    },
+    {
+      q: 'Can I save or share a place?',
+      a: 'Yes. The address keeps the place you choose, so a bookmark or a shared link opens the same place. Save several and compare them side by side on My places.',
+    },
+    {
+      q: 'Is this page a warning service?',
+      a: 'No. It gathers public data from NOAA, USGS, NASA and others, which can arrive minutes late. For warnings and evacuation orders, follow your national weather service and local authorities.',
+    },
+  ],
   '/my-places': [
     {
       q: 'How do I save a place?',

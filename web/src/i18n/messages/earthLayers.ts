@@ -60,6 +60,8 @@ export interface EarthLayersMessages {
   sharesNote: string;
   howHeading: string;
   how: string;
+  /** Lithosphere, asthenosphere and the named boundaries. */
+  behaves: string;
   seeAlso: string;
   credit: string;
   faqHeading: string;
@@ -138,6 +140,8 @@ const en: EarthLayersMessages = {
     'The mantle is about four-fifths of Earth’s volume; the core, only a sixth of the volume, holds about a third of the mass because iron is so dense.',
   howHeading: 'How we know',
   how: 'No one has drilled deeper than about 12 km, the Kola borehole in Russia. Everything below comes from earthquake waves: they speed up, slow down and bend as they pass through layers of different stiffness, and S waves cannot travel through liquid at all, which is how scientists found that the outer core is molten. Lab experiments that squeeze minerals to deep-Earth pressures fill in the rest.',
+  behaves:
+    'The layers above are sorted by what they are made of. Geologists also divide the outer part by how it behaves: the rigid lithosphere, the crust together with the top of the mantle, about 100 km thick on average and thinner under young ocean floor, is broken into the tectonic plates. They slide over the asthenosphere, a hotter, softer part of the upper mantle that is solid but creeps slowly over millions of years. Boundaries carry the names of the seismologists who found them: the Moho at the base of the crust (Andrija Mohorovičić, 1909), the Gutenberg discontinuity at the top of the core (Beno Gutenberg) and the Lehmann discontinuity at the inner core (Inge Lehmann, 1936).',
   seeAlso:
     'See the plates the crust is broken into on [tectonic plates](/tectonic-plates), the rock at the surface on [rocks under me](/rocks-under-me), and the field the core makes on [Earth’s magnetic field](/magnetic-declination).',
   credit:
@@ -257,6 +261,8 @@ const es: EarthLayersMessages = {
     'El manto ocupa unas cuatro quintas partes del volumen de la Tierra; el núcleo, solo una sexta parte del volumen, reúne alrededor de un tercio de la masa porque el hierro es muy denso.',
   howHeading: 'Cómo lo sabemos',
   how: 'Nadie ha perforado a más de unos 12 km de profundidad, en el pozo de Kola, en Rusia. Todo lo que hay debajo se conoce por las ondas de los terremotos: se aceleran, se frenan y se desvían al atravesar capas de distinta rigidez, y las ondas S no pueden atravesar líquidos, así es como se descubrió que el núcleo externo está fundido. Los experimentos de laboratorio que comprimen minerales a las presiones del interior de la Tierra completan el resto.',
+  behaves:
+    'Las capas de arriba se distinguen por su composición. Los geólogos también dividen la parte exterior según su comportamiento: la litosfera rígida, la corteza junto con la parte alta del manto, de unos 100 km de espesor de media y más delgada bajo el fondo oceánico joven, está rota en placas tectónicas. Estas se deslizan sobre la astenosfera, una parte más caliente y blanda del manto superior que es sólida pero fluye muy despacio a lo largo de millones de años. Los límites llevan el nombre de los sismólogos que los descubrieron: el Moho en la base de la corteza (Andrija Mohorovičić, 1909), la discontinuidad de Gutenberg en el techo del núcleo (Beno Gutenberg) y la discontinuidad de Lehmann en el núcleo interno (Inge Lehmann, 1936).',
   seeAlso:
     'Mira las placas en que se divide la corteza en [placas tectónicas (en inglés)](/tectonic-plates), la roca de la superficie en [rocas bajo mis pies (en inglés)](/rocks-under-me) y el campo que genera el núcleo en [campo magnético de la Tierra (en inglés)](/magnetic-declination). Y los temblores de hoy en [terremotos](/es/terremotos).',
   credit:
@@ -393,6 +399,8 @@ const pt: EarthLayersMessages = {
     'O manto ocupa cerca de quatro quintos do volume da Terra; o núcleo, só um sexto do volume, concentra cerca de um terço da massa porque o ferro é muito denso.',
   howHeading: 'Como sabemos',
   how: 'Ninguém perfurou mais fundo do que cerca de 12 km, no poço de Kola, na Rússia. Tudo o que está abaixo vem das ondas dos terremotos: elas aceleram, desaceleram e se curvam ao atravessar camadas de rigidez diferente, e as ondas S não atravessam líquidos, foi assim que os cientistas descobriram que o núcleo externo é derretido. Experimentos de laboratório que comprimem minerais às pressões do interior da Terra completam o resto.',
+  behaves:
+    'As camadas acima se distinguem pela composição. Os geólogos também dividem a parte externa pelo comportamento: a litosfera rígida, a crosta junto com o topo do manto, com cerca de 100 km de espessura em média e mais fina sob o fundo oceânico jovem, é partida nas placas tectônicas. Elas deslizam sobre a astenosfera, uma parte mais quente e mole do manto superior que é sólida, mas flui muito devagar ao longo de milhões de anos. Os limites levam o nome dos sismólogos que os descobriram: o Moho na base da crosta (Andrija Mohorovičić, 1909), a descontinuidade de Gutenberg no topo do núcleo (Beno Gutenberg) e a descontinuidade de Lehmann no núcleo interno (Inge Lehmann, 1936).',
   seeAlso:
     'Veja as placas em que a crosta se divide em [placas tectônicas (em inglês)](/tectonic-plates), a rocha da superfície em [rochas sob meus pés (em inglês)](/rocks-under-me) e o campo que o núcleo gera em [campo magnético da Terra (em inglês)](/magnetic-declination). E os tremores de hoje em [terremotos](/pt/terremotos).',
   credit:
@@ -529,6 +537,8 @@ const de: EarthLayersMessages = {
     'Der Mantel macht etwa vier Fünftel des Erdvolumens aus; der Kern, nur ein Sechstel des Volumens, enthält etwa ein Drittel der Masse, weil Eisen so dicht ist.',
   howHeading: 'Woher wir das wissen',
   how: 'Niemand hat tiefer als etwa 12 km gebohrt, in der Kola-Bohrung in Russland. Alles darunter wissen wir aus Erdbebenwellen: Sie werden schneller, langsamer und lenken ab, wenn sie Schichten unterschiedlicher Steifigkeit durchlaufen, und S-Wellen können Flüssigkeiten gar nicht durchqueren. So fanden Forschende heraus, dass der äußere Kern flüssig ist. Laborversuche, die Minerale auf den Druck im Erdinneren pressen, ergänzen den Rest.',
+  behaves:
+    'Die Schichten oben sind nach ihrer Zusammensetzung geordnet. Geologen teilen den äußeren Teil auch nach seinem Verhalten ein: Die starre Lithosphäre, die Kruste zusammen mit dem obersten Mantel, im Mittel etwa 100 km dick und unter jungem Ozeanboden dünner, ist in die tektonischen Platten zerbrochen. Diese gleiten über die Asthenosphäre, einen heißeren, weicheren Teil des oberen Mantels, der fest ist, aber über Jahrmillionen langsam fließt. Die Grenzen tragen die Namen der Seismologen, die sie fanden: die Moho an der Basis der Kruste (Andrija Mohorovičić, 1909), die Gutenberg-Diskontinuität an der Obergrenze des Kerns (Beno Gutenberg) und die Lehmann-Diskontinuität am inneren Kern (Inge Lehmann, 1936).',
   seeAlso:
     'Die Platten, in die die Kruste zerbrochen ist, zeigt [Tektonische Platten (auf Englisch)](/tectonic-plates), das Gestein an der Oberfläche [Gestein unter mir (auf Englisch)](/rocks-under-me) und das Feld, das der Kern erzeugt, [Magnetfeld der Erde (auf Englisch)](/magnetic-declination). Aktuelle Beben finden Sie unter [Erdbeben](/de/erdbeben).',
   credit:
@@ -665,6 +675,8 @@ const fr: EarthLayersMessages = {
     'Le manteau représente environ les quatre cinquièmes du volume de la Terre ; le noyau, un sixième seulement du volume, contient environ un tiers de la masse, car le fer est très dense.',
   howHeading: 'Comment on le sait',
   how: 'Personne n’a foré plus profond qu’environ 12 km, au forage de Kola en Russie. Tout ce qui est en dessous vient des ondes sismiques : elles accélèrent, ralentissent et dévient en traversant des couches plus ou moins rigides, et les ondes S ne traversent pas du tout les liquides. C’est ainsi que les scientifiques ont découvert que le noyau externe est en fusion. Des expériences de laboratoire qui compriment des minéraux aux pressions des profondeurs complètent le reste.',
+  behaves:
+    'Les couches ci-dessus sont classées selon leur composition. Les géologues découpent aussi la partie externe selon son comportement : la lithosphère rigide, la croûte avec le haut du manteau, épaisse d’environ 100 km en moyenne et plus mince sous les jeunes fonds océaniques, est morcelée en plaques tectoniques. Celles-ci glissent sur l’asthénosphère, une partie plus chaude et plus molle du manteau supérieur, solide mais qui flue lentement sur des millions d’années. Les limites portent le nom des sismologues qui les ont découvertes : le Moho à la base de la croûte (Andrija Mohorovičić, 1909), la discontinuité de Gutenberg au sommet du noyau (Beno Gutenberg) et la discontinuité de Lehmann au noyau interne (Inge Lehmann, 1936).',
   seeAlso:
     'Voyez les plaques qui découpent la croûte sur [plaques tectoniques (en anglais)](/tectonic-plates), la roche en surface sur [les roches sous mes pieds (en anglais)](/rocks-under-me) et le champ produit par le noyau sur [champ magnétique terrestre (en anglais)](/magnetic-declination). Et les séismes du jour sur [séismes](/fr/seismes).',
   credit:

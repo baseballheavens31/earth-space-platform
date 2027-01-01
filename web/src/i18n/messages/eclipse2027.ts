@@ -89,7 +89,7 @@ const en: Eclipse2027Messages = {
   climatologyNote: 'This is climate, not a forecast. The real forecast becomes useful about a week before the eclipse.',
   hubLink: 'Planning a trip? Cloud odds and totality for 25 places along the path',
   duration: (m, s) => `${m} min ${s} s`,
-  credit: 'Cloud data: ERA5 (Copernicus Climate Change Service) via Open-Meteo, CC BY 4.0. Eclipse times calculated with astronomy-engine.',
+  credit: 'Cloud data: ERA5 (Copernicus Climate Change Service) via Open-Meteo, CC BY 4.0. Eclipse times calculated with astronomy-engine. Durations are worked out for each town and can differ from NASA’s by a few seconds; NASA gives the longest totality as 6 min 23 s, near Luxor.',
 };
 
 const es: Eclipse2027Messages = {
@@ -136,7 +136,7 @@ const es: Eclipse2027Messages = {
   hubLink: '¿Planeas un viaje? Probabilidad de nubes y totalidad en 25 lugares de la franja',
   duration: (m, s) => `${m} min ${s} s`,
   credit:
-    'Datos de nubes: ERA5 (Servicio de Cambio Climático de Copernicus) vía Open-Meteo, CC BY 4.0. Horas del eclipse calculadas con astronomy-engine.',
+    'Datos de nubes: ERA5 (Servicio de Cambio Climático de Copernicus) vía Open-Meteo, CC BY 4.0. Horas del eclipse calculadas con astronomy-engine. La duración se calcula para cada ciudad y puede diferir unos segundos de la de la NASA, que da como totalidad más larga 6 min 23 s, cerca de Luxor.',
 };
 
 const pt: Eclipse2027Messages = {
@@ -183,7 +183,7 @@ const pt: Eclipse2027Messages = {
   hubLink: 'Planejando uma viagem? Chances de nuvens e totalidade em 25 lugares da faixa',
   duration: (m, s) => `${m} min ${s} s`,
   credit:
-    'Dados de nuvens: ERA5 (Serviço de Mudanças Climáticas Copernicus) via Open-Meteo, CC BY 4.0. Horários do eclipse calculados com astronomy-engine.',
+    'Dados de nuvens: ERA5 (Serviço de Mudanças Climáticas Copernicus) via Open-Meteo, CC BY 4.0. Horários do eclipse calculados com astronomy-engine. A duração é calculada para cada cidade e pode diferir alguns segundos da NASA, que dá como totalidade mais longa 6 min 23 s, perto de Luxor.',
 };
 
 const de: Eclipse2027Messages = {
@@ -230,7 +230,7 @@ const de: Eclipse2027Messages = {
   hubLink: 'Reise geplant? Wolkenchancen und Totalität an 25 Orten entlang des Pfads',
   duration: (m, s) => `${m} Min. ${s} s`,
   credit:
-    'Wolkendaten: ERA5 (Copernicus-Dienst zur Überwachung des Klimawandels) über Open-Meteo, CC BY 4.0. Finsterniszeiten berechnet mit astronomy-engine.',
+    'Wolkendaten: ERA5 (Copernicus-Dienst zur Überwachung des Klimawandels) über Open-Meteo, CC BY 4.0. Finsterniszeiten berechnet mit astronomy-engine. Die Dauer wird für jeden Ort berechnet und kann um einige Sekunden von den Angaben der NASA abweichen; die NASA nennt als längste Totalität 6 Min. 23 s bei Luxor.',
 };
 
 const fr: Eclipse2027Messages = {
@@ -277,7 +277,7 @@ const fr: Eclipse2027Messages = {
   hubLink: 'Vous préparez un voyage ? Chances de nuages et totalité en 25 lieux de la bande',
   duration: (m, s) => `${m} min ${s} s`,
   credit:
-    'Données nuageuses : ERA5 (service Copernicus concernant le changement climatique) via Open-Meteo, CC BY 4.0. Heures de l’éclipse calculées avec astronomy-engine.',
+    'Données nuageuses : ERA5 (service Copernicus concernant le changement climatique) via Open-Meteo, CC BY 4.0. Heures de l’éclipse calculées avec astronomy-engine. Les durées sont calculées pour chaque ville et peuvent différer de quelques secondes de celles de la NASA, qui donne 6 min 23 s pour la plus longue totalité, près de Louxor.',
 };
 
 export const ECLIPSE_2027_MESSAGES: Record<Locale, Eclipse2027Messages> = { en, es, pt, de, fr };

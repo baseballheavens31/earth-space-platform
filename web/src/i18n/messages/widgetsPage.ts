@@ -34,7 +34,7 @@ const en: WidgetsPageMessages = {
     'Free widgets for your own website: aurora outlook, Moon phase, sunrise and sunset, the next eclipse and meteor shower, and today’s earthquakes. Copy and paste.',
   title: 'Free widgets for your website',
   lede: 'Put a live aurora outlook, tonight’s Moon, today’s earthquakes, sunrise and sunset, or the next eclipse or meteor shower on your own site, in English, Spanish, Portuguese, German or French. Copy the code and paste it where you want the widget. Free, no sign-up, and they update by themselves.',
-  placeFor: 'Place for the aurora widget:',
+  placeFor: 'Place for the aurora, sunrise and eclipse widgets:',
   placeHint: '(change it on any page with a place picker)',
   style: 'Style',
   dark: 'Dark',
