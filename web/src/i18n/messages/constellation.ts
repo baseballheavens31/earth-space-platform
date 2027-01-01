@@ -69,6 +69,8 @@ export interface ConstellationMessages {
   areaValue: (sq: string, rank: number) => string;
   bordering: string;
   originLabel: string;
+  /** Heading of the myth/naming story section (text in lib/constellationStories). */
+  storyHeading: string;
   origins: Record<Origin, string>;
   colStar: string;
   colMag: string;
@@ -169,6 +171,7 @@ const en: ConstellationMessages = {
     `${sq} square degrees, ${r === 1 ? 'the largest' : r === 88 ? 'the smallest' : `the ${r}${r % 10 === 1 && r !== 11 ? 'st' : r % 10 === 2 && r !== 12 ? 'nd' : r % 10 === 3 && r !== 13 ? 'rd' : 'th'} largest`} of the 88`,
   bordering: 'Bordering constellations',
   originLabel: 'Origin',
+  storyHeading: 'The story behind the name',
   origins: {
     ptolemy: 'One of the 48 constellations in Ptolemy’s Almagest (2nd century AD), which drew on older Greek and Babylonian star lore.',
     argo: 'Once part of Argo Navis, the ship of the Argonauts in Ptolemy’s list; Nicolas-Louis de Lacaille split that huge figure into Carina, Puppis and Vela in the 1750s.',
@@ -295,6 +298,7 @@ const es: ConstellationMessages = {
   areaValue: (sq, r) => `${sq} grados cuadrados (${r === 1 ? 'la más grande de las 88' : r === 88 ? 'la más pequeña de las 88' : `puesto ${r} de 88 por tamaño`})`,
   bordering: 'Constelaciones vecinas',
   originLabel: 'Origen',
+  storyHeading: 'La historia detrás del nombre',
   origins: {
     ptolemy: 'Una de las 48 constelaciones del Almagesto de Ptolomeo (siglo II), que recoge tradiciones griegas y babilónicas más antiguas.',
     argo: 'Formaba parte de Argo Navis, la nave de los argonautas en la lista de Ptolomeo; Nicolas-Louis de Lacaille dividió esa enorme figura en Carina, Puppis y Vela en la década de 1750.',
@@ -421,6 +425,7 @@ const pt: ConstellationMessages = {
   areaValue: (sq, r) => `${sq} graus quadrados (${r === 1 ? 'a maior das 88' : r === 88 ? 'a menor das 88' : `posição ${r} de 88 em tamanho`})`,
   bordering: 'Constelações vizinhas',
   originLabel: 'Origem',
+  storyHeading: 'A história por trás do nome',
   origins: {
     ptolemy: 'Uma das 48 constelações do Almagesto de Ptolomeu (século II), que reúne tradições gregas e babilônicas mais antigas.',
     argo: 'Fazia parte de Argo Navis, o navio dos argonautas na lista de Ptolomeu; Nicolas-Louis de Lacaille dividiu essa figura enorme em Carina, Puppis e Vela na década de 1750.',
@@ -547,6 +552,7 @@ const de: ConstellationMessages = {
   areaValue: (sq, r) => `${sq} Quadratgrad (${r === 1 ? 'das größte der 88' : r === 88 ? 'das kleinste der 88' : `Platz ${r} von 88 nach Größe`})`,
   bordering: 'Benachbarte Sternbilder',
   originLabel: 'Herkunft',
+  storyHeading: 'Die Geschichte hinter dem Namen',
   origins: {
     ptolemy: 'Eines der 48 Sternbilder im Almagest des Ptolemäus (2. Jahrhundert), der ältere griechische und babylonische Überlieferungen sammelt.',
     argo: 'Früher Teil von Argo Navis, dem Schiff der Argonauten in der Liste des Ptolemäus; Nicolas-Louis de Lacaille teilte die riesige Figur in den 1750er-Jahren in Carina, Puppis und Vela.',
@@ -679,6 +685,7 @@ const fr: ConstellationMessages = {
   areaValue: (sq, r) => `${sq} degrés carrés (${r === 1 ? 'la plus grande des 88' : r === 88 ? 'la plus petite des 88' : `${r}e sur 88 par la taille`})`,
   bordering: 'Constellations voisines',
   originLabel: 'Origine',
+  storyHeading: 'L’histoire derrière le nom',
   origins: {
     ptolemy: 'L’une des 48 constellations de l’Almageste de Ptolémée (IIe siècle), qui reprend des traditions grecques et babyloniennes plus anciennes.',
     argo: 'Elle faisait partie d’Argo Navis, le navire des Argonautes dans la liste de Ptolémée ; Nicolas-Louis de Lacaille a divisé cette immense figure en trois dans les années 1750 : la Carène, la Poupe et les Voiles.',
