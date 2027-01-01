@@ -8,6 +8,13 @@ import { subsolar, sunAltAt } from '../lib/batch9';
 import { belowPath, lightPhase, localParts, PHASE_WORDS, turningPoints, zonedToUtc } from '../lib/dayNight';
 import { PLACES } from '../lib/places';
 import land from '../data/land-path.json';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { twinFor } from '../i18n/twins';
+import { useI18n } from '../i18n/useLocale';
+import { DAY_NIGHT_MESSAGES } from '../i18n/messages/dayNight';
+import { fixed, homeCrumb, LocalFaq } from '../i18n/batches/t02Shared';
 
 /** Each band darkens the one before: night, then civil, nautical and astronomical twilight ending. */
 const BANDS = [0, -6, -12, -18];
@@ -15,7 +22,12 @@ const CITY_IDS = ['honolulu', 'anchorage', 'los-angeles', 'denver', 'chicago', '
 const CITIES = CITY_IDS.map((id) => PLACES.find((p) => p.id === id)!).filter(Boolean);
 
 export default function DayNightMapPage() {
-  usePageTitle('Day and night world map: where the Sun is up right now');
+  const { locale } = useI18n();
+  const m = DAY_NIGHT_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(m.pageTitle);
+  const sunPage = en ? '/sunrise-sunset' : twinFor('/sunrise-sunset', locale)!;
+  const d1 = (x: number) => fixed(locale, x, 1);
   const nowMs = useNow(60_000);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -45,9 +57,10 @@ export default function DayNightMapPage() {
   const sun = subsolar(now);
   const bands = useMemo(() => BANDS.map((a) => belowPath(now, a)), [now]);
   const alt = sunAltAt(place.lat, place.lon, now);
-  const fmt = (z: string | null, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: z ?? undefined, ...o }).format(now);
+  const fmt = (z: string | null, o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(en ? 'en-US' : LOCALES[locale].intl, { timeZone: z ?? undefined, ...o, ...(en || !('hour' in o) ? {} : { hourCycle: 'h23' as const }) }).format(now);
   const utc = fmt('UTC', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short', ...(live ? {} : { month: 'short', day: 'numeric', year: 'numeric' }) });
-  const where = (a: number) => (a > 0 ? 'in daylight' : a > -6 ? 'in civil twilight' : a > -12 ? 'in nautical twilight' : a > -18 ? 'in astronomical twilight' : 'in full darkness');
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const seasons = turningPoints(Number(local.ymd.slice(0, 4)));
   const cities = CITIES.map((c) => ({ c, a: sunAltAt(c.lat, c.lon, now) }));
   const lit = cities.filter((x) => x.a > 0).length;
@@ -55,18 +68,22 @@ export default function DayNightMapPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sunrise and sunset', to: '/sunrise-sunset' }, { label: 'Day and night map' }]}
-        title="Day and night world map"
-        lede="Where on Earth it is day, twilight and night at this moment, and the point where the Sun is straight overhead, updated every minute. Pick any date and time to see it then."
+        crumbs={[en ? { label: 'Home', to: '/' } : homeCrumb(locale), { label: m.sunCrumb, to: sunPage }, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="when-heading" className="mt-6 rounded-md border border-border bg-surface px-4 py-4">
         <h2 id="when-heading" className="text-lg">
-          {mounted ? (live ? 'Showing now' : `Showing ${fmt(tz, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })} in ${place.name}`) : 'Showing now'}
+          {mounted
+            ? live
+              ? m.showingNow
+              : m.showing(fmt(tz, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }), placeName)
+            : m.showingNow}
         </h2>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label htmlFor={dateId} className="text-sm">
-            <span className="block text-muted">Date</span>
+            <span className="block text-muted">{m.date}</span>
             <input
               id={dateId}
               type="date"
@@ -76,7 +93,7 @@ export default function DayNightMapPage() {
             />
           </label>
           <label htmlFor={timeId} className="text-sm">
-            <span className="block text-muted">Time in {place.name}</span>
+            <span className="block text-muted">{m.timeIn(placeName)}</span>
             <input
               id={timeId}
               type="time"
@@ -86,27 +103,27 @@ export default function DayNightMapPage() {
             />
           </label>
           <button type="button" onClick={() => setTime(new Date(now.getTime() - 3_600_000))} className="rounded-md border border-border px-3 py-1.5 text-sm">
-            1 hour earlier
+            {m.earlier}
           </button>
           <button type="button" onClick={() => setTime(new Date(now.getTime() + 3_600_000))} className="rounded-md border border-border px-3 py-1.5 text-sm">
-            1 hour later
+            {m.later}
           </button>
           <button type="button" onClick={() => setTime(null)} disabled={live} aria-pressed={live} className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-60">
-            Now
+            {m.now}
           </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted">Jump to {mounted ? `${local.ymd.slice(0, 4)}’s` : 'this year’s'}</span>
+          <span className="text-muted">{m.jumpTo(mounted ? local.ymd.slice(0, 4) : null)}</span>
           {seasons.map((s) => (
             <button key={s.label} type="button" onClick={() => setTime(s.at)} className="rounded-md border border-border px-2.5 py-1">
-              {s.label}
+              {m.seasons[s.label] ?? s.label}
             </button>
           ))}
         </div>
       </section>
 
       <figure className="mt-6">
-        <svg viewBox="0 0 360 180" className="w-full rounded-2xl bg-[#1d4f7a]" role="img" aria-label={`World map at ${utc}. The Sun is overhead at ${Math.abs(sun.lat).toFixed(1)}° ${sun.lat >= 0 ? 'N' : 'S'}, ${Math.abs(sun.lon).toFixed(1)}° ${sun.lon >= 0 ? 'E' : 'W'}.`}>
+        <svg viewBox="0 0 360 180" className="w-full rounded-2xl bg-[#1d4f7a]" role="img" aria-label={m.mapLabel(utc, d1(Math.abs(sun.lat)), sun.lat >= 0 ? 'N' : 'S', d1(Math.abs(sun.lon)), sun.lon >= 0 ? 'E' : 'W')}>
           <path d={(land as { d: string }).d} fill="#7fa36b" />
           {mounted && bands.map((d, i) => <path key={BANDS[i]} d={d} fill="#000814" fillOpacity="0.21" />)}
           {mounted && (
@@ -116,36 +133,30 @@ export default function DayNightMapPage() {
             </>
           )}
         </svg>
-        <figcaption className="mt-2 text-sm text-muted">
-          Yellow dot: the Sun straight overhead. White dot: {place.name}. Four shades of darkness: the lightest is civil twilight (Sun up to 6° below the horizon), then
-          nautical (to 12°), astronomical (to 18°), and the darkest is full night. Map is equirectangular, so the far north and south are stretched.
-        </figcaption>
+        <figcaption className="mt-2 text-sm text-muted">{m.caption(placeName)}</figcaption>
       </figure>
 
       {mounted && (
         <section aria-labelledby="sum-heading" aria-live="polite" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
           <h2 id="sum-heading" className="text-2xl">
-            {place.name} {live ? 'is' : now.getTime() < nowMs ? 'was' : 'will be'} {where(alt)}
+            {m.state(placeName, live ? 'live' : now.getTime() < nowMs ? 'past' : 'future', lightPhase(alt))}
           </h2>
           <p className="mt-2">
-            The Sun {live ? 'is' : 'is then'} {Math.abs(alt).toFixed(1)}° {alt >= 0 ? 'above' : 'below'} the horizon there. {live ? 'Right now' : 'At that moment'} ({utc}) it is directly overhead at{' '}
-            {Math.abs(sun.lat).toFixed(1)}° {sun.lat >= 0 ? 'north' : 'south'}, {Math.abs(sun.lon).toFixed(1)}° {sun.lon >= 0 ? 'east' : 'west'}.
+            {m.sunLine(live, d1(Math.abs(alt)), alt >= 0, utc, d1(Math.abs(sun.lat)), sun.lat >= 0, d1(Math.abs(sun.lon)), sun.lon >= 0)}
           </p>
         </section>
       )}
 
       {mounted && (
         <section aria-labelledby="cities-heading" className="mt-10">
-          <h2 id="cities-heading" className="text-2xl">Day or night around the world</h2>
-          <p className="mt-2 text-muted">
-            {lit} of {cities.length} cities below have the Sun up {live ? 'now' : 'at that moment'}.
-          </p>
-          <div className="mt-3 overflow-x-auto" role="region" aria-label="Cities table, scrolls sideways on small screens" tabIndex={0}>
+          <h2 id="cities-heading" className="text-2xl">{m.citiesHeading}</h2>
+          <p className="mt-2 text-muted">{m.sunUp(lit, cities.length, live)}</p>
+          <div className="mt-3 overflow-x-auto" role="region" aria-label={m.tableRegion} tabIndex={0}>
             <table className="w-full min-w-[28rem] max-w-3xl text-left">
-              <caption className="sr-only">Local time, light and Sun height in world cities, west to east</caption>
+              <caption className="sr-only">{m.tableCaption}</caption>
               <thead className="text-sm text-muted">
                 <tr>
-                  {['City', 'Local time', 'Light', 'Sun height'].map((h) => (
+                  {m.cols.map((h) => (
                     <th key={h} scope="col" className="py-2 pr-3 font-medium">{h}</th>
                   ))}
                 </tr>
@@ -154,36 +165,35 @@ export default function DayNightMapPage() {
                 {cities.map(({ c, a }) => (
                   <tr key={c.id} className="border-t border-border tabular-nums">
                     <th scope="row" className="py-2 pr-3 font-normal">
-                      <Link to={`/sunrise-sunset?place=${c.id}`}>{c.name}</Link>
+                      <Link to={`${sunPage}?place=${c.id}`}>{cityName(c.name, locale)}</Link>
                     </th>
                     <td className="py-2 pr-3">{fmt(c.tz, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</td>
-                    <td className="py-2 pr-3">{PHASE_WORDS[lightPhase(a)]}</td>
+                    <td className="py-2 pr-3">{en ? PHASE_WORDS[lightPhase(a)] : m.phases[lightPhase(a)]}</td>
                     <td className="py-2">{a >= 0 ? '' : '−'}{Math.abs(a).toFixed(0)}°</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-sm text-muted">Sun height is above (or, with a minus sign, below) the horizon, with the usual allowance for the air bending light near the horizon.</p>
+          <p className="mt-2 text-sm text-muted">{m.heightNote}</p>
         </section>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Reading the map</h2>
+        <h2 className="text-2xl">{m.readHeading}</h2>
+        <p className="mt-3">{m.read1}</p>
+        <p className="mt-3">{m.read2}</p>
         <p className="mt-3">
-          The edge of the shading is the terminator, the line between day and night, which sweeps west at about 1,040 mph at the equator. Its curve changes with the
-          seasons: around the June solstice the far north gets midnight sun while Antarctica is dark, and at the equinoxes the line runs straight from pole to pole.
-          The Sun’s overhead point drifts between the Tropic of Cancer and the Tropic of Capricorn through the year; use the solstice and equinox buttons to see it.
+          {m.read3[0]}
+          <Link to={sunPage}>{m.read3[1]}</Link>
+          {m.read3[2]}
+          <Link to="/seasons">{m.read3[3]}</Link>
+          {m.read3[4]}
         </p>
-        <p className="mt-3">
-          Twilight is the band beside the terminator. It is narrow near the equator, where the Sun drops steeply, and wide near the poles, where it slides along the
-          horizon; around midsummer in places like London, the Sun never gets 18° down, so astronomical twilight lasts all night.
-        </p>
-        <p className="mt-3">
-          For exact times where you are see <Link to="/sunrise-sunset">sunrise and sunset</Link>, and for the year’s turning points <Link to="/seasons">the seasons</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Sun position computed in your browser with astronomy-engine. Land outlines: Natural Earth 1:110m (public domain). The lines shown are where the Sun’s centre is on the horizon, and 6°, 12° and 18° below it.</p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

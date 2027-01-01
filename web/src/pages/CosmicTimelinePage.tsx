@@ -2,15 +2,29 @@ import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { COSMIC_EVENTS } from '../lib/batch4';
-import { agoLabel as ago, calendarLabel as calendarText, lifeOnCalendar, toYearsAgo, yearsAgoAt } from '../lib/cosmicCalendar';
+import { COSMIC_EVENTS, cosmicCalendar } from '../lib/batch4';
+import { agoLabel, calendarLabel, lifeOnCalendar, secondsBeforeMidnight, toYearsAgo, yearsAgoAt } from '../lib/cosmicCalendar';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { agoAfterVerb, agoIn, calendarIn, COSMIC_MESSAGES, dayIn, secondsIn } from '../i18n/messages/cosmicTimeline';
+import { homeCrumb, LocalFaq } from '../i18n/batches/t02Shared';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 type Unit = 'years' | 'thousand' | 'million' | 'billion' | 'yearCE';
 
 export default function CosmicTimelinePage() {
-  usePageTitle('Cosmic timeline: the history of the universe in one year');
+  const { locale } = useI18n();
+  const m = COSMIC_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(m.pageTitle);
+  const ago = (y: number) => (locale === 'en' ? agoLabel(y) : agoIn(locale, y));
+  const calendarText = (y: number) => (locale === 'en' ? calendarLabel(y) : calendarIn(locale, cosmicCalendar(y), secondsBeforeMidnight(y)));
+  const label = (e: { label: string }) => m.events[e.label] ?? e.label;
+  const monthNames = en
+    ? MONTHS
+    : MONTHS.map((_, i) => new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2026, i, 15)));
   const [view, setView] = useState<'calendar' | 'ago'>('calendar');
   const events = useMemo(() => [...COSMIC_EVENTS].sort((a, b) => b.yearsAgo - a.yearsAgo), []);
   const nowYear = new Date().getUTCFullYear();
@@ -34,16 +48,16 @@ export default function CosmicTimelinePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space', to: '/sky-tonight' }, { label: 'Cosmic timeline' }]}
-        title="The history of the universe in one year"
-        lede="Squeeze all 13.8 billion years since the Big Bang into a single calendar year, and the Sun forms in September, dinosaurs vanish on December 30, and all of recorded history fits in the last 12 seconds."
+        crumbs={en ? [{ label: 'Home', to: '/' }, { label: 'Space', to: '/sky-tonight' }, { label: m.crumb }] : [homeCrumb(locale), { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
-      <div role="group" aria-label="Show times as" className="mt-6 flex flex-wrap gap-2">
+      <div role="group" aria-label={m.showAs} className="mt-6 flex flex-wrap gap-2">
         {(
           [
-            ['calendar', 'On a one-year calendar'],
-            ['ago', 'In years ago'],
+            ['calendar', m.onCalendar],
+            ['ago', m.inYearsAgo],
           ] as const
         ).map(([k, label]) => (
           <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)} className={`rounded-lg border px-3 py-1.5 ${view === k ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
@@ -57,95 +71,116 @@ export default function CosmicTimelinePage() {
           <li key={e.label} className="relative pb-6">
             <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-trace" aria-hidden="true" />
             <p className="font-display text-xl">{view === 'calendar' ? calendarText(e.yearsAgo) : ago(e.yearsAgo)}</p>
-            <p className="mt-1">{e.label}</p>
+            <p className="mt-1">{label(e)}</p>
             <p className="text-sm text-muted">{view === 'calendar' ? ago(e.yearsAgo) : calendarText(e.yearsAgo)}</p>
           </li>
         ))}
       </ol>
 
       <section aria-labelledby="convert-heading" className="mt-10 max-w-3xl">
-        <h2 id="convert-heading" className="text-2xl">Put any moment on the calendar</h2>
+        <h2 id="convert-heading" className="text-2xl">{m.convertHeading}</h2>
         <form className="mt-4 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
           <div>
-            <label htmlFor={ids.amount} className="block text-sm font-medium">Number</label>
+            <label htmlFor={ids.amount} className="block text-sm font-medium">{m.number}</label>
             <input id={ids.amount} type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 w-36 rounded-lg border border-border bg-transparent px-3 py-2" />
           </div>
           <div>
-            <label htmlFor={ids.unit} className="block text-sm font-medium">Meaning</label>
+            <label htmlFor={ids.unit} className="block text-sm font-medium">{m.meaning}</label>
             <select id={ids.unit} value={unit} onChange={(e) => setUnit(e.target.value as Unit)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
-              <option value="years">years ago</option>
-              <option value="thousand">thousand years ago</option>
-              <option value="million">million years ago</option>
-              <option value="billion">billion years ago</option>
-              <option value="yearCE">a year (use minus for BCE)</option>
+              {(['years', 'thousand', 'million', 'billion', 'yearCE'] as const).map((u) => (
+                <option key={u} value={u}>
+                  {m.units[u]}
+                </option>
+              ))}
             </select>
           </div>
         </form>
         <p className="mt-3 text-lg" aria-live="polite">
           {converted === null ? (
-            'Enter a time between now and the Big Bang, 13.8 billion years ago.'
+            m.enterTime
           ) : (
             <>
-              {ago(converted)} falls on <strong>{calendarText(converted)}</strong>.
+              {m.fallsOn(ago(converted), calendarText(converted))[0]}
+              <strong>{m.fallsOn(ago(converted), calendarText(converted))[1]}</strong>
+              {m.fallsOn(ago(converted), calendarText(converted))[2]}
             </>
           )}
         </p>
 
-        <h3 className="mt-8 text-xl">What was happening on a calendar day?</h3>
+        <h3 className="mt-8 text-xl">{m.dayHeading}</h3>
         <form className="mt-3 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
           <div>
-            <label htmlFor={ids.month} className="block text-sm font-medium">Month</label>
+            <label htmlFor={ids.month} className="block text-sm font-medium">{m.month}</label>
             <select id={ids.month} value={month} onChange={(e) => setMonth(Number(e.target.value))} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
-              {MONTHS.map((m, i) => (
-                <option key={m} value={i}>{m}</option>
+              {monthNames.map((name, i) => (
+                <option key={name} value={i}>{name}</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor={ids.day} className="block text-sm font-medium">Day</label>
+            <label htmlFor={ids.day} className="block text-sm font-medium">{m.day}</label>
             <input id={ids.day} type="number" min={1} max={DAYS_IN[month]} value={day} onChange={(e) => setDay(Number(e.target.value))} className="mt-1 w-24 rounded-lg border border-border bg-transparent px-3 py-2" />
           </div>
           <div>
-            <label htmlFor={ids.time} className="block text-sm font-medium">Time</label>
+            <label htmlFor={ids.time} className="block text-sm font-medium">{m.time}</label>
             <input id={ids.time} type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2" />
           </div>
         </form>
         <div className="mt-3" aria-live="polite">
           <p className="text-lg">
-            {MONTHS[month]} {dayClamped} at {time || '00:00'} is <strong>{ago(back)}</strong>.
+            {(() => {
+              const [a, b, c] = en
+                ? m.dayIs(`${MONTHS[month]} ${dayClamped}`, time || '00:00', ago(back))
+                : m.dayIs(dayIn(locale, new Date(Date.UTC(2026, month, dayClamped))), time || '00:00', agoAfterVerb(locale, back));
+              return (
+                <>
+                  {a}
+                  <strong>{b}</strong>
+                  {c}
+                </>
+              );
+            })()}
           </p>
           <p className="mt-1 text-muted">
-            {before ? `Last thing on the list before it: ${before.label.charAt(0).toLowerCase() + before.label.slice(1)} (${calendarText(before.yearsAgo)}).` : ''}
-            {after ? ` Next: ${after.label.charAt(0).toLowerCase() + after.label.slice(1)} (${calendarText(after.yearsAgo)}).` : ''}
+            {before ? m.before(label(before), calendarText(before.yearsAgo)) : ''}
+            {after ? m.after(label(after), calendarText(after.yearsAgo)) : ''}
           </p>
         </div>
 
-        <h3 className="mt-8 text-xl">Your life on the cosmic calendar</h3>
+        <h3 className="mt-8 text-xl">{m.lifeHeading}</h3>
         <form className="mt-3" onSubmit={(e) => e.preventDefault()}>
-          <label htmlFor={ids.age} className="block text-sm font-medium">Your age in years</label>
+          <label htmlFor={ids.age} className="block text-sm font-medium">{m.ageLabel}</label>
           <input id={ids.age} type="number" min={1} max={129} value={age} onChange={(e) => setAge(e.target.value)} className="mt-1 w-24 rounded-lg border border-border bg-transparent px-3 py-2" />
         </form>
         <p className="mt-3 text-lg" aria-live="polite">
-          {life === null ? 'Enter an age between 1 and 129.' : <>Your {Math.round(ageN)} years take up the last <strong>{life.toFixed(2)} seconds</strong> of December 31.</>}
+          {life === null
+            ? m.agePrompt
+            : (() => {
+                const [a, b, c] = m.life(Math.round(ageN), en ? life.toFixed(2) : secondsIn(locale, life));
+                return (
+                  <>
+                    {a}
+                    <strong>{b}</strong>
+                    {c}
+                  </>
+                );
+              })()}
         </p>
       </section>
 
       <section className="mt-10 max-w-prose">
-        <h2 className="text-2xl">How the calendar works</h2>
+        <h2 className="text-2xl">{m.howHeading}</h2>
+        <p className="mt-3">{m.how1}</p>
+        <p className="mt-3">{m.how2}</p>
         <p className="mt-3">
-          On this scale each day is about 38 million years, each hour 1.6 million years and each second about 440 years. Most of the year passes before Earth even
-          exists: the Sun and planets do not form until early September. Complex animal life arrives in mid-December, and every human who has ever lived fits into
-          the last few minutes of New Year’s Eve. Carl Sagan made the idea famous as the “cosmic calendar”.
+          {m.how3[0]}
+          <Link to="/light-travel-time">{m.how3[1]}</Link>
+          {m.how3[2]}
         </p>
-        <p className="mt-3">
-          How do we know the ages? The age of the universe comes from the cosmic microwave background and the expansion of space; the age of the solar system
-          from dating the oldest meteorites; and Earth’s history from radioactive dating of rocks and fossils.
-        </p>
-        <p className="mt-3">
-          For distances rather than times, see <Link to="/light-travel-time">light travel time</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Ages rounded from NASA and the scientific literature; early dates carry uncertainties of tens to hundreds of millions of years.</p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

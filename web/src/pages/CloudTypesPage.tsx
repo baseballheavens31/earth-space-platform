@@ -3,10 +3,15 @@ import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { CLOUDS, type CloudType } from '../lib/batch9';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { twinFor } from '../i18n/twins';
+import { useI18n } from '../i18n/useLocale';
+import { CLOUD_TYPES_MESSAGES } from '../i18n/messages/cloudTypes';
+import { homeCrumb, LocalFaq } from '../i18n/batches/t02Shared';
 
 const LEVEL_Y: Record<CloudType['level'], number> = { High: 40, Middle: 110, Low: 175, Towering: 110 };
 
-function CloudSketch({ c }: { c: CloudType }) {
+function CloudSketch({ c, name }: { c: CloudType; name?: string }) {
   // Simple shapes to show each type's form and height; not to scale.
   const y = LEVEL_Y[c.level];
   const shapes: Record<string, JSX.Element> = {
@@ -24,7 +29,7 @@ function CloudSketch({ c }: { c: CloudType }) {
   return (
     <svg viewBox="0 0 150 210" className="h-36 w-28 shrink-0 rounded-lg bg-gradient-to-b from-[#3d7cc9] to-[#a9cdf0]" aria-hidden="true">
       <g transform={`translate(0,${c.id === 'cumulonimbus' ? 0 : 0})`}>{shapes[c.id]}</g>
-      <title>{`${c.name} at about ${y}`}</title>
+      <title>{name ?? `${c.name} at about ${y}`}</title>
     </svg>
   );
 }
@@ -41,7 +46,12 @@ function shuffle<T>(xs: T[], seed: number): T[] {
 }
 
 export default function CloudTypesPage() {
-  usePageTitle('Cloud types guide and quiz: name the clouds in your sky');
+  const { locale } = useI18n();
+  const m = CLOUD_TYPES_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(m.pageTitle);
+  // Cloud facts in the page's language; English reads them from lib/batch9.ts.
+  const t = (c: CloudType) => (en ? c : { ...c, ...m.clouds[c.id]! });
   const [round, setRound] = useState(1);
   const [answer, setAnswer] = useState<string | null>(null);
   const [score, setScore] = useState({ right: 0, tries: 0 });
@@ -59,22 +69,22 @@ export default function CloudTypesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Cloud types' }]}
-        title="Cloud types: a guide and a quiz"
-        lede="The ten main kinds of cloud recognized by the World Meteorological Organization, how high each floats, how to spot it and what weather it usually brings. Then test yourself."
+        crumbs={en ? [{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: m.crumb }] : [homeCrumb(locale), { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="guide-heading" className="mt-8">
-        <h2 id="guide-heading" className="text-2xl">The ten cloud types</h2>
+        <h2 id="guide-heading" className="text-2xl">{m.guideHeading}</h2>
         <ul className="mt-4 grid list-none gap-4 p-0 md:grid-cols-2">
-          {CLOUDS.map((c) => (
+          {CLOUDS.map(t).map((c) => (
             <li key={c.id} className="flex gap-4 rounded-2xl border border-border bg-surface p-4">
-              <CloudSketch c={c} />
+              <CloudSketch c={c} name={en ? undefined : c.name} />
               <div>
                 <h3 className="text-xl">{c.name}</h3>
-                <p className="text-sm text-muted">{c.level} clouds, {c.height}</p>
+                <p className="text-sm text-muted">{m.levelLine(c.level, c.height)}</p>
                 <p className="mt-2">{c.looks}</p>
-                <p className="mt-1 text-sm"><strong>Weather:</strong> {c.means}</p>
+                <p className="mt-1 text-sm"><strong>{m.weatherLabel}</strong> {c.means}</p>
               </div>
             </li>
           ))}
@@ -82,41 +92,43 @@ export default function CloudTypesPage() {
       </section>
 
       <section aria-labelledby="quiz-heading" className="mt-12 max-w-2xl rounded-2xl border border-border bg-surface p-5">
-        <h2 id="quiz-heading" className="text-2xl">Quiz: which cloud is this?</h2>
-        <p className="mt-3 text-lg">“{q.target.looks}”</p>
-        <div role="group" aria-label="Answers" className="mt-4 grid gap-2 sm:grid-cols-2">
+        <h2 id="quiz-heading" className="text-2xl">{m.quizHeading}</h2>
+        <p className="mt-3 text-lg">{locale === 'fr' ? `« ${t(q.target).looks} »` : locale === 'de' ? `„${t(q.target).looks}“` : locale === 'es' ? `«${t(q.target).looks}»` : `“${t(q.target).looks}”`}</p>
+        <div role="group" aria-label={m.answers} className="mt-4 grid gap-2 sm:grid-cols-2">
           {q.options.map((o) => {
             const state = answer ? (o.id === q.target.id ? 'right' : o.id === answer ? 'wrong' : '') : '';
             return (
               <button key={o.id} type="button" onClick={() => pick(o.id)} aria-disabled={!!answer} className={`rounded-lg border px-4 py-2 text-left ${state === 'right' ? 'border-[#1e7b3a] bg-[#1e7b3a] text-white' : state === 'wrong' ? 'border-[#c0271a] bg-[#c0271a] text-white' : 'border-border hover:border-accent'}`}>
-                {o.name}
+                {t(o).name}
               </button>
             );
           })}
         </div>
         <p aria-live="polite" className="mt-3 min-h-[1.5rem]">
-          {answer && (answer === q.target.id ? `Right! ${q.target.name}: ${q.target.means}` : `It’s ${q.target.name}. ${q.target.means}`)}
+          {answer && (answer === q.target.id ? m.right(t(q.target).name, t(q.target).means) : m.wrong(t(q.target).name, t(q.target).means))}
         </p>
         <div className="mt-3 flex items-center gap-4">
           <button type="button" onClick={() => { setAnswer(null); setRound((r) => r + 1); }} className="rounded-lg border border-border px-4 py-2 hover:border-accent">
-            Next question
+            {m.next}
           </button>
-          <span className="text-sm text-muted">Score: {score.right} of {score.tries}</span>
+          <span className="text-sm text-muted">{m.score(score.right, score.tries)}</span>
         </div>
       </section>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Reading the sky</h2>
+        <h2 className="text-2xl">{m.readHeading}</h2>
+        <p className="mt-3">{m.read1}</p>
         <p className="mt-3">
-          Cloud names combine a few Latin words: cirrus (curl of hair) for high wispy clouds, cumulus (heap) for puffy ones, stratus (layer) for sheets, and nimbus
-          (rain) for rain clouds; alto means middle-level. Watching how clouds change over a few hours tells you more than any single look: high cirrus thickening
-          into altostratus means a front is coming; cumulus building taller by midday warns of storms.
+          {m.read2[0]}
+          <Link to={en ? '/weather' : twinFor('/world-weather', locale)!}>{m.read2[1]}</Link>
+          {m.read2[2]}
+          {m.read2[3] && <Link to="/radar">{m.read2[3]}</Link>}
+          {m.read2[4]}
         </p>
-        <p className="mt-3">
-          Check what the clouds mean today on the <Link to="/weather">forecast</Link> and <Link to="/radar">radar</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Cloud types from the WMO International Cloud Atlas. Drawings are simple sketches, not to scale.</p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

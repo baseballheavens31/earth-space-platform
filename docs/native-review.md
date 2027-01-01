@@ -196,3 +196,95 @@ The usual name of each of the 88 constellations, in `web/src/i18n/constellationN
 
 **French:** And Andromède; Ant Machine pneumatique; Aps Oiseau de paradis; Aqr Verseau; Aql Aigle; Ara Autel; Ari Bélier; Aur Cocher; Boo Bouvier; Cae Burin; Cam Girafe; Cnc Cancer; CVn Chiens de chasse; CMa Grand Chien; CMi Petit Chien; Cap Capricorne; Car Carène; Cas Cassiopée; Cen Centaure; Cep Céphée; Cet Baleine; Cha Caméléon; Cir Compas; Col Colombe; Com Chevelure de Bérénice; CrA Couronne australe; CrB Couronne boréale; Crv Corbeau; Crt Coupe; Cru Croix du Sud; Cyg Cygne; Del Dauphin; Dor Dorade; Dra Dragon; Equ Petit Cheval; Eri Éridan; For Fourneau; Gem Gémeaux; Gru Grue; Her Hercule; Hor Horloge; Hya Hydre; Hyi Hydre mâle; Ind Indien; Lac Lézard; Leo Lion; LMi Petit Lion; Lep Lièvre; Lib Balance; Lup Loup; Lyn Lynx; Lyr Lyre; Men Table; Mic Microscope; Mon Licorne; Mus Mouche; Nor Règle; Oct Octant; Oph Ophiuchus; Ori Orion; Pav Paon; Peg Pégase; Per Persée; Phe Phénix; Pic Peintre; Psc Poissons; PsA Poisson austral; Pup Poupe; Pyx Boussole; Ret Réticule; Sge Flèche; Sgr Sagittaire; Sco Scorpion; Scl Sculpteur; Sct Écu de Sobieski; Ser Serpent; Sex Sextant; Tau Taureau; Tel Télescope; Tri Triangle; TrA Triangle austral; Tuc Toucan; UMa Grande Ourse; UMi Petite Ourse; Vel Voiles; Vir Vierge; Vol Poisson volant; Vul Petit Renard
 
+
+## Batch t02 pages (did you feel it, dark sky places, dew point)
+
+Safety and legal texts from the ten pages of translation batch t02 (`web/src/i18n/messages/{feltIt,darkSky,dewPoint}.ts`). Sample values: magnitude 4.2, felt by 35 people (the page adds the USGS place name in brackets).
+
+### Did you feel it: after the latest felt quake
+
+**English:** A magnitude 4.2 , felt by 35 people. If you felt something just now, the USGS may not have posted it yet; new quakes usually appear within 20 minutes.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Un sismo de magnitud 4,2, sentido por 35 personas. Si acabas de sentir algo, puede que el USGS aún no lo haya publicado; los sismos nuevos suelen aparecer en menos de 20 minutos. | ☐ |
+| Brazilian Portuguese | Um terremoto de magnitude 4,2, sentido por 35 pessoas. Se você acabou de sentir algo, talvez o USGS ainda não tenha publicado; terremotos novos costumam aparecer em até 20 minutos. | ☐ |
+| German | Ein Beben der Magnitude 4,2, von 35 Personen gespürt. Wenn Sie gerade eben etwas gespürt haben, hat der USGS es vielleicht noch nicht veröffentlicht; neue Beben erscheinen meist innerhalb von 20 Minuten. | ☐ |
+| French | Un séisme de magnitude 4,2, ressenti par 35 personnes. Si vous venez de ressentir quelque chose, l’USGS ne l’a peut-être pas encore publié ; les nouveaux séismes apparaissent en général en moins de 20 minutes. | ☐ |
+
+### Did you feel it: nothing felt yet
+
+**English:** If you felt something just now, it may be too new, or it may have been something else: thunder, a sonic boom, quarry blasting or heavy trucks can all feel like a small quake. Check back in 20 minutes.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Si acabas de sentir algo, puede que sea demasiado reciente o que fuera otra cosa: un trueno, un estampido sónico, una voladura en una cantera o el paso de camiones pesados pueden parecer un sismo pequeño. Vuelve a mirar dentro de 20 minutos. | ☐ |
+| Brazilian Portuguese | Se você acabou de sentir algo, pode ser recente demais ou pode ter sido outra coisa: trovão, estrondo sônico, explosão em pedreira ou caminhões pesados podem parecer um pequeno tremor. Volte a olhar daqui a 20 minutos. | ☐ |
+| German | Wenn Sie gerade eben etwas gespürt haben, ist es vielleicht noch zu neu, oder es war etwas anderes: Donner, ein Überschallknall, Sprengungen im Steinbruch oder schwere Lkw können sich wie ein kleines Beben anfühlen. Schauen Sie in 20 Minuten noch einmal nach. | ☐ |
+| French | Si vous venez de ressentir quelque chose, c’est peut-être trop récent, ou c’était autre chose : le tonnerre, un bang supersonique, un tir de carrière ou des poids lourds peuvent ressembler à un petit séisme. Revenez dans 20 minutes. | ☐ |
+
+### Did you feel it: credit and "not an alert service"
+
+**English:** Felt reports and intensities from the USGS “Did You Feel It?” system. Not an alert service.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Reportes e intensidades del sistema «Did You Feel It?» del USGS. No es un servicio de alertas: en caso de sismo fuerte, sigue las indicaciones de protección civil. | ☐ |
+| Brazilian Portuguese | Relatos e intensidades do sistema “Did You Feel It?” do USGS. Não é um serviço de alertas: num tremor forte, siga as orientações da Defesa Civil. | ☐ |
+| German | Meldungen und Intensitäten aus dem System „Did You Feel It?“ des USGS. Kein Warndienst: Folgen Sie bei einem starken Beben den Anweisungen der Behörden und des Katastrophenschutzes. | ☐ |
+| French | Témoignages et intensités du système « Did You Feel It? » de l’USGS. Ce n’est pas un service d’alerte : en cas de séisme fort, suivez les consignes des autorités et de la sécurité civile. | ☐ |
+
+### Did you feel it: how widely quakes of each size are felt
+
+**English:** Quakes this small are usually not felt, except right above them by people sitting still. / Quakes this size are often felt close to the centre, as a jolt or rattle, usually within a few dozen miles. / Quakes this size are felt over tens of miles, the larger ones a hundred miles or more away, and rarely cause more than minor damage. / Quakes this size are felt over hundreds of miles and can cause damage near the centre.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los sismos tan pequeños no suelen sentirse, salvo justo encima del epicentro y por personas quietas. / Los sismos de este tamaño suelen sentirse cerca del epicentro como una sacudida o un traqueteo, normalmente a unas pocas decenas de kilómetros como mucho. / Los sismos de este tamaño se sienten a decenas de kilómetros, los mayores a 150 km o más, y rara vez causan más que daños leves. / Los sismos de este tamaño se sienten a cientos de kilómetros y pueden causar daños cerca del epicentro. | ☐ |
+| Brazilian Portuguese | Tremores tão pequenos em geral não são sentidos, a não ser bem em cima do epicentro, por pessoas paradas. / Tremores deste tamanho costumam ser sentidos perto do epicentro, como um solavanco ou uma trepidação, em geral a no máximo algumas dezenas de quilômetros. / Tremores deste tamanho são sentidos a dezenas de quilômetros, os maiores a 150 km ou mais, e raramente causam mais que danos leves. / Tremores deste tamanho são sentidos a centenas de quilômetros e podem causar danos perto do epicentro. | ☐ |
+| German | So kleine Beben spürt man meist nicht, außer direkt darüber und in Ruhe. / Beben dieser Stärke spürt man oft nahe dem Epizentrum als Ruck oder Rütteln, meist im Umkreis von einigen Dutzend Kilometern. / Beben dieser Stärke spürt man im Umkreis von Dutzenden Kilometern, die stärkeren auch 150 km und weiter entfernt; sie verursachen selten mehr als leichte Schäden. / Beben dieser Stärke spürt man in Hunderten Kilometern Entfernung, und nahe dem Epizentrum können sie Schäden verursachen. | ☐ |
+| French | Les séismes aussi petits ne sont en général pas ressentis, sauf juste au-dessus par des personnes immobiles. / Les séismes de cette taille sont souvent ressentis près de l’épicentre, comme une secousse ou une vibration, en général dans un rayon de quelques dizaines de kilomètres. / Les séismes de cette taille sont ressentis à des dizaines de kilomètres, les plus forts à 150 km ou plus, et causent rarement plus que des dégâts légers. / Les séismes de cette taille sont ressentis à des centaines de kilomètres et peuvent causer des dégâts près de l’épicentre. | ☐ |
+
+### Did you feel it: shaking intensity II to VIII
+
+**English:** Weak, felt by a few people at rest / Weak, felt indoors, like a passing truck / Light, felt by many indoors; dishes rattle / Moderate, felt by nearly everyone; some dishes break / Strong, felt by all; furniture moves, slight damage / Very strong, damage to poorly built buildings / Severe, heavy damage to ordinary buildings
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Débil: lo notan pocas personas en reposo / Débil: se nota en interiores, como el paso de un camión / Ligero: lo notan muchas personas en interiores; vibra la vajilla / Moderado: lo nota casi todo el mundo; se rompe algo de vajilla / Fuerte: lo nota todo el mundo; se mueven los muebles, daños leves / Muy fuerte: daños en edificios mal construidos / Severo: daños graves en edificios corrientes | ☐ |
+| Brazilian Portuguese | Fraco, sentido por poucas pessoas em repouso / Fraco, sentido dentro de casa, como a passagem de um caminhão / Leve, sentido por muitos dentro de casa; a louça chacoalha / Moderado, sentido por quase todos; parte da louça quebra / Forte, sentido por todos; móveis se mexem, danos leves / Muito forte, danos em construções precárias / Severo, danos graves em construções comuns | ☐ |
+| German | Schwach, von wenigen ruhenden Personen gespürt / Schwach, in Gebäuden gespürt, wie ein vorbeifahrender Lkw / Leicht, von vielen in Gebäuden gespürt; Geschirr klirrt / Mäßig, von fast allen gespürt; etwas Geschirr zerbricht / Stark, von allen gespürt; Möbel verrutschen, leichte Schäden / Sehr stark, Schäden an schlecht gebauten Gebäuden / Schwer, große Schäden an gewöhnlichen Gebäuden | ☐ |
+| French | Faible, ressenti par quelques personnes au repos / Faible, ressenti à l’intérieur, comme le passage d’un camion / Léger, ressenti par beaucoup à l’intérieur ; la vaisselle tinte / Modéré, ressenti par presque tous ; un peu de vaisselle se brise / Fort, ressenti par tous ; les meubles bougent, dégâts légers / Très fort, dégâts aux bâtiments mal construits / Sévère, dégâts importants aux bâtiments ordinaires | ☐ |
+
+### Did you feel it: FAQ, shaking but no quake listed
+
+**English:** Small quakes can take a few minutes to appear. Shaking can also come from quarry blasts, heavy trucks, thunder, sonic booms or a building’s own movement in the wind. Check again in 10 minutes on [earthquakes today](/earthquakes); if a quake was large enough to be widely felt, it will be listed.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los sismos pequeños pueden tardar unos minutos en aparecer. La sacudida también puede deberse a voladuras en canteras, camiones pesados, truenos, estampidos sónicos o al propio movimiento del edificio con el viento. Vuelve a mirar en 10 minutos en [terremotos hoy](/es/terremotos); si el sismo fue lo bastante grande para sentirse en una zona amplia, aparecerá en la lista. | ☐ |
+| Brazilian Portuguese | Terremotos pequenos podem levar alguns minutos para aparecer. O tremor também pode vir de explosões em pedreiras, caminhões pesados, trovões, estrondos sônicos ou do próprio movimento do prédio com o vento. Olhe de novo em 10 minutos em [terremotos hoje](/pt/terremotos); se o terremoto foi grande o bastante para ser sentido numa área ampla, ele vai estar na lista. | ☐ |
+| German | Kleine Beben erscheinen oft erst nach einigen Minuten. Erschütterungen können auch von Sprengungen im Steinbruch, schweren Lkw, Donner, Überschallknallen oder der Bewegung eines Gebäudes im Wind kommen. Schauen Sie in 10 Minuten unter [Erdbeben heute](/de/erdbeben) nach; war ein Beben stark genug, um weithin gespürt zu werden, steht es dort. | ☐ |
+| French | Les petits séismes peuvent mettre quelques minutes à apparaître. Les secousses peuvent aussi venir de tirs de carrière, de poids lourds, du tonnerre, d’un bang supersonique ou du mouvement du bâtiment sous le vent. Revenez dans 10 minutes sur [séismes du jour](/fr/seismes) ; si le séisme était assez fort pour être largement ressenti, il y figurera. | ☐ |
+
+### Dark sky places: not affiliated, check access
+
+**English:** List: DarkSky International’s International Dark Sky Places, checked 25 December 2026; new places are added several times a year. DarkSky-approved lodgings are not included. Locations: © OpenStreetMap contributors (ODbL), checked by hand; large areas are placed at their middle. Not affiliated with DarkSky International; check each place’s own page for access and opening hours.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Lista: International Dark Sky Places de DarkSky International, consultada el 25 de diciembre de 2026; se añaden lugares nuevos varias veces al año. No se incluyen los alojamientos aprobados por DarkSky. Ubicaciones: © colaboradores de OpenStreetMap (ODbL), revisadas a mano; las zonas grandes se sitúan en su centro. Sin relación con DarkSky International; consulta la página de cada lugar para saber cómo llegar y su horario. | ☐ |
+| Brazilian Portuguese | Lista: International Dark Sky Places, da DarkSky International, conferida em 25 de dezembro de 2026; novos lugares entram várias vezes por ano. Hospedagens aprovadas pela DarkSky não estão incluídas. Localizações: © colaboradores do OpenStreetMap (ODbL), conferidas à mão; áreas grandes ficam marcadas no centro. Sem vínculo com a DarkSky International; veja a página de cada lugar para acesso e horários. | ☐ |
+| German | Liste: International Dark Sky Places von DarkSky International, geprüft am 25. Dezember 2026; neue Orte kommen mehrmals im Jahr hinzu. Von DarkSky anerkannte Unterkünfte sind nicht enthalten. Lage: © OpenStreetMap-Mitwirkende (ODbL), von Hand geprüft; große Gebiete sind in ihrer Mitte eingetragen. Keine Verbindung zu DarkSky International; Zugang und Öffnungszeiten finden Sie auf der Seite des jeweiligen Ortes. | ☐ |
+| French | Liste : International Dark Sky Places de DarkSky International, vérifiée le 25 décembre 2026 ; de nouveaux lieux s’y ajoutent plusieurs fois par an. Les hébergements labellisés par DarkSky ne sont pas inclus. Emplacements : © contributeurs OpenStreetMap (ODbL), vérifiés à la main ; les grandes zones sont placées en leur centre. Sans lien avec DarkSky International ; consultez la page de chaque lieu pour l’accès et les horaires. | ☐ |
+
+### Dew point: comfort scale note
+
+**English:** Data: National Weather Service station observations and forecast grid. Comfort scale as used in NWS outreach; people feel humidity differently.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Datos: observaciones de estaciones y rejilla de previsión del Servicio Meteorológico Nacional de EE. UU. La escala de confort es la que usa ese servicio en sus materiales divulgativos; cada persona siente la humedad de forma distinta. | ☐ |
+| Brazilian Portuguese | Dados: observações de estações e grade de previsão do Serviço Nacional de Meteorologia dos EUA. Escala de conforto usada nos materiais de divulgação desse serviço; cada pessoa sente a umidade de um jeito. | ☐ |
+| German | Daten: Stationsmessungen und Vorhersageraster des US-Wetterdienstes National Weather Service. Die Einteilung folgt dessen Informationsmaterial; jeder Mensch empfindet Feuchte anders. | ☐ |
+| French | Données : observations des stations et grille de prévision du National Weather Service (États-Unis). Échelle de confort reprise de ses documents d’information ; chacun ressent l’humidité différemment. | ☐ |
