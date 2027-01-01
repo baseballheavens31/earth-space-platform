@@ -2098,6 +2098,8 @@ await step('live pages: explanations that do not wait for the data', async () =>
   await go('/light-pollution?place=new-york');
   await waitMain(/sky, about Bortle|Could not read the night-lights images/);
   expect(!(await page.$$eval('main h2', (hs) => hs.some((h) => /Measuring night lights/.test(h.textContent ?? '')))), 'loading text is not a heading');
+});
+
 await step('eclipse pages: where in the world it is seen, shallow note first, FAQ', async () => {
   await go('/eclipses/2029-12-05?place=new-york');
   await waitMain(/Where in the world it can be seen/);
@@ -2117,6 +2119,8 @@ await step('eclipse pages: where in the world it is seen, shallow note first, FA
   expect(cell.length > 3, 'eclipse list has a "Seen from" column');
   await go('/fr/eclipses/2027-02-06?place=paris');
   await waitMain(/Où elle est visible dans le monde/);
+});
+
 await step('meteor shower, month and full moon pages have questions', async () => {
   await go('/meteor-showers/perseids?place=new-york');
   await waitMain(/How many Perseids can I see per hour\?/);
