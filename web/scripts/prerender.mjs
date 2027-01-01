@@ -64,13 +64,23 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 // Link-preview images: web/public/share/<slug>.png, made by tools/gen-share-cards.mjs. Crawlers need
 // absolute URLs, so the image tags are only written when the site URL is known.
 const slugFor = (path) => (path === '/' ? 'home' : path.slice(1).replace(/\//g, '-'));
+// A page without its own card uses the nearest parent section's card (a city uses the Cities card, a
+// constellation the Constellations card), then the home card, so every shared link shows a picture.
+const cardFor = (path) => {
+  const parts = path === '/' ? [] : path.slice(1).split('/');
+  for (let n = parts.length; n > 0; n--) {
+    const slug = slugFor('/' + parts.slice(0, n).join('/'));
+    if (existsSync(resolve(dist, 'share', `${slug}.png`))) return { slug, own: n === parts.length };
+  }
+  return { slug: 'home', own: path === '/' };
+};
 const imageTags = (path, alt) =>
-  site && existsSync(resolve(dist, 'share', `${slugFor(path)}.png`))
+  site && existsSync(resolve(dist, 'share', `${cardFor(path).slug}.png`))
     ? [
-        `<meta property="og:image" content="${site}/share/${slugFor(path)}.png" />`,
+        `<meta property="og:image" content="${site}/share/${cardFor(path).slug}.png" />`,
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
-        `<meta property="og:image:alt" content="${esc(alt)}" />`,
+        `<meta property="og:image:alt" content="${esc(cardFor(path).own ? alt : `${SITE_NAME}: section card over a seismograph trace on chart paper`)}" />`,
         '<meta name="twitter:card" content="summary_large_image" />',
       ]
     : ['<meta name="twitter:card" content="summary" />'];
