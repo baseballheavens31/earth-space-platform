@@ -170,7 +170,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'What visibility counts as fog?',
-      a: 'Officially, visibility under 1 km. Dense fog warnings are usually issued for visibility under about 400 m (a quarter mile).',
+      a: 'Officially, visibility under 1 km (about 0.6 mile); thinner, damp haze that still lets you see farther is called mist. US forecasters call it dense fog, and issue advisories, at a quarter mile (about 400 m) or less.',
     },
   ],
   '/snowfall-totals': [

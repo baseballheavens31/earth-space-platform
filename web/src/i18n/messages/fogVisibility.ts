@@ -109,7 +109,7 @@ const es: FogMessages = {
     },
     {
       q: '¿Qué visibilidad se considera niebla?',
-      a: 'Oficialmente, una visibilidad de menos de 1 km. Los avisos por niebla densa suelen emitirse con visibilidades de menos de unos 400 m.',
+      a: 'Oficialmente, una visibilidad de menos de 1 km; si el aire húmedo y velado aún deja ver más lejos, se llama neblina. Los avisos por niebla densa suelen emitirse con visibilidades de menos de unos 400 m.',
     },
   ],
 };
@@ -153,7 +153,7 @@ const pt: FogMessages = {
     },
     {
       q: 'Que visibilidade conta como neblina?',
-      a: 'Oficialmente, visibilidade abaixo de 1 km. Avisos de neblina densa costumam ser emitidos com visibilidade abaixo de cerca de 400 m.',
+      a: 'Oficialmente, visibilidade abaixo de 1 km; quando o ar úmido e embaçado ainda deixa ver mais longe, é névoa. Avisos de neblina densa costumam ser emitidos com visibilidade abaixo de cerca de 400 m.',
     },
   ],
 };
@@ -196,7 +196,7 @@ const de: FogMessages = {
     },
     {
       q: 'Ab welcher Sichtweite spricht man von Nebel?',
-      a: 'Offiziell bei einer Sichtweite unter 1 km. Warnungen vor dichtem Nebel gibt es meist bei Sichtweiten unter etwa 400 m.',
+      a: 'Offiziell bei einer Sichtweite unter 1 km; reicht die Sicht in der feuchten, trüben Luft weiter, spricht man von feuchtem Dunst. Warnungen vor dichtem Nebel gibt es meist bei Sichtweiten unter etwa 400 m.',
     },
   ],
 };
@@ -240,7 +240,7 @@ const fr: FogMessages = {
     },
     {
       q: 'À partir de quelle visibilité parle-t-on de brouillard ?',
-      a: 'Officiellement, quand la visibilité est inférieure à 1 km. Les avis de brouillard dense sont en général émis pour une visibilité inférieure à environ 400 m.',
+      a: 'Officiellement, quand la visibilité est inférieure à 1 km ; si l’air humide et voilé laisse voir plus loin, on parle de brume. Les avis de brouillard dense sont en général émis pour une visibilité inférieure à environ 400 m.',
     },
   ],
 };

@@ -388,7 +388,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/drought': [
     {
       q: 'Is my area in a drought?',
-      a: 'The map shows the US Drought Monitor, updated every Thursday, from D0 (abnormally dry) to D4 (exceptional drought). It combines rain, soil moisture, streams and reports from farmers and experts.',
+      a: 'The state map above colours each state by its worst level this week, from D0 (abnormally dry) to D4 (exceptional drought), and the table gives how much of it is in drought. The U.S. Drought Monitor, updated every Thursday, draws the same levels down to county detail on its own map at droughtmonitor.unl.edu.',
     },
     {
       q: 'What do the drought levels mean?',
@@ -396,7 +396,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Will the drought get better?',
-      a: 'See the official outlook for the next month and season on [drought outlook](/drought-outlook).',
+      a: 'NOAA’s Climate Prediction Center publishes a monthly and a three-month outlook of where drought is likely to develop, persist, improve or end; see it for your place on [drought outlook](/drought-outlook). Ending a drought usually takes weeks to months of above-normal rain or snow, not a single storm.',
     },
   ],
   '/drought-outlook': [

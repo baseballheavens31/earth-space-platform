@@ -257,7 +257,7 @@ const es: LightTimeMessages = {
   faq: [
     {
       q: '¿Cuánto tarda la luz del Sol en llegar a la Tierra?',
-      a: 'Unos 8 minutos y 20 segundos de media, con una variación de unos 8 segundos a lo largo del año porque cambia la distancia de la Tierra al Sol.',
+      a: 'Unos 8 minutos y 20 segundos de media: desde unos 8 minutos y 10 segundos a principios de enero, cuando la Tierra está más cerca del Sol, hasta unos 8 minutos y 27 segundos a principios de julio, cuando está más lejos.',
     },
     { q: '¿Cuánto es un año luz?', a: 'Unos 9,46 billones de kilómetros, la distancia que recorre la luz en un año.' },
     {
@@ -350,7 +350,7 @@ const pt: LightTimeMessages = {
   faq: [
     {
       q: 'Quanto tempo a luz do Sol leva para chegar à Terra?',
-      a: 'Cerca de 8 minutos e 20 segundos, em média, variando uns 8 segundos ao longo do ano conforme muda a distância da Terra ao Sol.',
+      a: 'Cerca de 8 minutos e 20 segundos, em média: de uns 8 minutos e 10 segundos no começo de janeiro, quando a Terra está mais perto do Sol, a uns 8 minutos e 27 segundos no começo de julho, quando está mais longe.',
     },
     { q: 'Quanto é um ano-luz?', a: 'Cerca de 9,46 trilhões de quilômetros, a distância que a luz percorre em um ano.' },
     {
@@ -447,7 +447,7 @@ const de: LightTimeMessages = {
   faq: [
     {
       q: 'Wie lange braucht das Licht von der Sonne zur Erde?',
-      a: 'Im Mittel etwa 8 Minuten 20 Sekunden; im Lauf des Jahres schwankt das um etwa 8 Sekunden, weil sich der Abstand der Erde zur Sonne ändert.',
+      a: 'Im Mittel etwa 8 Minuten 20 Sekunden: von etwa 8 Minuten 10 Sekunden Anfang Januar, wenn die Erde der Sonne am nächsten ist, bis etwa 8 Minuten 27 Sekunden Anfang Juli, wenn sie am weitesten entfernt ist.',
     },
     { q: 'Wie weit ist ein Lichtjahr?', a: 'Etwa 9,46 Billionen Kilometer, die Strecke, die Licht in einem Jahr zurücklegt.' },
     {
@@ -540,7 +540,7 @@ const fr: LightTimeMessages = {
   faq: [
     {
       q: 'Combien de temps met la lumière du Soleil pour arriver sur Terre ?',
-      a: 'Environ 8 minutes 20 secondes en moyenne, avec une variation d’environ 8 secondes au fil de l’année, car la distance de la Terre au Soleil change.',
+      a: 'Environ 8 minutes 20 secondes en moyenne : d’environ 8 minutes 10 secondes début janvier, quand la Terre est au plus près du Soleil, à environ 8 minutes 27 secondes début juillet, quand elle en est au plus loin.',
     },
     { q: 'Combien mesure une année-lumière ?', a: 'Environ 9 460 milliards de kilomètres, la distance que parcourt la lumière en un an.' },
     {

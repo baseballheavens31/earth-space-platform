@@ -828,9 +828,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/barometric-pressure',
-    title: 'Barometric pressure near me: now and the last 48 hours',
+    title: 'Barometric pressure near me: last 48 hours and 3-day outlook',
     description:
-      'Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.',
+      'Air pressure now for any place, whether it is rising or falling, the last two days and the next three on one chart, and what the changes mean.',
   },
   {
     path: '/wet-bulb-temperature',
