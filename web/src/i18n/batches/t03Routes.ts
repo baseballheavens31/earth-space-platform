@@ -6,6 +6,8 @@ const QuakeSizeComparerPage = lazyPage(() => import('../../pages/QuakeSizeCompar
 const EarthFromSpacePage = lazyPage(() => import('../../pages/EarthFromSpacePage'));
 const ElevationPage = lazyPage(() => import('../../pages/ElevationPage'));
 const ElNinoPage = lazyPage(() => import('../../pages/ElNinoPage'));
+const EarthquakeHistoryPage = lazyPage(() => import('../../pages/EarthquakeHistoryPage'));
+const EarthquakeRiskPage = lazyPage(() => import('../../pages/EarthquakeRiskPage'));
 
 export const T03_ROUTES: [path: string, page: LazyPage][] = [
   ['es/capas-de-la-tierra', EarthLayersPage],
@@ -28,4 +30,12 @@ export const T03_ROUTES: [path: string, page: LazyPage][] = [
   ['pt/fenomeno-el-nino', ElNinoPage],
   ['de/el-nino', ElNinoPage],
   ['fr/el-nino', ElNinoPage],
+  ['es/historial-de-terremotos', EarthquakeHistoryPage],
+  ['pt/historico-de-terremotos', EarthquakeHistoryPage],
+  ['de/historische-erdbeben', EarthquakeHistoryPage],
+  ['fr/historique-des-seismes', EarthquakeHistoryPage],
+  ['es/riesgo-sismico', EarthquakeRiskPage],
+  ['pt/risco-sismico', EarthquakeRiskPage],
+  ['de/erdbebenrisiko', EarthquakeRiskPage],
+  ['fr/risque-sismique', EarthquakeRiskPage],
 ];
