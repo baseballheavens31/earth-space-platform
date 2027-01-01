@@ -16,6 +16,7 @@ import { cityName } from '../i18n/places';
 import { compass8 } from '../lib/moonTimes';
 import { constellationTonight, deepSkyIn, dsoGear, hopAt, neighbours, ORIGIN, signpost, sizeRank, type Relative } from '../lib/constellationGuide';
 import { tonightMoment } from '../lib/constellationsTonight';
+import { constellationStory } from '../lib/constellationStories';
 import { starColour, starDistance } from '../lib/starFacts';
 
 function Chart({ c, label }: { c: Constellation; label: string }) {
@@ -115,6 +116,7 @@ export default function ConstellationPage() {
   const raH = c.ra / 15;
   const size = sizeRank(c.abbr);
   const origin = ORIGIN[c.abbr];
+  const story = constellationStory(c.slug, locale);
   const near = neighbours(c.abbr)
     .map((a) => all.find((x) => x.abbr === a))
     .filter((x): x is (typeof all)[number] => !!x);
@@ -253,6 +255,15 @@ export default function ConstellationPage() {
           {m.inEnglish} {m.findingEnd}
         </p>
       </section>
+
+      {story && (
+        <section aria-labelledby="story-heading" className="mt-12 max-w-prose">
+          <h2 id="story-heading" className="text-2xl">
+            {m.storyHeading}
+          </h2>
+          <p className="mt-3">{story}</p>
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 id="stars-heading" className="text-2xl">
