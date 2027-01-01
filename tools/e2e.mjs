@@ -1920,6 +1920,34 @@ await step('feels-like: wind chill and frostbite risk now for the place', async 
   expect(/Wind chill|does not apply/.test(await page.$eval('#frost-now-result', (e) => e.textContent)), 'risk line shown');
 });
 
+await step('custom place: time zone from coordinates (Abuja)', async () => {
+  await go('/wildfires?lat=9.10&lon=7.45&name=Abuja');
+  await waitMain(/the time zone of Abuja, the nearest city we know/);
+  const t = await text('main');
+  expect(/Africa\/Lagos/.test(t) && !/your device's time zone/.test(t), 'Abuja times in Africa/Lagos, not the browser zone');
+});
+
+await step('custom place: mid-ocean point uses an approximate UTC offset', async () => {
+  await go('/air-quality?lat=0&lon=-30&name=Mid%20Atlantic');
+  await waitMain(/UTC−2, approximate/);
+  expect(!/your device's time zone/.test(await text('main')), 'no browser-zone fallback at sea');
+});
+
+await step('translations t14: people in space', async () => {
+  await go('/es/cuantas-personas-hay-en-el-espacio');
+  await waitMain(/¿Cuántas personas hay en el espacio ahora mismo\?/);
+  await waitMain(/Por agencia: /);
+  let t = await mainText();
+  expect(/Por estación: .*Estación Espacial Internacional \(\d+\)/.test(t), 'es station summary');
+  expect(/\d+ vuelos?/.test(t) && !/ flights?\b/.test(t), 'es flight counts translated');
+  await go('/de/wie-viele-menschen-sind-im-weltall');
+  await waitMain(/Wie viele Menschen sind gerade im Weltall\?/);
+  await waitMain(/Nach Agentur: /);
+  await go('/fr/combien-de-personnes-dans-l-espace');
+  await waitMain(/Combien de personnes sont dans l’espace en ce moment \?/);
+  await waitMain(/Par agence : /);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
