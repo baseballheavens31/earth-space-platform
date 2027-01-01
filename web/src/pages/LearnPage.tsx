@@ -170,6 +170,10 @@ export default function LearnPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-8 max-w-prose">
+          Teaching a class? The <Link to="/for-teachers">earth and space science lesson plans</Link> turn these pages and the live maps into ready-to-use
+          activities for grades 3 to 12, with discussion questions and NGSS codes.
+        </p>
       </section>
     </div>
   );

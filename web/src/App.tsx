@@ -46,6 +46,7 @@ const WidgetsPage = lazyPage(() => import('./pages/WidgetsPage'));
 const HurricaneHistoryPage = lazyPage(() => import('./pages/HurricaneHistoryPage'));
 const SpacecraftPage = lazyPage(() => import('./pages/SpacecraftPage'));
 const LearnPage = lazyPage(() => import('./pages/LearnPage'));
+const ForTeachersPage = lazyPage(() => import('./pages/ForTeachersPage'));
 const IntlHurricanesPage = lazyPage(() => import('./pages/intl/IntlHurricanesPage'));
 const AboutPage = lazyPage(() => import('./pages/legal/AboutPage'));
 const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
@@ -133,6 +134,7 @@ const DewPointPage = lazyPage(() => import('./pages/DewPointPage'));
 const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
+const AstronomyCalendarPage = lazyPage(() => import('./pages/AstronomyCalendarPage'));
 const PlanetaryAlignmentPage = lazyPage(() => import('./pages/PlanetaryAlignmentPage'));
 const PlanetaryKIndexPage = lazyPage(() => import('./pages/PlanetaryKIndexPage'));
 const PlanetaryNebulaPage = lazyPage(() => import('./pages/PlanetaryNebulaPage'));
@@ -199,6 +201,7 @@ const AsteroidsPage = lazyPage(() => import('./pages/AsteroidsPage'));
 const SatellitesPage = lazyPage(() => import('./pages/SatellitesPage'), 'Loading the pass calculator…');
 const EventsPage = lazyPage(() => import('./pages/EventsPage'));
 const PlacePage = lazyPage(() => import('./pages/PlacePage'));
+const MyPlacesPage = lazyPage(() => import('./pages/MyPlacesPage'));
 const ClimatePage = lazyPage(() => import('./pages/ClimatePage'));
 const VolcanoesPage = lazyPage(() => import('./pages/VolcanoesPage'));
 const CoveragePage = lazyPage(() => import('./pages/CoveragePage'));
@@ -223,6 +226,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['golden-hour', LightPage],
   ['wildlife', WildlifePage],
   ['place', PlacePage],
+  ['my-places', MyPlacesPage],
   ['asteroids', AsteroidsPage],
   ['iss-tracker', SatellitesPage],
   ['sky-tonight', SkyPage],
@@ -274,6 +278,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['milky-way-calendar', MilkyWayCalendarPage],
   ['retrograde', RetrogradePage],
   ['planet-conjunctions', ConjunctionsPage],
+  ['astronomy-calendar', AstronomyCalendarPage],
   ['planetary-alignment', PlanetaryAlignmentPage],
   ['planetary-k-index', PlanetaryKIndexPage],
   ['planetary-nebula', PlanetaryNebulaPage],
@@ -522,6 +527,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fr/eclipses', IntlEclipsesPage],
   ['fr/eclipses/:date', EclipseEventPage],
   ['learn', LearnPage],
+  ['for-teachers', ForTeachersPage],
   ['spacecraft', SpacecraftPage],
   ['hurricane-history', HurricaneHistoryPage],
   ['widgets', WidgetsPage],

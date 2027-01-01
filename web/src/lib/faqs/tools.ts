@@ -1,6 +1,46 @@
 import type { Faq } from './index';
 
 export const TOOLS: Record<string, Faq[]> = {
+  '/my-places': [
+    {
+      q: 'How do I save a place?',
+      a: 'Choose a place in the place picker on any page, by city, with your location or by coordinates, then press the Save button next to its name. You can save up to 8 places.',
+    },
+    {
+      q: 'Where are my saved places kept?',
+      a: 'Only in this browser, in its local storage. There is no account and the site does not store them; another browser or device will not see them, and clearing site data removes them.',
+    },
+    {
+      q: 'What does the default place do?',
+      a: 'The first saved place is the default: pages opened without a place in their address show it. Move another place to the top with the arrow buttons to make it the default.',
+    },
+    {
+      q: 'Why are there no official alerts for some places?',
+      a: 'The alerts shown come from the US National Weather Service, which covers the US and its territories. Elsewhere, check your national weather service.',
+    },
+  ],
+  '/for-teachers': [
+    {
+      q: 'Can I copy these lessons for my class?',
+      a: 'Yes. The lesson text is free to use in classrooms: print it, paste it into a worksheet or share a lesson’s link with students. A mention of Planetary Now is appreciated. The data on the linked pages belongs to the agencies that publish it, credited on each page and on the [sources page](/methodology).',
+    },
+    {
+      q: 'Do students need an account or an app?',
+      a: 'No. There is nothing to sign up for or install, and no ads. The pages run in any up-to-date web browser on laptops, Chromebooks, tablets and phones. Students can choose a city from the list rather than share their location.',
+    },
+    {
+      q: 'Why do the numbers my class sees differ from what I saw when planning?',
+      a: 'Most pages show live data: earthquakes, buoy readings, air pressure and space station passes change by the hour, and sky positions change with the date. The lessons never quote a live number, so open the pages on the day and have students note the date and time of what they record.',
+    },
+    {
+      q: 'Which standards do the lessons support?',
+      a: 'Each lesson lists the Next Generation Science Standards performance expectations it can help with, by code (for example MS-ESS1-1 for Moon phases, eclipses and seasons), with a short description in our own words. Check the full wording and your own state’s standards before using a lesson for assessment.',
+    },
+    {
+      q: 'Is the site safe to use for watching an eclipse with students?',
+      a: 'The site tells you when and how much of the Sun is covered; it cannot make looking safe. Never look at the Sun without eclipse glasses or viewers that meet the ISO 12312-2 standard; a pinhole projector is a safe way for a whole class to watch.',
+    },
+  ],
   '/learn': [
     {
       q: 'Are these quizzes free?',

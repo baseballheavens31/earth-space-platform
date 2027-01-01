@@ -1231,3 +1231,15 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - AirNow: sign-up form filled in Chrome (user name planetarynow, hello@planetarynow.com); the owner types last name and password and submits. Then set AIRNOW_API_KEY as a Supabase secret and deploy the `airnow` function (check whether it is deployed). Owner agreed to the AirNow Data Use Guidelines: label readings preliminary, credit reporting agencies and EPA AirNow, show values unchanged, notify AirNow after launch.
 - Search Console and Bing: not wanted.
 - Indexing: still off; needs the owner's explicit go-ahead.
+
+## My places (2027-01-01)
+
+`/my-places` (noindex, not in the sitemap): a compact card per saved place (up to 8, kept in localStorage only; the current place when none are saved) with local time, sunrise/sunset, Moon and dark hours tonight, OVATION aurora chance (`aurora_at`), Open-Meteo weather now and today's high/low (the worldwide forecast's query; its `timezone` gives custom places a time zone), earthquakes M2.5+ within 500 km from one shared USGS 7-day feed, and NWS alerts inside NWS coverage ("US only" elsewhere). Move up/down and remove buttons with a polite live message; cards mount as they scroll into view; each row has its own loading and error text. Logic in `web/src/lib/myPlaces.ts` (tests), `tonightWindow` moved into `lib/darkSky.ts` (AuroraTonight uses it). Linked from the place picker's saved places ("All saved places side by side", five languages), the footer and /place.
+
+## Round 170 (1 Jan 2027): calendar, my places, teachers
+
+- /astronomy-calendar: every sky event of the year in the visitor's time zone (astronomy-engine and the site's own tables), filters, next up, .ics per event and for the year (`lib/astroCalendar.ts`, `lib/ics.ts`). Opens on the same year as its title (routeMeta `Y`).
+- /my-places (noindex): saved places side by side (time, sun, sky tonight, aurora, weather, quakes, NWS alerts in the US). Device-only storage; weather from Open-Meteo for all points (adds to the Open-Meteo use to settle before ads).
+- /for-teachers: 17 lessons on live pages, grade filter, NGSS codes verified on nextgenscience.org, print layout.
+- Frostbite times and wind chill chart for /feels-like-temperature: in progress (branch ft-f3).
+- Checks: 1,030 unit tests, build (7,195 pages, three checks), no broken links, accessibility on the new pages, all e2e steps.

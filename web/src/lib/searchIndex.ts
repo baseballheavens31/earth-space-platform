@@ -4,6 +4,7 @@ import { simpleRoutes } from './simpleRoutes';
 
 /** Extra words people use for each page, beyond its title and description. */
 const PAGE_KEYWORDS: Record<string, string[]> = {
+  '/my-places': ['saved places', 'my locations', 'favorite places', 'favourites', 'compare places', 'several places'],
   '/place': ['my location', 'near me', 'local', 'weather', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
   '/aurora-forecast': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
   '/sky-tonight': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
@@ -34,10 +35,12 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/sky-chart': ["star chart", "star map", "night sky", "constellations", "what star is that", "sky map"],
   '/hurricane-history': ["hurricane history", "hurricanes near me", "past hurricanes", "hurdat", "storm history", "how often hurricanes"],
   '/spacecraft': ["voyager", "voyager 1", "where is voyager", "spacecraft distance", "new horizons", "jwst", "parker solar probe", "pioneer"],
+  '/for-teachers': ["teachers", "lesson plans", "lessons", "classroom", "school", "ngss", "earth science lesson", "space science lesson", "worksheet", "activities"],
   '/learn': ["quiz", "earth science quiz", "space quiz", "learn", "explainer", "trivia"],
   '/moon-calendar': ["moon calendar", "moon phase calendar", "lunar calendar", "moon phases this month", "new moon"],
   '/sunrise-sunset': ["sunrise", "sunset", "sunrise sunset times", "day length", "daylight hours", "sunset time"],
   '/month': ["this month", "month in review", "what happened this month", "sky events this month", "earthquakes this month", "monthly roundup"],
+  '/astronomy-calendar': ["astronomy calendar", "astronomical events this year", "sky events calendar", "stargazing calendar", "celestial events", "add to calendar", "ics"],
   '/night-sky': ["night sky this month", "what is in the sky tonight", "planets this month", "visible planets", "sky guide"],
   '/earthquake-history': ["earthquake history", "earthquakes near me", "past earthquakes", "biggest earthquake", "earthquake records"],
   '/wildfires': ["wildfire", "wildfires near me", "fire map", "forest fire", "fires today", "containment"],

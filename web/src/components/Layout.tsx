@@ -285,7 +285,7 @@ export function Layout() {
           ) : (
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4">
               {[
-                { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, ...EARTH_LINKS] },
+                { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, { to: '/my-places', label: 'My saved places' }, ...EARTH_LINKS] },
                 {
                   title: 'Space',
                   links: [
@@ -299,6 +299,7 @@ export function Layout() {
                   title: 'This site',
                   links: [
                     { to: '/about', label: 'About' },
+                    { to: '/for-teachers', label: 'For teachers' },
                     ...(TIP_URL ? [{ to: '/support', label: 'Support the site' }] : []),
                     { to: '/privacy', label: 'Privacy' },
                     { to: '/terms', label: 'Terms of use' },

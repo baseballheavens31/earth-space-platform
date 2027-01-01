@@ -59,6 +59,14 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'One page for any place: aurora chances tonight, the next space station pass, the sky, and earthquakes, floods and fires nearby.',
   },
   {
+    path: '/my-places',
+    title: 'My places: all your saved places side by side',
+    description:
+      'Your saved places on one page: local time, sunrise and sunset, tonight’s sky and aurora chance, the weather, nearby earthquakes and alerts.',
+    // Personal: it shows only what this browser saved, so there is nothing for search engines.
+    noindex: true,
+  },
+  {
     path: '/meteor-showers',
     title: `Meteor showers ${Y}: dates, peaks and best times`,
     description: `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,
@@ -259,6 +267,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
     title: 'Earth and space quizzes and explainers',
     description:
       'Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.',
+  },
+  {
+    path: '/for-teachers',
+    title: 'Earth and space science lesson plans with live data',
+    description:
+      'Free lessons for grades 3 to 12 built on live USGS, NOAA and NASA data: steps, questions and NGSS codes for earthquakes, weather, the Moon, planets and more.',
   },
   {
     path: '/es',
@@ -1088,6 +1102,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/seasons',
     title: `Solstices and equinoxes ${Y}: dates, times, day length`,
     description: `When the ${Y} solstices and equinoxes happen in your time zone, which season you are in, how the daylight is changing and how long each day is.`,
+  },
+  {
+    path: '/astronomy-calendar',
+    title: `Astronomy calendar ${Y}: every sky event, in your time zone`,
+    description: `Every astronomy event of ${Y} in date order: full and new moons, meteor showers, eclipses, equinoxes, oppositions and conjunctions, with calendar files.`,
   },
   {
     path: '/full-moons',

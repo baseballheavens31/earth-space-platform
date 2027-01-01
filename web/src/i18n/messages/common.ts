@@ -67,6 +67,7 @@ const en = {
     remove: (name: string) => `Remove ${name} from saved places`,
     save: (name: string) => `Save ${name}`,
     makeDefault: (name: string) => `Make ${name} the default`,
+    seeAll: 'All saved places side by side',
   },
 };
 
@@ -168,6 +169,7 @@ const es: CommonMessages = {
     remove: (name) => `Quitar ${name} de los lugares guardados`,
     save: (name) => `Guardar ${name}`,
     makeDefault: (name) => `Usar ${name} como predeterminado`,
+    seeAll: 'Todos tus lugares guardados (en inglés)',
   },
 };
 
@@ -265,6 +267,7 @@ const pt: CommonMessages = {
     remove: (name) => `Remover ${name} dos locais salvos`,
     save: (name) => `Salvar ${name}`,
     makeDefault: (name) => `Usar ${name} como padrão`,
+    seeAll: 'Todos os seus lugares salvos (em inglês)',
   },
 };
 
@@ -362,6 +365,7 @@ const de: CommonMessages = {
     remove: (name) => `${name} aus den gespeicherten Orten entfernen`,
     save: (name) => `${name} speichern`,
     makeDefault: (name) => `${name} als Standard festlegen`,
+    seeAll: 'Alle gespeicherten Orte (auf Englisch)',
   },
 };
 
@@ -460,6 +464,7 @@ const fr: CommonMessages = {
     remove: (name) => `Retirer ${name} des lieux enregistrés`,
     save: (name) => `Enregistrer ${name}`,
     makeDefault: (name) => `Faire de ${name} le lieu par défaut`,
+    seeAll: 'Tous vos lieux enregistrés (en anglais)',
   },
 };
 

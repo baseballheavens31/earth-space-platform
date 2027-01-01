@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
-import { cloudsIn, cloudWord, darkWindow, moonTonight } from '../lib/darkSky';
-import { localMidnight } from '../lib/localDate';
+import { cloudsIn, cloudWord, moonTonight, tonightWindow } from '../lib/darkSky';
 import { LOCALES, type Locale } from '../i18n/locales';
 import { formats } from '../i18n/format';
 import { AURORA_TONIGHT_MESSAGES } from '../i18n/messages/auroraTonight';
@@ -31,16 +30,7 @@ export function AuroraTonight({
   const [clouds, setClouds] = useState<{ times: number[]; cover: (number | null)[] } | null | 'error'>(null);
 
   // Before dawn, "tonight" is the night already under way.
-  const window = useMemo(() => {
-    const [y, mo, d] = new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? 'UTC' }).format(now).split('-').map(Number) as [
-      number,
-      number,
-      number,
-    ];
-    const today = darkWindow(lat, lon, localMidnight(y, mo, d, tz), localMidnight(y, mo, d + 1, tz));
-    const yesterday = darkWindow(lat, lon, localMidnight(y, mo, d - 1, tz), localMidnight(y, mo, d, tz));
-    return yesterday.to && yesterday.to > now ? yesterday : today;
-  }, [lat, lon, tz, now]);
+  const window = useMemo(() => tonightWindow(lat, lon, tz, now), [lat, lon, tz, now]);
 
   useEffect(() => {
     const ctl = new AbortController();

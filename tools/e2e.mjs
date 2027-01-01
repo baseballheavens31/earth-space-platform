@@ -66,7 +66,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 155 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 156 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -577,7 +577,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 88 : 67), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 88 : 68), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -736,6 +736,17 @@ await step('learn: a quiz runs to a score', async () => {
   }
   await waitMain(/You got \d of \d/);
   expect(page.url().includes('quiz=earthquakes'), 'quiz not in URL');
+});
+
+await step('for teachers: lessons, grade filter and lesson anchors', async () => {
+  await go('/for-teachers');
+  await waitMain(/Why did this week’s biggest earthquakes happen/);
+  const all = await page.$$eval('main article.lesson', (a) => a.length);
+  expect(all >= 12, `only ${all} lessons`);
+  expect((await page.$$eval('main article.lesson a[href^="#"]', (a) => a.length)) === all, 'each lesson has its own link');
+  await page.click('xpath/.//main//label[contains(., "Grades 9–12")]');
+  await page.waitForFunction((n) => document.querySelectorAll('main article.lesson').length < n, {}, all);
+  expect((await page.$('#predicting-orbits')) !== null && (await page.$('#weather-by-season')) === null, 'grade filter keeps 9–12 lessons only');
 });
 
 await step('widgets page and embeds render on their own', async () => {
@@ -1870,6 +1881,28 @@ await step('translations: city and country FAQ', async () => {
   await go('/de/staedte/united-states'); await waitMain(/Vereinigte Staaten: Welche Zeitzone gilt dort\?/);
   expect(/die Uhren werden am \d+\. März eine Stunde vorgestellt/.test(await mainText()), 'de country FAQ clocks');
   await go('/fr/villes/egypt/cairo'); await waitMain(/au Caire/);
+});
+
+await step('astronomy calendar: year list, filters and next up', async () => {
+  await go('/astronomy-calendar?place=new-york');
+  await waitMain(/Astronomy calendar 20\d\d/);
+  await waitMain(/Showing \d+ of \d+ events/);
+  const t = await mainText();
+  expect(/Next up/.test(t) && /March equinox/.test(t) && /Full Moon: /.test(t) && /meteor shower peaks/.test(t), 'next up and event kinds');
+  expect(/America\/New York time zone/.test(t), 'time zone note');
+  const before = (await page.$$('li button[aria-label^="Add "]')).length;
+  await page.click('fieldset label:first-of-type input[type=checkbox]');
+  const after = (await page.$$('li button[aria-label^="Add "]')).length;
+  expect(after < before, `moon filter hides events (${before} -> ${after})`);
+});
+
+await step('astronomy calendar: next year button', async () => {
+  await go('/astronomy-calendar?place=london');
+  await waitMain(/Astronomy calendar 20\d\d/);
+  const y = Number((await page.$eval('h1', (h) => h.textContent ?? '')).match(/\d{4}/)[0]);
+  await page.click('button[aria-label^="Next year"]');
+  await waitMain(new RegExp(`Astronomy calendar ${y + 1}`));
+  expect(page.url().includes(`year=${y + 1}`), 'year in the address');
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {
@@ -3612,6 +3645,39 @@ await step('iss transits: safety note and a computed answer', async () => {
   await go('/iss-transits?place=new-york');
   await waitMain(/certified solar filter/);
   await waitMain(/(transits?|No transits) within 30 miles of New York in the next 7 days/);
+});
+
+await step('my places: save two places, both cards render, reorder and remove', async () => {
+  await go('/place?place=new-york');
+  await page.evaluate(() => localStorage.removeItem('esi-saved-places'));
+  const save = (name) => page.$$eval('button', (bs, n) => bs.find((b) => b.textContent?.trim() === `Save ${n}`)?.click(), name);
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Save New York'));
+  await save('New York');
+  await go('/place?place=london');
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Save London'));
+  await save('London');
+  expect(!!(await page.$('a[href="/my-places"]')), 'picker links to my places');
+  await go('/my-places');
+  await waitMain(/2 saved places/);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(() => document.querySelectorAll('article[data-place-card]').length === 2);
+  const names = () => page.$$eval('article[data-place-card]', (as) => as.map((a) => a.getAttribute('data-place-card')));
+  expect((await names()).join() === 'New York,London', `order: ${(await names()).join()}`);
+  await waitMain(/Wind Advisory/);
+  await waitMain(/US only: this site shows National Weather Service alerts/);
+  await waitMain(/Sunrise \d{1,2}:\d\d\s[AP]M, sunset \d{1,2}:\d\d\s[AP]M[\s\S]*Sunrise \d{1,2}:\d\d\s[AP]M, sunset/);
+  await page.waitForFunction(() => (document.querySelector('main')?.textContent?.match(/in the past 24 hours, \d+ in the past 7 days/g) ?? []).length === 2);
+  await page.waitForFunction(() => (document.querySelector('main')?.textContent?.match(/Today: high -?\d+ °C/g) ?? []).length === 2);
+  expect(!!(await page.$('article[data-place-card="London"] a[href="/world-weather?place=london"]')), 'London links to its full forecast');
+  await page.click('button[aria-label="Move London up"]');
+  await page.waitForFunction(() => document.querySelector('article[data-place-card]')?.getAttribute('data-place-card') === 'London');
+  await page.click('button[aria-label="Remove New York from saved places"]');
+  await waitMain(/1 saved place(?!s)/);
+  await page.click('button[aria-label="Remove London from saved places"]');
+  await waitMain(/No saved places yet/);
+  await page.waitForSelector('article[data-place-card]');
+  await page.evaluate(() => localStorage.removeItem('esi-saved-places'));
 });
 
 await step('theme switch toggles and persists', async () => {

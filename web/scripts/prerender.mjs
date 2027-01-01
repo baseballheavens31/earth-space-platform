@@ -187,6 +187,7 @@ const PARENT = {
   '/moon-calendar': '/sky-tonight',
   '/sunrise-sunset': '/sky-tonight',
   '/night-sky': '/sky-tonight',
+  '/astronomy-calendar': '/sky-tonight',
   '/spacecraft': '/planets',
   '/es/terremotos': '/es',
   '/es/luna': '/es',
