@@ -2034,6 +2034,17 @@ await step('growing degree days: station totals, month table and calculator', as
   await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
   await go('/growing-degree-days?place=london');
   await waitMain(/none reporting near London/, 30000);
+await step('largest earthquakes: answer, filters and table', async () => {
+  await go('/largest-earthquakes');
+  await waitMain(/largest ever measured/);
+  expect((await page.$$eval('h1', (h) => h.length)) === 1, 'one h1');
+  expect(/magnitude 9\.5/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'direct answer names the 9.5');
+  await page.waitForFunction(() => document.querySelectorAll('main [aria-pressed]').length >= 6 || /unavailable/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+await step('earthquakes per year: typical-year table', async () => {
+  await go('/earthquakes-per-year');
+  await waitMain(/The short answer/);
+  await page.waitForFunction(() => [...document.querySelectorAll('main table')].some((t) => /Typical year/.test(t.textContent ?? '') && t.querySelectorAll('tbody tr').length === 5), { timeout: 15000 });
+  expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {
