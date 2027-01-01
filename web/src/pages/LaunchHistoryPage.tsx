@@ -171,7 +171,10 @@ export default function LaunchHistoryPage() {
   const [company, setCompany] = useState('all');
   const [outcome, setOutcome] = useState('all');
   const list: Launch[] = data?.launches ?? [];
-  const thisYear = new Date().getUTCFullYear();
+  const nowYear = new Date().getUTCFullYear();
+  // Early in January, before the new year's first launch, show last year's total rather than "0 launches".
+  const closedYear = !list.some((l) => l.net.startsWith(String(nowYear)));
+  const thisYear = closedYear ? nowYear - 1 : nowYear;
   const yearLaunches = list.filter((l) => l.net.startsWith(String(thisYear)));
   const yearCount = list.find((l) => l.net.startsWith(String(thisYear)) && l.yearCount !== null)?.yearCount ?? null;
   const countries = useMemo(() => tally(list, (l) => l.country), [list]);
@@ -210,7 +213,7 @@ export default function LaunchHistoryPage() {
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {yearCount !== null ? m.yearCount(yearCount, thisYear) : m.yearListed(yearLaunches.length, thisYear)}
+              {yearCount !== null ? (closedYear ? m.yearTotal : m.yearCount)(yearCount, thisYear) : m.yearListed(yearLaunches.length, thisYear)}
             </h2>
             <p className="mt-2">
               {m.summary(

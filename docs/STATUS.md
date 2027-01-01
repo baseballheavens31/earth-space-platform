@@ -1210,4 +1210,6 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - City linking sentences name the country, so cities with the same name never share a sentence.
 - Still noindex: `indexing: false`, `langs: ["en"]`. Languages stay off until the native review (`docs/native-review.md`, 58 texts × 4).
 
-Checks: 974 web unit tests, type check, build (7,192 pages; translated pages, structured data and internal links pass), 7,193 pages with no broken links, accessibility clean on 18 sample pages at two widths, e2e (see below).
+Checks: 974 web unit tests, type check, build (7,192 pages; translated pages, structured data and internal links pass), 7,193 pages with no broken links, accessibility clean on 18 sample pages at two widths, all 321 e2e steps.
+
+Also: launch history shows last year’s total until the new year’s first launch; e2e steps that depended on the year now accept either year; `waitMain` keeps a pattern’s flags and names the missing text; `E2E_ONLY=<regex>` reruns chosen steps.

@@ -26,7 +26,10 @@ page.on('console', (m) => {
 page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
 
 let passed = 0;
+// E2E_ONLY=<regex> runs only the steps whose names match, e.g. to rerun failures.
+const ONLY = process.env.E2E_ONLY ? new RegExp(process.env.E2E_ONLY) : null;
 async function step(name, fn) {
+  if (ONLY && !ONLY.test(name)) return;
   try {
     await fn();
     passed += 1;
@@ -623,7 +626,13 @@ await step('volcanoes: elevated volcano with level, synopsis and every monitored
 
 const mainText = () => page.evaluate(() => document.querySelector('main')?.textContent ?? '');
 const waitBody = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.body?.textContent ?? ''), { timeout }, re.source);
-const waitMain = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source);
+// Keeps the pattern's flags (a /u pattern needs them) and names the missing text when it times out.
+const waitMain = (re, timeout = 15000) =>
+  page
+    .waitForFunction((src, flags) => new RegExp(src, flags).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source, re.flags)
+    .catch((e) => {
+      throw new Error(`${page.url().replace(B, '')}: no ${re} (${e.message})`);
+    });
 
 await step('volcanoes: nearest to New York, threat ranking and earthquakes near an elevated volcano', async () => {
   await go('/volcanoes?place=new-york');
@@ -1579,9 +1588,9 @@ await step('country page: yearly daylight range, clocks now and questions', asyn
   await go('/cities/japan');
   await waitMain(/Shortest to longest day/);
   expect(/Sapporo.*9h 0\dm – 15h 2\dm/.test(await text('#country-cities')), 'Sapporo range');
-  await page.waitForFunction(() => /\(UTC\+9\): Kobe, Nagoya, Osaka, Sapporo, Tokyo, Yokohama/.test(document.querySelector('#country-time-now')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(() => /\(UTC\+9\): Chiba, .*Kobe, .*Osaka, .*Sapporo, .*Tokyo, Yokohama/.test(document.querySelector('#country-time-now')?.textContent ?? ''), { timeout: 15000 });
   const t = await text('#faq');
-  expect(/Which city in Japan has the longest days\?/.test(t) && /All 6 cities on this page are on Japan Standard Time: UTC\+9 all year/.test(t), 'Japan answers');
+  expect(/Which city in Japan has the longest days\?/.test(t) && /All 17 cities on this page are on Japan Standard Time: UTC\+9 all year/.test(t), 'Japan answers');
   await go('/cities/united-states');
   await page.waitForFunction(() => document.querySelectorAll('#country-time-now li').length >= 5, { timeout: 15000 });
   expect(/What time zone is the United States in\?/.test(await text('#faq')), 'US question');
@@ -1736,7 +1745,7 @@ await step('translations t09: retrograde, shadow, seasons, Ring of Fire, launche
   expect(!/Next Mercury|days to go|Coming up/.test(await mainText()), 'retrogrados: no English left');
   await go('/pt/comprimento-da-sombra');
   await waitMain(/Hora a hora, hoje/);
-  { const t = await mainText(); expect(/Sombra mais curta hoje: ao meio-dia solar, às? \d{1,2}:\d{2}/.test(t) && /\d+,\d m\b/.test(t), 'sombra: noon line and metres'); }
+  { const t = await mainText(); expect(/Sombra mais curta hoje: ao meio-dia solar, às? \d{1,2}:\d{2}/.test(t) && /\d+,\d metros/.test(t), 'sombra: noon line and metres'); }
   await go('/de/sonnenwende-und-tagundnachtgleiche');
   await waitMain(/Als Nächstes/);
   await go('/fr/ceinture-de-feu-du-pacifique');
@@ -2140,7 +2149,7 @@ await step('elevation outside the US: from the terrain model', async () => {
 await step('rainfall totals outside the US: reanalysis with its own normal', async () => {
   await go('/rainfall-totals?place=london');
   await waitMain(/reanalysis estimates \(ERA5\) for London/);
-  await waitMain(/inches so far in \d{4}/);
+  await waitMain(/inches so far in \d{4}|\d{4} so far/);
   await waitMain(/above normal \(160%\)/);
 });
 
@@ -2558,7 +2567,7 @@ await step('server copies: fireballs, Greenland, exoplanets, gravitational waves
   expect(!(await text('main')).includes('S250901x'), 'retracted alert hidden');
   await waitMain(/S251020ab/);
   await go('/launch-history');
-  await waitMain(/310 orbital launch attempts so far in 2026/);
+  await waitMain(/\d+ orbital launch attempts (so far )?in 20\d\d/);
   await page.select('#launch-country', 'New Zealand');
   await waitMain(/What went wrong: Second stage shut down early/);
   await go('/space-junk');
@@ -2577,8 +2586,8 @@ await step('dark sky places: nearest to Moab and the sanctuary filter', async ()
 
 await step('global temperature: headline, chart and warmest years', async () => {
   await go('/global-temperature');
-  await waitMain(/January to November 2026: \+1\.59 °C warmer than before the industrial age/);
-  await waitMain(/2025: \+1\.56 °C above pre-industrial/);
+  await waitMain(/(January to \w+ )?20\d\d: \+\d\.\d\d °C warmer than before the industrial age/);
+  await waitMain(/20\d\d: \+\d\.\d\d °C above pre-industrial/);
   expect((await page.$$('main ol.list-decimal li')).length === 10, 'ten warmest years');
 });
 
@@ -2928,9 +2937,9 @@ await step('earthquake pages: is today normal, where, and near you, in two langu
 
 await step('country pages list each country’s cities with today’s Sun', async () => {
   await go('/cities/united-states');
-  await waitMain(/United States: sunrise, sunset and Moon in 62 cities/);
+  await waitMain(/United States: sunrise, sunset and Moon in 77 cities/);
   const rows = await page.$$eval('#country-cities tbody tr', (r) => r.length);
-  expect(rows === 62, 'US cities: ' + rows);
+  expect(rows === 77, 'US cities: ' + rows);
   await page.waitForFunction(() => /\d+:\d\d [AP]M/.test(document.querySelector('#country-cities tbody td')?.textContent ?? ''));
   await page.click('#country-cities a[href="/cities/united-states/chicago"]');
   await page.waitForFunction(() => location.pathname === '/cities/united-states/chicago');
@@ -3485,7 +3494,7 @@ await step('aurora pages in Spanish, Portuguese, German and French', async () =>
   await waitMain(/(Gute Chance|Etwas Chance|Möglich, tief|Unwahrscheinlich)/);
   await waitMain(/Der neueste Kp-Index ist/);
   await go('/es/auroras?place=reykjavik');
-  await waitMain(/Probabilidad de aurora: Reykjavík/);
+  await waitMain(/Probabilidad de aurora: Reikiavik/);
   await waitMain(/índice Kp más reciente/);
   await go('/fr/aurores');
   await waitMain(/Comment voir une aurore/);

@@ -15,6 +15,8 @@ export interface LaunchHistoryMessages {
   unavailable: string;
   yearCount: (n: number, year: number) => string;
   yearListed: (n: number, year: number) => string;
+  /** The whole of a year that has ended. */
+  yearTotal: (n: number, year: number) => string;
   /** The summary paragraph; `busiest` is already a list like "SpaceX (60), CASC (20)". */
   summary: (total: number, span: string, ok: number, failed: number, busiest: string) => string;
   pace: (perWeek: string, every: string) => string;
@@ -69,6 +71,7 @@ const en: LaunchHistoryMessages = {
   unavailable: 'Launch history is unavailable',
   yearCount: (n, y) => `${n} orbital launch attempts so far in ${y}`,
   yearListed: (n, y) => `${n} launches listed for ${y}`,
+  yearTotal: (n, y) => `${n} orbital launch attempts in ${y}`,
   summary: (total, span, ok, failed, busiest) =>
     `Of the last ${total} attempts (${span}), ${ok} reached orbit${failed ? ` and ${failed} failed or only partly succeeded` : ''}. The busiest launchers were ${busiest}.`,
   pace: (w, every) => ` That is about ${w} launches a week, or one every ${every}.`,
@@ -127,6 +130,7 @@ const es: LaunchHistoryMessages = {
   unavailable: 'El historial de lanzamientos no está disponible',
   yearCount: (n, y) => `${n} ${n === 1 ? 'intento' : 'intentos'} de lanzamiento orbital en lo que va de ${y}`,
   yearListed: (n, y) => `${n} ${n === 1 ? 'lanzamiento registrado' : 'lanzamientos registrados'} en ${y}`,
+  yearTotal: (n, y) => `${n} ${n === 1 ? 'intento' : 'intentos'} de lanzamiento orbital en ${y}`,
   summary: (total, span, ok, failed, busiest) =>
     `De los últimos ${total} intentos (${span}), ${ok} ${ok === 1 ? 'llegó' : 'llegaron'} a la órbita${
       failed ? ` y ${failed} ${failed === 1 ? 'falló o solo tuvo éxito en parte' : 'fallaron o solo tuvieron éxito en parte'}` : ''
@@ -216,6 +220,7 @@ const pt: LaunchHistoryMessages = {
   unavailable: 'O histórico de lançamentos não está disponível',
   yearCount: (n, y) => `${n} ${n === 1 ? 'tentativa' : 'tentativas'} de lançamento orbital até agora em ${y}`,
   yearListed: (n, y) => `${n} ${n === 1 ? 'lançamento registrado' : 'lançamentos registrados'} em ${y}`,
+  yearTotal: (n, y) => `${n} ${n === 1 ? 'tentativa' : 'tentativas'} de lançamento orbital em ${y}`,
   summary: (total, span, ok, failed, busiest) =>
     `Das últimas ${total} tentativas (${span}), ${ok} ${ok === 1 ? 'chegou' : 'chegaram'} à órbita${
       failed ? ` e ${failed} ${failed === 1 ? 'falhou ou só deu certo em parte' : 'falharam ou só deram certo em parte'}` : ''
@@ -305,6 +310,7 @@ const de: LaunchHistoryMessages = {
   unavailable: 'Die Startliste ist nicht verfügbar',
   yearCount: (n, y) => `${n} ${n === 1 ? 'Orbitalstartversuch' : 'Orbitalstartversuche'} bisher im Jahr ${y}`,
   yearListed: (n, y) => `${n} ${n === 1 ? 'Start' : 'Starts'} für ${y} erfasst`,
+  yearTotal: (n, y) => `${n} ${n === 1 ? 'Orbitalstartversuch' : 'Orbitalstartversuche'} im Jahr ${y}`,
   summary: (total, span, ok, failed, busiest) =>
     `Von den letzten ${total} Versuchen (${span}) ${ok === 1 ? 'erreichte 1' : `erreichten ${ok}`} die Umlaufbahn${
       failed ? `, ${failed} ${failed === 1 ? 'schlug ganz oder teilweise fehl' : 'schlugen ganz oder teilweise fehl'}` : ''
@@ -394,6 +400,7 @@ const fr: LaunchHistoryMessages = {
   unavailable: 'L’historique des lancements est indisponible',
   yearCount: (n, y) => `${n} ${n === 1 ? 'tentative' : 'tentatives'} de lancement orbital depuis le début de ${y}`,
   yearListed: (n, y) => `${n} ${n <= 1 ? 'lancement répertorié' : 'lancements répertoriés'} en ${y}`,
+  yearTotal: (n, y) => `${n} ${n <= 1 ? 'tentative' : 'tentatives'} de lancement orbital en ${y}`,
   summary: (total, span, ok, failed, busiest) =>
     `Sur les ${total} dernières tentatives (${span}), ${ok} ${ok <= 1 ? 'a atteint' : 'ont atteint'} l’orbite${
       failed ? ` et ${failed} ${failed === 1 ? 'a échoué ou n’a réussi qu’en partie' : 'ont échoué ou n’ont réussi qu’en partie'}` : ''
