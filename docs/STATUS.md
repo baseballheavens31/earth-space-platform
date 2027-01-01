@@ -1251,3 +1251,4 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
 - Share images: pages without their own card use the parent section's card (only 404.html has none).
 - Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
+- New pages (np-h2): /largest-earthquakes (every M8+ since 1900, USGS catalogue, same query as /ring-of-fire) and /earthquakes-per-year (USGS count service this year and last year, M7+ by year since 1900). Logic and tests in `lib/greatQuakes.ts`. Menu +2 (Earthquakes and volcanoes), explore grid +2.

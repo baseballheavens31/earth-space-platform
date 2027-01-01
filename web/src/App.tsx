@@ -89,6 +89,8 @@ const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
 const MonthRoundupPage = lazyPage(() => import('./pages/MonthRoundupPage'));
 const EarthquakeHistoryPage = lazyPage(() => import('./pages/EarthquakeHistoryPage'));
+const LargestEarthquakesPage = lazyPage(() => import('./pages/LargestEarthquakesPage'));
+const EarthquakesPerYearPage = lazyPage(() => import('./pages/EarthquakesPerYearPage'));
 const WildfiresPage = lazyPage(() => import('./pages/WildfiresPage'));
 const AvalanchePage = lazyPage(() => import('./pages/AvalanchePage'));
 const RiversPage = lazyPage(() => import('./pages/RiversPage'));
@@ -334,6 +336,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['avalanche', AvalanchePage],
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
+  ['largest-earthquakes', LargestEarthquakesPage],
+  ['earthquakes-per-year', EarthquakesPerYearPage],
   ['night-sky', NightSkyMonthPage],
   ['about', AboutPage],
   ['privacy', PrivacyPage],

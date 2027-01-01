@@ -194,6 +194,8 @@ const PARENT = {
   '/learn/magnitude': '/earthquakes',
   '/hurricane-history': '/hurricane-tracker',
   '/earthquake-history': '/earthquakes',
+  '/largest-earthquakes': '/earthquakes',
+  '/earthquakes-per-year': '/earthquakes',
   '/moon-calendar': '/sky-tonight',
   '/sunrise-sunset': '/sky-tonight',
   '/night-sky': '/sky-tonight',

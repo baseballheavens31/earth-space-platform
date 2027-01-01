@@ -16,6 +16,8 @@ export const EARTH_LINKS: MenuLink[] = [
   { group: 'Earthquakes and volcanoes', to: '/did-you-feel-it', label: "Did you feel it?", hint: "Earthquakes felt near you" },
   { group: 'Earthquakes and volcanoes', to: '/earthquake-size-comparer', label: "Earthquake size comparer", hint: "Energy and fault length side by side" },
   { group: 'Earthquakes and volcanoes', to: '/earthquake-history', label: "Earthquake history", hint: "Big quakes near you since 1900" },
+  { group: 'Earthquakes and volcanoes', to: '/largest-earthquakes', label: "Largest earthquakes", hint: "Every magnitude 8+ since 1900" },
+  { group: 'Earthquakes and volcanoes', to: '/earthquakes-per-year', label: "Earthquakes per year", hint: "This year so far vs normal" },
   { group: 'Earthquakes and volcanoes', to: '/ring-of-fire', label: "Ring of Fire", hint: "Pacific quakes and volcanoes" },
   { group: 'Earthquakes and volcanoes', to: '/tectonic-plates', label: "Tectonic plates", hint: "The plate under your feet" },
   { group: 'Earthquakes and volcanoes', to: '/volcanoes', label: 'Volcanoes', hint: 'US volcano alert levels and USGS notices' },

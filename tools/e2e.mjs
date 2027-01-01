@@ -1970,6 +1970,21 @@ await step('search: index loads on first use and finds a page', async () => {
   await page.waitForFunction(() => /Feels-like temperature/i.test(document.querySelector('[role=listbox]')?.textContent ?? ''), { timeout: 10000 });
 });
 
+await step('largest earthquakes: answer, filters and table', async () => {
+  await go('/largest-earthquakes');
+  await waitMain(/largest ever measured/);
+  expect((await page.$$eval('h1', (h) => h.length)) === 1, 'one h1');
+  expect(/magnitude 9\.5/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'direct answer names the 9.5');
+  await page.waitForFunction(() => document.querySelectorAll('main [aria-pressed]').length >= 6 || /unavailable/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+});
+
+await step('earthquakes per year: typical-year table', async () => {
+  await go('/earthquakes-per-year');
+  await waitMain(/The short answer/);
+  await page.waitForFunction(() => [...document.querySelectorAll('main table')].some((t) => /Typical year/.test(t.textContent ?? '') && t.querySelectorAll('tbody tr').length === 5), { timeout: 15000 });
+  expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

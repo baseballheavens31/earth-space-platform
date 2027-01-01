@@ -531,6 +531,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'What to see in the night sky this month from your place: planets after dark and before dawn, Moon phases and close passes, meteor showers and eclipses.',
   },
   {
+    path: '/largest-earthquakes',
+    title: 'Largest earthquakes in history: every magnitude 8+ since 1900',
+    description:
+      'The largest earthquakes ever recorded, live from the USGS catalogue: every magnitude 8+ since 1900, the newest, where they strike, and great quakes before 1900.',
+  },
+  {
+    path: '/earthquakes-per-year',
+    title: 'How many earthquakes per year? This year so far vs normal',
+    description:
+      'How many earthquakes of each size happen in a year, the USGS count so far this year and last year against normal, and magnitude 7s every year since 1900.',
+  },
+  {
     path: '/earthquake-history',
     title: 'Earthquake history near you: every big quake since 1900',
     description:

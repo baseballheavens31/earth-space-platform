@@ -224,6 +224,8 @@ const ICONS: Record<string, ReactNode> = {
   '/avalanche': <Mountain />,
   '/wildfires': <Flame />,
   '/earthquake-history': <Activity />,
+  '/largest-earthquakes': <Activity />,
+  '/earthquakes-per-year': <Activity />,
   '/night-sky': <Sparkles />,
   '/month': <Sparkles />,
   '/sunrise-sunset': <Sunset />,
