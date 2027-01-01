@@ -10,6 +10,7 @@ import { T12_TWINS } from './batches/t12';
 import { T09_TWINS } from './batches/t09';
 import { T10_TWINS } from './batches/t10';
 // translation batches
+import { T14_TWINS } from './batches/t14';
 import { T08_TWINS } from './batches/t08';
 import { T11_TWINS } from './batches/t11';
 import { T07_TWINS } from './batches/t07';
@@ -158,6 +159,7 @@ export const TWINS: Twin[] = [
     fr: '/fr/etoiles-filantes',
   },
   // translation batches
+  ...T14_TWINS,
   ...T12_TWINS,
   ...T09_TWINS,
   ...T10_TWINS,
