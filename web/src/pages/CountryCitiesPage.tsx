@@ -169,7 +169,19 @@ export default function CountryCitiesPage() {
         </ul>
       </section>
       <LocaleNote />
-      {locale === 'en' && <FaqSection items={countryFaq(WITH_THE.has(code) ? `the ${countryName(code)}` : countryName(code), list, Y)} />}
+      <FaqSection
+        items={
+          locale === 'en'
+            ? countryFaq(WITH_THE.has(code) ? `the ${countryName(code)}` : countryName(code), list, Y)
+            : countryFaq(
+                name,
+                list.map((c) => ({ ...c, name: cityNameIn(c, locale) })),
+                Y,
+                locale,
+              )
+        }
+        locale={locale}
+      />
     </article>
   );
 }

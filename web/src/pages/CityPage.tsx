@@ -357,7 +357,7 @@ export default function CityPage() {
         (CC BY 4.0).
       </p>
       <LocaleNote />
-      {locale === 'en' && <FaqSection items={cityFaq({ name, lat: city.lat, lon: city.lon, tz: city.tz }, year)} />}
+      <FaqSection items={cityFaq({ name, lat: city.lat, lon: city.lon, tz: city.tz }, year, locale)} locale={locale} />
     </div>
   );
 }
