@@ -151,6 +151,64 @@ export default function EventsPage() {
           </p>
         </>
       )}
+
+      <section aria-labelledby="kinds-heading" className="mt-14">
+        <h2 id="kinds-heading" className="text-3xl">
+          What each kind of event is
+        </h2>
+        <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Wildfires</dt>
+            <dd className="mt-1 text-muted">
+              Large fires from incident reports, in the US mainly IRWIN and InciWeb. The size is the burned area in acres at the last report, so
+              it includes ground that has stopped burning. For how much of each US fire is contained, see <Link to="/wildfires">wildfires</Link>; for where the smoke goes, the <Link to="/smoke-forecast">smoke forecast</Link>.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Volcanoes</dt>
+            <dd className="mt-1 text-muted">
+              Eruptions in the weekly volcanic activity report of the Smithsonian Global Volcanism Program and the US Geological Survey. An
+              event stays open for as long as the eruption goes on, which can be months or years, and it says nothing about the alert level.
+              Eruption sizes are compared on the <Link to="/volcano-vei">volcanic explosivity index</Link>.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Severe storms</dt>
+            <dd className="mt-1 text-muted">
+              Almost all are tropical cyclones (hurricanes, typhoons and cyclones are the same kind of storm in different oceans), from the
+              Joint Typhoon Warning Center, NOAA’s National Hurricane Center and GDACS. Each dot on a track is a position fix, usually every
+              6 hours. The size is the maximum sustained wind in knots: 34 knots makes a named tropical storm, 64 knots (119 km/h, 74 mph) a
+              hurricane. Atlantic and eastern Pacific storms in full detail are on the <Link to="/hurricane-tracker">hurricane tracker</Link>.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Sea and lake ice</dt>
+            <dd className="mt-1 text-muted">
+              Mostly Antarctic icebergs tracked by the U.S. National Ice Center, which follows bergs at least 10 nautical miles (18.5 km) long.
+              A name such as A23a gives the quarter of Antarctica where the berg was first seen (A to D, going around from the Weddell Sea),
+              a running number, and a letter for each piece that broke off later. The size is the area in square nautical miles; one is about
+              3.4 km².
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Other</dt>
+            <dd className="mt-1 text-muted">
+              EONET also has categories for dust and haze, floods, landslides, drought, snow, water colour, temperature extremes and
+              human-made events. They are rare in the feed and show under Other when an agency reports one. For floods in the US, river gauges
+              are faster: see <Link to="/floods">floods</Link>.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Where the data comes from</dt>
+            <dd className="mt-1 text-muted">
+              NASA’s Earth Observatory Natural Event Tracker (EONET) does not detect anything itself. It gathers events from the agencies
+              above, gives each one an ID and a list of dated positions, and closes it when the source says it is over. This page shows the
+              events that are still open and were updated in the last 30 days, copied from EONET every hour. An event’s last update is when
+              its source last reported, so a volcano can show a date a week old while still erupting.
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
   );
 }

@@ -398,6 +398,64 @@ export default function WeatherPage() {
           </p>
         </>
       )}
+      <section aria-labelledby="read-heading" className="mt-14">
+        <h2 id="read-heading" className="text-3xl">
+          How to read the forecast
+        </h2>
+        <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Watches, warnings and advisories</dt>
+            <dd className="mt-1 text-muted">
+              A watch means the ingredients are there and it could happen: be ready. A warning means it is happening or about to, where you
+              are: act now. An advisory is for weather that is a nuisance rather than a danger, such as dense fog or light freezing rain.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">The words for rain chances</dt>
+            <dd className="mt-1 text-muted">
+              The written forecast turns percentages into words: a slight chance is 10 to 20%, a chance 30 to 50%, likely 60 to 70%, and at 80%
+              or more it simply says rain or snow. The percentage is for at least a hundredth of an inch at your spot; it says nothing about how
+              long or how hard, so an hour at 30% can be one passing shower.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Highs, lows and the 12-hour periods</dt>
+            <dd className="mt-1 text-muted">
+              The 7-day list comes in day and night halves, roughly 6 am to 6 pm and 6 pm to 6 am. Day periods give the high, night periods the
+              low, so “Tonight, low 28°” is the coldest it gets before morning, usually around dawn.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Rain and snow amounts</dt>
+            <dd className="mt-1 text-muted">
+              Daily totals are liquid: rain plus melted snow. A tenth of an inch is a light, wet day; an inch is a lot of rain. An inch of
+              water falls as about 10 inches of snow on average, less when the snow is wet and heavy, more when it is dry and powdery, which is
+              why snow totals are given separately.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Feels like and dew point</dt>
+            <dd className="mt-1 text-muted">
+              Feels like is the wind chill when it is 50 °F or colder with a breeze, and the heat index when it is about 80 °F or warmer and
+              humid. The dew point is the best measure of how muggy it feels: below 55 °F is dry and comfortable, 55 to 65 °F sticky, above 65
+              °F oppressive. More on the <Link to="/feels-like-temperature">feels-like</Link> and <Link to="/dew-point">dew point</Link> pages.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Wind and gusts</dt>
+            <dd className="mt-1 text-muted">
+              Wind is named for where it comes from: a north wind blows from the north. The speed is the steady average; gusts are the brief
+              peaks, and they are what bring down branches. Gusts of 40 mph or more can move unsecured outdoor furniture and make driving a
+              high-sided vehicle hard. Hour-by-hour wind is also on the <Link to="/wind-forecast">wind forecast</Link>.
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-8 max-w-3xl text-sm text-muted">
+          Forecast text, hourly values and warnings come from the National Weather Service office that covers your place, which updates them
+          several times a day. This page reads them directly from the NWS, so it covers the US and its territories; for anywhere else use the{' '}
+          <Link to="/world-weather">world weather forecast</Link>.
+        </p>
+      </section>
     </div>
   );
 }

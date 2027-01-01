@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { launchPace, successRate, tallyOutcomes } from './launchStats';
+import { failureUpperBound, launchPace, successRate, tallyOutcomes } from './launchStats';
 import type { Launch } from './serverCopies';
 
 const l = (net: string, rocket: string, provider: string, status: string): Launch => ({
@@ -37,5 +37,14 @@ describe('launch tallies', () => {
     expect(p.days).toBe(14);
     expect(p.perWeek).toBeCloseTo(2.5, 9);
     expect(launchPace(LIST.slice(0, 1))).toBeNull();
+  });
+
+  it('bounds the failure rate after a clean record (exact binomial, 95%)', () => {
+    // (1 − p)^n = 0.05: p = 1 − 0.05^(1/n). 10 flights: 25.9%; 50: 5.8%; 300: 0.99%, near the rule of three (3/300 = 1%).
+    expect(failureUpperBound(10)).toBeCloseTo(0.2589, 4);
+    expect(failureUpperBound(50)).toBeCloseTo(0.0582, 4);
+    expect(failureUpperBound(300)).toBeCloseTo(0.00994, 5);
+    expect(Math.pow(1 - failureUpperBound(20), 20)).toBeCloseTo(0.05, 12);
+    expect(failureUpperBound(0)).toBe(1);
   });
 });

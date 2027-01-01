@@ -19,6 +19,15 @@ const meanCloud = (s: SeriesValue[], a: Date, b: Date): number | null => {
   }
   return vals.length >= 2 ? vals.reduce((p, c) => p + c, 0) / vals.length : null;
 };
+/** Worked examples of the score, computed with the same function as the forecast. */
+const EXAMPLES: { sky: string; cloud: number; lit: number; up: number }[] = [
+  { sky: 'Clear, no Moon', cloud: 0, lit: 0, up: 0 },
+  { sky: 'Clear, half-lit Moon up for half the dark hours', cloud: 0, lit: 0.5, up: 0.5 },
+  { sky: '30% cloud, no Moon', cloud: 30, lit: 0, up: 0 },
+  { sky: '50% cloud, half-lit Moon up for half the dark hours', cloud: 50, lit: 0.5, up: 0.5 },
+  { sky: 'Clear, full Moon up all night', cloud: 0, lit: 1, up: 1 },
+  { sky: '80% cloud, no Moon', cloud: 80, lit: 0, up: 0 },
+];
 const LABEL_COLOR = { Excellent: '#2e7d32', Good: '#5b8c2a', Fair: '#c58a00', Poor: '#8a94a6' } as const;
 
 export default function StargazingPage() {
@@ -215,10 +224,7 @@ export default function StargazingPage() {
               ))}
             </ul>
             <p className="mt-3 max-w-3xl text-sm text-muted">
-              Cloud from Open-Meteo’s forecast models, for any place in the world. High thin cloud dims faint stars less than low cloud, but
-              still washes out the Milky Way. Score out of 100: the share of clear sky, reduced by moonlight (a full Moon up all night takes
-              off 70%, because it hides all but the brightest stars; the Moon and planets are still worth a look). “Dark” means the Sun is
-              more than 18° below the horizon, when the faintest stars show. City lights matter too: get as far from them as you can.
+              Cloud from Open-Meteo’s forecast models, for any place in the world. How the score is worked out is explained below.
             </p>
           </section>
           <p className="mt-6 text-sm text-muted">
@@ -227,6 +233,90 @@ export default function StargazingPage() {
           </p>
         </>
       )}
+      <section aria-labelledby="how-heading" className="mt-14">
+        <h2 id="how-heading" className="text-3xl">
+          How cloud, Moon and darkness combine
+        </h2>
+        <p className="mt-3 max-w-3xl">
+          Each night gets a score out of 100: the share of clear sky during the fully dark hours, reduced by moonlight. The Moon’s effect is
+          its lit fraction times the share of the dark hours it is above the horizon, and a full Moon up all night takes off 70%, because it
+          hides all but the brightest stars. The two multiply, so a clear sky under a full Moon still scores low, and no Moon helps under
+          thick cloud. 75 and above is Excellent, 55 Good, 35 Fair, anything lower Poor.
+        </p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="how-heading" tabIndex={0}>
+          <table className="w-full max-w-3xl text-left text-sm" id="score-examples">
+            <caption className="sr-only">Examples of the stargazing score</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  Night
+                </th>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  Score
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  Rating
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {EXAMPLES.map((x) => {
+                const r = scoreNight(x.cloud, x.lit, x.up);
+                return (
+                  <tr key={x.sky} className="border-t border-border">
+                    <th scope="row" className="py-1.5 pr-4 text-left font-normal">
+                      {x.sky}
+                    </th>
+                    <td className="py-1.5 pr-4 tabular-nums">{r.score}</td>
+                    <td className="py-1.5">{r.label}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">When it is truly dark</dt>
+            <dd className="mt-1 text-muted">
+              After sunset come three stages of twilight: civil (the Sun up to 6° below the horizon), nautical (to 12°) and astronomical (to
+              18°). Only when the Sun is more than 18° down do the faintest stars show, and only those hours count here. Poleward of about
+              48.5° there are weeks around the summer solstice when the Sun never gets that low; those nights show a dash.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Where the Moon is</dt>
+            <dd className="mt-1 text-muted">
+              The Moon rises about 50 minutes later each night. Around first quarter it sets near midnight, so the hours before dawn are dark;
+              around last quarter it rises near midnight, so the evening is dark; in the days around new Moon the whole night is. A bright Moon
+              is still the best time to look at the Moon itself and the planets.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Low, mid and high cloud</dt>
+            <dd className="mt-1 text-muted">
+              The hour-by-hour table splits cloud by height. Low cloud, below about 2 km, blocks the sky completely. High, thin cloud above
+              about 6 km lets bright stars and planets through but washes out the Milky Way and faint galaxies, so a night of “clear” high
+              cloud can disappoint.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">Best hours and dew</dt>
+            <dd className="mt-1 text-muted">
+              The best hours are the longest run of forecast hours that are fully dark, under 30% cloud and with the Moon down. Dew is flagged
+              when the air is within 2.5 °C of its dew point, when lenses and eyepieces start to mist over.
+            </dd>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dt className="font-display text-xl">What the score leaves out</dt>
+            <dd className="mt-1 text-muted">
+              Light pollution, which does not change from night to night: under a city sky only a few dozen stars show even on an Excellent
+              night. See how dark your sky is on the <Link to="/light-pollution">light pollution map</Link>, or find a{' '}
+              <Link to="/dark-sky-places">dark sky place</Link>.
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
   );
 }

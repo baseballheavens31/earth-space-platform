@@ -24,7 +24,7 @@ const SWATCH: Record<FloodCategory, string> = {
   not_defined: '#8a96a8',
   unknown: '#8a96a8',
 };
-const MAX_KM = 30;
+export const MAX_KM = 30;
 
 /** River gauges near a US place with NWS flood categories. Renders nothing where there are none. */
 export function RiversCard({ place, nowMs }: { place: Place; nowMs: number }) {

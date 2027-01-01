@@ -39,3 +39,10 @@ export function launchPace(list: Launch[]): { days: number; perWeek: number } | 
   // n launches span n − 1 gaps.
   return { days, perWeek: ((times.length - 1) / days) * 7 };
 }
+
+/**
+ * After `n` launches in a row without a failure, the highest failure rate still consistent with that record at
+ * 95% confidence: the rate p at which n straight successes would happen only 5% of the time, (1 − p)^n = 0.05.
+ * Close to 3/n for large n (the "rule of three").
+ */
+export const failureUpperBound = (n: number): number => (n > 0 ? 1 - Math.pow(0.05, 1 / n) : 1);
