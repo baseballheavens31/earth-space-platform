@@ -1512,6 +1512,8 @@ const server = http.createServer((req, res) => {
     return send(res, 200, { properties: {
       skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow },
       apparentTemperature: { uom: 'wmoUnit:degC', ...hourlyLayer(() => -9) },
+      // Real NWS grids always include hourly temperature; warm humid afternoons here (used by the wet bulb forecast).
+      temperature: { uom: 'wmoUnit:degC', ...hourlyLayer((i) => 24 + 8 * Math.sin(((i - 9) / 24) * 2 * Math.PI)) },
       dewpoint: { uom: 'wmoUnit:degC', ...hourlyLayer((i) => 12 + 10 * Math.sin((i / 24) * 2 * Math.PI)) },
       relativeHumidity: { uom: 'wmoUnit:percent', ...hourlyLayer((i) => 55 + 30 * Math.cos((i / 24) * 2 * Math.PI)) },
       windSpeed: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 48 : 12 + (i % 5) * 3)) },

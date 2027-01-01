@@ -1262,3 +1262,11 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - /escape-velocity-calculator (parent /planets): 19 bodies from JPL/NASA GM and radii, or any mass (kg or Earth masses) and radius, at any height: escape and orbit speed, orbit time, gravity, black-hole radius; table of every body (`lib/escapeVelocity.ts`). English only. No data fetched by either page.
 - New pages (np-h3): /wet-bulb-temperature (calculator, now and 48-hour forecast, chart, survivability bands; `lib/wetBulb.ts`) and /growing-degree-days (NOAA ACIS daily highs/lows and normals, any start date, 5 bases, 86/50 corn method; `lib/degreeDays.ts`, `loadStationTemps` in `lib/acis.ts`, mock route for ACIS maxt/mint). Both in the Earth menu and explore grid (+2 each).
 - New pages (np-h2): /largest-earthquakes (every M8+ since 1900, USGS catalogue, same query as /ring-of-fire) and /earthquakes-per-year (USGS count service this year and last year, M7+ by year since 1900). Logic and tests in `lib/greatQuakes.ts`. Menu +2 (Earthquakes and volcanoes), explore grid +2.
+
+## Round 172 (1 Jan 2027): eight new pages, calendar in slices
+
+- New English pages (noindex until launch): /earth-sun-distance, /zodiac-constellation-dates, /how-long-to-get-to-mars, /escape-velocity-calculator, /wet-bulb-temperature, /growing-degree-days, /largest-earthquakes, /earthquakes-per-year. Keyword checks, rejected ideas and what ranks: docs/serp-audit.md.
+- Astronomy calendar: slow work in ~300 jobs of ~12 ms (`slowCalendar`, all languages), identical results.
+- Checks to verify live: growing degree days asks ACIS for daily maxt/mint normals (documented, not yet called live from this machine: proxy blocks ACIS). Mars mission dates checked against NASA/JPL/Wikipedia lists (UTC).
+- Mock: NWS grid now includes hourly temperature. E2E: wet bulb step selects inputs before typing.
+- Checks: 1,141 unit tests, build (7,215 pages, three checks), no broken links (7,216), all 345 e2e steps, accessibility on the new pages at two widths.

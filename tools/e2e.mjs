@@ -2015,9 +2015,9 @@ await step('wet bulb temperature: calculator, chart and 48-hour forecast', async
   expect(/79°F \(26°C\)/.test(await page.$eval('#wb-result', (e) => e.textContent)), 'default 95 °F / 50% gives 79 °F');
   // Wait until the page's scripts have taken over (the forecast appears) before typing, or the typing is lost.
   await waitMain(/Wet bulb forecast, next 48 hours/, 30000);
-  await page.click('#wb-temp', { clickCount: 3 });
+  await page.$eval('#wb-temp', (e) => e.select()); // a triple-click does not select in every Puppeteer version
   await page.type('#wb-temp', '104');
-  await page.click('#wb-rh', { clickCount: 3 });
+  await page.$eval('#wb-rh', (e) => e.select()); // a triple-click does not select in every Puppeteer version
   await page.type('#wb-rh', '40');
   await page.waitForFunction(() => /82°F \(28°C\)/.test(document.querySelector('#wb-result')?.textContent ?? ''), { timeout: 15000 });
   expect((await page.$$('#wb-chart-h ~ div table tbody tr')).length === 11, 'chart has 70 to 120 °F rows');
