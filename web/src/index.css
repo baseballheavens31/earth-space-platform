@@ -286,3 +286,27 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .globe-ping { animation: none; display: none; }
 }
+
+/* Lessons for teachers (/for-teachers) on paper: black text on white, no site menus, one block per lesson. */
+@media print {
+  body:has(.teacher-lessons) header.sticky,
+  body:has(.teacher-lessons) footer,
+  body:has(.teacher-lessons) [data-link='home'],
+  body:has(.teacher-lessons) #faq {
+    display: none !important;
+  }
+  .teacher-lessons,
+  .teacher-lessons a {
+    color: #000 !important;
+  }
+  .teacher-lessons .text-muted {
+    color: #333 !important;
+  }
+  .teacher-lessons .lesson {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .teacher-lessons h2 {
+    break-after: avoid;
+  }
+}

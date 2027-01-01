@@ -35,6 +35,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/sky-chart': ["star chart", "star map", "night sky", "constellations", "what star is that", "sky map"],
   '/hurricane-history': ["hurricane history", "hurricanes near me", "past hurricanes", "hurdat", "storm history", "how often hurricanes"],
   '/spacecraft': ["voyager", "voyager 1", "where is voyager", "spacecraft distance", "new horizons", "jwst", "parker solar probe", "pioneer"],
+  '/for-teachers': ["teachers", "lesson plans", "lessons", "classroom", "school", "ngss", "earth science lesson", "space science lesson", "worksheet", "activities"],
   '/learn': ["quiz", "earth science quiz", "space quiz", "learn", "explainer", "trivia"],
   '/moon-calendar': ["moon calendar", "moon phase calendar", "lunar calendar", "moon phases this month", "new moon"],
   '/sunrise-sunset': ["sunrise", "sunset", "sunrise sunset times", "day length", "daylight hours", "sunset time"],

@@ -596,6 +596,9 @@ Titles were "December 2025: the month on Earth and in the sky", which names no q
 
 Guard: web/src/lib/skyFamilyMeta.test.ts checks all five families in every language (title ≤ 60, description 70–165, unique).
 
+## Lessons for teachers (/for-teachers) — new page (ahead on live data, level on breadth)
+Keyword: "earth and space science lesson plans" (checked against "earth and space science resources for teachers" and "earth science lesson plans free middle school real-time data"; no other page targets it). Queries: those three. Leaders: BYU 3D Science (NGSS lesson plans), Science Buddies, education.com, Tes and Teach Starter (paid or sign-up worksheets), NASA Learn, NOAA Data in the Classroom, GLOBE Mission Earth. They give downloadable units, many behind accounts, and the data lessons need a download or a separate data portal. Ours: 17 short lessons (grades 3–5, 6–8, 9–12) that each run on our own live pages for the class's own town: grade band, time, pages to open, 3–5 steps, 3–4 questions and NGSS codes checked on nextgenscience.org (paraphrased, never quoted); a grade filter, a link and copy-link button per lesson, and print CSS (one block per lesson, addresses written out, no menus). Free, no sign-up, no ads. Data in web/src/data/lessons.ts, checked by lessons.test.ts (every link is an English page, none held; required parts; codes match the grade band). Gap: no answer keys or slide decks (leaders' paid units have them); no K–2 lessons; tides rely on NOAA's own predictions while /tide-times is held.
+
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.
