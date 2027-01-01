@@ -13,6 +13,7 @@ import { T10_TWINS } from './batches/t10';
 import { T08_TWINS } from './batches/t08';
 import { T11_TWINS } from './batches/t11';
 import { T07_TWINS } from './batches/t07';
+import { T06_TWINS } from './batches/t06';
 
 type Twin = Partial<Record<Locale, string>> & { en: string };
 
@@ -158,6 +159,7 @@ export const TWINS: Twin[] = [
   ...T08_TWINS,
   ...T11_TWINS,
   ...T07_TWINS,
+  ...T06_TWINS,
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
