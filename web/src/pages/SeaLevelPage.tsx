@@ -9,6 +9,10 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { ProviderError } from '@esi/core';
+import { parseMonthlyMeans } from '../lib/batch2';
+import { COOPS_BASE } from '../lib/config';
+import { monthlyMeanUrl, summarizeSeaLevel, type SeaLevelSummary } from '../lib/seaLevelMonthly';
 import { distanceKm } from '../lib/geo';
 import { GLOBAL_2006_2015_IN_PER_DECADE, GLOBAL_20TH_C_IN_PER_DECADE, shareSlower } from '../lib/seaLevelScenarios';
 
@@ -16,6 +20,128 @@ const StormMap = lazy(() => import('../components/StormMap'));
 const COLORS = { fast: '#b91c1c', rising: '#f28c28', slow: '#e9c46a', falling: '#2a9d8f' };
 const kind = (t: number) => (t >= 2 ? 'fast' : t >= 0.5 ? 'rising' : t >= 0 ? 'slow' : 'falling');
 const fmt = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(Math.abs(n) < 10 ? 1 : 0)}`;
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const signedIn = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(1)} in`;
+
+async function loadMonthly(station: string, endYear: number, signal: AbortSignal): Promise<SeaLevelSummary | null> {
+  let r: Response;
+  try {
+    r = await fetch(monthlyMeanUrl(COOPS_BASE, station, endYear), { signal });
+  } catch (e) {
+    if ((e as Error).name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach NOAA Tides and Currents.');
+  }
+  if (!r.ok) throw new ProviderError('http', `NOAA Tides and Currents responded with an error (HTTP ${r.status}).`, r.status);
+  return summarizeSeaLevel(parseMonthlyMeans(await r.json()));
+}
+
+/** Yearly mean sea level at one gauge, as a line on a shared scale in inches against the 1991–2020 average. */
+function YearChart({ s, name }: { s: SeaLevelSummary; name: string }) {
+  const ys = s.years;
+  if (ys.length < 5) return null;
+  const W = 640, H = 200, L = 64, B = 22;
+  const lo = Math.min(...ys.map((y) => y.ft)), hi = Math.max(...ys.map((y) => y.ft));
+  const x = (yr: number) => L + ((yr - ys[0]!.year) / Math.max(1, ys[ys.length - 1]!.year - ys[0]!.year)) * (W - L - 8);
+  const y = (ft: number) => 8 + (1 - (ft - lo) / (hi - lo || 1)) * (H - B - 16);
+  let d = '';
+  ys.forEach((p, k) => {
+    const gap = k > 0 && p.year - ys[k - 1]!.year > 1;
+    d += `${k === 0 || gap ? 'M' : 'L'}${x(p.year).toFixed(1)},${y(p.ft).toFixed(1)}`;
+  });
+  const decade = Math.ceil(ys[0]!.year / 20) * 20;
+  const ticks: number[] = [];
+  for (let t = decade; t <= ys[ys.length - 1]!.year; t += 20) ticks.push(t);
+  const spanIn = (hi - lo) * 12;
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="mt-4 w-full"
+      role="img"
+      aria-label={`Yearly average sea level at ${name}, ${ys[0]!.year} to ${ys[ys.length - 1]!.year}. The highest and lowest years are ${spanIn.toFixed(0)} inches apart. The table below lists every year.`}
+    >
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={x(t)} x2={x(t)} y1={8} y2={H - B} className="stroke-border" strokeWidth="1" />
+          <text x={x(t)} y={H - 6} textAnchor="middle" className="fill-muted text-[11px]">
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x={L - 8} y={y(hi) + 4} textAnchor="end" className="fill-muted text-[11px]">
+        {signedIn((hi - s.latest12Ft) * 12)}
+      </text>
+      <text x={L - 8} y={y(lo) + 4} textAnchor="end" className="fill-muted text-[11px]">
+        {signedIn((lo - s.latest12Ft) * 12)}
+      </text>
+      <line x1={L} x2={W - 8} y1={y(s.latest12Ft)} y2={y(s.latest12Ft)} className="stroke-muted" strokeDasharray="4 4" strokeWidth="1" />
+      <path d={d} fill="none" stroke="#1f6fb2" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function SeaLevelHistory({ station, name, year }: { station: string; name: string; year: number }) {
+  const [table, setTable] = useState(false);
+  const h = usePolled(
+    useCallback((s: AbortSignal) => loadMonthly(station, year, s), [station, year]),
+    24 * 3_600_000,
+    'monthly sea level',
+    `${station}-${year}`,
+  );
+  const s = h.data;
+  return (
+    <section aria-labelledby="hist-heading" className="mt-10">
+      <h2 id="hist-heading" className="text-2xl">
+        Sea level at {name}, year by year
+      </h2>
+      {h.loading && !h.data && <LoadingBlock label="Loading the monthly record…" />}
+      {h.error && !h.data && <ErrorState title="The monthly record is unavailable" message={h.error.message} onRetry={h.refresh} />}
+      {!h.loading && !h.error && !s && <p className="mt-2 text-muted">NOAA has no monthly sea level record for this gauge.</p>}
+      {s && (
+        <div aria-live="polite">
+          <p className="mt-2 max-w-prose">
+            {s.changeSinceStartIn !== null && s.startSpan
+              ? `The last 12 months averaged ${signedIn(s.changeSinceStartIn)} against the first ten full years on record (${s.startSpan[0]}–${s.startSpan[1]}). `
+              : ''}
+            {s.vsNormalIn !== null ? `Against the 1991–2020 average it is ${signedIn(s.vsNormalIn)}. ` : ''}
+            Highest month on record: {MONTHS[s.highest.month - 1]} {s.highest.year}; lowest: {MONTHS[s.lowest.month - 1]} {s.lowest.year}.
+            {s.trend !== null && ` A straight line through every month gives ${s.trend >= 0 ? '+' : '−'}${Math.abs(s.trend).toFixed(2)} inches per decade.`}
+          </p>
+          <YearChart s={s} name={name} />
+          <p className="mt-1 text-sm text-muted">
+            Yearly averages of NOAA’s monthly mean sea level, in inches against the average of the latest 12 months (dashed line); years with fewer than 10 months of readings are left out. Storms and El Niño move single years up and down.
+          </p>
+          <button type="button" onClick={() => setTable((v) => !v)} aria-expanded={table} className="mt-3 rounded-full border border-border px-4 py-1.5 text-sm hover:border-accent">
+            {table ? 'Hide the yearly table' : `Show every year (${s.years.length})`}
+          </button>
+          {table && (
+            <div className="mt-3 max-h-96 overflow-auto" tabIndex={0} role="region" aria-label="Yearly mean sea level table, scrolls">
+              <table className="w-full max-w-md text-left text-sm">
+                <thead className="text-muted">
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-2 pr-3 font-normal">Year</th>
+                    <th scope="col" className="py-2 pr-3 font-normal">Against the latest 12 months</th>
+                    <th scope="col" className="py-2 pr-3 font-normal">Months read</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...s.years].reverse().map((y) => (
+                    <tr key={y.year} className="border-b border-border/60">
+                      <th scope="row" className="py-1.5 pr-3 font-normal tabular-nums">{y.year}</th>
+                      <td className="py-1.5 pr-3 tabular-nums">{signedIn((y.ft - s.latest12Ft) * 12)}</td>
+                      <td className="py-1.5 pr-3 tabular-nums">{y.months}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="mt-3 text-sm text-muted">Source: NOAA Tides and Currents (CO-OPS), monthly mean sea level at station {station}.</p>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function SeaLevelPage() {
   usePageTitle('Sea level rise near me');
@@ -92,6 +218,8 @@ export default function SeaLevelPage() {
               place to see its trend.
             </p>
           )}
+
+          {closeEnough && <SeaLevelHistory station={top.id} name={top.name} year={year} />}
 
           <section aria-labelledby="map-heading" className="mt-10">
             <h2 id="map-heading" className="text-2xl">
