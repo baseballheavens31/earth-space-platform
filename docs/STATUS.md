@@ -1241,5 +1241,5 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - /astronomy-calendar: every sky event of the year in the visitor's time zone (astronomy-engine and the site's own tables), filters, next up, .ics per event and for the year (`lib/astroCalendar.ts`, `lib/ics.ts`). Opens on the same year as its title (routeMeta `Y`).
 - /my-places (noindex): saved places side by side (time, sun, sky tonight, aurora, weather, quakes, NWS alerts in the US). Device-only storage; weather from Open-Meteo for all points (adds to the Open-Meteo use to settle before ads).
 - /for-teachers: 17 lessons on live pages, grade filter, NGSS codes verified on nextgenscience.org, print layout.
-- Frostbite times and wind chill chart for /feels-like-temperature: in progress (branch ft-f3).
+- /feels-like-temperature: wind chill and frostbite risk now, NWS-style chart with frostbite bands (pattern and label, not colour alone), cold safety text (5 languages, in the review pack: 67 texts × 4). Bands come from the published frostbite-time equation (Shitzer & Tikuisis 2012); not checked cell by cell against the shaded NWS chart, errs cautious at low wind.
 - Checks: 1,030 unit tests, build (7,195 pages, three checks), no broken links, accessibility on the new pages, all e2e steps.
