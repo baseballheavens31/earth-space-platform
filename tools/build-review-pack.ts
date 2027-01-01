@@ -24,6 +24,7 @@ import { T05_REVIEW } from '../web/src/i18n/batches/t05Review';
 import { T03_REVIEW } from '../web/src/i18n/batches/t03Review';
 import { T01_REVIEW } from '../web/src/i18n/batches/t01Review';
 import { X3_REVIEW } from '../web/src/i18n/batches/x3Review';
+import { FEELS_LIKE_MESSAGES } from '../web/src/i18n/messages/feelsLike';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -83,6 +84,17 @@ const items: Item[] = [
     get: (l) => COMMON_MESSAGES[l].chrome.disclaimer,
   },
   { what: 'Place picker: privacy', en: COMMON_MESSAGES.en.picker.privacy, get: (l) => COMMON_MESSAGES[l].picker.privacy },
+  {
+    what: 'Feels-like: frostbite bands (30, 10, 5 minutes)',
+    en: [FEELS_LIKE_MESSAGES.en.cold.frost30, FEELS_LIKE_MESSAGES.en.cold.frost10, FEELS_LIKE_MESSAGES.en.cold.frost5, FEELS_LIKE_MESSAGES.en.nowNoFrost].join(' '),
+    get: (l) => [FEELS_LIKE_MESSAGES[l].cold.frost30, FEELS_LIKE_MESSAGES[l].cold.frost10, FEELS_LIKE_MESSAGES[l].cold.frost5, FEELS_LIKE_MESSAGES[l].nowNoFrost].join(' '),
+  },
+  { what: 'Feels-like: frostbite chart note', en: FEELS_LIKE_MESSAGES.en.nwsNote, get: (l) => FEELS_LIKE_MESSAGES[l].nwsNote },
+  ...FEELS_LIKE_MESSAGES.en.safety.map((en, i) => ({
+    what: `Feels-like: cold safety (${['frostbite', 'hypothermia', 'while waiting for help', 'when to get medical help'][i]})`,
+    en,
+    get: (l: (typeof LANGS)[number][0]) => FEELS_LIKE_MESSAGES[l].safety[i] ?? null,
+  })),
   // translation batches
   ...T12_REVIEW,
   ...T09_REVIEW,

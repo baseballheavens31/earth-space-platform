@@ -1905,6 +1905,21 @@ await step('astronomy calendar: next year button', async () => {
   expect(page.url().includes(`year=${y + 1}`), 'year in the address');
 });
 
+await step('feels-like: NWS wind chill chart with frostbite bands', async () => {
+  await go('/feels-like-temperature');
+  await waitMain(/Cold safety: frostbite and hypothermia/);
+  expect((await page.$$('#wind-table tbody tr')).length === 12, 'wind chill chart has 5 to 60 mph rows');
+  expect((await page.$$('#wind-table thead th')).length === 19, '40 to -45 °F columns plus corner');
+  const cell = await page.$$eval('#wind-table tbody tr:nth-child(3) td', (t) => t[8].textContent);
+  expect(/^-19, Frostbite within 30 min$/.test(cell.trim()), '0 °F at 15 mph is -19 in the 30 minute band: ' + cell);
+});
+
+await step('feels-like: wind chill and frostbite risk now for the place', async () => {
+  await go('/feels-like-temperature?place=london');
+  await page.waitForFunction(() => /London, \d{1,2}:\d\d\s?[AP]M: air/.test(document.querySelector('#frost-now-result')?.textContent ?? ''), { timeout: 15000 });
+  expect(/Wind chill|does not apply/.test(await page.$eval('#frost-now-result', (e) => e.textContent)), 'risk line shown');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
@@ -3321,8 +3336,8 @@ await step('feels-like calculator: wind chill and heat index, in five languages'
   await page.waitForFunction(() => /neither wind chill nor heat index/.test(document.querySelector('#feels-result')?.textContent ?? ''));
   await page.click('main fieldset button:nth-of-type(1)');
   expect((await page.$eval('main form input', (i) => i.value)) === '18', 'switched to °C');
-  expect((await page.$$('#heat-table tbody tr')).length === 9 && (await page.$$('#wind-table tbody tr')).length === 7, 'metric charts');
-  await waitMain(/Frostbite in 10 to 30 min/);
+  expect((await page.$$('#heat-table tbody tr')).length === 9 && (await page.$$('#wind-table tbody tr')).length === 10, 'metric charts');
+  await waitMain(/Frostbite within 30 min/);
   await waitMain(/Extreme danger/);
   await go('/feels-like-temperature?place=london');
   await page.click('#use-weather');

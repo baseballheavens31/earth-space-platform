@@ -18,7 +18,9 @@ describe('feels like', () => {
   it('bands', () => {
     expect(heatLevel(106)).toBe('danger');
     expect(heatLevel(92)).toBe('extremeCaution');
-    expect(coldLevel(-30)).toBe('frost30');
-    expect(coldLevel(-5)).toBeNull();
+    expect(coldLevel(fToC(0), 15 * 1.609344)).toBe('frost30');
+    expect(coldLevel(fToC(-10), 30 * 1.609344)).toBe('frost10');
+    expect(coldLevel(-12, 10)).toBe('cold');
+    expect(coldLevel(0, 10)).toBeNull();
   });
 });
