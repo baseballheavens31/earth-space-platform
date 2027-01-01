@@ -1251,3 +1251,8 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
 - Share images: pages without their own card use the parent section's card (only 404.html has none).
 - Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
+
+## New pages np-h4 (1 Jan 2027): Mars travel time, escape velocity
+
+- /how-long-to-get-to-mars (parent /planets): direct answer from 18 missions' flight times (launch and arrival dates from NASA, ISRO, CNSA and UAE mission pages), the circular Hohmann figures (259 days, 44° lead, 454-day wait, 26-month windows), the next three launch windows solved from astronomy-engine's real Earth and Mars positions (2020 window lands on 28 July, Perseverance launched 30 July), today's distance at six speeds (`lib/marsTravel.ts`). English only.
+- /escape-velocity-calculator (parent /planets): 19 bodies from JPL/NASA GM and radii, or any mass (kg or Earth masses) and radius, at any height: escape and orbit speed, orbit time, gravity, black-hole radius; table of every body (`lib/escapeVelocity.ts`). English only. No data fetched by either page.

@@ -68,6 +68,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/planetary-positions': ["planetary positions", "planet positions today", "solar system map", "where are the planets", "planet positions", "orrery", "planets today", "solar system now"],
   '/planet-weight-age': ["weight on other planets", "weight on mars", "weight on the moon", "age on other planets", "planet birthday", "gravity calculator"],
   '/light-travel-time': ["light travel time", "how long does light take", "light from the sun", "speed of light", "light years", "light minutes"],
+  '/how-long-to-get-to-mars': ["how long to get to mars", "travel time to mars", "trip to mars", "mars launch window", "hohmann transfer", "mars mission", "mars travel time"],
+  '/escape-velocity-calculator': ["escape velocity", "escape speed", "orbital velocity", "orbital speed", "how fast to leave earth", "11.2 km/s", "black hole radius"],
   '/cosmic-timeline': ["cosmic timeline", "cosmic calendar", "history of the universe", "big bang", "age of the universe", "timeline of earth"],
   '/sun-today': ["sun today", "sun images", "live sun", "solar images", "sun right now", "suvi", "sunspots today"],
   '/solar-cycle': ["solar cycle", "solar cycle 25", "sunspot number", "solar maximum", "solar minimum", "sunspot cycle"],

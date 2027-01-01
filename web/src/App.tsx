@@ -137,6 +137,8 @@ const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
 const AstronomyCalendarPage = lazyPage(() => import('./pages/AstronomyCalendarPage'));
+const MarsTravelTimePage = lazyPage(() => import('./pages/MarsTravelTimePage'));
+const EscapeVelocityPage = lazyPage(() => import('./pages/EscapeVelocityPage'));
 const PlanetaryAlignmentPage = lazyPage(() => import('./pages/PlanetaryAlignmentPage'));
 const PlanetaryKIndexPage = lazyPage(() => import('./pages/PlanetaryKIndexPage'));
 const PlanetaryNebulaPage = lazyPage(() => import('./pages/PlanetaryNebulaPage'));
@@ -309,6 +311,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['sun-today', SunTodayPage],
   ['cosmic-timeline', CosmicTimelinePage],
   ['light-travel-time', LightTravelTimePage],
+  ['how-long-to-get-to-mars', MarsTravelTimePage],
+  ['escape-velocity-calculator', EscapeVelocityPage],
   ['planet-weight-age', PlanetWeightAgePage],
   ['planetary-positions', SolarSystemMapPage],
   ['drought-outlook', DroughtOutlookPage],
