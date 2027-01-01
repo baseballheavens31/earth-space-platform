@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Check, Share2 } from 'lucide-react';
 import { compareMagnitudes, energyJoules, energyTonsTnt, formatEnergyJoules, formatRatio, formatTntTons, magnitudeClass } from '@esi/core';
+import { MAGNITUDE_CALC_EN, type MagnitudeCalculatorWords } from '../i18n/messages/magnitude';
 
 interface Parsed {
   value: number | null;
@@ -9,34 +10,62 @@ interface Parsed {
   warning: string | null;
 }
 
-export function parseMagnitudeInput(raw: string): Parsed {
-  const s = raw.trim();
-  if (s === '') return { value: null, error: 'Enter a magnitude, for example 6.5.', warning: null };
+export function parseMagnitudeInput(raw: string, w: MagnitudeCalculatorWords = MAGNITUDE_CALC_EN): Parsed {
+  const s = w.commaDecimal ? raw.trim().replace(',', '.') : raw.trim();
+  if (s === '') return { value: null, error: w.errEmpty, warning: null };
   const n = Number(s);
-  if (!Number.isFinite(n)) return { value: null, error: 'Enter a number, for example 6.5.', warning: null };
-  if (n < 0) return { value: null, error: 'Use a magnitude of 0 or higher in this calculator.', warning: null };
-  if (n > 10)
-    return { value: null, error: 'Enter a magnitude of 10 or less. Larger values are not meaningful on this scale.', warning: null };
+  if (!Number.isFinite(n)) return { value: null, error: w.errNumber, warning: null };
+  if (n < 0) return { value: null, error: w.errNegative, warning: null };
+  if (n > 10) return { value: null, error: w.errTooBig, warning: null };
   return {
     value: n,
     error: null,
-    warning: n > 9.5 ? 'The largest earthquake ever recorded was about magnitude 9.5, so this value is hypothetical.' : null,
+    warning: n > 9.5 ? w.warnHypothetical : null,
   };
 }
+
+/** Number formats for the calculator in a language other than English (English keeps the core formats). */
+function localFormats(w: MagnitudeCalculatorWords, intl: string) {
+  const nf = (n: number, d: number) => new Intl.NumberFormat(intl, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const sci = (x: number) => {
+    const exp = Math.floor(Math.log10(x));
+    return `${nf(x / Math.pow(10, exp), 1)} × 10^${exp}`;
+  };
+  return {
+    mag: (m: number) => nf(m, 1),
+    ratio: (r: number) => (!Number.isFinite(r) ? w.notDefined : r === 1 ? '1' : r >= 1e6 || r < 1e-3 ? sci(r) : r >= 100 ? nf(Math.round(r), 0) : nf(r, r >= 10 ? 1 : 2)),
+    joules: (j: number) => (!Number.isFinite(j) ? w.notDefined : `${sci(j)} J`),
+    tnt: (t: number) =>
+      !Number.isFinite(t)
+        ? w.notDefined
+        : t < 1
+          ? w.tnt.kg(nf(t * 1000, 0))
+          : t < 1000
+            ? w.tnt.t(nf(t, t < 10 ? 1 : 0))
+            : t < 1e6
+              ? w.tnt.kt(nf(t / 1000, t < 1e4 ? 1 : 0))
+              : t < 1e9
+                ? w.tnt.mt(nf(t / 1e6, t < 1e7 ? 1 : 0))
+                : w.tnt.gt(nf(t / 1e9, 1)),
+  };
+}
+const EN_FORMATS = { mag: (m: number) => m.toFixed(1), ratio: formatRatio, joules: formatEnergyJoules, tnt: formatTntTons };
 
 function clampParam(v: string | null, fallback: string): string {
   return v !== null && v.length <= 6 ? v : fallback;
 }
 
-export function MagnitudeCalculator() {
+/** `words` and `intl`: the page's language (English by default). */
+export function MagnitudeCalculator({ words: w = MAGNITUDE_CALC_EN, intl = 'en-US' }: { words?: MagnitudeCalculatorWords; intl?: string } = {}) {
   const id = useId();
+  const fmt = useMemo(() => (w === MAGNITUDE_CALC_EN ? EN_FORMATS : localFormats(w, intl)), [w, intl]);
   const [sp, setSp] = useSearchParams();
   const [a, setA] = useState(() => clampParam(sp.get('a'), '7.0'));
   const [b, setB] = useState(() => clampParam(sp.get('b'), '6.0'));
   const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
 
-  const pa = useMemo(() => parseMagnitudeInput(a), [a]);
-  const pb = useMemo(() => parseMagnitudeInput(b), [b]);
+  const pa = useMemo(() => parseMagnitudeInput(a, w), [a, w]);
+  const pb = useMemo(() => parseMagnitudeInput(b, w), [b, w]);
 
   function sync(nextA: string, nextB: string) {
     const next = new URLSearchParams(sp);
@@ -63,8 +92,8 @@ export function MagnitudeCalculator() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           id={`${id}-a`}
-          label="Earthquake A: magnitude"
-          help="Moment magnitude, usually between 2 and 9.5."
+          label={w.labelA}
+          help={w.helpA}
           value={a}
           onChange={(v) => {
             setA(v);
@@ -74,8 +103,8 @@ export function MagnitudeCalculator() {
         />
         <Field
           id={`${id}-b`}
-          label="Earthquake B: magnitude"
-          help="The earthquake to compare against."
+          label={w.labelB}
+          help={w.helpB}
           value={b}
           onChange={(v) => {
             setB(v);
@@ -88,24 +117,24 @@ export function MagnitudeCalculator() {
       <div aria-live="polite" className="mt-5">
         {cmp && pa.value !== null && pb.value !== null ? (
           <div>
-            <p className="text-lg font-semibold">{headline(pa.value, pb.value, cmp.energyRatio, cmp.amplitudeRatio)}</p>
+            <p className="text-lg font-semibold">{headline(pa.value, pb.value, cmp.energyRatio, cmp.amplitudeRatio, w, fmt)}</p>
 
-            <div className="mt-4 overflow-x-auto" role="region" aria-label="Energy comparison table, scrollable" tabIndex={0}>
+            <div className="mt-4 overflow-x-auto" role="region" aria-label={w.tableRegion} tabIndex={0}>
               <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
-                <caption className="sr-only">Estimated energy for each earthquake</caption>
+                <caption className="sr-only">{w.tableCaption}</caption>
                 <thead className="text-muted">
                   <tr>
                     <th scope="col" className="py-2 pr-4 font-medium">
-                      Earthquake
+                      {w.cols[0]}
                     </th>
                     <th scope="col" className="py-2 pr-4 font-medium">
-                      Class
+                      {w.cols[1]}
                     </th>
                     <th scope="col" className="py-2 pr-4 font-medium">
-                      Radiated energy
+                      {w.cols[2]}
                     </th>
                     <th scope="col" className="py-2 font-medium">
-                      Energy for scale
+                      {w.cols[3]}
                     </th>
                   </tr>
                 </thead>
@@ -116,11 +145,11 @@ export function MagnitudeCalculator() {
                   ].map((r) => (
                     <tr key={r.name} className="border-t border-border">
                       <th scope="row" className="py-2 pr-4 font-normal">
-                        {r.name}: M{r.m.toFixed(1)}
+                        {r.name}: M{fmt.mag(r.m)}
                       </th>
-                      <td className="py-2 pr-4">{magnitudeClass(r.m).label}</td>
-                      <td className="py-2 pr-4 tabular-nums">{formatEnergyJoules(energyJoules(r.m))}</td>
-                      <td className="py-2">about {formatTntTons(energyTonsTnt(r.m))}</td>
+                      <td className="py-2 pr-4">{w.classes[magnitudeClass(r.m).id as keyof MagnitudeCalculatorWords['classes']] ?? magnitudeClass(r.m).label}</td>
+                      <td className="py-2 pr-4 tabular-nums">{fmt.joules(energyJoules(r.m))}</td>
+                      <td className="py-2">{w.about(fmt.tnt(energyTonsTnt(r.m)))}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -130,7 +159,7 @@ export function MagnitudeCalculator() {
             {(pa.warning || pb.warning) && <p className="mt-3 text-sm text-warn">{pa.warning ?? pb.warning}</p>}
           </div>
         ) : (
-          <p className="text-muted">Enter two valid magnitudes to see the comparison.</p>
+          <p className="text-muted">{w.prompt}</p>
         )}
       </div>
 
@@ -141,45 +170,33 @@ export function MagnitudeCalculator() {
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm hover:border-accent"
         >
           {copied === 'ok' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Share2 className="h-4 w-4" aria-hidden="true" />}
-          {copied === 'ok' ? 'Link copied' : 'Copy link to this comparison'}
+          {copied === 'ok' ? w.copied : w.copy}
         </button>
         {copied === 'failed' && (
           <span role="status" className="text-sm text-muted">
-            Could not copy automatically. Copy the address from your browser bar.
+            {w.copyFailed}
           </span>
         )}
       </div>
 
       <details className="mt-5 text-sm">
-        <summary className="cursor-pointer text-accent">How this is calculated, and its limits</summary>
+        <summary className="cursor-pointer text-accent">{w.howSummary}</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
-          <li>Ground-motion amplitude ratio = 10 raised to the magnitude difference.</li>
-          <li>
-            Radiated energy uses the Gutenberg-Richter relation log10(E) = 1.5 × M + 4.8, with E in joules, so the energy ratio is 10 raised
-            to 1.5 times the difference.
-          </li>
-          <li>One ton of TNT is taken as 4.184 × 10^9 joules. The TNT figure is only a way to picture the scale.</li>
-          <li>
-            This compares sources, not damage. Shaking at a place depends on depth, distance, local geology and how buildings are built. A
-            deep magnitude 7 can shake less than a shallow magnitude 6.
-          </li>
-          <li>
-            Energy is an approximation and applies best to moment magnitude. Other magnitude types can differ for the same earthquake.
-          </li>
+          {w.how.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
         </ul>
       </details>
     </div>
   );
 }
 
-function headline(a: number, b: number, energy: number, amp: number): string {
-  if (a === b) return `Earthquakes of the same magnitude (M${a.toFixed(1)}) release the same amount of energy.`;
+function headline(a: number, b: number, energy: number, amp: number, w: MagnitudeCalculatorWords, fmt: typeof EN_FORMATS): string {
+  if (a === b) return w.same(fmt.mag(a));
   const [big, small] = a > b ? [a, b] : [b, a];
   const e = a > b ? energy : 1 / energy;
   const m = a > b ? amp : 1 / amp;
-  return `A magnitude ${big.toFixed(1)} earthquake releases about ${formatRatio(e)} times more energy than a magnitude ${small.toFixed(
-    1,
-  )} earthquake, and its ground motion is about ${formatRatio(m)} times larger.`;
+  return w.compare(fmt.mag(big), fmt.mag(small), fmt.ratio(e), fmt.ratio(m));
 }
 
 function Field({

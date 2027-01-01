@@ -4,6 +4,7 @@ import { LEAP_SECONDS_MESSAGES } from '../messages/leapSeconds';
 import { ISS_TRACKER_MESSAGES } from '../messages/issTracker';
 import { ISS_TRANSITS_MESSAGES } from '../messages/issTransits';
 import { LAUNCH_HISTORY_MESSAGES } from '../messages/launchHistory';
+import { MAGNITUDE_MESSAGES } from '../messages/magnitude';
 
 type Meta = { path: string; metaTitle: string; description: string };
 
@@ -13,6 +14,7 @@ export const T05_PAGES: [Record<Locale, Meta>, boolean][] = [
   [ISS_TRACKER_MESSAGES, true],
   [ISS_TRANSITS_MESSAGES, true],
   [LAUNCH_HISTORY_MESSAGES, true],
+  [MAGNITUDE_MESSAGES, true],
 ];
 
 /** Every message object of the batch, for the leftover-English test. */
@@ -21,6 +23,7 @@ export const T05_MESSAGES: Record<string, Partial<Record<Locale, unknown>> & { e
   issTracker: ISS_TRACKER_MESSAGES,
   issTransits: ISS_TRANSITS_MESSAGES,
   launchHistory: LAUNCH_HISTORY_MESSAGES,
+  magnitude: MAGNITUDE_MESSAGES,
 };
 
 /** Sentences that messages build from values, called with sample values in each language (tests only). */
@@ -102,7 +105,11 @@ export const T05_SAMPLES: Record<string, (l: Locale) => string[]> = {
       m.line('1 X', 'SpaceX', 'Cape Canaveral, FL, USA', 'LEO', m.types.Communications ?? 'Communications'),
     ];
   },
+  magnitude: (l) => {
+    const c = MAGNITUDE_MESSAGES[l].calc;
+    return [c.same('6,0'), c.compare('7,0', '6,0', '31,6', '10,0'), c.about(c.tnt.kt('4,5')), c.tnt.kg('12'), c.tnt.gt('1,2')];
+  },
 };
 
 /** Proper names that stay the same in every language. */
-export const T05_FAQ_NAMES = new Set<string>([]);
+export const T05_FAQ_NAMES = new Set<string>(['Tsunami', 'Magnitude']);

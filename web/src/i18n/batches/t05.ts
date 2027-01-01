@@ -37,7 +37,7 @@ export const T05_PATHS = {
 
 export type T05Key = keyof typeof T05_PATHS;
 /** Pages whose translations are complete: only these are routed and listed. */
-export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits', 'launchHistory'];
+export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits', 'launchHistory', 'magnitude'];
 
 /** Twins for `twins.ts`. */
 export const T05_TWINS: Twin[] = T05_DONE.map((k) => T05_PATHS[k]);
@@ -82,6 +82,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Lanzamientos de cohetes recientes',
       text: 'Los últimos 100 lanzamientos orbitales del mundo, con la tasa de éxito de cada cohete y empresa.',
     },
+    {
+      to: T05_PATHS.magnitude.es,
+      title: 'Qué es la magnitud de un terremoto',
+      text: 'Por qué cada punto de magnitud supone unas 32 veces más energía, con una calculadora para comparar dos sismos.',
+    },
   ],
   pt: [
     {
@@ -103,6 +108,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.launchHistory.pt,
       title: 'Lançamentos de foguetes recentes',
       text: 'Os últimos 100 lançamentos orbitais do mundo, com a taxa de sucesso de cada foguete e empresa.',
+    },
+    {
+      to: T05_PATHS.magnitude.pt,
+      title: 'O que é a magnitude de um terremoto',
+      text: 'Por que cada ponto de magnitude significa cerca de 32 vezes mais energia, com uma calculadora para comparar dois tremores.',
     },
   ],
   de: [
@@ -126,6 +136,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Die letzten Raketenstarts',
       text: 'Die letzten 100 Orbitalstarts weltweit, mit der Erfolgsquote jeder Rakete und jedes Startanbieters.',
     },
+    {
+      to: T05_PATHS.magnitude.de,
+      title: 'Was die Erdbeben-Magnitude bedeutet',
+      text: 'Warum jede Magnitudenstufe etwa 32-mal mehr Energie bedeutet, mit einem Rechner zum Vergleich zweier Beben.',
+    },
   ],
   fr: [
     {
@@ -147,6 +162,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.launchHistory.fr,
       title: 'Lancements de fusées récents',
       text: 'Les 100 derniers lancements orbitaux dans le monde, avec le taux de réussite de chaque fusée et entreprise.',
+    },
+    {
+      to: T05_PATHS.magnitude.fr,
+      title: 'Ce que mesure la magnitude d’un séisme',
+      text: 'Pourquoi chaque degré de magnitude représente environ 32 fois plus d’énergie, avec un calculateur pour comparer deux séismes.',
     },
   ],
 };
