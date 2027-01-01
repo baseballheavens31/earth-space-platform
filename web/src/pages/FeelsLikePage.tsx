@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
@@ -6,6 +6,7 @@ import { cityName } from '../i18n/places';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { cToF, coldLevel, fToC, heatIndexC, heatLevel, windChill } from '../lib/feelsLike';
+import { CHART_C, CHART_F, CHART_KMH, CHART_MPH } from '../lib/windChill';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -15,10 +16,11 @@ type Units = 'metric' | 'imperial';
 const HUMIDITY = [40, 50, 60, 70, 80, 90, 100];
 const HEAT_C = [27, 29, 31, 33, 35, 37, 39, 41, 43];
 const HEAT_F = [80, 84, 88, 92, 96, 100, 104, 108];
-const COLD_C = [5, 0, -5, -10, -15, -20, -25, -30, -35, -40];
-const COLD_F = [40, 30, 20, 10, 0, -10, -20, -30, -40];
-const WIND_KMH = [10, 20, 30, 40, 50, 60, 70];
-const WIND_MPH = [5, 10, 15, 20, 30, 40, 50];
+/** Wind chill chart laid out like the NWS one (lib/windChill.ts): °F columns 40 to -45, 5 to 60 mph; metric 5 to -45 °C, 10 to 100 km/h. */
+const COLD_C = CHART_C;
+const COLD_F = CHART_F;
+const WIND_KMH = CHART_KMH;
+const WIND_MPH = CHART_MPH;
 /** NWS heat index chart colours, with dark text on each. */
 const HEAT_CELL = {
   caution: 'bg-[#fff59d] text-[#2b2600]',
@@ -32,6 +34,15 @@ const COLD_CELL = {
   frost10: 'bg-[#2f6db3] text-white',
   frost5: 'bg-[#1f4e8c] text-white',
 } as const;
+/** Frostbite bands are also told apart by pattern, not colour alone: plain, stripes, cross-hatching. */
+const COLD_PATTERN: Partial<Record<keyof typeof COLD_CELL, CSSProperties>> = {
+  frost10: { backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.28) 0 2px, transparent 2px 7px)' },
+  frost5: {
+    backgroundImage:
+      'repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 2px, transparent 2px 7px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.3) 0 2px, transparent 2px 7px)',
+  },
+};
+type Now = { place: string; time: string; tC: number; kmh: number };
 const num = (s: string) => {
   const n = Number(s.replace(',', '.'));
   return s.trim() !== '' && Number.isFinite(n) ? n : null;
@@ -75,6 +86,33 @@ export default function FeelsLikePage() {
       .catch(() => setWx('error'));
   };
 
+  const [now0, setNow0] = useState<Now | 'loading' | 'error'>('loading');
+  const placeLabel = place.id === 'custom' ? place.name : cityName(place.name, locale);
+  useEffect(() => {
+    let gone = false;
+    setNow0('loading');
+    fetch(
+      `${OPEN_METEO_FORECAST_BASE}/v1/forecast?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto`,
+    )
+      .then(async (r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        const c = ((await r.json()) as { current?: { time: string; temperature_2m: number; wind_speed_10m: number } }).current;
+        if (!c || !Number.isFinite(c.temperature_2m) || !Number.isFinite(c.wind_speed_10m)) throw new Error('empty');
+        const time = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : LOCALES[locale].intl, {
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZone: 'UTC',
+          ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+        }).format(new Date(`${c.time}:00Z`));
+        if (!gone) setNow0({ place: placeLabel, time, tC: c.temperature_2m, kmh: c.wind_speed_10m });
+      })
+      .catch(() => !gone && setNow0('error'));
+    return () => {
+      gone = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place.lat, place.lon, locale]);
+
   const switchUnits = (u: Units) => {
     if (u === units) return;
     const t = num(temp),
@@ -97,8 +135,8 @@ export default function FeelsLikePage() {
   let result: { value: number; why: string; note: string | null } | null = null;
   const inRange = tC != null && tC >= -60 && tC <= 50;
   if (tC != null && inRange) {
-    if (tC <= 10 && wc != null) {
-      const lv = coldLevel(wc);
+    if (tC <= 10 && wc != null && wK != null) {
+      const lv = coldLevel(tC, wK);
       result = { value: wc, why: m.byWind, note: lv ? m.cold[lv] : null };
     } else if (hi != null) {
       const lv = heatLevel(cToF(hi));
@@ -181,6 +219,38 @@ export default function FeelsLikePage() {
           </>
         )}
         {explain && <p className="font-display text-xl">{explain}</p>}
+      </section>
+
+      <section aria-labelledby="frost-now" className="mt-8 max-w-prose" id="frost-now-section">
+        <h2 id="frost-now" className="text-xl">
+          {m.nowHeading}
+        </h2>
+        <div aria-live="polite" id="frost-now-result" className="mt-2">
+          {now0 === 'loading' ? (
+            <p className="text-muted">{m.weatherLoading}</p>
+          ) : now0 === 'error' ? (
+            <p className="text-muted">{m.weatherFailed}</p>
+          ) : (
+            (() => {
+              const nwc = windChill(now0.tC, now0.kmh);
+              const lv = coldLevel(now0.tC, now0.kmh);
+              const wind = units === 'imperial' ? `${f.int(Math.round(now0.kmh / 1.609344))} mph` : `${f.int(Math.round(now0.kmh))} km/h`;
+              return (
+                <>
+                  <p>{m.nowLine(now0.place, now0.time, shown(now0.tC), wind)}</p>
+                  {nwc == null ? (
+                    <p className="mt-1">{m.nowNoChill}</p>
+                  ) : (
+                    <>
+                      <p className="mt-1 font-display text-2xl">{m.nowChill(shown(nwc))}</p>
+                      <p className="mt-1 font-medium">{lv && lv !== 'cold' ? m.cold[lv] : m.nowNoFrost}</p>
+                    </>
+                  )}
+                </>
+              );
+            })()
+          )}
+        </div>
       </section>
 
       <section aria-labelledby="heat-chart" className="mt-12">
@@ -266,19 +336,21 @@ export default function FeelsLikePage() {
                   </th>
                   {(units === 'imperial' ? COLD_F.map(fToC) : COLD_C).map((c) => {
                     const v = windChill(c, k);
-                    const lv = v == null ? null : coldLevel(v);
+                    const lv = v == null ? null : coldLevel(c, k);
                     const here =
                       tC != null &&
                       wK != null &&
-                      Math.abs(c - tC) < (units === 'imperial' ? 2.8 : 2.6) &&
-                      Math.abs(k - wK) < (units === 'imperial' ? 4.1 : 5.1);
+                      Math.abs(c - tC) < (units === 'imperial' ? 1.39 : 2.5) &&
+                      Math.abs(k - wK) < (units === 'imperial' ? 4.03 : 5);
                     return (
                       <td
                         key={c}
                         className={`px-2 py-1 ${lv ? COLD_CELL[lv] : ''} ${here ? 'outline outline-2 outline-current' : ''}`}
+                        style={lv ? COLD_PATTERN[lv] : undefined}
                         title={lv ? m.coldShort[lv] : undefined}
                       >
                         {v == null ? '—' : units === 'imperial' ? f.int(Math.round(cToF(v))) : f.int(Math.round(v))}
+                        {lv && lv !== 'cold' && <span className="sr-only">, {m.coldShort[lv]}</span>}
                       </td>
                     );
                   })}
@@ -290,11 +362,25 @@ export default function FeelsLikePage() {
         <ul className="mt-2 flex flex-wrap gap-3 text-sm">
           {(['cold', 'frost30', 'frost10', 'frost5'] as const).map((lv) => (
             <li key={lv} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`inline-block h-3 w-3 rounded-sm ${COLD_CELL[lv]}`} />
+              <span aria-hidden="true" className={`inline-block h-4 w-6 rounded-sm ${COLD_CELL[lv]}`} style={COLD_PATTERN[lv]} />
               {m.coldShort[lv]}
             </li>
           ))}
         </ul>
+        <p className="mt-2 max-w-prose text-sm">{m.chartKey}</p>
+        <p className="mt-2 max-w-prose text-sm text-muted">{m.nwsNote}</p>
+      </section>
+
+      <section aria-labelledby="cold-safety" className="mt-10 max-w-prose" id="cold-safety-section">
+        <h2 id="cold-safety" className="text-xl">
+          {m.safetyHeading}
+        </h2>
+        {m.safety.map((x) => (
+          <p key={x.slice(0, 24)} className="mt-3">
+            {x}
+          </p>
+        ))}
+        <p className="mt-3 text-sm text-muted">{m.safetySource}</p>
       </section>
 
       <section aria-labelledby="how" className="mt-12 max-w-prose">

@@ -168,6 +168,72 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
 
+## Feels-like: frostbite bands (30, 10, 5 minutes)
+
+**English:** Frostbite risk: exposed skin can freeze in about 30 minutes or less. High frostbite risk: exposed skin can freeze in about 10 minutes or less. Very high frostbite risk: exposed skin can freeze in about 5 minutes or less. Frostbite is not expected within 30 minutes, but cover up if you will be out for long.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Riesgo de congelación: la piel expuesta puede congelarse en unos 30 minutos o menos. Riesgo alto de congelación: la piel expuesta puede congelarse en unos 10 minutos o menos. Riesgo muy alto de congelación: la piel expuesta puede congelarse en unos 5 minutos o menos. No se espera congelación en 30 minutos, pero abrígate si vas a estar mucho tiempo fuera. | ☐ |
+| Brazilian Portuguese | Risco de congelamento: a pele exposta pode congelar em cerca de 30 minutos ou menos. Risco alto de congelamento: a pele exposta pode congelar em cerca de 10 minutos ou menos. Risco muito alto de congelamento: a pele exposta pode congelar em cerca de 5 minutos ou menos. Não se espera congelamento em 30 minutos, mas agasalhe-se se você for ficar muito tempo fora. | ☐ |
+| German | Erfrierungsgefahr: Freie Haut kann in etwa 30 Minuten oder schneller erfrieren. Hohe Erfrierungsgefahr: Freie Haut kann in etwa 10 Minuten oder schneller erfrieren. Sehr hohe Erfrierungsgefahr: Freie Haut kann in etwa 5 Minuten oder schneller erfrieren. Erfrierungen sind innerhalb von 30 Minuten nicht zu erwarten, aber ziehen Sie sich warm an, wenn Sie lange draußen sind. | ☐ |
+| French | Risque de gelure : la peau exposée peut geler en 30 minutes environ, voire moins. Risque élevé de gelure : la peau exposée peut geler en 10 minutes environ, voire moins. Risque très élevé de gelure : la peau exposée peut geler en 5 minutes environ, voire moins. Pas de gelure attendue en 30 minutes, mais couvrez-vous si vous restez longtemps dehors. | ☐ |
+
+## Feels-like: frostbite chart note
+
+**English:** Frostbite times follow the US National Weather Service wind chill chart, for the people most prone to frostbite, with dry, bare skin. We work out each band from the frostbite model behind that chart, so a cell right at a band edge can differ by one step from the printed chart.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los tiempos de congelación siguen la tabla de sensación térmica del Servicio Meteorológico Nacional de EE. UU., para las personas más propensas a congelarse y con la piel seca y descubierta. Calculamos cada franja con el modelo de congelación en el que se basa esa tabla, así que una casilla justo en el límite puede diferir en un nivel de la tabla impresa. | ☐ |
+| Brazilian Portuguese | Os tempos de congelamento seguem a tabela de sensação térmica do Serviço Nacional de Meteorologia dos EUA, para as pessoas mais propensas a congelamento, com a pele seca e descoberta. Calculamos cada faixa com o modelo de congelamento por trás dessa tabela, então uma célula bem no limite pode diferir em um nível da tabela impressa. | ☐ |
+| German | Die Erfrierungszeiten folgen der Windchill-Tabelle des US-Wetterdienstes, für die Menschen, die am leichtesten Erfrierungen bekommen, bei trockener, ungeschützter Haut. Wir berechnen jede Stufe mit dem Erfrierungsmodell hinter dieser Tabelle; ein Feld genau an einer Grenze kann daher um eine Stufe von der gedruckten Tabelle abweichen. | ☐ |
+| French | Les délais de gelure suivent le tableau du refroidissement éolien du service météorologique des États-Unis, pour les personnes les plus sensibles au froid, peau sèche et nue. Nous calculons chaque seuil avec le modèle de gelure sur lequel repose ce tableau : une case juste à la limite peut donc différer d’un niveau du tableau imprimé. | ☐ |
+
+## Feels-like: cold safety (frostbite)
+
+**English:** Frostbite: the skin goes numb and turns white, greyish-yellow or waxy, and may feel firm. Fingers, toes, ears, cheeks and the nose are hit first. Get indoors, take off wet clothing and warm the area gently with body heat or warm (not hot) water. Do not rub it, and do not use a heater, fire or heating pad: numb skin burns easily. Avoid walking on frostbitten feet.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Congelación: la piel se adormece y se vuelve blanca, amarillo grisácea o cerosa, y puede notarse dura. Los dedos de las manos y los pies, las orejas, las mejillas y la nariz son lo primero. Entra en un lugar cerrado, quítate la ropa mojada y calienta la zona con suavidad con el calor del cuerpo o con agua tibia (no caliente). No la frotes ni uses estufas, fuego o almohadillas térmicas: la piel insensible se quema con facilidad. Evita caminar con los pies congelados. | ☐ |
+| Brazilian Portuguese | Congelamento: a pele fica dormente e branca, amarelo-acinzentada ou com aspecto de cera, e pode ficar firme. Dedos das mãos e dos pés, orelhas, bochechas e nariz são atingidos primeiro. Vá para um lugar fechado, tire a roupa molhada e aqueça a área com cuidado com o calor do corpo ou com água morna (não quente). Não esfregue e não use aquecedor, fogo ou bolsa térmica: a pele dormente queima com facilidade. Evite andar com os pés congelados. | ☐ |
+| German | Erfrierungen: Die Haut wird taub und weiß, gelblich-grau oder wachsartig und fühlt sich eventuell fest an. Finger, Zehen, Ohren, Wangen und Nase sind zuerst betroffen. Gehen Sie nach drinnen, ziehen Sie nasse Kleidung aus und wärmen Sie die Stelle behutsam mit Körperwärme oder lauwarmem (nicht heißem) Wasser. Nicht reiben und keine Heizung, kein Feuer und kein Heizkissen verwenden: Taube Haut verbrennt leicht. Laufen Sie möglichst nicht auf erfrorenen Füßen. | ☐ |
+| French | Gelures : la peau s’engourdit et devient blanche, jaune grisâtre ou cireuse, et peut sembler ferme. Les doigts, les orteils, les oreilles, les joues et le nez sont touchés en premier. Mettez-vous à l’abri, retirez les vêtements mouillés et réchauffez doucement la zone avec la chaleur du corps ou de l’eau tiède (pas chaude). Ne frottez pas et n’utilisez ni radiateur, ni feu, ni coussin chauffant : une peau engourdie brûle facilement. Évitez de marcher sur des pieds gelés. | ☐ |
+
+## Feels-like: cold safety (hypothermia)
+
+**English:** Hypothermia: the body drops below 35 °C (95 °F). Signs are shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech and drowsiness; babies may have bright red, cold skin and very little energy. Hypothermia is an emergency: call emergency services.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Hipotermia: la temperatura del cuerpo baja de 35 °C. Las señales son temblores, agotamiento, confusión, torpeza en las manos, pérdida de memoria, habla arrastrada y somnolencia; los bebés pueden tener la piel fría y muy roja y muy poca energía. La hipotermia es una emergencia: llama a los servicios de emergencia. | ☐ |
+| Brazilian Portuguese | Hipotermia: a temperatura do corpo cai abaixo de 35 °C. Os sinais são tremores, exaustão, confusão, mãos desajeitadas, perda de memória, fala arrastada e sonolência; bebês podem ter a pele fria e muito vermelha e pouquíssima energia. Hipotermia é uma emergência: ligue para o serviço de emergência. | ☐ |
+| German | Unterkühlung: Die Körpertemperatur sinkt unter 35 °C. Anzeichen sind Zittern, Erschöpfung, Verwirrtheit, ungeschickte Hände, Gedächtnislücken, verwaschene Sprache und Schläfrigkeit; Babys können hellrote, kalte Haut haben und sehr matt sein. Unterkühlung ist ein Notfall: Rufen Sie den Notruf. | ☐ |
+| French | Hypothermie : la température du corps descend sous 35 °C. Les signes sont des frissons, un épuisement, une confusion, des mains maladroites, des pertes de mémoire, une élocution pâteuse et une somnolence ; un bébé peut avoir la peau froide et rouge vif et très peu d’énergie. L’hypothermie est une urgence : appelez les secours. | ☐ |
+
+## Feels-like: cold safety (while waiting for help)
+
+**English:** While you wait for help: move the person somewhere warm, remove wet clothing and warm the centre of the body first (chest, neck, head and groin) with dry blankets or skin-to-skin contact. Give a warm drink only if they are fully awake, and never alcohol.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Mientras llega la ayuda: lleva a la persona a un lugar cálido, quítale la ropa mojada y calienta primero el centro del cuerpo (pecho, cuello, cabeza e ingles) con mantas secas o con contacto piel con piel. Dale una bebida tibia solo si está totalmente despierta, y nunca alcohol. | ☐ |
+| Brazilian Portuguese | Enquanto a ajuda não chega: leve a pessoa para um lugar quente, tire a roupa molhada e aqueça primeiro o centro do corpo (peito, pescoço, cabeça e virilha) com cobertores secos ou contato pele a pele. Dê uma bebida morna só se ela estiver totalmente acordada, e nunca álcool. | ☐ |
+| German | Bis Hilfe kommt: Bringen Sie die Person ins Warme, ziehen Sie nasse Kleidung aus und wärmen Sie zuerst die Körpermitte (Brust, Hals, Kopf und Leisten) mit trockenen Decken oder Haut-an-Haut-Kontakt. Geben Sie ein warmes Getränk nur, wenn die Person ganz wach ist, und niemals Alkohol. | ☐ |
+| French | En attendant les secours : mettez la personne au chaud, retirez ses vêtements mouillés et réchauffez d’abord le centre du corps (poitrine, cou, tête et aine) avec des couvertures sèches ou un contact peau à peau. Donnez une boisson chaude seulement si elle est bien éveillée, et jamais d’alcool. | ☐ |
+
+## Feels-like: cold safety (when to get medical help)
+
+**English:** Get medical help for frostbite with blisters or skin that stays numb, hard or discoloured, and always for hypothermia. Children, older people and anyone who is ill, exhausted or has been drinking are at risk sooner.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Busca atención médica si la congelación deja ampollas o la piel sigue insensible, dura o de otro color, y siempre en caso de hipotermia. Los niños, las personas mayores y quien esté enfermo, agotado o haya bebido alcohol corren riesgo antes. | ☐ |
+| Brazilian Portuguese | Procure atendimento médico se o congelamento causar bolhas ou se a pele continuar dormente, dura ou com outra cor, e sempre em caso de hipotermia. Crianças, idosos e quem estiver doente, exausto ou tiver bebido correm risco antes. | ☐ |
+| German | Holen Sie ärztliche Hilfe bei Erfrierungen mit Blasen oder Haut, die taub, hart oder verfärbt bleibt, und bei Unterkühlung immer. Kinder, ältere Menschen und alle, die krank oder erschöpft sind oder Alkohol getrunken haben, sind früher gefährdet. | ☐ |
+| French | Consultez un médecin si une gelure forme des cloques ou si la peau reste engourdie, dure ou décolorée, et toujours en cas d’hypothermie. Les enfants, les personnes âgées et toute personne malade, épuisée ou ayant bu de l’alcool sont à risque plus tôt. | ☐ |
+
 ## Wind forecast: strong gusts
 
 **English:** Gusts this strong can bring down branches and cause power cuts.
