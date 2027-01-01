@@ -1223,3 +1223,11 @@ Also: launch history shows last year’s total until the new year’s first laun
 - Still noindex (`indexing: false`, `langs: ["en"]`).
 
 Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no broken links, accessibility on the changed pages, all e2e steps.
+
+## Paused 1 Jan 2027, 1:05 AM (branch `firms-hotspots`, not merged)
+
+- Contact: hello@planetarynow.com forwards at IONOS to the owner's Gmail (free; receive only). Shown on privacy, terms and about via `contactEmail` in site.config.json. Live.
+- NASA FIRMS: MAP_KEY requested for hello@planetarynow.com (arrives by email). Started `supabase/functions/firms` (key server-side, point rounded to 0.5°, 30-minute cache, returns VIIRS CSV). Still to do: `web/src/lib/firms.ts` CSV parser with tests, a `fetchFirms` client like `fetchAirNow`, a worldwide "Satellite hotspots near you" section on WildfiresPage (shown only when configured; explain that a hotspot is a heat detection, not always a fire; NASA acknowledgement), a mock route, e2e, then set the FIRMS_MAP_KEY secret and deploy the function.
+- AirNow: sign-up form filled in Chrome (user name planetarynow, hello@planetarynow.com); the owner types last name and password and submits. Then set AIRNOW_API_KEY as a Supabase secret and deploy the `airnow` function (check whether it is deployed). Owner agreed to the AirNow Data Use Guidelines: label readings preliminary, credit reporting agencies and EPA AirNow, show values unchanged, notify AirNow after launch.
+- Search Console and Bing: not wanted.
+- Indexing: still off; needs the owner's explicit go-ahead.
