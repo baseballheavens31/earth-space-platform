@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { moonState, sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -9,6 +8,13 @@ import { solunar } from '../lib/batch9';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
 import { markNearSun, rateDay, type MarkedPeriod } from '../lib/fishingDay';
 import { skyFor, type Sky } from '../lib/worldWeather';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { FISHING_MESSAGES, type SolunarWhy } from '../i18n/messages/fishingTimes';
+import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
+import { WORLD_WEATHER_MESSAGES } from '../i18n/messages/worldWeather';
+import { LocalFaq, Rich, pathIn } from '../i18n/batches/t04-shared';
 
 interface DayWeather { date: string; sky: Sky; high: number; low: number; rain: number | null; wind: number }
 const SKY_WORDS: Record<Sky, string> = {
@@ -40,7 +46,11 @@ function useWeek(lat: number, lon: number) {
 }
 
 export default function FishingTimesPage() {
-  usePageTitle('Solunar fishing and hunting times today');
+  const { locale, f } = useI18n();
+  const t = FISHING_MESSAGES[locale];
+  usePageTitle(locale === 'en' ? 'Solunar fishing and hunting times today' : t.metaTitle);
+  const en = locale === 'en';
+  const phase = (name: string) => (en ? name : (WIDGET_MESSAGES[locale].phases[name] ?? name));
   const nowMs = useNow(15 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -60,58 +70,79 @@ export default function FishingTimesPage() {
       return { start, periods, moon, sun, rating: rateDay(moon.illuminatedFraction, periods) };
     });
   }, [mounted, place.lat, place.lon, place.tz, nowMs, now]);
-  const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: place.tz ?? undefined }).format(d);
-  const dayName = (d: Date) => new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: place.tz ?? undefined }).format(d);
+  const fmt = (d: Date) => f.time(d, place.tz);
+  const dayName = (d: Date) => {
+    const s = new Intl.DateTimeFormat(LOCALES[locale].intl, { weekday: 'long', month: 'short', day: 'numeric', timeZone: place.tz ?? undefined }).format(d);
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
   const today = days[0];
   const { week, failed } = useWeek(place.lat, place.lon);
   const ymd = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: place.tz ?? undefined }).format(d);
   const weatherFor = (d: Date) => week?.find((w) => w.date === ymd(d)) ?? null;
+  const toC = (fh: number) => ((fh - 32) * 5) / 9;
   const weatherLine = (w: DayWeather) =>
-    `${SKY_WORDS[w.sky][0]!.toUpperCase()}${SKY_WORDS[w.sky].slice(1)}, ${Math.round(w.high)}°F / ${Math.round(w.low)}°F, wind up to ${Math.round(w.wind)} mph${w.rain != null ? `, ${Math.round(w.rain)}% chance of rain or snow` : ''}`;
-  const sunLine = (s: { sunrise: Date | null; sunset: Date | null }) =>
-    s.sunrise && s.sunset ? `Sunrise ${fmt(s.sunrise)}, sunset ${fmt(s.sunset)}` : 'No sunrise or sunset today';
-  const peakNote = (p: MarkedPeriod) => (p.nearSun ? ` · at ${p.nearSun}, the best of all` : '');
+    en
+      ? t.weatherLine(
+          `${SKY_WORDS[w.sky][0]!.toUpperCase()}${SKY_WORDS[w.sky].slice(1)}`,
+          `${Math.round(w.high)}°F`,
+          `${Math.round(w.low)}°F`,
+          `${Math.round(w.wind)} mph`,
+          w.rain != null ? `${Math.round(w.rain)}%` : null,
+        )
+      : t.weatherLine(
+          WORLD_WEATHER_MESSAGES[locale].skies[w.sky],
+          `${f.int(Math.round(toC(w.high)))} °C`,
+          `${f.int(Math.round(toC(w.low)))} °C`,
+          `${f.int(Math.round(w.wind * 1.609344))} km/h`,
+          w.rain != null ? f.pct(Math.round(w.rain) / 100) : null,
+        );
+  const sunLine = (s: { sunrise: Date | null; sunset: Date | null }) => (s.sunrise && s.sunset ? t.sunLine(fmt(s.sunrise), fmt(s.sunset)) : t.noSun);
+  const peakNote = (p: MarkedPeriod) => (p.nearSun ? t.peak(p.nearSun) : '');
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Moon calendar', to: '/moon-calendar' }, { label: 'Solunar times' }]}
-        title="Solunar fishing and hunting times"
-        lede="The traditional best times to fish and hunt each day, worked out from when the Moon is overhead, underfoot, rising and setting where you are, for the next seven days."
+        crumbs={[
+          { label: t.home, to: en ? '/' : LOCALES[locale].prefix },
+          { label: t.crumbParent, to: pathIn('/moon-calendar', locale) },
+          { label: t.crumb },
+        ]}
+        title={t.title}
+        lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       {today && (
         <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
-          <h2 id="sum-heading" className="text-2xl">Today: {today.rating.toLowerCase()} day</h2>
+          <h2 id="sum-heading" className="text-2xl">{t.today(today.rating)}</h2>
           <p className="mt-1 text-muted">
-            {sunLine(today.sun)}. {today.moon.phaseName}, {Math.round(today.moon.illuminatedFraction * 100)}% lit.
+            {sunLine(today.sun)}. {phase(today.moon.phaseName)}, {t.lit(f.pct(Math.round(today.moon.illuminatedFraction * 100) / 100))}.
           </p>
           <ul className="mt-3 list-none p-0">
             {today.periods.map((p) => (
               <li key={p.start.getTime()} className="py-1">
-                <strong>{p.kind === 'major' ? 'Major' : 'Minor'}</strong> {fmt(p.start)} to {fmt(p.end)}{' '}
+                <strong>{p.kind === 'major' ? t.major : t.minor}</strong> {t.span(fmt(p.start), fmt(p.end))}{' '}
                 <span className="text-muted">
-                  ({p.why.toLowerCase()}){peakNote(p)}
+                  ({t.why[p.why as SolunarWhy] ?? p.why.toLowerCase()}){peakNote(p)}
                 </span>
               </li>
             ))}
           </ul>
           <p id="fish-weather" className="mt-3">
-            {weatherFor(today.start) ? `Weather: ${weatherLine(weatherFor(today.start)!)}.` : failed ? 'The weather forecast could not be loaded; the times above do not depend on it.' : 'Loading the weather…'}
+            {weatherFor(today.start) ? t.weather(weatherLine(weatherFor(today.start)!)) : failed ? t.weatherFailed : t.weatherLoading}
           </p>
         </section>
       )}
 
       {days.length > 1 && (
         <section aria-labelledby="week-heading" className="mt-10">
-          <h2 id="week-heading" className="text-2xl">The week ahead</h2>
+          <h2 id="week-heading" className="text-2xl">{t.weekHeading}</h2>
           <ul className="mt-3 max-w-3xl list-none p-0">
             {days.slice(1).map((d) => (
               <li key={d.start.getTime()} className="border-t border-border py-3">
-                <span className="font-medium">{dayName(d.start)}</span> <span className="text-sm text-muted">· {d.rating} · {d.moon.phaseName}</span>
+                <span className="font-medium">{dayName(d.start)}</span> <span className="text-sm text-muted">· {t.rating[d.rating]} · {phase(d.moon.phaseName)}</span>
                 <span className="block text-sm">
-                  {d.periods.map((p) => `${p.kind === 'major' ? 'Major' : 'Minor'} ${fmt(p.start)}–${fmt(p.end)}${p.nearSun ? ` (at ${p.nearSun})` : ''}`).join('; ')}
+                  {d.periods.map((p) => `${p.kind === 'major' ? t.major : t.minor} ${fmt(p.start)}–${fmt(p.end)}${p.nearSun ? t.weekPeak(p.nearSun) : ''}`).join('; ')}
                 </span>
                 <span className="block text-sm text-muted">
                   {sunLine(d.sun)}
@@ -124,22 +155,16 @@ export default function FishingTimesPage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">About solunar tables</h2>
-        <p className="mt-3">
-          The solunar theory was put forward by John Alden Knight in 1926: fish and game are said to be most active when the Moon is overhead or underfoot (major
-          periods, about two hours) and when it rises or sets (minor periods, about an hour), especially near new and full Moon. Many anglers swear by it, but
-          scientific support is mixed; water temperature, light, weather and tides usually matter more.
-        </p>
-        <p className="mt-3">
-          How the days are rated: best within about three days of new or full Moon, good a little further out, poor around the quarter Moons and average in
-          between. A period that falls within half an hour of sunrise or sunset, when fish feed most anyway, lifts the day one step. The weather comes from
-          the Open-Meteo forecast; a stable barometer and light wind usually beat any table.
-        </p>
-        <p className="mt-3">
-          On the coast, check <Link to="/tide-times">tide times</Link>; for conditions, the <Link to="/wind-forecast">wind forecast</Link> and <Link to="/barometric-pressure">barometer</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Moon positions computed in your browser with astronomy-engine. Days run midnight to midnight in the place’s time zone; some days have only one major or minor period.</p>
+        <h2 className="text-2xl">{t.aboutHeading}</h2>
+        {t.about.map((p) => (
+          <p key={p} className="mt-3">
+            <Rich text={p} locale={locale} />
+          </p>
+        ))}
+        <p className="mt-3 text-sm text-muted">{t.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

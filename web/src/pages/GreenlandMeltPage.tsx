@@ -1,18 +1,29 @@
 import { useCallback, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { DataFreshness } from '../components/DataFreshness';
 import { PageHeader } from '../components/PageHeader';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { meltSeasonSummary } from '../lib/climateRecords';
 import { doyToDate, meltTotal, parseMelt, peak } from '../lib/serverCopies';
 
-const dayFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { GREENLAND_MESSAGES } from '../i18n/messages/greenlandMelt';
+import { LocalError, LocalFaq, Rich, SourceLine } from '../i18n/batches/t04-shared';
+
+const MEDIAN = '1981–2010 median';
+const RECORD = '2012 (record)';
 
 export default function GreenlandMeltPage() {
-  usePageTitle('Greenland ice sheet melt: this year against the average');
+  const { locale, f } = useI18n();
+  const t = GREENLAND_MESSAGES[locale];
+  const dayFmt = useMemo(() => new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'long', day: 'numeric', timeZone: 'UTC' }), [locale]);
+  const monthFmt = useMemo(() => new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'short', timeZone: 'UTC' }), [locale]);
+  const label = (l: string) => (l === MEDIAN ? t.median : l === RECORD ? t.record2012 : l);
+  usePageTitle(t.metaTitle);
   const q = usePolled(useCallback((s: AbortSignal) => fetchCached('nsidc-greenland-melt', s), []), 6 * 3_600_000, 'Greenland melt data');
   const m = useMemo(() => (q.data ? parseMelt(q.data.body) : null), [q.data]);
   const years = m ? Object.keys(m.years).map(Number).sort((a, b) => a - b) : [];
@@ -30,10 +41,10 @@ export default function GreenlandMeltPage() {
     ? ([
         [String(cur), curSeries],
         ...(prev !== undefined ? [[String(prev), m.years[String(prev)] ?? []]] : []),
-        ['2012 (record)', m.years['2012'] ?? []],
-        ['1981–2010 median', m.median],
+        [RECORD, m.years['2012'] ?? []],
+        [MEDIAN, m.median],
       ] as [string, [number, number][]][])
-        .map(([label, series]) => ({ label, s: meltSeasonSummary(series, m.median, m.iceSheetKm2), year: label === '1981–2010 median' ? 2001 : Number(label.slice(0, 4)) }))
+        .map(([label, series]) => ({ label, s: meltSeasonSummary(series, m.median, m.iceSheetKm2), year: label === MEDIAN ? 2001 : Number(label.slice(0, 4)) }))
         .filter((r) => r.s)
     : [];
 
@@ -44,8 +55,8 @@ export default function GreenlandMeltPage() {
   const path = (s: [number, number][]) => s.map(([d, v], i) => `${i ? 'L' : 'M'}${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join('');
   const lines = m && cur !== undefined
     ? ([
-        ['median', '1981–2010 median', m.median, 'stroke-muted', 2, '5 4'],
-        ['2012', '2012 (record)', m.years['2012'] ?? [], 'stroke-warn', 1.5, undefined],
+        ['median', MEDIAN, m.median, 'stroke-muted', 2, '5 4'],
+        ['2012', RECORD, m.years['2012'] ?? [], 'stroke-warn', 1.5, undefined],
         ...(prev !== undefined ? [[String(prev), String(prev), m.years[String(prev)] ?? [], 'stroke-accent', 1.5, undefined]] : []),
         [String(cur), String(cur), curSeries, 'stroke-trace', 2.5, undefined],
       ] as [string, string, [number, number][], string, number, string | undefined][])
@@ -54,77 +65,80 @@ export default function GreenlandMeltPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate', to: '/climate' }, { label: 'Greenland melt' }]}
-        title="Greenland ice sheet melt"
-        lede="How much of Greenland’s ice sheet has melting at its surface each day of the melt season, April to October, compared with 2012’s record and the 1981 to 2010 median."
+        crumbs={
+          locale === 'en'
+            ? [{ label: t.home, to: '/' }, { label: t.crumbParent, to: '/climate' }, { label: t.crumb }]
+            : [{ label: t.home, to: LOCALES[locale].prefix }, { label: t.crumb }]
+        }
+        title={t.title}
+        lede={t.lede}
       />
-      {q.loading && !q.data && <LoadingBlock label="Loading melt data…" />}
-      {q.error && !q.data && <ErrorState title="Melt data is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={t.loading} />}
+      {q.error && !q.data && <LocalError locale={locale} title={t.unavailable} message={q.error.message} onRetry={q.refresh} />}
       {m && cur !== undefined && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {ratio !== null ? `${cur}: ${Math.round(ratio * 100)}% of ${complete ? 'a normal season’s' : 'the usual'} melt${complete ? '' : ' so far'}` : `${cur} melt season`}
+              {ratio !== null ? t.share(cur, f.int(Math.round(ratio * 100)), complete) : t.season(cur)}
             </h2>
             <p className="mt-2">
-              {curPeak ? `Melting peaked on ${dayFmt.format(doyToDate(cur, curPeak.doy))}, across ${Math.round(curPeak.km2).toLocaleString('en-US')} km², ${Math.round((curPeak.km2 / m.iceSheetKm2) * 100)}% of the ice sheet. ` : ''}
-              In July 2012 surface melt briefly covered almost the whole ice sheet, the most in the satellite record.
+              {curPeak ? t.peak(dayFmt.format(doyToDate(cur, curPeak.doy)), f.int(Math.round(curPeak.km2)), f.int(Math.round((curPeak.km2 / m.iceSheetKm2) * 100))) : ''}
+              {t.july2012}
             </p>
-            {cur < thisYear && (
-              <p className="mt-2">
-                NSIDC has not yet published melt data for {thisYear}, so this shows {cur}, the latest season available{lastDoy < 300 ? `, with readings through ${dayFmt.format(doyToDate(cur, lastDoy))}` : ''}.
-              </p>
-            )}
-            {q.data && <DataFreshness fetchedAt={q.data.fetchedAt} generatedAt={null} sourceName="NSIDC" copyStaleAfterMinutes={4 * 24 * 60} />}
+            {cur < thisYear && <p className="mt-2">{t.notYet(thisYear, cur, lastDoy < 300 ? dayFmt.format(doyToDate(cur, lastDoy)) : null)}</p>}
+            {q.data &&
+              (locale === 'en' ? (
+                <DataFreshness fetchedAt={q.data.fetchedAt} generatedAt={null} sourceName="NSIDC" copyStaleAfterMinutes={4 * 24 * 60} />
+              ) : (
+                <SourceLine locale={locale} fetchedAt={q.data.fetchedAt} sourceName="NSIDC" day={(d) => f.day(d)} />
+              ))}
           </section>
           <figure className="mt-8">
-            <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Daily melt area for ${cur}, ${prev ?? ''}, 2012 and the 1981 to 2010 median, April to October`}>
-              {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-                <g key={f}>
-                  <line x1={L} x2={W - R} y1={Y(maxKm2 * f)} y2={Y(maxKm2 * f)} className="stroke-border" strokeWidth="1" />
-                  <text x={L - 6} y={Y(maxKm2 * f) + 4} textAnchor="end" fontSize="11" className="fill-muted">{Math.round((maxKm2 * f) / 1000).toLocaleString('en-US')}k</text>
+            <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t.chartAria(locale === 'en' ? `${cur}, ${prev ?? ''}` : prev !== undefined ? `${cur}, ${prev}` : String(cur))}>
+              {[0, 0.25, 0.5, 0.75, 1].map((frac) => (
+                <g key={frac}>
+                  <line x1={L} x2={W - R} y1={Y(maxKm2 * frac)} y2={Y(maxKm2 * frac)} className="stroke-border" strokeWidth="1" />
+                  <text x={L - 6} y={Y(maxKm2 * frac) + 4} textAnchor="end" fontSize="11" className="fill-muted">{t.thousands(f.int(Math.round((maxKm2 * frac) / 1000)))}</text>
                 </g>
               ))}
-              {[['Apr', 91], ['May', 121], ['Jun', 152], ['Jul', 182], ['Aug', 213], ['Sep', 244], ['Oct', 274]].map(([mo, d]) => (
-                <text key={mo} x={X(Number(d))} y={H - 8} fontSize="11" className="fill-muted">{mo}</text>
+              {[['Apr', 91], ['May', 121], ['Jun', 152], ['Jul', 182], ['Aug', 213], ['Sep', 244], ['Oct', 274]].map(([mo, d], i) => (
+                <text key={mo} x={X(Number(d))} y={H - 8} fontSize="11" className="fill-muted">{locale === 'en' ? mo : monthFmt.format(new Date(Date.UTC(2001, 3 + i, 15)))}</text>
               ))}
               {lines.map(([k, , s, cls, w, dash]) => <path key={k} d={path(s)} fill="none" className={cls} strokeWidth={w} strokeDasharray={dash} />)}
             </svg>
             <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {lines.map(([k, label, , cls, , dash]) => (
+              {lines.map(([k, lbl, , cls, , dash]) => (
                 <span key={k} className="flex items-center gap-1.5">
                   <svg width="22" height="6" aria-hidden="true"><line x1="0" x2="22" y1="3" y2="3" className={cls} strokeWidth="3" strokeDasharray={dash} /></svg>
-                  {label}
+                  {label(lbl)}
                 </span>
               ))}
-              <span className="text-muted">Area with surface melt, square kilometres.</span>
+              <span className="text-muted">{t.unit}</span>
             </figcaption>
           </figure>
           {compare.length > 1 && (
             <section aria-labelledby="cmp-heading" className="mt-10">
-              <h2 id="cmp-heading" className="text-2xl">Seasons compared</h2>
-              <p className="mt-2 max-w-prose text-muted">
-                Total melt adds up the melting area of every day {complete ? 'of the season' : `to ${dayFmt.format(doyToDate(cur, lastDoy))}`}, against the median season over the same days.
-              </p>
-              <div className="mt-3 max-w-3xl overflow-x-auto" tabIndex={0} role="region" aria-label="Melt seasons compared, scrollable">
+              <h2 id="cmp-heading" className="text-2xl">{t.cmpHeading}</h2>
+              <p className="mt-2 max-w-prose text-muted">{t.cmpText(complete ? null : dayFmt.format(doyToDate(cur, lastDoy)))}</p>
+              <div className="mt-3 max-w-3xl overflow-x-auto" tabIndex={0} role="region" aria-label={t.cmpAria}>
                 <table className="w-full text-left text-sm tabular-nums">
                   <thead>
                     <tr className="border-b border-border">
-                      <th scope="col" className="py-2 pr-4">Season</th>
-                      <th scope="col" className="py-2 pr-4">Total melt vs median</th>
-                      <th scope="col" className="py-2 pr-4">Biggest melt day</th>
-                      <th scope="col" className="py-2 pr-4">Share of ice sheet</th>
-                      <th scope="col" className="py-2">Days with 10%+ melting</th>
+                      <th scope="col" className="py-2 pr-4">{t.cols.season}</th>
+                      <th scope="col" className="py-2 pr-4">{t.cols.total}</th>
+                      <th scope="col" className="py-2 pr-4">{t.cols.peak}</th>
+                      <th scope="col" className="py-2 pr-4">{t.cols.share}</th>
+                      <th scope="col" className="py-2">{t.cols.days}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {compare.map(({ label, s, year }) => (
-                      <tr key={label} className="border-b border-border">
-                        <th scope="row" className="py-1.5 pr-4 font-normal">{label}</th>
-                        <td className="py-1.5 pr-4">{s!.totalVsMedian === null ? '–' : `${Math.round(s!.totalVsMedian * 100)}%`}</td>
-                        <td className="py-1.5 pr-4">{dayFmt.format(doyToDate(year, s!.peakDoy))}, {Math.round(s!.peakKm2).toLocaleString('en-US')} km²</td>
-                        <td className="py-1.5 pr-4">{Math.round(s!.peakShare * 100)}%</td>
-                        <td className="py-1.5">{s!.daysOverTenth}</td>
+                    {compare.map(({ label: lbl, s, year }) => (
+                      <tr key={lbl} className="border-b border-border">
+                        <th scope="row" className="py-1.5 pr-4 font-normal">{label(lbl)}</th>
+                        <td className="py-1.5 pr-4">{s!.totalVsMedian === null ? '–' : f.pct(Math.round(s!.totalVsMedian * 100) / 100)}</td>
+                        <td className="py-1.5 pr-4">{dayFmt.format(doyToDate(year, s!.peakDoy))}, {f.int(Math.round(s!.peakKm2))} km²</td>
+                        <td className="py-1.5 pr-4">{f.pct(Math.round(s!.peakShare * 100) / 100)}</td>
+                        <td className="py-1.5">{f.int(s!.daysOverTenth)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -135,14 +149,14 @@ export default function GreenlandMeltPage() {
         </>
       )}
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Why it matters</h2>
+        <h2 className="text-2xl">{t.whyHeading}</h2>
         <p className="mt-3">
-          Greenland holds enough ice to raise sea level about 7 metres if it all melted. Surface melt is only part of the story: meltwater can refreeze,
-          and glaciers also lose ice by calving into the sea. Since the 1990s Greenland has lost more ice each year than snowfall replaces, and it is one
-          of the biggest sources of today’s sea level rise. See what a higher sea would cover on the <Link to="/sea-level-rise-map">sea level rise map</Link>.
+          <Rich text={t.why} locale={locale} />
         </p>
-        <p className="mt-4 text-sm text-muted">Data: National Snow and Ice Data Center (NSIDC), Greenland Today, from passive microwave satellites. The median uses 1981–2010; early years had readings every other day, filled from the neighbouring days.</p>
+        <p className="mt-4 text-sm text-muted">{t.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

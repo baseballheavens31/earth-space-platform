@@ -168,6 +168,74 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
 
+<!-- Translation batch t04: added by hand, not yet produced by tools/build-review-pack.ts; add these to its list before regenerating. -->
+
+## t04: Fog: driving in fog (web/src/i18n/messages/fogVisibility.ts, `driving`)
+
+**English:** Driving in fog: use low beams (high beams reflect back), slow down, leave extra room, and never stop in a travel lane. See [humidity and dew point](/dew-point) and [weather alerts](/alerts).
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Al conducir con niebla: usa las luces de cruce (las largas se reflejan y deslumbran), reduce la velocidad, deja más distancia y no te detengas nunca en un carril de circulación. Consulta también [humedad y punto de rocío](/dew-point) y [avisos meteorológicos](/alerts). | ☐ |
+| Brazilian Portuguese | Dirigindo com neblina: use o farol baixo (o alto reflete de volta e ofusca), reduza a velocidade, aumente a distância e nunca pare numa faixa de rolamento. Veja também [umidade e ponto de orvalho](/dew-point) e [alertas meteorológicos](/alerts). | ☐ |
+| German | Autofahren bei Nebel: Abblendlicht einschalten (Fernlicht wird zurückgeworfen und blendet), langsamer fahren, mehr Abstand halten und nie auf der Fahrbahn anhalten. Siehe auch [Luftfeuchtigkeit und Taupunkt](/dew-point) und [Wetterwarnungen](/alerts). | ☐ |
+| French | Conduire dans le brouillard : allumez les feux de croisement (les feux de route se réfléchissent et éblouissent), ralentissez, augmentez les distances et ne vous arrêtez jamais sur une voie de circulation. Voir aussi [humidité et point de rosée](/dew-point) et [alertes météo](/alerts). | ☐ |
+
+## t04: Fog: dense fog advisory and what counts as fog (`about`, FAQ)
+
+**English:** Fog is a cloud at ground level. It forms when air cools to its dew point, most often on clear, calm nights, in valleys and near water. The National Weather Service issues a dense fog advisory when visibility falls to a quarter of a mile or less across a wide area. Officially, visibility under 1 km. Dense fog warnings are usually issued for visibility under about 400 m (a quarter mile). When air cools to its dew point, often on clear, calm nights in valleys and near water. It usually lifts a few hours after sunrise as the ground warms.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | La niebla es una nube a ras de suelo. Se forma cuando el aire se enfría hasta su punto de rocío, sobre todo en noches despejadas y sin viento, en valles y cerca del agua. En EE. UU., el Servicio Meteorológico Nacional emite un aviso por niebla densa cuando la visibilidad baja a unos 400 metros o menos en una zona amplia. Cuando el aire se enfría hasta su punto de rocío, a menudo en noches despejadas y sin viento, en valles y cerca del agua. Suele levantarse unas horas después del amanecer, cuando el suelo se calienta. Oficialmente, una visibilidad de menos de 1 km. Los avisos por niebla densa suelen emitirse con visibilidades de menos de unos 400 m. | ☐ |
+| Brazilian Portuguese | Neblina é uma nuvem rente ao chão. Ela se forma quando o ar esfria até o ponto de orvalho, principalmente em noites limpas e sem vento, em vales e perto da água. Nos EUA, o Serviço Nacional de Meteorologia emite um aviso de neblina densa quando a visibilidade cai para cerca de 400 metros ou menos numa área extensa. Quando o ar esfria até o ponto de orvalho, muitas vezes em noites limpas e sem vento, em vales e perto da água. Ela costuma se dissipar algumas horas depois do nascer do sol, quando o chão esquenta. Oficialmente, visibilidade abaixo de 1 km. Avisos de neblina densa costumam ser emitidos com visibilidade abaixo de cerca de 400 m. | ☐ |
+| German | Nebel ist eine Wolke am Boden. Er entsteht, wenn Luft bis zu ihrem Taupunkt abkühlt, meist in klaren, windstillen Nächten, in Tälern und in Gewässernähe. In den USA gibt der Nationale Wetterdienst eine Warnung vor dichtem Nebel heraus, wenn die Sichtweite großflächig auf etwa 400 Meter oder weniger sinkt. Wenn Luft bis zu ihrem Taupunkt abkühlt, oft in klaren, windstillen Nächten, in Tälern und in Gewässernähe. Meist löst er sich einige Stunden nach Sonnenaufgang auf, wenn sich der Boden erwärmt. Offiziell bei einer Sichtweite unter 1 km. Warnungen vor dichtem Nebel gibt es meist bei Sichtweiten unter etwa 400 m. | ☐ |
+| French | Le brouillard est un nuage au ras du sol. Il se forme quand l’air se refroidit jusqu’à son point de rosée, le plus souvent par nuit claire et calme, dans les vallées et près de l’eau. Aux États-Unis, le Service météorologique national émet un avis de brouillard dense quand la visibilité tombe à environ 400 mètres ou moins sur une large zone. Quand l’air se refroidit jusqu’à son point de rosée, souvent par nuit claire et calme, dans les vallées et près de l’eau. Il se lève en général quelques heures après le lever du soleil, quand le sol se réchauffe. Officiellement, quand la visibilité est inférieure à 1 km. Les avis de brouillard dense sont en général émis pour une visibilité inférieure à environ 400 m. | ☐ |
+
+## t04: Golden hour: never look straight at the Sun (web/src/i18n/messages/goldenHour.ts, `credit`)
+
+**English:** Sun positions calculated in your browser with astronomy-engine, the same calculations behind [tonight's sky](/sky-tonight). Never look straight at the Sun.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Posiciones del Sol calculadas en tu navegador con astronomy-engine, los mismos cálculos que usa [el cielo de esta noche](/sky-tonight). No mires nunca directamente al Sol. | ☐ |
+| Brazilian Portuguese | Posições do Sol calculadas no seu navegador com astronomy-engine, os mesmos cálculos de [o céu desta noite](/sky-tonight). Nunca olhe diretamente para o Sol. | ☐ |
+| German | Sonnenstände berechnet in Ihrem Browser mit astronomy-engine, mit denselben Rechnungen wie [der Himmel heute Nacht](/sky-tonight). Schauen Sie nie direkt in die Sonne. | ☐ |
+| French | Positions du Soleil calculées dans votre navigateur avec astronomy-engine, les mêmes calculs que pour [le ciel de ce soir](/sky-tonight). Ne regardez jamais directement le Soleil. | ☐ |
+
+## t04: Fossils: who may collect where in the US (web/src/i18n/messages/fossils.ts, `rules`, `rulesNote`)
+
+**English:** National parks and monuments: no collecting at all; look, photograph and leave them. Bureau of Land Management land and national forests: you may usually pick up a reasonable amount of common invertebrate fossils (shells, trilobites) and plant fossils for your own collection without a permit. Bones, teeth and other vertebrate fossils need a research permit. State parks and state land: rules differ by state, and many ban collecting. Private land: only with the owner’s permission; fossils belong to the landowner. Federal rules come from the Paleontological Resources Preservation Act of 2009. Outside the US, ask the local geological survey or landowner.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Parques y monumentos nacionales: prohibido recoger nada; mira, fotografía y déjalos donde están. Tierras de la Bureau of Land Management y bosques nacionales: normalmente puedes recoger sin permiso una cantidad razonable de fósiles comunes de invertebrados (conchas, trilobites) y de plantas para tu colección personal. Los huesos, dientes y otros fósiles de vertebrados necesitan un permiso de investigación. Parques y terrenos estatales: las normas cambian según el estado, y muchos prohíben recoger fósiles. Terrenos privados: solo con permiso del propietario; los fósiles pertenecen al dueño del terreno. Las normas federales vienen de la Paleontological Resources Preservation Act de 2009. Fuera de EE. UU., consulta al servicio geológico local o al propietario del terreno. | ☐ |
+| Brazilian Portuguese | Parques e monumentos nacionais: proibido coletar qualquer coisa; olhe, fotografe e deixe onde está. Terras do Bureau of Land Management e florestas nacionais: em geral você pode pegar sem licença uma quantidade razoável de fósseis comuns de invertebrados (conchas, trilobitas) e de plantas para a sua coleção. Ossos, dentes e outros fósseis de vertebrados exigem licença de pesquisa. Parques e terras estaduais: as regras mudam de estado para estado, e muitos proíbem a coleta. Terras particulares: só com permissão do dono; os fósseis pertencem ao proprietário do terreno. As regras federais vêm da Paleontological Resources Preservation Act, de 2009. Fora dos EUA, consulte o serviço geológico local ou o dono do terreno. | ☐ |
+| German | Nationalparks und Nationalmonumente: Sammeln ist ganz verboten; anschauen, fotografieren und liegen lassen. Land des Bureau of Land Management und Nationalforste: Meist dürfen Sie ohne Genehmigung eine vernünftige Menge häufiger Fossilien wirbelloser Tiere (Muscheln, Trilobiten) und Pflanzenfossilien für die eigene Sammlung aufheben. Für Knochen, Zähne und andere Wirbeltierfossilien braucht es eine Forschungsgenehmigung. Staatsparks und Land der Bundesstaaten: Die Regeln sind je nach Bundesstaat verschieden, viele verbieten das Sammeln. Privatgrund: Nur mit Erlaubnis des Eigentümers; die Fossilien gehören dem Grundbesitzer. Die Bundesregeln stammen aus dem Paleontological Resources Preservation Act von 2009. Außerhalb der USA fragen Sie den örtlichen geologischen Dienst oder den Grundbesitzer. | ☐ |
+| French | Parcs et monuments nationaux : aucun ramassage ; regardez, photographiez et laissez-les sur place. Terres du Bureau of Land Management et forêts nationales : vous pouvez en général ramasser sans permis une quantité raisonnable de fossiles courants d’invertébrés (coquillages, trilobites) et de plantes pour votre collection. Les os, les dents et les autres fossiles de vertébrés demandent un permis de recherche. Parcs et terrains des États : les règles varient selon l’État, et beaucoup interdisent le ramassage. Terrains privés : seulement avec l’accord du propriétaire ; les fossiles appartiennent au propriétaire du terrain. Les règles fédérales viennent du Paleontological Resources Preservation Act de 2009. Hors des États-Unis, renseignez-vous auprès du service géologique local ou du propriétaire. | ☐ |
+
+## t04: Fossils: is it legal to collect (FAQ)
+
+**English:** In the US it depends on who owns the land. Collecting is banned in national parks. On Bureau of Land Management land and in national forests you can usually take a reasonable amount of common shells and plant fossils for yourself, but bones and teeth need a permit. On private land you need the owner’s permission.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | En EE. UU. depende de quién sea el dueño del terreno. Está prohibido en los parques nacionales. En tierras de la Bureau of Land Management y en bosques nacionales se suele poder llevar una cantidad razonable de conchas comunes y fósiles de plantas para uno mismo, pero los huesos y dientes requieren permiso. En terrenos privados hace falta permiso del propietario. | ☐ |
+| Brazilian Portuguese | Nos EUA, depende de quem é o dono da terra. A coleta é proibida nos parques nacionais. Em terras do Bureau of Land Management e em florestas nacionais, em geral é possível levar uma quantidade razoável de conchas comuns e fósseis de plantas para si, mas ossos e dentes exigem licença. Em terras particulares é preciso permissão do dono. | ☐ |
+| German | In den USA hängt es davon ab, wem das Land gehört. In Nationalparks ist das Sammeln verboten. Auf Land des Bureau of Land Management und in Nationalforsten dürfen Sie meist eine vernünftige Menge häufiger Muscheln und Pflanzenfossilien für sich mitnehmen, für Knochen und Zähne braucht es eine Genehmigung. Auf Privatgrund brauchen Sie die Erlaubnis des Eigentümers. | ☐ |
+| French | Aux États-Unis, cela dépend du propriétaire du terrain. C’est interdit dans les parcs nationaux. Sur les terres du Bureau of Land Management et dans les forêts nationales, on peut en général emporter une quantité raisonnable de coquillages courants et de fossiles de plantes pour soi, mais les os et les dents demandent un permis. Sur un terrain privé, il faut l’accord du propriétaire. | ☐ |
+
+## t04: Fireballs: what to do after seeing one (web/src/i18n/messages/fireballs.ts, FAQ)
+
+**English:** Note the time, your location, the direction and height it travelled and how long it lasted, and report it to the American Meteor Society or International Meteor Organization. Several reports help work out where any meteorite fell.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Anota la hora, el lugar desde donde lo viste, la dirección y la altura de su trayectoria y cuánto duró, y repórtalo a la American Meteor Society o a la International Meteor Organization. Varios avisos ayudan a calcular dónde pudo caer un meteorito. | ☐ |
+| Brazilian Portuguese | Anote a hora, o local onde você estava, a direção e a altura do trajeto e quanto tempo durou, e informe à American Meteor Society ou à International Meteor Organization. Vários relatos ajudam a calcular onde pode ter caído um meteorito. | ☐ |
+| German | Notieren Sie Uhrzeit, Ihren Standort, Richtung und Höhe der Flugbahn und wie lange sie dauerte, und melden Sie sie der International Meteor Organization oder der American Meteor Society. Mehrere Meldungen helfen zu berechnen, wo ein Meteorit niedergegangen sein könnte. | ☐ |
+| French | Notez l’heure, l’endroit où vous étiez, la direction et la hauteur de sa trajectoire et sa durée, puis signalez-le à l’International Meteor Organization ou à l’American Meteor Society. Plusieurs témoignages aident à calculer où une météorite a pu tomber. | ☐ |
+
 ## Also to review (not safety)
 
 Meteor shower and comet names (`messages/meteors.ts`), Moon phase names (`messages/widgets.ts`), Moon page text (`messages/moon.ts`), eclipse notes per country (`messages/hub.ts`), and the privacy, terms and about pages (`messages/legal.ts`), which need a lawyer as well; each translation says the English version applies.
