@@ -15,6 +15,7 @@ import { T04_HUB } from '../batches/t04';
 import { T02_HUB } from '../batches/t02';
 import { T05_HUB } from '../batches/t05';
 import { T03_HUB } from '../batches/t03';
+import { T01_HOME } from '../batches/t01';
 
 type HubLocale = 'pt' | 'de' | 'fr';
 /** This month's page; the build runs at least monthly, so the link stays inside the prerendered months. */
@@ -179,6 +180,7 @@ const pt = {
     ...T02_HUB.pt,
     ...T05_HUB.pt,
     ...T03_HUB.pt,
+    ...T01_HOME('pt'),
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede:
@@ -364,6 +366,7 @@ const de: HubMessages = {
     ...T02_HUB.de,
     ...T05_HUB.de,
     ...T03_HUB.de,
+    ...T01_HOME('de'),
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
@@ -546,6 +549,7 @@ const fr: HubMessages = {
     ...T02_HUB.fr,
     ...T05_HUB.fr,
     ...T03_HUB.fr,
+    ...T01_HOME('fr'),
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede:

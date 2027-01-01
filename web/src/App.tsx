@@ -15,6 +15,7 @@ import { T04_ROUTES } from './i18n/batches/t04-routes';
 import { T02_ROUTES } from './i18n/batches/t02Routes';
 import { T05_ROUTES } from './i18n/batches/t05Routes';
 import { T03_ROUTES } from './i18n/batches/t03Routes';
+import { T01_ROUTES } from './i18n/batches/t01Routes';
 
 // Every page but the home page is its own download, so a visitor only pays for what they open.
 const EarthquakesPage = lazyPage(() => import('./pages/EarthquakesPage'));
@@ -552,6 +553,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ...T02_ROUTES,
   ...T05_ROUTES,
   ...T03_ROUTES,
+  ...T01_ROUTES,
 ];
 // translation batches: each translated address is drawn by its English page's component.
 ROUTES.push(...T10_ALIASES.map(([p, en]): [string, LazyPage] => [p, ROUTES.find(([q]) => q === en)![1]]));

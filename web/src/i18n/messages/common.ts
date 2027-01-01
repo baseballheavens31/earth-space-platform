@@ -15,6 +15,7 @@ import { T04_NAV } from '../batches/t04';
 import { T02_NAV } from '../batches/t02';
 import { T05_NAV } from '../batches/t05';
 import { T03_NAV } from '../batches/t03';
+import { T01_NAV } from '../batches/t01';
 
 const en = {
   skip: 'Skip to main content',
@@ -132,6 +133,7 @@ const es: CommonMessages = {
       ...T02_NAV.es,
       ...T05_NAV.es,
       ...T03_NAV.es,
+      ...T01_NAV('es'),
     },
   },
   languageSwitch: 'Idioma',
@@ -226,6 +228,7 @@ const pt: CommonMessages = {
       ...T02_NAV.pt,
       ...T05_NAV.pt,
       ...T03_NAV.pt,
+      ...T01_NAV('pt'),
     },
   },
   languageSwitch: 'Idioma',
@@ -320,6 +323,7 @@ const de: CommonMessages = {
       ...T02_NAV.de,
       ...T05_NAV.de,
       ...T03_NAV.de,
+      ...T01_NAV('de'),
     },
   },
   languageSwitch: 'Sprache',
@@ -415,6 +419,7 @@ const fr: CommonMessages = {
       ...T02_NAV.fr,
       ...T05_NAV.fr,
       ...T03_NAV.fr,
+      ...T01_NAV('fr'),
     },
   },
   languageSwitch: 'Langue',

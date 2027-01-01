@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { co2YearOnYear, decadeMean, fetchCo2, fetchGlobalTemperature, warmestYears, type Co2Month, type YearAnomaly } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { SeaIce } from '../components/SeaIce';
@@ -9,12 +8,18 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { completeYears, decadeRises, PREINDUSTRIAL_CO2_PPM, sameMonthChanges } from '../lib/climateRecords';
 import { CLIMATE_CO2_URL, CLIMATE_TEMP_URL } from '../lib/config';
+import { richText } from '../components/PageFaq';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { LOCALES } from '../i18n/locales';
+import { CLIMATE_MESSAGES } from '../i18n/messages/climate';
+import { useI18n } from '../i18n/useLocale';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const W = 1000;
 const H = 300;
 
 function Co2Chart({ months }: { months: Co2Month[] }) {
+  const m = CLIMATE_MESSAGES[useI18n().locale];
   const t = (m: Co2Month) => m.year + (m.month - 0.5) / 12;
   const x0 = t(months[0]!);
   const x1 = t(months.at(-1)!);
@@ -44,7 +49,7 @@ function Co2Chart({ months }: { months: Co2Month[] }) {
         <div
           className="paper relative h-72 flex-1 overflow-hidden"
           role="img"
-          aria-label="Line chart of monthly carbon dioxide at Mauna Loa since 1958. A table of yearly values follows."
+          aria-label={m.co2ChartLabel}
         >
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {decades.map((d) => (
@@ -64,19 +69,20 @@ function Co2Chart({ months }: { months: Co2Month[] }) {
       </div>
       <figcaption className="ml-12 mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-0.5 w-6 bg-trace" aria-hidden="true" /> Monthly average (the yearly wiggle is plants growing and
-          dying back in the Northern Hemisphere)
+          <span className="inline-block h-0.5 w-6 bg-trace" aria-hidden="true" /> {m.monthly}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-1 w-6 bg-[#0a1020] ring-1 ring-muted" aria-hidden="true" /> Trend, with the seasonal cycle removed
+          <span className="inline-block h-1 w-6 bg-[#0a1020] ring-1 ring-muted" aria-hidden="true" /> {m.trend}
         </span>
-        <span>Parts per million (ppm).</span>
+        <span>{m.ppmUnit}</span>
       </figcaption>
     </figure>
   );
 }
 
 function TempChart({ years }: { years: YearAnomaly[] }) {
+  const { locale, f } = useI18n();
+  const m = CLIMATE_MESSAGES[locale];
   const lo = Math.min(-0.6, ...years.map((v) => v.anomalyC));
   const hi = Math.max(1.4, ...years.map((v) => v.anomalyC));
   const y = (v: number) => H - ((v - lo) / (hi - lo)) * H;
@@ -90,14 +96,14 @@ function TempChart({ years }: { years: YearAnomaly[] }) {
           {[-0.5, 0, 0.5, 1].map((v) => (
             <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${(y(v) / H) * 100}%` }}>
               {v > 0 ? '+' : v < 0 ? '−' : ''}
-              {Math.abs(v).toFixed(1)}°
+              {locale === 'en' ? Math.abs(v).toFixed(1) : f.num(Math.abs(v), 1)}°
             </span>
           ))}
         </div>
         <div
           className="paper relative h-72 flex-1 overflow-hidden"
           role="img"
-          aria-label="Bar chart of yearly global temperature compared with the 1901 to 2000 average. A table follows."
+          aria-label={m.tempChartLabel}
         >
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {years.map((v, i) => (
@@ -123,20 +129,25 @@ function TempChart({ years }: { years: YearAnomaly[] }) {
       </div>
       <figcaption className="ml-14 mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-3 w-3 bg-trace" aria-hidden="true" /> Warmer than the 1901 to 2000 average
+          <span className="inline-block h-3 w-3 bg-trace" aria-hidden="true" /> {m.warmer}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-3 w-3 bg-[#2d3f57]" aria-hidden="true" /> Cooler than that average
+          <span className="inline-block h-3 w-3 bg-[#2d3f57]" aria-hidden="true" /> {m.cooler}
         </span>
       </figcaption>
     </figure>
   );
 }
 
-const signedC = (v: number) => `${Math.abs(v).toFixed(2)}\u00a0°C ${v >= 0 ? 'above' : 'below'}`;
-
 export default function ClimatePage() {
-  usePageTitle('Climate: carbon dioxide and temperature');
+  const { locale, f } = useI18n();
+  const m = CLIMATE_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(m.metaTitle);
+  const fx = (v: number, d: number) => (en ? v.toFixed(d) : f.num(v, d));
+  const signedC = (v: number) => m.signedC(fx(Math.abs(v), 2), v >= 0);
+  const monthName = (mo: number) =>
+    en ? MONTHS[mo - 1]! : new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2001, mo - 1, 15));
   const co2 = usePolled(
     useCallback((s: AbortSignal) => fetchCo2(s, CLIMATE_CO2_URL), []),
     6 * 3_600_000,
@@ -160,19 +171,19 @@ export default function ClimatePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate' }]}
-        title="Carbon dioxide and a warming planet"
-        lede="Long, trusted measurements of the climate: carbon dioxide in the air above Hawaii since 1958, Earth's average temperature since 1850, and polar sea ice since 1978."
+        crumbs={[{ label: m.home, to: en ? '/' : `/${locale}` }, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="co2-heading">
         <h2 id="co2-heading" className="text-3xl">
-          Carbon dioxide at Mauna Loa
+          {m.co2Heading}
         </h2>
-        {co2.loading && <LoadingBlock className="mt-4" label="Loading the CO2 record from NOAA…" />}
+        {co2.loading && <LoadingBlock className="mt-4" label={m.co2Loading} />}
         {!co2.data && co2.error && !co2.loading && (
           <div className="mt-4">
-            <ErrorState title="The CO2 record is unavailable" message={co2.error.message} onRetry={co2.refresh} />
+            <ErrorState title={m.co2Unavailable} message={m.retry ?? co2.error.message} onRetry={co2.refresh} />
           </div>
         )}
         {co2.data && yoy && (
@@ -181,30 +192,39 @@ export default function ClimatePage() {
               className="mt-4 max-w-4xl border-l-4 border-trace-soft pl-6 font-display text-2xl leading-snug sm:text-3xl"
               style={{ fontWeight: 420 }}
             >
-              In {MONTHS[yoy.latest.month - 1]} {yoy.latest.year} the air at Mauna Loa held {yoy.latest.ppm.toFixed(1)} ppm of carbon
-              dioxide, {yoy.changePpm.toFixed(1)} ppm more than a year earlier and up from {co2.data.months[0]!.ppm.toFixed(0)} ppm when
-              measurements began in {co2.data.months[0]!.year}.
+              {m.co2Lead({
+                month: monthName(yoy.latest.month),
+                year: yoy.latest.year,
+                ppm: fx(yoy.latest.ppm, 1),
+                change: fx(yoy.changePpm, 1),
+                first: fx(co2.data.months[0]!.ppm, 0),
+                firstYear: co2.data.months[0]!.year,
+              })}
             </p>
             <dl className="mt-6 grid max-w-4xl gap-x-10 gap-y-4 sm:grid-cols-3">
               <div className="border-t border-border pt-3">
-                <dt className="text-sm text-muted">Against before the industrial age</dt>
-                <dd className="mt-1 font-display text-2xl">{Math.round(((yoy.latest.ppm - PREINDUSTRIAL_CO2_PPM) / PREINDUSTRIAL_CO2_PPM) * 100)}% higher</dd>
-                <dd className="text-sm text-muted">about {PREINDUSTRIAL_CO2_PPM} ppm in 1750</dd>
+                <dt className="text-sm text-muted">{m.vsPre}</dt>
+                <dd className="mt-1 font-display text-2xl">
+                  {m.higher(
+                    en
+                      ? String(Math.round(((yoy.latest.ppm - PREINDUSTRIAL_CO2_PPM) / PREINDUSTRIAL_CO2_PPM) * 100))
+                      : f.pct((yoy.latest.ppm - PREINDUSTRIAL_CO2_PPM) / PREINDUSTRIAL_CO2_PPM),
+                  )}
+                </dd>
+                <dd className="text-sm text-muted">{m.preNote(f.int(PREINDUSTRIAL_CO2_PPM))}</dd>
               </div>
               {co2Change?.tenYears != null && (
                 <div className="border-t border-border pt-3">
-                  <dt className="text-sm text-muted">In ten years</dt>
-                  <dd className="mt-1 font-display text-2xl">+{co2Change.tenYears.toFixed(1)} ppm</dd>
-                  <dd className="text-sm text-muted">since {MONTHS[yoy.latest.month - 1]} {yoy.latest.year - 10}</dd>
+                  <dt className="text-sm text-muted">{m.tenYears}</dt>
+                  <dd className="mt-1 font-display text-2xl">+{fx(co2Change.tenYears, 1)} ppm</dd>
+                  <dd className="text-sm text-muted">{m.since(monthName(yoy.latest.month), yoy.latest.year - 10)}</dd>
                 </div>
               )}
               {co2Decades.length > 0 && (
                 <div className="border-t border-border pt-3">
-                  <dt className="text-sm text-muted">Average rise per year</dt>
-                  <dd className="mt-1 font-display text-2xl">
-                    {co2Decades.at(-1)!.meanRise.toFixed(1)} ppm in the {co2Decades.at(-1)!.decade}s
-                  </dd>
-                  <dd className="text-sm text-muted">against {co2Decades[0]!.meanRise.toFixed(1)} ppm in the {co2Decades[0]!.decade}s</dd>
+                  <dt className="text-sm text-muted">{m.perYear}</dt>
+                  <dd className="mt-1 font-display text-2xl">{m.inDecade(fx(co2Decades.at(-1)!.meanRise, 1), co2Decades.at(-1)!.decade)}</dd>
+                  <dd className="text-sm text-muted">{m.against(fx(co2Decades[0]!.meanRise, 1), co2Decades[0]!.decade)}</dd>
                 </div>
               )}
             </dl>
@@ -213,37 +233,37 @@ export default function ClimatePage() {
             </div>
             {co2Decades.length > 1 && (
               <div className="mt-6">
-                <h3 className="text-xl">How fast carbon dioxide is rising, by decade</h3>
+                <h3 className="text-xl">{m.byDecade}</h3>
                 <ul className="mt-2 max-w-md space-y-1 tabular-nums">
                   {co2Decades.map((d) => (
                     <li key={d.decade} className="flex justify-between border-b border-border py-1">
-                      <span>{d.decade}s{d.partial ? ` (${d.years} years so far)` : ''}</span>
-                      <span>+{d.meanRise.toFixed(2)} ppm a year</span>
+                      <span>{m.decadeRow(d.decade, d.partial, d.years)}</span>
+                      <span>{m.aYear(fx(d.meanRise, 2))}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
             <details className="mt-4">
-              <summary className="cursor-pointer text-accent">Show yearly averages as a table</summary>
+              <summary className="cursor-pointer text-accent">{m.showYearly}</summary>
               <div
                 className="mt-3 max-h-80 overflow-auto rounded-md border border-border"
                 role="region"
-                aria-label="Yearly CO2 table, scrollable"
+                aria-label={m.yearlyRegion}
                 tabIndex={0}
               >
                 <table className="w-full text-left text-sm">
-                  <caption className="sr-only">Yearly average carbon dioxide at Mauna Loa, complete years only</caption>
+                  <caption className="sr-only">{m.yearlyCaption}</caption>
                   <thead className="sticky top-0 bg-surface-2 text-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">
-                        Year
+                        {m.colYear}
                       </th>
                       <th scope="col" className="px-3 py-2 font-medium">
-                        Average (ppm)
+                        {m.colAverage}
                       </th>
                       <th scope="col" className="px-3 py-2 font-medium">
-                        Rise on year before (ppm)
+                        {m.colRise}
                       </th>
                     </tr>
                   </thead>
@@ -251,8 +271,8 @@ export default function ClimatePage() {
                     {[...yearly].reverse().map((r) => (
                       <tr key={r.year} className="border-t border-border">
                         <td className="px-3 py-1.5 tabular-nums">{r.year}</td>
-                        <td className="px-3 py-1.5 tabular-nums">{r.mean.toFixed(2)}</td>
-                        <td className="px-3 py-1.5 tabular-nums">{r.rise === null ? '–' : `${r.rise >= 0 ? '+' : '−'}${Math.abs(r.rise).toFixed(2)}`}</td>
+                        <td className="px-3 py-1.5 tabular-nums">{fx(r.mean, 2)}</td>
+                        <td className="px-3 py-1.5 tabular-nums">{r.rise === null ? '–' : `${r.rise >= 0 ? '+' : '−'}${fx(Math.abs(r.rise), 2)}`}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -265,12 +285,12 @@ export default function ClimatePage() {
 
       <section aria-labelledby="temp-heading" className="mt-16">
         <h2 id="temp-heading" className="text-3xl">
-          Global temperature
+          {m.tempHeading}
         </h2>
-        {temp.loading && <LoadingBlock className="mt-4" label="Loading the temperature record from NOAA…" />}
+        {temp.loading && <LoadingBlock className="mt-4" label={m.tempLoading} />}
         {!temp.data && temp.error && !temp.loading && (
           <div className="mt-4">
-            <ErrorState title="The temperature record is unavailable" message={temp.error.message} onRetry={temp.refresh} />
+            <ErrorState title={m.tempUnavailable} message={m.retry ?? temp.error.message} onRetry={temp.refresh} />
           </div>
         )}
         {temp.data && top[0] && (
@@ -279,42 +299,37 @@ export default function ClimatePage() {
               className="mt-4 max-w-4xl border-l-4 border-trace-soft pl-6 font-display text-2xl leading-snug sm:text-3xl"
               style={{ fontWeight: 420 }}
             >
-              {top[0].year} was the warmest year in NOAA's record, {top[0].anomalyC.toFixed(2)}&nbsp;°C above the 20th-century average.
-              {recent !== null && early !== null && lastYear && (
-                <>
-                  {' '}
-                  The last ten years averaged {signedC(recent)} it; 1880 to 1909 averaged {signedC(early)} it.
-                </>
-              )}
+              {m.warmest(top[0].year, fx(top[0].anomalyC, 2))}
+              {recent !== null && early !== null && lastYear && m.decades(signedC(recent), signedC(early))}
             </p>
             <div className="mt-8">
               <TempChart years={temp.data.years} />
             </div>
             <p className="mt-4 text-muted">
-              The ten warmest years:{' '}
-              {top
-                .map((v) => v.year)
-                .sort((a, b) => b - a)
-                .join(', ')}
-              .
+              {m.topTen(
+                top
+                  .map((v) => v.year)
+                  .sort((a, b) => b - a)
+                  .join(', '),
+              )}
             </p>
             <details className="mt-4">
-              <summary className="cursor-pointer text-accent">Show every year as a table</summary>
+              <summary className="cursor-pointer text-accent">{m.showEvery}</summary>
               <div
                 className="mt-3 max-h-80 overflow-auto rounded-md border border-border"
                 role="region"
-                aria-label="Yearly temperature table, scrollable"
+                aria-label={m.everyRegion}
                 tabIndex={0}
               >
                 <table className="w-full text-left text-sm">
-                  <caption className="sr-only">Global land and ocean temperature compared with the 1901 to 2000 average</caption>
+                  <caption className="sr-only">{m.everyCaption}</caption>
                   <thead className="sticky top-0 bg-surface-2 text-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">
-                        Year
+                        {m.colYear}
                       </th>
                       <th scope="col" className="px-3 py-2 font-medium">
-                        Difference from 1901 to 2000 average
+                        {m.colDiff}
                       </th>
                     </tr>
                   </thead>
@@ -324,7 +339,7 @@ export default function ClimatePage() {
                         <td className="px-3 py-1.5 tabular-nums">{v.year}</td>
                         <td className="px-3 py-1.5 tabular-nums">
                           {v.anomalyC > 0 ? '+' : v.anomalyC < 0 ? '−' : ''}
-                          {Math.abs(v.anomalyC).toFixed(2)}&nbsp;°C
+                          {fx(Math.abs(v.anomalyC), 2)}&nbsp;°C
                         </td>
                       </tr>
                     ))}
@@ -338,99 +353,62 @@ export default function ClimatePage() {
 
       <section aria-labelledby="ice-heading" className="mt-16">
         <h2 id="ice-heading" className="text-3xl">
-          Sea ice
+          {m.iceHeading}
         </h2>
-        <p className="mt-2 max-w-3xl text-muted">
-          Satellites have measured the area of ocean covered by sea ice at both poles every day since late 1978. Arctic ice is smallest in
-          September and Antarctic ice in February.
-        </p>
+        <p className="mt-2 max-w-3xl text-muted">{m.iceIntro}</p>
         <SeaIce />
       </section>
 
       <section aria-labelledby="more-heading" className="mt-16">
         <h2 id="more-heading" className="text-3xl">
-          More climate records
+          {m.moreHeading}
         </h2>
         <ul className="mt-4 grid max-w-4xl gap-x-10 gap-y-3 sm:grid-cols-2">
-          <li><Link to="/global-temperature">Global temperature</Link>: this year so far, month by month, and how fast the world is warming</li>
-          <li><Link to="/methane">Methane</Link>: the second greenhouse gas, and how fast it is rising</li>
-          <li><Link to="/ozone-layer">Ozone hole</Link>: its size every year since 1979</li>
-          <li><Link to="/greenland-melt">Greenland melt</Link>: this season’s surface melt against the record</li>
-          <li><Link to="/el-nino">El Niño and La Niña</Link>: the state of the Pacific now</li>
-          <li><Link to="/coral-bleaching">Coral bleaching</Link>: ocean heat stress on reefs</li>
-          <li><Link to="/sea-level-rise-map">Sea level rise map</Link>: what a higher sea would cover</li>
-          <li><Link to="/carbon-cycle">Carbon cycle</Link>: where the carbon goes</li>
+          {m.more.map((t) => (
+            <li key={t}>{richText(t)}</li>
+          ))}
         </ul>
       </section>
 
       <section aria-labelledby="read-heading" className="mt-16">
         <h2 id="read-heading" className="text-3xl">
-          How to read this
+          {m.readHeading}
         </h2>
         <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Why Mauna Loa</dt>
-            <dd className="mt-1 text-muted">
-              The observatory sits high on a Hawaiian volcano, far from cities and forests, so it measures well-mixed air that represents a
-              large part of the globe. Its record, started by Charles David Keeling in 1958, is the longest continuous direct measurement of
-              carbon dioxide.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Why a yearly wiggle</dt>
-            <dd className="mt-1 text-muted">
-              Each northern spring and summer, plants take in carbon dioxide; in autumn and winter they release it. Comparing with the same
-              month a year earlier cancels this cycle.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">What "above average" means</dt>
-            <dd className="mt-1 text-muted">
-              NOAA reports each year as a difference from the 1901 to 2000 average. Other agencies use other baselines, such as 1850 to
-              1900, so their numbers differ by a fixed amount even when they agree on the warming.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">What sea ice "extent" means</dt>
-            <dd className="mt-1 text-muted">
-              The total area of ocean where at least 15% of the surface is covered by ice. It says nothing about how thick the ice is.
-              Arctic ice has shrunk clearly since 1979; Antarctic ice changed little until 2016 and has been mostly low since.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Why single years vary</dt>
-            <dd className="mt-1 text-muted">
-              Natural swings such as El Niño and La Niña and large volcanic eruptions push individual years up or down. The long-term rise
-              is clearest over decades.
-            </dd>
-          </div>
+          {m.read.map(([term, text]) => (
+            <div key={term} className="border-t border-border pt-4">
+              <dt className="font-display text-xl">{term}</dt>
+              <dd className="mt-1 text-muted">{text}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Data:{' '}
+        {m.dataLabel}{' '}
         <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
-          NOAA Global Monitoring Laboratory, Mauna Loa CO2 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>{' '}
-        (Dr. Xin Lan, NOAA/GML, and Dr. Ralph Keeling, Scripps Institution of Oceanography) and{' '}
+          {m.sources[0]} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only">{m.newTab}</span>
+        </a>
+        {m.sources[1]}
         <a
           href="https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1"
         >
-          NOAA NCEI Climate at a Glance <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
+          {m.sources[2]} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only">{m.newTab}</span>
         </a>
-        , and the{' '}
+        {m.and}
         <a href="https://nsidc.org/data/g02135" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
-          NSIDC Sea Ice Index, version 4 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>{' '}
-        (Fetterer and others, National Snow and Ice Data Center). NOAA files are read directly in your browser; sea ice is copied once a day
-        by our server because NSIDC's files cannot be read from a browser. Recent values are provisional and can be revised.
+          {m.sources[3]} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only">{m.newTab}</span>
+        </a>
+        {m.sources[4]}
+        {m.sources[5]}
       </p>
+      <LocaleNote />
     </div>
   );
 }

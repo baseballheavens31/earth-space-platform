@@ -12,6 +12,7 @@ import { T12_FAQS } from '../../i18n/batches/t12';
 import { T09_FAQS } from '../../i18n/batches/t09Faqs';
 import { T10_FAQS } from '../../i18n/batches/t10';
 import { T08_FAQS } from '../../i18n/batches/t08Faqs';
+import { T01_FAQS } from '../../i18n/batches/t01Faqs';
 
 export const FAQS: Record<string, Faq[]> = {
   ...EARTH,
@@ -24,6 +25,7 @@ export const FAQS: Record<string, Faq[]> = {
   ...T09_FAQS,
   ...T10_FAQS,
   ...T08_FAQS,
+  ...T01_FAQS,
 };
 
 export function faqFor(path: string): Faq[] {
