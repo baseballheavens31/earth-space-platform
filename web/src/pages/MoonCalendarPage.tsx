@@ -15,6 +15,7 @@ import { MOON_CALENDAR_MESSAGES } from '../i18n/messages/moonCalendar';
 import { MOON_TODAY_MESSAGES } from '../i18n/messages/moonToday';
 import { alternates } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
+import { TwinLink } from '../i18n/batches/t10Ui';
 import { moonMonth } from '../lib/moonTimes';
 import { apsidesBetween, supermoons } from '../lib/moonApsis';
 import { fullMoonBase, MONTH_SLUGS } from '../lib/fullMoonPages';
@@ -205,12 +206,17 @@ export default function MoonCalendarPage() {
         <p className="mt-3">
           <Link to={alternates('/moon-phase-today')[locale] ?? '/moon-phase-today'}>{MOON_TODAY_MESSAGES[locale].title}</Link>
         </p>
-        {locale === 'en' && (
-          <p className="mt-3">
-            See the <Link to="/full-moons">full moon calendar</Link> for names, supermoons and moonrise times, or the{' '}
-            <Link to="/stargazing-forecast">stargazing forecast</Link> for the best night this week.
-          </p>
-        )}
+        <p className="mt-3">
+          {m.seeAlso[0]}
+          <TwinLink to="/full-moons" locale={locale}>
+            {m.seeAlso[1]}
+          </TwinLink>
+          {m.seeAlso[2]}
+          <TwinLink to="/stargazing-forecast" locale={locale}>
+            {m.seeAlso[3]}
+          </TwinLink>
+          {m.seeAlso[4]}
+        </p>
       </section>
       <LocaleNote />
     </div>

@@ -257,7 +257,7 @@ export function Layout() {
             <ThemeChoice />
           </div>
           {translated ? (
-            <nav aria-label="Footer">
+            <nav aria-label={common.chrome.footerNav}>
               <p className="font-semibold text-text">{common.chrome.pagesHeading}</p>
               <ul className="mt-1 space-y-1">
                 {localNav.map((n) => (

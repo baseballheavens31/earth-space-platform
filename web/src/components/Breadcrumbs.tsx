@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useI18n } from '../i18n/useLocale';
 
 export interface Crumb {
   label: string;
@@ -7,8 +8,9 @@ export interface Crumb {
 }
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const { common } = useI18n();
   return (
-    <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
+    <nav aria-label={common.chrome.breadcrumb} className="mb-3 text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((c, i) => {
           const last = i === items.length - 1;
