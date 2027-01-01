@@ -1,6 +1,16 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { faqFor, type Faq } from '../lib/faqs';
+import { localeOfPath, type Locale } from '../i18n/locales';
+
+/** Heading of the questions section in each language (translated pages carry their own questions). */
+const FAQ_HEADING: Record<Locale, string> = {
+  en: 'Questions people ask',
+  es: 'Preguntas frecuentes',
+  pt: 'Perguntas frequentes',
+  de: 'Häufige Fragen',
+  fr: 'Questions fréquentes',
+};
 
 /** "[text](/path)" becomes a site link, "[text](https://…)" an outside link; everything else is plain text. */
 export function richText(s: string): ReactNode[] {
@@ -31,16 +41,16 @@ export function richText(s: string): ReactNode[] {
 
 /** The questions people search for about this page's subject, answered plainly. Shown at the end of the page. */
 export function PageFaq({ path }: { path: string }) {
-  return <FaqSection items={faqFor(path)} />;
+  return <FaqSection items={faqFor(path)} heading={FAQ_HEADING[localeOfPath(path)]} />;
 }
 
 /** The same section for questions a page works out itself (constellations, cities). */
-export function FaqSection({ items }: { items: Faq[] }) {
+export function FaqSection({ items, heading = FAQ_HEADING.en }: { items: Faq[]; heading?: string }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby="page-faq-heading" className="mt-16 max-w-prose" id="faq">
       <h2 id="page-faq-heading" className="text-3xl">
-        Questions people ask
+        {heading}
       </h2>
       {items.map(({ q, a }) => (
         <div key={q} className="mt-6 border-t border-border pt-4">

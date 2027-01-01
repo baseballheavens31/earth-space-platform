@@ -3,6 +3,7 @@
  * Spanish and Portuguese must match the English keys and signatures (TypeScript enforces it).
  */
 import type { Locale } from '../locales';
+import { T10_NAV } from '../batches/t10';
 
 const en = {
   skip: 'Skip to main content',
@@ -108,6 +109,8 @@ const es: CommonMessages = {
       '/es/lluvias-de-estrellas': 'Lluvias de estrellas',
       '/es/auroras': 'Auroras',
       '/es/amanecer-y-atardecer': 'Sol',
+      // translation batches
+      ...T10_NAV.es,
     },
   },
   languageSwitch: 'Idioma',
@@ -190,6 +193,8 @@ const pt: CommonMessages = {
       '/pt/chuvas-de-meteoros': 'Chuvas de meteoros',
       '/pt/auroras': 'Auroras',
       '/pt/nascer-e-por-do-sol': 'Sol',
+      // translation batches
+      ...T10_NAV.pt,
     },
   },
   languageSwitch: 'Idioma',
@@ -272,6 +277,8 @@ const de: CommonMessages = {
       '/de/sternschnuppen': 'Sternschnuppen',
       '/de/polarlicht': 'Polarlicht',
       '/de/sonnenaufgang': 'Sonne',
+      // translation batches
+      ...T10_NAV.de,
     },
   },
   languageSwitch: 'Sprache',
@@ -355,6 +362,8 @@ const fr: CommonMessages = {
       '/fr/constellations': 'Constellations',
       '/fr/aurores': 'Aurores',
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
+      // translation batches
+      ...T10_NAV.fr,
     },
   },
   languageSwitch: 'Langue',
