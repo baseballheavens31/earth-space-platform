@@ -57,7 +57,7 @@ const en: MoonBirthdayMessages = {
   home: 'Home',
   calendarCrumb: 'Moon calendar',
   crumb: 'Moon on your birthday',
-  title: 'What was the Moon on my birthday?',
+  title: 'What was the Moon phase on my birthday?',
   lede: 'Enter any date from 1700 to 2200 to see the Moon’s phase that day, how much of it was lit, and the coming birthdays when the same Moon returns.',
   dateLabel: 'Your birthday, or any date',
   picLabel: 'The Moon’s phase on that date',
