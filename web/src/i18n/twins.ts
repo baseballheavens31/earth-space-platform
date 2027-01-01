@@ -6,6 +6,7 @@
  * Translated addresses are permanent once live (renaming one needs a permanent redirect).
  */
 import { LOCALE_LIST, localeOfPath, type Locale } from './locales';
+import { T05_TWINS } from './batches/t05';
 
 type Twin = Partial<Record<Locale, string>> & { en: string };
 
@@ -144,6 +145,8 @@ export const TWINS: Twin[] = [
     de: '/de/sternschnuppen',
     fr: '/fr/etoiles-filantes',
   },
+  // translation batches
+  ...T05_TWINS,
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
