@@ -1853,6 +1853,14 @@ await step('translations: sections added after translation', async () => {
   expect(!/Page not found|Nothing recorded at this address/.test(await mainText()), 'Spanish not-found page');
 });
 
+await step('translations: city and country FAQ', async () => {
+  await go('/es/ciudades/spain/madrid'); await waitMain(/¿Cuándo es el día más largo del año en Madrid\?/);
+  expect(/el 2[01] de junio de 20\d\d, con 15 horas y \d+ minutos de luz/.test(await mainText()), 'es city FAQ answer');
+  await go('/de/staedte/united-states'); await waitMain(/Vereinigte Staaten: Welche Zeitzone gilt dort\?/);
+  expect(/die Uhren werden am \d+\. März eine Stunde vorgestellt/.test(await mainText()), 'de country FAQ clocks');
+  await go('/fr/villes/egypt/cairo'); await waitMain(/au Caire/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
