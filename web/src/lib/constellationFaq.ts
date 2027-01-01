@@ -4,6 +4,7 @@ import { deepSkyIn, neighbours, ORIGIN, signpost, sizeRank } from './constellati
 import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
 import type { Locale } from '../i18n/locales';
 import { localFaq } from './constellationFaqLocal';
+import { storyLead } from './constellationStories';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** One decimal, with −0.01 shown as 0.0. */
@@ -107,7 +108,7 @@ function englishFaq(c: Constellation): Faq[] {
   if (origin) {
     faqs.push({
       q: `Where does the name ${c.latin} come from?`,
-      a: `${c.english !== c.latin ? `The name means “the ${c.english}”. ` : ''}${en.origins[origin]}`,
+      a: `${c.english !== c.latin ? `The name means “the ${c.english}”. ` : storyLead(c.slug, 'en')}${en.origins[origin]}`,
     });
   }
   if (top) {

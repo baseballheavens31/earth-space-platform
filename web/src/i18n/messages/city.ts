@@ -197,10 +197,10 @@ const en: CityMessages = {
   ownLocation: 'use your own location',
   countryTitle: (c, n) => `${c}: sunrise, sunset and Moon in ${n === 1 ? 'one city' : `${n} cities`}`,
   countryDescription: (c, n, top) =>
-    `${c}: today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `all ${n} cities`} we cover${top ? ` (${top})` : ''}, with local time and a Sun, Moon and sky page for each.`,
+    `${c}: today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : n === 2 ? 'both cities' : `all ${n} cities`} we cover${top ? ` (${top})` : ''}, with local time and a Sun, Moon and sky page for each.`,
   countryTitleShort: (c) => `${c}: sunrise, sunset and Moon by city`,
   countryLede: (c, n) =>
-    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
+    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : n === 2 ? 'both cities' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
   countryCols: { city: 'City', sunrise: 'Sunrise', sunset: 'Sunset', length: 'Day length' },
   countryToday: 'Times are for today, in each city’s own time zone.',
   countryMoon: (p, pct) => `Tonight’s Moon, the same everywhere: ${p}, ${pct} lit.`,
