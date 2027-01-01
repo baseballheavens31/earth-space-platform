@@ -4,6 +4,8 @@
  */
 import { T12_NAV } from '../batches/t12';
 // translation batches
+import { T14_NAV } from '../batches/t14';
+import { T13_NAV } from '../batches/t13';
 import { T08_NAV } from '../batches/t08Nav';
 import type { Locale } from '../locales';
 import { T09_NAV } from '../batches/t09';
@@ -50,6 +52,9 @@ const en = {
     west: 'W',
     timesIn: (zone: string) => `Times are in ${zone}.`,
     deviceZone: (zone: string) => `${zone}, your device's time zone`,
+    zoneFromCity: (zone: string, tz: string, city: string, unsure: boolean) =>
+      `${zone} (${tz}), the time zone of ${city}, the nearest city we know${unsure ? '; local time here may differ' : ''}`,
+    zoneFromLongitude: (offset: string) => `${offset}, approximate (from longitude, with no city nearby)`,
     chooseCity: 'Choose a city',
     custom: 'Custom location',
     useMine: 'Use my location',
@@ -127,6 +132,8 @@ const es: CommonMessages = {
       '/es/auroras': 'Auroras',
       '/es/amanecer-y-atardecer': 'Sol',
       // translation batches
+      ...T14_NAV.es,
+      ...T13_NAV.es,
       ...T12_NAV.es,
       ...T09_NAV.es,
       ...T10_NAV.es,
@@ -152,6 +159,9 @@ const es: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Las horas están en ${zone}.`,
     deviceZone: (zone) => `${zone}, la zona horaria de tu dispositivo`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), la zona horaria de ${city}, la ciudad más cercana que conocemos${unsure ? '; la hora local aquí puede ser otra' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, aproximada (según la longitud, sin ninguna ciudad cerca)`,
     chooseCity: 'Elige una ciudad',
     custom: 'Ubicación personalizada',
     useMine: 'Usar mi ubicación',
@@ -169,7 +179,7 @@ const es: CommonMessages = {
     remove: (name) => `Quitar ${name} de los lugares guardados`,
     save: (name) => `Guardar ${name}`,
     makeDefault: (name) => `Usar ${name} como predeterminado`,
-    seeAll: 'Todos tus lugares guardados (en inglés)',
+    seeAll: 'Todos tus lugares guardados, lado a lado',
   },
 };
 
@@ -225,6 +235,8 @@ const pt: CommonMessages = {
       '/pt/auroras': 'Auroras',
       '/pt/nascer-e-por-do-sol': 'Sol',
       // translation batches
+      ...T14_NAV.pt,
+      ...T13_NAV.pt,
       ...T12_NAV.pt,
       ...T09_NAV.pt,
       ...T10_NAV.pt,
@@ -250,6 +262,9 @@ const pt: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Horários em ${zone}.`,
     deviceZone: (zone) => `${zone}, o fuso horário do seu aparelho`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), o fuso horário de ${city}, a cidade mais próxima que conhecemos${unsure ? '; a hora local aqui pode ser outra' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, aproximado (pela longitude, sem nenhuma cidade por perto)`,
     chooseCity: 'Escolha uma cidade',
     custom: 'Local personalizado',
     useMine: 'Usar minha localização',
@@ -267,7 +282,7 @@ const pt: CommonMessages = {
     remove: (name) => `Remover ${name} dos locais salvos`,
     save: (name) => `Salvar ${name}`,
     makeDefault: (name) => `Usar ${name} como padrão`,
-    seeAll: 'Todos os seus lugares salvos (em inglês)',
+    seeAll: 'Todos os seus lugares salvos, lado a lado',
   },
 };
 
@@ -323,6 +338,8 @@ const de: CommonMessages = {
       '/de/polarlicht': 'Polarlicht',
       '/de/sonnenaufgang': 'Sonne',
       // translation batches
+      ...T14_NAV.de,
+      ...T13_NAV.de,
       ...T12_NAV.de,
       ...T09_NAV.de,
       ...T10_NAV.de,
@@ -348,6 +365,9 @@ const de: CommonMessages = {
     west: 'W',
     timesIn: (zone) => `Zeiten in ${zone}.`,
     deviceZone: (zone) => `${zone}, der Zeitzone Ihres Geräts`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), der Zeitzone von ${city}, der nächsten uns bekannten Stadt${unsure ? '; die Ortszeit hier kann abweichen' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, ungefähr (nach dem Längengrad, keine Stadt in der Nähe)`,
     chooseCity: 'Stadt wählen',
     custom: 'Eigener Ort',
     useMine: 'Meinen Standort verwenden',
@@ -365,7 +385,7 @@ const de: CommonMessages = {
     remove: (name) => `${name} aus den gespeicherten Orten entfernen`,
     save: (name) => `${name} speichern`,
     makeDefault: (name) => `${name} als Standard festlegen`,
-    seeAll: 'Alle gespeicherten Orte (auf Englisch)',
+    seeAll: 'Alle gespeicherten Orte nebeneinander',
   },
 };
 
@@ -422,6 +442,8 @@ const fr: CommonMessages = {
       '/fr/aurores': 'Aurores',
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
       // translation batches
+      ...T14_NAV.fr,
+      ...T13_NAV.fr,
       ...T12_NAV.fr,
       ...T09_NAV.fr,
       ...T10_NAV.fr,
@@ -447,6 +469,9 @@ const fr: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Heures en ${zone}.`,
     deviceZone: (zone) => `${zone}, le fuseau horaire de votre appareil`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), le fuseau horaire de ${city}, la ville la plus proche que nous connaissons${unsure ? '; l’heure locale ici peut être différente' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, approximatif (d’après la longitude, sans ville à proximité)`,
     chooseCity: 'Choisir une ville',
     custom: 'Lieu personnalisé',
     useMine: 'Utiliser ma position',
@@ -464,7 +489,7 @@ const fr: CommonMessages = {
     remove: (name) => `Retirer ${name} des lieux enregistrés`,
     save: (name) => `Enregistrer ${name}`,
     makeDefault: (name) => `Faire de ${name} le lieu par défaut`,
-    seeAll: 'Tous vos lieux enregistrés (en anglais)',
+    seeAll: 'Tous vos lieux enregistrés côte à côte',
   },
 };
 

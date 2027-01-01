@@ -15,8 +15,9 @@ import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
 import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
+import { T13_REVIEW } from '../web/src/i18n/batches/t13Review';
 import { T12_REVIEW } from '../web/src/i18n/batches/t12.review';
-import { T09_REVIEW } from '../web/src/i18n/batches/t09';
+import { T09_REVIEW } from '../web/src/i18n/batches/t09Messages';
 import { T11_REVIEW } from '../web/src/i18n/batches/t11Review';
 import { T07_REVIEW } from '../web/src/i18n/batches/t07.review';
 import { T06_REVIEW } from '../web/src/i18n/batches/t06Review';
@@ -96,6 +97,7 @@ const items: Item[] = [
     get: (l: (typeof LANGS)[number][0]) => FEELS_LIKE_MESSAGES[l].safety[i] ?? null,
   })),
   // translation batches
+  ...T13_REVIEW,
   ...T12_REVIEW,
   ...T09_REVIEW,
   ...T11_REVIEW,

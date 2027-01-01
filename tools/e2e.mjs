@@ -770,7 +770,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 113, 'Spanish hub links (31 before the 31 Dec batches)');
+  expect((await page.$$('main ul li a')).length === 116, 'Spanish hub links (31 before the 31 Dec batches, 116 after t13 and t14)');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1918,6 +1918,56 @@ await step('feels-like: wind chill and frostbite risk now for the place', async 
   await go('/feels-like-temperature?place=london');
   await page.waitForFunction(() => /London, \d{1,2}:\d\d\s?[AP]M: air/.test(document.querySelector('#frost-now-result')?.textContent ?? ''), { timeout: 15000 });
   expect(/Wind chill|does not apply/.test(await page.$eval('#frost-now-result', (e) => e.textContent)), 'risk line shown');
+});
+
+await step('custom place: time zone from coordinates (Abuja)', async () => {
+  await go('/wildfires?lat=9.10&lon=7.45&name=Abuja');
+  await waitMain(/the time zone of Abuja, the nearest city we know/);
+  const t = await text('main');
+  expect(/Africa\/Lagos/.test(t) && !/your device's time zone/.test(t), 'Abuja times in Africa/Lagos, not the browser zone');
+});
+
+await step('custom place: mid-ocean point uses an approximate UTC offset', async () => {
+  await go('/air-quality?lat=0&lon=-30&name=Mid%20Atlantic');
+  await waitMain(/UTC−2, approximate/);
+  expect(!/your device's time zone/.test(await text('main')), 'no browser-zone fallback at sea');
+});
+
+await step('translations t14: people in space', async () => {
+  await go('/es/cuantas-personas-hay-en-el-espacio');
+  await waitMain(/¿Cuántas personas hay en el espacio ahora mismo\?/);
+  await waitMain(/Por agencia: /);
+  let t = await mainText();
+  expect(/Por estación: .*Estación Espacial Internacional \(\d+\)/.test(t), 'es station summary');
+  expect(/\d+ vuelos?/.test(t) && !/ flights?\b/.test(t), 'es flight counts translated');
+  await go('/de/wie-viele-menschen-sind-im-weltall');
+  await waitMain(/Wie viele Menschen sind gerade im Weltall\?/);
+  await waitMain(/Nach Agentur: /);
+  await go('/fr/combien-de-personnes-dans-l-espace');
+  await waitMain(/Combien de personnes sont dans l’espace en ce moment \?/);
+  await waitMain(/Par agence : /);
+});
+
+await step('astronomy calendar in Spanish', async () => {
+  await go('/es/calendario-astronomico?place=madrid');
+  await waitMain(/Calendario astronómico 20\d\d/);
+  await waitMain(/Se muestran \d+ de \d+ eventos/);
+  const t = await mainText();
+  expect(/Equinoccio de marzo/.test(t) && /Luna llena: /.test(t) && /Lluvia de estrellas: máximo de las /.test(t), 'translated event kinds');
+  expect(!!(await page.$('li button[aria-label^="Añadir al calendario"]')), 'translated add button label');
+});
+
+await step('my places in French (noindex)', async () => {
+  await go('/fr/mes-lieux');
+  await waitMain(/Mes lieux/);
+  expect(!!(await page.$('meta[name="robots"][content*="noindex"]')), 'noindex');
+});
+
+await step('search: index loads on first use and finds a page', async () => {
+  await go('/coverage');
+  await page.keyboard.press('/');
+  await page.keyboard.type('wind chill');
+  await page.waitForFunction(() => /Feels-like temperature/i.test(document.querySelector('[role=listbox]')?.textContent ?? ''), { timeout: 10000 });
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {

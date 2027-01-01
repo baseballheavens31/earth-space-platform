@@ -41,7 +41,8 @@ import { constellationListRoute, constellationRoutes } from '../lib/constellatio
 import { CONSTELLATION_MESSAGES } from './messages/constellation';
 import { CONSTELLATION_NAME_COUNT } from './constellationNames';
 import { nightSkyMonth } from '@esi/core/month';
-import { T09_MESSAGES } from './batches/t09';
+import { T14_MESSAGES } from './batches/t14.meta';
+import { T09_MESSAGES } from './batches/t09Messages';
 
 const from = new Date('2026-12-26T00:00:00Z');
 const ROUTES = [
@@ -135,6 +136,7 @@ describe('translated pages', () => {
       walk(LOCAL_CLIMATE_MESSAGES.en, LOCAL_CLIMATE_MESSAGES[loc], 'localClimate', loc);
       walk(CONSTELLATION_MESSAGES.en, CONSTELLATION_MESSAGES[loc], 'constellation', loc);
       // translation batches
+      for (const [name, msgs] of Object.entries(T14_MESSAGES)) walk(msgs.en, msgs[loc], name, loc);
       for (const [name, msgs] of T09_MESSAGES) walk(msgs.en, msgs[loc], name, loc);
       expect(CONSTELLATION_NAME_COUNT).toBe(88);
       // City page sentences built from functions: none may come out in English.

@@ -1,9 +1,11 @@
+import { twinFor } from '../i18n/twins';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { LocateFixed } from 'lucide-react';
 import { PLACES, placeForTimeZone, zoneLabel, type Place } from '../lib/places';
 import { useI18n } from '../i18n/useLocale';
 import { cityName } from '../i18n/places';
+import { cachedZone, offsetName, tzFromCoords } from '../lib/tzFromCoords';
 import { loadSaved, MAX_SAVED, onSavedChange, samePlace, savedToParams, storeSaved, type SavedPlace } from '../lib/savedPlaces';
 
 export const viewerTz = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined;
@@ -30,11 +32,30 @@ function readPlace(sp: URLSearchParams): Place | null {
   return null;
 }
 
+/**
+ * A custom place without a known zone gets one guessed from its coordinates (tzFromCoords.ts, loaded only then),
+ * so its times are not shown in the visitor's own zone. Until the guess loads, tz stays null.
+ */
+export function useGuessedZone(place: Place): Place {
+  const needs = place.id === 'custom' && !place.tz;
+  const [, rerender] = useState(0);
+  const hit = needs ? cachedZone(place.lat, place.lon) : undefined;
+  useEffect(() => {
+    if (!needs || hit) return;
+    let live = true;
+    void tzFromCoords(place.lat, place.lon).then(() => live && rerender((n) => n + 1));
+    return () => {
+      live = false;
+    };
+  }, [needs, hit, place.lat, place.lon]);
+  return hit ? { ...place, tz: hit.tz, zoneGuess: hit } : place;
+}
+
 /** The place in the URL (?place= or ?lat=&lon=), else a preset matching the device's time zone, else New York. */
 export function usePlace(): { place: Place; setPlace: (next: Record<string, string>) => void } {
   const [sp, setSp] = useSearchParams();
   const fromUrl = readPlace(sp);
-  const place = fromUrl ?? placeForTimeZone(viewerTz) ?? PLACES[0]!;
+  const place = useGuessedZone(fromUrl ?? placeForTimeZone(viewerTz) ?? PLACES[0]!);
   useEffect(() => {
     if (fromUrl) return;
     const home = loadSaved()[0];
@@ -63,7 +84,14 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
   const m = common.picker;
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const [manual, setManual] = useState({ lat: '', lon: '' });
-  const zone = tz ? zoneLabel(tz, now) : m.deviceZone(zoneLabel(null, now));
+  const g = place.zoneGuess;
+  const zone = !tz
+    ? m.deviceZone(zoneLabel(null, now))
+    : !g
+      ? zoneLabel(tz, now)
+      : g.how === 'longitude'
+        ? m.zoneFromLongitude(offsetName(tz))
+        : m.zoneFromCity(zoneLabel(tz, now), tz, g.city ?? '', g.how !== 'city');
   const shown = place.id === 'custom' ? place.name : cityName(place.name, locale);
 
   function choose(next: Record<string, string>) {
@@ -95,7 +123,12 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
         {shown}
       </h2>
       <p className="mt-1 text-sm text-muted">
-        {m.coords(f.num(Math.abs(place.lat), 2), place.lat >= 0 ? m.north : m.south, f.num(Math.abs(place.lon), 2), place.lon >= 0 ? m.east : m.west)}{' '}
+        {m.coords(
+          f.num(Math.abs(place.lat), 2),
+          place.lat >= 0 ? m.north : m.south,
+          f.num(Math.abs(place.lon), 2),
+          place.lon >= 0 ? m.east : m.west,
+        )}{' '}
         {m.timesIn(zone)}
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -172,11 +205,7 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
           {geoMsg}
         </p>
       )}
-      {place.id === 'custom' && (
-        <p className="mt-2 text-sm text-muted">
-          {m.privacy}
-        </p>
-      )}
+      {place.id === 'custom' && <p className="mt-2 text-sm text-muted">{m.privacy}</p>}
     </section>
   );
 }
@@ -187,7 +216,8 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
   const m = common.picker;
   const label = (p: { name: string; id?: string }) => (p.id ? cityName(p.name, locale) : p.name);
   const [list, setList] = useState<SavedPlace[] | null>(null);
-  const onMyPlaces = useLocation().pathname === '/my-places';
+  const myPlaces = locale === 'en' ? '/my-places' : (twinFor('/my-places', locale) ?? '/my-places');
+  const onMyPlaces = useLocation().pathname === myPlaces;
   useEffect(() => {
     setList(loadSaved());
     return onSavedChange(() => setList(loadSaved()));
@@ -210,7 +240,12 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
             {label(p)}
             {i === 0 && <span className="text-muted">{m.defaultMark}</span>}
           </button>
-          <button type="button" onClick={() => storeSaved(list.filter((x) => x !== p))} aria-label={m.remove(label(p))} className="border-l border-border px-2 py-1 text-muted hover:text-text">
+          <button
+            type="button"
+            onClick={() => storeSaved(list.filter((x) => x !== p))}
+            aria-label={m.remove(label(p))}
+            className="border-l border-border px-2 py-1 text-muted hover:text-text"
+          >
             ×
           </button>
         </span>
@@ -221,12 +256,16 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
         </button>
       )}
       {current && list[0] !== current && (
-        <button type="button" onClick={() => storeSaved([current, ...list.filter((x) => x !== current)])} className="rounded-full border border-dashed border-border px-3 py-1">
+        <button
+          type="button"
+          onClick={() => storeSaved([current, ...list.filter((x) => x !== current)])}
+          className="rounded-full border border-dashed border-border px-3 py-1"
+        >
           {m.makeDefault(label(current))}
         </button>
       )}
       {list.length > 0 && !onMyPlaces && (
-        <Link to="/my-places" className="px-1">
+        <Link to={myPlaces} className="px-1">
           {m.seeAll}
         </Link>
       )}

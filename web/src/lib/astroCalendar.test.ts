@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { astroCalendar, byMonth, calendarFile, eventPath, nextUp, yearBounds, type CalEvent } from './astroCalendar';
+import { astroCalendar, byMonth, calendarFile, eventPath, nextUp, QUICK_TYPES, yearBounds, type CalEvent } from './astroCalendar';
 
 const MIN = 60_000;
 /** Within `min` minutes of a published time. */
@@ -131,3 +131,4 @@ describe('next up, links and calendar files', () => {
     expect(f.match(/^DTEND:/gm)?.length).toBe(3);
   });
 });
+

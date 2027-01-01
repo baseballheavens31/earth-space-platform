@@ -234,6 +234,39 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Holen Sie ärztliche Hilfe bei Erfrierungen mit Blasen oder Haut, die taub, hart oder verfärbt bleibt, und bei Unterkühlung immer. Kinder, ältere Menschen und alle, die krank oder erschöpft sind oder Alkohol getrunken haben, sind früher gefährdet. | ☐ |
 | French | Consultez un médecin si une gelure forme des cloques ou si la peau reste engourdie, dure ou décolorée, et toujours en cas d’hypothermie. Les enfants, les personnes âgées et toute personne malade, épuisée ou ayant bu de l’alcool sont à risque plus tôt. | ☐ |
 
+## Astronomy calendar: solar eclipse eye safety
+
+**English:** Time of greatest eclipse. Never look at the Sun without eclipse glasses.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Momento del máximo del eclipse. Nunca mires al Sol sin gafas de eclipse homologadas. | ☐ |
+| Brazilian Portuguese | Momento do máximo do eclipse. Nunca olhe para o Sol sem óculos de eclipse certificados. | ☐ |
+| German | Zeitpunkt der größten Verfinsterung. Schauen Sie nie ohne geprüfte Finsternisbrille in die Sonne. | ☐ |
+| French | Heure du maximum de l’éclipse. Ne regardez jamais le Soleil sans lunettes d’éclipse homologuées. | ☐ |
+
+## My places: official alerts only in the US
+
+**English:** US only: this site shows National Weather Service alerts, which cover the US and its territories.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Solo en EE. UU.: el sitio muestra los avisos del Servicio Meteorológico Nacional de Estados Unidos, que cubren el país y sus territorios. En otros lugares, consulta el servicio meteorológico nacional y protección civil. | ☐ |
+| Brazilian Portuguese | Só nos EUA: o site mostra os alertas do Serviço Nacional de Meteorologia dos Estados Unidos, que cobrem o país e seus territórios. Em outros lugares, consulte o serviço meteorológico e a Defesa Civil. | ☐ |
+| German | Nur USA: Die Seite zeigt Warnungen des US-Wetterdienstes (National Weather Service), die nur die USA und ihre Außengebiete abdecken. Anderswo gelten die Warnungen Ihres nationalen Wetterdienstes. | ☐ |
+| French | États-Unis uniquement : le site affiche les alertes du service météorologique national américain (National Weather Service), qui couvrent les États-Unis et leurs territoires. Ailleurs, suivez les vigilances de votre service météorologique national. | ☐ |
+
+## My places: not a warning service
+
+**English:** For one place in full, with tides, rivers, wildfires and space station passes, open your place, now. This page is not a warning service: follow your local authorities.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Para ver un lugar completo, con mareas, ríos, incendios y pasos de la estación espacial, abre tu lugar, ahora. Esta página no es un servicio de alertas: sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Para um lugar completo, com marés, rios, incêndios e passagens da estação espacial, abra seu lugar, agora. Esta página não é um serviço de alertas: siga as autoridades locais. | ☐ |
+| German | Alles zu einem Ort, mit Gezeiten, Flüssen, Waldbränden und Überflügen der Raumstation, finden Sie unter Ihr Ort, jetzt. Diese Seite ist kein Warndienst: Folgen Sie den Anweisungen der Behörden vor Ort. | ☐ |
+| French | Pour tout savoir sur un lieu, avec marées, rivières, feux de forêt et passages de la station spatiale, ouvrez votre lieu, maintenant. Cette page n’est pas un service d’alerte : suivez les consignes des autorités locales. | ☐ |
+
 ## Wind forecast: strong gusts
 
 **English:** Gusts this strong can bring down branches and cause power cuts.

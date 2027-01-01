@@ -39,6 +39,8 @@ export interface Astronaut {
   agency: string | null;
   agencyAbbrev: string | null;
   nationality: string | null;
+  /** Two-letter country code of the nationality, when known (translated pages name the country in their language). */
+  country?: string | null;
   flights: number | null;
   spacewalks: number | null;
   daysInSpace: number | null;
@@ -56,6 +58,8 @@ export function parseAstronauts(body: unknown): Astronaut[] {
     if ((a.type as { name?: string } | null)?.name === 'Non-Human' || a.date_of_death) continue;
     const ag = a.agency as { name?: string; abbrev?: string } | null;
     const nat = Array.isArray(a.nationality) ? (a.nationality as { nationality_name?: string }[])[0]?.nationality_name : typeof a.nationality === 'string' ? a.nationality : null;
+    const nat0 = Array.isArray(a.nationality) ? (a.nationality as { alpha_2_code?: string }[])[0]?.alpha_2_code : null;
+    const country = typeof nat0 === 'string' && /^[A-Z]{2}$/.test(nat0) ? nat0 : null;
     const wiki = typeof a.wiki === 'string' && /^https:\/\/[a-z]+\.wikipedia\.org\//.test(a.wiki) ? a.wiki : null;
     out.push({
       id: a.id,
@@ -63,6 +67,7 @@ export function parseAstronauts(body: unknown): Astronaut[] {
       agency: ag?.name ?? null,
       agencyAbbrev: ag?.abbrev ?? null,
       nationality: nat ?? null,
+      ...(country ? { country } : {}),
       flights: typeof a.flights_count === 'number' ? a.flights_count : null,
       spacewalks: typeof a.spacewalks_count === 'number' ? a.spacewalks_count : null,
       daysInSpace: isoDurationDays(a.time_in_space as string),
