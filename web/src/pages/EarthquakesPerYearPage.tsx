@@ -94,7 +94,7 @@ export default function EarthquakesPerYearPage() {
         </p>
       </section>
 
-      <section aria-labelledby="count-h" className="mt-10 max-w-3xl">
+      <section className="mt-10 max-w-3xl">
         <h2 id="count-h" className="text-2xl">
           This year so far, last year and a typical year
         </h2>

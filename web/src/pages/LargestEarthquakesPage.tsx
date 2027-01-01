@@ -99,7 +99,7 @@ export default function LargestEarthquakesPage() {
 
       {q.data && (
         <>
-          <section aria-labelledby="list-h" className="mt-10">
+          <section className="mt-10">
             <h2 id="list-h" className="text-2xl">
               Every magnitude {floor}+ earthquake since 1900
             </h2>

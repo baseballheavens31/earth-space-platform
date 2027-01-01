@@ -196,7 +196,7 @@ export default function EarthSunDistancePage() {
         <p className="mt-2 max-w-prose">
           Times are in your time zone{tzName ? ` (${tzName})` : ''}. These days perihelion falls in the first five days of January and aphelion between 3 and 7 July (in universal time); the Moon's pull on Earth moves the exact day around from one year to the next.
         </p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto" role="region" tabIndex={0} aria-label="Perihelion and aphelion dates table">
           <table className="w-full max-w-3xl text-left">
             <caption className="sr-only">Earth's perihelion and aphelion each year, with distance from the Sun</caption>
             <thead className="text-sm text-muted">

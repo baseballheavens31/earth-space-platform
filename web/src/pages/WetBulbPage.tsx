@@ -88,7 +88,7 @@ function WetBulbChart() {
           </button>
         ))}
       </div>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto" role="region" tabIndex={0} aria-label="Wet bulb chart by air temperature and humidity">
         <table className="border-collapse text-center text-sm tabular-nums">
           <caption className="sr-only">Wet bulb temperature in °{unit} by air temperature (rows) and relative humidity (columns)</caption>
           <thead>
@@ -185,7 +185,7 @@ export default function WetBulbPage() {
             Wet bulb forecast, next 48 hours
           </h2>
           <p className="mt-2 text-muted">Every three hours, worked out from the forecast temperature and humidity.</p>
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 overflow-x-auto" role="region" tabIndex={0} aria-label="Wet bulb forecast table">
             <table className="w-full border-collapse text-left tabular-nums">
               <thead>
                 <tr className="border-b border-border text-sm text-muted">

@@ -52,7 +52,7 @@ export const cToF = (c: number) => (c * 9) / 5 + 32;
 export const WET_BULB_BANDS: { min: number; label: string; meaning: string; color: string }[] = [
   { min: 35, label: 'Beyond survivable', meaning: 'Above the theoretical limit: even in shade with wind, sweat cannot remove body heat, and a healthy person would overheat within about six hours.', color: '#5c1a1a' },
   { min: 31, label: 'Extreme', meaning: 'Past the level where young, healthy volunteers in a lab could no longer keep cool at rest. Reached only briefly, in a few places such as the Persian Gulf coast and the Indus valley.', color: '#8e1f1f' },
-  { min: 28, label: 'Dangerous', meaning: 'Sweat barely works. Hard work or exercise outdoors quickly becomes dangerous; older people and anyone unwell are at risk even at rest.', color: '#b8461b' },
+  { min: 28, label: 'Dangerous', meaning: 'Sweat cools the body much less well. Hard work or exercise outdoors quickly becomes dangerous; older people and anyone unwell are at risk even at rest.', color: '#b8461b' },
   { min: 25, label: 'Oppressive', meaning: 'Very humid heat, like a steamy tropical afternoon. The body cools slowly; take breaks, drink water and find shade or air conditioning.', color: '#9a5b00' },
   { min: 20, label: 'Muggy', meaning: 'A warm, humid day. Sweat still cools you, but less well than in dry air.', color: '#7a6a00' },
   { min: -Infinity, label: 'Comfortable', meaning: 'Sweat evaporates easily and cools the body well.', color: '#2e7d4f' },
