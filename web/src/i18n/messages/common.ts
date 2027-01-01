@@ -3,6 +3,8 @@
  * Spanish and Portuguese must match the English keys and signatures (TypeScript enforces it).
  */
 import { T12_NAV } from '../batches/t12';
+// translation batches
+import { T08_NAV } from '../batches/t08Nav';
 import type { Locale } from '../locales';
 import { T09_NAV } from '../batches/t09';
 import { T10_NAV } from '../batches/t10';
@@ -115,6 +117,7 @@ const es: CommonMessages = {
       ...T12_NAV.es,
       ...T09_NAV.es,
       ...T10_NAV.es,
+      ...T08_NAV.es,
     },
   },
   languageSwitch: 'Idioma',
@@ -201,6 +204,7 @@ const pt: CommonMessages = {
       ...T12_NAV.pt,
       ...T09_NAV.pt,
       ...T10_NAV.pt,
+      ...T08_NAV.pt,
     },
   },
   languageSwitch: 'Idioma',
@@ -287,6 +291,7 @@ const de: CommonMessages = {
       ...T12_NAV.de,
       ...T09_NAV.de,
       ...T10_NAV.de,
+      ...T08_NAV.de,
     },
   },
   languageSwitch: 'Sprache',
@@ -374,6 +379,7 @@ const fr: CommonMessages = {
       ...T12_NAV.fr,
       ...T09_NAV.fr,
       ...T10_NAV.fr,
+      ...T08_NAV.fr,
     },
   },
   languageSwitch: 'Langue',

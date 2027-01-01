@@ -25,6 +25,8 @@ import { T09_PAGES } from '../i18n/batches/t09';
 import type { RouteMeta } from './routeMeta';
 import { T12_PAGES } from '../i18n/batches/t12.meta';
 import { T10_SIMPLE } from '../i18n/batches/t10';
+// translation batches
+import { T08_PAGES } from '../i18n/batches/t08Meta';
 
 type Meta = { path: string; metaTitle: string; description: string };
 /** [messages, English page already listed in routeMeta?] */
@@ -52,6 +54,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   // translation batches
   ...T09_PAGES,
   ...T10_SIMPLE,
+  ...T08_PAGES,
   // The support page exists only once there is a tip link.
   ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
   // translation batches

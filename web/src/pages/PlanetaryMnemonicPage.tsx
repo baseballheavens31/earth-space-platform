@@ -1,40 +1,40 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { CLASSICS, checkMnemonic, inOrder, LETTERS, PLANETS, randomMnemonic, WORD_BANK } from '../lib/mnemonic';
+import { useI18n } from '../i18n/useLocale';
+import { twinFor } from '../i18n/twins';
+import type { Locale } from '../i18n/locales';
+import { MNEMONIC_MESSAGES, type MnemonicMessages } from '../i18n/messages/mnemonic';
+import { homePath, intlOf, listOf, SiteLink } from '../i18n/batches/t08Util';
 
-const AU: Record<string, number> = {
-  Mercury: 0.39,
-  Venus: 0.72,
-  Earth: 1,
-  Mars: 1.52,
-  Jupiter: 5.2,
-  Saturn: 9.58,
-  Uranus: 19.2,
-  Neptune: 30.05,
-};
+/** Distance from the Sun in AU, planets in order. */
+const AU = [0.39, 0.72, 1, 1.52, 5.2, 9.58, 19.2, 30.05];
 
-function Maker() {
+/** The initial each word must start with: the first letter of each planet's name in this language. */
+const lettersOf = (m: MnemonicMessages) => m.names.map((n) => n[0]!.toUpperCase());
+const check = (m: MnemonicMessages, words: string[]) => lettersOf(m).map((l, i) => (words[i] ?? '').trim().toUpperCase().startsWith(l));
+const random = (m: MnemonicMessages) => m.bank.map((list) => list[Math.floor(Math.random() * list.length) % list.length]!);
+const joined = (locale: Locale, names: string[]) => (locale === 'en' ? names.join(', ') : listOf(locale, names));
+
+function Maker({ m }: { m: MnemonicMessages }) {
   const base = useId();
-  const [words, setWords] = useState<string[]>(WORD_BANK.map((l) => l[0]!));
+  const letters = lettersOf(m);
+  const [words, setWords] = useState<string[]>(m.bank.map((l) => l[0]!));
   const [copied, setCopied] = useState(false);
-  const ok = checkMnemonic(words);
+  const ok = check(m, words);
   const all = ok.every(Boolean);
   const sentence = words.map((w) => w.trim()).join(' ');
   return (
     <section aria-labelledby="maker-heading" className="mt-12">
       <h2 id="maker-heading" className="text-3xl">
-        Make your own planet mnemonic
+        {m.makerHeading}
       </h2>
-      <p className="mt-2 max-w-3xl text-muted">
-        Type a word for each planet, starting with its letter, or press “Surprise me” for a random one. Silly ones are easier to remember.
-      </p>
+      <p className="mt-2 max-w-3xl text-muted">{m.makerIntro}</p>
       <div className="mt-5 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {PLANETS.map((p, i) => (
+        {m.names.map((p, i) => (
           <label key={p} htmlFor={`${base}-${i}`} className="block">
             <span className="text-sm text-muted">
-              {p} · {LETTERS[i]}
+              {p} · {letters[i]}
             </span>
             <input
               id={`${base}-${i}`}
@@ -50,27 +50,27 @@ function Maker() {
               className={`mt-1 w-full rounded-lg border bg-transparent px-3 py-2 ${ok[i] ? 'border-border' : 'border-[#b3261e]'}`}
             />
             <datalist id={`${base}-list-${i}`}>
-              {WORD_BANK[i]!.map((w) => (
+              {m.bank[i]!.map((w) => (
                 <option key={w} value={w} />
               ))}
             </datalist>
-            {!ok[i] && <span className="text-sm text-[#b3261e]">Needs to start with {LETTERS[i]}</span>}
+            {!ok[i] && <span className="text-sm text-[#b3261e]">{m.needsLetter(letters[i]!)}</span>}
           </label>
         ))}
       </div>
       <p className="mt-5 font-display text-2xl" id="my-mnemonic" aria-live="polite">
-        {all ? `“${sentence}”` : 'Every word needs the right first letter.'}
+        {all ? m.quote(sentence) : m.incomplete}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => {
-            setWords(randomMnemonic());
+            setWords(random(m));
             setCopied(false);
           }}
           className="rounded-lg border border-border px-4 py-2 hover:border-accent"
         >
-          Surprise me
+          {m.surprise}
         </button>
         <button
           type="button"
@@ -83,26 +83,26 @@ function Maker() {
           }}
           className="rounded-lg border border-border px-4 py-2 hover:border-accent disabled:opacity-50"
         >
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? m.copied : m.copy}
         </button>
       </div>
     </section>
   );
 }
 
-function Quiz() {
+function Quiz({ m, locale }: { m: MnemonicMessages; locale: Locale }) {
   const [picked, setPicked] = useState<string[]>([]);
-  const [pool, setPool] = useState<string[]>([...PLANETS]);
+  const [pool, setPool] = useState<string[]>([...m.names]);
   // Shuffle in the browser only, so the prerendered page and the first render match.
-  useEffect(() => setPool([...PLANETS].sort(() => Math.random() - 0.5)), []);
-  const done = picked.length === PLANETS.length;
-  const right = done && inOrder(picked);
+  useEffect(() => setPool([...m.names].sort(() => Math.random() - 0.5)), [m]);
+  const done = picked.length === m.names.length;
+  const right = done && picked.every((p, i) => p === m.names[i]);
   return (
     <section aria-labelledby="quiz-heading" className="mt-12">
       <h2 id="quiz-heading" className="text-3xl">
-        Test yourself
+        {m.quizHeading}
       </h2>
-      <p className="mt-2 text-muted">Tap the planets in order, starting with the one nearest the Sun.</p>
+      <p className="mt-2 text-muted">{m.quizIntro}</p>
       <div className="mt-4 flex flex-wrap gap-2" id="quiz-pool">
         {pool
           .filter((p) => !picked.includes(p))
@@ -117,11 +117,11 @@ function Quiz() {
             </button>
           ))}
       </div>
-      <ol className="mt-4 flex list-none flex-wrap gap-2 p-0" id="quiz-answer" aria-label="Your order">
+      <ol className="mt-4 flex list-none flex-wrap gap-2 p-0" id="quiz-answer" aria-label={m.yourOrder}>
         {picked.map((p, i) => (
           <li
             key={p}
-            className={`rounded-full px-3 py-1 ${done ? (p === PLANETS[i] ? 'bg-[#d8f0dc] text-[#14532d]' : 'bg-[#fbe0dd] text-[#7f1d1d]') : 'bg-surface'}`}
+            className={`rounded-full px-3 py-1 ${done ? (p === m.names[i] ? 'bg-[#d8f0dc] text-[#14532d]' : 'bg-[#fbe0dd] text-[#7f1d1d]') : 'bg-surface'}`}
           >
             {i + 1}. {p}
           </li>
@@ -129,12 +129,12 @@ function Quiz() {
       </ol>
       {done && (
         <p className="mt-3 font-medium" id="quiz-result" aria-live="polite">
-          {right ? 'All eight in the right order.' : `Not quite: the order is ${PLANETS.join(', ')}.`}
+          {right ? m.allRight : m.notQuite(joined(locale, m.names))}
         </p>
       )}
       {picked.length > 0 && (
         <button type="button" onClick={() => setPicked([])} className="mt-3 text-accent underline">
-          Start again
+          {m.startAgain}
         </button>
       )}
     </section>
@@ -142,48 +142,54 @@ function Quiz() {
 }
 
 export default function PlanetaryMnemonicPage() {
-  usePageTitle('Planetary mnemonic: remember the planets in order');
-  const rows = useMemo(() => CLASSICS[0]!.text.split(' ').map((w, i) => ({ w, p: PLANETS[i]! })), []);
+  const { locale } = useI18n();
+  const m = MNEMONIC_MESSAGES[locale];
+  usePageTitle(m.tab);
+  const classic = m.classics[0]!;
+  // Each word of the best-known mnemonic beside its planet; punctuation after a word is not part of it.
+  const rows = useMemo(() => classic.text.split(' ').map((w, i) => ({ w: w.replace(/[,:;.]$/, ''), p: m.names[i]!, i })), [classic, m]);
+  const auText = (au: number) => au.toLocaleString(intlOf(locale));
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'The planets', to: '/planets' }, { label: 'Planetary mnemonic' }]}
-        title="Planetary mnemonic"
-        lede="Sentences that help you remember the eight planets in order from the Sun, what each word stands for, a maker for your own, and a quick test."
+        crumbs={[
+          { label: m.home, to: homePath(locale) },
+          { label: m.planets, to: twinFor('/planets', locale) ?? '/planets' },
+          { label: m.crumb },
+        ]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="classic-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
         <h2 id="classic-heading" className="text-sm font-medium text-muted">
-          The one most people learn
+          {m.classicHeading}
         </h2>
-        <p className="mt-1 font-display text-3xl">My Very Educated Mother Just Served Us Nachos</p>
-        <p className="mt-2">
-          Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. The first letter of each word is the first letter of a planet, in
-          order from the Sun.
-        </p>
+        <p className="mt-1 font-display text-3xl">{classic.text}</p>
+        <p className="mt-2">{m.classicExplain}</p>
       </section>
 
       <section aria-labelledby="words-heading" className="mt-10">
         <h2 id="words-heading" className="text-3xl">
-          The words in the mnemonic and their planets
+          {m.wordsHeading}
         </h2>
-        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Mnemonic words and planets, scrolls sideways">
+        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={m.wordsScroll}>
           <table className="w-full min-w-[30rem] text-left" id="words-table">
             <thead className="text-sm text-muted">
               <tr className="border-b border-border">
                 <th scope="col" className="py-2 pr-4 font-normal">
-                  Word
+                  {m.cols.word}
                 </th>
                 <th scope="col" className="py-2 pr-4 font-normal">
-                  Planet
+                  {m.cols.planet}
                 </th>
                 <th scope="col" className="py-2 font-normal">
-                  Distance from the Sun
+                  {m.cols.distance}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ w, p }, i) => (
+              {rows.map(({ w, p, i }) => (
                 <tr key={p} className="border-b border-border/60">
                   <td className="py-2 pr-4">
                     <strong>{w[0]}</strong>
@@ -192,9 +198,7 @@ export default function PlanetaryMnemonicPage() {
                   <th scope="row" className="py-2 pr-4 text-left font-medium">
                     {i + 1}. {p}
                   </th>
-                  <td className="py-2 tabular-nums">
-                    {AU[p]} AU{p === 'Earth' ? ' (about 93 million miles)' : ''}
-                  </td>
+                  <td className="py-2 tabular-nums">{m.au(auText(AU[i]!), i === 2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -204,10 +208,10 @@ export default function PlanetaryMnemonicPage() {
 
       <section aria-labelledby="more-heading" className="mt-10 max-w-3xl">
         <h2 id="more-heading" className="text-3xl">
-          Other planet mnemonics
+          {m.moreHeading}
         </h2>
         <ul className="mt-4 list-none space-y-4 p-0">
-          {CLASSICS.map((c) => (
+          {m.classics.map((c) => (
             <li key={c.text} className="border-t border-border pt-3">
               <p className="font-display text-xl">{c.text}</p>
               <p className="text-sm text-muted">{c.note}</p>
@@ -215,26 +219,34 @@ export default function PlanetaryMnemonicPage() {
           ))}
         </ul>
         <p className="mt-4">
-          With the dwarf planets as well, in order from the Sun (Mercury, Venus, Earth, Mars, Ceres, Jupiter, Saturn, Uranus, Neptune,
-          Pluto, Haumea, Makemake, Eris), try: <em>My Very Eager Mouse Chased Juicy Strawberries Under Noisy Purple Hats Making Echoes</em>.
+          {m.dwarfBefore}
+          <em>{m.dwarf}</em>
+          {m.dwarfAfter}
         </p>
       </section>
 
-      <Maker />
-      <Quiz />
+      <Maker key={locale} m={m} />
+      <Quiz key={locale} m={m} locale={locale} />
 
       <section aria-labelledby="why-heading" className="mt-14 max-w-prose">
         <h2 id="why-heading" className="text-3xl">
-          Why there is no Pluto any more
+          {m.whyHeading}
         </h2>
-        <p className="mt-3">
-          In 2006 the International Astronomical Union defined a planet as a body that orbits the Sun, is round, and has cleared other
-          objects from its path. Pluto shares its zone with many other icy bodies, so it became a dwarf planet, and “nine pizzas” became
-          “nachos”.
-        </p>
+        <p className="mt-3">{m.why}</p>
         <p className="mt-6">
-          See where the planets are today on <Link to="/planetary-positions">planetary positions</Link>, when several line up on{' '}
-          <Link to="/planetary-alignment">planetary alignment</Link>, and facts about each on <Link to="/planets">the planets</Link>.
+          {m.seeBefore}
+          <SiteLink to="/planetary-positions" locale={locale}>
+            {m.positionsLink}
+          </SiteLink>
+          {m.seeMid}
+          <SiteLink to="/planetary-alignment" locale={locale}>
+            {m.alignmentLink}
+          </SiteLink>
+          {m.seeMid2}
+          <SiteLink to="/planets" locale={locale}>
+            {m.planetsLink}
+          </SiteLink>
+          {m.seeEnd}
         </p>
       </section>
     </div>

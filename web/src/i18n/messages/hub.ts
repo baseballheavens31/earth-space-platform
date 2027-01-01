@@ -2,6 +2,8 @@
  * Home page and eclipse list for languages that have no hand-written pages (Portuguese, German, French).
  * Notes are hand-checked against the site's own eclipse calculation (coverage = share of the Sun's disc covered).
  */
+// translation batches
+import { T08_HUB } from '../batches/t08Nav';
 import { MONTH_MESSAGES } from './month';
 import { T12_CARDS } from '../batches/t12';
 import { T09_HUB } from '../batches/t09';
@@ -162,6 +164,7 @@ const pt = {
     ...T12_CARDS.pt,
     ...T09_HUB.pt,
     ...T10_HUB.pt,
+    ...T08_HUB.pt,
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede:
@@ -339,6 +342,7 @@ const de: HubMessages = {
     ...T12_CARDS.de,
     ...T09_HUB.de,
     ...T10_HUB.de,
+    ...T08_HUB.de,
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
@@ -513,6 +517,7 @@ const fr: HubMessages = {
     ...T12_CARDS.fr,
     ...T09_HUB.fr,
     ...T10_HUB.fr,
+    ...T08_HUB.fr,
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede:

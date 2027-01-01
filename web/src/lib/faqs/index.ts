@@ -22,6 +22,10 @@ export const FAQS: Record<string, Faq[]> = {
   ...T12_FAQS,
   ...T09_FAQS,
   ...T10_FAQS,
+// translation batches
+import { T08_FAQS } from '../../i18n/batches/t08Faqs';
+export const FAQS: Record<string, Faq[]> = { ...EARTH, ...SKY, ...SPACE, ...WEATHER, ...TOOLS,
+  ...T08_FAQS,
 };
 
 export function faqFor(path: string): Faq[] {
