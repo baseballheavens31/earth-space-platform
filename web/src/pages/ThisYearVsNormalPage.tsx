@@ -80,7 +80,7 @@ export default function ThisYearVsNormalPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'This year vs normal' }]}
-        title={current ? `${year} so far vs normal` : `${year} vs normal`}
+        title={current ? `This year vs normal: ${year} so far` : `${year} vs normal`}
         lede="Month by month, how much warmer or cooler and wetter or drier the year has been at the nearest long-running weather station, compared with the 1991–2020 normals, and where it ranks in the station’s whole record."
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />

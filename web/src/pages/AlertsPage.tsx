@@ -155,8 +155,8 @@ export default function AlertsPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Alerts' }]}
-        title="Alerts"
-        lede="Get a notification on this device when the aurora may be visible from your place after dark, when a strong earthquake happens near you, or when a US weather warning covers your place."
+        title="Aurora, earthquake and storm alerts"
+        lede="Get a free notification on this device when the aurora may be visible from your place after dark, when a strong earthquake happens near you, or when a US weather warning covers your place, and reminders before eclipses and meteor showers you can see."
       />
 
       <p className="max-w-3xl border-l-4 border-warn bg-surface px-4 py-3">

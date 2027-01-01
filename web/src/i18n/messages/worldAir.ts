@@ -49,7 +49,7 @@ const en: WorldAirMessages = {
   metaTitle: 'Air quality anywhere in the world: AQI now and forecast',
   description:
     'The air quality index now and for the next four days anywhere in the world, with fine particles, ozone and nitrogen dioxide, and what each level means.',
-  title: 'Air quality',
+  title: 'Air quality anywhere in the world',
   lede: 'How clean the air is now and over the next four days, for any place in the world, and what that means for being outdoors.',
   loading: 'Loading the air quality forecast…',
   unavailable: 'The air quality forecast is unavailable',

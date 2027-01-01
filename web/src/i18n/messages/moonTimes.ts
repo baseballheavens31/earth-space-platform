@@ -58,7 +58,7 @@ const en: MoonTimesMessages = {
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
   compassNote: 'The letters after each time show where on the horizon the Moon rises or sets.',
   howHeading: 'Why the times move',
-  how: 'The Moon travels around Earth once a month, so it rises about 50 minutes later each day, and on one or two days a month it does not rise or set at all before midnight. Where it rises swings north and south of east over the month, more widely than the Sun does over a year. Times are for the top edge of the Moon on a flat horizon; hills and buildings make them a few minutes later.',
+  how: 'The Moon travels around Earth once a month, so it rises about 50 minutes later each day. About once a month the rise slips past midnight, so one date has no moonrise at all, and another has no moonset. Where it rises swings north and south of east over the month, more widely than the Sun does over a year. Times are for the top edge of the Moon on a flat horizon; hills and buildings make them a few minutes later.',
   credit: 'Calculated with Astronomy Engine (MIT licence), to within about a minute.',
 };
 
@@ -90,7 +90,7 @@ const es: MoonTimesMessages = {
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'Las letras tras cada hora indican por qué punto del horizonte sale o se pone la Luna.',
   howHeading: 'Por qué cambian los horarios',
-  how: 'La Luna da una vuelta a la Tierra cada mes, así que sale unos 50 minutos más tarde cada día, y uno o dos días al mes no sale o no se pone antes de medianoche. El punto por donde sale oscila al norte y al sur del este a lo largo del mes, más que el Sol en todo un año. Los horarios son para el borde superior de la Luna sobre un horizonte llano; las montañas y los edificios los retrasan unos minutos.',
+  how: 'La Luna da una vuelta a la Tierra cada mes, así que sale unos 50 minutos más tarde cada día. Más o menos una vez al mes la salida pasa de la medianoche, así que una fecha no tiene salida de la Luna, y otra no tiene puesta. El punto por donde sale oscila al norte y al sur del este a lo largo del mes, más que el Sol en todo un año. Los horarios son para el borde superior de la Luna sobre un horizonte llano; las montañas y los edificios los retrasan unos minutos.',
   credit: 'Calculado con Astronomy Engine (licencia MIT), con un margen de un minuto aproximadamente.',
 };
 
@@ -122,7 +122,7 @@ const pt: MoonTimesMessages = {
   compass: { N: 'N', NE: 'NE', E: 'L', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'As letras depois de cada horário mostram em que ponto do horizonte a Lua nasce ou se põe.',
   howHeading: 'Por que os horários mudam',
-  how: 'A Lua dá uma volta na Terra a cada mês, então nasce uns 50 minutos mais tarde a cada dia, e em um ou dois dias do mês ela não nasce ou não se põe antes da meia-noite. O ponto onde ela nasce oscila ao norte e ao sul do leste ao longo do mês, mais do que o Sol em um ano inteiro. Os horários são para a borda de cima da Lua num horizonte plano; morros e prédios os atrasam alguns minutos.',
+  how: 'A Lua dá uma volta na Terra a cada mês, então nasce uns 50 minutos mais tarde a cada dia. Mais ou menos uma vez por mês o nascer passa da meia-noite, então uma data fica sem nascer da Lua, e outra fica sem ocaso. O ponto onde ela nasce oscila ao norte e ao sul do leste ao longo do mês, mais do que o Sol em um ano inteiro. Os horários são para a borda de cima da Lua num horizonte plano; morros e prédios os atrasam alguns minutos.',
   credit: 'Calculado com o Astronomy Engine (licença MIT), com margem de cerca de um minuto.',
 };
 
@@ -154,7 +154,7 @@ const de: MoonTimesMessages = {
   compass: { N: 'N', NE: 'NO', E: 'O', SE: 'SO', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
   compassNote: 'Die Buchstaben hinter jeder Zeit zeigen, wo am Horizont der Mond auf- oder untergeht.',
   howHeading: 'Warum sich die Zeiten verschieben',
-  how: 'Der Mond umkreist die Erde einmal im Monat, deshalb geht er jeden Tag etwa 50 Minuten später auf, und an ein oder zwei Tagen im Monat geht er vor Mitternacht gar nicht auf oder unter. Der Ort seines Aufgangs pendelt im Lauf des Monats nördlich und südlich von Osten, weiter als die Sonne in einem ganzen Jahr. Die Zeiten gelten für den oberen Mondrand über einem flachen Horizont; Berge und Gebäude verschieben sie um einige Minuten.',
+  how: 'Der Mond umkreist die Erde einmal im Monat, deshalb geht er jeden Tag etwa 50 Minuten später auf. Etwa einmal im Monat rutscht der Aufgang über Mitternacht, sodass ein Datum gar keinen Mondaufgang hat und ein anderes keinen Monduntergang. Der Ort seines Aufgangs pendelt im Lauf des Monats nördlich und südlich von Osten, weiter als die Sonne in einem ganzen Jahr. Die Zeiten gelten für den oberen Mondrand über einem flachen Horizont; Berge und Gebäude verschieben sie um einige Minuten.',
   credit: 'Berechnet mit Astronomy Engine (MIT-Lizenz), auf etwa eine Minute genau.',
 };
 
@@ -186,7 +186,7 @@ const fr: MoonTimesMessages = {
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
   compassNote: 'Les lettres après chaque heure indiquent de quel côté de l’horizon la Lune se lève ou se couche.',
   howHeading: 'Pourquoi les horaires changent',
-  how: 'La Lune fait le tour de la Terre en un mois : elle se lève donc environ 50 minutes plus tard chaque jour, et un ou deux jours par mois elle ne se lève pas ou ne se couche pas avant minuit. Son point de lever oscille au nord et au sud de l’est au fil du mois, plus largement que le Soleil en une année. Les horaires valent pour le bord supérieur de la Lune sur un horizon dégagé ; collines et bâtiments les décalent de quelques minutes.',
+  how: 'La Lune fait le tour de la Terre en un mois : elle se lève donc environ 50 minutes plus tard chaque jour. Environ une fois par mois, le lever passe après minuit : une date n’a alors aucun lever de Lune, et une autre aucun coucher. Son point de lever oscille au nord et au sud de l’est au fil du mois, plus largement que le Soleil en une année. Les horaires valent pour le bord supérieur de la Lune sur un horizon dégagé ; collines et bâtiments les décalent de quelques minutes.',
   credit: 'Calculé avec Astronomy Engine (licence MIT), à une minute près environ.',
 };
 

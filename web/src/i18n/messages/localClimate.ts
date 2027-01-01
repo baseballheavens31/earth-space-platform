@@ -64,7 +64,7 @@ const en: LocalClimateMessages = {
   frostNote: 'Average number of nights a year when the low fell to 0 °C or below, by decade.',
   contextHeading: 'Putting it in context',
   context: [
-    'The world as a whole is about 1.2 °C warmer than in the late 1800s, averaged over the last ten years. Land warms faster than the oceans, and high latitudes faster than the tropics, so many places have warmed more than the global average.',
+    'The world as a whole is about 1.3 °C warmer than in the late 1800s, averaged over the last ten years. Land warms faster than the oceans, and high latitudes faster than the tropics, so many places have warmed more than the global average.',
     'One place’s record goes up and down from year to year with the weather. A trend over 75 years is much more telling than any single year.',
   ],
   methodHeading: 'How it is worked out',
@@ -104,7 +104,7 @@ const es: LocalClimateMessages = {
   frostNote: 'Número medio de noches al año en que la mínima bajó a 0 °C o menos, por década.',
   contextHeading: 'En contexto',
   context: [
-    'El mundo en conjunto es unos 1,2 °C más cálido que a finales del siglo XIX, en promedio de los últimos diez años. La tierra se calienta más rápido que los océanos, y las latitudes altas más que los trópicos, así que muchos lugares se han calentado más que la media mundial.',
+    'El mundo en conjunto es unos 1,3 °C más cálido que a finales del siglo XIX, en promedio de los últimos diez años. La tierra se calienta más rápido que los océanos, y las latitudes altas más que los trópicos, así que muchos lugares se han calentado más que la media mundial.',
     'El registro de un solo lugar sube y baja de un año a otro con el tiempo. Una tendencia de 75 años dice mucho más que un año aislado.',
   ],
   methodHeading: 'Cómo se calcula',
@@ -144,7 +144,7 @@ const pt: LocalClimateMessages = {
   frostNote: 'Número médio de noites por ano em que a mínima caiu a 0 °C ou menos, por década.',
   contextHeading: 'Em contexto',
   context: [
-    'O mundo como um todo está cerca de 1,2 °C mais quente do que no fim do século XIX, na média dos últimos dez anos. A terra esquenta mais rápido que os oceanos, e as latitudes altas mais que os trópicos, então muitos lugares esquentaram mais que a média mundial.',
+    'O mundo como um todo está cerca de 1,3 °C mais quente do que no fim do século XIX, na média dos últimos dez anos. A terra esquenta mais rápido que os oceanos, e as latitudes altas mais que os trópicos, então muitos lugares esquentaram mais que a média mundial.',
     'O registro de um só lugar sobe e desce de um ano para o outro com o tempo. Uma tendência de 75 anos diz muito mais do que um ano isolado.',
   ],
   methodHeading: 'Como é calculado',
@@ -184,7 +184,7 @@ const de: LocalClimateMessages = {
   frostNote: 'Durchschnittliche Zahl der Nächte im Jahr, in denen die Tiefsttemperatur auf 0 °C oder darunter fiel, nach Jahrzehnt.',
   contextHeading: 'Zur Einordnung',
   context: [
-    'Die Welt als Ganzes ist im Mittel der letzten zehn Jahre etwa 1,2 °C wärmer als Ende des 19. Jahrhunderts. Land erwärmt sich schneller als die Ozeane und hohe Breiten schneller als die Tropen, daher haben sich viele Orte stärker erwärmt als der weltweite Durchschnitt.',
+    'Die Welt als Ganzes ist im Mittel der letzten zehn Jahre etwa 1,3 °C wärmer als Ende des 19. Jahrhunderts. Land erwärmt sich schneller als die Ozeane und hohe Breiten schneller als die Tropen, daher haben sich viele Orte stärker erwärmt als der weltweite Durchschnitt.',
     'Die Werte eines einzelnen Orts schwanken mit dem Wetter von Jahr zu Jahr. Ein Trend über 75 Jahre sagt viel mehr als ein einzelnes Jahr.',
   ],
   methodHeading: 'Wie gerechnet wird',
@@ -224,7 +224,7 @@ const fr: LocalClimateMessages = {
   frostNote: 'Nombre moyen de nuits par an où le minimum est descendu à 0 °C ou moins, par décennie.',
   contextHeading: 'Pour situer',
   context: [
-    'La planète dans son ensemble est environ 1,2 °C plus chaude qu’à la fin du XIXe siècle, en moyenne sur les dix dernières années. Les terres se réchauffent plus vite que les océans, et les hautes latitudes plus vite que les tropiques : beaucoup d’endroits se sont donc réchauffés plus que la moyenne mondiale.',
+    'La planète dans son ensemble est environ 1,3 °C plus chaude qu’à la fin du XIXe siècle, en moyenne sur les dix dernières années. Les terres se réchauffent plus vite que les océans, et les hautes latitudes plus vite que les tropiques : beaucoup d’endroits se sont donc réchauffés plus que la moyenne mondiale.',
     'Les relevés d’un seul lieu montent et descendent d’une année à l’autre avec la météo. Une tendance sur 75 ans en dit bien plus qu’une année isolée.',
   ],
   methodHeading: 'Comment c’est calculé',

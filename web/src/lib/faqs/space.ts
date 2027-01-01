@@ -308,7 +308,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/light-travel-time': [
     {
       q: 'How long does light take to reach us from the Sun?',
-      a: 'About 8 minutes 20 seconds on average, varying by about 8 seconds through the year as Earth’s distance changes.',
+      a: 'About 8 minutes 20 seconds on average: from about 8 minutes 10 seconds in early January, when Earth is closest to the Sun, to about 8 minutes 27 seconds in early July, when it is farthest.',
     },
     {
       q: 'How far is a light year?',
