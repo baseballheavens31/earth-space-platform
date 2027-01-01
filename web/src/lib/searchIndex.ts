@@ -4,6 +4,7 @@ import { simpleRoutes } from './simpleRoutes';
 
 /** Extra words people use for each page, beyond its title and description. */
 const PAGE_KEYWORDS: Record<string, string[]> = {
+  '/my-places': ['saved places', 'my locations', 'favorite places', 'favourites', 'compare places', 'several places'],
   '/place': ['my location', 'near me', 'local', 'weather', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
   '/aurora-forecast': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
   '/sky-tonight': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],

@@ -271,7 +271,7 @@ export default function PlacePage() {
         <p className="mt-3 max-w-3xl">
           Each part appears only where it applies: an inland place has no tides or buoys, and outside the US there are no National Weather
           Service, river or wildfire cards. Choose any place above, by name or with your location; the address keeps the place, so a saved or
-          shared link opens the same place.
+          shared link opens the same place. Saved more than one place? <Link to="/my-places">My places</Link> shows them all side by side.
         </p>
         <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="parts-heading" tabIndex={0}>
           <table className="w-full min-w-[40rem] max-w-4xl text-left text-sm" id="place-parts">

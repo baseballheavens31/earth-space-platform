@@ -59,6 +59,14 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'One page for any place: aurora chances tonight, the next space station pass, the sky, and earthquakes, floods and fires nearby.',
   },
   {
+    path: '/my-places',
+    title: 'My places: all your saved places side by side',
+    description:
+      'Your saved places on one page: local time, sunrise and sunset, tonight’s sky and aurora chance, the weather, nearby earthquakes and alerts.',
+    // Personal: it shows only what this browser saved, so there is nothing for search engines.
+    noindex: true,
+  },
+  {
     path: '/meteor-showers',
     title: `Meteor showers ${Y}: dates, peaks and best times`,
     description: `The next meteor shower, when each ${Y} shower peaks, how bright the Moon will be, and the best hours to watch from your location.`,

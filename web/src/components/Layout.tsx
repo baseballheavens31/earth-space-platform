@@ -285,7 +285,7 @@ export function Layout() {
           ) : (
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4">
               {[
-                { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, ...EARTH_LINKS] },
+                { title: 'Earth', links: [{ to: '/place', label: 'Your place, now' }, { to: '/my-places', label: 'My saved places' }, ...EARTH_LINKS] },
                 {
                   title: 'Space',
                   links: [
