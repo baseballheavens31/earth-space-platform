@@ -1,15 +1,22 @@
 import { useCallback, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { richText } from '../components/PageFaq';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { beaufort, compass16, hourly, kmhToMph, loadNwsLocal } from '../lib/batch7';
+import { beaufort, hourly, kmhToMph, loadNwsLocal } from '../lib/batch7';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import { WIND_FORECAST_MESSAGES } from '../i18n/messages/windForecast';
 
 export default function WindForecastPage() {
-  usePageTitle('Wind forecast near me: speed, gusts and direction by hour');
+  const { locale } = useI18n();
+  const m = WIND_FORECAST_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
   const nowMs = useNow(15 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -21,41 +28,53 @@ export default function WindForecastPage() {
   }, [q.data, nowMs]);
   const valid = rows.filter((r) => r.mph !== null);
   const peak = valid.reduce<(typeof rows)[number] | null>((a, r) => ((r.gust ?? r.mph!) > (a ? a.gust ?? a.mph! : -1) ? r : a), null);
-  const fmt = (t: number) => new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', timeZone: place.tz ?? undefined }).format(new Date(t));
+  const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
+  const h23 = locale === 'en' ? {} : { hourCycle: 'h23' as const };
+  const fmt = (t: number) => new Intl.DateTimeFormat(intl, { weekday: 'short', hour: 'numeric', ...h23, timeZone: place.tz ?? undefined }).format(new Date(t));
+  const hourOnly = (t: number) => new Intl.DateTimeFormat(intl, { hour: 'numeric', ...h23, timeZone: place.tz ?? undefined }).format(new Date(t));
+  // Speeds shown in mph in English and km/h elsewhere; the chart scales in the same unit.
+  const show = (mph: number) => (locale === 'en' ? mph : mph * 1.609344);
+  const speed = (mph: number) => new Intl.NumberFormat(intl).format(Math.round(show(mph)));
+  const dirWord = (deg: number) => m.compass[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16]!;
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const maxV = Math.max(20, ...valid.map((r) => r.gust ?? r.mph!));
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: 'Wind forecast' }]}
-        title="Wind forecast near me"
-        lede="Hour-by-hour wind speed, gusts and direction for the next two days, anywhere (from the National Weather Service in the US and a global weather model elsewhere), with the windiest time and what each wind speed feels like."
+        crumbs={
+          locale === 'en'
+            ? [{ label: 'Home', to: '/' }, { label: 'Weather', to: '/weather' }, { label: m.crumb }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {q.loading && !q.data && <LoadingBlock label="Loading the wind forecast…" />}
-      {q.error && !q.data && <ErrorState title="The wind forecast is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && <ErrorState title={m.unavailable} message={locale === 'en' ? q.error.message : m.errorText} onRetry={q.refresh} />}
       {!q.loading && !q.error && (q.data === null || valid.length === 0) && (
-        <p className="mt-6 max-w-prose border-l-4 border-border bg-surface px-5 py-4">The wind forecast covers the United States. There is none for {place.name}.</p>
+        <p className="mt-6 max-w-prose border-l-4 border-border bg-surface px-5 py-4">{m.noForecast(placeName)}</p>
       )}
 
       {peak && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              Windiest: {fmt(peak.t)}, {Math.round(peak.mph!)} mph{peak.gust ? ` gusting ${Math.round(peak.gust)}` : ''}
+              {m.windiest(fmt(peak.t), speed(peak.mph!), peak.gust ? speed(peak.gust) : null)}
             </h2>
             <p className="mt-2">
-              From the {peak.dir !== null ? compass16(peak.dir) : 'variable direction'}: {beaufort(peak.mph!).label.toLowerCase()} (Beaufort force {beaufort(peak.mph!).force}).
-              {(peak.gust ?? 0) >= 45 ? ' Gusts this strong can bring down branches and cause power cuts.' : ''}
+              {m.from(peak.dir !== null ? dirWord(peak.dir) : null, m.beaufort[beaufort(peak.mph!).force]!, beaufort(peak.mph!).force)}
+              {(peak.gust ?? 0) >= 45 ? ` ${m.gustWarning}` : ''}
             </p>
           </section>
 
-          <figure className="mt-8 overflow-x-auto" role="region" aria-label="Hourly wind chart, scrolls sideways on small screens" tabIndex={0}>
-            <svg viewBox={`0 0 ${rows.length * 18} 200`} className="h-52 min-w-[48rem]" role="img" aria-label="Hourly wind speed and gusts for the next 48 hours.">
+          <figure className="mt-8 overflow-x-auto" role="region" aria-label={m.chartRegion} tabIndex={0}>
+            <svg viewBox={`0 0 ${rows.length * 18} 200`} className="h-52 min-w-[48rem]" role="img" aria-label={m.chartLabel}>
               {rows.map((r, i) => {
                 if (r.mph === null) return null;
-                const h = (v: number) => (v / maxV) * 150;
+                const h = (v: number) => (show(v) / show(maxV)) * 150;
                 return (
                   <g key={r.t} transform={`translate(${i * 18 + 9},0)`}>
                     {r.gust !== null && <rect x="-5" y={170 - h(r.gust)} width="10" height={h(r.gust)} fill="#1f6fb2" fillOpacity="0.25" />}
@@ -63,31 +82,27 @@ export default function WindForecastPage() {
                     {r.dir !== null && i % 3 === 0 && (
                       <path d="M0,-6 L4,4 L0,1 L-4,4 Z" transform={`translate(0,${160 - h(r.gust ?? r.mph) - 8}) rotate(${r.dir + 180})`} className="fill-current" />
                     )}
-                    {i % 6 === 0 && <text y="192" textAnchor="middle" className="fill-muted text-[11px]">{new Intl.DateTimeFormat('en-US', { hour: 'numeric', timeZone: place.tz ?? undefined }).format(new Date(r.t))}</text>}
+                    {i % 6 === 0 && <text y="192" textAnchor="middle" className="fill-muted text-[11px]">{hourOnly(r.t)}</text>}
                   </g>
                 );
               })}
             </svg>
           </figure>
-          <p className="text-sm text-muted">Solid bars: average wind; pale bars: gusts; arrows point where the wind is blowing to. Tallest bar {Math.round(maxV)} mph.</p>
+          <p className="text-sm text-muted">{m.legend(speed(maxV))}</p>
         </>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What wind speeds feel like</h2>
+        <h2 className="text-2xl">{m.feelHeading}</h2>
         <ul className="mt-3 list-disc pl-5">
-          <li>Under 8 mph: leaves rustle; you feel it on your face.</li>
-          <li>13 to 18 mph: small branches move, dust and loose paper blow about.</li>
-          <li>25 to 31 mph: large branches sway; umbrellas are hard to use.</li>
-          <li>32 to 46 mph: whole trees move and walking is difficult.</li>
-          <li>47 mph and up: branches break and some damage to roofs is possible.</li>
+          {m.feel.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
         </ul>
-        <p className="mt-3">
-          Wind direction is where the wind comes from: a north wind blows from the north. Gusts are short bursts, usually 30 to 50% stronger than the average. See
-          also the <Link to="/barometric-pressure">barometer</Link> and <Link to="/alerts">weather alerts</Link> for wind advisories.
-        </p>
-        {q.data?.source === 'model' ? <p className="mt-3 text-sm text-muted">Outside the US: hourly values from the Open-Meteo weather model (CC BY 4.0) for this spot, not a station reading. Winds are for 10 m (33 ft) above open ground.</p> : <p className="mt-3 text-sm text-muted">Data: National Weather Service forecast grid (2.5 km), converted from km/h. Winds are for 10 m (33 ft) above open ground.</p>}
+        <p className="mt-3">{richText(m.explain)}</p>
+        <p className="mt-3 text-sm text-muted">{q.data?.source === 'model' ? m.sourceModel : m.sourceNws}</p>
       </section>
+      <LocaleNote />
     </div>
   );
 }

@@ -12,7 +12,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Nunca mires al Sol sin protección adecuada para los ojos, aunque esté casi todo cubierto: la parte descubierta puede quemar la retina sin causar dolor. Usa gafas de eclipse o un visor que cumpla la norma ISO 12312-2, o mira la imagen del Sol proyectada a través de un agujero pequeño. Las gafas de sol normales no protegen. | ☐ |
 | Brazilian Portuguese | Nunca olhe para o Sol sem proteção adequada para os olhos, mesmo com quase todo ele coberto: a parte descoberta pode queimar a retina sem causar dor. Use óculos de eclipse ou um visor que atenda à norma ISO 12312-2, ou veja a imagem do Sol projetada por um furinho. Óculos de sol comuns não protegem. | ☐ |
-| German | Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
+| German | Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
 | French | Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas. | ☐ |
 
 ## Eclipse: only during totality
@@ -56,7 +56,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Un eclipse de Luna se puede mirar a simple vista, con prismáticos o con telescopio, sin ningún peligro. Busca un lugar con buena vista de la Luna; un cielo oscuro ayuda poco, porque la Luna brilla hasta la fase más oscura. | ☐ |
 | Brazilian Portuguese | Um eclipse lunar pode ser visto a olho nu, com binóculos ou com telescópio, sem nenhum perigo. Procure um lugar com boa vista da Lua; céu escuro ajuda pouco, porque a Lua brilha até a fase mais escura. | ☐ |
-| German | Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
+| German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
 ## Eclipse list pages: safety paragraph
@@ -65,7 +65,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsEclipsesPage.tsx) | ☐ |
 | Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com óculos de sol comuns, binóculos ou o celular: até uma borda fina de Sol pode danificar a visão. Use óculos de eclipse que atendam à norma ISO 12312-2 ou projete a imagem por um furinho. Só durante os minutos de totalidade de um eclipse total é seguro olhar sem proteção, e é preciso colocá-la de volta assim que o Sol reaparece. Eclipses da Lua podem ser vistos sem nenhuma proteção, de toda a metade da Terra onde é noite. | ☐ |
-| German | Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
 | French | Ne regardez jamais directement le Soleil, ni avec des lunettes de soleil ordinaires, ni aux jumelles, ni avec un téléphone : même un mince croissant de Soleil peut abîmer la vue. Utilisez des lunettes d’éclipse conformes à la norme ISO 12312-2 ou projetez l’image à travers un petit trou. Ce n’est que pendant les minutes de totalité d’une éclipse totale qu’on peut regarder sans protection, et il faut la remettre dès que le Soleil réapparaît. Les éclipses de Lune s’observent sans aucune protection, depuis toute la moitié de la Terre où il fait nuit. | ☐ |
 
 ## Widget: eclipse glasses line
@@ -85,7 +85,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsTerremotosPage.tsx) | ☐ |
 | Brazilian Portuguese | No mundo acontecem em média cerca de 15 terremotos de magnitude 7 ou mais por ano. Ninguém consegue prever o dia e o lugar de um terremoto. Se sentir um tremor forte, siga as orientações da Defesa Civil. | ☐ |
-| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes. | ☐ |
+| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes. | ☐ |
 | French | Il se produit en moyenne une quinzaine de séismes de magnitude 7 ou plus par an dans le monde. Personne ne peut prédire le jour et le lieu d’un séisme. Si vous ressentez une forte secousse, suivez les consignes de la protection civile. | ☐ |
 
 ## Earthquakes: tsunami note
@@ -148,14 +148,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Site: not an official warning system
 
-**English:** Working title. Not an official warning system. In an emergency, follow your local authorities.
+**English:** Not an official warning system. In an emergency, follow your local authorities.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Nombre provisional. No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
-| Brazilian Portuguese | Nome provisório. Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
-| German | Arbeitstitel. Kein offizielles Warnsystem. Folge im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
-| French | Nom provisoire. Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
+| Spanish | No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
+| German | Kein offizielles Warnsystem. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
+| French | Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
 
 ## Place picker: privacy
 
@@ -165,8 +165,52 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Tu ubicación se usa para calcular y consultar lo que muestra esta página. Este sitio no la guarda. | ☐ |
 | Brazilian Portuguese | A sua localização é usada para calcular e consultar o que esta página mostra. Este site não a armazena. | ☐ |
-| German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
+| German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
+
+## Wind forecast: strong gusts
+
+**English:** Gusts this strong can bring down branches and cause power cuts.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Rachas así de fuertes pueden derribar ramas y provocar cortes de luz. | ☐ |
+| Brazilian Portuguese | Rajadas tão fortes podem derrubar galhos e causar falta de energia. | ☐ |
+| German | So starke Böen können Äste abbrechen und Stromausfälle verursachen. | ☐ |
+| French | Des rafales aussi fortes peuvent faire tomber des branches et provoquer des coupures de courant. | ☐ |
+
+## Wind forecast: what wind speeds feel like
+
+**English:** Under 8 mph: leaves rustle; you feel it on your face. 13 to 18 mph: small branches move, dust and loose paper blow about. 25 to 31 mph: large branches sway; umbrellas are hard to use. 32 to 46 mph: whole trees move and walking is difficult. 47 mph and up: branches break and some damage to roofs is possible.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Menos de 13 km/h: las hojas susurran y notas el aire en la cara. De 20 a 29 km/h: se mueven las ramas pequeñas y vuelan el polvo y los papeles. De 40 a 50 km/h: se balancean las ramas grandes y cuesta usar el paraguas. De 51 a 74 km/h: se mueven árboles enteros y cuesta caminar. 75 km/h o más: se rompen ramas y pueden producirse daños en algunos tejados. | ☐ |
+| Brazilian Portuguese | Menos de 13 km/h: as folhas farfalham e você sente o vento no rosto. De 20 a 29 km/h: os galhos finos se mexem, e poeira e papéis soltos voam. De 40 a 50 km/h: os galhos grossos balançam e fica difícil usar guarda-chuva. De 51 a 74 km/h: árvores inteiras se movem e fica difícil caminhar. 75 km/h ou mais: galhos se quebram e pode haver danos em alguns telhados. | ☐ |
+| German | Unter 13 km/h: Blätter rascheln, man spürt den Wind im Gesicht. 20 bis 29 km/h: dünne Zweige bewegen sich, Staub und loses Papier wirbeln auf. 40 bis 50 km/h: große Äste schwanken, Regenschirme sind kaum zu benutzen. 51 bis 74 km/h: ganze Bäume bewegen sich, das Gehen wird schwierig. Ab 75 km/h: Äste brechen, an manchen Dächern sind Schäden möglich. | ☐ |
+| French | Moins de 13 km/h : les feuilles bruissent, on sent l’air sur le visage. De 20 à 29 km/h : les petites branches bougent, la poussière et les papiers s’envolent. De 40 à 50 km/h : les grosses branches se balancent, le parapluie devient difficile à tenir. De 51 à 74 km/h : les arbres entiers bougent et la marche devient difficile. 75 km/h et plus : des branches cassent et certains toits peuvent être endommagés. | ☐ |
+
+## Yellowstone: alert level names and meanings
+
+**English:** normal: The volcano is in its usual quiet, non-eruptive state. advisory: The volcano shows signs of unrest above its usual background level. watch: Unrest is heightened and could lead to an eruption, or a minor eruption is under way. warning: A hazardous eruption is happening, about to happen or suspected.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | normal: El volcán está en su estado habitual de calma, sin erupción. aviso (Advisory): El volcán muestra signos de inquietud por encima de su nivel habitual. vigilancia (Watch): La inquietud ha aumentado y podría acabar en una erupción, o hay en curso una erupción menor. alerta (Warning): Hay una erupción peligrosa en curso, inminente o sospechada. | ☐ |
+| Brazilian Portuguese | normal: O vulcão está no seu estado habitual de calma, sem erupção. aviso (Advisory): O vulcão mostra sinais de agitação acima do seu nível habitual. vigilância (Watch): A agitação aumentou e pode levar a uma erupção, ou há uma erupção menor em andamento. alerta (Warning): Há uma erupção perigosa em andamento, iminente ou suspeita. | ☐ |
+| German | normal: Der Vulkan ist in seinem üblichen ruhigen Zustand und bricht nicht aus. Hinweis (Advisory): Der Vulkan zeigt Anzeichen von Unruhe über seinem üblichen Grundniveau. Beobachtung (Watch): Die Unruhe ist erhöht und könnte zu einem Ausbruch führen, oder ein kleiner Ausbruch ist im Gang. Warnung (Warning): Ein gefährlicher Ausbruch ist im Gang, steht unmittelbar bevor oder wird vermutet. | ☐ |
+| French | normal: Le volcan est dans son état calme habituel, sans éruption. avis (Advisory): Le volcan montre des signes d’agitation au-dessus de son niveau de fond habituel. vigilance (Watch): L’agitation s’est accrue et pourrait mener à une éruption, ou une éruption mineure est en cours. alerte (Warning): Une éruption dangereuse est en cours, imminente ou soupçonnée. | ☐ |
+
+## Yellowstone: is it about to erupt?
+
+**English:** No sign of it. Yellowstone’s last huge, caldera-forming eruption was about 631,000 years ago and its last lava flow about 70,000 years ago. The USGS puts the chance of another huge eruption in any year at about 1 in 730,000. Earthquake swarms, small ground rising and falling, and steam explosions in geyser basins are all normal there. The most likely hazards are hydrothermal explosions and large earthquakes, not a supereruption.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | No hay ningún indicio. La última gran erupción de Yellowstone, la que formó una caldera, fue hace unos 631 000 años, y su última colada de lava, hace unos 70 000. El USGS calcula que la probabilidad de otra gran erupción en un año cualquiera es de alrededor de 1 entre 730 000. Los enjambres de sismos, las pequeñas subidas y bajadas del suelo y las explosiones de vapor en las cuencas de géiseres son normales allí. Los peligros más probables son las explosiones hidrotermales y los sismos fuertes, no una supererupción. | ☐ |
+| Brazilian Portuguese | Não há nenhum sinal disso. A última grande erupção de Yellowstone, a que formou uma caldeira, foi há cerca de 631.000 anos, e o último derrame de lava, há cerca de 70.000 anos. O USGS calcula a chance de outra grande erupção em qualquer ano em cerca de 1 em 730.000. Enxames de tremores, pequenas subidas e descidas do solo e explosões de vapor nas bacias de gêiseres são normais ali. Os perigos mais prováveis são explosões hidrotermais e terremotos fortes, não uma supererupção. | ☐ |
+| German | Dafür gibt es keine Anzeichen. Der letzte riesige, calderabildende Ausbruch von Yellowstone liegt etwa 631.000 Jahre zurück, der letzte Lavastrom etwa 70.000 Jahre. Der USGS beziffert die Wahrscheinlichkeit eines weiteren riesigen Ausbruchs in einem beliebigen Jahr auf etwa 1 zu 730.000. Erdbebenschwärme, leichtes Heben und Senken des Bodens und Dampfexplosionen in den Geysirbecken sind dort normal. Die wahrscheinlichsten Gefahren sind hydrothermale Explosionen und starke Erdbeben, nicht ein Supervulkanausbruch. | ☐ |
+| French | Rien ne l’indique. La dernière éruption géante de Yellowstone, celle qui a formé une caldeira, remonte à environ 631 000 ans, et sa dernière coulée de lave à environ 70 000 ans. L’USGS estime la probabilité d’une nouvelle éruption géante, une année donnée, à environ 1 sur 730 000. Les essaims de séismes, les légers soulèvements et affaissements du sol et les explosions de vapeur dans les bassins de geysers y sont normaux. Les dangers les plus probables sont les explosions hydrothermales et les forts séismes, pas une super-éruption. | ☐ |
 
 ## Also to review (not safety)
 

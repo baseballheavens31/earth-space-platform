@@ -2,6 +2,7 @@
  * Text shared by every page: the place picker, the site header and footer, and the language switch.
  * Spanish and Portuguese must match the English keys and signatures (TypeScript enforces it).
  */
+import { T12_NAV } from '../batches/t12';
 import type { Locale } from '../locales';
 
 const en = {
@@ -108,6 +109,8 @@ const es: CommonMessages = {
       '/es/lluvias-de-estrellas': 'Lluvias de estrellas',
       '/es/auroras': 'Auroras',
       '/es/amanecer-y-atardecer': 'Sol',
+      // translation batches
+      ...T12_NAV.es,
     },
   },
   languageSwitch: 'Idioma',
@@ -190,6 +193,8 @@ const pt: CommonMessages = {
       '/pt/chuvas-de-meteoros': 'Chuvas de meteoros',
       '/pt/auroras': 'Auroras',
       '/pt/nascer-e-por-do-sol': 'Sol',
+      // translation batches
+      ...T12_NAV.pt,
     },
   },
   languageSwitch: 'Idioma',
@@ -272,6 +277,8 @@ const de: CommonMessages = {
       '/de/sternschnuppen': 'Sternschnuppen',
       '/de/polarlicht': 'Polarlicht',
       '/de/sonnenaufgang': 'Sonne',
+      // translation batches
+      ...T12_NAV.de,
     },
   },
   languageSwitch: 'Sprache',
@@ -355,6 +362,8 @@ const fr: CommonMessages = {
       '/fr/constellations': 'Constellations',
       '/fr/aurores': 'Aurores',
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
+      // translation batches
+      ...T12_NAV.fr,
     },
   },
   languageSwitch: 'Langue',

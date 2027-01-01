@@ -2,14 +2,19 @@ import { lazy, Suspense, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { parseUsgsFeed, type EarthquakeEvent } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
+import { richText } from '../components/PageFaq';
 import type { ShapeFeature } from '../components/ShapesMap';
 import { ErrorState, LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { ALERT_WORDS, volcanoStatus, YELLOWSTONE_BOX, type VolcanoStatus } from '../lib/batch13';
+import { volcanoStatus, YELLOWSTONE_BOX, type VolcanoStatus } from '../lib/batch13';
 import { HANS_BASE, USGS_BASE } from '../lib/config';
 import { formatMag, formatRelative } from '../lib/format';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { YELLOWSTONE_MESSAGES, type YellowstoneMessages } from '../i18n/messages/yellowstone';
 
 const ShapesMap = lazy(() => import('../components/ShapesMap'));
 const COLOR: Record<string, string> = { GREEN: '#1e7b3a', YELLOW: '#b8860b', ORANGE: '#d2691e', RED: '#c0271a' };
@@ -32,8 +37,32 @@ function dot(lat: number, lon: number, mag: number): [number, number][] {
   return Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return [lon + (r / Math.cos((lat * Math.PI) / 180)) * Math.sin(a), lat + r * Math.cos(a)] as [number, number]; });
 }
 
+/** "3 h ago" in the page's language (English keeps the site's short form). */
+function ago(iso: string, nowMs: number, locale: Locale): string {
+  if (locale === 'en') return formatRelative(iso, nowMs);
+  const s = Math.round((nowMs - new Date(iso).getTime()) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(LOCALES[locale].intl, { numeric: 'auto' });
+  if (!Number.isFinite(s) || s < 60) return rtf.format(0, 'second');
+  const min = Math.floor(s / 60);
+  if (min < 60) return rtf.format(-min, 'minute');
+  const h = Math.floor(min / 60);
+  if (h < 48) return rtf.format(-h, 'hour');
+  return rtf.format(-Math.floor(h / 24), 'day');
+}
+
+/** "12 km NE of West Yellowstone, Montana" in the page's language; other place names as the USGS gives them. */
+function where(place: string | null, m: YellowstoneMessages): string {
+  if (!place) return m.unnamed;
+  const x = /^(\d+(?:\.\d+)?) km ([NSEW]{1,3}) of (.+)$/.exec(place);
+  if (!x) return place;
+  return m.near(x[1]!, x[2]!.replace(/[NSEW]/g, (c) => m.dirs[c]!), x[3]!);
+}
+
 export default function YellowstonePage() {
-  usePageTitle('Yellowstone volcano today: alert level and earthquakes');
+  const { locale, f } = useI18n();
+  const m = YELLOWSTONE_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const mag = (x: number) => (locale === 'en' ? formatMag(x) : f.num(x, 1));
   const nowMs = useNow(60_000);
   const q = usePolled(useCallback((s: AbortSignal) => load(s), []), 10 * 60_000, 'Yellowstone data');
   const quakes = q.data?.quakes ?? [];
@@ -45,42 +74,62 @@ export default function YellowstonePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Volcanoes', to: '/volcanoes' }, { label: 'Yellowstone' }]}
-        title="Yellowstone today"
-        lede="The official alert level for the Yellowstone volcano, every earthquake under the park in the last 30 days, and what Old Faithful is doing, from the US Geological Survey and the National Park Service."
+        crumbs={
+          locale === 'en'
+            ? [{ label: 'Home', to: '/' }, { label: 'Volcanoes', to: '/volcanoes' }, { label: m.crumb }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
-      {q.loading && !q.data && <LoadingBlock label="Checking Yellowstone…" />}
-      {q.error && !q.data && <ErrorState title="Yellowstone data is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && <ErrorState title={m.unavailable} message={locale === 'en' ? q.error.message : m.errorText} onRetry={q.refresh} />}
 
       {q.data && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 bg-surface px-5 py-5" style={{ borderColor: status ? COLOR[status.color] ?? '#8a8f9c' : '#8a8f9c' }}>
             <h2 id="sum-heading" className="text-2xl">
-              {status ? `Alert level: ${status.alertLevel.toLowerCase()}, aviation code ${status.color.toLowerCase()}` : 'Alert level not available right now'}
+              {status
+                ? m.alertHeading(m.levels[status.alertLevel] ?? status.alertLevel.toLowerCase(), m.colors[status.color] ?? status.color.toLowerCase())
+                : m.noAlert}
             </h2>
             <p className="mt-2">
-              {status ? `${ALERT_WORDS[status.alertLevel] ?? ''} ` : 'The USGS notice service did not answer; check the Yellowstone Volcano Observatory directly. '}
-              {quakes.length.toLocaleString('en-US')} earthquakes in the last 30 days ({week.length} in the last week)
-              {biggest && biggest.ext.magnitude !== null ? `, the largest magnitude ${formatMag(biggest.ext.magnitude)} ${formatRelative(biggest.occurredAt, nowMs)}` : ''}. Yellowstone usually has 1,500 to 2,500 a year.
+              {status ? `${m.alertWords[status.alertLevel] ?? ''} ` : `${m.noNotice} `}
+              {m.summary(
+                quakes.length,
+                week.length,
+                (x) => (locale === 'en' ? x.toLocaleString('en-US') : f.int(x)),
+                biggest && biggest.ext.magnitude !== null ? { mag: mag(biggest.ext.magnitude), ago: ago(biggest.occurredAt, nowMs, locale) } : null,
+              )}
             </p>
-            {status?.sent && <p className="mt-1 text-sm text-muted">Level last set {status.sent.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} by the Yellowstone Volcano Observatory.</p>}
+            {status?.sent && (
+              <p className="mt-1 text-sm text-muted">
+                {m.levelSet(
+                  status.sent.toLocaleDateString(locale === 'en' ? 'en-US' : LOCALES[locale].intl, { month: 'long', day: 'numeric', year: 'numeric' }),
+                )}
+              </p>
+            )}
           </section>
 
           <div className="mt-8">
-            <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
-              <ShapesMap areas={areas} fillOpacity={0.75} edgeOpacity={0} center={[-110.6, 44.6]} zoom={8} ariaLabel={`Map of ${quakes.length} earthquakes in Yellowstone in the last 30 days`} className="h-[26rem]" />
+            <Suspense fallback={<LoadingBlock label={m.loadingMap} />}>
+              <ShapesMap areas={areas} fillOpacity={0.75} edgeOpacity={0} center={[-110.6, 44.6]} zoom={8} ariaLabel={m.mapLabel(f.int(quakes.length))} className="h-[26rem]" />
             </Suspense>
-            <p className="mt-2 text-sm text-muted">Bigger dots are stronger; red ones magnitude 2.5 or more.</p>
+            <p className="mt-2 text-sm text-muted">{m.mapNote}</p>
           </div>
 
           {quakes.length > 0 && (
             <section aria-labelledby="recent-heading" className="mt-10">
-              <h2 id="recent-heading" className="text-2xl">Latest earthquakes</h2>
+              <h2 id="recent-heading" className="text-2xl">{m.latestHeading}</h2>
+              {m.latestNote && <p className="mt-1 text-sm text-muted">{m.latestNote}</p>}
               <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5">
                 {quakes.slice(0, 12).map((e) => (
                   <li key={e.id}>
-                    <Link to={`/earthquakes/${e.id}`}>Magnitude {e.ext.magnitude !== null ? formatMag(e.ext.magnitude) : '?'}</Link>, {e.place ?? 'Yellowstone'}, {formatRelative(e.occurredAt, nowMs)}
-                    {e.location.depthKm !== null ? `, ${e.location.depthKm.toFixed(0)} km deep` : ''}.
+                    <Link to={`/earthquakes/${e.id}`} {...(locale === 'en' ? {} : { hrefLang: 'en' })}>
+                      {m.magnitude(e.ext.magnitude !== null ? mag(e.ext.magnitude) : '?')}
+                    </Link>
+                    , {locale === 'en' ? (e.place ?? 'Yellowstone') : where(e.place, m)}, {ago(e.occurredAt, nowMs, locale)}
+                    {e.location.depthKm !== null ? `, ${m.depth(locale === 'en' ? e.location.depthKm.toFixed(0) : f.int(e.location.depthKm))}` : ''}.
                   </li>
                 ))}
               </ul>
@@ -90,22 +139,20 @@ export default function YellowstonePage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Old Faithful and the geysers</h2>
+        <h2 className="text-2xl">{m.geysersHeading}</h2>
         <p className="mt-3">
-          Old Faithful erupts roughly every 60 to 110 minutes, most often about 90 minutes apart, for one and a half to five minutes. Park rangers predict
-          each eruption from the length of the one before; longer eruptions are followed by longer waits. Five other big geysers are predicted too.
-          Times are posted at the Old Faithful Visitor Education Center and in the National Park Service app, and on the park’s{' '}
-          <a href="https://www.nps.gov/yell/planyourvisit/geyser-activity.htm" rel="noopener">geyser activity page</a>.
+          {m.geysers[0]}
+          <a href="https://www.nps.gov/yell/planyourvisit/geyser-activity.htm" rel="noopener" {...(locale === 'en' ? {} : { hrefLang: 'en' })}>
+            {m.geysers[1]}
+          </a>
+          {m.geysers[2]}
         </p>
-        <h2 className="mt-8 text-2xl">Is Yellowstone about to erupt?</h2>
-        <p className="mt-3">
-          No sign of it. Yellowstone’s last huge, caldera-forming eruption was about 631,000 years ago and its last lava flow about 70,000 years ago. The
-          USGS puts the chance of another huge eruption in any year at about 1 in 730,000. Earthquake swarms, small ground rising and falling, and steam
-          explosions in geyser basins are all normal there. The most likely hazards are hydrothermal explosions and large earthquakes, not a supereruption.
-        </p>
-        <p className="mt-3">See every monitored US volcano on the <Link to="/volcanoes">volcanoes page</Link> and how eruption sizes compare on the <Link to="/volcano-vei">volcano explosivity scale</Link>.</p>
-        <p className="mt-4 text-sm text-muted">Data: USGS Yellowstone Volcano Observatory and Volcano Hazards Program notices; earthquakes from the USGS ComCat catalogue (University of Utah Seismograph Stations network). Geyser facts: National Park Service.</p>
+        <h2 className="mt-8 text-2xl">{m.eruptHeading}</h2>
+        <p className="mt-3">{m.erupt}</p>
+        <p className="mt-3">{richText(m.seeAlso)}</p>
+        <p className="mt-4 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocaleNote />
     </div>
   );
 }
