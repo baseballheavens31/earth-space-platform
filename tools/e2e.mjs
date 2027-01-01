@@ -1832,6 +1832,27 @@ await step('translations t11', async () => {
   await go('/pt/tsunamis'); await waitMain(/Os sinais da natureza vêm primeiro/);
 });
 
+await step('translations: constellation FAQ', async () => {
+  await go('/es/constelaciones/orion'); await waitMain(/Preguntas frecuentes/);
+  { const t = await mainText(); expect(t.includes('¿Cómo encontrar Orión en el cielo?') && t.includes('M42 (Nebulosa de Orión)'), 'es Orion FAQ translated'); }
+  expect(await page.$('main a[href="/es/mapa-estelar"]') !== null, 'es sky chart link goes to the Spanish chart');
+  await go('/pt/constelacoes/crux'); await waitMain(/Perguntas frequentes/);
+  { const t = await mainText(); expect(t.includes('Dá para vê-la inteira a partir do Brasil') && t.includes('significa “Cruz”'), 'pt Crux FAQ with hemisphere and meaning'); }
+});
+
+await step('translations: sections added after translation', async () => {
+  await go('/fr/lancements-recents'); await waitMain(/Où vont les fusées : les types d’orbite/);
+  { const t = await mainText(); expect(/Ce que dit un taux de réussite/.test(t) && /son vrai taux d’échec pourrait encore atteindre \d+\s?%/.test(t) && !/Where the rockets go/.test(t), 'fr orbit and success-rate sections'); }
+  await go('/es/asteroides-cerca-de-la-tierra'); await waitMain(/¿Qué significa «cerca»\?/);
+  { const t = await mainText(); expect(/una DL es la distancia media de la Luna, 384\.400 km/.test(t) && !/How close is close/.test(t), 'es distance scale'); }
+  await go('/de/astrowetter'); await waitMain(/Wie Wolken, Mond und Dunkelheit zusammenwirken/);
+  { const t = await mainText(); expect(/Wann es wirklich dunkel ist/.test(t) && !/Cloud from Open-Meteo|How cloud, Moon/.test(t), 'de stargazing sections'); }
+  await go('/de/hellste-sterne');
+  { const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join('')); expect(/"name":"Sternbilder","item":"[^"]*\/de\/sternbilder"/.test(ld), 'de breadcrumb data names the parent'); }
+  await go('/es/no-existe-esta-pagina'); await waitMain(/./);
+  expect(!/Page not found|Nothing recorded at this address/.test(await mainText()), 'Spanish not-found page');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
