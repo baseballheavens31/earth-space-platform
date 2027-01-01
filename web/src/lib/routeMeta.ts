@@ -261,6 +261,12 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.',
   },
   {
+    path: '/for-teachers',
+    title: 'Earth and space science lesson plans with live data',
+    description:
+      'Free lessons for grades 3 to 12 built on live USGS, NOAA and NASA data: steps, questions and NGSS codes for earthquakes, weather, the Moon, planets and more.',
+  },
+  {
     path: '/es',
     lang: 'es',
     title: 'La Tierra y el espacio, en directo',

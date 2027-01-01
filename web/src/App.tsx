@@ -46,6 +46,7 @@ const WidgetsPage = lazyPage(() => import('./pages/WidgetsPage'));
 const HurricaneHistoryPage = lazyPage(() => import('./pages/HurricaneHistoryPage'));
 const SpacecraftPage = lazyPage(() => import('./pages/SpacecraftPage'));
 const LearnPage = lazyPage(() => import('./pages/LearnPage'));
+const ForTeachersPage = lazyPage(() => import('./pages/ForTeachersPage'));
 const IntlHurricanesPage = lazyPage(() => import('./pages/intl/IntlHurricanesPage'));
 const AboutPage = lazyPage(() => import('./pages/legal/AboutPage'));
 const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'));
@@ -522,6 +523,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fr/eclipses', IntlEclipsesPage],
   ['fr/eclipses/:date', EclipseEventPage],
   ['learn', LearnPage],
+  ['for-teachers', ForTeachersPage],
   ['spacecraft', SpacecraftPage],
   ['hurricane-history', HurricaneHistoryPage],
   ['widgets', WidgetsPage],

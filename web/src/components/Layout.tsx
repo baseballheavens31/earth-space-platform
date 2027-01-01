@@ -299,6 +299,7 @@ export function Layout() {
                   title: 'This site',
                   links: [
                     { to: '/about', label: 'About' },
+                    { to: '/for-teachers', label: 'For teachers' },
                     ...(TIP_URL ? [{ to: '/support', label: 'Support the site' }] : []),
                     { to: '/privacy', label: 'Privacy' },
                     { to: '/terms', label: 'Terms of use' },

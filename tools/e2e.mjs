@@ -738,6 +738,17 @@ await step('learn: a quiz runs to a score', async () => {
   expect(page.url().includes('quiz=earthquakes'), 'quiz not in URL');
 });
 
+await step('for teachers: lessons, grade filter and lesson anchors', async () => {
+  await go('/for-teachers');
+  await waitMain(/Why did this week’s biggest earthquakes happen/);
+  const all = await page.$$eval('main article.lesson', (a) => a.length);
+  expect(all >= 12, `only ${all} lessons`);
+  expect((await page.$$eval('main article.lesson a[href^="#"]', (a) => a.length)) === all, 'each lesson has its own link');
+  await page.click('xpath/.//main//label[contains(., "Grades 9–12")]');
+  await page.waitForFunction((n) => document.querySelectorAll('main article.lesson').length < n, {}, all);
+  expect((await page.$('#predicting-orbits')) !== null && (await page.$('#weather-by-season')) === null, 'grade filter keeps 9–12 lessons only');
+});
+
 await step('widgets page and embeds render on their own', async () => {
   await go('/widgets');
   await waitMain(/iframe/);
