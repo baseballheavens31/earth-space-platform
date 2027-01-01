@@ -2140,6 +2140,7 @@ await step('cities hub: today in the biggest cities', async () => {
   expect(rows.every((r) => /\d{1,2}:\d\d/.test(r)), 'every row has sunrise and sunset times');
   const day = await page.$eval('#cities-today', (e) => e.getAttribute('data-day'));
   expect(/^\d{4}-\d\d-\d\d$/.test(day), 'the table says which day it is for');
+});
 await step('cities: midnight sun and polar night in Tromsø and Longyearbyen', async () => {
   await go('/cities/norway/tromso');
   await waitMain(/Does Tromsø have the midnight sun\?/);
@@ -2149,6 +2150,7 @@ await step('cities: midnight sun and polar night in Tromsø and Longyearbyen', a
   await waitMain(/Mitternachtssonne/);
   await go('/cities/canada/st-johns');
   await waitMain(/St\. John's/);
+});
 await step('constellations: famous ones start from the patterns people know', async () => {
   await go('/constellations/orion');
   await waitMain(/Look for Orion’s Belt/);
@@ -2157,6 +2159,7 @@ await step('constellations: famous ones start from the patterns people know', as
   await waitMain(/Best evening month\s*November/);
   await go('/fr/constellations/ursa-minor');
   await waitMain(/Prolongez la ligne de Merak à Dubhe/);
+});
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
