@@ -1,76 +1,88 @@
-import { Link } from 'react-router-dom';
 import { GLOSSARY, MAGNITUDE_CLASSES } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { MagnitudeCalculator } from '../components/MagnitudeCalculator';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { MAGNITUDE_MESSAGES } from '../i18n/messages/magnitude';
+import { HOME, LocalFaq, SiteLink } from '../i18n/batches/t05Ui';
 
 export default function MagnitudeLearnPage() {
-  usePageTitle('What is earthquake magnitude?');
+  const { locale } = useI18n();
+  const m = MAGNITUDE_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const en = locale === 'en';
+  const classes = MAGNITUDE_CLASSES.map((c) => ({
+    id: c.id,
+    label: en ? c.label : m.calc.classes[c.id as keyof typeof m.calc.classes],
+    range: en ? c.rangeLabel : m.classRows[c.id as keyof typeof m.classRows][0],
+    effects: en ? c.typicalEffects : m.classRows[c.id as keyof typeof m.classRows][1],
+  }));
+  const terms = en ? GLOSSARY.filter((g) => !g.topic) : m.terms;
   return (
     <div className="max-w-5xl">
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Learn' }, { label: 'Earthquake magnitude' }]}
-        title="What is earthquake magnitude?"
+        crumbs={[HOME[locale], ...(en ? [{ label: m.crumbLearn }] : []), { label: m.crumb }]}
+        title={m.title}
       />
 
       <section aria-labelledby="quick" className="border-l-4 border-trace-soft pl-6">
         <h2 id="quick" className="sr-only">
-          The short answer
+          {m.shortHeading}
         </h2>
         <p className="font-display text-2xl leading-snug sm:text-3xl" style={{ fontWeight: 420 }}>
-          Magnitude is a number for how big an earthquake is at its source. It is a logarithmic scale: each whole-number step up means about{' '}
-          <strong>10 times</strong> more ground motion and about <strong>32 times</strong> more energy released.
+          {m.short[0]}
+          <strong>{m.short[1]}</strong>
+          {m.short[2]}
+          <strong>{m.short[3]}</strong>
+          {m.short[4]}
         </p>
-        <p className="mt-4 text-lg text-muted">
-          So a magnitude 7 earthquake is not “a bit bigger” than a magnitude 6. It releases roughly 32 times as much energy.
-        </p>
+        <p className="mt-4 text-lg text-muted">{m.shortNote}</p>
       </section>
 
       <section id="calculator" aria-labelledby="calc-heading" className="mt-16 scroll-mt-24">
         <h2 id="calc-heading" className="text-3xl">
-          Compare two earthquakes
+          {m.calcHeading}
         </h2>
-        <p className="mb-4 mt-1 text-muted">Enter two magnitudes to see how much more energy and ground motion one has than the other.</p>
-        <MagnitudeCalculator />
+        <p className="mb-4 mt-1 text-muted">{m.calcLede}</p>
+        <MagnitudeCalculator words={m.calc} intl={LOCALES[locale].intl} />
       </section>
 
       <section id="classes" aria-labelledby="classes-heading" className="mt-16 scroll-mt-24">
         <h2 id="classes-heading" className="text-3xl">
-          Magnitude classes and typical effects
+          {m.classesHeading}
         </h2>
-        <p className="mb-3 mt-1 text-muted">
-          USGS groups earthquakes into classes. The effects are generalised: depth, distance, local geology and building quality matter as
-          much as magnitude.
-        </p>
+        <p className="mb-3 mt-1 text-muted">{m.classesLede}</p>
         <div
           className="overflow-x-auto rounded-xl border border-border"
           role="region"
-          aria-label="Magnitude classes table, scrollable"
+          aria-label={m.classesRegion}
           tabIndex={0}
         >
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-            <caption className="sr-only">Earthquake magnitude classes</caption>
+            <caption className="sr-only">{m.classesCaption}</caption>
             <thead className="bg-surface-2 text-muted">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Class
+                  {m.classCols[0]}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Magnitude
+                  {m.classCols[1]}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Typical effects
+                  {m.classCols[2]}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {MAGNITUDE_CLASSES.map((c) => (
+              {classes.map((c) => (
                 <tr key={c.id} className="border-t border-border bg-surface">
                   <th scope="row" className="px-3 py-2 font-medium">
                     {c.label}
                   </th>
-                  <td className="px-3 py-2 tabular-nums">{c.rangeLabel}</td>
-                  <td className="px-3 py-2 text-muted">{c.typicalEffects}</td>
+                  <td className="px-3 py-2 tabular-nums">{c.range}</td>
+                  <td className="px-3 py-2 text-muted">{c.effects}</td>
                 </tr>
               ))}
             </tbody>
@@ -80,26 +92,22 @@ export default function MagnitudeLearnPage() {
 
       <section id="why-logarithmic" aria-labelledby="log-heading" className="mt-16 scroll-mt-24">
         <h2 id="log-heading" className="text-3xl">
-          Why the scale is logarithmic
+          {m.logHeading}
         </h2>
+        <p className="mt-2 text-muted">{m.log[0]}</p>
         <p className="mt-2 text-muted">
-          Earthquakes range from tremors only instruments can detect to ruptures along hundreds of kilometres of fault. A logarithmic scale
-          fits that enormous range into a handful of numbers. The recorded ground motion at a station grows tenfold per magnitude step, and
-          because energy grows faster than motion, energy increases by a factor of about 31.6 per step.
-        </p>
-        <p className="mt-2 text-muted">
-          Modern magnitudes for medium and large earthquakes are usually <em>moment magnitudes</em>, which come from the physical size of
-          the rupture rather than from how a particular instrument responded. Early automatic magnitudes are estimates and are often revised
-          within hours.
+          {m.log[1][0]}
+          <em>{m.log[1][1]}</em>
+          {m.log[1][2]}
         </p>
       </section>
 
       <section id="terms" aria-labelledby="terms-heading" className="mt-16 scroll-mt-24">
         <h2 id="terms-heading" className="text-3xl">
-          Terms you will meet on earthquake pages
+          {m.termsHeading}
         </h2>
         <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {GLOSSARY.filter((g) => !g.topic).map((g) => (
+          {terms.map((g) => (
             <div key={g.slug} id={g.slug} className="scroll-mt-24 border-t border-border pt-4">
               <dt className="font-display text-xl">{g.term}</dt>
               <dd className="mt-1">{g.quick}</dd>
@@ -110,9 +118,12 @@ export default function MagnitudeLearnPage() {
       </section>
 
       <p className="mt-10 text-sm text-muted">
-        Definitions here follow standard seismological usage and USGS documentation. Want to see the numbers on real events? Open the{' '}
-        <Link to="/earthquakes">live earthquake monitor</Link>.
+        {m.footer[0]}
+        <SiteLink en="/earthquakes">{m.footer[1]}</SiteLink>
+        {m.footer[2]}
       </p>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }
