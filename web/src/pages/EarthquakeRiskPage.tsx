@@ -1,17 +1,23 @@
-import { useCallback, useMemo } from 'react';
+import { Fragment, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { parseUsgsFeed, ProviderError, type EarthquakeEvent } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { intensity } from '../lib/batch2';
-import { parseNehrp, pgaToMmi, SDC } from '../lib/batch7';
+import { parseNehrp, pgaToMmi } from '../lib/batch7';
 import { USGS_BASE } from '../lib/config';
-import { formatMag, formatRelative } from '../lib/format';
-import { chanceInYears, oddsWords, yearsBetween } from '../lib/quakeOdds';
+import { chanceInYears, yearsBetween } from '../lib/quakeOdds';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import { QUAKE_RISK_MESSAGES } from '../i18n/messages/quakeRisk';
+import { QUAKE_SIZE_MESSAGES } from '../i18n/messages/quakeSize';
+import { LocalError, LocalFaq, pctFmt, Rich } from '../i18n/batches/t03Ui';
 
 async function getJson(url: string, signal: AbortSignal): Promise<unknown> {
   let r: Response;
@@ -62,10 +68,17 @@ async function loadRisk(lat: number, lon: number, signal: AbortSignal) {
 }
 
 export default function EarthquakeRiskPage() {
-  usePageTitle('Earthquake risk where I live');
+  const { locale } = useI18n();
+  const m = QUAKE_RISK_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const intl = LOCALES[locale].intl;
+  const num = (n: number, d: number) => n.toLocaleString(intl, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const formatMag = (v: number | null | undefined) => (v == null ? '—' : num(v, 1));
+  const usgsPlace = QUAKE_SIZE_MESSAGES[locale].place;
   const nowMs = useNow(24 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const q = usePolled(
     useCallback((s: AbortSignal) => loadRisk(place.lat, place.lon, s), [place.lat, place.lon]),
     24 * 3_600_000,
@@ -80,88 +93,82 @@ export default function EarthquakeRiskPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Earthquakes', to: '/earthquakes' }, { label: 'Earthquake risk' }]}
-        title="Earthquake risk where I live"
-        lede="How strong the ground could shake where you are, from the USGS seismic hazard model that US building codes use, how often big earthquakes have struck nearby and the chance of one in the next 30 years, the last month of activity, and the biggest since 1900."
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, m.parent, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {q.loading && !q.data && <LoadingBlock label="Checking the hazard model…" />}
-      {q.error && !q.data && <ErrorState title="Earthquake hazard is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && <LocalError locale={locale} title={m.errorTitle} message={m.errorMessage ?? q.error.message} onRetry={q.refresh} />}
 
       {d && (
         <>
           {d.design && mmi ? (
             <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
               <h2 id="sum-heading" className="text-2xl">
-                {d.design.sdc
-                  ? `Seismic design category ${d.design.sdc}: ${SDC[d.design.sdc]?.split(':')[0]?.toLowerCase() ?? ''} hazard`
-                  : 'Earthquake hazard'}
+                {d.design.sdc && m.sdc[d.design.sdc] ? m.sdcHeading(d.design.sdc, m.sdc[d.design.sdc]!.level) : m.hazardHeading}
               </h2>
-              <p className="mt-2">{d.design.sdc ? SDC[d.design.sdc] : ''}</p>
+              <p className="mt-2">{d.design.sdc ? (m.sdc[d.design.sdc]?.text ?? '') : ''}</p>
               <p className="mt-3">
-                Buildings here are designed for ground shaking of about <strong>{Math.round(d.design.pgaG * 100)}% of gravity</strong>,
-                roughly the strongest expected once in 2,500 years. That would feel like intensity <strong>{mmi.roman}</strong>:{' '}
-                {mmi.words.toLowerCase()}.
+                {m.design(pctFmt(intl, Math.round(d.design.pgaG * 100) / 100), mmi.roman, m.mmi[mmi.level - 1]!).map((part, i) => (
+                  <Fragment key={i}>{part.bold ? <strong>{part.text}</strong> : part.text}</Fragment>
+                ))}
               </p>
             </section>
           ) : (
-            <p className="mt-8 max-w-prose border-l-4 border-border bg-surface px-5 py-4">
-              The building-code hazard values cover the United States and its territories; below is the earthquake history near {place.name}
-              .
-            </p>
+            <p className="mt-8 max-w-prose border-l-4 border-border bg-surface px-5 py-4">{m.notUs(placeName)}</p>
           )}
 
           {(d.m5 !== null || d.m6 !== null) && (
             <section aria-labelledby="odds-heading" className="mt-10 max-w-3xl">
               <h2 id="odds-heading" className="text-2xl">
-                How often big earthquakes happen within 100 miles
+                {m.oddsHeading}
               </h2>
               <ul className="mt-3 list-none space-y-3 p-0" id="quake-odds">
                 {d.m5 !== null && (
                   <li>
-                    <span className="font-medium">Magnitude 5 or more</span> (damage near the epicentre is possible):{' '}
+                    <span className="font-medium">{m.m5}</span>
+                    {m.m5Note}
                     {d.m5 === 0
-                      ? `none recorded since 1973.`
-                      : `${d.m5} since 1973, about one every ${Math.round(yearsBetween(d.m5, YEARS_M5)! * 10) / 10} years. The chance of at least one in the next 30 years: ${oddsWords(chanceInYears(d.m5, YEARS_M5, 30))}.`}
+                      ? m.none(1973)
+                      : m.rate(d.m5, 1973, num(Math.round(yearsBetween(d.m5, YEARS_M5)! * 10) / 10, Number.isInteger(Math.round(yearsBetween(d.m5, YEARS_M5)! * 10) / 10) ? 0 : 1), m.odds(chanceInYears(d.m5, YEARS_M5, 30), num))}
                   </li>
                 )}
                 {d.m6 !== null && (
                   <li>
-                    <span className="font-medium">Magnitude 6 or more</span> (serious damage over a wide area is possible):{' '}
+                    <span className="font-medium">{m.m6}</span>
+                    {m.m6Note}
                     {d.m6 === 0
-                      ? `none recorded since 1900.`
-                      : `${d.m6} since 1900, about one every ${Math.round(yearsBetween(d.m6, YEARS_M6)!)} years. The chance of at least one in the next 30 years: ${oddsWords(chanceInYears(d.m6, YEARS_M6, 30))}.`}
+                      ? m.none(1900)
+                      : m.rate(d.m6, 1900, num(Math.round(yearsBetween(d.m6, YEARS_M6)!), 0), m.odds(chanceInYears(d.m6, YEARS_M6, 30), num))}
                   </li>
                 )}
               </ul>
               <p className="mt-2 text-sm text-muted">
-                Worked out from the USGS catalogue as if earthquakes came at random times at the past rate. Aftershock sequences inflate
-                counts, older records miss some quakes, and a region can be overdue without any recent history, so treat this as a rough
-                guide beside the hazard model above, not a forecast.
+                {m.oddsNote}
               </p>
             </section>
           )}
 
           <section aria-labelledby="recent-heading" className="mt-10 max-w-3xl">
             <h2 id="recent-heading" className="text-2xl">
-              The last 30 days within 100 miles
+              {m.recentHeading}
             </h2>
             {d.recent.length === 0 ? (
-              <p className="mt-2">No earthquakes of magnitude 2.5 or more recorded.</p>
+              <p className="mt-2">{m.noRecent}</p>
             ) : (
               <>
                 <p className="mt-2">
-                  {d.recent.length >= 50 ? 'At least 50' : d.recent.length} of magnitude 2.5 or more, the largest M{' '}
-                  {formatMag(Math.max(...d.recent.map((e) => e.ext.magnitude ?? 0)))}.
+                  {m.recentCount(d.recent.length >= 50 ? m.atLeast(50) : String(d.recent.length), formatMag(Math.max(...d.recent.map((e) => e.ext.magnitude ?? 0))))}
                 </p>
                 <ul className="mt-2 list-none p-0" id="recent-quakes">
                   {d.recent.slice(0, 5).map((e) => (
                     <li key={e.id} className="border-t border-border py-2">
                       <Link to={`/earthquakes/${e.providerEventId}`}>
-                        M {formatMag(e.ext.magnitude)} {e.place ?? 'earthquake'}
+                        M {formatMag(e.ext.magnitude)} {e.place ? usgsPlace(e.place) : m.unnamed}
                       </Link>
-                      <span className="text-sm text-muted">, {formatRelative(e.occurredAt, nowMs)}</span>
+                      <span className="text-sm text-muted">, {m.ago(e.occurredAt, nowMs)}</span>
                     </li>
                   ))}
                 </ul>
@@ -171,22 +178,26 @@ export default function EarthquakeRiskPage() {
 
           <section aria-labelledby="hist-heading" className="mt-10">
             <h2 id="hist-heading" className="text-2xl">
-              Earthquakes within 100 miles since 1900
+              {m.histHeading}
             </h2>
             {d.events.length === 0 ? (
-              <p className="mt-2">None of magnitude 4.5 or larger recorded. Smaller quakes may still be felt.</p>
+              <p className="mt-2">{m.noHistory}</p>
             ) : (
               <>
                 <p className="mt-2">
-                  {d.events.length >= 200 ? 'At least 200' : d.events.length} of magnitude 4.5 or larger
-                  {m6 ? `, ${m6} of them magnitude 6 or more` : ''}. The biggest: M {formatMag(biggest!.ext.magnitude)}{' '}
-                  {biggest!.place ?? ''} in {new Date(biggest!.occurredAt).getUTCFullYear()}.
+                  {m.histCount(
+                    d.events.length >= 200 ? m.atLeast(200) : String(d.events.length),
+                    m6,
+                    formatMag(biggest!.ext.magnitude),
+                    biggest!.place ? usgsPlace(biggest!.place) : '',
+                    new Date(biggest!.occurredAt).getUTCFullYear(),
+                  )}
                 </p>
                 <ul className="mt-3 max-w-3xl list-none p-0">
                   {d.events.slice(0, 8).map((e) => (
                     <li key={e.id} className="border-t border-border py-2">
                       <Link to={`/earthquakes/${e.providerEventId}`}>
-                        M {formatMag(e.ext.magnitude)} {e.place ?? 'earthquake'}
+                        M {formatMag(e.ext.magnitude)} {e.place ? usgsPlace(e.place) : m.unnamed}
                       </Link>
                       <span className="text-sm text-muted">, {new Date(e.occurredAt).getUTCFullYear()}</span>
                     </li>
@@ -199,22 +210,15 @@ export default function EarthquakeRiskPage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What to do with this</h2>
+        <h2 className="text-2xl">{m.whatHeading}</h2>
+        <p className="mt-3">{m.what}</p>
         <p className="mt-3">
-          Earthquakes cannot be predicted, but risk can be reduced. In categories D to F, strap water heaters and tall furniture, know how
-          to shut off gas, and consider whether your home has been retrofitted. Everywhere, the advice when shaking starts is the same:
-          drop, cover and hold on.
+          <Rich text={m.soil} />
         </p>
-        <p className="mt-3">
-          The design shaking assumes typical firm soil; soft ground and landfill can shake more. See what people felt in recent quakes on{' '}
-          <Link to="/did-you-feel-it">did you feel it?</Link>, and compare sizes with the{' '}
-          <Link to="/earthquake-size-comparer">size comparer</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Data: USGS seismic design web service (NEHRP 2020 provisions, risk category II, default site class) and the USGS earthquake
-          catalogue. Intensity from Worden et al. (2012). Not an engineering assessment.
-        </p>
+        <p className="mt-3 text-sm text-muted">{m.data}</p>
       </section>
+      <LocalFaq locale={locale} heading={m.faqHeading} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

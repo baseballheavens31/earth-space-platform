@@ -21,6 +21,7 @@ import { T11_REVIEW } from '../web/src/i18n/batches/t11Review';
 import { T07_REVIEW } from '../web/src/i18n/batches/t07.review';
 import { T06_REVIEW } from '../web/src/i18n/batches/t06Review';
 import { T05_REVIEW } from '../web/src/i18n/batches/t05Review';
+import { T03_REVIEW } from '../web/src/i18n/batches/t03Review';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -87,6 +88,7 @@ const items: Item[] = [
   ...T07_REVIEW,
   ...T06_REVIEW,
   ...T05_REVIEW,
+  ...T03_REVIEW,
 ];
 
 const esc = (s: string) => s.replace(/\|/g, '\\|');
