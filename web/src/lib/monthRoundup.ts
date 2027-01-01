@@ -74,14 +74,20 @@ export const monthDescription = (r: MonthRef, locale: Locale = 'en') => MONTH_ME
 /**
  * Prerendered months: the last 12, this one and the next, plus /month for the current one (English only; the
  * other languages link straight to the dated page).
+ *
+ * Past months stay online (the month-by-month links and the earthquake recap use them) but are noindex and out of
+ * the sitemap: people search a month's sky before and during it ("night sky January 2027"), almost never after,
+ * and a past month's full moon or eclipse is answered better by the full moon, past-eclipses and earthquake pages.
+ * Worked out when the site is built (daily), so a month drops out of search the day after it ends.
  */
 export function monthRoutes(now = new Date(), locale: Locale = 'en'): RouteMeta[] {
   const here = monthOfDate(now);
-  const dated = Array.from({ length: 14 }, (_, i) => shiftMonth(here, i - 12)).map((r) => ({
+  const dated = Array.from({ length: 14 }, (_, i) => shiftMonth(here, i - 12)).map((r, i) => ({
     path: monthPath(r, locale),
     title: monthTitle(r, locale),
     description: monthDescription(r, locale),
     ...(locale === 'en' ? {} : { lang: locale }),
+    ...(i < 12 ? { noindex: true } : {}),
   }));
   if (locale !== 'en') return dated;
   // The menu's "Month by month" link: the current month, pointing search engines at its dated page.

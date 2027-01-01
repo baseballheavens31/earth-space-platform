@@ -2053,6 +2053,38 @@ await step('earthquakes per year: typical-year table', async () => {
   expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
+await step('eclipse pages: where in the world it is seen, shallow note first, FAQ', async () => {
+  await go('/eclipses/2029-12-05?place=new-york');
+  await waitMain(/Where in the world it can be seen/);
+  const world = await page.$eval('#eclipse-regions', (el) => el.textContent ?? '');
+  expect(/far south of Chile and Argentina/.test(world) && /Antarctica/.test(world), 'region sentence for an eclipse no covered city sees');
+  expect(/None of the \d+ cities/.test(world), 'says none of our cities sees it');
+  expect(!!(await page.$('#faq h3')), 'eclipse page has questions');
+  await go('/eclipses/2027-07-18?place=new-york');
+  await waitMain(/too slight to see by eye/);
+  const first = await page.$eval('main article > p, main article > section', (el) => el.id);
+  expect(first === 'eclipse-shallow', 'the shallow-eclipse note is the first thing after the header');
+  await go('/eclipses/2027-08-02?place=cairo');
+  await waitMain(/Total only inside a narrow path across Spain, Gibraltar, Morocco/);
+  await go('/eclipses');
+  await waitMain(/Seen from/);
+  const cell = await page.$$eval('main table tbody tr', (rows) => rows[0]?.querySelectorAll('td')[3]?.textContent ?? '');
+  expect(cell.length > 3, 'eclipse list has a "Seen from" column');
+  await go('/fr/eclipses/2027-02-06?place=paris');
+  await waitMain(/Où elle est visible dans le monde/);
+});
+
+await step('meteor shower, month and full moon pages have questions', async () => {
+  await go('/meteor-showers/perseids?place=new-york');
+  await waitMain(/How many Perseids can I see per hour\?/);
+  await go('/full-moons/january?place=new-york');
+  await waitMain(/What is the January full moon called\?/);
+  await go('/month/2027-02');
+  await waitMain(/When is the full moon in February 2027\?/);
+  await go('/de/sternschnuppen/geminids?place=berlin');
+  await waitMain(/Woher kommen die Geminiden\?/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

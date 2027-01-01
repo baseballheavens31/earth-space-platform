@@ -59,6 +59,61 @@ For each language, check that the wording is natural, correct for the audience (
 | German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
+## Eclipse page question “Is it safe to look?” (total solar eclipse)
+
+**English:** Only with proper eye protection, except during totality itself. Use eclipse glasses or a handheld viewer that meets ISO 12312-2, or a pinhole projector; ordinary sunglasses are not safe. Only inside the path, and only while the Sun is completely covered, can you look without them; put them back on at the first bright point of sunlight. Outside the path there is no safe moment. Cameras, binoculars and telescopes need a solar filter over the front.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Solo con protección adecuada, salvo durante la totalidad. Usa gafas de eclipse o un visor de mano que cumpla la norma ISO 12312-2, o un proyector estenopeico; las gafas de sol normales no protegen. Solo dentro de la franja, y solo mientras el Sol está cubierto del todo, se puede mirar sin ellas; vuelve a ponértelas en cuanto aparezca el primer punto de luz. Fuera de la franja no hay ningún momento seguro. Cámaras, prismáticos y telescopios necesitan un filtro solar delante. | ☐ |
+| Brazilian Portuguese | Só com proteção adequada, exceto durante a totalidade. Use óculos de eclipse ou um visor de mão que atenda à norma ISO 12312-2, ou um projetor de furo; óculos de sol comuns não protegem. Só dentro da faixa, e só enquanto o Sol está totalmente coberto, dá para olhar sem eles; coloque-os de volta no primeiro ponto de luz. Fora da faixa não há nenhum momento seguro. Câmeras, binóculos e telescópios precisam de um filtro solar na frente. | ☐ |
+| German | Nur mit geeignetem Augenschutz, außer während der Totalität selbst. Verwenden Sie eine Finsternisbrille oder einen Handbetrachter nach ISO 12312-2 oder eine Lochkamera; normale Sonnenbrillen schützen nicht. Nur innerhalb der Zone und nur solange die Sonne ganz bedeckt ist, darf man ohne Schutz hinsehen; setzen Sie die Brille beim ersten hellen Lichtpunkt wieder auf. Außerhalb der Zone gibt es keinen sicheren Moment. Kameras, Ferngläser und Teleskope brauchen vorne einen Sonnenfilter. | ☐ |
+| French | Seulement avec une protection adaptée, sauf pendant la totalité elle-même. Utilisez des lunettes d’éclipse ou une visionneuse à main conformes à la norme ISO 12312-2, ou un sténopé ; les lunettes de soleil ordinaires ne protègent pas. Ce n’est que dans la bande, et seulement pendant que le Soleil est entièrement caché, qu’on peut regarder sans elles ; remettez-les dès le premier point de lumière. Hors de la bande, il n’y a aucun moment sans danger. Appareils photo, jumelles et télescopes ont besoin d’un filtre solaire à l’avant. | ☐ |
+
+## Eclipse page question “Is it safe to look?” (annular solar eclipse)
+
+**English:** Never without proper eye protection. Even the thin ring left around the Moon is bright enough to burn the retina without pain, so there is no moment when it is safe to look with the naked eye. Use eclipse glasses or a handheld viewer that meets ISO 12312-2, or a pinhole projector; ordinary sunglasses are not safe. Cameras, binoculars and telescopes need a solar filter over the front.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Nunca sin protección adecuada. Incluso el anillo fino que deja la Luna es tan brillante que puede quemar la retina sin dolor, así que no hay ningún momento seguro para mirar a simple vista. Usa gafas de eclipse o un visor de mano que cumpla la norma ISO 12312-2, o un proyector estenopeico; las gafas de sol normales no protegen. Cámaras, prismáticos y telescopios necesitan un filtro solar delante. | ☐ |
+| Brazilian Portuguese | Nunca sem proteção adequada. Até o anel fino que sobra em volta da Lua é brilhante o bastante para queimar a retina sem dor, então não há nenhum momento seguro para olhar a olho nu. Use óculos de eclipse ou um visor de mão que atenda à norma ISO 12312-2, ou um projetor de furo; óculos de sol comuns não protegem. Câmeras, binóculos e telescópios precisam de um filtro solar na frente. | ☐ |
+| German | Nie ohne geeigneten Augenschutz. Selbst der schmale Ring um den Mond ist so hell, dass er die Netzhaut schmerzlos verbrennen kann: Es gibt keinen Moment, in dem man mit bloßem Auge hinsehen darf. Verwenden Sie eine Finsternisbrille oder einen Handbetrachter nach ISO 12312-2 oder eine Lochkamera; normale Sonnenbrillen schützen nicht. Kameras, Ferngläser und Teleskope brauchen vorne einen Sonnenfilter. | ☐ |
+| French | Jamais sans protection adaptée. Même le mince anneau laissé autour de la Lune est assez lumineux pour brûler la rétine sans douleur : il n’y a aucun moment où l’on peut regarder à l’œil nu. Utilisez des lunettes d’éclipse ou une visionneuse à main conformes à la norme ISO 12312-2, ou un sténopé ; les lunettes de soleil ordinaires ne protègent pas. Appareils photo, jumelles et télescopes ont besoin d’un filtre solaire à l’avant. | ☐ |
+
+## Eclipse page question “Is it safe to look?” (partial solar eclipse)
+
+**English:** Never without proper eye protection: the part of the Sun left uncovered can burn the retina without any pain. Use eclipse glasses or a handheld viewer that meets ISO 12312-2, or a pinhole projector; ordinary sunglasses are not safe. Cameras, binoculars and telescopes need a solar filter over the front.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Nunca sin protección adecuada: la parte del Sol que queda descubierta puede quemar la retina sin ningún dolor. Usa gafas de eclipse o un visor de mano que cumpla la norma ISO 12312-2, o un proyector estenopeico; las gafas de sol normales no protegen. Cámaras, prismáticos y telescopios necesitan un filtro solar delante. | ☐ |
+| Brazilian Portuguese | Nunca sem proteção adequada: a parte do Sol que fica descoberta pode queimar a retina sem nenhuma dor. Use óculos de eclipse ou um visor de mão que atenda à norma ISO 12312-2, ou um projetor de furo; óculos de sol comuns não protegem. Câmeras, binóculos e telescópios precisam de um filtro solar na frente. | ☐ |
+| German | Nie ohne geeigneten Augenschutz: Der unbedeckte Teil der Sonne kann die Netzhaut schmerzlos verbrennen. Verwenden Sie eine Finsternisbrille oder einen Handbetrachter nach ISO 12312-2 oder eine Lochkamera; normale Sonnenbrillen schützen nicht. Kameras, Ferngläser und Teleskope brauchen vorne einen Sonnenfilter. | ☐ |
+| French | Jamais sans protection adaptée : la partie du Soleil qui reste découverte peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse à main conformes à la norme ISO 12312-2, ou un sténopé ; les lunettes de soleil ordinaires ne protègent pas. Appareils photo, jumelles et télescopes ont besoin d’un filtre solaire à l’avant. | ☐ |
+
+## Eclipse page question “Is it safe to look?” (lunar eclipse)
+
+**English:** Yes. A lunar eclipse is only the Moon in Earth’s shadow, so it is safe to watch with the naked eye, binoculars or a telescope, for as long as you like.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Sí. Un eclipse de Luna es solo la Luna en la sombra de la Tierra: se puede mirar a simple vista, con prismáticos o con telescopio todo el tiempo que quieras. | ☐ |
+| Brazilian Portuguese | Sim. Um eclipse lunar é só a Lua na sombra da Terra: dá para olhar a olho nu, com binóculos ou telescópio, pelo tempo que você quiser. | ☐ |
+| German | Ja. Bei einer Mondfinsternis steht nur der Mond im Erdschatten: Man kann sie mit bloßem Auge, mit dem Fernglas oder dem Teleskop so lange ansehen, wie man möchte. | ☐ |
+| French | Oui. Une éclipse de Lune, c’est seulement la Lune dans l’ombre de la Terre : on peut la regarder à l’œil nu, aux jumelles ou au télescope aussi longtemps qu’on veut. | ☐ |
+
+## Shallow lunar eclipse: nothing to see by eye
+
+**English:** Almost certainly not by eye. The Moon only grazes Earth’s outer shadow, for about 25 minutes, and the dimming is too slight to see. A photographer could try: take pictures of the Moon before and at greatest eclipse with exactly the same camera settings, and compare them; a faint shading on one edge may show.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | A simple vista, casi seguro que no. La Luna solo roza la sombra exterior de la Tierra, unos 25 minutos, y el oscurecimiento es demasiado leve. Un fotógrafo puede intentarlo: fotografía la Luna antes y durante el máximo con exactamente los mismos ajustes y compara; puede verse una sombra tenue en un borde. | ☐ |
+| Brazilian Portuguese | A olho nu, quase certamente não. A Lua só toca de leve a sombra externa da Terra, por cerca de 25 minutos, e o escurecimento é fraco demais. Um fotógrafo pode tentar: fotografe a Lua antes e no máximo com exatamente as mesmas configurações e compare; pode aparecer uma sombra sutil numa borda. | ☐ |
+| German | Mit bloßem Auge so gut wie sicher nicht. Der Mond streift den äußeren Erdschatten nur, etwa 25 Minuten lang, und die Verdunkelung ist zu schwach. Fotografen können es versuchen: Den Mond vor und während des Maximums mit genau denselben Einstellungen aufnehmen und vergleichen; an einem Rand kann eine leichte Tönung zu sehen sein. | ☐ |
+| French | À l’œil nu, presque certainement pas. La Lune ne fait qu’effleurer la pénombre de la Terre, pendant environ 25 minutes, et l’assombrissement est trop faible. Un photographe peut essayer : photographiez la Lune avant et au maximum avec exactement les mêmes réglages, puis comparez ; un léger voile peut apparaître sur un bord. | ☐ |
+
 ## Eclipse list pages: safety paragraph
 
 | Language | Text | Reviewed |
@@ -280,14 +335,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Wind forecast: what wind speeds feel like
 
-**English:** Under 8 mph: leaves rustle; you feel it on your face. 13 to 18 mph: small branches move, dust and loose paper blow about. 25 to 31 mph: large branches sway; umbrellas are hard to use. 32 to 46 mph: whole trees move and walking is difficult. 47 mph and up: branches break and some damage to roofs is possible.
+**English:** Under 8 mph: leaves rustle; you feel it on your face. 8 to 12 mph: leaves and small twigs move all the time; a light flag stretches out. 13 to 18 mph: small branches move, dust and loose paper blow about. 19 to 24 mph: small trees in leaf begin to sway; whitecaps form on lakes. 25 to 31 mph: large branches sway; umbrellas are hard to use. 32 to 46 mph: whole trees move and walking is difficult. 47 mph and up: branches break and some damage to roofs is possible.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Menos de 13 km/h: las hojas susurran y notas el aire en la cara. De 20 a 29 km/h: se mueven las ramas pequeñas y vuelan el polvo y los papeles. De 40 a 50 km/h: se balancean las ramas grandes y cuesta usar el paraguas. De 51 a 74 km/h: se mueven árboles enteros y cuesta caminar. 75 km/h o más: se rompen ramas y pueden producirse daños en algunos tejados. | ☐ |
-| Brazilian Portuguese | Menos de 13 km/h: as folhas farfalham e você sente o vento no rosto. De 20 a 29 km/h: os galhos finos se mexem, e poeira e papéis soltos voam. De 40 a 50 km/h: os galhos grossos balançam e fica difícil usar guarda-chuva. De 51 a 74 km/h: árvores inteiras se movem e fica difícil caminhar. 75 km/h ou mais: galhos se quebram e pode haver danos em alguns telhados. | ☐ |
-| German | Unter 13 km/h: Blätter rascheln, man spürt den Wind im Gesicht. 20 bis 29 km/h: dünne Zweige bewegen sich, Staub und loses Papier wirbeln auf. 40 bis 50 km/h: große Äste schwanken, Regenschirme sind kaum zu benutzen. 51 bis 74 km/h: ganze Bäume bewegen sich, das Gehen wird schwierig. Ab 75 km/h: Äste brechen, an manchen Dächern sind Schäden möglich. | ☐ |
-| French | Moins de 13 km/h : les feuilles bruissent, on sent l’air sur le visage. De 20 à 29 km/h : les petites branches bougent, la poussière et les papiers s’envolent. De 40 à 50 km/h : les grosses branches se balancent, le parapluie devient difficile à tenir. De 51 à 74 km/h : les arbres entiers bougent et la marche devient difficile. 75 km/h et plus : des branches cassent et certains toits peuvent être endommagés. | ☐ |
+| Spanish | Menos de 13 km/h: las hojas susurran y notas el aire en la cara. De 13 a 19 km/h: las hojas y las ramitas se mueven sin parar; una bandera ligera se extiende. De 20 a 29 km/h: se mueven las ramas pequeñas y vuelan el polvo y los papeles. De 30 a 39 km/h: los árboles pequeños con hojas empiezan a balancearse y se forman crestas blancas en los lagos. De 40 a 50 km/h: se balancean las ramas grandes y cuesta usar el paraguas. De 51 a 74 km/h: se mueven árboles enteros y cuesta caminar. 75 km/h o más: se rompen ramas y pueden producirse daños en algunos tejados. | ☐ |
+| Brazilian Portuguese | Menos de 13 km/h: as folhas farfalham e você sente o vento no rosto. De 13 a 19 km/h: folhas e raminhos se mexem o tempo todo, e uma bandeira leve se estende. De 20 a 29 km/h: os galhos finos se mexem, e poeira e papéis soltos voam. De 30 a 39 km/h: árvores pequenas com folhas começam a balançar, e surgem cristas brancas nos lagos. De 40 a 50 km/h: os galhos grossos balançam e fica difícil usar guarda-chuva. De 51 a 74 km/h: árvores inteiras se movem e fica difícil caminhar. 75 km/h ou mais: galhos se quebram e pode haver danos em alguns telhados. | ☐ |
+| German | Unter 13 km/h: Blätter rascheln, man spürt den Wind im Gesicht. 13 bis 19 km/h: Blätter und dünne Zweige bewegen sich ständig, eine leichte Fahne streckt sich. 20 bis 29 km/h: dünne Zweige bewegen sich, Staub und loses Papier wirbeln auf. 30 bis 39 km/h: kleine belaubte Bäume beginnen zu schwanken, auf Seen bilden sich Schaumkronen. 40 bis 50 km/h: große Äste schwanken, Regenschirme sind kaum zu benutzen. 51 bis 74 km/h: ganze Bäume bewegen sich, das Gehen wird schwierig. Ab 75 km/h: Äste brechen, an manchen Dächern sind Schäden möglich. | ☐ |
+| French | Moins de 13 km/h : les feuilles bruissent, on sent l’air sur le visage. De 13 à 19 km/h : les feuilles et les brindilles bougent sans arrêt, un drapeau léger se déploie. De 20 à 29 km/h : les petites branches bougent, la poussière et les papiers s’envolent. De 30 à 39 km/h : les petits arbres feuillus commencent à se balancer, des moutons se forment sur les lacs. De 40 à 50 km/h : les grosses branches se balancent, le parapluie devient difficile à tenir. De 51 à 74 km/h : les arbres entiers bougent et la marche devient difficile. 75 km/h et plus : des branches cassent et certains toits peuvent être endommagés. | ☐ |
 
 ## Yellowstone: alert level names and meanings
 

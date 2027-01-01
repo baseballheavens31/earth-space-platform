@@ -18,6 +18,8 @@ import { cityName } from '../i18n/places';
 import { CONSTELLATION_PAGES } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
+import { FaqSection } from '../components/PageFaq';
+import { fullMoonFaq } from '../lib/skyEventFaq';
 import { MonthLookFor } from '../components/MonthLookFor';
 import { fullMoonSky, monthLookFor } from '../lib/monthLookFor';
 import { monthLabelIn, monthOfDate, monthPath, shiftMonth, ymOf } from '../lib/monthRoundup';
@@ -236,6 +238,7 @@ export default function FullMoonMonthPage() {
           )}
         </ul>
       </nav>
+      <FaqSection items={fullMoonFaq(slug, today, locale)} locale={locale} />
       <LocaleNote />
     </article>
   );

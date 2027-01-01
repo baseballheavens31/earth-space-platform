@@ -19,6 +19,8 @@ import { cityName } from '../i18n/places';
 import { CONSTELLATION_PAGES } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
+import { FaqSection } from '../components/PageFaq';
+import { meteorShowerFaq } from '../lib/skyEventFaq';
 
 const CONS = new Map(constellations().map((c) => [c.slug, c]));
 
@@ -220,6 +222,7 @@ export default function MeteorShowerPage() {
           </a>
         </p>
       </section>
+      <FaqSection items={meteorShowerFaq(slug, today, locale)} locale={locale} />
       <LocaleNote />
     </article>
   );
