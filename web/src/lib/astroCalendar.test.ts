@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { astroCalendar, byMonth, calendarFile, eventPath, nextUp, QUICK_TYPES, yearBounds, type CalEvent } from './astroCalendar';
+import { astroCalendar, byMonth, CAL_TYPES, calendarFile, eventPath, nextUp, QUICK_TYPES, slowCalendar, yearBounds, type CalEvent } from './astroCalendar';
+import type { Locale } from '../i18n/locales';
 
 const MIN = 60_000;
 /** Within `min` minutes of a published time. */
@@ -132,3 +133,44 @@ describe('next up, links and calendar files', () => {
   });
 });
 
+
+describe('slowCalendar (the page works it out in small slices)', () => {
+  it.each([
+    [2027, 'UTC', 'en'],
+    [2027, 'America/New_York', 'es'],
+    [2026, 'Asia/Tokyo', 'de'],
+    [2027, 'Europe/Paris', 'fr'],
+  ] as [number, string, Locale][])('gives exactly astroCalendar for %i in %s (%s), with no job taking long', (year, tz, locale) => {
+    const { jobs, finish } = slowCalendar(year, tz, locale);
+    let longest = 0;
+    const pieces = jobs.flatMap((job) => {
+      const t0 = performance.now();
+      const out = job();
+      longest = Math.max(longest, performance.now() - t0);
+      return out;
+    });
+    const quick = astroCalendar(year, tz, QUICK_TYPES, { whereSeen: false, locale });
+    const t0 = performance.now();
+    const whole = astroCalendar(year, tz, CAL_TYPES, { locale });
+    const wholeMs = performance.now() - t0;
+    const sliced = finish(pieces, quick);
+    expect(sliced).toEqual(whole);
+    expect(sliced.map((e) => e.id)).toEqual(whole.map((e) => e.id));
+    expect(jobs.length).toBeGreaterThan(100);
+    console.info(`slowCalendar ${year} ${tz} ${locale}: ${jobs.length} jobs, longest ${longest.toFixed(1)} ms; whole ${wholeMs.toFixed(0)} ms`);
+    // About 30 ms jobs are the aim; generous for a busy test machine (the whole calendar in one go takes a second or more).
+    expect(longest).toBeLessThan(100);
+  });
+
+  it('finds every Moon pass once across its stretches, and the eclipse cities', () => {
+    const { jobs, finish } = slowCalendar(2027, 'UTC');
+    const events = finish(
+      jobs.flatMap((j) => j()),
+      astroCalendar(2027, 'UTC', QUICK_TYPES, { whereSeen: false }),
+    );
+    const ids = events.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(events.filter((e) => e.title.startsWith('Moon passes')).length).toBeGreaterThan(10);
+    expect(events.filter((e) => e.type === 'eclipse').every((e) => e.eclipse!.countries.length > 0)).toBe(true);
+  });
+});
