@@ -37,7 +37,7 @@ export const T05_PATHS = {
 
 export type T05Key = keyof typeof T05_PATHS;
 /** Pages whose translations are complete: only these are routed and listed. */
-export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker'];
+export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits'];
 
 /** Twins for `twins.ts`. */
 export const T05_TWINS: Twin[] = T05_DONE.map((k) => T05_PATHS[k]);
@@ -72,6 +72,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Cuándo pasa la Estación Espacial',
       text: 'Los pasos visibles de la ISS y de la estación china Tiangong sobre tu ciudad en los próximos diez días, con el mapa en directo.',
     },
+    {
+      to: T05_PATHS.issTransits.es,
+      title: 'Tránsitos de la ISS por el Sol y la Luna',
+      text: 'Cuándo pasan la ISS o la Tiangong por delante del Sol o de la Luna cerca de ti en la próxima semana, y dónde ponerte para verlo.',
+    },
   ],
   pt: [
     {
@@ -83,6 +88,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.issTracker.pt,
       title: 'Passagem da Estação Espacial',
       text: 'As passagens visíveis da ISS e da estação chinesa Tiangong sobre a sua cidade nos próximos dez dias, com mapa ao vivo.',
+    },
+    {
+      to: T05_PATHS.issTransits.pt,
+      title: 'Trânsitos da ISS diante do Sol e da Lua',
+      text: 'Quando a ISS ou a Tiangong passam na frente do Sol ou da Lua perto de você na próxima semana, e onde ficar para ver.',
     },
   ],
   de: [
@@ -96,6 +106,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Wann die ISS zu sehen ist',
       text: 'Die sichtbaren Überflüge der ISS und der chinesischen Station Tiangong in den nächsten zehn Tagen, mit Live-Karte.',
     },
+    {
+      to: T05_PATHS.issTransits.de,
+      title: 'ISS-Transits vor Sonne und Mond',
+      text: 'Wann die ISS oder Tiangong in der nächsten Woche in Ihrer Nähe vor Sonne oder Mond vorbeizieht, und wo Sie dafür stehen müssen.',
+    },
   ],
   fr: [
     {
@@ -107,6 +122,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.issTracker.fr,
       title: 'Passages de l’ISS',
       text: 'Les passages visibles de l’ISS et de la station chinoise Tiangong au-dessus de chez vous ces dix prochains jours, avec la carte en direct.',
+    },
+    {
+      to: T05_PATHS.issTransits.fr,
+      title: 'Transits de l’ISS devant le Soleil et la Lune',
+      text: 'Quand l’ISS ou Tiangong passe devant le Soleil ou la Lune près de chez vous la semaine prochaine, et où se placer pour le voir.',
     },
   ],
 };

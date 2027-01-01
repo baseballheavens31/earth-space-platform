@@ -28,4 +28,14 @@ describe('t05 pages render in each language', () => {
     expect(await text('/fr/passage-iss')).toMatch(/Quand voir passer la Station spatiale/);
     expect(es).not.toMatch(/undefined|NaN|Space station/);
   }, 60000);
+  it('ISS transits', async () => {
+    expect(await text('/iss-transits')).toMatch(/Never look at the Sun, or point binoculars/);
+    const es = await text('/es/transito-de-la-iss');
+    expect(es).toMatch(/No mires nunca al Sol/);
+    expect(es).toMatch(/50 km/);
+    expect(await text('/pt/transito-da-iss')).toMatch(/Nunca olhe para o Sol/);
+    expect(await text('/de/iss-transit')).toMatch(/Im Umkreis von/);
+    expect(await text('/fr/transit-iss')).toMatch(/Ne regardez jamais le Soleil/);
+    expect(es).not.toMatch(/undefined|NaN|miles/);
+  }, 60000);
 });

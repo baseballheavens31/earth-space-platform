@@ -2,6 +2,7 @@
 import type { Locale } from '../locales';
 import { LEAP_SECONDS_MESSAGES } from '../messages/leapSeconds';
 import { ISS_TRACKER_MESSAGES } from '../messages/issTracker';
+import { ISS_TRANSITS_MESSAGES } from '../messages/issTransits';
 
 type Meta = { path: string; metaTitle: string; description: string };
 
@@ -9,12 +10,14 @@ type Meta = { path: string; metaTitle: string; description: string };
 export const T05_PAGES: [Record<Locale, Meta>, boolean][] = [
   [LEAP_SECONDS_MESSAGES, true],
   [ISS_TRACKER_MESSAGES, true],
+  [ISS_TRANSITS_MESSAGES, true],
 ];
 
 /** Every message object of the batch, for the leftover-English test. */
 export const T05_MESSAGES: Record<string, Partial<Record<Locale, unknown>> & { en: unknown }> = {
   leapSeconds: LEAP_SECONDS_MESSAGES,
   issTracker: ISS_TRACKER_MESSAGES,
+  issTransits: ISS_TRANSITS_MESSAGES,
 };
 
 /** Sentences that messages build from values, called with sample values in each language (tests only). */
@@ -45,6 +48,33 @@ export const T05_SAMPLES: Record<string, (l: Locale) => string[]> = {
       m.map.now('51.6', 'N', '12.0', 'E', '418', '27,600', '17,100', true),
       m.map.legend('Lima'),
       m.map.canvasLabel(m.stations.tiangong),
+    ];
+  },
+  issTransits: (l) => {
+    const m = ISS_TRANSITS_MESSAGES[l];
+    return [
+      m.radius(m.radii[1]!),
+      m.working(40),
+      m.summary(0, 50, 'Lima', 7),
+      m.summary(1, 50, 'Lima', 7),
+      m.summary(3, 50, 'Lima', 7),
+      m.heading('ISS', 'Sun', 'X'),
+      m.heading('Tiangong', 'Moon', 'X'),
+      m.pathHere(0.5, 'Lima'),
+      m.pathHere(2, 'Lima'),
+      m.pathAway('12', 2, 'Lima'),
+      m.pathAway('12', 6, 'Lima'),
+      m.onMap('1.5', '2.5'),
+      m.detail('Sun', 40, '800', '0.6'),
+      m.detail('Moon', 40, '800', '0.6'),
+      m.size(50),
+      m.moonLit(10, true),
+      m.moonLit(80, false),
+      m.fromPlace('Lima', '0.3', 'Sun'),
+      m.fromPlace('Lima', '0.3', 'Moon'),
+      m.cloud('Lima', 80),
+      m.cloud('Lima', 10),
+      m.cloud('Lima', 50),
     ];
   },
 };

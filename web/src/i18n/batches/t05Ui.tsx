@@ -148,10 +148,23 @@ export function Freshness({
  * ErrorState with its retry button in the page's language (the shared one says "Try again"). Error messages come
  * from the data code in English, so translated pages show a plain "try again later" instead.
  */
-export function LocalError({ locale, title, message, onRetry }: { locale: Locale; title: string; message: string; onRetry?: () => void }) {
+export function LocalError({
+  locale,
+  title,
+  message,
+  onRetry,
+  translated = false,
+}: {
+  locale: Locale;
+  title: string;
+  message: string;
+  onRetry?: () => void;
+  /** The message is already in the page's language. */
+  translated?: boolean;
+}) {
   if (locale === 'en') return <ErrorState title={title} message={message} onRetry={onRetry} />;
   return (
-    <ErrorState title={title} message={WORDS[locale].tryLater}>
+    <ErrorState title={title} message={translated ? message : WORDS[locale].tryLater}>
       {onRetry && (
         <button
           type="button"
