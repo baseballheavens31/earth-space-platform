@@ -148,7 +148,7 @@ const pt = {
       title: 'Constelações',
       text: 'As 88 constelações: quando ver cada uma, suas estrelas mais brilhantes e um mapa de cada desenho.',
     },
-    { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 989 cidades do mundo.' },
+    { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 998 cidades do mundo.' },
     {
       to: thisMonth('pt'),
       title: 'Este mês na Terra e no céu',
@@ -331,7 +331,7 @@ const de: HubMessages = {
     {
       to: '/de/staedte',
       title: 'Städte',
-      text: 'Sonnenaufgang, Sonnenuntergang, Mond und die nächsten Finsternisse für 989 Städte weltweit.',
+      text: 'Sonnenaufgang, Sonnenuntergang, Mond und die nächsten Finsternisse für 998 Städte weltweit.',
     },
     {
       to: thisMonth('de'),
@@ -516,7 +516,7 @@ const fr: HubMessages = {
       title: 'Constellations',
       text: 'Les 88 constellations : quand voir chacune, leurs étoiles les plus brillantes et une carte de chaque figure.',
     },
-    { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 989 villes du monde.' },
+    { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 998 villes du monde.' },
     {
       to: thisMonth('fr'),
       title: 'Ce mois-ci sur Terre et dans le ciel',

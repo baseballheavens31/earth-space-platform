@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -8,6 +8,67 @@ import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { CITY_MESSAGES } from '../i18n/messages/city';
 import { cityNameIn, cityPath, countryIn, countryPath, fold } from '../i18n/cityLocale';
+import { biggestCities, isoDay, sunOnDay } from '../lib/citiesToday';
+
+const BIGGEST = biggestCities(20, 2);
+const hm = (min: number) => {
+  const r = Math.round(min);
+  return `${Math.floor(r / 60)}h ${String(r % 60).padStart(2, '0')}m`;
+};
+
+/**
+ * Today's sunrise and sunset in the biggest cities. The prerendered page shows the build day, and says which day
+ * that is; the browser starts from the same day (read back from the page, so hydration matches) and then moves
+ * to the visitor's own day.
+ */
+function BiggestToday() {
+  const { locale } = useI18n();
+  const m = CITY_MESSAGES[locale];
+  const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
+  const [day, setDay] = useState(
+    () => (typeof document !== 'undefined' && document.getElementById('cities-today')?.getAttribute('data-day')) || isoDay(new Date()),
+  );
+  useEffect(() => setDay(isoDay(new Date())), []);
+  const rows = useMemo(() => sunOnDay(BIGGEST, day), [day]);
+  const clock = (d: Date | null, tz: string) =>
+    d ? new Intl.DateTimeFormat(intl, { timeZone: tz, hour: 'numeric', minute: '2-digit', ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }) }).format(d) : '—';
+  const shown = new Intl.DateTimeFormat(intl, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${day}T12:00:00Z`));
+  return (
+    <section id="cities-today" data-day={day} aria-labelledby="cities-today-heading" className="mt-8">
+      <h2 id="cities-today-heading" className="text-2xl">
+        {m.hubHeading}
+      </h2>
+      <p className="mt-1 text-sm text-muted" aria-live="polite">
+        {m.hubDate(shown)}
+      </p>
+      <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="cities-today-heading">
+        <table className="min-w-[30rem] text-left tabular-nums">
+          <thead>
+            <tr className="text-sm text-muted">
+              <th scope="col" className="py-2 pr-6 font-normal">{m.countryCols.city}</th>
+              <th scope="col" className="py-2 pr-6 font-normal">{m.countryCols.sunrise}</th>
+              <th scope="col" className="py-2 pr-6 font-normal">{m.countryCols.sunset}</th>
+              <th scope="col" className="py-2 font-normal">{m.countryCols.length}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ c, s }) => (
+              <tr key={c.slug} className="border-t border-border">
+                <th scope="row" className="py-2 pr-6 font-medium">
+                  <Link to={cityPath(c.slug, locale)}>{cityNameIn(c, locale)}</Link>
+                  <span className="text-sm font-normal text-muted">, {c.region ?? countryIn(c.country, locale)}</span>
+                </th>
+                <td className="py-2 pr-6">{clock(s.sunrise, c.tz)}</td>
+                <td className="py-2 pr-6">{clock(s.sunset, c.tz)}</td>
+                <td className="py-2">{s.dayLengthMin != null ? hm(s.dayLengthMin) : s.regime === 'polar-day' ? m.allDay : m.noSunrise}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 export default function CitiesPage() {
   const { locale } = useI18n();
@@ -44,7 +105,9 @@ export default function CitiesPage() {
         title={m.listHeading}
         lede={m.listLede(CITIES.length)}
       />
-      <label className="block max-w-sm text-sm">
+      <BiggestToday />
+      <h2 className="mt-10 text-2xl">{m.allCities(CITIES.length)}</h2>
+      <label className="mt-3 block max-w-sm text-sm">
         <span className="text-muted">{m.find}</span>
         <input
           type="search"

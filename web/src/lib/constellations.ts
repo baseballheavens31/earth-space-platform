@@ -53,7 +53,7 @@ export function constellations(): Constellation[] {
   for (const [abbr, c] of Object.entries(CONS)) {
     const latin = LATIN[abbr] ?? c.name;
     // The middle of its IAU area (tools/build-constellation-centres.ts), not the catalogue's label point.
-    const [ra, dec] = (centres as Record<string, [number, number]>)[abbr] ?? [c.ra, c.dec];
+    const [ra, dec] = (centres as unknown as Record<string, [number, number]>)[abbr] ?? [c.ra, c.dec];
     byAbbr.set(abbr, { abbr, latin, english: ENGLISH_FIX[abbr] ?? c.name.replace(/\u2005/g, ' '), slug: slugOf(latin), ra, dec, stars: [], lines: [], decMin: dec, decMax: dec });
   }
   for (const s of STARS) {

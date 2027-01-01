@@ -1667,7 +1667,7 @@ await step('cities: old slug still works and list shows the count', async () => 
   await go('/cities/kazakhstan/nur-sultan');
   await waitMain(/Astana/);
   await go('/cities');
-  await waitMain(/989 cities/);
+  await waitMain(/998 cities/);
 });
 
 await step('constellation: story behind the name', async () => {
@@ -2053,6 +2053,34 @@ await step('earthquakes per year: typical-year table', async () => {
   expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
+await step('cities hub: today in the biggest cities', async () => {
+  await go('/cities');
+  await waitMain(/Sunrise and sunset today in the biggest cities/);
+  const rows = await page.$$eval('#cities-today tbody tr', (trs) => trs.map((tr) => tr.textContent));
+  expect(rows.length === 20, '20 cities in the table');
+  expect(rows.every((r) => /\d{1,2}:\d\d/.test(r)), 'every row has sunrise and sunset times');
+  const day = await page.$eval('#cities-today', (e) => e.getAttribute('data-day'));
+  expect(/^\d{4}-\d\d-\d\d$/.test(day), 'the table says which day it is for');
+});
+await step('cities: midnight sun and polar night in Tromsø and Longyearbyen', async () => {
+  await go('/cities/norway/tromso');
+  await waitMain(/Does Tromsø have the midnight sun\?/);
+  const t = await page.$eval('main', (e) => e.textContent);
+  expect(/from May 1\d to July 2\d/.test(t) && /polar night/.test(t), 'midnight sun and polar night dates');
+  await go('/de/staedte/norway/longyearbyen');
+  await waitMain(/Mitternachtssonne/);
+  await go('/cities/canada/st-johns');
+  await waitMain(/St\. John's/);
+});
+await step('constellations: famous ones start from the patterns people know', async () => {
+  await go('/constellations/orion');
+  await waitMain(/Look for Orion’s Belt/);
+  await go('/constellations/cassiopeia');
+  await waitMain(/five bright stars in a W/);
+  await waitMain(/Best evening month\s*November/);
+  await go('/fr/constellations/ursa-minor');
+  await waitMain(/Prolongez la ligne de Merak à Dubhe/);
+});
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
