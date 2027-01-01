@@ -17,6 +17,7 @@ import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
 import { T12_REVIEW } from '../web/src/i18n/batches/t12.review';
 import { T09_REVIEW } from '../web/src/i18n/batches/t09';
+import { T11_REVIEW } from '../web/src/i18n/batches/t11Review';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -79,6 +80,7 @@ const items: Item[] = [
   // translation batches
   ...T12_REVIEW,
   ...T09_REVIEW,
+  ...T11_REVIEW,
 ];
 
 const esc = (s: string) => s.replace(/\|/g, '\\|');

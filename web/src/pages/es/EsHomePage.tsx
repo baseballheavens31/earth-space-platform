@@ -8,6 +8,7 @@ import { T12_CARDS } from '../../i18n/batches/t12';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
 import { T09_HUB } from '../../i18n/batches/t09';
 import { T10_HUB } from '../../i18n/batches/t10';
+import { T11_HOME } from '../../i18n/batches/t11';
 
 const PAGES = [
   {
@@ -161,6 +162,7 @@ const PAGES = [
   ...T12_CARDS.es,
   ...T09_HUB.es,
   ...T10_HUB.es,
+  ...T11_HOME.es,
 ];
 
 export default function EsHomePage() {

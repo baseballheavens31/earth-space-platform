@@ -5,6 +5,9 @@ import { ErrorState, LoadingBlock } from './States';
 import { usePolled } from '../hooks/usePolled';
 import { SWPC_BASE, SWPC_REFRESH_MS } from '../lib/config';
 import { formatRelative, formatUtc } from '../lib/format';
+import { useI18n } from '../i18n/useLocale';
+import { SUN_TODAY_MESSAGES, type FlareMessages, type RLevel } from '../i18n/messages/sunToday';
+import { ago, LocalError, LocalFreshness } from '../i18n/batches/t11Ui';
 
 const SOURCE = 'NOAA Space Weather Prediction Center (GOES satellite)';
 const LOG_MIN = -8; // A1
@@ -13,7 +16,7 @@ const W = 1000;
 const H = 240;
 const BANDS = ['A', 'B', 'C', 'M', 'X'];
 
-function XrayChart({ points, flares }: { points: XrayPoint[]; flares: Flare[] }) {
+function XrayChart({ points, flares, t }: { points: XrayPoint[]; flares: Flare[]; t: FlareMessages }) {
   const t0 = Date.parse(points[0]!.time);
   const t1 = Date.parse(points.at(-1)!.time);
   const span = Math.max(1, t1 - t0);
@@ -53,7 +56,7 @@ function XrayChart({ points, flares }: { points: XrayPoint[]; flares: Flare[] })
         <div
           className="paper relative h-64 flex-1 overflow-hidden"
           role="img"
-          aria-label="Solar X-ray brightness over the past day on a logarithmic scale from class A to X. A summary and a list of flares follow."
+          aria-label={t.chartAria}
         >
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             <rect x="0" width={W} y={y(1e-3)} height={y(1e-5) - y(1e-3)} fill="var(--color-trace)" fillOpacity="0.09" />
@@ -97,20 +100,25 @@ function XrayChart({ points, flares }: { points: XrayPoint[]; flares: Flare[] })
         ))}
       </div>
       <figcaption className="ml-8 mt-2 text-sm text-muted">
-        Each letter is ten times brighter than the one below it. The shaded band (M and X) is where radio blackouts begin. Flares of class C
-        and above are labelled at their peak.
+        {t.chartCaption}
       </figcaption>
     </figure>
   );
 }
 
-const fmtDuration = (f: Flare) => {
-  if (!f.end) return 'in progress';
+const fmtDuration = (f: Flare, t: FlareMessages) => {
+  if (!f.end) return t.inProgress;
   const m = Math.round((Date.parse(f.end) - Date.parse(f.begin)) / 60_000);
-  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+  return m >= 60 ? t.duration(Math.floor(m / 60), m % 60) : t.duration(0, m);
 };
 
 export function SolarFlares({ nowMs }: { nowMs: number }) {
+  const { locale, f: fmt } = useI18n();
+  const t = SUN_TODAY_MESSAGES[locale].flares;
+  const en = locale === 'en';
+  const when = (iso: string) => (en ? formatRelative(iso, nowMs) : ago(locale, iso, nowMs));
+  const utc = (iso: string) => (en ? formatUtc(iso) : `${fmt.day(new Date(iso), 'UTC')}, ${fmt.utcTime(new Date(iso))}`);
+  const cls = (flux: number) => flareClass(flux) ?? t.belowA1;
   const xr = usePolled(
     useCallback((signal: AbortSignal) => fetchXrays({ baseUrl: SWPC_BASE, signal }), []),
     SWPC_REFRESH_MS,
@@ -132,88 +140,120 @@ export function SolarFlares({ nowMs }: { nowMs: number }) {
 
   return (
     <>
-      {xr.loading && <LoadingBlock className="mt-4" label="Loading X-ray data from NOAA…" />}
+      {xr.loading && <LoadingBlock className="mt-4" label={t.loadingXrays} />}
       {!xr.data && xr.error && !xr.loading && (
         <div className="mt-4">
-          <ErrorState title="X-ray data is unavailable" message={xr.error.message} onRetry={xr.refresh} />
+          {en ? (
+            <ErrorState title={t.xraysUnavailable} message={xr.error.message} onRetry={xr.refresh} />
+          ) : (
+            <LocalError locale={locale} title={t.xraysUnavailable} message={t.errorMessage} onRetry={xr.refresh} />
+          )}
         </div>
       )}
       {xr.data && latest && (
         <>
           <div className="mt-3">
-            <DataFreshness
-              fetchedAt={xr.data.fetchedAt}
-              generatedAt={null}
-              sourceName={SOURCE}
-              refreshing={xr.refreshing}
-              onRefresh={xr.refresh}
-            />
+            {en ? (
+              <DataFreshness
+                fetchedAt={xr.data.fetchedAt}
+                generatedAt={null}
+                sourceName={SOURCE}
+                refreshing={xr.refreshing}
+                onRefresh={xr.refresh}
+              />
+            ) : (
+              <LocalFreshness locale={locale} fetchedAt={xr.data.fetchedAt} sourceName={t.source} refreshing={xr.refreshing} onRefresh={xr.refresh} />
+            )}
           </div>
-          <p className="mt-6 max-w-3xl text-lg">
-            The Sun's X-ray level is <strong className="font-display text-2xl">{flareClass(latest.fluxWm2) ?? 'below A1'}</strong>, measured{' '}
-            {formatRelative(latest.time, nowMs)}. The highest level in the past day was {flareClass(dayPeak) ?? 'below A1'}:{' '}
-            {rScale(dayPeak).level === 0 ? 'no radio blackout' : rScale(dayPeak).label}.
-            {ongoing && <> A flare that began {formatRelative(ongoing.begin, nowMs)} is still in progress.</>}
-          </p>
+          {en ? (
+            <p className="mt-6 max-w-3xl text-lg">
+              The Sun's X-ray level is <strong className="font-display text-2xl">{flareClass(latest.fluxWm2) ?? 'below A1'}</strong>, measured{' '}
+              {formatRelative(latest.time, nowMs)}. The highest level in the past day was {flareClass(dayPeak) ?? 'below A1'}:{' '}
+              {rScale(dayPeak).level === 0 ? 'no radio blackout' : rScale(dayPeak).label}.
+              {ongoing && <> A flare that began {formatRelative(ongoing.begin, nowMs)} is still in progress.</>}
+            </p>
+          ) : (
+            <p className="mt-6 max-w-3xl text-lg">
+              {t.levelLead} <strong className="font-display text-2xl">{cls(latest.fluxWm2)}</strong>
+              {t.levelRest(when(latest.time), cls(dayPeak), t.blackout[rScale(dayPeak).level as RLevel])}
+              {ongoing && t.ongoing(when(ongoing.begin))}
+            </p>
+          )}
           <div className="mt-6">
-            <XrayChart points={xr.data.points} flares={fl.data?.points ?? []} />
+            <XrayChart points={xr.data.points} flares={fl.data?.points ?? []} t={t} />
           </div>
         </>
       )}
 
-      <h3 className="mt-10 font-display text-2xl">Flares in the past 7 days</h3>
-      {fl.loading && <LoadingBlock className="mt-4" label="Loading the flare list…" />}
+      <h3 className="mt-10 font-display text-2xl">{t.weekHeading}</h3>
+      {fl.loading && <LoadingBlock className="mt-4" label={t.loadingFlares} />}
       {!fl.data && fl.error && !fl.loading && (
         <div className="mt-4">
-          <ErrorState title="The flare list is unavailable" message={fl.error.message} onRetry={fl.refresh} />
+          {en ? (
+            <ErrorState title={t.flaresUnavailable} message={fl.error.message} onRetry={fl.refresh} />
+          ) : (
+            <LocalError locale={locale} title={t.flaresUnavailable} message={t.errorMessage} onRetry={fl.refresh} />
+          )}
         </div>
       )}
-      {fl.data && flares.length === 0 && <p className="mt-3 text-muted">NOAA recorded no flares in the past 7 days.</p>}
+      {fl.data && flares.length === 0 && <p className="mt-3 text-muted">{t.noFlares}</p>}
       {fl.data && flares.length > 0 && (
         <>
           <p className="mt-3 max-w-3xl">
-            {flares.length} {flares.length === 1 ? 'flare' : 'flares'}
-            {biggest?.peakClass && (
+            {en ? (
               <>
-                ; the largest was <strong>{biggest.peakClass}</strong> on {formatUtc(biggest.peak ?? biggest.begin)}
-                {rScale(biggest.peakFluxWm2 ?? 0).level > 0 ? (
-                  <>, an {rScale(biggest.peakFluxWm2!).label}</>
-                ) : (
-                  ', too weak to cause a radio blackout'
+                {flares.length} {flares.length === 1 ? 'flare' : 'flares'}
+                {biggest?.peakClass && (
+                  <>
+                    ; the largest was <strong>{biggest.peakClass}</strong> on {formatUtc(biggest.peak ?? biggest.begin)}
+                    {rScale(biggest.peakFluxWm2 ?? 0).level > 0 ? (
+                      <>, an {rScale(biggest.peakFluxWm2!).label}</>
+                    ) : (
+                      ', too weak to cause a radio blackout'
+                    )}
+                  </>
                 )}
+                .
+              </>
+            ) : (
+              <>
+                {t.count(flares.length)}
+                {biggest?.peakClass &&
+                  t.largest(biggest.peakClass, utc(biggest.peak ?? biggest.begin)) +
+                    (rScale(biggest.peakFluxWm2 ?? 0).level > 0 ? t.biggestBlackout(t.blackout[rScale(biggest.peakFluxWm2!).level as RLevel]) : t.tooWeak)}
+                .
               </>
             )}
-            .
           </p>
           <details className="mt-3">
-            <summary className="cursor-pointer text-accent">Show all {flares.length} flares</summary>
+            <summary className="cursor-pointer text-accent">{t.showAll(flares.length)}</summary>
             <div
               className="mt-3 max-h-96 overflow-auto rounded-md border border-border"
               role="region"
-              aria-label="Flare list, scrollable"
+              aria-label={t.listAria}
               tabIndex={0}
             >
               <table className="w-full text-left text-sm">
-                <caption className="sr-only">Solar flares in the past 7 days, newest first</caption>
+                <caption className="sr-only">{t.caption}</caption>
                 <thead className="sticky top-0 bg-surface-2 text-muted">
                   <tr>
                     <th scope="col" className="px-3 py-2 font-medium">
-                      Peak class
+                      {t.cols.cls}
                     </th>
                     <th scope="col" className="px-3 py-2 font-medium">
-                      Peak time (UTC)
+                      {t.cols.peak}
                     </th>
                     <th scope="col" className="px-3 py-2 font-medium">
-                      Duration
+                      {t.cols.duration}
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {flares.map((f) => (
                     <tr key={f.begin} className="border-t border-border">
-                      <td className="px-3 py-1.5 font-bold tabular-nums">{f.peakClass ?? 'rising'}</td>
-                      <td className="px-3 py-1.5 tabular-nums">{f.peak ? formatUtc(f.peak) : '—'}</td>
-                      <td className="px-3 py-1.5">{fmtDuration(f)}</td>
+                      <td className="px-3 py-1.5 font-bold tabular-nums">{f.peakClass ?? t.rising}</td>
+                      <td className="px-3 py-1.5 tabular-nums">{f.peak ? (en ? formatUtc(f.peak) : utc(f.peak)) : '—'}</td>
+                      <td className="px-3 py-1.5">{fmtDuration(f, t)}</td>
                     </tr>
                   ))}
                 </tbody>

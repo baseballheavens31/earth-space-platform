@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { lazyPage, type LazyPage } from './lib/lazyPage';
 import Home from './pages/Home';
+import { batchRoutes, T11_TWINS } from './i18n/batches/t11';
 import NotFound from './pages/NotFound';
 import { T12_ROUTES } from './i18n/batches/t12.routes';
 import { T09_ROUTES } from './i18n/batches/t09Routes';
@@ -543,6 +544,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
 ];
 // translation batches: each translated address is drawn by its English page's component.
 ROUTES.push(...T10_ALIASES.map(([p, en]): [string, LazyPage] => [p, ROUTES.find(([q]) => q === en)![1]]));
+// translation batches
+ROUTES.push(...batchRoutes(T11_TWINS, ROUTES));
 
 /** Preload the code for the page at this address (no-op for the home page and unknown addresses). */
 export function preloadRoute(pathname: string): Promise<void> {

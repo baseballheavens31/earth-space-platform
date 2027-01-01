@@ -4,90 +4,86 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { WORLDS } from '../lib/batch4';
 import { sunFrom } from '../lib/batch8';
 import { formatSpan, sunArcmin, sunriseSeconds, sunVsFullMoon } from '../lib/planetSunrise';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { PLANET_SUNRISE_MESSAGES, type WorldId } from '../i18n/messages/planetSunrise';
+import { LocalFaq } from '../i18n/batches/t11Ui';
 
-// Average distance from the Sun (AU) and what the sky does at sunrise; sky descriptions from NASA mission imagery and models.
+// Average distance from the Sun (AU); sky descriptions (from NASA mission imagery and models) are in the messages file.
 // rises: where the Sun comes up; Venus, Uranus and Pluto spin backwards compared with their orbits.
-const SKIES: Record<string, { au: number; sky: string; solidSurface: boolean; rises: 'east' | 'west' }> = {
-  mercury: {
-    au: 0.387,
-    sky: 'No air, so the sky stays black even at noon. The Sun creeps up so slowly that sunrise takes many hours, and in some places it rises, sinks back below the horizon and rises again, because near the Sun Mercury’s orbit briefly outruns its spin.',
-    solidSurface: true,
-    rises: 'east',
-  },
-  venus: { au: 0.723, sky: 'Thick clouds hide the Sun completely: a dim orange glow spreads across the sky. The Sun rises in the west, because Venus spins backwards.', solidSurface: true, rises: 'west' },
-  earth: { au: 1.0, sky: 'Air scatters blue light, so the day sky is blue and sunrises turn orange and red.', solidSurface: true, rises: 'east' },
-  moon: {
-    au: 1.0,
-    sky: 'No air, so the Sun rises into a black sky with the stars still out, and Earth hangs almost still in the same spot of the near side’s sky. Daylight then lasts about two weeks.',
-    solidSurface: true,
-    rises: 'east',
-  },
-  mars: { au: 1.524, sky: 'Fine dust makes the day sky butterscotch, but sunrises and sunsets glow blue around the Sun, as NASA’s rovers have photographed.', solidSurface: true, rises: 'east' },
-  jupiter: { au: 5.2, sky: 'No surface: from the cloud tops, a small bright Sun would rise every 10 hours over hazy bands of cloud.', solidSurface: false, rises: 'east' },
-  saturn: { au: 9.58, sky: 'No surface: from the cloud tops, the rings would arch across a pale sky as a tiny Sun rises every 10.7 hours.', solidSurface: false, rises: 'east' },
-  uranus: { au: 19.2, sky: 'Tipped on its side, parts of Uranus get 42 years of daylight followed by 42 years of night.', solidSurface: false, rises: 'west' },
-  neptune: { au: 30.1, sky: 'The Sun is a dazzling point of light, still several hundred times brighter than our full Moon.', solidSurface: false, rises: 'east' },
-  pluto: {
-    au: 39.5,
-    sky: 'NASA’s New Horizons found layers of blue haze high above Pluto. Even at noon the light is only about as bright as dusk on Earth, and Pluto’s big moon Charon hangs fixed in the sky over one side of the planet.',
-    solidSurface: true,
-    rises: 'west',
-  },
+const SKIES: Record<string, { au: number; solidSurface: boolean; rises: 'east' | 'west' }> = {
+  mercury: { au: 0.387, solidSurface: true, rises: 'east' },
+  venus: { au: 0.723, solidSurface: true, rises: 'west' },
+  earth: { au: 1.0, solidSurface: true, rises: 'east' },
+  moon: { au: 1.0, solidSurface: true, rises: 'east' },
+  mars: { au: 1.524, solidSurface: true, rises: 'east' },
+  jupiter: { au: 5.2, solidSurface: false, rises: 'east' },
+  saturn: { au: 9.58, solidSurface: false, rises: 'east' },
+  uranus: { au: 19.2, solidSurface: false, rises: 'west' },
+  neptune: { au: 30.1, solidSurface: false, rises: 'east' },
+  pluto: { au: 39.5, solidSurface: true, rises: 'west' },
 };
 
-const hours = (h: number) => (h > 48 ? `${(h / 24).toFixed(0)} Earth days` : `${h.toFixed(1)} hours`);
-
 export default function SunriseOtherPlanetsPage() {
-  usePageTitle('What does sunrise look like on other planets?');
+  const { locale, f } = useI18n();
+  const m = PLANET_SUNRISE_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(en ? 'What does sunrise look like on other planets?' : m.metaTitle);
+  const hours = (h: number) => m.hours(h, f.num);
   const rows = WORLDS.filter((w) => SKIES[w.id]).map((w) => ({
-    w,
+    w: { ...w, name: m.names[w.id as WorldId] },
     ...SKIES[w.id]!,
+    sky: m.skies[w.id as WorldId],
     sun: sunFrom(SKIES[w.id]!.au),
     riseSec: sunriseSeconds(SKIES[w.id]!.au, w.dayHours),
   }));
-  const pct = (v: number) => (v >= 1 ? `${v.toFixed(1)}×` : `${(v * 100).toFixed(v < 0.01 ? 2 : 0)}%`);
+  // English keeps its old number style; other languages use their decimal comma and "65 %" spacing.
+  const n = (v: number, d: number) => (en ? v.toFixed(d) : f.num(v, d));
+  const pctSign = (s: string) => (en || locale === 'pt' ? `${s}%` : `${s}\u00a0%`);
+  const pct = (v: number) => (v >= 1 ? `${n(v, 1)}×` : pctSign(n(v * 100, v < 0.01 ? 2 : 0)));
+  const span = (sec: number) => (en ? formatSpan(sec) : m.span(sec, f.num));
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'The planets', to: '/planets' }, { label: 'Sunrise on other planets' }]}
-        title="What does sunrise look like on other planets?"
-        lede="How big and bright the Sun would look from each planet, how long a day lasts, and what colour the sky turns, worked out from each planet’s distance and what spacecraft have seen."
+        crumbs={
+          en
+            ? [{ label: 'Home', to: '/' }, { label: 'The planets', to: '/planets' }, { label: 'Sunrise on other planets' }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="compare-heading" className="mt-8">
-        <h2 id="compare-heading" className="text-2xl">Sunrise on each world at a glance</h2>
-        <div className="mt-3 overflow-x-auto" role="region" aria-label="Sunrise comparison, scrolls sideways on small screens" tabIndex={0}>
+        <h2 id="compare-heading" className="text-2xl">{m.glanceHeading}</h2>
+        <div className="mt-3 overflow-x-auto" role="region" aria-label={m.tableAria} tabIndex={0}>
           <table className="w-full min-w-[44rem] text-left">
-            <caption className="sr-only">The Sun’s size and brightness, sunrise length, direction and day length on each world</caption>
+            <caption className="sr-only">{m.caption}</caption>
             <thead className="text-sm text-muted">
               <tr>
-                <th scope="col" className="py-2 pr-3 font-medium">World</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Sun’s width</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Sunlight vs Earth</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Sunrise lasts</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Rises in the</th>
-                <th scope="col" className="py-2 font-medium">Sunrise to sunrise</th>
+                <th scope="col" className="py-2 pr-3 font-medium">{m.cols.world}</th>
+                <th scope="col" className="py-2 pr-3 font-medium">{m.cols.width}</th>
+                <th scope="col" className="py-2 pr-3 font-medium">{m.cols.light}</th>
+                <th scope="col" className="py-2 pr-3 font-medium">{m.cols.lasts}</th>
+                <th scope="col" className="py-2 pr-3 font-medium">{m.cols.rises}</th>
+                <th scope="col" className="py-2 font-medium">{m.cols.day}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map(({ w, sun, riseSec, rises }) => (
                 <tr key={w.id} className="border-t border-border">
                   <th scope="row" className="py-2 pr-3 font-normal">{w.name}</th>
-                  <td className="py-2 pr-3 tabular-nums">{sunArcmin(SKIES[w.id]!.au) >= 10 ? Math.round(sunArcmin(SKIES[w.id]!.au)) : sunArcmin(SKIES[w.id]!.au).toFixed(1)}′ ({pct(sun.vsEarth)})</td>
+                  <td className="py-2 pr-3 tabular-nums">{sunArcmin(SKIES[w.id]!.au) >= 10 ? Math.round(sunArcmin(SKIES[w.id]!.au)) : n(sunArcmin(SKIES[w.id]!.au), 1)}′ ({pct(sun.vsEarth)})</td>
                   <td className="py-2 pr-3 tabular-nums">{pct(sun.brightness)}</td>
-                  <td className="py-2 pr-3 tabular-nums">{formatSpan(riseSec)}</td>
-                  <td className="py-2 pr-3">{rises}</td>
+                  <td className="py-2 pr-3 tabular-nums">{span(riseSec)}</td>
+                  <td className="py-2 pr-3">{rises === 'east' ? m.east : m.west}</td>
                   <td className="py-2 tabular-nums">{hours(w.dayHours)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 max-w-prose text-sm text-muted">
-          Width in arcminutes (′); the Sun is about 32′ across from Earth. “Sunrise lasts” is how long the whole disc takes to clear the horizon seen from the
-          equator, from the Sun’s width and the length of a day; farther from the equator the Sun rises at a slant and takes longer. On Earth, air bends the
-          light and adds a little.
-        </p>
+        <p className="mt-2 max-w-prose text-sm text-muted">{m.tableNote}</p>
       </section>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -100,32 +96,43 @@ export default function SunriseOtherPlanetsPage() {
               <div>
                 <h2 id={`${w.id}-h`} className="text-xl">{w.name}</h2>
                 <p className="text-sm text-muted">
-                  Sun {sun.vsEarth >= 1 ? `${sun.vsEarth.toFixed(1)}×` : `${(sun.vsEarth * 100).toFixed(0)}% as`} wide, {sun.brightness >= 1 ? `${sun.brightness.toFixed(1)}× as bright` : `${(sun.brightness * 100).toFixed(sun.brightness < 0.01 ? 2 : 0)}% as bright`} as from Earth
+                  {m.cardSun(
+                    sun.vsEarth >= 1 ? `${n(sun.vsEarth, 1)}×` : pctSign(n(sun.vsEarth * 100, 0)),
+                    sun.vsEarth >= 1,
+                    sun.brightness >= 1 ? `${n(sun.brightness, 1)}×` : pctSign(n(sun.brightness * 100, sun.brightness < 0.01 ? 2 : 0)),
+                    sun.brightness >= 1,
+                  )}
                 </p>
               </div>
             </div>
             <p className="mt-3">{sky}</p>
             <p className="mt-2 text-sm text-muted">
-              Sunrise to sunrise: {hours(w.dayHours)}
-              {solidSurface ? '' : ' (cloud tops)'}. The Sun’s disc takes {formatSpan(riseSec)} to rise at the equator
-              {w.id === 'earth' || w.id === 'moon' ? '' : `, and shines like ${Math.round(sunVsFullMoon(SKIES[w.id]!.au)).toLocaleString('en-US')} of our full Moons`}.
+              {m.cardDay(
+                hours(w.dayHours),
+                !solidSurface,
+                span(riseSec),
+                w.id === 'earth' || w.id === 'moon' ? null : en ? Math.round(sunVsFullMoon(SKIES[w.id]!.au)).toLocaleString('en-US') : f.int(Math.round(sunVsFullMoon(SKIES[w.id]!.au))),
+              )}
             </p>
           </section>
         ))}
       </div>
-      <p className="mt-3 text-sm text-muted">The small discs show the Sun’s size to scale, against Earth’s Sun drawn at a fixed size.</p>
+      <p className="mt-3 text-sm text-muted">{m.discNote}</p>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Why skies differ</h2>
-        <p className="mt-3">
-          The colour of a sky depends on what the air is made of and what floats in it. Earth’s nitrogen and oxygen scatter blue light. On Mars, dust grains about the
-          size of cigarette smoke scatter red light across the sky but let blue light through near the Sun, so the colours of Earth’s sky are swapped.
-        </p>
-        <p className="mt-3">
-          Compare your <Link to="/planet-weight-age">weight and age on other planets</Link>, and see sunrise here on <Link to="/sunrise-sunset">sunrise and sunset times</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Sun sizes and brightness from average orbital distance (the Moon’s is Earth’s); day lengths from NASA’s Planetary Fact Sheet. The full Moon taken as 14 magnitudes fainter than the Sun.</p>
+        <h2 className="text-2xl">{m.whyHeading}</h2>
+        <p className="mt-3">{m.why}</p>
+        {en ? (
+          <p className="mt-3">
+            Compare your <Link to="/planet-weight-age">weight and age on other planets</Link>, and see sunrise here on <Link to="/sunrise-sunset">sunrise and sunset times</Link>.
+          </p>
+        ) : (
+          <p className="mt-3">{m.links.map((x, i) => (x.to ? <Link key={i} to={x.to}>{x.text}</Link> : x.text))}</p>
+        )}
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

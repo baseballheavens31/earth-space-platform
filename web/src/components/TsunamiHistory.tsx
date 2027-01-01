@@ -6,6 +6,12 @@ import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
 import { USGS_BASE } from '../lib/config';
 import { formatRelative } from '../lib/format';
+import { useI18n } from '../i18n/useLocale';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { TSUNAMI_MESSAGES } from '../i18n/messages/tsunamis';
+import { QUAKE_MESSAGES, isQuakeLocale, quakePlace } from '../i18n/messages/quakes';
+import { placeEs } from '../lib/es';
+import { ago, LocalFreshness } from '../i18n/batches/t11Ui';
 import {
   bulletinFor,
   dateWords,
@@ -29,6 +35,36 @@ const LEVEL: Record<string, string> = {
 
 const ext = (label: string) => <span className="sr-only"> ({label}opens in a new tab)</span>;
 
+/** Words and formats for the tsunami page's language. English keeps lib/tsunamiHistory's own wording. */
+function useWords() {
+  const { locale, f } = useI18n();
+  const m = TSUNAMI_MESSAGES[locale];
+  const en = locale === 'en';
+  const x = (label = '') => (en ? ext(label) : <span className="sr-only"> {m.newTab}</span>);
+  const wave = (v: number | null) => (en ? waveWords(v) : v === null ? m.notMeasured : m.wave(v, f.num));
+  const date = (e: TsunamiEvent) => (en ? dateWords(e) : dateIn(locale, e));
+  const int = (n: number) => (en ? n.toLocaleString('en-US') : f.int(n));
+  const when = (iso: string, nowMs: number) => (en ? formatRelative(iso, nowMs) : ago(locale, iso, nowMs));
+  const num = (n: number, d: number) => (en ? n.toFixed(d) : f.num(n, d));
+  return { locale, en, m, x, wave, date, int, num, when };
+}
+
+/** "6 de febrero de 2010", "Februar 2010", "1883" in the page's language. */
+function dateIn(locale: Locale, e: TsunamiEvent): string {
+  const [y, mo, d] = e.date.split('-').map(Number);
+  if (!mo) return String(y);
+  const t = Date.UTC(y!, mo - 1, d || 1);
+  const opts: Intl.DateTimeFormatOptions = d ? { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { month: 'long', year: 'numeric', timeZone: 'UTC' };
+  const s = new Intl.DateTimeFormat(LOCALES[locale].intl, opts).format(t);
+  return locale === 'fr' && d === 1 ? s.replace(/^1 /, '1er ') : s;
+}
+
+/** USGS place text in the page's language ("12 km SSW of Ojai, CA" and the like). */
+function placeIn(locale: Locale, place: string): string {
+  if (locale === 'es') return placeEs(place);
+  return isQuakeLocale(locale) ? quakePlace(place, QUAKE_MESSAGES[locale]) : place;
+}
+
 function useHistory() {
   return usePolled(
     useCallback((s: AbortSignal) => fetchCached('ncei-tsunamis', s), []),
@@ -38,6 +74,8 @@ function useHistory() {
 }
 
 export function QuakeCheck({ bulletins, nowMs }: { bulletins: TsunamiBulletin[] | null; nowMs: number }) {
+  const w = useWords();
+  const { m, en } = w;
   const quakes = usePolled(
     useCallback(async (signal: AbortSignal) => {
       const f = await fetchUsgsFeed('4.5', 'week', { baseUrl: USGS_BASE, signal });
@@ -63,21 +101,27 @@ export function QuakeCheck({ bulletins, nowMs }: { bulletins: TsunamiBulletin[] 
   return (
     <section aria-labelledby="check-heading" className="mt-14" id="quake-check">
       <h2 id="check-heading" className="text-3xl">
-        Did this week’s big earthquakes cause a tsunami?
+        {m.checkHeading}
       </h2>
-      <p className="mt-2 max-w-3xl text-muted">
-        Every earthquake of magnitude 6.5 or more in the past 7 days, with what the US warning centres said about it and whether NOAA has
-        recorded a tsunami.
-      </p>
-      {quakes.loading && !quakes.data && <p className="mt-3 text-muted">Loading this week’s earthquakes…</p>}
+      <p className="mt-2 max-w-3xl text-muted">{m.checkIntro}</p>
+      {quakes.loading && !quakes.data && <p className="mt-3 text-muted">{m.loadingQuakes}</p>}
       {quakes.error && !quakes.data && (
         <p className="mt-3">
-          This week’s earthquakes didn’t load. They are also on the <Link to="/earthquakes">earthquakes page</Link>.
+          {en ? (
+            <>
+              This week’s earthquakes didn’t load. They are also on the <Link to="/earthquakes">earthquakes page</Link>.
+            </>
+          ) : (
+            <>
+              {m.quakesFailed}
+              <Link to={m.quakesLink.to}>{m.quakesLink.text}</Link>.
+            </>
+          )}
         </p>
       )}
       {quakes.data && quakes.data.length === 0 && (
         <p className="mt-4 font-display text-2xl" id="quake-check-none">
-          No earthquake of magnitude 6.5 or more in the past 7 days.
+          {m.noQuakes}
         </p>
       )}
       {quakes.data && quakes.data.length > 0 && (
@@ -88,35 +132,40 @@ export function QuakeCheck({ bulletins, nowMs }: { bulletins: TsunamiBulletin[] 
             return (
               <li key={q.id} className="border-l-4 border-border bg-surface px-5 py-4">
                 <p className="font-display text-xl">
-                  <Link to={`/earthquakes/${encodeURIComponent(q.id)}`}>
-                    M{q.magnitude.toFixed(1)} {q.title}
-                  </Link>
+                  {en ? (
+                    <Link to={`/earthquakes/${encodeURIComponent(q.id)}`}>
+                      M{q.magnitude.toFixed(1)} {q.title}
+                    </Link>
+                  ) : (
+                    `M${w.num(q.magnitude, 1)} ${placeIn(w.locale, q.title)}`
+                  )}
                 </p>
                 <p className="text-sm text-muted">
-                  {formatRelative(q.occurredAt, nowMs)}
-                  {q.depthKm !== null ? `, ${Math.round(q.depthKm)} km deep` : ''}
-                  {q.undersea ? ', under the sea' : ', on land or near the coast'}
+                  {w.when(q.occurredAt, nowMs)}
+                  {q.depthKm !== null ? m.deep(Math.round(q.depthKm)) : ''}
+                  {q.undersea ? m.undersea : m.onLand}
                 </p>
                 <p className="mt-2">
                   {b ? (
                     <>
-                      {b.center} issued {LEVEL[b.level] ?? 'a bulletin'}.{' '}
+                      {en ? `${b.center} issued ${LEVEL[b.level] ?? 'a bulletin'}.` : m.issuedBy(b.center, m.levelIn[b.level])}{' '}
                       {b.bulletinUrl && (
-                        <a href={b.bulletinUrl} target="_blank" rel="noreferrer">
-                          Read it{ext('')}
+                        <a href={b.bulletinUrl} target="_blank" rel="noreferrer" hrefLang={en ? undefined : 'en'}>
+                          {en ? 'Read it' : m.readIt}
+                          {w.x()}
                         </a>
                       )}
                     </>
                   ) : (
-                    'No US warning centre bulletin from the hours after it is on file here. The centres keep only their latest bulletin, so check the national agency for that coast (below).'
+                    m.noBulletin
                   )}
                 </p>
                 {rec && (
                   <p className="mt-1 font-medium">
-                    NOAA recorded a tsunami: highest wave {waveWords(rec.maxWaterM)}
-                    {rec.deaths ? `, ${rec.deaths.toLocaleString('en-US')} deaths` : ''}.{' '}
-                    <a href={nceiUrl(rec.id)} target="_blank" rel="noreferrer" className="font-normal">
-                      NOAA record{ext('')}
+                    {m.recorded(w.wave(rec.maxWaterM), rec.deaths ? w.int(rec.deaths) : null)}{' '}
+                    <a href={nceiUrl(rec.id)} target="_blank" rel="noreferrer" className="font-normal" hrefLang={en ? undefined : 'en'}>
+                      {m.noaaRecord}
+                      {w.x()}
                     </a>
                   </p>
                 )}
@@ -125,10 +174,7 @@ export function QuakeCheck({ bulletins, nowMs }: { bulletins: TsunamiBulletin[] 
           })}
         </ul>
       )}
-      <p className="mt-3 max-w-3xl text-sm text-muted">
-        “Under the sea” is the USGS tsunami flag: the quake was in an ocean region and big enough for warning centres to assess. It does not
-        mean a tsunami happened. NOAA adds confirmed tsunamis after review, often days later.
-      </p>
+      <p className="mt-3 max-w-3xl text-sm text-muted">{m.flagNote}</p>
     </section>
   );
 }
@@ -145,19 +191,21 @@ const CENTRES: { where: string; who: string; url: string }[] = [
 ];
 
 export function TsunamiCentres() {
+  const { m, en, x } = useWords();
+  const list = en ? CENTRES : CENTRES.map((c, i) => ({ ...c, ...m.centres[i]! }));
   return (
     <section aria-labelledby="centres-heading" className="mt-14" id="centres">
       <h2 id="centres-heading" className="text-3xl">
-        Outside the US: the official warning centre for your coast
+        {m.centresHeading}
       </h2>
-      <p className="mt-2 max-w-3xl text-muted">Warnings for other coasts come from national agencies. These are the ones to follow.</p>
+      <p className="mt-2 max-w-3xl text-muted">{m.centresIntro}</p>
       <ul className="mt-4 grid list-none gap-x-10 gap-y-4 p-0 sm:grid-cols-2">
-        {CENTRES.map((c) => (
-          <li key={c.where} className="border-t border-border pt-3">
+        {list.map((c) => (
+          <li key={c.url} className="border-t border-border pt-3">
             <span className="block text-sm text-muted">{c.where}</span>
             <a href={c.url} target="_blank" rel="noreferrer" className="font-medium">
               {c.who}
-              {ext('')}
+              {x()}
             </a>
           </li>
         ))}
@@ -167,48 +215,49 @@ export function TsunamiCentres() {
 }
 
 function HistoryTable({ id, caption, rows, showDeaths }: { id: string; caption: string; rows: TsunamiEvent[]; showDeaths: boolean }) {
+  const { m, en, x, wave, date, int, num } = useWords();
   return (
-    <div className="mt-4 overflow-x-auto" role="region" aria-label={`${caption}, scrollable`} tabIndex={0}>
+    <div className="mt-4 overflow-x-auto" role="region" aria-label={m.scrollable(caption)} tabIndex={0}>
       <table className="w-full min-w-[640px] border-collapse text-left text-sm tabular-nums" id={id}>
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-border text-muted">
             <th scope="col" className="py-2 pr-3 font-normal">
-              Date
+              {m.cols.date}
             </th>
             <th scope="col" className="py-2 pr-3 font-normal">
-              Where
+              {m.cols.where}
             </th>
             <th scope="col" className="py-2 pr-3 font-normal">
-              Cause
+              {m.cols.cause}
             </th>
             <th scope="col" className="py-2 pr-3 font-normal">
-              Highest wave
+              {m.cols.wave}
             </th>
             <th scope="col" className="py-2 font-normal">
-              {showDeaths ? 'Deaths' : 'Deaths, if any'}
+              {showDeaths ? m.cols.deaths : m.cols.deathsAny}
             </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((e) => (
             <tr key={e.id} className="border-b border-border/60">
-              <td className="py-2 pr-3 whitespace-nowrap">{dateWords(e)}</td>
+              <td className="py-2 pr-3 whitespace-nowrap">{date(e)}</td>
               <th scope="row" className="py-2 pr-3 text-left font-medium">
                 <a href={nceiUrl(e.id)} target="_blank" rel="noreferrer">
                   {e.place || e.country}
-                  {ext('NOAA record, ')}
+                  {x('NOAA record, ')}
                 </a>
                 {e.place && e.country && !e.place.includes(e.country) && (
                   <span className="block text-xs font-normal text-muted">{e.country}</span>
                 )}
               </th>
               <td className="py-2 pr-3">
-                {e.cause}
-                {e.eqMagnitude !== null ? `, M${e.eqMagnitude.toFixed(1)}` : ''}
+                {en ? e.cause : (m.causes[e.cause] ?? e.cause)}
+                {e.eqMagnitude !== null ? `, M${num(e.eqMagnitude, 1)}` : ''}
               </td>
-              <td className="py-2 pr-3">{waveWords(e.maxWaterM)}</td>
-              <td className="py-2">{e.deaths ? e.deaths.toLocaleString('en-US') : <span className="text-muted">none reported</span>}</td>
+              <td className="py-2 pr-3">{wave(e.maxWaterM)}</td>
+              <td className="py-2">{e.deaths ? int(e.deaths) : <span className="text-muted">{m.noneReported}</span>}</td>
             </tr>
           ))}
         </tbody>
@@ -218,9 +267,10 @@ function HistoryTable({ id, caption, rows, showDeaths }: { id: string; caption: 
 }
 
 export function TsunamiRecords() {
+  const { m, en, wave, date, locale } = useWords();
   const hist = useHistory();
   const h = useMemo(() => (hist.data ? parseTsunamiHistory(hist.data.body) : null), [hist.data]);
-  if (hist.loading && !h) return <p className="mt-14 text-muted">Loading NOAA’s tsunami records…</p>;
+  if (hist.loading && !h) return <p className="mt-14 text-muted">{m.loadingRecords}</p>;
   if (!h) return null;
   const deadly = h.recent.filter((e) => (e.deaths ?? 0) > 0).length;
   const biggest = [...h.recent].sort((a, b) => (b.maxWaterM ?? 0) - (a.maxWaterM ?? 0))[0];
@@ -228,43 +278,54 @@ export function TsunamiRecords() {
     <>
       <section aria-labelledby="recent-heading" className="mt-14" id="recent-tsunamis">
         <h2 id="recent-heading" className="text-3xl">
-          Recent tsunamis worldwide
+          {m.recentHeading}
         </h2>
-        <p className="mt-2 max-w-3xl" id="recent-summary">
-          NOAA has recorded {h.recent.length} tsunamis since the start of {h.fromYear ?? 'the period'}.{' '}
-          {deadly === 0 ? 'None caused deaths.' : `${deadly} caused deaths.`} Most are small: a few centimetres on tide gauges.
-          {biggest && biggest.maxWaterM !== null
-            ? ` The highest wave was ${waveWords(biggest.maxWaterM)}, at ${biggest.place || biggest.country} ${biggest.date.length === 10 ? 'on' : 'in'} ${dateWords(biggest)}.`
-            : ''}
-        </p>
+        {en ? (
+          <p className="mt-2 max-w-3xl" id="recent-summary">
+            NOAA has recorded {h.recent.length} tsunamis since the start of {h.fromYear ?? 'the period'}.{' '}
+            {deadly === 0 ? 'None caused deaths.' : `${deadly} caused deaths.`} Most are small: a few centimetres on tide gauges.
+            {biggest && biggest.maxWaterM !== null
+              ? ` The highest wave was ${waveWords(biggest.maxWaterM)}, at ${biggest.place || biggest.country} ${biggest.date.length === 10 ? 'on' : 'in'} ${dateWords(biggest)}.`
+              : ''}
+          </p>
+        ) : (
+          <p className="mt-2 max-w-3xl" id="recent-summary">
+            {m.recentSummary(h.recent.length, h.fromYear, deadly)}
+            {biggest && biggest.maxWaterM !== null
+              ? m.highest(wave(biggest.maxWaterM), biggest.place || biggest.country, date(biggest), biggest.date.length === 10)
+              : ''}
+          </p>
+        )}
         <HistoryTable
           id="recent-table"
-          caption="Tsunamis recorded by NOAA in recent years, newest first"
+          caption={m.recentCaption}
           rows={h.recent.slice(0, 15)}
           showDeaths={false}
         />
         {hist.data && (
           <div className="mt-2">
-            <DataFreshness
-              fetchedAt={hist.data.fetchedAt}
-              generatedAt={null}
-              sourceName="NOAA NCEI Global Historical Tsunami Database"
-              copyStaleAfterMinutes={3 * 24 * 60}
-            />
+            {locale === 'en' ? (
+              <DataFreshness
+                fetchedAt={hist.data.fetchedAt}
+                generatedAt={null}
+                sourceName="NOAA NCEI Global Historical Tsunami Database"
+                copyStaleAfterMinutes={3 * 24 * 60}
+              />
+            ) : (
+              <LocalFreshness locale={locale} fetchedAt={hist.data.fetchedAt} sourceName={m.historySource} copyStaleAfterMinutes={3 * 24 * 60} />
+            )}
           </div>
         )}
       </section>
       <section aria-labelledby="deadly-heading" className="mt-14" id="deadliest">
         <h2 id="deadly-heading" className="text-3xl">
-          The deadliest tsunamis since 1900
+          {m.deadliestHeading}
         </h2>
-        <p className="mt-2 max-w-3xl text-muted">
-          Every tsunami since 1900 that killed 1,000 or more people, counting deaths from the waves rather than the earthquake. The 2004
-          Indian Ocean tsunami is listed under Indonesia, where it began; its deaths were across 14 countries.
-        </p>
-        <HistoryTable id="deadliest-table" caption="Tsunamis since 1900 that killed 1,000 or more people" rows={h.deadliest} showDeaths />
+        <p className="mt-2 max-w-3xl text-muted">{m.deadliestIntro}</p>
+        <HistoryTable id="deadliest-table" caption={m.deadliestCaption} rows={h.deadliest} showDeaths />
         <p className="mt-3 max-w-3xl text-sm text-muted">
-          Source: NOAA National Centers for Environmental Information, Global Historical Tsunami Database (doi:10.7289/V5PN93H7).
+          {m.recordSource}
+          {!en && ` ${m.placesNote}`}
         </p>
       </section>
     </>

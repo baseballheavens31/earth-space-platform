@@ -22,6 +22,7 @@ import { HAZARD_RISK_MESSAGES } from '../i18n/messages/hazardRisk';
 import { LOCAL_CLIMATE_MESSAGES } from '../i18n/messages/localClimate';
 import { SUPPORT_MESSAGES } from '../i18n/messages/support';
 import { T09_PAGES } from '../i18n/batches/t09';
+import { T11_PAGES } from '../i18n/batches/t11Routes';
 import type { RouteMeta } from './routeMeta';
 import { T12_PAGES } from '../i18n/batches/t12.meta';
 import { T10_SIMPLE } from '../i18n/batches/t10';
@@ -59,6 +60,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
   // translation batches
   ...T12_PAGES,
+  ...T11_PAGES,
 ];
 
 export const simpleRoutes = (): RouteMeta[] =>
