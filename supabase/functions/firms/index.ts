@@ -5,7 +5,7 @@
 //
 // GET /functions/v1/firms?lat=34.05&lon=-118.24
 // -> { csv: { VIIRS_NOAA20_NRT: "...", VIIRS_SNPP_NRT: "..." }, box: [w,s,e,n], fetchedAt }
-//    The last 24 hours of VIIRS detections in a box about 150 km from the point. The point is rounded to 0.5°
+//    VIIRS detections from today and yesterday (UTC) in a box about 150 km from the point. The point is rounded to 0.5°
 //    so one cached answer serves a whole area and exact locations are never sent on. The browser parses the CSV
 //    (web/src/lib/firms.ts, tested).
 const CORS = {
@@ -43,6 +43,8 @@ Deno.serve(async (req: Request) => {
   const hit = cache.get(ck);
   if (hit && Date.now() - hit.at < TTL_MS) return json(200, hit.body, { 'cache-control': 'public, max-age=900', 'x-cache': 'hit' });
 
+  // FIRMS counts day ranges in UTC calendar days from today, so 1 would miss last night early in the UTC day; ask for 2
+  // and let the page keep the last 24 hours (hotspotsNear).
   // About 150 km each way from the rounded point (1.5° of latitude; longitude widened by latitude, capped near the poles).
   const dLat = 1.5;
   const dLon = Math.min(10, 1.5 / Math.max(0.15, Math.cos((rl * Math.PI) / 180)));
@@ -53,7 +55,7 @@ Deno.serve(async (req: Request) => {
   try {
     const answers = await Promise.all(
       SOURCES.map((s) =>
-        fetch(`https://firms.modaps.eosdis.nasa.gov/api/area/csv/${encodeURIComponent(key)}/${s}/${box.join(',')}/1`, {
+        fetch(`https://firms.modaps.eosdis.nasa.gov/api/area/csv/${encodeURIComponent(key)}/${s}/${box.join(',')}/2`, {
           signal: AbortSignal.timeout(20_000),
         }),
       ),
