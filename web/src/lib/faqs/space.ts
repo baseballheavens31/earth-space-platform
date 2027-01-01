@@ -168,7 +168,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/people-in-space': [
     {
       q: 'How many people are in space right now?',
-      a: 'The number and names at the top of this page come from the current crew lists of the International Space Station, China’s Tiangong station and any other crewed flight. Usually there are between about 7 and 14 people in orbit.',
+      a: 'The number and names at the top of this page come from the current crew lists of the International Space Station, China’s Tiangong station and any other crewed flight. Usually about 10, on the two stations, and more while crews hand over; the record is 19 at once, in September 2024.',
     },
     {
       q: 'How long do astronauts stay on the ISS?',

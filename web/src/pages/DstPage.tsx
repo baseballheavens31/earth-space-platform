@@ -12,33 +12,15 @@ import { DST_MESSAGES } from '../i18n/messages/dst';
 import { countryIn } from '../i18n/cityLocale';
 import { sunDay } from '@esi/core/sky';
 import { placeForTimeZone, startOfLocalDay } from '../lib/places';
+import { dstGroups, ownZones } from '../lib/dstGroups';
 
 const COUNTRY_ZONES = zones as Record<string, string[]>;
 /** The country shown in the prerendered page for each language, before the visitor's own is known. */
 const DEFAULT: Record<Locale, string> = { en: 'US', es: 'ES', pt: 'BR', de: 'DE', fr: 'FR' };
 const countryOfZone = (tz: string) => Object.entries(COUNTRY_ZONES).find(([, z]) => z.includes(tz))?.[0] ?? null;
 
-interface Group {
-  zones: string[];
-  changes: ClockChange[];
-}
-/** Zones of a country grouped by identical changes over two years. */
-function groupsFor(country: string, year: number): Group[] {
-  const map = new Map<string, Group>();
-  for (const z of COUNTRY_ZONES[country] ?? []) {
-    let changes: ClockChange[];
-    try {
-      changes = [...clockChanges(z, year), ...clockChanges(z, year + 1)];
-    } catch {
-      continue;
-    }
-    const key = changes.map((c) => `${c.at.getTime()}:${c.from}:${c.to}`).join('|');
-    const g = map.get(key);
-    if (g) g.zones.push(z);
-    else map.set(key, { zones: [z], changes });
-  }
-  return [...map.values()].sort((a, b) => b.zones.length - a.zones.length);
-}
+/** Zones with one of our listed cities (New York, Los Angeles…) first, so the label names places people know. */
+const byFame = (z: string[]) => [...z].sort((a, b) => Number(!!placeForTimeZone(b)) - Number(!!placeForTimeZone(a)));
 const zoneLabel = (z: string) => z.split('/').slice(1).join(' / ').replace(/_/g, ' ') || z;
 
 export default function DstPage() {
@@ -61,7 +43,7 @@ export default function DstPage() {
   }, []);
   const country = COUNTRY_ZONES[asked] ? asked : (viewer ?? DEFAULT[locale]);
   const year = new Date(nowMs).getUTCFullYear();
-  const groups = useMemo(() => groupsFor(country, year), [country, year]);
+  const groups = useMemo(() => dstGroups(COUNTRY_ZONES[country] ?? [], year), [country, year]);
   const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
   const collator = useMemo(() => new Intl.Collator(intl), [intl]);
   const options = useMemo(
@@ -115,7 +97,7 @@ export default function DstPage() {
               <div key={g.zones.join()} className="mt-5 border-t border-border pt-3">
                 {(groups.length > 1 || g.zones.length > 1) && (
                   <p className="text-sm text-muted">
-                    {m.zone}: {g.zones.slice(0, 4).map(zoneLabel).join(', ')}
+                    {m.zone}: {byFame(g.zones).slice(0, 4).map(zoneLabel).join(', ')}
                     {g.zones.length > 4 ? ` … (${m.sameRules(g.zones.length)})` : ''}
                   </p>
                 )}
@@ -141,6 +123,16 @@ export default function DstPage() {
               </div>
             ))
         )}
+        {groups.some((g) => g.changes.length) &&
+          groups
+            .filter((g) => !g.changes.length)
+            .map((g) => g.zones.filter(ownZones(country, COUNTRY_ZONES)))
+            .filter((z) => z.length)
+            .map((z) => (
+              <p key={z.join()} className="mt-5 border-t border-border pt-3">
+                {m.noChangeZones(byFame(z).map(zoneLabel).join(', '))}
+              </p>
+            ))}
       </section>
 
       <section aria-labelledby="notes" className="mt-12 max-w-prose">

@@ -51,7 +51,7 @@ const en: SpaceJunkMessages = {
   home: 'Home',
   parent: 'Spaceflight',
   crumb: 'Space junk',
-  title: 'How crowded is Earth’s orbit?',
+  title: 'Space junk: how crowded is Earth’s orbit?',
   lede: 'Every tracked object circling Earth, counted each day from the public catalog: working satellites, dead ones, spent rocket stages and fragments of debris.',
   loading: 'Counting objects in orbit…',
   unavailable: 'Satellite counts are unavailable',
