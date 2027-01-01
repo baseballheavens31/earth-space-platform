@@ -470,7 +470,7 @@ await step('natural events: filter by kind', async () => {
   const fire = await page.$$eval('button[aria-pressed]', (bs) => bs.findIndex((b) => b.textContent?.startsWith('Wildfires')));
   expect(fire >= 0, 'no wildfire filter');
   await (await page.$$('button[aria-pressed]'))[fire].click();
-  const headings = await page.$$eval('main section:not(#faq) h2', (els) => els.map((e) => e.textContent));
+  const headings = await page.$$eval('main section:not(#faq):not([aria-labelledby="kinds-heading"]) h2', (els) => els.map((e) => e.textContent));
   expect(headings.length === 1 && headings[0] === 'Wildfires', `headings after filter: ${headings.join(', ')}`);
 });
 
@@ -750,7 +750,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 31, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 113, 'Spanish hub links (31 before the 31 Dec batches)');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
