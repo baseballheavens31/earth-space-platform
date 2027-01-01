@@ -12,7 +12,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Nunca mires al Sol sin protección adecuada para los ojos, aunque esté casi todo cubierto: la parte descubierta puede quemar la retina sin causar dolor. Usa gafas de eclipse o un visor que cumpla la norma ISO 12312-2, o mira la imagen del Sol proyectada a través de un agujero pequeño. Las gafas de sol normales no protegen. | ☐ |
 | Brazilian Portuguese | Nunca olhe para o Sol sem proteção adequada para os olhos, mesmo com quase todo ele coberto: a parte descoberta pode queimar a retina sem causar dor. Use óculos de eclipse ou um visor que atenda à norma ISO 12312-2, ou veja a imagem do Sol projetada por um furinho. Óculos de sol comuns não protegem. | ☐ |
-| German | Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
+| German | Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
 | French | Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas. | ☐ |
 
 ## Eclipse: only during totality
@@ -56,7 +56,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Un eclipse de Luna se puede mirar a simple vista, con prismáticos o con telescopio, sin ningún peligro. Busca un lugar con buena vista de la Luna; un cielo oscuro ayuda poco, porque la Luna brilla hasta la fase más oscura. | ☐ |
 | Brazilian Portuguese | Um eclipse lunar pode ser visto a olho nu, com binóculos ou com telescópio, sem nenhum perigo. Procure um lugar com boa vista da Lua; céu escuro ajuda pouco, porque a Lua brilha até a fase mais escura. | ☐ |
-| German | Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
+| German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
 ## Eclipse list pages: safety paragraph
@@ -65,7 +65,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsEclipsesPage.tsx) | ☐ |
 | Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com óculos de sol comuns, binóculos ou o celular: até uma borda fina de Sol pode danificar a visão. Use óculos de eclipse que atendam à norma ISO 12312-2 ou projete a imagem por um furinho. Só durante os minutos de totalidade de um eclipse total é seguro olhar sem proteção, e é preciso colocá-la de volta assim que o Sol reaparece. Eclipses da Lua podem ser vistos sem nenhuma proteção, de toda a metade da Terra onde é noite. | ☐ |
-| German | Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
 | French | Ne regardez jamais directement le Soleil, ni avec des lunettes de soleil ordinaires, ni aux jumelles, ni avec un téléphone : même un mince croissant de Soleil peut abîmer la vue. Utilisez des lunettes d’éclipse conformes à la norme ISO 12312-2 ou projetez l’image à travers un petit trou. Ce n’est que pendant les minutes de totalité d’une éclipse totale qu’on peut regarder sans protection, et il faut la remettre dès que le Soleil réapparaît. Les éclipses de Lune s’observent sans aucune protection, depuis toute la moitié de la Terre où il fait nuit. | ☐ |
 
 ## Widget: eclipse glasses line
@@ -85,7 +85,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsTerremotosPage.tsx) | ☐ |
 | Brazilian Portuguese | No mundo acontecem em média cerca de 15 terremotos de magnitude 7 ou mais por ano. Ninguém consegue prever o dia e o lugar de um terremoto. Se sentir um tremor forte, siga as orientações da Defesa Civil. | ☐ |
-| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes. | ☐ |
+| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes. | ☐ |
 | French | Il se produit en moyenne une quinzaine de séismes de magnitude 7 ou plus par an dans le monde. Personne ne peut prédire le jour et le lieu d’un séisme. Si vous ressentez une forte secousse, suivez les consignes de la protection civile. | ☐ |
 
 ## Earthquakes: tsunami note
@@ -148,14 +148,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Site: not an official warning system
 
-**English:** Working title. Not an official warning system. In an emergency, follow your local authorities.
+**English:** Not an official warning system. In an emergency, follow your local authorities.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Nombre provisional. No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
-| Brazilian Portuguese | Nome provisório. Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
-| German | Arbeitstitel. Kein offizielles Warnsystem. Folge im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
-| French | Nom provisoire. Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
+| Spanish | No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
+| German | Kein offizielles Warnsystem. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
+| French | Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
 
 ## Place picker: privacy
 
@@ -165,8 +165,41 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Tu ubicación se usa para calcular y consultar lo que muestra esta página. Este sitio no la guarda. | ☐ |
 | Brazilian Portuguese | A sua localização é usada para calcular e consultar o que esta página mostra. Este site não a armazena. | ☐ |
-| German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
+| German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
+
+## Ozone layer: harmful ultraviolet light
+
+**English:** The ozone layer, 15 to 35 km up, absorbs most of the Sun’s harmful ultraviolet light. Every southern spring (September to November), chlorine and bromine from old refrigerants and sprays destroy ozone over Antarctica, thinning it into a “hole”. The 1987 Montreal Protocol phased those chemicals out, and the hole has been shrinking slowly since about 2000.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | La capa de ozono, entre 15 y 35 km de altura, absorbe la mayor parte de la luz ultravioleta dañina del Sol. Cada primavera austral (de septiembre a noviembre), el cloro y el bromo de antiguos refrigerantes y aerosoles destruyen el ozono sobre la Antártida y lo adelgazan hasta formar un «agujero». El Protocolo de Montreal de 1987 eliminó esas sustancias, y el agujero se reduce lentamente desde alrededor de 2000. | ☐ |
+| Brazilian Portuguese | A camada de ozônio, entre 15 e 35 km de altura, absorve a maior parte da luz ultravioleta nociva do Sol. Toda primavera do hemisfério sul (de setembro a novembro), o cloro e o bromo de antigos gases de geladeira e aerossóis destroem o ozônio sobre a Antártida e afinam a camada até formar um “buraco”. O Protocolo de Montreal, de 1987, eliminou essas substâncias, e o buraco vem diminuindo devagar desde por volta de 2000. | ☐ |
+| German | Die Ozonschicht in 15 bis 35 km Höhe schluckt den größten Teil des schädlichen UV-Lichts der Sonne. In jedem Südfrühling (September bis November) zerstören Chlor und Brom aus alten Kältemitteln und Sprays das Ozon über der Antarktis und dünnen die Schicht zu einem „Loch“ aus. Das Montrealer Protokoll von 1987 hat diese Stoffe verboten, und seit etwa 2000 schrumpft das Loch langsam. | ☐ |
+| French | La couche d’ozone, entre 15 et 35 km d’altitude, absorbe l’essentiel du rayonnement ultraviolet nocif du Soleil. Chaque printemps austral (de septembre à novembre), le chlore et le brome d’anciens réfrigérants et aérosols détruisent l’ozone au-dessus de l’Antarctique et l’amincissent en un « trou ». Le protocole de Montréal de 1987 a supprimé ces produits, et le trou rétrécit lentement depuis 2000 environ. | ☐ |
+
+## Ozone layer: everyday sunburn risk
+
+**English:** The hole is mainly over Antarctica, but ozone also matters for everyday sunburn risk: see the UV index for your place.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | El agujero está sobre todo sobre la Antártida, pero el ozono también influye en el riesgo diario de quemaduras solares: consulta el índice UV (en inglés) de tu lugar. | ☐ |
+| Brazilian Portuguese | O buraco fica principalmente sobre a Antártida, mas o ozônio também importa para o risco diário de queimadura de sol: veja o índice UV (em inglês) do seu lugar. | ☐ |
+| German | Das Loch liegt vor allem über der Antarktis, doch Ozon spielt auch für das tägliche Sonnenbrandrisiko eine Rolle: siehe UV-Index (auf Englisch) für Ihren Ort. | ☐ |
+| French | Le trou se situe surtout au-dessus de l’Antarctique, mais l’ozone compte aussi pour le risque quotidien de coup de soleil : consultez l’indice UV (en anglais) de votre lieu. | ☐ |
+
+## Planet conjunctions: low in bright twilight, binoculars (the Sun has just set or is about to rise)
+
+**English:** Low: you need a clear, flat horizon that way. The sky is still bright, so binoculars help. A pair east of the Sun shows in the evening sky after sunset; one west of it in the morning before sunrise. Pairs close to the Sun are low in twilight: look as soon as the sky darkens, with a clear horizon in that direction. Lower magnitudes are brighter; anything fainter than about 6 needs binoculars.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Bajo: necesitas un horizonte despejado y llano en esa dirección. El cielo aún está claro, así que unos prismáticos ayudan. Una pareja al este del Sol se ve en el cielo del anochecer, después de la puesta; una al oeste, por la mañana antes de la salida del Sol. Las parejas cercanas al Sol quedan bajas en el crepúsculo: mira en cuanto oscurezca, con el horizonte despejado en esa dirección. Cuanto más baja la magnitud, más brillo; lo que pase de 6 necesita prismáticos. | ☐ |
+| Brazilian Portuguese | Baixo: você precisa de um horizonte livre e plano nessa direção. O céu ainda está claro, então um binóculo ajuda. Um par a leste do Sol aparece no céu do anoitecer, depois do pôr do sol; um a oeste, de manhã, antes do nascer do sol. Pares perto do Sol ficam baixos no crepúsculo: olhe assim que o céu escurecer, com o horizonte livre nessa direção. Quanto menor a magnitude, maior o brilho; o que for mais fraco que cerca de 6 precisa de binóculo. | ☐ |
+| German | Tief: Sie brauchen in dieser Richtung einen freien, flachen Horizont. Der Himmel ist noch hell, ein Fernglas hilft. Ein Paar östlich der Sonne zeigt sich am Abendhimmel nach Sonnenuntergang, eines westlich von ihr am Morgen vor Sonnenaufgang. Paare nahe der Sonne stehen tief in der Dämmerung: Schauen Sie, sobald es dunkel wird, mit freiem Horizont in dieser Richtung. Kleinere Helligkeitswerte sind heller; alles schwächer als etwa 6 mag braucht ein Fernglas. | ☐ |
+| French | Bas : il faut un horizon dégagé et plat dans cette direction. Le ciel est encore clair, des jumelles aident. Un couple à l’est du Soleil se voit le soir après le coucher du Soleil ; un couple à l’ouest, le matin avant son lever. Les couples proches du Soleil sont bas dans le crépuscule : regardez dès que le ciel s’assombrit, avec un horizon dégagé dans cette direction. Plus la magnitude est basse, plus l’astre est brillant ; au-delà de 6 environ, il faut des jumelles. | ☐ |
 
 ## Also to review (not safety)
 
