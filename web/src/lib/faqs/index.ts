@@ -8,8 +8,17 @@ import { SKY } from './sky';
 import { SPACE } from './space';
 import { WEATHER } from './weather';
 import { TOOLS } from './tools';
+import { T01_FAQS } from '../../i18n/batches/t01Faqs';
 
-export const FAQS: Record<string, Faq[]> = { ...EARTH, ...SKY, ...SPACE, ...WEATHER, ...TOOLS };
+export const FAQS: Record<string, Faq[]> = {
+  ...EARTH,
+  ...SKY,
+  ...SPACE,
+  ...WEATHER,
+  ...TOOLS,
+  // translation batches
+  ...T01_FAQS,
+};
 
 export function faqFor(path: string): Faq[] {
   return FAQS[path] ?? [];

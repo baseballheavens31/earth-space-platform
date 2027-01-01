@@ -1,5 +1,9 @@
 import { Fragment, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { localeOfPath } from '../i18n/locales';
+
+/** FAQ heading in the page's language (translated pages have their own FAQ entries). */
+const FAQ_HEADING = { en: 'Questions people ask', es: 'Preguntas frecuentes', pt: 'Perguntas frequentes', de: 'Häufige Fragen', fr: 'Questions fréquentes' };
 import { faqFor, type Faq } from '../lib/faqs';
 
 /** "[text](/path)" becomes a site link, "[text](https://…)" an outside link; everything else is plain text. */
@@ -36,11 +40,12 @@ export function PageFaq({ path }: { path: string }) {
 
 /** The same section for questions a page works out itself (constellations, cities). */
 export function FaqSection({ items }: { items: Faq[] }) {
+  const locale = localeOfPath(useLocation().pathname);
   if (!items.length) return null;
   return (
     <section aria-labelledby="page-faq-heading" className="mt-16 max-w-prose" id="faq">
       <h2 id="page-faq-heading" className="text-3xl">
-        Questions people ask
+        {FAQ_HEADING[locale]}
       </h2>
       {items.map(({ q, a }) => (
         <div key={q} className="mt-6 border-t border-border pt-4">

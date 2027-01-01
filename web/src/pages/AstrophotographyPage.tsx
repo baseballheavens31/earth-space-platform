@@ -1,12 +1,20 @@
 import { useId } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { npf, pixelPitch, rule500, SENSORS } from '../lib/batch5';
 import { exposureTable, TARGETS, trailPixels } from '../lib/starTrails';
+import { richText } from '../components/PageFaq';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { LOCALES } from '../i18n/locales';
+import { ASTRO_PHOTO_MESSAGES } from '../i18n/messages/astrophotography';
+import { useI18n } from '../i18n/useLocale';
 
 export default function AstrophotographyPage() {
-  usePageTitle('500 rule and NPF rule calculator for star photos');
+  const { locale, f } = useI18n();
+  const m = ASTRO_PHOTO_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const plain = (n: number) => (locale === 'en' ? String(n) : new Intl.NumberFormat(LOCALES[locale].intl, { maximumFractionDigits: 3 }).format(n));
   const [sp, setSp] = useSearchParams();
   const ids = { s: useId(), f: useId(), n: useId(), mp: useId(), d: useId(), t: useId() };
   const sensor = SENSORS.find((s) => s.id === sp.get('s')) ?? SENSORS[0];
@@ -27,7 +35,7 @@ export default function AstrophotographyPage() {
   const trailNpf = ok ? trailPixels(tNpf, focal, pitch, dec) : 0;
   const rows = ok ? exposureTable(sensor, mp, fNum, dec) : [];
   const target = TARGETS.find((x) => x.dec === dec);
-  const secs = (t: number) => (t < 10 ? t.toFixed(1) : String(Math.round(t)));
+  const secs = (t: number) => (t < 10 ? f.num(t, 1) : f.int(t));
   const field = (id: string, label: string, k: string, value: number, step: number, min: number) => (
     <div>
       <label htmlFor={id} className="block text-sm font-medium">{label}</label>
@@ -38,80 +46,81 @@ export default function AstrophotographyPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Astrophotography calculator' }]}
-        title="500 rule and NPF rule calculator"
-        lede="The longest exposure you can use for sharp stars without a tracking mount, from your camera, lens and aperture, by the quick 500 rule and the more accurate NPF rule."
+        crumbs={[
+          { label: m.home, to: locale === 'en' ? '/' : `/${locale}` },
+          ...(m.crumbParent ? [{ label: m.crumbParent, to: '/stargazing-forecast' }] : []),
+          { label: m.crumb },
+        ]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <form className="mt-6 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
         <div>
-          <label htmlFor={ids.s} className="block text-sm font-medium">Camera sensor</label>
+          <label htmlFor={ids.s} className="block text-sm font-medium">{m.sensorLabel}</label>
           <select id={ids.s} value={sensor.id} onChange={(e) => set('s', e.target.value)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
             {SENSORS.map((s) => (
-              <option key={s.id} value={s.id}>{s.label}</option>
+              <option key={s.id} value={s.id}>{m.sensors[s.id][0]}</option>
             ))}
           </select>
         </div>
-        {field(ids.f, 'Focal length (mm)', 'f', focal, 1, 1)}
-        {field(ids.n, 'Aperture (f-number)', 'n', fNum, 0.1, 0.5)}
-        {field(ids.mp, 'Megapixels', 'mp', mp, 1, 1)}
+        {field(ids.f, m.focalLabel, 'f', focal, 1, 1)}
+        {field(ids.n, m.apertureLabel, 'n', fNum, 0.1, 0.5)}
+        {field(ids.mp, m.mpLabel, 'mp', mp, 1, 1)}
         <div>
-          <label htmlFor={ids.t} className="block text-sm font-medium">Aiming at</label>
+          <label htmlFor={ids.t} className="block text-sm font-medium">{m.aimLabel}</label>
           <select id={ids.t} value={target?.id ?? ''} onChange={(e) => { const x = TARGETS.find((y) => y.id === e.target.value); if (x) set('d', String(x.dec)); }} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
-            {!target && <option value="">Your own declination</option>}
+            {!target && <option value="">{m.ownDec}</option>}
             {TARGETS.map((x) => (
-              <option key={x.id} value={x.id}>{x.label}</option>
+              <option key={x.id} value={x.id}>{m.targets[x.id]}</option>
             ))}
           </select>
         </div>
-        {field(ids.d, 'Declination (°)', 'd', dec, 5, -90)}
+        {field(ids.d, m.decLabel, 'd', dec, 5, -90)}
       </form>
-      <p className="mt-2 text-sm text-muted">Stars near the celestial equator (declination 0°) move fastest, so 0° gives the safest time; stars near the poles barely move. Pick a target or type its declination.</p>
+      <p className="mt-2 text-sm text-muted">{m.decHint}</p>
 
       {ok && (
         <section aria-labelledby="res-heading" className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="border-l-4 border-trace bg-surface px-5 py-5">
-            <h2 id="res-heading" className="text-lg text-muted">NPF rule (sharp at full size)</h2>
-            <p className="mt-1 font-display text-5xl tabular-nums">{tNpf < 10 ? tNpf.toFixed(1) : Math.round(tNpf)} s</p>
-            <p className="mt-2 text-sm">Pixel pitch about {pitch.toFixed(1)} µm. Stars move about {trailNpf.toFixed(1)} pixels, little enough to stay round at full size.</p>
+            <h2 id="res-heading" className="text-lg text-muted">{m.npfHeading}</h2>
+            <p className="mt-1 font-display text-5xl tabular-nums">{secs(tNpf)} s</p>
+            <p className="mt-2 text-sm">{m.npfNote(f.num(pitch, 1), f.num(trailNpf, 1))}</p>
           </div>
           <div className="border-l-4 border-border bg-surface px-5 py-5">
-            <h2 className="text-lg text-muted">500 rule (fine for small prints and phones)</h2>
-            <p className="mt-1 font-display text-5xl tabular-nums">{t500 < 10 ? t500.toFixed(1) : Math.round(t500)} s</p>
-            <p className="mt-2 text-sm">Equivalent focal length {Math.round(focal * sensor.crop)} mm. Stars move about {trail500.toFixed(1)} pixels{trail500 > 4 ? ': short lines when you zoom in' : ''}.</p>
+            <h2 className="text-lg text-muted">{m.r500Heading}</h2>
+            <p className="mt-1 font-display text-5xl tabular-nums">{secs(t500)} s</p>
+            <p className="mt-2 text-sm">{m.r500Note(f.int(focal * sensor.crop), f.num(trail500, 1), trail500 > 4)}</p>
           </div>
         </section>
       )}
 
       {ok && (
         <section aria-labelledby="lens-heading" className="mt-10">
-          <h2 id="lens-heading" className="text-2xl">Every lens on this camera</h2>
-          <p className="mt-2 max-w-prose text-sm text-muted">
-            Longest exposures at f/{fNum} for {sensor.label.split(' (')[0]}, {mp} megapixels, aiming at declination {dec}°. The last column shows why the 500 rule trails:
-            it lets stars drift the same number of pixels whatever the lens.
-          </p>
+          <h2 id="lens-heading" className="text-2xl">{m.lensHeading}</h2>
+          <p className="mt-2 max-w-prose text-sm text-muted">{m.lensIntro(plain(fNum), m.sensors[sensor.id][1], plain(mp), plain(dec))}</p>
           <div className="mt-4 overflow-x-auto">
             <table className="min-w-[28rem] text-left tabular-nums">
-              <caption className="sr-only">Longest exposure by focal length</caption>
+              <caption className="sr-only">{m.lensCaption}</caption>
               <thead>
                 <tr className="border-b border-border text-sm text-muted">
-                  <th scope="col" className="py-2 pr-6 font-medium">Lens</th>
-                  <th scope="col" className="py-2 pr-6 font-medium">NPF rule</th>
-                  <th scope="col" className="py-2 pr-6 font-medium">500 rule</th>
-                  <th scope="col" className="py-2 font-medium">Drift at 500 rule</th>
+                  <th scope="col" className="py-2 pr-6 font-medium">{m.cols.lens}</th>
+                  <th scope="col" className="py-2 pr-6 font-medium">{m.cols.npf}</th>
+                  <th scope="col" className="py-2 pr-6 font-medium">{m.cols.r500}</th>
+                  <th scope="col" className="py-2 font-medium">{m.cols.drift}</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.focalMm} className={`border-b border-border ${r.focalMm === focal ? 'font-semibold' : ''}`}>
                     <th scope="row" className="py-2 pr-6 font-normal">
-                      <button type="button" onClick={() => set('f', String(r.focalMm))} className="underline decoration-dotted underline-offset-4 hover:text-accent" aria-label={`Use ${r.focalMm} mm`}>
+                      <button type="button" onClick={() => set('f', String(r.focalMm))} className="underline decoration-dotted underline-offset-4 hover:text-accent" aria-label={m.useLens(f.int(r.focalMm))}>
                         {r.focalMm} mm
                       </button>
                     </th>
                     <td className="py-2 pr-6">{secs(r.npfS)} s</td>
                     <td className="py-2 pr-6">{secs(r.rule500S)} s</td>
-                    <td className="py-2">{r.trail500Px.toFixed(1)} px</td>
+                    <td className="py-2">{f.num(r.trail500Px, 1)} px</td>
                   </tr>
                 ))}
               </tbody>
@@ -121,25 +130,15 @@ export default function AstrophotographyPage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Which rule to trust</h2>
-        <p className="mt-3">
-          Earth turns, so stars drift across your frame and smear into short lines if the shutter stays open too long. The 500 rule dates from film and ignores how
-          small modern pixels are, so on a high-resolution camera it gives trails you can see when you zoom in. The NPF rule, devised by Frédéric Michaud of the
-          Société Astronomique de France, includes pixel size and aperture and is the better guide for sharp stars.
-        </p>
-        <p className="mt-3">
-          Start at the NPF time with the lens wide open and ISO 1600 to 6400, focus on a bright star using live view, and use a two-second timer so pressing the
-          button doesn’t shake the camera. For a dark sky and the Milky Way, check the <Link to="/stargazing-forecast">stargazing forecast</Link> and <Link to="/moon-calendar">moon calendar</Link>.
-        </p>
-        <p className="mt-3">
-          Need longer than the table allows? Stack many short frames in free software, or use a star tracker, which turns the camera with the sky and allows minutes
-          per frame. For star trails, do the opposite: aim at the pole star and take frames back to back for an hour or more.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Formulas: 500 ÷ (focal length × crop factor); simplified NPF (35 × N + 30 × p) ÷ f, divided by cos(declination). Drift: the sky turns 15.04″ a second
-          (times cos declination), and each pixel covers 206.3 × p ÷ f arcseconds. Pixel size assumes a 3:2 sensor. Both rules are guides; test on your own camera.
-        </p>
+        <h2 className="text-2xl">{m.whichHeading}</h2>
+        {m.which.map((t) => (
+          <p key={t.slice(0, 24)} className="mt-3">
+            {richText(t)}
+          </p>
+        ))}
+        <p className="mt-3 text-sm text-muted">{m.formulas}</p>
       </section>
+      <LocaleNote />
     </div>
   );
 }

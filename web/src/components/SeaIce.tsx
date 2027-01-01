@@ -1,21 +1,32 @@
 import { useCallback, useMemo } from 'react';
 import { completedMinimums, minimumRank, parseSeaIce, seaIceVsAverage, type SeaIceHemisphere } from '@esi/core';
-import { DataFreshness } from './DataFreshness';
 import { ErrorState, LoadingBlock } from './States';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { FreshnessNote } from '../i18n/FreshnessNote';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { CLIMATE_MESSAGES } from '../i18n/messages/climate';
+import { useI18n } from '../i18n/useLocale';
 
 const W = 1000;
 const H = 260;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthsFor = (l: Locale) =>
+  l === 'en'
+    ? MONTHS_EN
+    : MONTHS_EN.map((_, i) => new Intl.DateTimeFormat(LOCALES[l].intl, { month: 'short', timeZone: 'UTC' }).format(Date.UTC(2001, i, 15)).replace(/\.$/, ''));
 const DAYS_BEFORE = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 /** Position in the year 0..365, with 29 February sharing 28 February's slot so leap years line up. */
 const doy = (md: string) => DAYS_BEFORE[Number(md.slice(0, 2)) - 1]! + Math.min(Number(md.slice(3, 5)), md.startsWith('02') ? 28 : 31) - 1;
-const fmtDay = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const mkm = (v: number) => `${v.toFixed(2)} million km²`;
+const fmtDayIn = (l: Locale, iso: string) => {
+  const s = new Date(`${iso}T12:00:00Z`).toLocaleDateString(l === 'en' ? 'en-GB' : LOCALES[l].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return l === 'fr' ? s.replace(/^1 /, '1er ') : s;
+};
 
 function HemisphereChart({ h, name }: { h: SeaIceHemisphere; name: string }) {
+  const { locale } = useI18n();
+  const ice = CLIMATE_MESSAGES[locale].ice;
+  const MONTHS = monthsFor(locale);
   const thisYear = h.lastDate.slice(0, 4);
   const lastYear = String(Number(thisYear) - 1);
   const ys = [...h.climatology.values(), ...h.recent.map((d) => d.extent)];
@@ -52,7 +63,7 @@ function HemisphereChart({ h, name }: { h: SeaIceHemisphere; name: string }) {
         <div
           className="paper relative h-60 flex-1 overflow-hidden"
           role="img"
-          aria-label={`${name} sea ice extent through the year: ${thisYear}, ${lastYear} and the 1981 to 2010 average. A summary is above the chart and yearly minimums are in a table below.`}
+          aria-label={ice.chartLabel(name, thisYear, lastYear)}
         >
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {DAYS_BEFORE.slice(1).map((d) => (
@@ -81,65 +92,54 @@ function HemisphereChart({ h, name }: { h: SeaIceHemisphere; name: string }) {
 }
 
 function Hemisphere({ h, which }: { h: SeaIceHemisphere; which: 'north' | 'south' }) {
-  const name = which === 'north' ? 'Arctic' : 'Antarctic';
+  const { locale, f } = useI18n();
+  const ice = CLIMATE_MESSAGES[locale].ice;
+  const name = ice.names[which];
+  const fmtDay = (iso: string) => fmtDayIn(locale, iso);
+  const num2 = (v: number) => (locale === 'en' ? v.toFixed(2) : f.num(v, 2));
+  const mkm = (v: number) => ice.mkm(num2(v));
   const now = seaIceVsAverage(h);
   const mins = useMemo(() => completedMinimums(h, which), [h, which]);
   const latestMin = mins.at(-1);
   const rank = latestMin ? minimumRank(mins, latestMin.year) : null;
   const lowest = [...mins].sort((a, b) => a.extent - b.extent)[0];
-  const ord = (n: number) => {
-    if (n === 1) return 'lowest';
-    const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : (({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th');
-    return `${n}${suffix} lowest`;
-  };
 
   return (
     <div>
       <h3 className="font-display text-2xl">{name}</h3>
       <p className="mt-2">
-        On {fmtDay(now.date)}, sea ice covered <strong>{mkm(now.extent)}</strong>
-        {now.difference !== null && (
-          <>
-            , {mkm(Math.abs(now.difference))} {now.difference < 0 ? 'below' : 'above'} the 1981 to 2010 average for that date
-          </>
-        )}
-        .
+        {ice.covered(fmtDay(now.date))} <strong>{mkm(now.extent)}</strong>
+        {now.difference !== null && ice.vsAverage(mkm(Math.abs(now.difference)), now.difference < 0)}.
       </p>
       <div className="mt-4">
         <HemisphereChart h={h} name={name} />
       </div>
       {latestMin && rank && lowest && (
         <p className="mt-3 text-muted">
-          The {latestMin.year} minimum was {mkm(latestMin.extent)} on {fmtDay(latestMin.date)}, the {ord(rank)} of {mins.length} years since
-          1979.
-          {lowest.year !== latestMin.year && (
-            <>
-              {' '}
-              The record low is {lowest.year}, at {mkm(lowest.extent)}.
-            </>
-          )}
+          {ice.minimum(latestMin.year, mkm(latestMin.extent), fmtDay(latestMin.date), rank, mins.length)}
+          {lowest.year !== latestMin.year && ice.record(lowest.year, mkm(lowest.extent))}
         </p>
       )}
       <details className="mt-3">
-        <summary className="cursor-pointer text-accent">Show every year's minimum</summary>
+        <summary className="cursor-pointer text-accent">{ice.showMinimums}</summary>
         <div
           className="mt-3 max-h-72 overflow-auto rounded-md border border-border"
           role="region"
-          aria-label={`${name} yearly minimums, scrollable`}
+          aria-label={ice.minRegion(name)}
           tabIndex={0}
         >
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">{name} sea ice: lowest daily extent each year</caption>
+            <caption className="sr-only">{ice.minCaption(name)}</caption>
             <thead className="sticky top-0 bg-surface-2 text-muted">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Year
+                  {ice.colYear}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Lowest extent (million km²)
+                  {ice.colLowest}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Date
+                  {ice.colDate}
                 </th>
               </tr>
             </thead>
@@ -147,7 +147,7 @@ function Hemisphere({ h, which }: { h: SeaIceHemisphere; which: 'north' | 'south
               {[...mins].reverse().map((m) => (
                 <tr key={m.year} className="border-t border-border">
                   <td className="px-3 py-1.5 tabular-nums">{m.year}</td>
-                  <td className="px-3 py-1.5 tabular-nums">{m.extent.toFixed(2)}</td>
+                  <td className="px-3 py-1.5 tabular-nums">{num2(m.extent)}</td>
                   <td className="px-3 py-1.5">{fmtDay(m.date)}</td>
                 </tr>
               ))}
@@ -160,6 +160,8 @@ function Hemisphere({ h, which }: { h: SeaIceHemisphere; which: 'north' | 'south
 }
 
 export function SeaIce() {
+  const { locale } = useI18n();
+  const ice = CLIMATE_MESSAGES[locale].ice;
   const res = usePolled(
     useCallback(async (signal: AbortSignal) => {
       const c = await fetchCached('nsidc-sea-ice', signal);
@@ -170,19 +172,19 @@ export function SeaIce() {
   );
   return (
     <>
-      {res.loading && <LoadingBlock className="mt-4" label="Loading sea ice data…" />}
+      {res.loading && <LoadingBlock className="mt-4" label={ice.loading} />}
       {!res.data && res.error && !res.loading && (
         <div className="mt-4">
-          <ErrorState title="Sea ice data is unavailable" message={res.error.message} onRetry={res.refresh} />
+          <ErrorState title={ice.unavailable} message={CLIMATE_MESSAGES[locale].retry ?? res.error.message} onRetry={res.refresh} />
         </div>
       )}
       {res.data && (
         <>
           <div className="mt-3">
-            <DataFreshness
+            <FreshnessNote
               fetchedAt={res.data.fetchedAt}
-              generatedAt={null}
-              sourceName="NSIDC Sea Ice Index (copied daily by our server)" copyStaleAfterMinutes={3000}
+              sourceName={ice.source}
+              copyStaleAfterMinutes={3000}
               refreshing={res.refreshing}
               onRefresh={res.refresh}
             />
@@ -196,9 +198,9 @@ export function SeaIce() {
               {Number(res.data.summary.north.lastDate.slice(0, 4)) - 1}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="inline-block w-6 border-t-2 border-dashed border-current" aria-hidden="true" /> 1981 to 2010 average
+              <span className="inline-block w-6 border-t-2 border-dashed border-current" aria-hidden="true" /> {ice.average}
             </span>
-            <span>Million km².</span>
+            <span>{ice.unit}</span>
           </div>
           <div className="mt-6 grid gap-12 lg:grid-cols-2">
             <Hemisphere h={res.data.summary.north} which="north" />
