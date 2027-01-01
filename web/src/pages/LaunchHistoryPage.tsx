@@ -23,44 +23,6 @@ const fmt = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   timeZoneName: 'short',
 });
-/** The orbits Launch Library names, lowest energy first. */
-const ORBITS: { name: string; height: string; what: string }[] = [
-  {
-    name: 'Low Earth Orbit (LEO)',
-    height: 'About 160 to 2,000 km up; one lap in about 90 minutes at 400 km',
-    what: 'The space stations, Starlink and most other satellite constellations',
-  },
-  {
-    name: 'Sun-Synchronous Orbit (SSO)',
-    height: 'About 500 to 800 km, tilted about 98° so it passes near both poles',
-    what: 'Earth-imaging and weather satellites: each place is passed over at the same local time every day',
-  },
-  {
-    name: 'Polar Orbit (PO)',
-    height: 'Low orbits crossing both poles',
-    what: 'Satellites that need to see the whole globe, including some spy and science satellites',
-  },
-  {
-    name: 'Medium Earth Orbit (MEO)',
-    height: '2,000 to 35,786 km; GPS flies at about 20,200 km, two laps a day',
-    what: 'Navigation satellites: GPS, Galileo, GLONASS and BeiDou',
-  },
-  {
-    name: 'Geostationary Transfer Orbit (GTO)',
-    height: 'A long ellipse from a few hundred km up to about 35,786 km',
-    what: 'A drop-off point: the satellite fires its own engine to circle at the top and become geostationary',
-  },
-  {
-    name: 'Geostationary Orbit (GEO)',
-    height: '35,786 km above the equator, one lap per day, so it hangs over one spot',
-    what: 'Television, communications and weather satellites such as GOES',
-  },
-  {
-    name: 'Lunar and heliocentric',
-    height: 'Leaving Earth for the Moon or an orbit around the Sun',
-    what: 'Moon landers and probes to planets and asteroids',
-  },
-];
 /** Launch date and time (UTC) and date alone, in the page's language. */
 const dateTimeIn = (l: Locale) =>
   l === 'en'
@@ -77,6 +39,11 @@ const dateTimeIn = (l: Locale) =>
       });
 const dateIn = (l: Locale) =>
   new Intl.DateTimeFormat(LOCALES[l].intl, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+/** A failure-rate bound as a percentage with `digits` decimals ("26%", "5.8%"; "26 %" in Spanish, German and French). */
+const boundPct = (x: number, digits: number, l: Locale) =>
+  l === 'en'
+    ? `${digits ? (x * 100).toFixed(digits) : Math.round(x * 100)}%`
+    : new Intl.NumberFormat(LOCALES[l].intl, { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
 const pct = (t: LaunchTally, l: Locale) => {
   const r = successRate(t);
   return r === null
@@ -361,68 +328,56 @@ export default function LaunchHistoryPage() {
           </ol>
         </>
       )}
-      {/* Orbit types and success rates: English only until translated. */}
-      {locale === 'en' && (
-        <>
-          <section className="mt-12">
-            <h2 id="orbits-heading" className="text-2xl">
-              Where the rockets go: orbit types
-            </h2>
-            <p className="mt-2 max-w-prose">
-              Each launch in the list gives its target orbit. Higher orbits take much more energy: a Falcon 9 can lift about 22.8 tonnes to
-              low Earth orbit but about 8.3 tonnes to geostationary transfer orbit (both without recovering the booster), so the same rocket
-              counts as a very different job depending on where it is going.
-            </p>
-            <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="orbits-heading" tabIndex={0}>
-              <table className="w-full min-w-[40rem] max-w-4xl text-left text-sm" id="orbit-types">
-                <caption className="sr-only">Orbit types: how high they are and what uses them</caption>
-                <thead className="text-muted">
-                  <tr>
-                    <th scope="col" className="py-1 pr-3 font-medium">
-                      Orbit
-                    </th>
-                    <th scope="col" className="py-1 pr-3 font-medium">
-                      Where it is
-                    </th>
-                    <th scope="col" className="py-1 font-medium">
-                      Used by
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ORBITS.map((o) => (
-                    <tr key={o.name} className="border-t border-border align-top">
-                      <th scope="row" className="py-1.5 pr-3 font-medium">
-                        {o.name}
-                      </th>
-                      <td className="py-1.5 pr-3">{o.height}</td>
-                      <td className="py-1.5">{o.what}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+      {/* Orbit types (lowest energy first, as Launch Library names them) and success rates. */}
+      <section className="mt-12">
+        <h2 id="orbits-heading" className="text-2xl">
+          {m.orbits.heading}
+        </h2>
+        <p className="mt-2 max-w-prose">{m.orbits.intro}</p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="orbits-heading" tabIndex={0}>
+          <table className="w-full min-w-[40rem] max-w-4xl text-left text-sm" id="orbit-types">
+            <caption className="sr-only">{m.orbits.caption}</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {m.orbits.cols[0]}
+                </th>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {m.orbits.cols[1]}
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  {m.orbits.cols[2]}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {m.orbits.rows.map((o) => (
+                <tr key={o.name} className="border-t border-border align-top">
+                  <th scope="row" className="py-1.5 pr-3 font-medium">
+                    {o.name}
+                  </th>
+                  <td className="py-1.5 pr-3">{o.height}</td>
+                  <td className="py-1.5">{o.what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <section aria-labelledby="rates-heading" className="mt-12 max-w-prose">
-            <h2 id="rates-heading" className="text-2xl">
-              What a success rate tells you
-            </h2>
-            <p className="mt-3">
-              A launch counts as a success when the payload reaches the orbit it was meant for. A partial failure is a rocket that reaches
-              space but leaves its payload in a lower or different orbit than planned, and it counts as a failure in the tables here. A
-              failed booster landing does not count against a launch: the landing happens after the payload is on its way.
-            </p>
-            <p className="mt-3">
-              A perfect record over a few flights says less than it seems. If a rocket has flown 10 times without a failure, its true
-              failure rate could still be as high as {Math.round(failureUpperBound(10) * 100)}% at 95% confidence; after 50 clean flights,
-              as high as {(failureUpperBound(50) * 100).toFixed(1)}%; after 300, about {(failureUpperBound(300) * 100).toFixed(0)}%. A rough
-              rule: divide 3 by the number of flights. New rockets also fail most often on their first few flights, so a young rocket’s
-              record is best judged over its latest launches.
-            </p>
-          </section>
-        </>
-      )}
+      <section aria-labelledby="rates-heading" className="mt-12 max-w-prose">
+        <h2 id="rates-heading" className="text-2xl">
+          {m.orbits.ratesHeading}
+        </h2>
+        <p className="mt-3">{m.orbits.rates}</p>
+        <p className="mt-3">
+          {m.orbits.small(
+            boundPct(failureUpperBound(10), 0, locale),
+            boundPct(failureUpperBound(50), 1, locale),
+            boundPct(failureUpperBound(300), 0, locale),
+          )}
+        </p>
+      </section>
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.aboutHeading}</h2>

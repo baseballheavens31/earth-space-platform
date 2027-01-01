@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { sunDay } from '@esi/core/sky';
 import { MonthNav, useMonthParam } from '../components/MonthNav';
 import { PageHeader } from '../components/PageHeader';
@@ -14,6 +13,7 @@ import { COMMON_MESSAGES } from '../i18n/messages/common';
 import { SUN_MESSAGES } from '../i18n/messages/sun';
 import { cityName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
+import { TwinLink } from '../i18n/batches/t10Ui';
 
 const hm = (min: number) => `${Math.floor(min / 60)}h ${String(Math.round(min % 60)).padStart(2, '0')}m`;
 
@@ -369,12 +369,17 @@ export default function SunriseSunsetPage() {
         <h2 className="text-2xl">{m.meaningHeading}</h2>
         <p className="mt-3">{m.meaning}</p>
         <p className="mt-3">{m.twilightNote}</p>
-        {locale === 'en' && (
-          <p className="mt-3">
-            For golden hour and blue hour see <Link to="/golden-hour">light and rainbows</Link>; for why days lengthen and shorten,{' '}
-            <Link to="/seasons">the seasons</Link>.
-          </p>
-        )}
+        <p className="mt-3">
+          {m.seeAlso[0]}
+          <TwinLink to="/golden-hour" locale={locale}>
+            {m.seeAlso[1]}
+          </TwinLink>
+          {m.seeAlso[2]}
+          <TwinLink to="/seasons" locale={locale}>
+            {m.seeAlso[3]}
+          </TwinLink>
+          {m.seeAlso[4]}
+        </p>
       </section>
       <LocaleNote />
     </div>

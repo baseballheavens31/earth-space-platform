@@ -21,6 +21,8 @@ const en = {
   skip: 'Skip to main content',
   chrome: {
     primaryNav: 'Primary',
+    footerNav: 'Footer',
+    breadcrumb: 'Breadcrumb',
     menu: 'Menu',
     more: 'More',
     fullSite: 'Full site in English',
@@ -74,6 +76,8 @@ const es: CommonMessages = {
   skip: 'Ir al contenido principal',
   chrome: {
     primaryNav: 'Principal',
+    footerNav: 'Pie de página',
+    breadcrumb: 'Ruta de navegación',
     menu: 'Menú',
     more: 'Más',
     fullSite: 'Sitio completo en inglés',
@@ -171,6 +175,8 @@ const pt: CommonMessages = {
   skip: 'Ir para o conteúdo principal',
   chrome: {
     primaryNav: 'Principal',
+    footerNav: 'Rodapé',
+    breadcrumb: 'Trilha de navegação',
     menu: 'Menu',
     more: 'Mais',
     fullSite: 'Site completo em inglês',
@@ -266,6 +272,8 @@ const de: CommonMessages = {
   skip: 'Zum Hauptinhalt springen',
   chrome: {
     primaryNav: 'Hauptnavigation',
+    footerNav: 'Fußzeile',
+    breadcrumb: 'Brotkrümelnavigation',
     menu: 'Menü',
     more: 'Mehr',
     fullSite: 'Gesamte Website auf Englisch',
@@ -361,6 +369,8 @@ const fr: CommonMessages = {
   skip: 'Aller au contenu principal',
   chrome: {
     primaryNav: 'Navigation principale',
+    footerNav: 'Pied de page',
+    breadcrumb: 'Fil d’Ariane',
     menu: 'Menu',
     more: 'Plus',
     fullSite: 'Site complet en anglais',

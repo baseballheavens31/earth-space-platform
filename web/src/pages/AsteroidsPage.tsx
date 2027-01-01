@@ -18,19 +18,15 @@ import { useI18n } from '../i18n/useLocale';
 
 const REFRESH_MS = 30 * 60_000;
 const AU_KM = 149_597_870.7;
-/** Reference distances from Earth's centre (Earth's radius, 6,371 km, added to heights above the ground). */
-const DISTANCES = [
-  { what: 'Asteroid 2020 VT4 on 13 November 2020, one of the closest known misses (about 400 km up)', km: 6_371 + 400 },
-  { what: 'Geostationary satellites (35,786 km up)', km: 6_378 + 35_786 },
-  { what: 'Apophis on 13 April 2029 (about 32,000 km up)', km: 6_371 + 32_000 },
-  { what: 'The Moon, on average', km: 384_400 },
-  { what: '0.05 au: this list’s limit and the “potentially hazardous” line', km: 0.05 * AU_KM },
-  { what: 'The Sun (1 au)', km: AU_KM },
-];
-const ldText = (km: number) => {
+/** Reference distances from Earth's centre (Earth's radius, 6,371 km, added to heights above the ground); labels in the messages' `close.rows`. */
+const DISTANCES_KM = [6_371 + 400, 6_378 + 35_786, 6_371 + 32_000, 384_400, 0.05 * AU_KM, AU_KM];
+const ldText = (km: number, l: Locale = 'en') => {
   const ld = km / LD_KM;
-  return ld < 1 ? ld.toFixed(ld < 0.05 ? 3 : 2) : ld < 100 ? ld.toFixed(1) : Math.round(ld).toLocaleString('en-US');
+  const digits = ld < 1 ? (ld < 0.05 ? 3 : 2) : ld < 100 ? 1 : 0;
+  if (l === 'en') return digits ? ld.toFixed(digits) : Math.round(ld).toLocaleString('en-US');
+  return new Intl.NumberFormat(LOCALES[l].intl, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(digits ? ld : Math.round(ld));
 };
+const kmText = (km: number, l: Locale) => Math.round(km).toLocaleString(l === 'en' ? 'en-US' : LOCALES[l].intl);
 const MAX_LD = 20;
 
 function midSizeM(a: CloseApproach): number {
@@ -289,83 +285,50 @@ export default function AsteroidsPage() {
         </>
       )}
 
-      {/* Distance scale and definitions: English only until translated. */}
-      {locale === 'en' && (
-        <section className="mt-14">
-          <h2 id="close-heading" className="text-3xl">
-            How close is close?
-          </h2>
-          <p className="mt-3 max-w-3xl">
-            Distances here are from the centre of the Earth, in lunar distances (LD): one LD is the Moon’s average distance,{' '}
-            {LD_KM.toLocaleString('en-US')} km. The list stops at 0.05 au, one twentieth of the Earth–Sun distance, because that is the line
-            astronomers use for “potentially hazardous”.
-          </p>
-          <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="close-heading" tabIndex={0}>
-            <table className="w-full max-w-3xl text-left text-sm" id="distance-scale">
-              <caption className="sr-only">Distances from Earth compared, in kilometres and lunar distances</caption>
-              <thead className="text-muted">
-                <tr>
-                  <th scope="col" className="py-1 pr-4 font-medium">
-                    What
+      {/* Distance scale and definitions. */}
+      <section className="mt-14">
+        <h2 id="close-heading" className="text-3xl">
+          {m.close.heading}
+        </h2>
+        <p className="mt-3 max-w-3xl">{m.close.intro(kmText(LD_KM, locale))}</p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-labelledby="close-heading" tabIndex={0}>
+          <table className="w-full max-w-3xl text-left text-sm" id="distance-scale">
+            <caption className="sr-only">{m.close.caption}</caption>
+            <thead className="text-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  {m.close.cols[0]}
+                </th>
+                <th scope="col" className="py-1 pr-4 font-medium">
+                  {m.close.cols[1]}
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  {m.close.cols[2]}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {DISTANCES_KM.map((km, i) => (
+                <tr key={km} className="border-t border-border">
+                  <th scope="row" className="py-1.5 pr-4 text-left font-normal">
+                    {m.close.rows[i]}
                   </th>
-                  <th scope="col" className="py-1 pr-4 font-medium">
-                    From Earth’s centre
-                  </th>
-                  <th scope="col" className="py-1 font-medium">
-                    Lunar distances
-                  </th>
+                  <td className="py-1.5 pr-4 tabular-nums">{kmText(km, locale)} km</td>
+                  <td className="py-1.5 tabular-nums">{ldText(km, locale)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {DISTANCES.map((d) => (
-                  <tr key={d.what} className="border-t border-border">
-                    <th scope="row" className="py-1.5 pr-4 text-left font-normal">
-                      {d.what}
-                    </th>
-                    <td className="py-1.5 pr-4 tabular-nums">{Math.round(d.km).toLocaleString('en-US')} km</td>
-                    <td className="py-1.5 tabular-nums">{ldText(d.km)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            <div className="border-t border-border pt-4">
-              <dt className="font-display text-xl">What “potentially hazardous” means</dt>
-              <dd className="mt-1 text-muted">
-                A label about the orbit, not a warning. An asteroid is potentially hazardous when its orbit comes within 0.05 au of Earth’s
-                orbit at some point (the minimum orbit intersection distance) and it is bright enough, absolute magnitude 22 or less, to be
-                roughly 140 metres or wider. Both have to be true. Most such asteroids will not come near Earth for centuries, because Earth
-                and the asteroid are rarely at that point of their orbits at the same time.
-              </dd>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {m.close.terms.map(([term, text]) => (
+            <div key={term} className="border-t border-border pt-4">
+              <dt className="font-display text-xl">{term}</dt>
+              <dd className="mt-1 text-muted">{text}</dd>
             </div>
-            <div className="border-t border-border pt-4">
-              <dt className="font-display text-xl">Near-Earth objects</dt>
-              <dd className="mt-1 text-muted">
-                Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth
-                asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of
-                the 140-metre ones, which could destroy a region, are not yet.
-              </dd>
-            </div>
-            <div className="border-t border-border pt-4">
-              <dt className="font-display text-xl">How NASA’s Sentry works</dt>
-              <dd className="mt-1 text-muted">
-                Every time a near-Earth object is observed, Sentry works out the range of orbits that fit all the sightings so far, follows
-                them 100 years ahead, and lists any that meet Earth, with the chance of each. ESA runs its own system, Aegis, and the two
-                lists are compared. An object is removed once new sightings rule out every possible impact.
-              </dd>
-            </div>
-            <div className="border-t border-border pt-4">
-              <dt className="font-display text-xl">The Torino scale in colours</dt>
-              <dd className="mt-1 text-muted">
-                White is 0, green is 1, yellow is 2 to 4 (worth astronomers’ attention), orange is 5 to 7 (threatening) and red is 8 to 10
-                (a certain collision). The highest rating any object has had is 4, for Apophis in December 2004, before older images found
-                later ruled out a hit in 2029.
-              </dd>
-            </div>
-          </dl>
-        </section>
-      )}
+          ))}
+        </dl>
+      </section>
       <LocaleNote />
     </div>
   );

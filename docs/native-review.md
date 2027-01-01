@@ -620,6 +620,39 @@ For each language, check that the wording is natural, correct for the audience (
 | German |  Achtung: Ab … gegen 15:00 Uhr fällt der Druck in drei Stunden um 5 hPa, ein Zeichen für einen Sturm oder eine kräftige Front. | ☐ |
 | French |  Attention à une chute brutale de 5 hPa en trois heures à partir de …, vers 15:00, signe d’une tempête ou d’un front actif. | ☐ |
 
+## Asteroids: what “potentially hazardous” means (a label, not a warning)
+
+**English:** What “potentially hazardous” means: A label about the orbit, not a warning. An asteroid is potentially hazardous when its orbit comes within 0.05 au of Earth’s orbit at some point (the minimum orbit intersection distance) and it is bright enough, absolute magnitude 22 or less, to be roughly 140 metres or wider. Both have to be true. Most such asteroids will not come near Earth for centuries, because Earth and the asteroid are rarely at that point of their orbits at the same time.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Qué significa «potencialmente peligroso»: Es una etiqueta sobre la órbita, no una alerta. Un asteroide es potencialmente peligroso cuando su órbita pasa en algún punto a menos de 0,05 ua de la órbita de la Tierra (la distancia mínima de intersección orbital) y es lo bastante brillante, con una magnitud absoluta de 22 o menos, como para medir unos 140 metros o más. Tienen que cumplirse las dos condiciones. La mayoría de estos asteroides no se acercarán a la Tierra en siglos, porque la Tierra y el asteroide rara vez están a la vez en ese punto de sus órbitas. | ☐ |
+| Brazilian Portuguese | O que quer dizer “potencialmente perigoso”: Um rótulo sobre a órbita, não um alerta. Um asteroide é potencialmente perigoso quando a órbita dele chega, em algum ponto, a menos de 0,05 ua da órbita da Terra (a distância mínima de interseção orbital) e ele é brilhante o bastante, com magnitude absoluta de 22 ou menos, para ter cerca de 140 metros ou mais. As duas condições precisam ser verdadeiras. A maioria desses asteroides não vai chegar perto da Terra por séculos, porque a Terra e o asteroide raramente estão nesse ponto das órbitas ao mesmo tempo. | ☐ |
+| German | Was „potenziell gefährlich“ bedeutet: Eine Angabe über die Bahn, keine Warnung. Ein Asteroid gilt als potenziell gefährlich, wenn seine Bahn der Erdbahn an irgendeiner Stelle näher als 0,05 AE kommt (der minimale Bahnabstand, englisch MOID) und er hell genug ist, mit einer absoluten Helligkeit von 22 mag oder weniger, um etwa 140 Meter oder größer zu sein. Beides muss zutreffen. Die meisten solchen Asteroiden kommen der Erde jahrhundertelang nicht nahe, weil Erde und Asteroid selten gleichzeitig an dieser Stelle ihrer Bahnen sind. | ☐ |
+| French | Ce que veut dire « potentiellement dangereux »: Une étiquette qui décrit l’orbite, pas une alerte. Un astéroïde est potentiellement dangereux quand son orbite passe, en un point, à moins de 0,05 ua de celle de la Terre (la distance minimale d’intersection des orbites) et qu’il est assez brillant, de magnitude absolue 22 ou moins, pour mesurer environ 140 mètres ou plus. Les deux conditions doivent être réunies. La plupart de ces astéroïdes ne s’approcheront pas de la Terre avant des siècles, car la Terre et l’astéroïde se trouvent rarement en même temps à ce point de leurs orbites. | ☐ |
+
+## Asteroids: near-Earth objects and the damage they could cause
+
+**English:** Near-Earth objects: Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the 140-metre ones, which could destroy a region, are not yet.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Objetos cercanos a la Tierra: Cualquier asteroide o cometa cuya órbita lo acerque a menos de 1,3 ua del Sol, algo más allá de la órbita terrestre. Se conocen más de 35.000 asteroides cercanos a la Tierra. Se cree que ya se han encontrado casi todos los de 1 km o más, que podrían causar daños en todo el planeta; la mayoría de los de 140 metros, que podrían destruir una región, todavía no. | ☐ |
+| Brazilian Portuguese | Objetos próximos da Terra: Qualquer asteroide ou cometa cuja órbita o leve a menos de 1,3 ua do Sol, um pouco além da órbita da Terra. Já se conhecem mais de 35.000 asteroides próximos da Terra. Acredita-se que quase todos os de 1 km ou mais, que poderiam causar danos no mundo inteiro, já foram encontrados; a maioria dos de 140 metros, que poderiam destruir uma região, ainda não. | ☐ |
+| German | Erdnahe Objekte: Jeder Asteroid und jeder Komet, dessen Bahn ihn der Sonne näher als 1,3 AE bringt, also bis knapp außerhalb der Erdbahn. Über 35.000 erdnahe Asteroiden sind bekannt. Die mit 1 km und mehr, die weltweit Schäden anrichten könnten, gelten als fast vollständig entdeckt; die meisten 140-Meter-Objekte, die eine ganze Region zerstören könnten, noch nicht. | ☐ |
+| French | Géocroiseurs: Tout astéroïde ou comète dont l’orbite l’amène à moins de 1,3 ua du Soleil, un peu au-delà de l’orbite terrestre. On connaît plus de 35 000 astéroïdes géocroiseurs. On pense avoir trouvé presque tous ceux de 1 km et plus, qui pourraient causer des dégâts à l’échelle mondiale ; la plupart de ceux de 140 mètres, qui pourraient détruire une région, restent à découvrir. | ☐ |
+
+## Asteroids: the Torino scale colours
+
+**English:** The Torino scale in colours: White is 0, green is 1, yellow is 2 to 4 (worth astronomers’ attention), orange is 5 to 7 (threatening) and red is 8 to 10 (a certain collision). The highest rating any object has had is 4, for Apophis in December 2004, before older images found later ruled out a hit in 2029.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los colores de la escala de Turín: El blanco es 0, el verde es 1, el amarillo va de 2 a 4 (merece la atención de los astrónomos), el naranja de 5 a 7 (amenazante) y el rojo de 8 a 10 (colisión segura). La calificación más alta que ha tenido un objeto es 4, para Apophis en diciembre de 2004, hasta que imágenes más antiguas encontradas después descartaron un impacto en 2029. | ☐ |
+| Brazilian Portuguese | As cores da escala de Turim: Branco é 0, verde é 1, amarelo vai de 2 a 4 (merece a atenção dos astrônomos), laranja de 5 a 7 (ameaçador) e vermelho de 8 a 10 (colisão certa). A maior classificação que um objeto já teve foi 4, para o Apophis em dezembro de 2004, antes que imagens mais antigas, encontradas depois, descartassem um impacto em 2029. | ☐ |
+| German | Die Farben der Turiner Skala: Weiß ist 0, Grün 1, Gelb 2 bis 4 (verdient die Aufmerksamkeit von Astronomen), Orange 5 bis 7 (bedrohlich) und Rot 8 bis 10 (sicherer Zusammenstoß). Die höchste Einstufung, die ein Objekt je hatte, war 4, für Apophis im Dezember 2004, bevor später gefundene ältere Aufnahmen einen Einschlag im Jahr 2029 ausschlossen. | ☐ |
+| French | Les couleurs de l’échelle de Turin: Blanc pour 0, vert pour 1, jaune de 2 à 4 (mérite l’attention des astronomes), orange de 5 à 7 (menaçant) et rouge de 8 à 10 (collision certaine). La note la plus élevée jamais attribuée à un objet est 4, pour Apophis en décembre 2004, avant que des images plus anciennes retrouvées ensuite n’écartent un impact en 2029. | ☐ |
+
 ## Also to review (not safety)
 
 Meteor shower and comet names (`messages/meteors.ts`), Moon phase names (`messages/widgets.ts`), Moon page text (`messages/moon.ts`), eclipse notes per country (`messages/hub.ts`), and the privacy, terms and about pages (`messages/legal.ts`), which need a lawyer as well; each translation says the English version applies.

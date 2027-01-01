@@ -31,6 +31,8 @@ const en = {
   shapes: (southern: boolean) =>
     `Shapes show the Moon at midday local time, ${southern ? 'as it looks from the southern hemisphere (lit side on the left while waxing)' : 'as it looks from the northern hemisphere'}. Percentages are how much of the disc is lit.`,
   readingHeading: 'Reading the calendar',
+  /** Links under the reading note, split around the full moon and stargazing links. */
+  seeAlso: ['See the ', 'full moon calendar', ' for names, supermoons and moonrise times, or the ', 'stargazing forecast', ' for the best night this week.'] as [string, string, string, string, string],
   reading:
     'From new Moon to full Moon the lit part grows (waxing); after full Moon it shrinks (waning). A full cycle takes about 29.5 days, so most months have one full Moon and a few have two. The days around new Moon are the darkest nights for stargazing and meteor showers.',
 };
@@ -64,6 +66,7 @@ const es: MoonCalendarMessages = {
   shapes: (southern) =>
     `Los dibujos muestran la Luna al mediodía, hora local, ${southern ? 'tal como se ve desde el hemisferio sur (en creciente, la parte iluminada queda a la izquierda)' : 'tal como se ve desde el hemisferio norte'}. Los porcentajes indican cuánto del disco está iluminado.`,
   readingHeading: 'Cómo leer el calendario',
+  seeAlso: ['Consulta el ', 'calendario de lunas llenas', ' para ver las próximas lunas llenas, o la ', 'previsión astronómica', ' para saber cuál es la mejor noche de esta semana.'],
   reading:
     'De luna nueva a luna llena la parte iluminada crece (creciente); después de la luna llena se reduce (menguante). Un ciclo completo dura unos 29,5 días, así que la mayoría de los meses tienen una luna llena y algunos tienen dos. Los días cercanos a la luna nueva son las noches más oscuras para observar el cielo y las lluvias de estrellas.',
 };
@@ -95,6 +98,7 @@ const pt: MoonCalendarMessages = {
   shapes: (southern) =>
     `Os desenhos mostram a Lua ao meio-dia, horário local, ${southern ? 'como ela aparece no Hemisfério Sul (na crescente, a parte iluminada fica à esquerda)' : 'como ela aparece no Hemisfério Norte'}. As porcentagens indicam quanto do disco está iluminado.`,
   readingHeading: 'Como ler o calendário',
+  seeAlso: ['Veja as ', 'próximas luas cheias', ' ou a ', 'previsão astronômica', ' para saber qual é a melhor noite desta semana.'],
   reading:
     'Da lua nova à lua cheia a parte iluminada cresce (crescente); depois da lua cheia ela diminui (minguante). Um ciclo completo leva cerca de 29,5 dias, então a maioria dos meses tem uma lua cheia e alguns têm duas. Os dias perto da lua nova são as noites mais escuras para observar o céu e as chuvas de meteoros.',
 };
@@ -126,6 +130,7 @@ const de: MoonCalendarMessages = {
   shapes: (southern) =>
     `Die Bilder zeigen den Mond um 12 Uhr Ortszeit, ${southern ? 'so wie er auf der Südhalbkugel aussieht (zunehmend ist die linke Seite hell)' : 'so wie er auf der Nordhalbkugel aussieht'}. Die Prozentwerte geben an, wie viel der Scheibe beleuchtet ist.`,
   readingHeading: 'So liest man den Kalender',
+  seeAlso: ['Die nächsten Vollmonde finden Sie unter ', 'Mondphasen und Vollmonde', ', die beste Nacht dieser Woche im ', 'Astrowetter', '.'],
   reading:
     'Von Neumond bis Vollmond wächst der beleuchtete Teil (zunehmender Mond), danach schrumpft er (abnehmender Mond). Ein ganzer Zyklus dauert etwa 29,5 Tage, deshalb haben die meisten Monate einen Vollmond und manche zwei. Die Tage um Neumond sind die dunkelsten Nächte für Sternbeobachtung und Sternschnuppen.',
 };
@@ -157,6 +162,7 @@ const fr: MoonCalendarMessages = {
   shapes: (southern) =>
     `Les dessins montrent la Lune à midi, heure locale, ${southern ? 'telle qu’on la voit depuis l’hémisphère Sud (en phase croissante, la partie éclairée est à gauche)' : 'telle qu’on la voit depuis l’hémisphère Nord'}. Les pourcentages indiquent la part du disque éclairée.`,
   readingHeading: 'Comment lire le calendrier',
+  seeAlso: ['Consultez les ', 'prochaines pleines lunes', ', ou la ', 'météo astronomique', ' pour trouver la meilleure nuit de la semaine.'],
   reading:
     'De la nouvelle lune à la pleine lune, la partie éclairée grandit (Lune croissante) ; après la pleine lune, elle diminue (Lune décroissante). Un cycle complet dure environ 29,5 jours : la plupart des mois ont une pleine lune et quelques-uns en ont deux. Les jours proches de la nouvelle lune offrent les nuits les plus sombres pour observer le ciel et les étoiles filantes.',
 };
