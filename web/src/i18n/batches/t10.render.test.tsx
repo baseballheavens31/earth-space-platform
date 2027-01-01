@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '../../entry-server';
-import { T10_PAGES } from './t10';
+import { T10_PAGES } from './t10Messages';
 
 describe('batch t10 pages render', () => {
   it('draws each translated page with its own heading and language', async () => {

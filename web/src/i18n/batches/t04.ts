@@ -4,23 +4,25 @@
  * of these lists after its "// translation batches" comment, so batches merge without conflicts.
  */
 import type { Locale } from '../locales';
-import { EXOPLANET_MESSAGES } from '../messages/exoplanets';
-import { FIREBALL_MESSAGES } from '../messages/fireballs';
-import { FISHING_MESSAGES } from '../messages/fishingTimes';
-import { FOG_MESSAGES } from '../messages/fogVisibility';
-import { FOSSIL_MESSAGES } from '../messages/fossils';
-import { GLOBAL_TEMP_MESSAGES } from '../messages/globalTemperature';
-import { GOLDEN_HOUR_MESSAGES } from '../messages/goldenHour';
-import { GW_MESSAGES } from '../messages/gravitationalWaves';
-import { GREENLAND_MESSAGES } from '../messages/greenlandMelt';
+import { BATCH_PATHS, pathsOf } from './batchPaths';
+
+// Addresses only: the full message files are in t04Messages.ts, outside the first download.
+const EXOPLANET_MESSAGES = pathsOf(BATCH_PATHS.exoplanets);
+const FIREBALL_MESSAGES = pathsOf(BATCH_PATHS.fireballs);
+const FISHING_MESSAGES = pathsOf(BATCH_PATHS.fishingTimes);
+const FOG_MESSAGES = pathsOf(BATCH_PATHS.fogVisibility);
+const FOSSIL_MESSAGES = pathsOf(BATCH_PATHS.fossils);
+const GLOBAL_TEMP_MESSAGES = pathsOf(BATCH_PATHS.globalTemperature);
+const GOLDEN_HOUR_MESSAGES = pathsOf(BATCH_PATHS.goldenHour);
+const GW_MESSAGES = pathsOf(BATCH_PATHS.gravitationalWaves);
+const GREENLAND_MESSAGES = pathsOf(BATCH_PATHS.greenlandMelt);
 
 type Twin = Partial<Record<Locale, string>> & { en: string };
-type Meta = { path: string; metaTitle: string; description: string };
 type Lang = Exclude<Locale, 'en'>;
 type HubPage = { to: string; title: string; text: string };
 
 /** Message files whose `path`, `metaTitle` and `description` make the routes, and the menu and home-page words. */
-const PAGES: { msgs: Record<Locale, Meta>; nav: Record<Lang, string>; hub: Record<Lang, { title: string; text: string }> }[] = [
+const PAGES: { msgs: Record<Locale, { path: string }>; nav: Record<Lang, string>; hub: Record<Lang, { title: string; text: string }> }[] = [
   {
     msgs: GOLDEN_HOUR_MESSAGES,
     nav: { es: 'Hora dorada', pt: 'Hora dourada', de: 'Goldene Stunde', fr: 'Heure dorée' },
@@ -124,9 +126,6 @@ export const T04_TWINS: Twin[] = PAGES.map(({ msgs }) => ({
   fr: msgs.fr.path,
 }));
 
-/** For simpleRoutes.ts PAGES: the English pages are already in routeMeta. */
-export const T04_SIMPLE: [Record<Locale, Meta>, boolean][] = PAGES.map(({ msgs }) => [msgs, true]);
-
 /** For common.ts chrome.nav, per language. */
 export const T04_NAV = Object.fromEntries(
   LANGS.map((l) => [l, Object.fromEntries(PAGES.map(({ msgs, nav }) => [msgs[l].path, nav[l]]))]),
@@ -138,15 +137,3 @@ export const T04_HUB = Object.fromEntries(LANGS.map((l) => [l, PAGES.map(({ msgs
   HubPage[]
 >;
 
-/** Every message object of the batch, for the leftover-English test. */
-export const T04_MESSAGES: Record<string, Record<Locale, unknown>> = {
-  goldenHour: GOLDEN_HOUR_MESSAGES,
-  exoplanets: EXOPLANET_MESSAGES,
-  fireballs: FIREBALL_MESSAGES,
-  fishingTimes: FISHING_MESSAGES,
-  fogVisibility: FOG_MESSAGES,
-  fossils: FOSSIL_MESSAGES,
-  globalTemperature: GLOBAL_TEMP_MESSAGES,
-  gravitationalWaves: GW_MESSAGES,
-  greenlandMelt: GREENLAND_MESSAGES,
-};

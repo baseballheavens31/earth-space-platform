@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { T04_MESSAGES, T04_NAV, T04_TWINS } from './t04';
+import { T04_NAV, T04_TWINS } from './t04';
+import { T04_MESSAGES } from './t04Messages';
 
 const LANGS = ['es', 'pt', 'de', 'fr'] as const;
 /** Proper names and catalogue words that stay the same in every language. */

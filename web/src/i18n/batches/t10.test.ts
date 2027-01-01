@@ -14,7 +14,8 @@ import { STARLINK_MESSAGES } from '../messages/starlink';
 import { SPACE_JUNK_MESSAGES } from '../messages/spaceJunk';
 import { SPACECRAFT_MESSAGES } from '../messages/spacecraft';
 import { VOYAGER_INSTRUMENTS } from '../../lib/spacecraftView';
-import { T10_ALIASES, T10_HUB, T10_PAGES } from './t10';
+import { T10_ALIASES, T10_HUB } from './t10';
+import { T10_PAGES } from './t10Messages';
 
 const LANGS = ['es', 'pt', 'de', 'fr'] as const;
 const ALL = {
