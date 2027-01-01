@@ -182,7 +182,7 @@ const en: AsteroidsMessages = {
       ],
       [
         'Near-Earth objects',
-        'Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 35,000 near-Earth asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the 140-metre ones, which could destroy a region, are not yet.',
+        'Any asteroid or comet whose orbit brings it within 1.3 au of the Sun, a little beyond Earth’s orbit. Over 40,000 near-Earth asteroids are known. Those 1 km and larger, which could cause damage worldwide, are thought to be almost all found; most of the 140-metre ones, which could destroy a region, are not yet.',
       ],
       [
         'How NASA’s Sentry works',
@@ -322,7 +322,7 @@ const es: AsteroidsMessages = {
       ],
       [
         'Objetos cercanos a la Tierra',
-        'Cualquier asteroide o cometa cuya órbita lo acerque a menos de 1,3 ua del Sol, algo más allá de la órbita terrestre. Se conocen más de 35.000 asteroides cercanos a la Tierra. Se cree que ya se han encontrado casi todos los de 1 km o más, que podrían causar daños en todo el planeta; la mayoría de los de 140 metros, que podrían destruir una región, todavía no.',
+        'Cualquier asteroide o cometa cuya órbita lo acerque a menos de 1,3 ua del Sol, algo más allá de la órbita terrestre. Se conocen más de 40.000 asteroides cercanos a la Tierra. Se cree que ya se han encontrado casi todos los de 1 km o más, que podrían causar daños en todo el planeta; la mayoría de los de 140 metros, que podrían destruir una región, todavía no.',
       ],
       [
         'Cómo funciona Sentry, de la NASA',
@@ -462,7 +462,7 @@ const pt: AsteroidsMessages = {
       ],
       [
         'Objetos próximos da Terra',
-        'Qualquer asteroide ou cometa cuja órbita o leve a menos de 1,3 ua do Sol, um pouco além da órbita da Terra. Já se conhecem mais de 35.000 asteroides próximos da Terra. Acredita-se que quase todos os de 1 km ou mais, que poderiam causar danos no mundo inteiro, já foram encontrados; a maioria dos de 140 metros, que poderiam destruir uma região, ainda não.',
+        'Qualquer asteroide ou cometa cuja órbita o leve a menos de 1,3 ua do Sol, um pouco além da órbita da Terra. Já se conhecem mais de 40.000 asteroides próximos da Terra. Acredita-se que quase todos os de 1 km ou mais, que poderiam causar danos no mundo inteiro, já foram encontrados; a maioria dos de 140 metros, que poderiam destruir uma região, ainda não.',
       ],
       [
         'Como funciona o Sentry, da NASA',
@@ -602,7 +602,7 @@ const de: AsteroidsMessages = {
       ],
       [
         'Erdnahe Objekte',
-        'Jeder Asteroid und jeder Komet, dessen Bahn ihn der Sonne näher als 1,3 AE bringt, also bis knapp außerhalb der Erdbahn. Über 35.000 erdnahe Asteroiden sind bekannt. Die mit 1 km und mehr, die weltweit Schäden anrichten könnten, gelten als fast vollständig entdeckt; die meisten 140-Meter-Objekte, die eine ganze Region zerstören könnten, noch nicht.',
+        'Jeder Asteroid und jeder Komet, dessen Bahn ihn der Sonne näher als 1,3 AE bringt, also bis knapp außerhalb der Erdbahn. Über 40.000 erdnahe Asteroiden sind bekannt. Die mit 1 km und mehr, die weltweit Schäden anrichten könnten, gelten als fast vollständig entdeckt; die meisten 140-Meter-Objekte, die eine ganze Region zerstören könnten, noch nicht.',
       ],
       [
         'Wie Sentry der NASA arbeitet',
@@ -742,7 +742,7 @@ const fr: AsteroidsMessages = {
       ],
       [
         'Géocroiseurs',
-        'Tout astéroïde ou comète dont l’orbite l’amène à moins de 1,3 ua du Soleil, un peu au-delà de l’orbite terrestre. On connaît plus de 35 000 astéroïdes géocroiseurs. On pense avoir trouvé presque tous ceux de 1 km et plus, qui pourraient causer des dégâts à l’échelle mondiale ; la plupart de ceux de 140 mètres, qui pourraient détruire une région, restent à découvrir.',
+        'Tout astéroïde ou comète dont l’orbite l’amène à moins de 1,3 ua du Soleil, un peu au-delà de l’orbite terrestre. On connaît plus de 40 000 astéroïdes géocroiseurs. On pense avoir trouvé presque tous ceux de 1 km et plus, qui pourraient causer des dégâts à l’échelle mondiale ; la plupart de ceux de 140 mètres, qui pourraient détruire une région, restent à découvrir.',
       ],
       [
         'Comment fonctionne Sentry, de la NASA',

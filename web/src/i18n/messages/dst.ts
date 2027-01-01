@@ -29,11 +29,14 @@ export interface DstMessages {
   credit: string;
 }
 
+// The year searchers type ("daylight saving time 2027"); like routeMeta's Y, it turns over two weeks before New Year.
+const Y = new Date(Date.now() + 14 * 86_400_000).getUTCFullYear();
+
 const en: DstMessages = {
   path: '/daylight-saving-time',
   home: 'Home',
   crumb: 'Daylight saving time',
-  metaTitle: 'When do the clocks change? Daylight saving time dates',
+  metaTitle: `Daylight saving time ${Y}: when do the clocks change?`,
   description:
     'The dates and times the clocks go forward and back this year and next, for every country, including the ones that no longer change their clocks.',
   title: 'When do the clocks change?',
@@ -65,7 +68,7 @@ const es: DstMessages = {
   path: '/es/cambio-de-hora',
   home: 'Inicio',
   crumb: 'Cambio de hora',
-  metaTitle: 'Cambio de hora: cuándo se adelantan y atrasan los relojes',
+  metaTitle: `Cambio de hora ${Y}: cuándo se adelantan y atrasan los relojes`,
   description:
     'Las fechas y horas en que se adelantan y se atrasan los relojes este año y el próximo, en cada país, incluidos los que ya no cambian la hora.',
   title: '¿Cuándo cambia la hora?',
@@ -97,7 +100,7 @@ const pt: DstMessages = {
   path: '/pt/horario-de-verao',
   home: 'Início',
   crumb: 'Horário de verão',
-  metaTitle: 'Horário de verão: quando os relógios adiantam e atrasam',
+  metaTitle: `Horário de verão ${Y}: quando os relógios adiantam e atrasam`,
   description:
     'As datas e horários em que os relógios adiantam e atrasam este ano e no próximo, em cada país, inclusive os que não mudam mais a hora, como o Brasil.',
   title: 'Quando muda a hora?',
@@ -129,7 +132,7 @@ const de: DstMessages = {
   path: '/de/zeitumstellung',
   home: 'Startseite',
   crumb: 'Zeitumstellung',
-  metaTitle: 'Zeitumstellung: wann die Uhren vor- und zurückgestellt werden',
+  metaTitle: `Zeitumstellung ${Y}: wann werden die Uhren umgestellt?`,
   description:
     'Wann die Uhren in diesem und im nächsten Jahr vor- und zurückgestellt werden, für jedes Land, auch für die Länder, die nicht mehr umstellen.',
   title: 'Wann ist Zeitumstellung?',
@@ -161,7 +164,7 @@ const fr: DstMessages = {
   path: '/fr/changement-heure',
   home: 'Accueil',
   crumb: 'Changement d’heure',
-  metaTitle: 'Changement d’heure : quand avancer et reculer les horloges',
+  metaTitle: `Changement d’heure ${Y} : quand avancer et reculer les horloges`,
   description:
     'Les dates et heures du passage à l’heure d’été et à l’heure d’hiver cette année et l’an prochain, pour chaque pays, y compris ceux qui ne changent plus.',
   title: 'Quand change-t-on d’heure ?',
