@@ -75,9 +75,9 @@ export interface FossilMessages {
 
 const en: FossilMessages = {
   path: '/fossils-near-me',
-  metaTitle: 'Fossils found near me: what lived here and when',
+  metaTitle: 'Fossils near me: sites to visit and what lived here',
   description:
-    'Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.',
+    'Public fossil sites near you with their collecting rules, and the fossils recorded within about 35 miles: the kinds of life, their ages, the nearest finds.',
   home: 'Home',
   crumbParent: 'Rocks under me',
   crumb: 'Fossils near me',
@@ -181,7 +181,7 @@ const en: FossilMessages = {
 
 const es: FossilMessages = {
   path: '/es/fosiles-cerca-de-mi',
-  metaTitle: 'Fósiles cerca de mí: qué vivió aquí y cuándo',
+  metaTitle: 'Fósiles cerca de mí: lugares que visitar y qué vivió aquí',
   description:
     'Los fósiles registrados a unos 55 km de ti en la Paleobiology Database: qué formas de vida había, de qué época son y los hallazgos más cercanos.',
   home: 'Inicio',
@@ -302,7 +302,7 @@ const es: FossilMessages = {
 
 const pt: FossilMessages = {
   path: '/pt/fosseis-perto-de-mim',
-  metaTitle: 'Fósseis perto de mim: o que viveu aqui e quando',
+  metaTitle: 'Fósseis perto de mim: lugares para visitar e o que viveu aqui',
   description:
     'Os fósseis registrados a cerca de 55 km de você na Paleobiology Database: que formas de vida havia, de que idade são e os achados mais próximos.',
   home: 'Início',
@@ -423,7 +423,7 @@ const pt: FossilMessages = {
 
 const de: FossilMessages = {
   path: '/de/fossilien-in-der-naehe',
-  metaTitle: 'Fossilien in meiner Nähe: was hier lebte und wann',
+  metaTitle: 'Fossilien in meiner Nähe: Fundorte und was hier lebte',
   description:
     'Fossilien, die im Umkreis von etwa 55 km in der Paleobiology Database verzeichnet sind: welche Lebewesen, wie alt und die nächstgelegenen Funde.',
   home: 'Startseite',
@@ -544,7 +544,7 @@ const de: FossilMessages = {
 
 const fr: FossilMessages = {
   path: '/fr/fossiles-pres-de-chez-moi',
-  metaTitle: 'Fossiles près de chez moi : ce qui vivait ici et quand',
+  metaTitle: 'Fossiles près de chez moi : sites à visiter et ce qui vivait ici',
   description:
     'Les fossiles recensés à environ 55 km de chez vous dans la Paleobiology Database : quelles formes de vie, de quel âge et les découvertes les plus proches.',
   home: 'Accueil',

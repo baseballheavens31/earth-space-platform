@@ -783,9 +783,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/fossils-near-me',
-    title: 'Fossils found near me: what lived here and when',
+    title: 'Fossils near me: sites to visit and what lived here',
     description:
-      'Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.',
+      'Public fossil sites near you with their collecting rules, and the fossils recorded within about 35 miles: the kinds of life, their ages, the nearest finds.',
   },
   {
     path: '/where-does-my-rain-go',

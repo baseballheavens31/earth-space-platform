@@ -2053,6 +2053,34 @@ await step('wet bulb temperature: calculator, chart and 48-hour forecast', async
 
 await step('growing degree days: station totals, month table and calculator', async () => {
   await go('/growing-degree-days?place=new-york');
+await step('water cycle: process diagram with every stage, in two languages', async () => {
+  await go('/water-cycle');
+  await waitMain(/How water moves/);
+  const label = await page.$eval('main figure svg[role="img"]', (e) => e.getAttribute('aria-label'));
+  expect(/^Diagram of the water cycle\./.test(label) && /96\.5%/.test(label) && /20,000 years/.test(label), `text alternative with the page's numbers: ${label}`);
+  const t = await page.$eval('main figure', (e) => e.textContent);
+  for (const w of ['Evaporation', 'Transpiration', 'Condensation', 'Precipitation', 'Runoff', 'Infiltration', 'Groundwater flow', 'Ice and snow', 'Oceans']) expect(t.includes(w), `label ${w}`);
+  expect(/tables on this page/.test(t), 'caption');
+  await go('/de/wasserkreislauf');
+  await waitMain(/Wie sich Wasser/);
+  const de = await page.$eval('main figure', (e) => e.textContent);
+  expect(/Versickerung/.test(de) && /Grundwasserstrom/.test(de) && /96,5/.test(de), 'German labels');
+});
+
+await step('fossils near me: public fossil sites nearest first, with the collecting rule', async () => {
+  await go('/fossils-near-me?place=new-york');
+  await waitMain(/Fossil sites you can visit/);
+  const items = await page.$$eval('#fossil-sites > li', (l) => l.map((e) => e.textContent));
+  expect(items.length === 5 && /Big Brook Park/.test(items[0]) && /Collecting allowed/.test(items[0]), `nearest first: ${items[0]}`);
+  const links = await page.$$eval('#fossil-sites a', (l) => l.map((a) => a.href));
+  expect(links.length === 5 && links.every((h) => h.startsWith('https://')), 'official links');
+  expect(/illegal in every US national park and monument/.test(await mainText()), 'national parks rule');
+  await go('/fossils-near-me?place=london');
+  await waitMain(/Fossil sites you can visit/);
+  const first = await page.$eval('#fossil-sites > li', (e) => e.textContent);
+  expect(/Wren’s Nest/.test(first) && /Loose finds only/.test(first), `nearest to London: ${first}`);
+});
+
   await waitMain(/growing degree days (since|from)/i, 30000);
   expect((await page.$$('#gdd-months-h ~ table tbody tr')).length === 12, 'twelve months');
   expect(!!(await page.$('svg[aria-label^="Growing degree days added up"] polyline')), 'running-total chart drawn');
@@ -2160,30 +2188,6 @@ await step('constellations: famous ones start from the patterns people know', as
   await go('/fr/constellations/ursa-minor');
   await waitMain(/Prolongez la ligne de Merak à Dubhe/);
 });
-await step('water cycle: process diagram with every stage, in two languages', async () => {
-  await go('/water-cycle');
-  await waitMain(/How water moves/);
-  const label = await page.$eval('main figure svg[role="img"]', (e) => e.getAttribute('aria-label'));
-  expect(/^Diagram of the water cycle\./.test(label) && /96\.5%/.test(label) && /20,000 years/.test(label), `text alternative with the page's numbers: ${label}`);
-  const t = await page.$eval('main figure', (e) => e.textContent);
-  for (const w of ['Evaporation', 'Transpiration', 'Condensation', 'Precipitation', 'Runoff', 'Infiltration', 'Groundwater flow', 'Ice and snow', 'Oceans']) expect(t.includes(w), `label ${w}`);
-  expect(/tables on this page/.test(t), 'caption');
-  await go('/de/wasserkreislauf');
-  await waitMain(/Wie sich Wasser/);
-  const de = await page.$eval('main figure', (e) => e.textContent);
-  expect(/Versickerung/.test(de) && /Grundwasserstrom/.test(de) && /96,5/.test(de), 'German labels');
-await step('fossils near me: public fossil sites nearest first, with the collecting rule', async () => {
-  await go('/fossils-near-me?place=new-york');
-  await waitMain(/Fossil sites you can visit/);
-  const items = await page.$$eval('#fossil-sites > li', (l) => l.map((e) => e.textContent));
-  expect(items.length === 5 && /Big Brook Park/.test(items[0]) && /Collecting allowed/.test(items[0]), `nearest first: ${items[0]}`);
-  const links = await page.$$eval('#fossil-sites a', (l) => l.map((a) => a.href));
-  expect(links.length === 5 && links.every((h) => h.startsWith('https://')), 'official links');
-  expect(/illegal in every US national park and monument/.test(await mainText()), 'national parks rule');
-  await go('/fossils-near-me?place=london');
-  await waitMain(/Fossil sites you can visit/);
-  const first = await page.$eval('#fossil-sites > li', (e) => e.textContent);
-  expect(/Wren’s Nest/.test(first) && /Loose finds only/.test(first), `nearest to London: ${first}`);
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
