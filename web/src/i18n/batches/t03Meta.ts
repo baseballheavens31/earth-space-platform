@@ -4,6 +4,7 @@ import { EARTH_LAYERS_MESSAGES } from '../messages/earthLayers';
 import { QUAKE_SIZE_MESSAGES } from '../messages/quakeSize';
 import { EARTH_FROM_SPACE_MESSAGES } from '../messages/earthFromSpace';
 import { ELEVATION_MESSAGES } from '../messages/elevation';
+import { EL_NINO_MESSAGES } from '../messages/elNino';
 
 type Meta = { path: string; metaTitle: string; description: string };
 
@@ -13,6 +14,7 @@ export const T03_PAGES: [Record<Locale, Meta>, boolean][] = [
   [QUAKE_SIZE_MESSAGES, true],
   [EARTH_FROM_SPACE_MESSAGES, true],
   [ELEVATION_MESSAGES, true],
+  [EL_NINO_MESSAGES, true],
 ];
 
 /** Every message object of the batch, for the leftover-English test. */
@@ -21,4 +23,5 @@ export const T03_MESSAGES: Record<string, Record<Locale, unknown>> = {
   quakeSize: QUAKE_SIZE_MESSAGES,
   earthFromSpace: EARTH_FROM_SPACE_MESSAGES,
   elevation: ELEVATION_MESSAGES,
+  elNino: EL_NINO_MESSAGES,
 };

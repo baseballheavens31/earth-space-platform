@@ -5,6 +5,7 @@ const EarthLayersPage = lazyPage(() => import('../../pages/EarthLayersPage'));
 const QuakeSizeComparerPage = lazyPage(() => import('../../pages/QuakeSizeComparerPage'));
 const EarthFromSpacePage = lazyPage(() => import('../../pages/EarthFromSpacePage'));
 const ElevationPage = lazyPage(() => import('../../pages/ElevationPage'));
+const ElNinoPage = lazyPage(() => import('../../pages/ElNinoPage'));
 
 export const T03_ROUTES: [path: string, page: LazyPage][] = [
   ['es/capas-de-la-tierra', EarthLayersPage],
@@ -23,4 +24,8 @@ export const T03_ROUTES: [path: string, page: LazyPage][] = [
   ['pt/altitude', ElevationPage],
   ['de/hoehe-ueber-meeresspiegel', ElevationPage],
   ['fr/altitude', ElevationPage],
+  ['es/fenomeno-el-nino', ElNinoPage],
+  ['pt/fenomeno-el-nino', ElNinoPage],
+  ['de/el-nino', ElNinoPage],
+  ['fr/el-nino', ElNinoPage],
 ];
