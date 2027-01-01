@@ -3448,7 +3448,7 @@ await step('translated pages: own menu, no English search, translated footer and
   await waitBody(/Créditos de los datos/);
   await waitBody(/No es un sistema oficial de alertas/);
   await waitBody(/Apariencia/);
-  await page.click('footer nav[aria-label="Footer"] a[lang="en"]');
+  await page.click('footer nav[aria-label="Pie de página"] a[lang="en"]');
   await page.waitForFunction(() => location.pathname === '/' && document.documentElement.lang === 'en', { timeout: 10000 });
   await go('/fr/eclipses');
   const fr = await page.$$eval('header nav[aria-label="Navigation principale"] a', (as) => as.map((a) => a.textContent.trim()));
