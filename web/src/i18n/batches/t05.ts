@@ -37,7 +37,7 @@ export const T05_PATHS = {
 
 export type T05Key = keyof typeof T05_PATHS;
 /** Pages whose translations are complete: only these are routed and listed. */
-export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits'];
+export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits', 'launchHistory'];
 
 /** Twins for `twins.ts`. */
 export const T05_TWINS: Twin[] = T05_DONE.map((k) => T05_PATHS[k]);
@@ -77,6 +77,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Tránsitos de la ISS por el Sol y la Luna',
       text: 'Cuándo pasan la ISS o la Tiangong por delante del Sol o de la Luna cerca de ti en la próxima semana, y dónde ponerte para verlo.',
     },
+    {
+      to: T05_PATHS.launchHistory.es,
+      title: 'Lanzamientos de cohetes recientes',
+      text: 'Los últimos 100 lanzamientos orbitales del mundo, con la tasa de éxito de cada cohete y empresa.',
+    },
   ],
   pt: [
     {
@@ -93,6 +98,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.issTransits.pt,
       title: 'Trânsitos da ISS diante do Sol e da Lua',
       text: 'Quando a ISS ou a Tiangong passam na frente do Sol ou da Lua perto de você na próxima semana, e onde ficar para ver.',
+    },
+    {
+      to: T05_PATHS.launchHistory.pt,
+      title: 'Lançamentos de foguetes recentes',
+      text: 'Os últimos 100 lançamentos orbitais do mundo, com a taxa de sucesso de cada foguete e empresa.',
     },
   ],
   de: [
@@ -111,6 +121,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'ISS-Transits vor Sonne und Mond',
       text: 'Wann die ISS oder Tiangong in der nächsten Woche in Ihrer Nähe vor Sonne oder Mond vorbeizieht, und wo Sie dafür stehen müssen.',
     },
+    {
+      to: T05_PATHS.launchHistory.de,
+      title: 'Die letzten Raketenstarts',
+      text: 'Die letzten 100 Orbitalstarts weltweit, mit der Erfolgsquote jeder Rakete und jedes Startanbieters.',
+    },
   ],
   fr: [
     {
@@ -127,6 +142,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.issTransits.fr,
       title: 'Transits de l’ISS devant le Soleil et la Lune',
       text: 'Quand l’ISS ou Tiangong passe devant le Soleil ou la Lune près de chez vous la semaine prochaine, et où se placer pour le voir.',
+    },
+    {
+      to: T05_PATHS.launchHistory.fr,
+      title: 'Lancements de fusées récents',
+      text: 'Les 100 derniers lancements orbitaux dans le monde, avec le taux de réussite de chaque fusée et entreprise.',
     },
   ],
 };

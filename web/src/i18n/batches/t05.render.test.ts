@@ -38,4 +38,14 @@ describe('t05 pages render in each language', () => {
     expect(await text('/fr/transit-iss')).toMatch(/Ne regardez jamais le Soleil/);
     expect(es).not.toMatch(/undefined|NaN|miles/);
   }, 60000);
+  it('launch history', async () => {
+    expect(await text('/launch-history')).toMatch(/The last 100 orbital launch attempts around the world/);
+    const es = await text('/es/lanzamientos-recientes');
+    expect(es).toMatch(/Los últimos 100 intentos de lanzamiento orbital/);
+    expect(es).toMatch(/los próximos lanzamientos/);
+    expect(await text('/pt/lancamentos-recentes')).toMatch(/Sobre a lista/);
+    expect(await text('/de/letzte-raketenstarts')).toMatch(/Zur Liste/);
+    expect(await text('/fr/lancements-recents')).toMatch(/À propos de la liste/);
+    expect(es).not.toMatch(/undefined|NaN|About the list/);
+  }, 60000);
 });

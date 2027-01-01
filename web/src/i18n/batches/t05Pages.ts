@@ -3,6 +3,7 @@ import type { Locale } from '../locales';
 import { LEAP_SECONDS_MESSAGES } from '../messages/leapSeconds';
 import { ISS_TRACKER_MESSAGES } from '../messages/issTracker';
 import { ISS_TRANSITS_MESSAGES } from '../messages/issTransits';
+import { LAUNCH_HISTORY_MESSAGES } from '../messages/launchHistory';
 
 type Meta = { path: string; metaTitle: string; description: string };
 
@@ -11,6 +12,7 @@ export const T05_PAGES: [Record<Locale, Meta>, boolean][] = [
   [LEAP_SECONDS_MESSAGES, true],
   [ISS_TRACKER_MESSAGES, true],
   [ISS_TRANSITS_MESSAGES, true],
+  [LAUNCH_HISTORY_MESSAGES, true],
 ];
 
 /** Every message object of the batch, for the leftover-English test. */
@@ -18,6 +20,7 @@ export const T05_MESSAGES: Record<string, Partial<Record<Locale, unknown>> & { e
   leapSeconds: LEAP_SECONDS_MESSAGES,
   issTracker: ISS_TRACKER_MESSAGES,
   issTransits: ISS_TRANSITS_MESSAGES,
+  launchHistory: LAUNCH_HISTORY_MESSAGES,
 };
 
 /** Sentences that messages build from values, called with sample values in each language (tests only). */
@@ -75,6 +78,28 @@ export const T05_SAMPLES: Record<string, (l: Locale) => string[]> = {
       m.cloud('Lima', 80),
       m.cloud('Lima', 10),
       m.cloud('Lima', 50),
+    ];
+  },
+  launchHistory: (l) => {
+    const m = LAUNCH_HISTORY_MESSAGES[l];
+    return [
+      m.yearCount(1, 2026),
+      m.yearCount(300, 2026),
+      m.yearListed(1, 2026),
+      m.yearListed(80, 2026),
+      m.summary(100, m.span('1 X', '2 Y'), 97, 3, 'SpaceX (60), CASC (20)'),
+      m.summary(100, m.span('1 X', '2 Y'), 99, 1, 'SpaceX (60)'),
+      m.summary(100, m.span('1 X', '2 Y'), 100, 0, 'SpaceX (60)'),
+      m.pace('6.1', m.hours(28)),
+      m.pace('3.0', m.days('2.3')),
+      m.whoNote(100),
+      m.scrollable(m.byRocket),
+      m.caption(m.byRocket),
+      m.allCountries(100),
+      m.failedOption(3),
+      m.shown(1),
+      m.shown(12),
+      m.line('1 X', 'SpaceX', 'Cape Canaveral, FL, USA', 'LEO', m.types.Communications ?? 'Communications'),
     ];
   },
 };
