@@ -14,6 +14,10 @@ import { FOSSIL_MESSAGES, type FossilMessages, type PeriodName } from '../i18n/m
 import { LocalError, LocalFaq, Rich } from '../i18n/batches/t04-shared';
 import { PBDB_BASE } from '../lib/config';
 import { countByPeriod } from '../lib/deepTime';
+import { sitesByDistance, type NearSite } from '../lib/fossilSites';
+
+/** How many of the nearest public sites show before the full list. */
+const NEAR_SITES = 5;
 
 const PAD = 0.5; // degrees: about 35 miles north–south
 
@@ -49,6 +53,26 @@ function intervalName(name: string, t: FossilMessages): string {
   return base(name) ?? name;
 }
 
+function SiteItem({ s, t, locale, region, away }: { s: NearSite; t: FossilMessages; locale: string; region: (c: string) => string; away: (km: number) => string }) {
+  return (
+    <li className="border-t border-border py-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <a href={s.url} className="font-medium underline" rel="noopener noreferrer" target="_blank" lang={locale === 'en' || s.country === 'DE' ? undefined : 'en'}>
+          {s.name}
+          <span className="sr-only"> ({t.sites.link})</span>
+        </a>
+        <span className="tabular-nums text-sm text-muted">{away(s.km)}</span>
+      </div>
+      <p className="text-sm text-muted">
+        {[`${s.area}, ${region(s.country)}`, s.periods.map((p) => t.periods[p].name).join(', ')].join(' · ')}
+      </p>
+      <p className="mt-1 text-sm">
+        <span className="font-medium">{t.sites.short[s.collect]}.</span> {t.sites.rule[s.collect]}
+      </p>
+    </li>
+  );
+}
+
 export default function FossilsNearMePage() {
   const { locale, f } = useI18n();
   const t = FOSSIL_MESSAGES[locale];
@@ -75,6 +99,10 @@ export default function FossilsNearMePage() {
   const nearest = [...fossils].sort((a, b) => a.km - b.km).filter((f, i, arr) => arr.findIndex((x) => x.taxon === f.taxon) === i).slice(0, 12);
   const periods = countByPeriod(fossils);
   const maxPeriod = Math.max(1, ...periods.map((p) => p.n));
+  const sites = useMemo(() => sitesByDistance(place.lat, place.lon), [place.lat, place.lon]);
+  const regions = useMemo(() => new Intl.DisplayNames([LOCALES[locale].intl], { type: 'region' }), [locale]);
+  const region = (c: string) => regions.of(c) ?? c;
+  const siteAway = (km: number) => t.sites.away(en ? f.int(km * 0.621371) : f.int(km));
   const oldest = fossils.reduce<(typeof fossils)[number] | null>((a, f) => (f.earlyMa !== null && (!a || f.earlyMa > (a.earlyMa ?? 0)) ? f : a), null);
 
   return (
@@ -89,6 +117,25 @@ export default function FossilsNearMePage() {
         lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
+
+      <section aria-labelledby="sites-heading" className="mt-8 max-w-3xl">
+        <h2 id="sites-heading" className="text-2xl">{t.sites.heading}</h2>
+        <p className="mt-2 max-w-prose">{t.sites.intro}</p>
+        <ul id="fossil-sites" className="mt-3 list-none p-0">
+          {sites.slice(0, NEAR_SITES).map((s) => (
+            <SiteItem key={s.name} s={s} t={t} locale={locale} region={region} away={siteAway} />
+          ))}
+        </ul>
+        <details className="mt-2">
+          <summary className="cursor-pointer py-2 font-medium">{t.sites.all(f.int(sites.length))}</summary>
+          <ul className="list-none p-0">
+            {sites.slice(NEAR_SITES).map((s) => (
+              <SiteItem key={s.name} s={s} t={t} locale={locale} region={region} away={siteAway} />
+            ))}
+          </ul>
+        </details>
+        <p className="mt-3 max-w-prose border-l-4 border-warn bg-surface px-4 py-3 text-sm">{t.sites.note}</p>
+      </section>
 
       {q.loading && !q.data && <LoadingBlock label={t.loading} />}
       {q.error && !q.data && <LocalError locale={locale} title={t.unavailable} message={q.error.message} onRetry={q.refresh} />}
