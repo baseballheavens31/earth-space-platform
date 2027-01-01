@@ -12,7 +12,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Nunca mires al Sol sin protección adecuada para los ojos, aunque esté casi todo cubierto: la parte descubierta puede quemar la retina sin causar dolor. Usa gafas de eclipse o un visor que cumpla la norma ISO 12312-2, o mira la imagen del Sol proyectada a través de un agujero pequeño. Las gafas de sol normales no protegen. | ☐ |
 | Brazilian Portuguese | Nunca olhe para o Sol sem proteção adequada para os olhos, mesmo com quase todo ele coberto: a parte descoberta pode queimar a retina sem causar dor. Use óculos de eclipse ou um visor que atenda à norma ISO 12312-2, ou veja a imagem do Sol projetada por um furinho. Óculos de sol comuns não protegem. | ☐ |
-| German | Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
+| German | Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
 | French | Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas. | ☐ |
 
 ## Eclipse: only during totality
@@ -56,7 +56,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Un eclipse de Luna se puede mirar a simple vista, con prismáticos o con telescopio, sin ningún peligro. Busca un lugar con buena vista de la Luna; un cielo oscuro ayuda poco, porque la Luna brilla hasta la fase más oscura. | ☐ |
 | Brazilian Portuguese | Um eclipse lunar pode ser visto a olho nu, com binóculos ou com telescópio, sem nenhum perigo. Procure um lugar com boa vista da Lua; céu escuro ajuda pouco, porque a Lua brilha até a fase mais escura. | ☐ |
-| German | Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
+| German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
 ## Eclipse list pages: safety paragraph
@@ -65,7 +65,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsEclipsesPage.tsx) | ☐ |
 | Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com óculos de sol comuns, binóculos ou o celular: até uma borda fina de Sol pode danificar a visão. Use óculos de eclipse que atendam à norma ISO 12312-2 ou projete a imagem por um furinho. Só durante os minutos de totalidade de um eclipse total é seguro olhar sem proteção, e é preciso colocá-la de volta assim que o Sol reaparece. Eclipses da Lua podem ser vistos sem nenhuma proteção, de toda a metade da Terra onde é noite. | ☐ |
-| German | Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
 | French | Ne regardez jamais directement le Soleil, ni avec des lunettes de soleil ordinaires, ni aux jumelles, ni avec un téléphone : même un mince croissant de Soleil peut abîmer la vue. Utilisez des lunettes d’éclipse conformes à la norme ISO 12312-2 ou projetez l’image à travers un petit trou. Ce n’est que pendant les minutes de totalité d’une éclipse totale qu’on peut regarder sans protection, et il faut la remettre dès que le Soleil réapparaît. Les éclipses de Lune s’observent sans aucune protection, depuis toute la moitié de la Terre où il fait nuit. | ☐ |
 
 ## Widget: eclipse glasses line
@@ -85,7 +85,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsTerremotosPage.tsx) | ☐ |
 | Brazilian Portuguese | No mundo acontecem em média cerca de 15 terremotos de magnitude 7 ou mais por ano. Ninguém consegue prever o dia e o lugar de um terremoto. Se sentir um tremor forte, siga as orientações da Defesa Civil. | ☐ |
-| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes. | ☐ |
+| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes. | ☐ |
 | French | Il se produit en moyenne une quinzaine de séismes de magnitude 7 ou plus par an dans le monde. Personne ne peut prédire le jour et le lieu d’un séisme. Si vous ressentez une forte secousse, suivez les consignes de la protection civile. | ☐ |
 
 ## Earthquakes: tsunami note
@@ -148,14 +148,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Site: not an official warning system
 
-**English:** Working title. Not an official warning system. In an emergency, follow your local authorities.
+**English:** Not an official warning system. In an emergency, follow your local authorities.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Nombre provisional. No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
-| Brazilian Portuguese | Nome provisório. Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
-| German | Arbeitstitel. Kein offizielles Warnsystem. Folge im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
-| French | Nom provisoire. Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
+| Spanish | No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
+| German | Kein offizielles Warnsystem. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
+| French | Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
 
 ## Place picker: privacy
 
@@ -165,8 +165,114 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Tu ubicación se usa para calcular y consultar lo que muestra esta página. Este sitio no la guarda. | ☐ |
 | Brazilian Portuguese | A sua localização é usada para calcular e consultar o que esta página mostra. Este site não a armazena. | ☐ |
-| German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
+| German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
+
+## Earthquake risk: what to do (drop, cover, hold on)
+
+**English:** Earthquakes cannot be predicted, but risk can be reduced. In categories D to F, strap water heaters and tall furniture, know how to shut off gas, and consider whether your home has been retrofitted. Everywhere, the advice when shaking starts is the same: drop, cover and hold on.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Los terremotos no se pueden predecir, pero el riesgo se puede reducir. En las categorías D a F, sujeta a la pared los calentadores de agua y los muebles altos, aprende a cerrar el gas y valora si tu casa tiene refuerzo sísmico. En todas partes, el consejo cuando empieza a temblar es el mismo: agáchate, cúbrete y sujétate. | ☐ |
+| Brazilian Portuguese | Terremotos não podem ser previstos, mas o risco pode ser reduzido. Nas categorias D a F, prenda na parede aquecedores de água e móveis altos, saiba como fechar o gás e avalie se a sua casa tem reforço sísmico. Em qualquer lugar, a orientação quando o tremor começa é a mesma: abaixe-se, proteja-se e segure-se. | ☐ |
+| German | Erdbeben lassen sich nicht vorhersagen, das Risiko aber verringern. In den Kategorien D bis F sollten Sie Warmwasserspeicher und hohe Möbel an der Wand befestigen, wissen, wie man das Gas abdreht, und prüfen, ob Ihr Haus erdbebensicher nachgerüstet ist. Überall gilt, sobald die Erde bebt: auf den Boden, in Deckung gehen, festhalten. | ☐ |
+| French | On ne peut pas prévoir les séismes, mais on peut réduire le risque. Dans les catégories D à F, fixez au mur les chauffe-eau et les meubles hauts, sachez couper le gaz et demandez-vous si votre logement a été renforcé. Partout, le conseil quand la terre se met à trembler est le même : baissez-vous, abritez-vous, agrippez-vous. | ☐ |
+
+## Earthquake risk FAQ: what to do in an earthquake (tsunami: move to high ground)
+
+**English:** Drop to your hands and knees, take cover under a sturdy table or against an inside wall away from windows, and hold on until the shaking stops. Do not run outside during shaking. If you are in bed, stay there and cover your head with a pillow. On the coast, if the shaking is strong or long, move to high ground afterwards in case of a tsunami.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Agáchate apoyándote en manos y rodillas, cúbrete bajo una mesa resistente o junto a una pared interior lejos de las ventanas, y sujétate hasta que pare el temblor. No salgas corriendo mientras tiembla. Si estás en la cama, quédate en ella y protégete la cabeza con la almohada. En la costa, si la sacudida es fuerte o larga, sube a un lugar alto después, por si llega un tsunami. | ☐ |
+| Brazilian Portuguese | Abaixe-se apoiando as mãos e os joelhos no chão, proteja-se embaixo de uma mesa resistente ou junto a uma parede interna longe das janelas e segure-se até o tremor parar. Não saia correndo durante o tremor. Se estiver na cama, fique nela e proteja a cabeça com o travesseiro. No litoral, se o tremor for forte ou longo, vá depois para um lugar alto, por causa do risco de tsunami. | ☐ |
+| German | Gehen Sie auf Hände und Knie, suchen Sie Deckung unter einem stabilen Tisch oder an einer Innenwand fern von Fenstern, und halten Sie sich fest, bis das Beben aufhört. Laufen Sie während des Bebens nicht ins Freie. Wenn Sie im Bett liegen, bleiben Sie dort und schützen Sie den Kopf mit dem Kissen. An der Küste gehen Sie nach einem starken oder langen Beben auf höher gelegenes Gelände, falls ein Tsunami kommt. | ☐ |
+| French | Mettez-vous à genoux sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami. | ☐ |
+
+## Earthquake risk FAQ: am I in an earthquake zone (translations add a pointer to the national authority or zones; check it)
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Esta página muestra el modelo de peligro del Servicio Geológico de EE. UU. para tu lugar, cuando está en Estados Unidos, y el historial de terremotos cercanos en todas partes. Cualquier zona cerca del límite de una placa, como la costa oeste de EE. UU., Alaska, México, Centroamérica, Chile, Perú, Japón, Nueva Zelanda, Indonesia, Turquía o Italia, tiene un peligro alto; pero también ha habido terremotos fuertes en el interior de las placas, como los de Nuevo Madrid en 1811 y 1812. Para tu país, consulta el servicio sismológico o de protección civil nacional. | ☐ |
+| Brazilian Portuguese | Esta página mostra o modelo de perigo do Serviço Geológico dos EUA para o seu lugar, quando ele fica nos EUA, e o histórico de terremotos por perto em qualquer lugar. Qualquer região perto do limite de uma placa, como a costa oeste dos EUA, o Alasca, o Japão, o Chile, a Nova Zelândia, a Indonésia, a Turquia e a Itália, tem perigo alto; mas terremotos fortes também já aconteceram no interior das placas, como os de New Madrid em 1811 e 1812. O Brasil fica no meio de uma placa e tem perigo baixo, mas tremores pequenos acontecem. | ☐ |
+| German | Diese Seite zeigt für Orte in den USA das Gefährdungsmodell des US Geological Survey und überall die Erdbebengeschichte in der Nähe. Gebiete nahe einer Plattengrenze, etwa die US-Westküste, Alaska, Japan, Chile, Neuseeland, Indonesien, die Türkei und Italien, sind stark gefährdet; starke Beben gab es aber auch mitten in Platten, etwa in New Madrid 1811 und 1812. In Deutschland sind vor allem der Oberrheingraben, die Schwäbische Alb und die Niederrheinische Bucht erdbebengefährdet. | ☐ |
+| French | Cette page montre le modèle d’aléa de l’Institut d’études géologiques des États-Unis pour les lieux situés aux États-Unis, et partout l’historique des séismes proches. Toute région proche d’une limite de plaques, comme la côte ouest des États-Unis, l’Alaska, le Japon, le Chili, la Nouvelle-Zélande, l’Indonésie, la Turquie, l’Italie ou les Antilles, a un aléa élevé ; mais de forts séismes se sont aussi produits au milieu des plaques, comme à New Madrid en 1811 et 1812. En France, le zonage sismique officiel est consultable sur Géorisques. | ☐ |
+
+## Earthquake risk: design-category sentences
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | A: Muy bajo: no se esperan sacudidas fuertes. B: Bajo: son posibles sacudidas moderadas. C: Moderado: son posibles sacudidas fuertes. D: Alto: son posibles sacudidas muy fuertes. E: Muy alto: junto a una gran falla activa. F: Muy alto: junto a una gran falla activa. | ☐ |
+| Brazilian Portuguese | A: Muito baixo: não se esperam tremores fortes. B: Baixo: tremores moderados são possíveis. C: Moderado: tremores fortes são possíveis. D: Alto: tremores muito fortes são possíveis. E: Muito alto: perto de uma grande falha ativa. F: Muito alto: perto de uma grande falha ativa. | ☐ |
+| German | A: Sehr gering: Starke Erschütterungen sind nicht zu erwarten. B: Gering: Mäßige Erschütterungen sind möglich. C: Mittel: Starke Erschütterungen sind möglich. D: Hoch: Sehr starke Erschütterungen sind möglich. E: Sehr hoch: nahe einer großen aktiven Verwerfung. F: Sehr hoch: nahe einer großen aktiven Verwerfung. | ☐ |
+| French | A: Très faible : pas de fortes secousses attendues. B: Faible : des secousses modérées sont possibles. C: Modéré : de fortes secousses sont possibles. D: Élevé : de très fortes secousses sont possibles. E: Très élevé : à proximité d’une grande faille active. F: Très élevé : à proximité d’une grande faille active. | ☐ |
+
+## Earthquake risk: shaking intensity words (I to X)
+
+**English:** Not felt; Weak, felt by a few people at rest; Weak, felt indoors, like a passing truck; Light, felt by many indoors; dishes rattle; Moderate, felt by nearly everyone; some dishes break; Strong, felt by all; furniture moves, slight damage; Very strong, damage to poorly built buildings; Severe, heavy damage to ordinary buildings; Violent, serious damage even to strong buildings; Extreme, most buildings destroyed
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | No se siente; Débil, la notan pocas personas en reposo; Débil, se nota dentro de casa, como un camión que pasa; Ligera, la notan muchos dentro de casa; la vajilla tintinea; Moderada, la nota casi todo el mundo; se rompe algo de vajilla; Fuerte, la nota todo el mundo; los muebles se mueven, daños leves; Muy fuerte, daños en edificios mal construidos; Severa, daños graves en edificios corrientes; Violenta, daños serios incluso en edificios sólidos; Extrema, la mayoría de los edificios destruidos | ☐ |
+| Brazilian Portuguese | Não sentido; Fraco, sentido por poucas pessoas em repouso; Fraco, sentido dentro de casa, como um caminhão passando; Leve, sentido por muitos dentro de casa; a louça chacoalha; Moderado, sentido por quase todos; um pouco de louça quebra; Forte, sentido por todos; móveis se mexem, danos leves; Muito forte, danos em construções precárias; Severo, danos graves em prédios comuns; Violento, danos sérios até em prédios resistentes; Extremo, a maioria dos prédios destruída | ☐ |
+| German | Nicht spürbar; Schwach, von wenigen ruhenden Personen bemerkt; Schwach, in Gebäuden spürbar, wie ein vorbeifahrender Lastwagen; Leicht, von vielen in Gebäuden bemerkt; Geschirr klirrt; Mäßig, von fast allen bemerkt; etwas Geschirr zerbricht; Stark, von allen bemerkt; Möbel verrutschen, leichte Schäden; Sehr stark, Schäden an schlecht gebauten Gebäuden; Schwer, große Schäden an gewöhnlichen Gebäuden; Verwüstend, ernste Schäden selbst an stabilen Gebäuden; Extrem, die meisten Gebäude zerstört | ☐ |
+| French | Non ressentie; Faible, ressentie par quelques personnes au repos; Faible, ressentie à l’intérieur, comme le passage d’un camion; Légère, ressentie par beaucoup à l’intérieur ; la vaisselle tinte; Modérée, ressentie par presque tous ; un peu de vaisselle se casse; Forte, ressentie par tous ; les meubles bougent, légers dégâts; Très forte, dégâts aux bâtiments mal construits; Sévère, lourds dégâts aux bâtiments ordinaires; Violente, graves dégâts même aux bâtiments solides; Extrême, la plupart des bâtiments détruits | ☐ |
+
+## Earthquake risk: odds are not a forecast
+
+**English:** Worked out from the USGS catalogue as if earthquakes came at random times at the past rate. Aftershock sequences inflate counts, older records miss some quakes, and a region can be overdue without any recent history, so treat this as a rough guide beside the hazard model above, not a forecast.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Calculado con el catálogo del USGS como si los terremotos llegaran en momentos al azar al ritmo del pasado. Las series de réplicas inflan las cifras, los registros antiguos omiten algunos sismos y una zona puede llevar mucho tiempo sin terremotos recientes y aun así acumular tensión, así que tómalo como una guía aproximada junto al modelo de peligro de arriba, no como un pronóstico. | ☐ |
+| Brazilian Portuguese | Calculado com o catálogo do USGS como se os terremotos viessem em momentos aleatórios no ritmo do passado. Sequências de réplicas inflam as contagens, registros antigos deixam de fora alguns tremores e uma região pode estar acumulando tensão sem histórico recente, então use isto como um guia aproximado ao lado do modelo de perigo acima, não como previsão. | ☐ |
+| German | Berechnet aus dem USGS-Katalog, als kämen Erdbeben zu zufälligen Zeiten mit der bisherigen Rate. Nachbebenserien treiben die Zahlen hoch, ältere Aufzeichnungen übersehen manche Beben, und in einer Region kann sich Spannung aufgebaut haben, ohne dass es zuletzt Beben gab. Nehmen Sie das als grobe Orientierung neben dem Gefährdungsmodell oben, nicht als Vorhersage. | ☐ |
+| French | Calculé avec le catalogue de l’USGS comme si les séismes arrivaient à des moments aléatoires au rythme du passé. Les séries de répliques gonflent les chiffres, les relevés anciens ratent certains séismes, et une région peut accumuler des contraintes sans séisme récent : prenez cela comme un repère approximatif à côté du modèle d’aléa ci-dessus, pas comme une prévision. | ☐ |
+
+## Earthquake size comparer: typical effects by magnitude
+
+**English:** Micro: Usually not felt by people, but recorded by seismographs. Minor: Often felt, but rarely causes damage. Light: Noticeable shaking of indoor items and rattling noises. Significant damage is unlikely. Moderate: Can cause major damage to poorly constructed buildings over small regions. Strong: Can be destructive in areas up to about 160 km (100 miles) across in populated areas. Major: Can cause serious damage over larger areas. Great: Can cause serious damage in areas several hundred kilometres across.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Microsismo: Normalmente no se siente, pero lo registran los sismógrafos. Sismo menor: A menudo se siente, pero rara vez causa daños. Sismo ligero: Los objetos del interior se mueven y vibran de forma perceptible. Es poco probable que cause daños importantes. Sismo moderado: Puede causar daños graves en edificios mal construidos en zonas pequeñas. Sismo fuerte: Puede ser destructivo en zonas pobladas de hasta unos 160 km de ancho. Sismo mayor: Puede causar daños graves en zonas más extensas. Gran terremoto: Puede causar daños graves en zonas de varios cientos de kilómetros. | ☐ |
+| Brazilian Portuguese | Microssismo: Normalmente não é sentido, mas os sismógrafos registram. Sismo pequeno: Muitas vezes é sentido, mas raramente causa danos. Sismo leve: Objetos dentro de casa balançam e chacoalham de forma perceptível. Danos significativos são improváveis. Sismo moderado: Pode causar danos graves a construções precárias em áreas pequenas. Sismo forte: Pode ser destrutivo em áreas habitadas de até cerca de 160 km de extensão. Sismo muito forte: Pode causar danos sérios em áreas maiores. Grande terremoto: Pode causar danos sérios em áreas de várias centenas de quilômetros. | ☐ |
+| German | Mikrobeben: Meist nicht spürbar, aber von Seismografen aufgezeichnet. Kleines Beben: Oft spürbar, verursacht aber selten Schäden. Leichtes Beben: Gegenstände in Innenräumen wackeln und klirren spürbar. Größere Schäden sind unwahrscheinlich. Mittelstarkes Beben: Kann schlecht gebaute Gebäude in kleinen Gebieten schwer beschädigen. Starkes Beben: Kann in besiedelten Gebieten von bis zu etwa 160 km Ausdehnung zerstörerisch sein. Großbeben: Kann in größeren Gebieten schwere Schäden verursachen. Sehr großes Beben: Kann in Gebieten von mehreren Hundert Kilometern Ausdehnung schwere Schäden verursachen. | ☐ |
+| French | Microséisme: Généralement pas ressenti, mais enregistré par les sismographes. Séisme mineur: Souvent ressenti, mais cause rarement des dégâts. Séisme léger: Les objets à l’intérieur bougent et s’entrechoquent nettement. Des dégâts importants sont peu probables. Séisme modéré: Peut gravement endommager les bâtiments mal construits sur de petites zones. Séisme fort: Peut être destructeur dans des zones habitées jusqu’à environ 160 km de large. Séisme majeur: Peut causer de graves dégâts sur des zones plus étendues. Très grand séisme: Peut causer de graves dégâts sur des zones de plusieurs centaines de kilomètres. | ☐ |
+
+## Earthquake history: past quakes are not a forecast
+
+**English:** This searches the USGS ComCat catalogue for earthquakes whose epicentre (the point on the surface above where the rock broke) lies within your chosen distance. How much a quake shakes your place depends on its size, its depth, the distance and the ground under you, so a strong quake farther away can be felt more than a moderate one nearby. Past earthquakes show where they happen, but they can’t say when the next one will.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Se buscan en el catálogo ComCat del USGS los terremotos cuyo epicentro (el punto de la superficie encima de donde se rompió la roca) está dentro de la distancia elegida. Cuánto sacude un sismo tu lugar depende de su tamaño, su profundidad, la distancia y el terreno bajo tus pies, así que un terremoto fuerte más lejano puede sentirse más que uno moderado cercano. Los terremotos pasados muestran dónde ocurren, pero no pueden decir cuándo será el próximo. | ☐ |
+| Brazilian Portuguese | A busca é feita no catálogo ComCat do USGS, com os terremotos cujo epicentro (o ponto da superfície acima de onde a rocha se rompeu) fica dentro da distância escolhida. Quanto um tremor sacode o seu lugar depende do tamanho, da profundidade, da distância e do terreno, então um terremoto forte mais distante pode ser sentido mais que um moderado por perto. Os terremotos do passado mostram onde eles acontecem, mas não dizem quando será o próximo. | ☐ |
+| German | Durchsucht wird der ComCat-Katalog des USGS nach Erdbeben, deren Epizentrum (der Punkt an der Oberfläche über der Bruchstelle im Gestein) innerhalb des gewählten Umkreises liegt. Wie stark ein Beben Ihren Ort erschüttert, hängt von seiner Stärke, seiner Tiefe, der Entfernung und dem Untergrund ab. Ein starkes Beben weiter weg kann daher stärker zu spüren sein als ein mittleres in der Nähe. Vergangene Erdbeben zeigen, wo sie vorkommen, aber nicht, wann das nächste kommt. | ☐ |
+| French | La recherche porte sur le catalogue ComCat de l’USGS, pour les séismes dont l’épicentre (le point de la surface au-dessus de l’endroit où la roche a rompu) se trouve dans la distance choisie. La secousse ressentie chez vous dépend de la taille du séisme, de sa profondeur, de la distance et du sol sous vos pieds : un séisme fort plus lointain peut donc être plus ressenti qu’un séisme modéré tout proche. Les séismes passés montrent où ils se produisent, mais pas quand viendra le prochain. | ☐ |
+
+## Elevation FAQ: altitude sickness
+
+**English:** Some people feel it from about 2,500 m (8,000 ft). Going up slowly and drinking water helps; going down is the cure for serious symptoms.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Algunas personas lo notan a partir de unos 2500 m. Subir despacio y beber agua ayuda; ante síntomas graves, el remedio es bajar. | ☐ |
+| Brazilian Portuguese | Algumas pessoas sentem a partir de cerca de 2.500 m. Subir devagar e beber água ajuda; diante de sintomas graves, o remédio é descer. | ☐ |
+| German | Manche Menschen spüren sie ab etwa 2.500 m. Langsam aufsteigen und viel trinken hilft; bei ernsten Beschwerden hilft nur der Abstieg. | ☐ |
+| French | Certaines personnes le ressentent dès 2 500 m environ. Monter lentement et boire de l’eau aide ; en cas de symptômes graves, le remède est de redescendre. | ☐ |
+
+## Elevation: near sea level (coastal flooding)
+
+**English:** Close to sea level: low enough to watch for coastal flooding and sea level rise.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Cerca del nivel del mar: lo bastante bajo como para estar atento a las inundaciones costeras y la subida del nivel del mar. | ☐ |
+| Brazilian Portuguese | Perto do nível do mar: baixo o suficiente para ficar de olho em inundações costeiras e na elevação do nível do mar. | ☐ |
+| German | Nahe dem Meeresspiegel: tief genug, um auf Sturmfluten und den Anstieg des Meeresspiegels zu achten. | ☐ |
+| French | Proche du niveau de la mer : assez bas pour surveiller les submersions marines et la montée du niveau de la mer. | ☐ |
 
 ## Also to review (not safety)
 

@@ -95,7 +95,7 @@ const es: EarthFromSpaceMessages = {
     },
     {
       term: 'Humo y polvo',
-      text: 'El humo de los incendios forestales se ve como una bruma gris parda que se extiende a favor del viento; el polvo del desierto es de color ocre. Compáralo con los [eventos naturales](/es/eventos-naturales).',
+      text: 'El humo de los incendios forestales se ve como una bruma gris parda que se extiende a favor del viento; el polvo del desierto es de color ocre. Compáralo con los [eventos naturales (en inglés)](/events).',
     },
     {
       term: 'El color del agua',
@@ -151,7 +151,7 @@ const pt: EarthFromSpaceMessages = {
     },
     {
       term: 'Fumaça e poeira',
-      text: 'A fumaça de queimadas aparece como uma névoa cinza-amarronzada levada pelo vento a partir do fogo; a poeira do deserto é bege. Compare com os [eventos naturais](/pt/eventos-naturais).',
+      text: 'A fumaça de queimadas aparece como uma névoa cinza-amarronzada levada pelo vento a partir do fogo; a poeira do deserto é bege. Compare com os [eventos naturais (em inglês)](/events).',
     },
     {
       term: 'A cor da água',
@@ -207,7 +207,7 @@ const de: EarthFromSpaceMessages = {
     },
     {
       term: 'Rauch und Staub',
-      text: 'Rauch von Waldbränden zeigt sich als graubrauner Dunst, der vom Feuer mit dem Wind abzieht; Wüstenstaub ist sandfarben. Vergleichen Sie mit den [Naturereignissen](/de/naturereignisse).',
+      text: 'Rauch von Waldbränden zeigt sich als graubrauner Dunst, der vom Feuer mit dem Wind abzieht; Wüstenstaub ist sandfarben. Vergleichen Sie mit den [Naturereignissen (auf Englisch)](/events).',
     },
     {
       term: 'Farbe des Wassers',
@@ -263,7 +263,7 @@ const fr: EarthFromSpaceMessages = {
     },
     {
       term: 'Fumée et poussière',
-      text: 'La fumée des feux de forêt forme un voile gris-brun qui s’étire sous le vent ; la poussière du désert est beige. Comparez avec les [événements naturels](/fr/evenements-naturels).',
+      text: 'La fumée des feux de forêt forme un voile gris-brun qui s’étire sous le vent ; la poussière du désert est beige. Comparez avec les [événements naturels (en anglais)](/events).',
     },
     {
       term: 'Couleur de l’eau',
