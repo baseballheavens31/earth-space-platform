@@ -12,7 +12,37 @@ const MAX = 90;
  * Height of the Sun and Moon above the horizon through one local day, on chart paper. The thick
  * line is the horizon; shaded columns are night (Sun more than 6 degrees below the horizon).
  */
-export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Track[]; tz: string | null; nowMs: number }) {
+/** Words on the chart; English when not given. */
+export interface AltitudeChartWords {
+  horizon: string;
+  sun: string;
+  moon: string;
+  night: string;
+  now: string;
+}
+const EN_WORDS: AltitudeChartWords = {
+  horizon: 'horizon',
+  sun: 'Sun',
+  moon: 'Moon',
+  night: 'Night (Sun more than 6° below the horizon)',
+  now: 'Dotted line: now.',
+};
+
+export function AltitudeChart({
+  sun,
+  moon,
+  tz,
+  nowMs,
+  words = EN_WORDS,
+  clock = formatClock,
+}: {
+  sun: Track[];
+  moon: Track[];
+  tz: string | null;
+  nowMs: number;
+  words?: AltitudeChartWords;
+  clock?: (d: Date, tz: string | null) => string;
+}) {
   if (sun.length < 2) return null;
   const t0 = sun[0]!.time.getTime();
   const t1 = sun[sun.length - 1]!.time.getTime();
@@ -68,7 +98,7 @@ export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Tr
             )}
           </svg>
           <span className="absolute left-2 text-xs font-bold text-[#0a1020]" style={{ top: `calc(${(y(0) / H) * 100}% + 2px)` }}>
-            horizon
+            {words.horizon}
           </span>
         </div>
       </div>
@@ -79,21 +109,21 @@ export function AltitudeChart({ sun, moon, tz, nowMs }: { sun: Track[]; moon: Tr
             className={`absolute whitespace-nowrap ${i === 0 ? '' : i === ticks.length - 1 ? '-translate-x-full' : '-translate-x-1/2'}`}
             style={{ left: `${(x(t) / W) * 100}%` }}
           >
-            {formatClock(new Date(t), tz)}
+            {clock(new Date(t), tz)}
           </span>
         ))}
       </div>
       <figcaption className="ml-10 mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-1 w-6 bg-trace" aria-hidden="true" /> Sun
+          <span className="inline-block h-1 w-6 bg-trace" aria-hidden="true" /> {words.sun}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block w-6 border-t-2 border-dashed border-muted" aria-hidden="true" /> Moon
+          <span className="inline-block w-6 border-t-2 border-dashed border-muted" aria-hidden="true" /> {words.moon}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="inline-block h-3 w-4 bg-[#c3cfd9]" aria-hidden="true" /> Night (Sun more than 6° below the horizon)
+          <span className="inline-block h-3 w-4 bg-[#c3cfd9]" aria-hidden="true" /> {words.night}
         </span>
-        {nowX !== null && <span>Dotted line: now.</span>}
+        {nowX !== null && <span>{words.now}</span>}
       </figcaption>
     </figure>
   );

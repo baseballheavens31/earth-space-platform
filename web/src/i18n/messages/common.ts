@@ -5,6 +5,7 @@
 import { T12_NAV } from '../batches/t12';
 import type { Locale } from '../locales';
 import { T09_NAV } from '../batches/t09';
+import { T10_NAV } from '../batches/t10';
 
 const en = {
   skip: 'Skip to main content',
@@ -113,6 +114,7 @@ const es: CommonMessages = {
       // translation batches
       ...T12_NAV.es,
       ...T09_NAV.es,
+      ...T10_NAV.es,
     },
   },
   languageSwitch: 'Idioma',
@@ -198,6 +200,7 @@ const pt: CommonMessages = {
       // translation batches
       ...T12_NAV.pt,
       ...T09_NAV.pt,
+      ...T10_NAV.pt,
     },
   },
   languageSwitch: 'Idioma',
@@ -283,6 +286,7 @@ const de: CommonMessages = {
       // translation batches
       ...T12_NAV.de,
       ...T09_NAV.de,
+      ...T10_NAV.de,
     },
   },
   languageSwitch: 'Sprache',
@@ -369,6 +373,7 @@ const fr: CommonMessages = {
       // translation batches
       ...T12_NAV.fr,
       ...T09_NAV.fr,
+      ...T10_NAV.fr,
     },
   },
   languageSwitch: 'Langue',

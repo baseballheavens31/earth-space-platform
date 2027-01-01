@@ -7,6 +7,7 @@ import { EsNote } from './EsShared';
 import { T12_CARDS } from '../../i18n/batches/t12';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
 import { T09_HUB } from '../../i18n/batches/t09';
+import { T10_HUB } from '../../i18n/batches/t10';
 
 const PAGES = [
   {
@@ -159,6 +160,7 @@ const PAGES = [
   // translation batches
   ...T12_CARDS.es,
   ...T09_HUB.es,
+  ...T10_HUB.es,
 ];
 
 export default function EsHomePage() {

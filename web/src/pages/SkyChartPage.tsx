@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import * as A from 'astronomy-engine';
 import { compassPoint } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -8,6 +8,13 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { altAz, project, starColor } from '../lib/skyChart';
 import { instantFromLocal, localInputs, nextRise } from '../lib/skyChartTime';
 import sky from '../data/sky.json';
+import { useI18n } from '../i18n/useLocale';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { SKY_CHART_MESSAGES } from '../i18n/messages/skyChart';
+import { bodyName, CARDINALS, dirIn, dirName, dt } from '../i18n/messages/t10Shared';
+import { constellationName } from '../i18n/constellationNames';
+import { cityName } from '../i18n/places';
+import { TwinLink, twinOr } from '../i18n/batches/t10Ui';
 
 type Star = [number, number, number, number, string?];
 const STARS = sky.stars as unknown as Star[];
@@ -35,8 +42,13 @@ interface Thing {
 }
 
 export default function SkyChartPage() {
-  usePageTitle('Star chart');
+  const { locale, f } = useI18n();
+  const m = SKY_CHART_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(en ? 'Star chart' : m.metaTitle);
   const { place, setPlace } = usePlace();
+  const placeName = en || place.id === 'custom' ? place.name : cityName(place.name, locale);
+  const dirWord = (az: number) => (en ? compassPoint(az) : dirName(az, locale));
   const [mounted, setMounted] = useState(false);
   const [offsetH, setOffsetH] = useState(0);
   const [base, setBase] = useState(() => Date.now());
@@ -109,9 +121,9 @@ export default function SkyChartPage() {
         )
       : [];
     const labels = lines
-      ? Object.values(CONS).flatMap((c) => {
+      ? Object.entries(CONS).flatMap(([abbr, c]) => {
           const p = altAz(c.ra, c.dec, place.lat, place.lon, t);
-          return p.alt > 15 ? [{ name: c.name.replace(/\u2005/g, ' '), ...project(p.alt, p.az, R, facing) }] : [];
+          return p.alt > 15 ? [{ name: en ? c.name.replace(/\u2005/g, ' ') : (constellationName(abbr, locale) ?? c.name.replace(/\u2005/g, ' ')), ...project(p.alt, p.az, R, facing) }] : [];
         })
       : [];
     const sun = (() => {
@@ -122,10 +134,14 @@ export default function SkyChartPage() {
     const up = new Set(planets.map((p) => p.name));
     const below = BODIES.filter((b) => !up.has(b.name)).map((b) => ({ name: b.name, rise: nextRise(b.body, place.lat, place.lon, t) }));
     return { stars, planets, segs, labels, sun, below };
-  }, [mounted, place.lat, place.lon, t, facing, lines]);
+  }, [mounted, place.lat, place.lon, t, facing, lines, en, locale]);
 
   const brightest = view ? [...view.planets, ...view.stars.filter((s) => s.name)].sort((a, b) => a.mag - b.mag).slice(0, 12) : [];
-  const clock = new Intl.DateTimeFormat('en-US', fixedAt !== null ? { timeZone: place.tz ?? undefined, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' } : { timeZone: place.tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(t);
+  const clockOpts: Intl.DateTimeFormatOptions =
+    fixedAt !== null
+      ? { timeZone: place.tz ?? undefined, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }
+      : { timeZone: place.tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' };
+  const clock = en ? new Intl.DateTimeFormat('en-US', clockOpts).format(t) : dt(locale, clockOpts, t);
   const cardinal = (deg: number) => project(-2, deg, R + 22, facing);
   const inputs = localInputs(t, place.tz);
   // Picking a date or time fixes the chart at that moment and puts it in the address (?at=), so it can be shared.
@@ -139,8 +155,10 @@ export default function SkyChartPage() {
     setOffsetH(0);
     setSp((p) => { const n = new URLSearchParams(p); n.delete('at'); return n; }, { replace: true });
   }
-  const riseFmt = (d: Date) =>
-    new Intl.DateTimeFormat('en-US', { timeZone: place.tz ?? undefined, weekday: d.getTime() - t.getTime() > 20 * 3_600_000 ? 'short' : undefined, hour: 'numeric', minute: '2-digit' }).format(d);
+  const riseFmt = (d: Date) => {
+    const o: Intl.DateTimeFormatOptions = { timeZone: place.tz ?? undefined, weekday: d.getTime() - t.getTime() > 20 * 3_600_000 ? 'short' : undefined, hour: 'numeric', minute: '2-digit' };
+    return en ? new Intl.DateTimeFormat('en-US', o).format(d) : dt(locale, o, d);
+  };
 
   function pick(e: React.MouseEvent<SVGSVGElement>) {
     if (!view) return;
@@ -158,15 +176,15 @@ export default function SkyChartPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Star chart' }]}
-        title="Star chart"
-        lede="The whole sky above your place, with the planets, the Moon and the constellations, now or on any date and time you pick. Tap a bright point to name it, or turn on phone pointing and hold your phone toward the sky."
+        crumbs={[{ label: m.home, to: en ? '/' : `/${locale}` }, { label: m.sky, to: twinOr('/sky-tonight', locale) }, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={t} />
 
       <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2">
-          <span>Date</span>
+          <span>{m.date}</span>
           <input
             type="date"
             className="rounded-md border border-border bg-surface px-2 py-1"
@@ -177,7 +195,7 @@ export default function SkyChartPage() {
           />
         </label>
         <label className="flex items-center gap-2">
-          <span>Clock</span>
+          <span>{m.clock}</span>
           <input
             type="time"
             className="rounded-md border border-border bg-surface px-2 py-1"
@@ -187,35 +205,35 @@ export default function SkyChartPage() {
         </label>
         {fixedAt !== null && (
           <button type="button" className="rounded-full border border-border px-3 py-1" onClick={backToNow}>
-            Back to now
+            {m.backToNow}
           </button>
         )}
         <label className="flex items-center gap-2">
-          <span>Shift hours</span>
+          <span>{m.shift}</span>
           <input type="range" min={-12} max={24} step={0.5} value={offsetH} onChange={(e) => setOffsetH(Number(e.target.value))} aria-valuetext={clock} />
         </label>
         <span className="tabular-nums">{clock}</span>
         {offsetH !== 0 && (
           <button type="button" className="rounded-full border border-border px-3 py-1" onClick={() => setOffsetH(0)}>
-            {fixedAt !== null ? 'Reset' : 'Now'}
+            {fixedAt !== null ? m.reset : m.now}
           </button>
         )}
         <label className="flex items-center gap-2">
-          Facing
+          {m.facing}
           <select className="rounded-md border border-border bg-surface px-2 py-1" value={facing} onChange={(e) => { setPointing(false); setFacing(Number(e.target.value)); }}>
             {[0, 45, 90, 135, 180, 225, 270, 315].map((d) => (
               <option key={d} value={d}>
-                {compassPoint(d)}
+                {dirWord(d)}
               </option>
             ))}
             {![0, 45, 90, 135, 180, 225, 270, 315].includes(facing) && <option value={facing}>{facing}°</option>}
           </select>
         </label>
         <button type="button" onClick={() => (pointing ? setPointing(false) : startPointing())} className="rounded-full border border-border px-3 py-1" aria-pressed={pointing}>
-          {pointing ? 'Stop phone pointing' : 'Use phone pointing'}
+          {pointing ? m.pointOff : m.pointOn}
         </button>
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={lines} onChange={(e) => setLines(e.target.checked)} /> Constellations
+          <input type="checkbox" checked={lines} onChange={(e) => setLines(e.target.checked)} /> {m.lines}
         </label>
       </div>
 
@@ -227,7 +245,7 @@ export default function SkyChartPage() {
             viewBox={`${-R - 40} ${-R - 40} ${2 * R + 80} ${2 * R + 80}`}
             className="w-full cursor-crosshair select-none"
             role="img"
-            aria-label={`Star chart for ${place.name} at ${clock}, facing ${compassPoint(facing)}. The list below names the brightest objects and where they are.`}
+            aria-label={m.aria(placeName, clock, dirWord(facing), dirIn(facing, locale))}
             onClick={pick}
           >
             <defs>
@@ -261,7 +279,7 @@ export default function SkyChartPage() {
               <g key={p.name}>
                 <circle cx={p.x} cy={p.y} r={p.name === 'Moon' ? 9 : 5} fill={p.color} stroke="#0b1530" />
                 <text x={p.x > R * 0.6 ? p.x - 12 : p.x + 8} y={p.y + 4} textAnchor={p.x > R * 0.6 ? 'end' : 'start'} fill="#ffe7a8" fontSize="12" fontWeight="600">
-                  {p.name}
+                  {bodyName(p.name, locale)}
                 </text>
               </g>
             ))}
@@ -270,66 +288,72 @@ export default function SkyChartPage() {
               const c = cardinal(d);
               return (
                 <text key={d} x={c.x} y={c.y + 5} textAnchor="middle" fill="currentColor" fontSize="16" fontWeight="600">
-                  {['N', 'E', 'S', 'W'][d / 90]}
+                  {CARDINALS[locale][d / 90]}
                 </text>
               );
             })}
           </svg>
         )}
         <figcaption className="mt-2 text-sm text-muted">
-          The edge of the circle is the horizon and the centre is straight overhead. Hold it above your head with the {compassPoint(facing)} edge toward{' '}
-          {compassPoint(facing)}.
-          {view && view.sun > -6 && ' The Sun is up or it is twilight, so most stars will not be visible yet.'}
+          {m.hold(dirWord(facing), dirIn(facing, locale))}
+          {view && view.sun > -6 && m.twilight}
         </figcaption>
       </figure>
 
       <div role="status" className="mt-3 min-h-6 text-center">
         {picked && (
           <p>
-            <strong>{picked.name || 'An unnamed star'}</strong>
-            {picked.kind === 'planet' ? '' : `, magnitude ${picked.mag.toFixed(1)}`}: {Math.round(picked.alt)}° up in the {compassPoint(picked.az)}.
+            <strong>{picked.name ? bodyName(picked.name, locale) : m.unnamed}</strong>
+            {m
+              .picked('', picked.kind === 'planet' ? null : en ? picked.mag.toFixed(1) : f.num(picked.mag, 1), Math.round(picked.alt), dirIn(picked.az, locale))}
           </p>
         )}
       </div>
 
       <section aria-labelledby="bright-heading" className="mt-10">
         <h2 id="bright-heading" className="text-3xl">
-          Brightest in the sky at {clock}
+          {m.brightHeading(clock)}
         </h2>
         <ul className="mt-4 grid max-w-3xl list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">
           {brightest.map((b) => (
             <li key={b.name} className="flex justify-between gap-3 border-t border-border py-1.5">
-              <span className={b.kind === 'planet' ? 'font-medium' : ''}>{b.name}</span>
-              <span className="text-muted">
-                {Math.round(b.alt)}° up, {compassPoint(b.az)}
-              </span>
+              <span className={b.kind === 'planet' ? 'font-medium' : ''}>{bodyName(b.name, locale)}</span>
+              <span className="text-muted">{m.upAt(Math.round(b.alt), dirWord(b.az))}</span>
             </li>
           ))}
         </ul>
         {view && view.below.length > 0 && (
           <>
-            <h3 className="mt-6 text-xl">Below the horizon at {clock}</h3>
+            <h3 className="mt-6 text-xl">{m.belowHeading(clock)}</h3>
             <ul className="mt-2 grid max-w-3xl list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">
               {view.below.map((b) => (
                 <li key={b.name} className="flex justify-between gap-3 border-t border-border py-1.5">
-                  <span>{b.name}</span>
-                  <span className="text-muted">{b.rise ? `rises ${riseFmt(b.rise)}` : 'does not rise in the next 2 days'}</span>
+                  <span>{bodyName(b.name, locale)}</span>
+                  <span className="text-muted">{b.rise ? m.rises(riseFmt(b.rise)) : m.noRise}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 max-w-3xl text-sm text-muted">A planet that rises in daylight is lost in the Sun’s glare until it is higher in a darker sky; Mercury and Venus are never far from the Sun.</p>
+            <p className="mt-2 max-w-3xl text-sm text-muted">{m.glare}</p>
           </>
         )}
       </section>
 
       <p className="mt-10 max-w-3xl text-sm text-muted">
-        Stars brighter than magnitude 5 and constellation lines from{' '}
+        {m.creditA}{' '}
         <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noreferrer">
           d3-celestial
         </a>{' '}
-        by Olaf Frohn (BSD licence), from the Hipparcos catalogue (ESA). Planets and Moon calculated with astronomy-engine. See also{' '}
-        <Link to="/sky-tonight">tonight’s planets and Moon</Link> and <Link to="/stargazing-forecast">the stargazing forecast</Link>.
+        {m.creditB} {m.seeAlso}{' '}
+        <TwinLink to="/sky-tonight" locale={locale}>
+          {m.tonight}
+        </TwinLink>{' '}
+        {m.and}{' '}
+        <TwinLink to="/stargazing-forecast" locale={locale}>
+          {m.stargazing}
+        </TwinLink>
+        .
       </p>
+      <LocaleNote />
     </div>
   );
 }
