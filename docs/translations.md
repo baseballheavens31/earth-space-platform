@@ -40,7 +40,53 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Eclipse event pages (every eclipse in the next five years): /es/eclipses/<date>, /pt/eclipses/<date>, with Brazilian and Latin American cities and local formats.
 - /pt home and /pt/eclipses list (new); the five hand-written Spanish pages (unchanged, now driven by the same table).
 - Batch t01 (all four languages; entries in `web/src/i18n/batches/t01*.ts`): asteroid impact calculator, 500 rule/NPF calculator, barometric pressure, bright satellites, brightest stars, carbon cycle, asteroids passing Earth, climate (CO₂, temperature, sea ice). Translated pages now show their own FAQ (`t01Faqs.ts`) under a translated heading.
+- Batch t14 (entries in `web/src/i18n/batches/t14*.ts`, text in `messages/peopleInSpace.ts`): how many people are in space right now (/es/cuantas-personas-hay-en-el-espacio, /pt/quantas-pessoas-estao-no-espaco, /de/wie-viele-menschen-sind-im-weltall, /fr/combien-de-personnes-dans-l-espace). Stations, roles, agencies (Roscosmos, ASC in French) and countries are translated; people's, missions' and launch sites' names stay as Launch Library writes them. Distances in km.
 - Shared: place picker, skip link, language switch.
+
+## English-only pages (reviewed 1 Jan 2027)
+Every indexed English page in `routeMeta.ts` with no twin in `twins.ts` or a batch (noindex pages and the city, constellation, month, eclipse and meteor shower families left out): 45 pages. Readers: ES = Spain, LatAm = Latin America, BR/PT = Brazil and Portugal, DACH = Germany, Austria, Switzerland, FR = France, Belgium, Canada. "Clash" = a translated page would compete with an existing translated slug or keyword.
+
+Decisions: **translated** (done), **translate** (worth it, next batch, in the order listed in the summary below), **some** (only some languages), **English** (leave English-only).
+
+| Page | Data covers | Would those readers search for it? | Clash | Decision and reason |
+|---|---|---|---|---|
+| /people-in-space | Worldwide (everyone in orbit) | Yes, all five ("cuántas personas hay en el espacio", "wie viele Menschen sind im All") | No | **translated** (t14) |
+| /astronomy-calendar | Worldwide | Yes, high ("calendario astronómico 2027", "Astronomie-Kalender 2027", "calendrier astronomique 2027") | No: /es/mes/* and /es/cielo-nocturno-este-mes target one month | **translate** first: highest search value; the event titles come from `lib/astroCalendar.ts` and need their own translated builder |
+| /planetary-positions | Worldwide | Yes ("posición de los planetas hoy", "Planetenstellung heute", "position des planètes aujourd'hui") | No: /es/planetas is the solar-system overview | **translate** |
+| /planetary-nebula | Worldwide, evergreen | Moderate (astronomy hobbyists in all five) | No | **translate** |
+| /volcanoes | US alert levels, plus this week's eruptions worldwide and the nearest volcanoes | Yes in LatAm (Mexico, Guatemala, Chile, Ecuador), DACH/FR moderate | Slight with /es/volcan-yellowstone (different keyword) | **translate** once the page leads with the worldwide part; the US alert table must say it is the USGS list |
+| /events | Worldwide (NASA EONET) | Moderate | No | **translate** |
+| /radio-blackout | Worldwide | Niche but real (amateur radio, strong in DACH) | No; the flare words are already translated (`FlareMessages`) | **translate** |
+| /seismograph | Global station network (EarthScope) | Moderate ("sismógrafo en vivo", "Seismograph live") | Slight with /es/terremotos (different keyword) | **translate**; earthquake wording goes to native review |
+| /wildlife | Worldwide (GBIF) | Moderate | No | **translate** (species common names come from GBIF in English: needs a per-language name source first) |
+| /satellite-catalog | Worldwide | Low | No | **translate** later, low priority |
+| /place | Worldwide hub (aurora, sky, ISS), hazards partly US | Yes, but it repeats the translated city pages | Yes: /es/ciudades/* already answer "your place" | **English** for now; revisit after its pieces are all translated |
+| /learn | Worldwide quizzes and guides | Moderate | /es/magnitud-de-un-terremoto already translated one guide | **translate** later: large text, translate guide by guide |
+| /planetary-science | Worldwide hub | Low (hub of pages mostly already translated) | Yes, with /es/planetas | **English** |
+| /hurricane-history | Atlantic and eastern Pacific (HURDAT, since 1851/1949) | Yes in Mexico, Cuba, Puerto Rico, Dominican Republic, Central America; FR Antilles; not BR, not DACH | No | **some**: Spanish and French only, like /es/huracanes and /fr/ouragans (next batch) |
+| /hurricane-seasons | Atlantic and eastern Pacific | Same as above | No | **some**: Spanish and French only |
+| /heat-risk | US only (NWS HeatRisk) | US Hispanic readers yes; Spain and LatAm would find no data | Slight with /es/indice-uv and /es/sensacion-termica | **English** for now. A Spanish page for US readers is defensible (heat is a real health risk for outdoor workers) but would show nothing to most people searching "riesgo de calor" from Spain or Latin America; if built, it must say in its first line that the data covers the US only, and every safety sentence goes to native review |
+| /tornado-warnings | US only (NWS, SPC) | US Hispanic readers, but the warnings' own text is English from NWS | No | **English**: a Spanish frame around English warning text is worse than the NWS's own Spanish products |
+| /weather | US only (NWS) | No outside the US | Yes: /es/el-tiempo (world weather) | **English** |
+| /air-quality | US only (AirNow, NWS alerts) | No outside the US | Yes: /es/calidad-del-aire (world air quality) | **English** |
+| /radar | US only (NWS mosaic) | No outside the US | No | **English** |
+| /drought, /drought-outlook | US only (Drought Monitor, CPC) | No | No | **English** |
+| /floods, /river-levels, /where-does-my-rain-go | US only (USGS, NWS, US river network) | No | No | **English** |
+| /wildfires | US only (NIFC) | No; /events has worldwide fires | No | **English** |
+| /smoke-forecast | US only (NOAA HRRR smoke) | No | No | **English** |
+| /avalanche | US only (avalanche.org zones) | No: the Alps and Pyrenees have official bulletins in their own languages (EAWS) | No | **English**: pointing Europeans at US zones would be useless and a safety risk |
+| /sea-level, /sea-level-rise-map | US coasts (NOAA) | No | No | **English** |
+| /oceans, /ocean-buoys | Mostly US waters (NOAA NDBC), some global | Little | Yes: /es/temperatura-del-mar | **English** |
+| /great-lakes-water-levels | US and Canada (Great Lakes) | Almost none in French (Ontario shores are English-speaking) | No | **English** |
+| /rainfall-totals, /snowfall-totals, /snow-depth, /weather-records-today, /this-year-vs-normal | US stations and 1991–2020 US normals (NOAA) | No | Yes for some: /es/normales-climaticas, /es/cambio-climatico-local | **English** |
+| /tornado-history, /hail-history | US only (NOAA storm events) | No | No | **English** |
+| /disaster-declarations | US only (FEMA) | US Hispanic readers, but FEMA publishes its own Spanish pages | No | **English** |
+| /rocks-under-me | Detailed in the US, coarse elsewhere (Macrostrat) | Low, and little data for them | No | **English** for now |
+| /for-teachers | US curriculum (NGSS codes, grades 3 to 12) | No | No | **English** |
+| /alerts | Aurora and earthquake alerts worldwide, weather warnings US only | Yes, but the notifications themselves are English | No | **English** until the notification texts are translated |
+| /coverage | Site status | No | No | **English** |
+
+Summary: 1 translated (people in space); 10 worth translating next, in order of search value: astronomy calendar, planetary positions, volcanoes, seismograph, events, planetary nebulae, radio blackout, wildlife, learn, satellite catalog; 2 for Spanish and French only (hurricane history, hurricane seasons); the rest stay English-only because their data is US-only or a translated page would compete with one that already exists.
 
 ## Needs native review before going public
 The safety and legal texts, English beside every translation with a checkbox, are in `docs/native-review.md` (regenerate with `npx tsx tools/build-review-pack.ts`). Also:
@@ -55,6 +101,7 @@ The safety and legal texts, English beside every translation with a checkbox, ar
 - Widget text (`messages/widgets.ts`): meteor shower and Moon phase names, aurora wording.
 - German and French eclipse safety text, hub notes and picker text.
 - Sky and space pages (batch t10): no safety wording. Check the term choices: "Astrowetter" (de), "previsión/previsão astronómica", "météo astronomique"; star names are kept as in the catalogue (Sirius, Arcturus); Starlink launch statuses and Voyager instrument names; "tren/trem/Kette/train" for a Starlink train. Questions on those pages are in `web/src/i18n/batches/t10Faqs.ts`.
+- People in space (batch t14): no safety wording. Check role names ("Ingeniero de vuelo", "Bordingenieur"), "caminata espacial" (Spain often says "paseo espacial"), "Weltraumausstieg" and "sortie extravéhiculaire".
 
 ## Not yet translated
 The header menu, footer, search and every other tool (phases 2 to 6 of the Spanish plan).

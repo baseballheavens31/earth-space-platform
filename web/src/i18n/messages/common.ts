@@ -4,6 +4,7 @@
  */
 import { T12_NAV } from '../batches/t12';
 // translation batches
+import { T14_NAV } from '../batches/t14';
 import { T08_NAV } from '../batches/t08Nav';
 import type { Locale } from '../locales';
 import { T09_NAV } from '../batches/t09';
@@ -127,6 +128,7 @@ const es: CommonMessages = {
       '/es/auroras': 'Auroras',
       '/es/amanecer-y-atardecer': 'Sol',
       // translation batches
+      ...T14_NAV.es,
       ...T12_NAV.es,
       ...T09_NAV.es,
       ...T10_NAV.es,
@@ -225,6 +227,7 @@ const pt: CommonMessages = {
       '/pt/auroras': 'Auroras',
       '/pt/nascer-e-por-do-sol': 'Sol',
       // translation batches
+      ...T14_NAV.pt,
       ...T12_NAV.pt,
       ...T09_NAV.pt,
       ...T10_NAV.pt,
@@ -323,6 +326,7 @@ const de: CommonMessages = {
       '/de/polarlicht': 'Polarlicht',
       '/de/sonnenaufgang': 'Sonne',
       // translation batches
+      ...T14_NAV.de,
       ...T12_NAV.de,
       ...T09_NAV.de,
       ...T10_NAV.de,
@@ -422,6 +426,7 @@ const fr: CommonMessages = {
       '/fr/aurores': 'Aurores',
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
       // translation batches
+      ...T14_NAV.fr,
       ...T12_NAV.fr,
       ...T09_NAV.fr,
       ...T10_NAV.fr,
