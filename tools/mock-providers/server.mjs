@@ -1538,6 +1538,29 @@ const server = http.createServer((req, res) => {
     }));
     return send(res, 200, { properties: { periods, updateTime: new Date(NOW - 3_600_000).toISOString() } });
   }
+  if (url.pathname === '/functions/v1/firms') {
+    // SYNTHETIC FIRMS answer in the real VIIRS CSV layout. lat 0 answers {configured:false}; south of 0° there are none.
+    const lat = Number(url.searchParams.get('lat'));
+    const lon = Number(url.searchParams.get('lon'));
+    if (lat === 0) return send(res, 200, { configured: false });
+    const head = 'latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight';
+    const at = (hAgo) => {
+      const d = new Date(NOW - hAgo * 3_600_000);
+      return `${d.toISOString().slice(0, 10)},${d.toISOString().slice(11, 13)}${d.toISOString().slice(14, 16)}`;
+    };
+    const rows =
+      lat < 0
+        ? []
+        : [
+            // One fire about 20 km north (three pixels), one small detection about 60 km east, one low-confidence pixel (dropped).
+            `${(lat + 0.18).toFixed(3)},${lon.toFixed(3)},340.2,0.4,0.37,${at(3)},N20,VIIRS,h,2.0NRT,291.1,42.5,D`,
+            `${(lat + 0.185).toFixed(3)},${(lon - 0.005).toFixed(3)},331.0,0.4,0.37,${at(3)},N20,VIIRS,n,2.0NRT,290.4,14.2,D`,
+            `${(lat + 0.19).toFixed(3)},${lon.toFixed(3)},329.5,0.4,0.37,${at(2)},N,VIIRS,n,2.0NRT,289.9,8.1,N`,
+            `${lat.toFixed(3)},${(lon + 0.65).toFixed(3)},320.3,0.4,0.37,${at(1)},N,VIIRS,n,2.0NRT,288.0,3.3,N`,
+            `${(lat + 0.01).toFixed(3)},${(lon + 0.01).toFixed(3)},310.0,0.4,0.37,${at(1)},N,VIIRS,l,2.0NRT,287.0,1.1,N`,
+          ];
+    return send(res, 200, { csv: { VIIRS_NOAA20_NRT: [head, ...rows].join('\n') }, box: [], fetchedAt: new Date(NOW).toISOString() });
+  }
   if (url.pathname === '/functions/v1/airnow') {
     // SYNTHETIC AirNow answer, shaped like the documented latLong responses. lat 0 answers {configured:false}.
     if (Number(url.searchParams.get('lat')) === 0) return send(res, 200, { configured: false });
