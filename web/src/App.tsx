@@ -133,6 +133,8 @@ const EarthquakeRiskPage = lazyPage(() => import('./pages/EarthquakeRiskPage'));
 const DisasterDeclarationsPage = lazyPage(() => import('./pages/DisasterDeclarationsPage'));
 const BarometerPage = lazyPage(() => import('./pages/BarometerPage'));
 const DewPointPage = lazyPage(() => import('./pages/DewPointPage'));
+const WetBulbPage = lazyPage(() => import('./pages/WetBulbPage'));
+const GrowingDegreeDaysPage = lazyPage(() => import('./pages/GrowingDegreeDaysPage'));
 const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
@@ -289,6 +291,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fog-visibility', FogVisibilityPage],
   ['wind-forecast', WindForecastPage],
   ['dew-point', DewPointPage],
+  ['wet-bulb-temperature', WetBulbPage],
+  ['growing-degree-days', GrowingDegreeDaysPage],
   ['barometric-pressure', BarometerPage],
   ['disaster-declarations', DisasterDeclarationsPage],
   ['earthquake-risk', EarthquakeRiskPage],

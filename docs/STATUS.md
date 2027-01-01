@@ -1251,3 +1251,4 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
 - Share images: pages without their own card use the parent section's card (only 404.html has none).
 - Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
+- New pages (np-h3): /wet-bulb-temperature (calculator, now and 48-hour forecast, chart, survivability bands; `lib/wetBulb.ts`) and /growing-degree-days (NOAA ACIS daily highs/lows and normals, any start date, 5 bases, 86/50 corn method; `lib/degreeDays.ts`, `loadStationTemps` in `lib/acis.ts`, mock route for ACIS maxt/mint). Both in the Earth menu and explore grid (+2 each).

@@ -607,3 +607,11 @@ Keyword: "earth and space science lesson plans" (checked against "earth and spac
 
 ## My places (/my-places) — new, noindex
 Personal page: every place saved in this browser side by side (local time, sunrise and sunset, Moon and darkness tonight, NOAA OVATION aurora chance, Open-Meteo weather now with today's high and low, USGS M2.5+ earthquakes within 500 km in the past 24 hours and 7 days, NWS alerts for US points), with reorder and remove buttons. It depends on what the visitor saved, so it is `noindex` and out of the sitemap; no SERP to compete in. It is in site search ("saved places").
+
+## Wet bulb temperature (/wet-bulb-temperature) — new page (np-h3)
+
+Queries: "wet bulb temperature calculator", "wet bulb temperature". Leaders: NWS El Paso calculator PDFs, Omni, Penn State and MIT calculators, calctool, miniwebtool, Wikipedia. All are bare calculators or explainers; none gives the wet bulb for your place now or in the forecast. Ours: calculator with elevation (psychrometer equation, checked against Stull 2011 and a psychrometric chart), the wet bulb now and every three hours for 48 hours where you are (NWS grid; Open-Meteo model outside the US), the highest coming wet bulb, a °F/°C chart coloured by plain-language bands, and the 31 °C / 35 °C survivability research in our own words, with how it differs from heat index and WBGT. Gap: NWS WBGT forecasts exist for some offices only; not used.
+
+## Growing degree days (/growing-degree-days) — new page (np-h3)
+
+Queries: "growing degree days calculator near me", "growing degree days". Leaders: USDA/AgroClimate calculator (southeast only), university tools for one state (Illinois WARM, NC State GDD explorer, Colorado), Penn State and MSU explainers. Ours: any US place, totals since any start date at the nearest NOAA station (ACIS), against last year and the 1991–2020 normal with "days ahead/behind", five base temperatures with crops, the 86/50 corn method, a running-total chart, a month table and a one-day calculator. Gap: outside the US there is no free commercial daily station source in the code base (Open-Meteo archive is non-commercial), so the page says US only. Heating and cooling degree days (HDD/CDD) are a separate search; the same ACIS data could serve a later page.

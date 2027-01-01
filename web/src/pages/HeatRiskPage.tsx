@@ -102,7 +102,8 @@ export default function HeatRiskPage() {
         </p>
         <p className="mt-3">
           It is experimental guidance and does not replace NWS heat advisories and warnings; see <Link to="/alerts">weather alerts</Link> for those, and{' '}
-          <Link to="/weather">the forecast</Link> for feels-like temperatures.
+          <Link to="/weather">the forecast</Link> for feels-like temperatures. How well sweat can still cool you is measured by the{' '}
+          <Link to="/wet-bulb-temperature">wet bulb temperature</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">Data: National Weather Service HeatRisk (experimental), via NOAA map services. Updated daily. Lower 48 states only.</p>
       </section>
