@@ -123,9 +123,12 @@ export default function MoonTonightPage() {
               {t.summary(nightWord, t.phase(m.phaseName), pct(m.illuminatedFraction))}
             </h2>
             <p className="mt-2">
-              {features.length
-                ? t.best(nightWord !== null, features.map((f) => `${f.name} (${t.edge[f.edge]})`).join(', '))
-                : t.noneOnLine(nightWord !== null)}
+              {/* Craters are worked out in the browser: say nothing until then, rather than "none" in the prerendered page. */}
+              {!mounted
+                ? null
+                : features.length
+                  ? t.best(nightWord !== null, features.map((f) => `${f.name} (${t.edge[f.edge]})`).join(', '))
+                  : t.noneOnLine(nightWord !== null)}
             </p>
             <p className="mt-2 text-sm text-muted">{t.dotsNote}</p>
           </section>

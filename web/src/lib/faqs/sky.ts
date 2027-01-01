@@ -198,7 +198,7 @@ export const SKY: Record<string, Faq[]> = {
   '/eclipses': [
     {
       q: 'When is the next solar eclipse?',
-      a: 'The list above gives every coming solar and lunar eclipse with its type and where it can be seen, and opens into a page for each with times for your place. The next total solar eclipse is on 2 August 2027, across southern Spain, North Africa and the Middle East: see [the 2027 eclipse](/eclipse-2027).',
+      a: 'The list above gives every coming solar and lunar eclipse with its date and type; each opens into its own page with a map of where it can be seen and the times for your place. The next total solar eclipse is on 2 August 2027, across southern Spain, North Africa and the Middle East: see [the 2027 eclipse](/eclipse-2027).',
     },
     {
       q: 'What is the difference between a solar and a lunar eclipse?',

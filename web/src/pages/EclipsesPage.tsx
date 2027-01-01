@@ -31,7 +31,7 @@ export default function EclipsesPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Eclipses' }]}
-        title="Eclipses"
+        title="Next solar and lunar eclipses"
         lede="Every solar and lunar eclipse in the next five years, and exactly what each one will look like from where you are: how much of the Sun is covered, how long totality lasts, and whether the Moon is up."
       />
 

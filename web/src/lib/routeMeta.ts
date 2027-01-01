@@ -48,9 +48,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/sky-tonight',
-    title: "What's in the sky tonight: planets, Moon and space station",
+    title: "What's in the sky tonight: planets you can see and the Moon",
     description:
-      "Which planets you can see tonight from your place and when, the Moon's phase and moonrise, sunset and twilight, and space station passes.",
+      "Which planets you can see tonight from your place, when and where to look, the Moon's phase and moonrise, and sunset and twilight times.",
   },
   {
     path: '/place',

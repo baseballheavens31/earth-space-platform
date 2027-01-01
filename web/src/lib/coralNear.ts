@@ -32,5 +32,5 @@ export const GLOBAL_EVENTS = [
   { years: '1998', pct: 21 },
   { years: '2010', pct: 37 },
   { years: '2014–2017', pct: 66 },
-  { years: '2023 on', pct: 84, note: 'by April 2025' },
+  { years: '2023–2025', pct: 84, note: 'by mid-2025' },
 ] as const;
