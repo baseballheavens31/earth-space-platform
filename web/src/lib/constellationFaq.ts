@@ -5,6 +5,7 @@ import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
 import type { Locale } from '../i18n/locales';
 import { localFaq } from './constellationFaqLocal';
 import { storyLead } from './constellationStories';
+import { findingSteps } from './constellationFinding';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** One decimal, with −0.01 shown as 0.0. */
@@ -84,7 +85,13 @@ function englishFaq(c: Constellation): Faq[] {
     a: `${c.latin} covers ${en.areaValue(Math.round(size.area).toLocaleString('en-US'), size.rank)} constellations. ${next.length ? `It borders ${list(next)}.` : ''}`.trim(),
   });
   const sp = signpost(c, constellations());
-  if (sp) {
+  const steps = findingSteps(c.slug, 'en');
+  if (steps) {
+    faqs.push({
+      q: `How do you find ${c.latin}?`,
+      a: `${steps} The section above works out where it is tonight from your place, and the [star chart](/sky-chart) shows the whole sky.`,
+    });
+  } else if (sp) {
     const deg = Math.round(sp.sep);
     const fists = Math.max(1, Math.round(sp.sep / 5) / 2);
     faqs.push({

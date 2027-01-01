@@ -16,6 +16,11 @@ describe('constellation page', () => {
     expect(t).toMatch(/Ptolemy’s Almagest/);
     expect(t).toMatch(/Rigel 0\.2 blue-white about 860 light years/);
     expect(t).toMatch(/M42 Orion Nebula/);
+    // The famous ones start from the Belt, not from the brightest star.
+    expect(t).toMatch(/How to find Orion Look for Orion’s Belt: three stars/);
+    const cas = await text('/constellations/cassiopeia');
+    expect(cas).toMatch(/Best evening month November/);
+    expect(cas).toMatch(/five bright stars in a W/);
     expect(t).not.toMatch(/undefined|NaN|-0\.0/);
   }, 60000);
   it('handles faint and far-southern ones', async () => {
@@ -25,7 +30,7 @@ describe('constellation page', () => {
     expect(crux).toMatch(/None of it rises from here\. It can be seen from south of 34° N\./);
     expect(crux).toMatch(/Jewel Box/);
     const lynx = await text('/constellations/lynx');
-    expect(lynx).toMatch(/about 18° from Castor/);
+    expect(lynx).toMatch(/about 16° from Castor/);
   }, 60000);
   it('speaks the page’s language', async () => {
     const de = await text('/de/sternbilder/crux?place=new-york');
@@ -35,6 +40,7 @@ describe('constellation page', () => {
     const fr = await text('/fr/constellations/ursa-minor?place=new-york');
     expect(fr).toMatch(/Constellations voisines/);
     expect(fr).toMatch(/ne se couche jamais/);
+    expect(fr).toMatch(/Prolongez la ligne de Merak à Dubhe/);
     for (const t of [de, fr]) expect(t).not.toMatch(/undefined|NaN/);
   }, 60000);
 });
