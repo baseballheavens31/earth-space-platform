@@ -259,7 +259,7 @@ export default function StargazingPage() {
           </p>
         </>
       )}
-      <section aria-labelledby="how-heading" className="mt-14">
+      <section className="mt-14">
         <h2 id="how-heading" className="text-3xl">
           {m.how.heading}
         </h2>
