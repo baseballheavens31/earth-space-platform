@@ -66,6 +66,31 @@ export async function fetchTideStationsNear(lat: number, lon: number, signal?: A
 }
 
 /**
+ * NASA FIRMS satellite hotspots near a place, through our `firms` server function (which holds the MAP_KEY).
+ * Resolves to null when the function is not configured yet, so the page shows no hotspot section at all.
+ */
+export async function fetchFirms(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+): Promise<{ csv: Record<string, string>; fetchedAt: string } | null> {
+  let res: Response;
+  try {
+    res = await fetch(`${SUPABASE_URL}/functions/v1/firms?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`, {
+      signal,
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+    });
+  } catch (err) {
+    if ((err as { name?: string })?.name === 'AbortError') throw new ProviderError('aborted', 'Request cancelled.');
+    throw new ProviderError('network', 'Could not reach our data service. Check your connection and try again.');
+  }
+  if (!res.ok) throw new ProviderError('http', `Satellite hotspots are unavailable right now (HTTP ${res.status}).`, res.status);
+  const body = (await res.json().catch(() => null)) as { configured?: boolean; csv?: Record<string, string>; fetchedAt?: string } | null;
+  if (!body || body.configured === false || !body.csv) return null;
+  return { csv: body.csv, fetchedAt: body.fetchedAt ?? new Date().toISOString() };
+}
+
+/**
  * Current air quality near a place from AirNow, through our `airnow` server function (which holds the key).
  * Resolves to null when the function is not configured yet, so callers show nothing rather than an error.
  */

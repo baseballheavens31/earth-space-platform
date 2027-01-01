@@ -849,6 +849,17 @@ await step('wildfires: nearest, totals, map and list', async () => {
   expect((await page.$$('#fire-list > li')).length === 1, 'state filter');
 });
 
+await step('wildfires: NASA satellite hotspots near the place, worldwide', async () => {
+  await go('/wildfires?place=new-york');
+  await waitMain(/Satellite hotspots near New York/);
+  const t = await text('#hotspots');
+  expect(/4 hotspots in the last 24 hours within 93 miles \(150 km\), in 2 places\. The nearest is 12 miles north\./.test(t), 'hotspot summary: ' + t.slice(0, 160));
+  expect(/3 pixels · high confidence/.test(t) && /up to 43 MW/.test(t) && /We acknowledge the use of data and\/or imagery from NASA/.test(t), 'cluster row and acknowledgement');
+  await go('/wildfires?place=sydney');
+  await waitMain(/Satellite hotspots near Sydney/);
+  expect(/No fire hotspots were detected within 93 miles/.test(await text('#hotspots')), 'none near Sydney');
+});
+
 await step('avalanche: zones, danger scale and centers', async () => {
   await go('/avalanche?place=london');
   await waitMain(/Avalanche centers, highest danger first/);

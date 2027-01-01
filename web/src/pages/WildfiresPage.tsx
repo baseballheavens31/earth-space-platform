@@ -12,6 +12,7 @@ import { fetchCached } from '../lib/cache';
 import { NWS_BASE } from '../lib/config';
 import { compass, distanceBearing } from '../lib/launchViewing';
 import { NwsAlertList } from '../components/NwsAlertList';
+import { SatelliteHotspots } from '../components/SatelliteHotspots';
 
 const FIRE_EVENTS = ['Red Flag Warning', 'Fire Weather Watch'] as const;
 
@@ -145,6 +146,8 @@ export default function WildfiresPage() {
               </ul>
             )}
           </section>
+
+          <SatelliteHotspots place={place} nowMs={nowMs} />
 
           <section aria-labelledby="firewx-heading" className="mt-10">
             <h2 id="firewx-heading" className="text-2xl">
