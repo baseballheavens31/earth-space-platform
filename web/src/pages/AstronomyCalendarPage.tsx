@@ -239,7 +239,7 @@ export default function AstronomyCalendarPage() {
                       <button
                         type="button"
                         onClick={() => addOne(e)}
-                        aria-label={`Add ${e.title}, ${fmtDay(e.time)}, to your calendar`}
+                        aria-label={`Add to calendar: ${e.title}, ${fmtDay(e.time)}`}
                         className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-accent"
                       >
                         Add to calendar

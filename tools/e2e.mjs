@@ -3673,7 +3673,7 @@ await step('my places: save two places, both cards render, reorder and remove', 
   await page.click('button[aria-label="Move London up"]');
   await page.waitForFunction(() => document.querySelector('article[data-place-card]')?.getAttribute('data-place-card') === 'London');
   await page.click('button[aria-label="Remove New York from saved places"]');
-  await waitMain(/1 saved place\b/);
+  await waitMain(/1 saved place(?!s)/);
   await page.click('button[aria-label="Remove London from saved places"]');
   await waitMain(/No saved places yet/);
   await page.waitForSelector('article[data-place-card]');
