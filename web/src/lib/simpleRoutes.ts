@@ -30,6 +30,7 @@ import { T10_SIMPLE } from '../i18n/batches/t10';
 // translation batches
 import { T08_PAGES } from '../i18n/batches/t08Meta';
 import { T06_SIMPLE } from '../i18n/batches/t06Routes';
+import { T04_SIMPLE } from '../i18n/batches/t04';
 
 type Meta = { path: string; metaTitle: string; description: string };
 /** [messages, English page already listed in routeMeta?] */
@@ -65,6 +66,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   ...T12_PAGES,
   ...T11_PAGES,
   ...T07_SIMPLE,
+  ...T04_SIMPLE,
 ];
 
 export const simpleRoutes = (): RouteMeta[] =>
