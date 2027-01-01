@@ -1213,3 +1213,13 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 Checks: 974 web unit tests, type check, build (7,192 pages; translated pages, structured data and internal links pass), 7,193 pages with no broken links, accessibility clean on 18 sample pages at two widths, all 321 e2e steps.
 
 Also: launch history shows last year’s total until the new year’s first launch; e2e steps that depended on the year now accept either year; `waitMain` keeps a pattern’s flags and names the missing text; `E2E_ONLY=<regex>` reruns chosen steps.
+
+## Round 169 (1 Jan 2027): translated pages filled in
+
+- FAQs in es/pt/de/fr on all city, country and constellation pages (`faqLocale.ts`, `constellationFaqLocal.ts`); English unchanged.
+- Sections added in English after translation are now translated: launch history orbit types and success rate, asteroids distance scale, stargazing score explainer, sunrise and moon calendar link lines. Not-found page, breadcrumb and footer labels translated. Breadcrumb data names the parent on brightest stars, impact calculator and carbon cycle (all languages).
+- Second reader of the native-review texts: 10 fixes, 13 doubts in `docs/native-review-notes.md` for the native reviewer. Review pack: 61 texts × 4.
+- Translated pages scanned for English: only a NASA page title (marked in English) and the USGS product name "Did You Feel It?" remain.
+- Still noindex (`indexing: false`, `langs: ["en"]`).
+
+Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no broken links, accessibility on the changed pages, all e2e steps.
