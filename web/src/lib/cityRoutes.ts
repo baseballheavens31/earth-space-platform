@@ -22,12 +22,15 @@ function cityDescription(c: (typeof CITIES)[number], locale: Locale): string {
   const aurora = Math.abs(c.lat) >= 45,
     south = c.lat < 0;
   const r = rangeOf(c);
-  // Polar day or night has no clock length to quote; keep the general wording there.
-  if (r.short > 0 && r.long < 1440) {
-    const d = m.description(label, aurora, south, m.hm(r.short), m.hm(r.long));
-    if (d.length <= 165) return d;
-  }
-  return m.description(label, aurora, south);
+  // Polar day or night has no clock length to quote; keep the general wording there. A long country name
+  // ("República Democrática del Congo") is left out before the daylight range is.
+  const labels = [label, cityNameIn(c, locale)];
+  if (r.short > 0 && r.long < 1440)
+    for (const l of labels) {
+      const d = m.description(l, aurora, south, m.hm(r.short), m.hm(r.long));
+      if (d.length <= 165) return d;
+    }
+  return labels.map((l) => m.description(l, aurora, south)).find((d) => d.length <= 165) ?? m.description(labels[1]!, aurora, south);
 }
 
 /** "Tokyo, Yokohama and Osaka" (three or fewer) or "Tokyo, Yokohama, Osaka…": the biggest cities first. */
@@ -70,7 +73,7 @@ export function countryRoutes(locale: Locale = 'en'): RouteMeta[] {
       // As many of the biggest cities as fit in a search result.
       description:
         [3, 2, 1].map((k) => m.countryDescription(name, n, topNames(code, locale, k))).find((d) => d.length <= 165) ??
-        m.countryDescription(name, n, topNames(code, locale, 1)),
+        m.countryDescription(name, n, ''),
       ...(locale === 'en' ? {} : { lang: locale }),
       // A country with a single city page only repeats that city's sunrise and sunset: keep it out of search.
       ...(n <= 1 ? { noindex: true } : {}),

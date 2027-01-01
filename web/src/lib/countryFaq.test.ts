@@ -9,7 +9,7 @@ describe('country questions', () => {
     // Sapporo, 43° N: about 15 h 22 min at the June solstice, 9 h 0x min in December (NAOJ tables give 15:23 / 9:03).
     expect(f[0]!.a).toMatch(/Sapporo has the longest day of 2027: 15 hours 2\d minutes of daylight around the June solstice/);
     expect(f[0]!.a).toMatch(/It also has the shortest, (8 hours 59|9 hours 0) minutes around the December solstice/);
-    expect(f[1]!.a).toBe('All 6 cities on this page are on Japan Standard Time: UTC+9 all year, with no daylight saving time.');
+    expect(f[1]!.a).toBe('All 17 cities on this page are on Japan Standard Time: UTC+9 all year, with no daylight saving time.');
   });
   it('United States: several clocks, Eastern first, Phoenix without daylight saving time', () => {
     const f = countryFaq('the United States', citiesIn('US'), 2027);
@@ -24,9 +24,9 @@ describe('country questions', () => {
   it('Australia: southern clocks go back in April and forward in October; Brisbane does not change', () => {
     const a = countryFaq('Australia', citiesIn('AU'), 2027)[1]!.a;
     expect(a).toMatch(
-      /Sydney, Melbourne and Canberra are on Australian Eastern Standard Time: UTC\+10, with the clocks going back an hour on April 4 and forward on October 3, 2027\./,
+      /Sydney, Melbourne, Canberra and 1 more are on Australian Eastern Standard Time: UTC\+10, with the clocks going back an hour on April 4 and forward on October 3, 2027\./,
     );
-    expect(a).toMatch(/Brisbane is on Australian Eastern Standard Time: UTC\+10 all year/);
+    expect(a).toMatch(/Brisbane and Gold Coast are on Australian Eastern Standard Time: UTC\+10 all year/);
   });
   it('Brazil spans the equator: Manaus or a northern city has the most even days', () => {
     const a = countryFaq('Brazil', citiesIn('BR'), 2027)[0]!.a;

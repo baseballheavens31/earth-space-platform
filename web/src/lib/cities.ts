@@ -1,6 +1,7 @@
 /**
- * Cities with their own Sun, Moon and sky page: every city of 1.5 million or more, US cities of 300,000 or more
- * and national capitals of 200,000 or more, from GeoNames (CC BY 4.0), built by tools/build-cities.cjs.
+ * Cities with their own Sun, Moon and sky page: every city of 600,000 or more, US cities of 250,000 or more,
+ * national capitals of 100,000 or more and each country's largest cities, from GeoNames (CC BY 4.0), built by
+ * tools/build-cities.cjs (the rules are in its header).
  */
 import data from '../data/cities.json';
 
@@ -75,6 +76,13 @@ export function nearestCities(c: City, n: number): City[] {
     .slice(0, n);
 }
 
+const nameCount = new Map<string, number>();
+for (const c of CITIES) nameCount.set(c.name, (nameCount.get(c.name) ?? 0) + 1);
+/** True when two or more cities share this name (Hamilton, Canada and Hamilton, New Zealand): titles then add the place. */
+export const nameRepeats = (c: { name: string }): boolean => (nameCount.get(c.name) ?? 0) > 1;
+
 /** Page title for a city; aurora is only promised where it can realistically be seen (45° from the equator or more). */
-export const cityTitle = (c: { name: string; lat: number }) =>
-  Math.abs(c.lat) >= 45 ? `Sunrise, sunset, moon and aurora in ${c.name}` : `Sunrise, sunset and moon phase in ${c.name}`;
+export function cityTitle(c: City): string {
+  const name = nameRepeats(c) ? cityLabel(c) : c.name;
+  return Math.abs(c.lat) >= 45 ? `Sunrise, sunset, moon and aurora in ${name}` : `Sunrise, sunset and moon phase in ${name}`;
+}

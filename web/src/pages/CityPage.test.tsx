@@ -76,7 +76,7 @@ describe('country page', () => {
     expect(t).toMatch(/Sapporo.*9h 0\dm – 15h 2\dm/);
     await waitFor(() =>
       expect(document.querySelector('#country-time-now')?.textContent).toMatch(
-        /\d{1,2}:\d\d [AP]M \(UTC\+9\): Kobe, Nagoya, Osaka, Sapporo, Tokyo, Yokohama/,
+        /\d{1,2}:\d\d [AP]M \(UTC\+9\): .*Kobe, Kumamoto, Kyoto, Nagoya.*Tokyo, Yokohama$/,
       ),
     );
     expect(screen.getByText('Which city in Japan has the longest days?')).toBeTruthy();
