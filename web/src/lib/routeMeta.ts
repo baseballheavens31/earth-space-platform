@@ -1090,6 +1090,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: `When the ${Y} solstices and equinoxes happen in your time zone, which season you are in, how the daylight is changing and how long each day is.`,
   },
   {
+    path: '/astronomy-calendar',
+    title: `Astronomy calendar ${Y}: every sky event, in your time zone`,
+    description: `Every astronomy event of ${Y} in date order: full and new moons, meteor showers, eclipses, equinoxes, oppositions and conjunctions, with calendar files.`,
+  },
+  {
     path: '/full-moons',
     title: `Full moon calendar ${Y}: dates, names, supermoons`,
     description: `Every full moon of the next year with the date and time where you are, its traditional name, how close it comes (supermoons), and Blue Moons.`,

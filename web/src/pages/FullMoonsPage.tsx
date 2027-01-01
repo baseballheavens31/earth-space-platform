@@ -190,7 +190,8 @@ export default function FullMoonsPage() {
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
         Calculated with astronomy-engine. See also <Link to="/sky-tonight">tonight’s Moon phase and moonrise</Link>,{' '}
-        <Link to="/eclipses">eclipses</Link> and <Link to="/seasons">solstices and equinoxes</Link>.
+        <Link to="/eclipses">eclipses</Link> and <Link to="/seasons">solstices and equinoxes</Link>, or every sky event of the year on the{' '}
+        <Link to="/astronomy-calendar">astronomy calendar</Link>.
       </p>
     </div>
   );

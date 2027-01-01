@@ -123,7 +123,8 @@ export default function EclipsesPage() {
         <a href="https://eclipse.gsfc.nasa.gov/eclipse.html" target="_blank" rel="noreferrer">
           NASA's eclipse catalogue
         </a>
-        . See also <Link to="/meteor-showers">meteor showers</Link> and <Link to="/sky-tonight">tonight's Sun, Moon and planets</Link>.
+        . See also <Link to="/meteor-showers">meteor showers</Link>, <Link to="/sky-tonight">tonight's Sun, Moon and planets</Link> and the{' '}
+        <Link to="/astronomy-calendar">astronomy calendar</Link> with every event of the year.
       </p>
     </div>
   );

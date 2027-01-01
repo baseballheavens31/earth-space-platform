@@ -38,6 +38,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/moon-calendar': ["moon calendar", "moon phase calendar", "lunar calendar", "moon phases this month", "new moon"],
   '/sunrise-sunset': ["sunrise", "sunset", "sunrise sunset times", "day length", "daylight hours", "sunset time"],
   '/month': ["this month", "month in review", "what happened this month", "sky events this month", "earthquakes this month", "monthly roundup"],
+  '/astronomy-calendar': ["astronomy calendar", "astronomical events this year", "sky events calendar", "stargazing calendar", "celestial events", "add to calendar", "ics"],
   '/night-sky': ["night sky this month", "what is in the sky tonight", "planets this month", "visible planets", "sky guide"],
   '/earthquake-history': ["earthquake history", "earthquakes near me", "past earthquakes", "biggest earthquake", "earthquake records"],
   '/wildfires': ["wildfire", "wildfires near me", "fire map", "forest fire", "fires today", "containment"],

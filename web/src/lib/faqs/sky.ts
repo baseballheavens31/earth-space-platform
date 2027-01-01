@@ -243,6 +243,24 @@ export const SKY: Record<string, Faq[]> = {
       a: 'Earth passing through the trail of dust left by a comet (or, for the Geminids, an asteroid). The specks burn up in the upper atmosphere about 100 km up, at tens of kilometres per second.',
     },
   ],
+  '/astronomy-calendar': [
+    {
+      q: 'What astronomy events are there this year?',
+      a: 'Every year has about 12 or 13 full moons and as many new moons, four to seven solar and lunar eclipses (counting faint penumbral ones), the major meteor shower peaks, two solstices and two equinoxes, and the oppositions of the outer planets. The calendar lists all of them for the year you choose, with the close conjunctions of planets and the Moon.',
+    },
+    {
+      q: 'How do I add astronomy events to my calendar?',
+      a: 'Press “Add to calendar” beside an event to save a calendar file (.ics) for it, or download the whole year, filtered to the kinds of events you want, as one file. Open it with Google Calendar, Apple Calendar or Outlook. Times are stored in UTC, so your calendar shows them in your own time zone.',
+    },
+    {
+      q: 'Why is an event on a different date for me?',
+      a: 'Events happen at one instant everywhere, so the local date depends on your time zone: a full Moon late on the 31st in London is already the next day in Tokyo. Pick your place and the calendar shows every time, month and year in your zone.',
+    },
+    {
+      q: 'Can I see every event from where I live?',
+      a: 'No. Moon phases, solstices and conjunctions happen for everyone, but a solar eclipse is seen only from part of the Earth and a lunar eclipse only where the Moon is up. The calendar says for each eclipse whether it is seen from your place; each eclipse page has local times. Meteor showers need a dark sky, and some radiants barely rise in the other hemisphere.',
+    },
+  ],
   '/night-sky': [
     {
       q: 'What can I see in the night sky this month?',
