@@ -18,6 +18,11 @@ import { cityName } from '../i18n/places';
 import { CONSTELLATION_PAGES } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
+import { MonthLookFor } from '../components/MonthLookFor';
+import { fullMoonSky, monthLookFor } from '../lib/monthLookFor';
+import { monthLabelIn, monthOfDate, monthPath, shiftMonth, ymOf } from '../lib/monthRoundup';
+import { LOOK_FOR_MESSAGES } from '../i18n/messages/lookFor';
+import { MONTH_MESSAGES } from '../i18n/messages/month';
 
 const BY_ABBR = new Map(constellations().map((c) => [c.abbr, c]));
 
@@ -53,7 +58,12 @@ export default function FullMoonMonthPage() {
     [mounted, first?.time.getTime(), place.lat, place.lon],
   ); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (mo < 0 || !first) return <NotFound />;
+  const look = useMemo(
+    () => (first ? monthLookFor({ year: first.time.getUTCFullYear(), month: mo + 1 }) : null),
+    [mo, first?.time.getTime()], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  if (mo < 0 || !first || !look) return <NotFound />;
 
   const tz = mounted ? place.tz : null;
   const dateLong = (d: Date) =>
@@ -84,6 +94,15 @@ export default function FullMoonMonthPage() {
     locale === 'en'
       ? 'Full moons'
       : ((COMMON_MESSAGES[locale].chrome.nav as Record<string, string>)[fullMoonBase(locale)] ?? fullMoonBase(locale));
+  const lf = LOOK_FOR_MESSAGES[locale];
+  const sky = fullMoonSky(first.time, first.distanceKm);
+  const deg = (x: number) => `${f.int(Math.round(x))}°`;
+  const ref = { year: first.time.getUTCFullYear(), month: mo + 1 };
+  const nowRef = monthOfDate(new Date(nowMs));
+  // Month pages exist for the last 12 months, this one and the next.
+  const monthPage = ymOf(ref) >= ymOf(shiftMonth(nowRef, -12)) && ymOf(ref) <= ymOf(shiftMonth(nowRef, 1));
+  const planetName = (p: string) => MONTH_MESSAGES[locale].planets[p as keyof (typeof MONTH_MESSAGES)['en']['planets']] ?? p;
+  const sentenceDay = (d: Date) => new Intl.DateTimeFormat(intl, { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(d);
   const meaning = (m.meanings as Record<string, string>)[first.name];
 
   return (
@@ -133,6 +152,32 @@ export default function FullMoonMonthPage() {
           {!riseSet ? m.loading : riseSet.rise || riseSet.set ? m.riseSet(clock(riseSet.rise), clock(riseSet.set)) : m.noRise}
         </p>
       </section>
+
+      <section aria-labelledby="moon-sky" className="mt-10 max-w-prose" id="moon-sky-facts">
+        <h2 id="moon-sky" className="text-2xl">
+          {lf.skyHeading}
+        </h2>
+        <p className="mt-2">{lf.high(deg(sky.highNorth), deg(sky.highSouth))}</p>
+        <p className="mt-2">
+          {lf.size(Math.abs(sky.sizeVsAverage) < 1 ? null : f.pct(Math.abs(sky.sizeVsAverage) / 100), sky.sizeVsAverage > 0)}
+          {sky.near.length > 0 && <> {lf.near(sky.near.map((p) => lf.nearItem(planetName(p.planet), deg(p.degrees))))}</>}
+        </p>
+      </section>
+
+      <MonthLookFor
+        look={look}
+        locale={locale}
+        date={sentenceDay}
+        eventTitle={(e) => MONTH_MESSAGES[locale].event(e.info, f.pct, f.num)?.title ?? e.title}
+        heading={lf.headingIn(monthLabelIn(ref, locale))}
+        withFullMoon={false}
+      />
+      {monthPage && (
+        <p className="mt-3 max-w-3xl text-sm">
+          {lf.seeAlso}
+          <Link to={monthPath(ref, locale)}>{MONTH_MESSAGES[locale].heading(monthLabelIn(ref, locale))}</Link>
+        </p>
+      )}
 
       {meaning && (
         <section aria-labelledby="moon-meaning" className="mt-10 max-w-prose">

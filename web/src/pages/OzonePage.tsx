@@ -7,12 +7,22 @@ import { ErrorState, LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
-import { ordinal, rankOf } from '../lib/climateRecords';
+import { rankOf } from '../lib/climateRecords';
+import { alternates } from '../i18n/twins';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { OZONE_MESSAGES } from '../i18n/messages/ozone';
+import { T07Error, T07Freshness } from '../i18n/batches/T07Data';
+import { T07Faq } from '../i18n/batches/T07Faq';
 
 const NORTH_AMERICA_MKM2 = 24.7; // for scale: North America's area, million km²
 
 export default function OzonePage() {
-  usePageTitle('The ozone hole, year by year');
+  const { locale, f } = useI18n();
+  const m = OZONE_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const n1 = (x: number) => f.num(x, 1);
+  const link = (en: string) => alternates(en)[locale] ?? en;
   const q = usePolled(
     useCallback(async (s: AbortSignal) => {
       const c = await fetchCached('nasa-ozone-hole', s);
@@ -49,64 +59,61 @@ export default function OzonePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate', to: '/climate' }, { label: 'Ozone layer' }]}
-        title="The ozone hole, year by year"
-        lede="How big the ozone hole over Antarctica has been every spring since 1979, from NASA satellite measurements, and why it is slowly healing."
+        crumbs={
+          locale === 'en'
+            ? [{ label: m.home, to: '/' }, { label: m.climateCrumb, to: '/climate' }, { label: m.crumb }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
 
-      {q.loading && !q.data && <LoadingBlock label="Loading ozone records…" />}
-      {q.error && !q.data && <ErrorState title="Ozone records are unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && (locale === 'en' ? <ErrorState title={m.unavailable} message={q.error.message} onRetry={q.refresh} /> : <T07Error locale={locale} title={m.unavailable} onRetry={q.refresh} />)}
 
       {s && (
         <>
           <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">{s.latest.year} ozone hole, average size</dt>
-              <dd className="mt-1 font-display text-3xl">{s.latest.areaMkm2.toFixed(1)} million km²</dd>
-              <dd className="text-sm text-muted">{Math.round((s.latest.areaMkm2 / NORTH_AMERICA_MKM2) * 100)}% of the area of North America</dd>
+              <dt className="text-sm text-muted">{m.latestLabel(s.latest.year)}</dt>
+              <dd className="mt-1 font-display text-3xl">{m.mkm2(n1(s.latest.areaMkm2))}</dd>
+              <dd className="text-sm text-muted">{m.ofNorthAmerica(f.pct(s.latest.areaMkm2 / NORTH_AMERICA_MKM2))}</dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Biggest on record</dt>
+              <dt className="text-sm text-muted">{m.biggest}</dt>
               <dd className="mt-1 font-display text-3xl">
-                {s.biggest.year}: {s.biggest.areaMkm2.toFixed(1)}
+                {s.biggest.year}: {n1(s.biggest.areaMkm2)}
               </dd>
-              <dd className="text-sm text-muted">million km²</dd>
+              <dd className="text-sm text-muted">{m.millionKm2}</dd>
             </div>
             <div className="border-t border-border pt-3">
-              <dt className="text-sm text-muted">Average, last 10 years vs 1995–2010</dt>
-              <dd className="mt-1 font-display text-3xl">
-                {s.recentAvg.toFixed(1)} vs {s.peakAvg.toFixed(1)}
-              </dd>
-              <dd className="text-sm text-muted">million km², {s.recentFrom}–{s.latest.year}</dd>
+              <dt className="text-sm text-muted">{m.averages}</dt>
+              <dd className="mt-1 font-display text-3xl">{m.vs(n1(s.recentAvg), n1(s.peakAvg))}</dd>
+              <dd className="text-sm text-muted">{m.span(s.recentFrom, s.latest.year)}</dd>
             </div>
           </dl>
 
           <section aria-labelledby="rank-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="rank-heading" className="text-2xl">
-              {s.latest.year}: the {ordinal(s.areaRank.rank)} largest ozone hole in {s.areaRank.of} years of records
+              {m.rankHeading(s.latest.year, s.areaRank.rank, s.areaRank.of)}
             </h2>
             <p className="mt-2">
-              {s.smallRank && s.smallRank.rank <= s.n1992 / 2
-                ? s.smallRank.rank === 1
-                  ? 'No year since 1992, when the hole reached its modern size, has had a smaller one. '
-                  : `Since 1992, when the hole reached its modern size, only ${s.smallRank.rank - 1} ${s.smallRank.rank - 1 === 1 ? 'year has' : 'years have'} had a smaller one. `
-                : ''}
-              The lowest ozone measured over Antarctica that season was {s.latest.minDu.toFixed(0)} Dobson units, the {ordinal(s.depthRank.rank)} lowest
-              on record (the lowest of all was {s.lowest.minDu.toFixed(0)} in {s.lowest.year}; about 220 is where scientists start calling it a hole).
-              {s.areaRank.rank <= 10 && ' A large hole is not by itself a sign the recovery has stalled: a cold, steady polar vortex makes a big hole even as the chemicals that cause it decline.'}
+              {s.smallRank && s.smallRank.rank <= s.n1992 / 2 ? (s.smallRank.rank === 1 ? m.smallest : m.fewSmaller(s.smallRank.rank - 1)) : ''}
+              {m.lowest(f.int(s.latest.minDu), s.depthRank.rank, f.int(s.lowest.minDu), s.lowest.year)}
+              {s.areaRank.rank <= 10 && m.bigNote}
             </p>
           </section>
 
           <section aria-labelledby="chart-heading" className="mt-10">
             <h2 id="chart-heading" className="text-2xl">
-              Size each year
+              {m.chartHeading}
             </h2>
-            <p className="mt-1 text-sm text-muted">Average area from 7 September to 13 October, when the hole is largest. No data for 1995.</p>
+            <p className="mt-1 text-sm text-muted">{m.chartNote}</p>
             <svg
               viewBox={`0 -14 ${W} ${H + 38}`}
               className="mt-3 w-full"
               role="img"
-              aria-label={`Bar chart of ozone hole size from ${first} to ${last}: it grew fast through the 1980s, peaked around ${s.biggest.year} at ${s.biggest.areaMkm2} million square kilometres, and has been smaller on average since.`}
+              aria-label={m.chartLabel(first, last, s.biggest.year, locale === 'en' ? String(s.biggest.areaMkm2) : f.num(s.biggest.areaMkm2, 1))}
             >
               {[0, 10, 20, 30].map((v) => (
                 <g key={v}>
@@ -120,7 +127,7 @@ export default function OzonePage() {
                 const h = (y.areaMkm2 / maxA) * H;
                 return (
                   <rect key={y.year} x={(y.year - first) * bw + 1} y={H - h} width={Math.max(1, bw - 2)} height={h} fill={y.year === s.latest.year ? '#d7263d' : '#5aa9e6'}>
-                    <title>{`${y.year}: ${y.areaMkm2} million km², lowest ozone ${y.minDu} DU`}</title>
+                    <title>{m.bar(y.year, locale === 'en' ? String(y.areaMkm2) : f.num(y.areaMkm2, 1), locale === 'en' ? String(y.minDu) : f.int(y.minDu))}</title>
                   </rect>
                 );
               })}
@@ -132,25 +139,25 @@ export default function OzonePage() {
             </svg>
           </section>
           <details className="mt-6">
-            <summary className="cursor-pointer text-accent">Show every year as a table</summary>
-            <div className="mt-3 max-h-96 max-w-xl overflow-auto" tabIndex={0} role="region" aria-label="Ozone hole every year, scrollable">
+            <summary className="cursor-pointer text-accent">{m.showTable}</summary>
+            <div className="mt-3 max-h-96 max-w-xl overflow-auto" tabIndex={0} role="region" aria-label={m.tableRegion}>
               <table className="w-full text-left text-sm tabular-nums">
-                <caption className="sr-only">Antarctic ozone hole each year: average area and lowest ozone, with ranks</caption>
+                <caption className="sr-only">{m.caption}</caption>
                 <thead>
                   <tr className="border-b border-border">
-                    <th scope="col" className="py-2 pr-4">Year</th>
-                    <th scope="col" className="py-2 pr-4">Area (million km²)</th>
-                    <th scope="col" className="py-2 pr-4">Size rank</th>
-                    <th scope="col" className="py-2">Lowest ozone (DU)</th>
+                    <th scope="col" className="py-2 pr-4">{m.cols.year}</th>
+                    <th scope="col" className="py-2 pr-4">{m.cols.area}</th>
+                    <th scope="col" className="py-2 pr-4">{m.cols.rank}</th>
+                    <th scope="col" className="py-2">{m.cols.low}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[...ys].reverse().map((y) => (
                     <tr key={y.year} className="border-b border-border">
                       <th scope="row" className="py-1.5 pr-4 font-normal">{y.year}</th>
-                      <td className="py-1.5 pr-4">{y.areaMkm2.toFixed(1)}</td>
-                      <td className="py-1.5 pr-4">{ordinal(rankOf(ys, y.year, (v) => v.areaMkm2)!.rank)} largest</td>
-                      <td className="py-1.5">{y.minDu.toFixed(0)}</td>
+                      <td className="py-1.5 pr-4">{n1(y.areaMkm2)}</td>
+                      <td className="py-1.5 pr-4">{m.rankCell(rankOf(ys, y.year, (v) => v.areaMkm2)!.rank)}</td>
+                      <td className="py-1.5">{f.int(y.minDu)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -158,27 +165,28 @@ export default function OzonePage() {
             </div>
           </details>
           <div className="mt-4">
-            <DataFreshness fetchedAt={q.data!.fetchedAt} generatedAt={null} sourceName="NASA Ozone Watch" copyStaleAfterMinutes={10 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
+            {locale === 'en' ? (
+              <DataFreshness fetchedAt={q.data!.fetchedAt} generatedAt={null} sourceName="NASA Ozone Watch" copyStaleAfterMinutes={10 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
+            ) : (
+              <T07Freshness locale={locale} fetchedAt={q.data!.fetchedAt} sourceName="NASA Ozone Watch" staleAfterMinutes={10 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
+            )}
           </div>
         </>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What the ozone hole is</h2>
+        <h2 className="text-2xl">{m.whatHeading}</h2>
+        <p className="mt-3">{m.what1}</p>
+        <p className="mt-3">{m.what2}</p>
         <p className="mt-3">
-          The ozone layer, 15 to 35 km up, absorbs most of the Sun’s harmful ultraviolet light. Every southern spring (September to November), chlorine and bromine
-          from old refrigerants and sprays destroy ozone over Antarctica, thinning it into a “hole”. The 1987 Montreal Protocol phased those chemicals out, and the
-          hole has been shrinking slowly since about 2000.
+          {m.uvBefore}
+          <Link to={link('/uv-index')}>{m.uvLink}</Link>
+          {m.uvAfter}
         </p>
-        <p className="mt-3">
-          Weather in the stratosphere makes it vary a lot from year to year: 2019 was unusually small because a sudden warming high above Antarctica stopped ozone
-          loss early. The latest United Nations assessment (2022) expects the Antarctic ozone layer to recover to 1980 levels around 2066.
-        </p>
-        <p className="mt-3">
-          The hole is mainly over Antarctica, but ozone also matters for everyday sunburn risk: see the <Link to="/uv-index">UV index</Link> for your place.
-        </p>
-        <p className="mt-3 text-sm text-muted">Source: NASA Ozone Watch (TOMS, OMI and OMPS satellite data, gaps filled from NASA GMAO reanalysis).</p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      {locale !== 'en' && <T07Faq heading={m.faqHeading} items={m.faq} />}
+      <LocaleNote />
     </div>
   );
 }

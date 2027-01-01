@@ -15,6 +15,14 @@ import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
 import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
+import { T12_REVIEW } from '../web/src/i18n/batches/t12.review';
+import { T09_REVIEW } from '../web/src/i18n/batches/t09';
+import { T11_REVIEW } from '../web/src/i18n/batches/t11Review';
+import { T07_REVIEW } from '../web/src/i18n/batches/t07.review';
+import { T06_REVIEW } from '../web/src/i18n/batches/t06Review';
+import { T05_REVIEW } from '../web/src/i18n/batches/t05Review';
+import { T03_REVIEW } from '../web/src/i18n/batches/t03Review';
+import { T01_REVIEW } from '../web/src/i18n/batches/t01Review';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -74,6 +82,15 @@ const items: Item[] = [
     get: (l) => COMMON_MESSAGES[l].chrome.disclaimer,
   },
   { what: 'Place picker: privacy', en: COMMON_MESSAGES.en.picker.privacy, get: (l) => COMMON_MESSAGES[l].picker.privacy },
+  // translation batches
+  ...T12_REVIEW,
+  ...T09_REVIEW,
+  ...T11_REVIEW,
+  ...T07_REVIEW,
+  ...T06_REVIEW,
+  ...T05_REVIEW,
+  ...T03_REVIEW,
+  ...T01_REVIEW,
 ];
 
 const esc = (s: string) => s.replace(/\|/g, '\\|');

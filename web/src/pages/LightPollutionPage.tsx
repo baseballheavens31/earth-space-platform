@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { LoadingBlock } from '../components/States';
@@ -8,6 +7,11 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { artificialLight, nightLightClass } from '../lib/batch11';
 import { GIBS_BASE } from '../lib/config';
 import { nearestDark, smooth, tilesAround, toGlobalPx, Z, type DarkSpot, type Grid } from '../lib/darkSkySearch';
+import { useI18n } from '../i18n/useLocale';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { LIGHT_POLLUTION_MESSAGES } from '../i18n/messages/lightPollution';
+import { Rich, T06Faq, t06Crumbs } from '../i18n/batches/t06Ui';
 
 const RasterMap = lazy(() => import('../components/RasterMap'));
 const LAYER = 'VIIRS_Black_Marble';
@@ -103,82 +107,63 @@ function useDarkSky(lat: number, lon: number): Result | null | 'error' {
   return r;
 }
 
-const distWords = (km: number) => {
-  if (km < 3) return 'right where you are';
-  const step = km < 50 ? 5 : 10;
-  const k = Math.max(step, Math.round(km / step) * step);
-  return `about ${k} km (${Math.max(5, Math.round((k * 0.6214) / 5) * 5)} miles)`;
-};
 const mapsLink = (s: DarkSpot) =>
   `https://www.openstreetmap.org/?mlat=${s.lat.toFixed(4)}&mlon=${s.lon.toFixed(4)}#map=10/${s.lat.toFixed(4)}/${s.lon.toFixed(4)}`;
 
-const BORTLE: { cls: string; name: string; see: string }[] = [
-  { cls: '1–2', name: 'Excellent, truly dark', see: 'The Milky Way casts shadows; the zodiacal light is obvious; thousands of stars.' },
-  { cls: '3', name: 'Rural', see: 'The Milky Way is detailed; some glow low on the horizon from distant towns.' },
-  {
-    cls: '4',
-    name: 'Rural to suburban edge',
-    see: 'The Milky Way is clear overhead but washed out near the horizon; towns glow in several directions.',
-  },
-  { cls: '5', name: 'Suburban', see: 'The Milky Way is faint and only overhead; the sky is grey near the horizon.' },
-  { cls: '6–7', name: 'Bright suburb, town', see: 'No Milky Way; the sky glows grey or orange; a few hundred stars at most.' },
-  { cls: '8–9', name: 'City', see: 'Only the Moon, planets and a few dozen bright stars; you could read a newspaper by the sky.' },
-];
 
 export default function LightPollutionPage() {
-  usePageTitle('Light pollution near me: how dark is my sky?');
+  const { locale } = useI18n();
+  const t = LIGHT_POLLUTION_MESSAGES[locale];
+  usePageTitle(t.metaTitle);
   const nowMs = useNow(24 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const r = useDarkSky(place.lat, place.lon);
   const res = r && r !== 'error' ? r : null;
-  const cls = res ? nightLightClass(res.here) : null;
+  const rawCls = res ? nightLightClass(res.here) : null;
+  const cls = rawCls ? t.cls(rawCls.label, rawCls) : null;
   const layers = useMemo(
     () => [{ id: 'rl-night', tiles: [tileUrl('{z}', '{y}', '{x}')], attribution: 'NASA Black Marble', maxzoom: 8 }],
     [],
   );
   const markers = useMemo(() => {
     const m: { at: [number, number]; color: string; label: string }[] = [];
-    if (res?.rural && res.rural.km >= 3) m.push({ at: [res.rural.lon, res.rural.lat], color: '#ffd23f', label: 'Nearest rural sky' });
+    if (res?.rural && res.rural.km >= 3) m.push({ at: [res.rural.lon, res.rural.lat], color: '#ffd23f', label: t.markerRural });
     if (res?.veryDark && res.veryDark.km >= 3)
-      m.push({ at: [res.veryDark.lon, res.veryDark.lat], color: '#5fbf7a', label: 'Nearest very dark sky' });
+      m.push({ at: [res.veryDark.lon, res.veryDark.lat], color: '#5fbf7a', label: t.markerVeryDark });
     return m;
-  }, [res]);
+  }, [res, t]);
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Light pollution' }]}
-        title="How dark is my sky?"
-        lede="How much light pollution there is where you are, seen from space by NASA’s Black Marble images, and how far you need to go for a rural or truly dark sky."
+        crumbs={t06Crumbs(locale, [{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Light pollution' }], t.crumb)}
+        title={t.title}
+        lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5" id="sky-summary">
         <h2 id="sum-heading" className="text-2xl">
-          {cls ? `${cls.label} sky, ${cls.bortle}` : r === 'error' ? 'Could not read the night-lights images' : 'Measuring night lights…'}
+          {cls ? t.summary(cls.label, cls.bortle) : r === 'error' ? t.readError : t.measuring}
         </h2>
         {cls && <p className="mt-2">{cls.advice}</p>}
-        <p className="mt-2 text-sm text-muted">
-          A rough estimate from light seen from space within about a mile of {place.name}; the sky overhead also depends on glow from cities
-          over the horizon.
-        </p>
+        <p className="mt-2 text-sm text-muted">{t.roughNote(placeName)}</p>
       </section>
 
       <section aria-labelledby="dark-heading" className="mt-10" id="nearest-dark">
         <h2 id="dark-heading" className="text-3xl">
-          Nearest darker skies
+          {t.darkHeading}
         </h2>
-        {!res && r !== 'error' && <p className="mt-3 text-muted">Searching the night-lights images around {place.name}…</p>}
-        {r === 'error' && (
-          <p className="mt-3">The night-lights images didn’t load, so the search couldn’t run. Try again later or use the map below.</p>
-        )}
+        {!res && r !== 'error' && <p className="mt-3 text-muted">{t.searching(placeName)}</p>}
+        {r === 'error' && <p className="mt-3">{t.searchError}</p>}
         {res && (
           <div className="mt-4 grid gap-6 sm:grid-cols-2">
             {(
               [
-                ['Rural sky', 'about Bortle 3 to 4: the Milky Way is visible', res.rural, '#ffd23f', 'dark-rural'],
-                ['Very dark sky', 'about Bortle 1 to 3: the Milky Way shows detail', res.veryDark, '#5fbf7a', 'dark-very'],
+                [t.rural[0], t.rural[1], res.rural, '#ffd23f', 'dark-rural'],
+                [t.veryDark[0], t.veryDark[1], res.veryDark, '#5fbf7a', 'dark-very'],
               ] as const
             ).map(([title, what, spot, colour, id]) => (
               <div key={id} className="border-t-4 bg-surface px-5 py-4" style={{ borderTopColor: colour }} id={id}>
@@ -186,35 +171,30 @@ export default function LightPollutionPage() {
                 <p className="text-sm text-muted">{what}</p>
                 {spot ? (
                   spot.km < 3 ? (
-                    <p className="mt-2 text-lg">You’re already under one.</p>
+                    <p className="mt-2 text-lg">{t.already}</p>
                   ) : (
                     <>
-                      <p className="mt-2 text-lg">
-                        {distWords(spot.km)} to the {spot.direction}
-                      </p>
+                      <p className="mt-2 text-lg">{t.away(spot.km, spot.direction)}</p>
                       <p className="mt-1 text-sm">
                         <a href={mapsLink(spot)} target="_blank" rel="noreferrer">
-                          See that spot on OpenStreetMap<span className="sr-only"> (opens in a new tab)</span>
+                          {t.seeSpot}
+                          <span className="sr-only">{t.newTab}</span>
                         </a>
                       </p>
                     </>
                   )
                 ) : (
-                  <p className="mt-2 text-lg">None within about {Math.round(res.searchedKm / 10) * 10} km on land.</p>
+                  <p className="mt-2 text-lg">{t.none(res.searchedKm)}</p>
                 )}
               </div>
             ))}
           </div>
         )}
-        <p className="mt-3 max-w-3xl text-sm text-muted">
-          Straight-line distance to the nearest point on land where the light within about 5 km is low enough, from 2016 satellite images.
-          Check the spot before you go: it may be private land, a lake or have no road, and new lighting since 2016 won’t show. Pick a place
-          a little farther in the same direction, away from any town’s glow.
-        </p>
+        <p className="mt-3 max-w-3xl text-sm text-muted">{t.straightNote}</p>
       </section>
 
       <div className="mt-8">
-        <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+        <Suspense fallback={<LoadingBlock label={t.loadingMap} />}>
           <RasterMap
             layers={layers}
             visible="rl-night"
@@ -224,40 +204,35 @@ export default function LightPollutionPage() {
             marker={[place.lon, place.lat]}
             extraMarkers={markers}
             className="h-[30rem]"
-            ariaLabel={`Night lights around ${place.name} seen from space${markers.length ? ', with the nearest darker skies marked' : ''}`}
+            ariaLabel={t.mapLabel(placeName, markers.length > 0)}
           />
         </Suspense>
       </div>
-      <p className="mt-2 text-sm text-muted">
-        Bright yellow and white: cities and towns. Black: little or no artificial light. Red pin: {place.name}
-        {markers.length ? '; yellow pin: nearest rural sky; green pin: nearest very dark sky' : ''}.
-      </p>
+      <p className="mt-2 text-sm text-muted">{t.legend(placeName, markers.length > 0)}</p>
 
       <section aria-labelledby="bortle-heading" className="mt-12">
         <h2 id="bortle-heading" className="text-3xl">
-          What you can see under each kind of sky
+          {t.bortleHeading}
         </h2>
-        <p className="mt-2 max-w-3xl text-muted">
-          The Bortle scale rates the night sky from 1 (pristine) to 9 (inner city) by what the eye can see.
-        </p>
-        <div className="mt-4 overflow-x-auto" role="region" aria-label="Bortle scale, scrollable" tabIndex={0}>
+        <p className="mt-2 max-w-3xl text-muted">{t.bortleIntro}</p>
+        <div className="mt-4 overflow-x-auto" role="region" aria-label={t.bortleRegion} tabIndex={0}>
           <table className="w-full min-w-[560px] border-collapse text-left text-sm" id="bortle-table">
-            <caption className="sr-only">Bortle classes and what you can see</caption>
+            <caption className="sr-only">{t.bortleCaption}</caption>
             <thead>
               <tr className="border-b border-border text-muted">
                 <th scope="col" className="py-2 pr-3 font-normal">
-                  Bortle class
+                  {t.bortleCols.cls}
                 </th>
                 <th scope="col" className="py-2 pr-3 font-normal">
-                  Sky
+                  {t.bortleCols.sky}
                 </th>
                 <th scope="col" className="py-2 font-normal">
-                  What you can see
+                  {t.bortleCols.see}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {BORTLE.map((b) => (
+              {t.bortle.map((b) => (
                 <tr key={b.cls} className="border-b border-border/60">
                   <th scope="row" className="py-2 pr-3 text-left font-medium tabular-nums">
                     {b.cls}
@@ -273,22 +248,16 @@ export default function LightPollutionPage() {
 
       <section className="mt-12 max-w-prose" aria-labelledby="finding-heading">
         <h2 id="finding-heading" className="text-2xl">
-          Getting the most from a dark sky
+          {t.tipsHeading}
         </h2>
+        <p className="mt-3">{t.tips1}</p>
         <p className="mt-3">
-          Light pollution hides the Milky Way from about 80% of people in North America and Europe. Distance matters most, but so does
-          timing: go when the Moon is down, and give your eyes 20 to 30 minutes in the dark without looking at a phone screen. Use a red
-          light if you need one.
+          <Rich text={t.tips2} />
         </p>
-        <p className="mt-3">
-          Plan a night out with the <Link to="/stargazing-forecast">stargazing forecast</Link>, the{' '}
-          <Link to="/milky-way-calendar">Milky Way calendar</Link> and the <Link to="/moon-phase-today">Moon phase today</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Imagery: NASA Black Marble 2016 (VIIRS Day/Night Band), via NASA GIBS. Land outline: Natural Earth. Brightness classes are
-          approximate and not a measurement of sky brightness.
-        </p>
+        <p className="mt-3 text-sm text-muted">{t.credit}</p>
       </section>
+      <T06Faq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

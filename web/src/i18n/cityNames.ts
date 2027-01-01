@@ -23,6 +23,14 @@ const es: Record<string, string> = {
   Sydney: 'Sídney', Taipei: 'Taipéi', Tallinn: 'Tallin', Tashkent: 'Taskent', Tbilisi: 'Tiflis', Tehran: 'Teherán', Tokyo: 'Tokio',
   Tripoli: 'Trípoli', Tunis: 'Túnez', 'Ulan Bator': 'Ulán Bator', Vienna: 'Viena', Vilnius: 'Vilna', Warsaw: 'Varsovia',
   'Washington, D.C.': 'Washington D. C.', Yangon: 'Rangún', Yerevan: 'Ereván',
+  // Cities added in round 168.
+  Antwerp: 'Amberes', Basel: 'Basilea', Beersheba: 'Beerseba', Bern: 'Berna', Bologna: 'Bolonia', Bukhara: 'Bujará', Cologne: 'Colonia',
+  Conakry: 'Conakri', Edinburgh: 'Edimburgo', Florence: 'Florencia', Frankfurt: 'Fráncfort', Geneva: 'Ginebra', Genoa: 'Génova',
+  Ghent: 'Gante', Gothenburg: 'Gotemburgo', Hebron: 'Hebrón', Jerusalem: 'Jerusalén', Kharkiv: 'Járkov', Kraków: 'Cracovia',
+  'Kuwait City': 'Ciudad de Kuwait', Kyoto: 'Kioto', Liège: 'Lieja', Male: 'Malé', Marseille: 'Marsella', Mecca: 'La Meca',
+  Milan: 'Milán', Naples: 'Nápoles', Nice: 'Niza', 'Nizhny Novgorod': 'Nizhni Nóvgorod', Porto: 'Oporto', 'Port Said': 'Puerto Saíd',
+  'Quebec City': 'Quebec', Reykjavík: 'Reikiavik', Rotterdam: 'Róterdam', Samarkand: 'Samarcanda', 'The Hague': 'La Haya',
+  Thessaloniki: 'Salónica', Turin: 'Turín',
 };
 
 const pt: Record<string, string> = {
@@ -41,6 +49,12 @@ const pt: Record<string, string> = {
   Pretoria: 'Pretória', Riyadh: 'Riad', Rome: 'Roma', 'Saint Petersburg': 'São Petersburgo', Sanaa: 'Saná', Seoul: 'Seul',
   Shanghai: 'Xangai', Singapore: 'Singapura', Skopje: 'Escópia', Stockholm: 'Estocolmo', Taipei: 'Taipé', Tehran: 'Teerã',
   Tokyo: 'Tóquio', Tripoli: 'Trípoli', Tunis: 'Túnis', Vienna: 'Viena', Warsaw: 'Varsóvia', Yaoundé: 'Iaundé', Yerevan: 'Ierevan',
+  // Cities added in round 168.
+  Antwerp: 'Antuérpia', Basel: 'Basileia', Bern: 'Berna', Bologna: 'Bolonha', Cologne: 'Colônia', Conakry: 'Conacri',
+  Edinburgh: 'Edimburgo', Florence: 'Florença', Geneva: 'Genebra', Genoa: 'Gênova', Ghent: 'Gante', Gothenburg: 'Gotemburgo',
+  Hanover: 'Hanôver', Jerusalem: 'Jerusalém', Kraków: 'Cracóvia', 'Kuwait City': 'Cidade do Kuwait', Kyoto: 'Quioto',
+  Marseille: 'Marselha', Mecca: 'Meca', Milan: 'Milão', Naples: 'Nápoles', Odesa: 'Odessa', 'Quebec City': 'Cidade de Quebec',
+  Rotterdam: 'Roterdã', Samarkand: 'Samarcanda', 'The Hague': 'Haia', Thessaloniki: 'Salônica', Turin: 'Turim',
 };
 
 const de: Record<string, string> = {
@@ -54,6 +68,15 @@ const de: Record<string, string> = {
   Pyongyang: 'Pjöngjang', Riyadh: 'Riad', Rome: 'Rom', 'Saint Petersburg': 'Sankt Petersburg', Singapore: 'Singapur', Taipei: 'Taipeh',
   Tashkent: 'Taschkent', Tbilisi: 'Tiflis', Tehran: 'Teheran', Tokyo: 'Tokio', Tripoli: 'Tripolis', Vienna: 'Wien', Warsaw: 'Warschau',
   Yaoundé: 'Jaunde', Yerevan: 'Jerewan',
+  // Cities added in round 168.
+  Antwerp: 'Antwerpen', Brno: 'Brünn', Bukhara: 'Buchara', Chelyabinsk: 'Tscheljabinsk', Cologne: 'Köln', Florence: 'Florenz',
+  Frankfurt: 'Frankfurt am Main', Gdańsk: 'Danzig', Geneva: 'Genf', Genoa: 'Genua', Ghent: 'Gent', Gothenburg: 'Göteborg',
+  Hanover: 'Hannover', Kazan: 'Kasan', Kharkiv: 'Charkiw', Khabarovsk: 'Chabarowsk', Kraków: 'Krakau', Krasnoyarsk: 'Krasnojarsk',
+  'Kuwait City': 'Kuwait-Stadt', Liège: 'Lüttich', Lviv: 'Lwiw', Marrakesh: 'Marrakesch', Mecca: 'Mekka', Milan: 'Mailand',
+  Naples: 'Neapel', Nice: 'Nizza', 'Nizhny Novgorod': 'Nischni Nowgorod', Novosibirsk: 'Nowosibirsk', Odesa: 'Odessa',
+  Poznań: 'Posen', 'Quebec City': 'Québec', 'Rostov-on-Don': 'Rostow am Don', Saratov: 'Saratow', Szczecin: 'Stettin',
+  'The Hague': 'Den Haag', Vladivostok: 'Wladiwostok', Volgograd: 'Wolgograd', Voronezh: 'Woronesch', Wrocław: 'Breslau',
+  Yekaterinburg: 'Jekaterinburg',
 };
 
 const fr: Record<string, string> = {
@@ -69,6 +92,13 @@ const fr: Record<string, string> = {
   'Saint Petersburg': 'Saint-Pétersbourg', 'Santo Domingo': 'Saint-Domingue', Seoul: 'Séoul', Singapore: 'Singapour',
   'St. Louis': 'Saint-Louis', Tashkent: 'Tachkent', Tehran: 'Téhéran', 'Ulan Bator': 'Oulan-Bator', Vienna: 'Vienne', Warsaw: 'Varsovie',
   'Washington, D.C.': 'Washington', Yangon: 'Rangoun', Yerevan: 'Erevan',
+  // Cities added in round 168.
+  Antwerp: 'Anvers', Basel: 'Bâle', Bern: 'Berne', Bologna: 'Bologne', Bukhara: 'Boukhara', Edinburgh: 'Édimbourg',
+  Frankfurt: 'Francfort', Geneva: 'Genève', Genoa: 'Gênes', Ghent: 'Gand', Gothenburg: 'Göteborg', Haifa: 'Haïfa', Hanover: 'Hanovre',
+  Hebron: 'Hébron', Herat: 'Hérat', Jerusalem: 'Jérusalem', Kraków: 'Cracovie', 'Kuwait City': 'Koweït', Marrakesh: 'Marrakech',
+  Mecca: 'La Mecque', Medina: 'Médine', Fez: 'Fès', 'Nizhny Novgorod': 'Nijni Novgorod', Odesa: 'Odessa', Palermo: 'Palerme',
+  'Port Said': 'Port-Saïd', 'Quebec City': 'Québec', Samarkand: 'Samarcande', 'The Hague': 'La Haye', Thessaloniki: 'Thessalonique',
+  Yekaterinburg: 'Iekaterinbourg',
 };
 
 export const CITY_EXONYMS: Partial<Record<Locale, Record<string, string>>> = { es, pt, de, fr };

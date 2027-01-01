@@ -1427,6 +1427,19 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'image/jpeg', 'access-control-allow-origin': '*' });
     return res.end(readFileSync(new URL('./synthetic-tile.jpg', import.meta.url)));
   }
+  const fcMatch = url.pathname.match(/^\/nwps\/gauges\/([A-Za-z0-9]+)\/stageflow$/);
+  if (fcMatch) {
+    // SYNTHETIC forecast for the synthetic flood gauge only: 12.4 ft now, a 14.6 ft crest (moderate) in 18 hours,
+    // back under flood stage (12 ft) by 42 hours. Every other gauge answers 404, as observed-only NWPS gauges do.
+    if (fcMatch[1].toUpperCase() !== 'MOCK1') return send(res, 404, { code: 5, message: 'forecast not found' });
+    const start = Math.floor(Date.now() / 3_600_000) * 3_600_000;
+    const vals = [12.4, 13.1, 13.9, 14.6, 14.2, 13.3, 12.5, 11.8, 11.2];
+    const series = (pts) => ({ issuedTime: new Date(start - 2 * 3_600_000).toISOString(), primaryName: 'Stage', primaryUnits: 'ft', secondaryName: 'Flow', secondaryUnits: 'kcfs', data: pts });
+    return send(res, 200, {
+      observed: series([{ validTime: new Date(start - 3_600_000).toISOString(), generatedTime: new Date(start).toISOString(), primary: 12.3, secondary: -999 }]),
+      forecast: series(vals.map((v, k) => ({ validTime: new Date(start + k * 6 * 3_600_000).toISOString(), generatedTime: new Date(start - 2 * 3_600_000).toISOString(), primary: v, secondary: -999 }))),
+    });
+  }
   if (url.pathname === '/nwps/gauges') {
     const ymin = Number(url.searchParams.get('bbox.ymin'));
     const ny = ymin > 40 && ymin < 41;
@@ -1946,6 +1959,16 @@ const server = http.createServer((req, res) => {
     }
     res.writeHead(200, { 'Content-Type': 'application/vnd.fdsn.mseed', 'Access-Control-Allow-Origin': '*' });
     return res.end(buf);
+  }
+  if (url.pathname === '/coops/datagetter' && url.searchParams.get('product') === 'monthly_mean' && url.searchParams.get('datum') === 'MSL') {
+    // SYNTHETIC monthly mean sea level at a coastal gauge: 0.012 ft a year of rise since 1900 plus a seasonal swing, ending last month.
+    const end = new Date(NOW); const data = [];
+    for (let y = 1900; y <= end.getUTCFullYear(); y++)
+      for (let m = 1; m <= 12; m++) {
+        if (y === end.getUTCFullYear() && m >= end.getUTCMonth() + 1) break;
+        data.push({ year: String(y), month: String(m), MSL: (-1.5 + 0.012 * (y - 1900) + 0.25 * Math.sin(((m - 3) / 12) * 2 * Math.PI)).toFixed(3) });
+      }
+    return send(res, 200, { metadata: { id: url.searchParams.get('station'), name: 'Test gauge' }, data });
   }
   if (url.pathname === '/coops/datagetter' && url.searchParams.get('product') === 'monthly_mean') {
     // SYNTHETIC monthly lake levels: a seasonal swing on a slow wave, ending last month.

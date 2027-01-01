@@ -4,17 +4,20 @@ import { findTransits, parseGp, type OmmRecord, type Transit } from '@esi/core/p
 import { moonState } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
-import { compass8 } from '../lib/batch12';
 import { fetchCached } from '../lib/cache';
 import { runChunked } from '../lib/chunked';
 import { OPEN_METEO_FORECAST_BASE } from '../lib/config';
 import { angularSizeArcsec, cloudAtHour, ISS_SPAN_M, mergeTransits, searchPieces } from '../lib/transitExtras';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { ISS_TRANSITS_MESSAGES } from '../i18n/messages/issTransits';
+import { HOME, LocalError, LocalFaq, point8, SiteLink, useSiteLink } from '../i18n/batches/t05Ui';
 
-const RADII_MI = [10, 30, 60, 100] as const;
 const DAYS = 7;
 /** The two crewed stations: the ISS and China's Tiangong (its core module Tianhe carries the catalogue number). */
 const STATIONS = [
@@ -24,13 +27,18 @@ const STATIONS = [
 type Found = Transit & { sat: (typeof STATIONS)[number]['name'] };
 
 export default function IssTransitsPage() {
-  usePageTitle('ISS transits of the Sun and Moon near me');
+  const { locale, f } = useI18n();
+  const m = ISS_TRANSITS_MESSAGES[locale];
+  const link = useSiteLink();
+  usePageTitle(m.metaTitle);
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const [sp, setSp] = useSearchParams();
   const rParam = Number(sp.get('r'));
-  const radiusMi = (RADII_MI as readonly number[]).includes(rParam) ? rParam : 30;
+  // In miles on the English page, kilometres elsewhere.
+  const radius = m.radii.includes(rParam) ? rParam : m.defaultRadius;
+  const radiusKm = radius * m.kmPerUnit;
 
   const gp = usePolled(useCallback((signal: AbortSignal) => fetchCached('celestrak-stations', signal), []), 60 * 60_000, 'orbital elements');
   const orbits = useMemo(() => {
@@ -48,16 +56,16 @@ export default function IssTransitsPage() {
   const hourKey = Math.floor(nowMs / 3_600_000);
   const [found, setFound] = useState<{ key: string; list: Found[] } | null>(null);
   const [progress, setProgress] = useState(0);
-  const key = `${orbits.map((x) => x.o.EPOCH).join(',')}|${place.lat}|${place.lon}|${radiusMi}|${hourKey}`;
+  const key = `${orbits.map((x) => x.o.EPOCH).join(',')}|${place.lat}|${place.lon}|${radiusKm}|${hourKey}`;
   useEffect(() => {
     if (!orbits.length) return;
     setProgress(0);
     const pieces = searchPieces(new Date(hourKey * 3_600_000), DAYS);
     const jobs = orbits.flatMap((st) =>
-      pieces.map((pc) => () => findTransits(st.o, place.lat, place.lon, pc.from, pc.days, radiusMi * 1.609344).map((t): Found => ({ ...t, sat: st.name }))),
+      pieces.map((pc) => () => findTransits(st.o, place.lat, place.lon, pc.from, pc.days, radiusKm).map((t): Found => ({ ...t, sat: st.name }))),
     );
     return runChunked(jobs, (all) => setFound({ key, list: mergeTransits(all) }), (done, total) => setProgress(Math.round((done / total) * 100)));
-  }, [orbits, key, place.lat, place.lon, radiusMi, hourKey]);
+  }, [orbits, key, place.lat, place.lon, radiusKm, hourKey]);
   const list = found?.key === key ? found.list.filter((t) => t.time.getTime() > nowMs - 60_000) : null;
 
   // Cloud forecast for the hour of each transit, at your place (Open-Meteo, about a week ahead).
@@ -79,80 +87,82 @@ export default function IssTransitsPage() {
   const hourly = cloud?.at === cloudAt ? cloud.hourly : undefined;
 
   const tz = place.tz ?? undefined;
-  const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: tz, timeZoneName: 'short' });
+  const fmt = new Intl.DateTimeFormat(LOCALES[locale].intl, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZone: tz,
+    timeZoneName: 'short',
+    ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+  });
+  const body = (b: string) => (b === 'Sun' ? 'Sun' : 'Moon');
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Space stations', to: '/iss-tracker' }, { label: 'ISS transits' }]}
-        title="ISS transits of the Sun and Moon"
-        lede="Times in the next week when the International Space Station or China’s Tiangong station crosses in front of the Sun or the Moon, seen from your place or a short drive away. Each crossing lasts about a second."
+        crumbs={[HOME[locale], ...(link('/iss-tracker').note ? [] : [{ label: m.crumbStations, to: link('/iss-tracker').to }]), { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
-      <p className="mb-6 mt-6 max-w-prose border-l-4 border-warn bg-surface px-5 py-4 font-medium">
-        Never look at the Sun, or point binoculars, a telescope or a camera at it, without a certified solar filter over the front. Unfiltered sunlight
-        through optics blinds in an instant. The Moon is safe to watch.
-      </p>
+      <p className="mb-6 mt-6 max-w-prose border-l-4 border-warn bg-surface px-5 py-4 font-medium">{m.safety}</p>
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      <div role="group" aria-label="How far you would travel" className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="text-sm text-muted">Within</span>
-        {RADII_MI.map((r) => (
+      <div role="group" aria-label={m.distanceGroup} className="mt-6 flex flex-wrap items-center gap-2">
+        <span className="text-sm text-muted">{m.within}</span>
+        {m.radii.map((r) => (
           <button
             key={r}
             type="button"
-            aria-pressed={radiusMi === r}
-            onClick={() => setSp((p) => { const n = new URLSearchParams(p); if (r === 30) n.delete('r'); else n.set('r', String(r)); return n; }, { replace: true })}
-            className={`rounded-lg border px-3 py-1.5 ${radiusMi === r ? 'border-accent bg-surface font-medium' : 'border-border'}`}
+            aria-pressed={radius === r}
+            onClick={() => setSp((p) => { const n = new URLSearchParams(p); if (r === m.defaultRadius) n.delete('r'); else n.set('r', String(r)); return n; }, { replace: true })}
+            className={`rounded-lg border px-3 py-1.5 ${radius === r ? 'border-accent bg-surface font-medium' : 'border-border'}`}
           >
-            {r} miles
+            {m.radius(r)}
           </button>
         ))}
       </div>
 
-      {gp.loading && !gp.data && <LoadingBlock label="Loading the space station’s orbit…" />}
-      {gp.error && !gp.data && <ErrorState title="Orbit data is unavailable" message={gp.error.message} onRetry={gp.refresh} />}
-      {gp.data && !iss && <ErrorState title="Orbit data is unavailable" message="CelesTrak’s list did not include the International Space Station." onRetry={gp.refresh} />}
-      {orbits.length > 0 && !list && <LoadingBlock label={`Working out the next week of transits… ${progress}%`} />}
+      {gp.loading && !gp.data && <LoadingBlock label={m.loading} />}
+      {gp.error && !gp.data && <LocalError locale={locale} title={m.unavailable} message={gp.error.message} onRetry={gp.refresh} />}
+      {gp.data && !iss && <LocalError locale={locale} translated title={m.unavailable} message={m.noIss} onRetry={gp.refresh} />}
+      {orbits.length > 0 && !list && <LoadingBlock label={m.working(progress)} />}
 
       {list && (
         <section aria-labelledby="sum-heading" className="mt-8">
           <h2 id="sum-heading" className="text-2xl">
-            {list.length === 0 ? `No transits within ${radiusMi} miles of ${place.name} in the next ${DAYS} days` : `${list.length} transit${list.length === 1 ? '' : 's'} within ${radiusMi} miles of ${place.name} in the next ${DAYS} days`}
+            {m.summary(list.length, radius, place.name, DAYS)}
           </h2>
-          {list.length === 0 && <p className="mt-2 max-w-prose">Transits happen along narrow paths a few miles wide, so most weeks none pass close to any one place. Try a wider distance, or check back in a few days.</p>}
+          {list.length === 0 && <p className="mt-2 max-w-prose">{m.noneNote}</p>}
           <ol className="mt-4 max-w-4xl list-none space-y-4 p-0">
             {list.map((t) => {
-              const mi = t.distanceKm / 1.609344;
-              const here = mi < 2;
+              const d = t.distanceKm / m.kmPerUnit;
+              const here = t.distanceKm < 2 * 1.609344;
+              const lit = moonState(t.time).illuminatedFraction;
+              const cloudPct = cloudAtHour(hourly, t.time);
+              const num = (x: number, digits: number) => (locale === 'en' ? x.toFixed(digits) : f.num(x, digits));
               return (
                 <li key={`${t.sat}${t.body}${t.time.getTime()}`} className="rounded-2xl border border-border bg-surface px-5 py-4">
-                  <h3 className="text-lg font-medium">
-                    {t.sat === 'ISS' ? 'ISS' : 'Tiangong'} across the {t.body}, {fmt.format(t.time)}
-                  </h3>
+                  <h3 className="text-lg font-medium">{m.heading(t.sat, body(t.body), fmt.format(t.time))}</h3>
                   <p className="mt-1">
-                    {here
-                      ? `The path runs within ${mi < 1 ? 'a mile' : '2 miles'} of ${place.name}.`
-                      : `The centre of the path is about ${mi.toFixed(0)} miles ${compass8(t.bearingDeg)} of ${place.name}`}
+                    {here ? m.pathHere(d, place.name) : m.pathAway(num(d, 0), point8(t.bearingDeg), place.name)}
                     {!here && (
                       <>
                         {' '}(<a href={`https://www.openstreetmap.org/?mlat=${t.lat.toFixed(4)}&mlon=${t.lon.toFixed(4)}#map=11/${t.lat.toFixed(4)}/${t.lon.toFixed(4)}`} rel="noopener" target="_blank">
-                          {t.lat.toFixed(3)}°, {t.lon.toFixed(3)}° on a map
+                          {m.onMap(num(t.lat, 3), num(t.lon, 3))}
                         </a>).
                       </>
                     )}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {t.body} {Math.round(t.bodyAltitudeDeg)}° above the horizon. The station is {Math.round(t.rangeKm * 0.621371)} miles away and crosses the disc in about {t.crossingSeconds.toFixed(1)} seconds.
-                    {t.sat === 'ISS' ? ` It looks about ${Math.round(angularSizeArcsec(ISS_SPAN_M, t.rangeKm))}″ across, against a disc of about 1,900″.` : ''}
-                    {t.body === 'Moon' ? ` The Moon is ${Math.round(moonState(t.time).illuminatedFraction * 100)}% lit${moonState(t.time).illuminatedFraction < 0.15 ? ', so the station’s silhouette will be hard to see against it' : ''}.` : ''}
-                    {!here ? ` From ${place.name} itself it passes ${(t.separationDeg).toFixed(1)}° from the ${t.body === 'Sun' ? 'Sun' : 'Moon'}’s centre (the disc is about 0.5° across).` : ''}
+                    {m.detail(body(t.body), Math.round(t.bodyAltitudeDeg), locale === 'en' ? String(Math.round(t.rangeKm * 0.621371)) : f.int(t.rangeKm), num(t.crossingSeconds, 1))}
+                    {t.sat === 'ISS' ? m.size(Math.round(angularSizeArcsec(ISS_SPAN_M, t.rangeKm))) : ''}
+                    {t.body === 'Moon' ? m.moonLit(Math.round(lit * 100), lit < 0.15) : ''}
+                    {!here ? m.fromPlace(place.name, num(t.separationDeg, 1), body(t.body)) : ''}
                   </p>
-                  {cloudAtHour(hourly, t.time) !== null && (
-                    <p className="mt-1 text-sm">
-                      Cloud forecast for {place.name} that hour: {cloudAtHour(hourly, t.time)}% of the sky
-                      {cloudAtHour(hourly, t.time)! >= 70 ? ', so the disc may well be hidden' : cloudAtHour(hourly, t.time)! <= 25 ? ', mostly clear' : ''}.
-                    </p>
-                  )}
+                  {cloudPct !== null && <p className="mt-1 text-sm">{m.cloud(place.name, cloudPct)}</p>}
                 </li>
               );
             })}
@@ -161,22 +171,17 @@ export default function IssTransitsPage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">How to catch one</h2>
+        <h2 className="text-2xl">{m.howHeading}</h2>
+        <p className="mt-3">{m.how[0]}</p>
         <p className="mt-3">
-          A transit is visible only along a path a few miles wide, the line on the ground where the station sits exactly between you and the Sun or
-          Moon. Get to the centre of the path, set up a few minutes early, and record video or a fast burst of photos: the station is a tiny silhouette,
-          under an arcminute across, and it is gone in about a second. Near the edges of the path it clips the side of the disc or misses.
+          {m.how[1][0]}
+          <SiteLink en="/iss-tracker">{m.how[1][1]}</SiteLink>
+          {m.how[1][2]}
         </p>
-        <p className="mt-3">
-          Predictions use the latest orbits from CelesTrak. A station’s orbit changes with drag and engine burns, so times can shift by seconds and paths by
-          a mile or more; check again the day before. Tiangong is smaller than the ISS, so its silhouette is harder to pick out; a telescope or long lens helps
-          with both. The cloud line is the forecast for your place, not for the path, so check the forecast where you will stand too. For ordinary passes across the night sky see <Link to="/iss-tracker">space station passes</Link>.
-        </p>
-        <p className="mt-4 text-sm text-muted">
-          Computed in your browser: SGP4 orbit propagation (satellite.js) with CelesTrak elements, and Sun and Moon positions from astronomy-engine. The path
-          is where the line from the Sun or Moon through the station meets the ground. Cloud forecast: Open-Meteo.
-        </p>
+        <p className="mt-4 text-sm text-muted">{m.method}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

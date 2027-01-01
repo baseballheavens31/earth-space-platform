@@ -1199,3 +1199,17 @@ lib/globalStorms.ts (basinOf, stormClass, parseGlobalStorms from EONET, acceptin
 - Round 166: the last 75 main pages compared against live search results in 15 parallel batches (notes in docs/serp-audit.md and docs/serp-audit/batch-NN.md) and improved: calculators, date pickers, for-your-place answers, ranked tables and comparisons, plus data fixes found on the way (nearest stars list, brightest stars double count, past eclipses missing this year, this-year-vs-normal on New Year's Eve, sea level rise US vs global range, hurricane yearly rate). Accessibility fixes on five pages; mock snowfall branch narrowed so it no longer answered the White Christmas requests. Checks: 670 web and 277 core unit tests, build with internal-link check, 3,475 pages with no broken links, axe on all 75 pages, 286 e2e steps.
 
 - Round 167 (go-live prep, 31 Dec): city and country templates (local clock, next clock change, twilight, weather tile, month table, unique descriptions); constellation template (tonight from your place, signpost star, size and rank, neighbours, star and deep-sky tables) and title fixes on month, full moon and meteor shower pages; hurricane and radar maps mount on scroll (TBT 1.3–4.2 s to 0.1–0.4 s); seismograph 24-hour range line; Mosul renamed (redirect); Queens, Staten Island and Soweto noindex; vercel.app host redirects to planetarynow.com; alert links on the domain. SEO audit of 800 English pages: one h1 each, schema on all, canonicals right, no keyword overlap; live checks of ring-of-fire, seismograph 24 h and this-year-vs-normal on real data. Checks: 712 unit tests, build checks, 3,475 pages link-checked, axe on changed templates, 294 e2e steps.
+
+## Round 168 (31 Dec 2026): before going live
+
+- 989 cities (Donetsk dropped, GeoNames 709717 in DROP); Queens, Staten Island, Soweto and Quezon City are noindex near-duplicates.
+- Stories for all 88 constellations (`constellationStories/`).
+- Written content for 32 pages that had little text.
+- New data: yearly sea level (CO-OPS) on /sea-level, river crest forecasts (NWPS) on /floods. Licences in `docs/data-sources-licences.md`.
+- 97 more pages in Spanish, Portuguese, German and French (batches t01 to t12). Sections that were written in English after a page was translated are shown in English only (`locale === 'en'`) until they are translated: orbit types and success rates on launch history, the distance scale on asteroids.
+- City linking sentences name the country, so cities with the same name never share a sentence.
+- Still noindex: `indexing: false`, `langs: ["en"]`. Languages stay off until the native review (`docs/native-review.md`, 58 texts × 4).
+
+Checks: 974 web unit tests, type check, build (7,192 pages; translated pages, structured data and internal links pass), 7,193 pages with no broken links, accessibility clean on 18 sample pages at two widths, all 321 e2e steps.
+
+Also: launch history shows last year’s total until the new year’s first launch; e2e steps that depended on the year now accept either year; `waitMain` keeps a pattern’s flags and names the missing text; `E2E_ONLY=<regex>` reruns chosen steps.

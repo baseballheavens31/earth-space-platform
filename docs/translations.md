@@ -24,10 +24,22 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Aurora forecast: /es/auroras, /pt/auroras, /de/polarlicht, /fr/aurores.
 - Moon pages: /pt/fases-da-lua, /de/mondphasen, /fr/phases-de-la-lune (and the hand-written /es/luna).
 - Meteor showers page in all four languages (/es/lluvias-de-estrellas, /pt/chuvas-de-meteoros, /de/sternschnuppen, /fr/etoiles-filantes).
+- Sky and space pages (batch t10; routes, menu, home-page and FAQ entries in `web/src/i18n/batches/t10.ts`, questions in `t10Faqs.ts`, shared words in `messages/t10Shared.ts`):
+  - Sky tonight: /es/cielo-esta-noche, /pt/ceu-esta-noite, /de/sternenhimmel-heute, /fr/ciel-ce-soir
+  - Star chart: /es/mapa-estelar, /pt/mapa-celeste, /de/sternkarte, /fr/carte-du-ciel
+  - Stargazing forecast: /es/prevision-astronomica, /pt/previsao-astronomica, /de/astrowetter, /fr/meteo-astronomique
+  - Sun path: /es/trayectoria-del-sol, /pt/trajetoria-do-sol, /de/sonnenverlauf, /fr/course-du-soleil
+  - Solar cycle: /es/ciclo-solar, /pt/ciclo-solar, /de/sonnenzyklus, /fr/cycle-solaire
+  - Starlink: /es/satelites-starlink, /pt/satelites-starlink, /de/starlink-satelliten, /fr/satellites-starlink
+  - Space junk: /es/basura-espacial, /pt/lixo-espacial, /de/weltraumschrott, /fr/debris-spatiaux
+  - Voyager and other spacecraft: /es/donde-esta-la-voyager, /pt/onde-esta-a-voyager, /de/wo-ist-voyager, /fr/ou-est-voyager
+  - Not translated: /smoke-forecast, /snow-depth and /snowfall-totals (NOAA data for the US only).
+- Batch t06 (sky, Moon, Mars and data pages; routes, menu labels and home cards in `web/src/i18n/batches/t06.ts`, questions in each message file): light pollution (/es/contaminacion-luminica, /pt/poluicao-luminosa, /de/lichtverschmutzung, /fr/pollution-lumineuse), light travel time (/es/cuanto-tarda-la-luz, /pt/quanto-tempo-a-luz-leva, /de/lichtlaufzeit, /fr/temps-lumiere), magnetic declination (/es/declinacion-magnetica, /pt/declinacao-magnetica, /de/magnetische-deklination, /fr/declinaison-magnetique), Mars rover photos (/es/fotos-de-marte, /pt/fotos-de-marte, /de/mars-rover-bilder, /fr/photos-de-mars), methane (/es/metano-en-la-atmosfera, /pt/metano-na-atmosfera, /de/methan-in-der-atmosphaere, /fr/methane-atmosphere), sources and methodology (/es/fuentes-y-metodologia, /pt/fontes-e-metodologia, /de/datenquellen-und-methodik, /fr/sources-et-methodologie), Milky Way calendar (/es/calendario-via-lactea, /pt/calendario-via-lactea, /de/milchstrasse-kalender, /fr/calendrier-voie-lactee), Moon distance (/es/distancia-tierra-luna, /pt/distancia-da-lua, /de/mondentfernung, /fr/distance-terre-lune), Moon landing sites (/es/lugares-de-alunizaje, /pt/locais-de-pouso-na-lua, /de/mondlandestellen, /fr/sites-d-alunissage) and the Moon map (/es/mapa-de-la-luna, /pt/mapa-da-lua, /de/mondkarte, /fr/carte-de-la-lune). Translated pages show distances in kilometres; the light travel time page keeps its miles/km switch.
 - All six widgets (?lang=es|pt|de|fr).
 - Header menu, footer and theme controls on translated pages.
 - Eclipse event pages (every eclipse in the next five years): /es/eclipses/<date>, /pt/eclipses/<date>, with Brazilian and Latin American cities and local formats.
 - /pt home and /pt/eclipses list (new); the five hand-written Spanish pages (unchanged, now driven by the same table).
+- Batch t01 (all four languages; entries in `web/src/i18n/batches/t01*.ts`): asteroid impact calculator, 500 rule/NPF calculator, barometric pressure, bright satellites, brightest stars, carbon cycle, asteroids passing Earth, climate (CO₂, temperature, sea ice). Translated pages now show their own FAQ (`t01Faqs.ts`) under a translated heading.
 - Shared: place picker, skip link, language switch.
 
 ## Needs native review before going public
@@ -42,6 +54,7 @@ The safety and legal texts, English beside every translation with a checkbox, ar
 - Meteor showers page (`messages/meteors.ts`): shower and comet names, how-to-watch tips.
 - Widget text (`messages/widgets.ts`): meteor shower and Moon phase names, aurora wording.
 - German and French eclipse safety text, hub notes and picker text.
+- Sky and space pages (batch t10): no safety wording. Check the term choices: "Astrowetter" (de), "previsión/previsão astronómica", "météo astronomique"; star names are kept as in the catalogue (Sirius, Arcturus); Starlink launch statuses and Voyager instrument names; "tren/trem/Kette/train" for a Starlink train. Questions on those pages are in `web/src/i18n/batches/t10Faqs.ts`.
 
 ## Not yet translated
 The header menu, footer, search and every other tool (phases 2 to 6 of the Spanish plan).

@@ -2,7 +2,20 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { lazyPage, type LazyPage } from './lib/lazyPage';
 import Home from './pages/Home';
+import { batchRoutes, T11_TWINS } from './i18n/batches/t11';
 import NotFound from './pages/NotFound';
+import { T12_ROUTES } from './i18n/batches/t12.routes';
+import { T09_ROUTES } from './i18n/batches/t09Routes';
+import { T10_ALIASES } from './i18n/batches/t10';
+// translation batches
+import { T08_ROUTES } from './i18n/batches/t08Routes';
+import { T07_ROUTES } from './i18n/batches/t07.routes';
+import { t06Routes } from './i18n/batches/t06';
+import { T04_ROUTES } from './i18n/batches/t04-routes';
+import { T02_ROUTES } from './i18n/batches/t02Routes';
+import { T05_ROUTES } from './i18n/batches/t05Routes';
+import { T03_ROUTES } from './i18n/batches/t03Routes';
+import { T01_ROUTES } from './i18n/batches/t01Routes';
 
 // Every page but the home page is its own download, so a visitor only pays for what they open.
 const EarthquakesPage = lazyPage(() => import('./pages/EarthquakesPage'));
@@ -531,7 +544,22 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['rocket-launch-schedule', LaunchesPage],
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
+  // translation batches
+  ...T12_ROUTES,
+  ...T09_ROUTES,
+  ...T08_ROUTES,
+  ...T07_ROUTES,
+  ...T04_ROUTES,
+  ...T02_ROUTES,
+  ...T05_ROUTES,
+  ...T03_ROUTES,
+  ...T01_ROUTES,
 ];
+// translation batches: each translated address is drawn by its English page's component.
+ROUTES.push(...T10_ALIASES.map(([p, en]): [string, LazyPage] => [p, ROUTES.find(([q]) => q === en)![1]]));
+// translation batches
+ROUTES.push(...batchRoutes(T11_TWINS, ROUTES));
+ROUTES.push(...t06Routes(ROUTES));
 
 /** Preload the code for the page at this address (no-op for the home page and unknown addresses). */
 export function preloadRoute(pathname: string): Promise<void> {

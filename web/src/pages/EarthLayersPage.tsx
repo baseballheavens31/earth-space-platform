@@ -1,33 +1,33 @@
-import { useId, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Fragment, useId, useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { LAYERS } from '../lib/batch9';
 import { atDepth, EARTH_RADIUS_KM, LAYER_DEPTHS, layerShares } from '../lib/earthInterior';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { EARTH_LAYERS_MESSAGES, type LayerId } from '../i18n/messages/earthLayers';
+import { cap, LocalFaq, pctFmt, Rich } from '../i18n/batches/t03Ui';
 
-const STOPS: [string, number][] = [
-  ['Deepest borehole (Kola, 12 km)', 12],
-  ['Base of the crust (average)', 24],
-  ['Diamonds form', 150],
-  ['Top of the lower mantle', 670],
-  ['Top of the core', 2891],
-  ['Top of the inner core', 5150],
-  ['The centre', 6371],
-];
 const SHARES = layerShares();
-const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
-const pct = (x: number) => (x < 0.01 ? `${fmt(x * 100, 1)}%` : `${fmt(x * 100)}%`);
 
 const COLORS: Record<string, string> = { crust: '#8b6b4a', 'upper-mantle': '#c8553d', 'lower-mantle': '#e07b39', 'outer-core': '#f2b134', 'inner-core': '#ffe08a' };
 
 export default function EarthLayersPage() {
-  usePageTitle('Earth’s layers: crust, mantle and core explained');
+  const { locale } = useI18n();
+  const m = EARTH_LAYERS_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const intl = LOCALES[locale].intl;
+  const fmt = (n: number, d = 0) => n.toLocaleString(intl, { maximumFractionDigits: d, minimumFractionDigits: d });
+  const pct = (x: number) => pctFmt(intl, x, x < 0.01 ? 1 : 0);
+  const name = (id: string) => m.layers[id as LayerId].name;
   const [sel, setSel] = useState('crust');
   const depthId = useId();
   const [depth, setDepth] = useState(2891);
   const here = atDepth(depth);
-  const hereCard = LAYERS.find((l) => l.id === here.layer.id)!;
   const layer = LAYERS.find((l) => l.id === sel)!;
+  const lt = m.layers[layer.id as LayerId];
+  const hereText = m.layers[here.layer.id];
   const R = 160;
   // The crust is too thin to see at true scale, so it is drawn at a minimum visible thickness.
   const radius = (km: number) => (km / 6371) * R;
@@ -35,50 +35,50 @@ export default function EarthLayersPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Tectonic plates', to: '/tectonic-plates' }, { label: 'Earth’s layers' }]}
-        title="Earth’s layers"
-        lede="Take a trip 6,371 kilometres (3,959 miles) down to the centre of the Earth. Pick a layer to see how deep it is, how hot, what it is made of and what it does."
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, m.parent, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
       <div className="mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,22rem)_1fr]">
-        <svg viewBox="0 0 340 340" className="w-full max-w-sm" role="img" aria-label={`A cross-section of the Earth showing its layers to scale, with a dashed ring at ${fmt(depth)} km deep.`}>
+        <svg viewBox="0 0 340 340" className="w-full max-w-sm" role="img" aria-label={m.drawingLabel(fmt(depth))}>
           {LAYERS.map((l) => (
             <circle key={l.id} cx="170" cy="170" r={Math.max(radius(l.r0), l.id === 'crust' ? R : 0)} fill={COLORS[l.id]} stroke={sel === l.id ? '#ffffff' : 'none'} strokeWidth="3" />
           ))}
           {depth > 0 && depth < EARTH_RADIUS_KM && <circle cx="170" cy="170" r={radius(EARTH_RADIUS_KM - depth)} fill="none" stroke="#111111" strokeWidth="2" strokeDasharray="5 4" />}
         </svg>
         <div>
-          <div role="group" aria-label="Choose a layer" className="flex flex-wrap gap-2">
+          <div role="group" aria-label={m.chooseLayer} className="flex flex-wrap gap-2">
             {LAYERS.map((l) => (
               <button key={l.id} type="button" aria-pressed={sel === l.id} onClick={() => setSel(l.id)} className={`rounded-lg border px-3 py-1.5 ${sel === l.id ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
-                {l.name}
+                {name(l.id)}
               </button>
             ))}
           </div>
           <section aria-live="polite" aria-labelledby="layer-heading" className="mt-6 border-l-4 bg-surface px-5 py-5" style={{ borderColor: COLORS[layer.id] }}>
-            <h2 id="layer-heading" className="text-2xl">{layer.name}</h2>
+            <h2 id="layer-heading" className="text-2xl">{lt.name}</h2>
             <dl className="mt-3 grid grid-cols-[8rem_minmax(0,1fr)] gap-y-2">
-              <dt className="text-muted">Depth</dt>
-              <dd>{layer.depth}</dd>
-              <dt className="text-muted">Thickness</dt>
-              <dd>{layer.thick}</dd>
-              <dt className="text-muted">Temperature</dt>
-              <dd>{layer.temp}</dd>
-              <dt className="text-muted">Made of</dt>
-              <dd>{layer.made}</dd>
+              <dt className="text-muted">{m.depth}</dt>
+              <dd>{lt.depth}</dd>
+              <dt className="text-muted">{m.thickness}</dt>
+              <dd>{lt.thick}</dd>
+              <dt className="text-muted">{m.temperature}</dt>
+              <dd>{lt.temp}</dd>
+              <dt className="text-muted">{m.madeOf}</dt>
+              <dd>{lt.made}</dd>
             </dl>
-            <p className="mt-3">{layer.fact}</p>
+            <p className="mt-3">{lt.fact}</p>
           </section>
         </div>
       </div>
 
       <section aria-labelledby="depth-heading" className="mt-12">
-        <h2 id="depth-heading" className="text-2xl">Go down: what it is like at any depth</h2>
-        <p className="mt-1 max-w-prose text-sm text-muted">Drag or type a depth. The dashed ring on the drawing shows where you are.</p>
+        <h2 id="depth-heading" className="text-2xl">{m.goDownHeading}</h2>
+        <p className="mt-1 max-w-prose text-sm text-muted">{m.goDownNote}</p>
         <div className="mt-4 max-w-3xl rounded-lg border border-border p-4">
           <div className="flex flex-wrap items-end gap-4">
             <div className="min-w-[14rem] flex-1">
-              <label htmlFor={`${depthId}-r`} className="block text-sm text-muted">Depth below the surface (km)</label>
+              <label htmlFor={`${depthId}-r`} className="block text-sm text-muted">{m.depthLabel}</label>
               <input
                 id={`${depthId}-r`}
                 type="range"
@@ -88,7 +88,7 @@ export default function EarthLayersPage() {
                 value={depth}
                 onChange={(e) => setDepth(Number(e.target.value))}
                 className="mt-2 w-full"
-                aria-valuetext={`${fmt(depth)} kilometres, ${here.layer.name.toLowerCase()}`}
+                aria-valuetext={m.rangeText(fmt(depth), hereText.name)}
               />
             </div>
             <div>
@@ -105,8 +105,8 @@ export default function EarthLayersPage() {
               />
             </div>
           </div>
-          <div role="group" aria-label="Jump to a depth" className="mt-3 flex flex-wrap gap-2 text-sm">
-            {STOPS.map(([label, d]) => (
+          <div role="group" aria-label={m.jumpTo} className="mt-3 flex flex-wrap gap-2 text-sm">
+            {m.stops.map(([label, d]) => (
               <button key={label} type="button" aria-pressed={depth === d} onClick={() => setDepth(d)} className={`rounded-lg border px-2.5 py-1 ${depth === d ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
                 {label}
               </button>
@@ -114,46 +114,47 @@ export default function EarthLayersPage() {
           </div>
           <div id="depth-result" aria-live="polite" className="mt-5">
             <p className="text-lg">
-              At <strong>{fmt(depth)} km</strong> ({fmt(depth * 0.621371)} miles, {fmt(here.share * 100)}% of the way to the centre) you are in the{' '}
-              <strong>{here.layer.name.toLowerCase()}</strong>, which is {here.layer.state}.
+              {m.atDepth(fmt(depth), fmt(depth * 0.621371), pct(here.share), hereText.inLayer).map((part, i) => (
+                <Fragment key={i}>{part.bold ? <strong>{part.text}</strong> : part.text}</Fragment>
+              ))}
             </p>
             <dl className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               <div className="border-t border-border pt-2">
-                <dt className="text-sm text-muted">Pressure</dt>
+                <dt className="text-sm text-muted">{m.pressure}</dt>
                 <dd className="font-display text-2xl tabular-nums">{here.pressureGPa < 1 ? fmt(here.pressureGPa, 2) : fmt(here.pressureGPa, 1)} GPa</dd>
-                <dd className="text-sm text-muted">about {fmt(here.pressureAtm < 1000 ? here.pressureAtm : Math.round(here.pressureAtm / 1000) * 1000)} times the air pressure at sea level</dd>
+                <dd className="text-sm text-muted">{m.pressureNote(fmt(here.pressureAtm < 1000 ? here.pressureAtm : Math.round(here.pressureAtm / 1000) * 1000))}</dd>
               </div>
               <div className="border-t border-border pt-2">
-                <dt className="text-sm text-muted">Density</dt>
+                <dt className="text-sm text-muted">{m.density}</dt>
                 <dd className="font-display text-2xl tabular-nums">{fmt(here.densityGcm3, 1)} g/cm³</dd>
-                <dd className="text-sm text-muted">{fmt(here.densityGcm3, 1)} times as dense as water</dd>
+                <dd className="text-sm text-muted">{m.densityNote(fmt(here.densityGcm3, 1))}</dd>
               </div>
               <div className="border-t border-border pt-2">
-                <dt className="text-sm text-muted">Gravity</dt>
+                <dt className="text-sm text-muted">{m.gravity}</dt>
                 <dd className="font-display text-2xl tabular-nums">{fmt(here.gravityMs2, 1)} m/s²</dd>
-                <dd className="text-sm text-muted">{fmt((here.gravityMs2 / 9.82) * 100)}% of what you feel at the surface</dd>
+                <dd className="text-sm text-muted">{m.gravityNote(pct(here.gravityMs2 / 9.82))}</dd>
               </div>
               <div className="border-t border-border pt-2">
-                <dt className="text-sm text-muted">Temperature in this layer</dt>
-                <dd className="font-display text-xl">{hereCard.temp.replace(/^up to /, 'Up to ').replace(/^about /, 'About ')}</dd>
-                <dd className="text-sm text-muted">a rough range; deep temperatures are uncertain by hundreds of degrees</dd>
+                <dt className="text-sm text-muted">{m.tempHere}</dt>
+                <dd className="font-display text-xl">{cap(hereText.temp)}</dd>
+                <dd className="text-sm text-muted">{m.tempHereNote}</dd>
               </div>
             </dl>
           </div>
         </div>
         <p className="mt-3 max-w-prose text-sm text-muted">
-          Gravity rises slightly on the way down, to a peak at the top of the core, because the dense core holds most of the mass below you; at the centre it is zero.
+          {m.gravityExplain}
         </p>
       </section>
 
       <section aria-labelledby="shares-heading" className="mt-12">
-        <h2 id="shares-heading" className="text-2xl">The layers compared</h2>
-        <div className="mt-3 overflow-x-auto" role="region" aria-label="Layers table, scrolls sideways on small screens" tabIndex={0}>
+        <h2 id="shares-heading" className="text-2xl">{m.comparedHeading}</h2>
+        <div className="mt-3 overflow-x-auto" role="region" aria-label={m.tableRegion} tabIndex={0}>
           <table className="w-full min-w-[34rem] max-w-3xl text-left">
-            <caption className="sr-only">Each layer of the Earth with its depth range, state, share of Earth’s volume and share of its mass</caption>
+            <caption className="sr-only">{m.tableCaption}</caption>
             <thead className="text-sm text-muted">
               <tr>
-                {['Layer', 'Depth (km)', 'State', 'Share of volume', 'Share of mass'].map((h) => (
+                {m.cols.map((h) => (
                   <th key={h} scope="col" className="py-2 pr-3 font-medium">{h}</th>
                 ))}
               </tr>
@@ -163,10 +164,10 @@ export default function EarthLayersPage() {
                 <tr key={l.id} className="border-t border-border">
                   <th scope="row" className="py-2 pr-3 font-medium">
                     <span className="mr-2 inline-block h-3 w-3 rounded-sm align-middle" style={{ background: COLORS[l.id] }} aria-hidden="true" />
-                    {l.name}
+                    {name(l.id)}
                   </th>
-                  <td className="py-2 pr-3 tabular-nums">{fmt(l.top)} to {fmt(l.bottom)}</td>
-                  <td className="py-2 pr-3">{l.state}</td>
+                  <td className="py-2 pr-3 tabular-nums">{m.range(fmt(l.top), fmt(l.bottom))}</td>
+                  <td className="py-2 pr-3">{m.layers[l.id].state}</td>
                   <td className="py-2 pr-3 tabular-nums">{pct(SHARES[i]!.volume)}</td>
                   <td className="py-2 tabular-nums">{pct(SHARES[i]!.mass)}</td>
                 </tr>
@@ -175,22 +176,20 @@ export default function EarthLayersPage() {
           </table>
         </div>
         <p className="mt-2 max-w-prose text-sm text-muted">
-          The mantle is about four-fifths of Earth’s volume; the core, only a sixth of the volume, holds about a third of the mass because iron is so dense.
+          {m.sharesNote}
         </p>
       </section>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">How we know</h2>
+        <h2 className="text-2xl">{m.howHeading}</h2>
+        <p className="mt-3">{m.how}</p>
         <p className="mt-3">
-          No one has drilled deeper than about 12 km, the Kola borehole in Russia. Everything below comes from earthquake waves: they speed up, slow down and bend as
-          they pass through layers of different stiffness, and S waves cannot travel through liquid at all, which is how scientists found that the outer core is
-          molten. Lab experiments that squeeze minerals to deep-Earth pressures fill in the rest.
+          <Rich text={m.seeAlso} />
         </p>
-        <p className="mt-3">
-          See the plates the crust is broken into on <Link to="/tectonic-plates">tectonic plates</Link>, the rock at the surface on <Link to="/rocks-under-me">rocks under me</Link>, and the field the core makes on <Link to="/magnetic-declination">Earth’s magnetic field</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Depths, density, pressure and gravity from the Preliminary Reference Earth Model (Dziewonski and Anderson, 1981), worked out here from its density profile; it uses average boundaries (crust 24 km, mantle split at 670 km) and an average 3 km ocean on top. Temperatures are rounded estimates with wide uncertainty. The drawing is to scale except the crust, which would be thinner than the outline.</p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} heading={m.faqHeading} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

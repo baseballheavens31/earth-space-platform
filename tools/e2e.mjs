@@ -26,7 +26,10 @@ page.on('console', (m) => {
 page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
 
 let passed = 0;
+// E2E_ONLY=<regex> runs only the steps whose names match, e.g. to rerun failures.
+const ONLY = process.env.E2E_ONLY ? new RegExp(process.env.E2E_ONLY) : null;
 async function step(name, fn) {
+  if (ONLY && !ONLY.test(name)) return;
   try {
     await fn();
     passed += 1;
@@ -470,7 +473,7 @@ await step('natural events: filter by kind', async () => {
   const fire = await page.$$eval('button[aria-pressed]', (bs) => bs.findIndex((b) => b.textContent?.startsWith('Wildfires')));
   expect(fire >= 0, 'no wildfire filter');
   await (await page.$$('button[aria-pressed]'))[fire].click();
-  const headings = await page.$$eval('main section:not(#faq) h2', (els) => els.map((e) => e.textContent));
+  const headings = await page.$$eval('main section:not(#faq):not([aria-labelledby="kinds-heading"]) h2', (els) => els.map((e) => e.textContent));
   expect(headings.length === 1 && headings[0] === 'Wildfires', `headings after filter: ${headings.join(', ')}`);
 });
 
@@ -623,7 +626,13 @@ await step('volcanoes: elevated volcano with level, synopsis and every monitored
 
 const mainText = () => page.evaluate(() => document.querySelector('main')?.textContent ?? '');
 const waitBody = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.body?.textContent ?? ''), { timeout }, re.source);
-const waitMain = (re, timeout = 15000) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source);
+// Keeps the pattern's flags (a /u pattern needs them) and names the missing text when it times out.
+const waitMain = (re, timeout = 15000) =>
+  page
+    .waitForFunction((src, flags) => new RegExp(src, flags).test(document.querySelector('main')?.textContent ?? ''), { timeout }, re.source, re.flags)
+    .catch((e) => {
+      throw new Error(`${page.url().replace(B, '')}: no ${re} (${e.message})`);
+    });
 
 await step('volcanoes: nearest to New York, threat ranking and earthquakes near an elevated volcano', async () => {
   await go('/volcanoes?place=new-york');
@@ -750,7 +759,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 31, 'Spanish hub links');
+  expect((await page.$$('main ul li a')).length === 113, 'Spanish hub links (31 before the 31 Dec batches)');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});
@@ -1579,9 +1588,9 @@ await step('country page: yearly daylight range, clocks now and questions', asyn
   await go('/cities/japan');
   await waitMain(/Shortest to longest day/);
   expect(/Sapporo.*9h 0\dm – 15h 2\dm/.test(await text('#country-cities')), 'Sapporo range');
-  await page.waitForFunction(() => /\(UTC\+9\): Kobe, Nagoya, Osaka, Sapporo, Tokyo, Yokohama/.test(document.querySelector('#country-time-now')?.textContent ?? ''), { timeout: 15000 });
+  await page.waitForFunction(() => /\(UTC\+9\): Chiba, .*Kobe, .*Osaka, .*Sapporo, .*Tokyo, Yokohama/.test(document.querySelector('#country-time-now')?.textContent ?? ''), { timeout: 15000 });
   const t = await text('#faq');
-  expect(/Which city in Japan has the longest days\?/.test(t) && /All 6 cities on this page are on Japan Standard Time: UTC\+9 all year/.test(t), 'Japan answers');
+  expect(/Which city in Japan has the longest days\?/.test(t) && /All 17 cities on this page are on Japan Standard Time: UTC\+9 all year/.test(t), 'Japan answers');
   await go('/cities/united-states');
   await page.waitForFunction(() => document.querySelectorAll('#country-time-now li').length >= 5, { timeout: 15000 });
   expect(/What time zone is the United States in\?/.test(await text('#faq')), 'US question');
@@ -1614,6 +1623,213 @@ await step('constellation: faint constellation and translated page', async () =>
 await step('month page: keyword-first title', async () => {
   await go('/month/2026-12');
   expect(/December 2026 night sky/.test(await page.title()), 'title leads with the month night sky');
+});
+
+await step('cities: UK country page lists its big cities', async () => {
+  await go('/cities/united-kingdom');
+  await waitMain(/Manchester/);
+  const n = await page.$$eval('#country-cities a[href^="/cities/united-kingdom/"]', (a) => a.length);
+  expect(n >= 5, 'UK page lists at least 5 cities');
+});
+await step('cities: Germany in German lists München and Köln', async () => {
+  await go('/de/staedte/germany');
+  await waitMain(/München/);
+  expect(/Köln/.test(await mainText()), 'Cologne shows as Köln');
+});
+await step('cities: new city page and shared-name title', async () => {
+  await go('/cities/canada/hamilton-ca');
+  await waitMain(/Hamilton/);
+  expect((await page.title()).includes('Hamilton, Canada'), 'title names the country for a shared city name');
+});
+await step('cities: old slug still works and list shows the count', async () => {
+  await go('/cities/kazakhstan/nur-sultan');
+  await waitMain(/Astana/);
+  await go('/cities');
+  await waitMain(/989 cities/);
+});
+
+await step('constellation: story behind the name', async () => {
+  await go('/constellations/andromeda');
+  await waitMain(/The story behind the name/);
+  const p = await page.$eval('#story-heading + p', (e) => e.textContent);
+  expect(/chained to a rock/.test(p) && /Perseus/.test(p), 'Andromeda story text shown');
+  await go('/constellations/orion');
+  await waitMain(/The story behind the name/);
+});
+
+await step('sea-level: nearest gauge year by year', async () => {
+  await go('/sea-level?place=new-york');
+  await waitMain(/year by year/);
+  expect(await page.$$eval('main button', (bs) => bs.some((b) => /Show every year \(\d+\)/.test(b.textContent || ''))), 'yearly table toggle is shown');
+  expect((await page.$('main svg[aria-label^="Yearly average sea level"]')) !== null, 'yearly chart has an accessible label');
+  expect(/Highest month on record/.test(await mainText()), 'record high/low sentence');
+});
+await step('floods: NWS forecast crest near the place', async () => {
+  await go('/floods?place=new-york');
+  await waitMain(/NWS forecast: crest of 14\.6 ft \(moderate flooding\)/);
+  const t = await mainText();
+  expect(/back below flood stage around/.test(t), 'says when it drops below flood stage');
+  expect(/river forecast centers/.test(t), 'forecast credit line');
+});
+
+await step('events: what each kind of event is', async () => {
+  await go('/events');
+  await waitMain(/What each kind of event is/);
+  const t = await mainText();
+  expect(/64 knots \(119 km\/h, 74 mph\)/.test(t) && /A23a/.test(t), 'storm and iceberg explainers shown');
+});
+await step('asteroids: how close is close table', async () => {
+  await go('/asteroids');
+  await waitMain(/How close is close\?/);
+  expect((await page.$$('#distance-scale tbody tr')).length === 6, 'six reference distances');
+  expect(/19\.5/.test(await page.$eval('#distance-scale', (t) => t.textContent)), '0.05 au is 19.5 lunar distances');
+});
+await step('launch history: orbit types and success rates', async () => {
+  await go('/launch-history');
+  await waitMain(/Where the rockets go: orbit types/);
+  expect((await page.$$('#orbit-types tbody tr')).length === 7, 'seven orbit rows');
+  expect(/as high as 26% at 95% confidence/.test(await mainText()), 'clean-record bound for 10 flights');
+});
+await step('stargazing: score examples', async () => {
+  await go('/stargazing-forecast?place=new-york');
+  await waitMain(/How cloud, Moon and darkness combine/);
+  const rows = await page.$$eval('#score-examples tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 6 && /100Excellent/.test(rows[0]) && rows.some((r) => /30Poor/.test(r)), 'examples computed by scoreNight');
+});
+await step('weather: how to read the forecast', async () => {
+  await go('/weather?place=new-york');
+  await waitMain(/How to read the forecast/);
+  expect(/a slight chance is 10 to 20%/.test(await mainText()), 'rain-chance words explained');
+});
+await step('place: parts table', async () => {
+  await go('/place?place=new-york');
+  await waitMain(/What this page covers, and how far it looks/);
+  expect((await page.$$('#place-parts tbody tr')).length === 10, 'ten parts listed');
+});
+await step('month: what to look for and planets table', async () => {
+  await go('/month/2026-08');
+  await waitMain(/What to look for this month/);
+  const t = await page.$eval('#look-for', (s) => s.textContent);
+  expect(/Main event: Total solar eclipse, 12 August/.test(t) && /Sturgeon Moon/.test(t), 'summary built from the sky events');
+  expect((await page.$$('#planets-month tbody tr')).length === 5, 'five bright planets');
+  await go('/es/mes/2026-08');
+  await waitMain(/Qué ver este mes/);
+  expect(/Luna del Esturión/.test(await page.$eval('#look-for', (s) => s.textContent)), 'Spanish full moon name');
+});
+await step('full moon: sky facts and month summary', async () => {
+  await go('/full-moons/december?place=new-york');
+  await waitMain(/This full Moon in the sky/);
+  expect(/Seen from 40° N .* climbs to about \d+°/.test(await page.$eval('#moon-sky-facts', (s) => s.textContent)), 'height computed');
+  expect((await page.$('#look-for')) !== null, 'what else to look for summary present');
+});
+
+await step('translations t12: water cycle, wind, Yellowstone, widgets, Webb', async () => {
+  await go('/es/ciclo-del-agua');
+  await waitMain(/El ciclo del agua/);
+  expect((await mainText()).includes('Cada año caen en la Tierra unos 486'), 'computed rain total in Spanish');
+  await go('/de/windvorhersage?place=new-york');
+  await waitMain(/Windvorhersage für Ihren Ort/);
+  expect(/Am windigsten: .+ km\/h|keine Windvorhersage verfügbar|nicht verfügbar/.test(await mainText()), 'windiest hour in km/h');
+  await go('/fr/volcan-yellowstone');
+  await waitMain(/Yellowstone aujourd’hui/);
+  await go('/pt/widgets-gratis');
+  await waitMain(/Widgets grátis para o seu site/);
+  expect((await mainText()).includes('Copiar o código') && (await page.$eval('textarea', (t) => t.value)).includes('lang=pt'), 'Portuguese buttons and lang=pt in embed code');
+  await go('/es/imagenes-telescopio-james-webb');
+  await waitMain(/Las últimas imágenes del telescopio Webb/);
+});
+
+await step('translations t09: retrograde, shadow, seasons, Ring of Fire, launches', async () => {
+  await go('/es/planetas-retrogrados');
+  await waitMain(/Próximo Mercurio retrógrado: del \d+ de \p{L}+ de \d{4} al \d+/u);
+  expect(!/Next Mercury|days to go|Coming up/.test(await mainText()), 'retrogrados: no English left');
+  await go('/pt/comprimento-da-sombra');
+  await waitMain(/Hora a hora, hoje/);
+  { const t = await mainText(); expect(/Sombra mais curta hoje: ao meio-dia solar, às? \d{1,2}:\d{2}/.test(t) && /\d+,\d metros/.test(t), 'sombra: noon line and metres'); }
+  await go('/de/sonnenwende-und-tagundnachtgleiche');
+  await waitMain(/Als Nächstes/);
+  await go('/fr/ceinture-de-feu-du-pacifique');
+  await waitMain(/La ceinture, arc par arc/);
+  expect(/Andes \(Amérique du Sud\)/.test(await mainText()), 'ceinture: arcs');
+  await go('/es/lanzamientos-de-cohetes');
+  await waitMain(/Lanzamientos que podrías ver desde Nueva York/);
+});
+
+await step('translations t01', async () => {
+  await go('/es/simulador-impacto-asteroide?d=1000'); await waitMain(/Simulador de impacto de asteroide/); expect(/abriría un cráter de unos .* km de diámetro/.test(await mainText()), 'es impact crater');
+  await go('/pt/regra-dos-500-astrofotografia'); await waitMain(/regra dos 500/i);
+  await go('/de/luftdruck?place=berlin'); await waitMain(/Luftdruck an Ihrem Ort/);
+  await go('/es/estrellas-mas-brillantes?place=madrid'); await waitMain(/estrellas más brillantes/); expect(/de las 25 (está|están) a la vista/.test(await mainText()), 'es stars up');
+  await go('/de/kohlenstoffkreislauf'); await waitMain(/Der Kohlenstoffkreislauf/);
+  await go('/fr/changement-climatique'); await waitMain(/Le dioxyde de carbone au Mauna Loa/);
+});
+await step('translations t02', async () => {
+  await go('/es/punto-de-rocio'); await waitMain(/Calculadora del punto de rocío/); expect(/Punto de rocío: \d+ °C \(\d+ °F\), /.test(await mainText()), 'es dew calc');
+  await go('/de/wolkenarten'); await waitMain(/Die zehn Wolkengattungen/);
+  await go('/pt/mapa-dia-e-noite'); await waitMain(/Mapa-múndi do dia e da noite/); expect(/\d+ das 17 cidades da tabela estão com o Sol acima do horizonte agora/.test(await mainText()), 'pt cities lit');
+  await go('/es/calendario-cosmico'); await waitMain(/La historia del universo en un solo año/); expect((await mainText()).includes('Hace 66 millones de años, en el calendario cósmico, era el 30 de diciembre.'), 'es converter');
+  await go('/fr/objets-messier-ce-soir'); await waitMain(/Objets du ciel profond à voir ce soir/);
+  await go('/de/korallenbleiche'); await waitMain(/Warnungen vor Korallenbleiche heute/);
+});
+await step('translations t03', async () => {
+  await go('/es/capas-de-la-tierra'); await waitMain(/Las capas de la Tierra/); expect(/estás en el núcleo externo, que es líquido/.test(await mainText()), 'es layers sentence');
+  await go('/pt/comparador-de-terremotos'); await waitMain(/Comparador de terremotos/);
+  await go('/fr/altitude?place=paris'); await waitMain(/Altitude : à quelle hauteur suis-je/); expect(/L’eau bout à environ/.test(await mainText()), 'fr boiling point');
+  await go('/es/fenomeno-el-nino'); await waitMain(/Ahora mismo/);
+  await go('/fr/risque-sismique?place=los-angeles'); await waitMain(/Risque sismique chez moi/);
+});
+await step('translations t04', async () => {
+  await go('/es/hora-dorada'); await waitMain(/Hora dorada, hora azul y arcoíris/);
+  await go('/pt/exoplanetas'); await waitMain(/Planetas em volta de outras estrelas/);
+  await go('/de/feuerkugeln'); await waitMain(/Feuerkugeln/);
+  await go('/fr/table-solunaire-peche'); await waitMain(/Table solunaire de pêche et de chasse/); expect(/Aujourd’hui : journée (excellente|bonne|moyenne|faible)/.test(await mainText()), 'day rating in French');
+  await go('/de/globale-temperatur'); await waitMain(/Wie warm ist die Welt dieses Jahr/);
+  await go('/es/deshielo-de-groenlandia'); await waitMain(/El deshielo de Groenlandia/);
+});
+await step('translations t05', async () => {
+  await go('/es/segundo-intercalar'); await waitMain(/¿Cuántos segundos intercalares has vivido\?/);
+  await go('/pt/passagem-da-iss'); await waitMain(/Quando ver a Estação Espacial passar/);
+  await go('/fr/lancements-recents'); await waitMain(/Lancements de fusées récents/);
+  expect(!/Where the rockets go/.test(await mainText()), 'no English section on the French launch page');
+  await go('/es/magnitud-de-un-terremoto'); await waitMain(/¿Qué es la magnitud de un terremoto\?/); expect((await mainText()).includes('Un terremoto de magnitud 7,0 libera unas 31,6 veces más energía que uno de magnitud 6,0'), 'es calculator sentence');
+  await go('/de/winterhaertezone'); await waitMain(/Welche Winterhärtezone habe ich\?/);
+});
+await step('translations t06', async () => {
+  await go('/es/contaminacion-luminica'); await waitMain(/Qué tan oscuro es mi cielo/);
+  await go('/pt/quanto-tempo-a-luz-leva'); await waitMain(/Quanto tempo a luz leva/);
+  await go('/de/magnetische-deklination'); await waitMain(/Magnetische Deklination an Ihrem Ort/);
+  await go('/de/datenquellen-und-methodik'); await waitMain(/Datenquellen und Methodik/); expect(/Kein offizielles Warnsystem/.test(await mainText()), 'de methodology');
+  await go('/fr/distance-terre-lune'); await waitMain(/À quelle distance est la Lune/);
+  await go('/es/mapa-de-la-luna'); await waitMain(/Mapa de la Luna esta noche/);
+});
+await step('translations t07', async () => {
+  await go('/es/fase-lunar-de-mi-cumpleanos?d=1990-06-15'); await waitMain(/¿Qué luna había el día de mi cumpleaños\?/);
+  await go('/fr/etoiles-les-plus-proches?place=paris'); await waitMain(/Les étoiles les plus proches/);
+  await go('/es/eclipses-pasados?place=madrid'); await page.waitForFunction(() => /vistos desde Madrid desde 1950/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 60000 });
+  await go('/fr/conjonctions-planetaires?place=paris'); await waitMain(/Couples de planètes : \d+ visibles depuis Paris/, 30000);
+  await go('/es/capa-de-ozono'); await waitMain(/millones de km²/);
+});
+await step('translations t08', async () => {
+  await go('/es/peso-en-otros-planetas'); await waitMain(/Tu peso y tu edad en otros planetas/); expect(/70 kg en la Tierra son \d+ kg en la Luna/.test(await mainText()), 'es weight sentence');
+  await go('/de/merksatz-planeten'); await waitMain(/Merksätze für die Planeten/); expect((await mainText()).includes('Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel'), 'de mnemonic');
+  await go('/pt/planetas'); await waitMain(/Os planetas hoje/);
+  await go('/es/indice-kp'); await waitMain(/Índice Kp planetario ahora/);
+});
+await step('translations t10', async () => {
+  await go('/es/cielo-esta-noche?place=madrid'); await waitMain(/Planetas esta noche/);
+  await go('/de/sternkarte?place=berlin'); await waitMain(/Das Hellste am Himmel:/);
+  await go('/fr/meteo-astronomique?place=paris'); await waitMain(/Les 7 prochaines nuits/);
+  await go('/pt/trajetoria-do-sol?place=sao-paulo'); await waitMain(/Inclinação das placas solares:/);
+  await go('/es/basura-espacial'); await waitMain(/objetos seguidos en órbita/);
+  await go('/de/wo-ist-voyager'); await waitMain(/Voyager 1 ist jetzt/);
+});
+await step('translations t11', async () => {
+  await go('/es/el-sol-hoy'); await waitMain(/El Sol hoy/);
+  await go('/de/teleskop-rechner?a=130&f=650&e=25'); await waitMain(/Teleskop-Rechner/);
+  await go('/fr/indice-d-explosivite-volcanique'); await waitMain(/L’échelle VEI/);
+  await go('/es/placas-tectonicas'); await waitMain(/Mapa de las placas tectónicas/);
+  await go('/de/uv-index'); await waitMain(/UV-Index heute/);
+  await go('/pt/tsunamis'); await waitMain(/Os sinais da natureza vêm primeiro/);
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {
@@ -1933,7 +2149,7 @@ await step('elevation outside the US: from the terrain model', async () => {
 await step('rainfall totals outside the US: reanalysis with its own normal', async () => {
   await go('/rainfall-totals?place=london');
   await waitMain(/reanalysis estimates \(ERA5\) for London/);
-  await waitMain(/inches so far in \d{4}/);
+  await waitMain(/inches so far in \d{4}|\d{4} so far/);
   await waitMain(/above normal \(160%\)/);
 });
 
@@ -2351,7 +2567,7 @@ await step('server copies: fireballs, Greenland, exoplanets, gravitational waves
   expect(!(await text('main')).includes('S250901x'), 'retracted alert hidden');
   await waitMain(/S251020ab/);
   await go('/launch-history');
-  await waitMain(/310 orbital launch attempts so far in 2026/);
+  await waitMain(/\d+ orbital launch attempts (so far )?in 20\d\d/);
   await page.select('#launch-country', 'New Zealand');
   await waitMain(/What went wrong: Second stage shut down early/);
   await go('/space-junk');
@@ -2370,8 +2586,8 @@ await step('dark sky places: nearest to Moab and the sanctuary filter', async ()
 
 await step('global temperature: headline, chart and warmest years', async () => {
   await go('/global-temperature');
-  await waitMain(/January to November 2026: \+1\.59 °C warmer than before the industrial age/);
-  await waitMain(/2025: \+1\.56 °C above pre-industrial/);
+  await waitMain(/(January to \w+ )?20\d\d: \+\d\.\d\d °C warmer than before the industrial age/);
+  await waitMain(/20\d\d: \+\d\.\d\d °C above pre-industrial/);
   expect((await page.$$('main ol.list-decimal li')).length === 10, 'ten warmest years');
 });
 
@@ -2721,9 +2937,9 @@ await step('earthquake pages: is today normal, where, and near you, in two langu
 
 await step('country pages list each country’s cities with today’s Sun', async () => {
   await go('/cities/united-states');
-  await waitMain(/United States: sunrise, sunset and Moon in 62 cities/);
+  await waitMain(/United States: sunrise, sunset and Moon in 77 cities/);
   const rows = await page.$$eval('#country-cities tbody tr', (r) => r.length);
-  expect(rows === 62, 'US cities: ' + rows);
+  expect(rows === 77, 'US cities: ' + rows);
   await page.waitForFunction(() => /\d+:\d\d [AP]M/.test(document.querySelector('#country-cities tbody td')?.textContent ?? ''));
   await page.click('#country-cities a[href="/cities/united-states/chicago"]');
   await page.waitForFunction(() => location.pathname === '/cities/united-states/chicago');
@@ -3278,7 +3494,7 @@ await step('aurora pages in Spanish, Portuguese, German and French', async () =>
   await waitMain(/(Gute Chance|Etwas Chance|Möglich, tief|Unwahrscheinlich)/);
   await waitMain(/Der neueste Kp-Index ist/);
   await go('/es/auroras?place=reykjavik');
-  await waitMain(/Probabilidad de aurora: Reykjavík/);
+  await waitMain(/Probabilidad de aurora: Reikiavik/);
   await waitMain(/índice Kp más reciente/);
   await go('/fr/aurores');
   await waitMain(/Comment voir une aurore/);

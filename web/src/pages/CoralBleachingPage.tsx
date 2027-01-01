@@ -10,30 +10,42 @@ import { usePolled } from '../hooks/usePolled';
 import { CORAL_ALERTS, parseReefs, type ReefStation } from '../lib/batch2';
 import { fetchCached } from '../lib/cache';
 import { GLOBAL_EVENTS, nearestReefs, searchReefs } from '../lib/coralNear';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import { CORAL_MESSAGES } from '../i18n/messages/coral';
+import { fixed, FreshLine, homeCrumb, LocalFaq, RetryButton } from '../i18n/batches/t02Shared';
 
-const distance = (km: number) => `${Math.round(km).toLocaleString('en-US')} km (${Math.round(km * 0.621371).toLocaleString('en-US')} mi)`;
+const distance = (km: number, locale: Locale) =>
+  locale === 'en'
+    ? `${Math.round(km).toLocaleString('en-US')} km (${Math.round(km * 0.621371).toLocaleString('en-US')} mi)`
+    : `${Math.round(km).toLocaleString(LOCALES[locale].intl)} km`;
+const levelText = (a: number, locale: Locale) => (locale === 'en' ? (CORAL_ALERTS[a] ?? CORAL_ALERTS[0]) : (CORAL_MESSAGES[locale].levels[a] ?? CORAL_MESSAGES[locale].levels[0]!));
+/** "Water 29.1°C (+1.2° from normal), 4.5 degree heating weeks." */
+const waterLine = (r: ReefStation, locale: Locale) =>
+  CORAL_MESSAGES[locale].water(fixed(locale, r.sst, 1), `${r.ssta >= 0 ? '+' : locale === 'en' ? '' : '−'}${fixed(locale, locale === 'en' ? r.ssta : Math.abs(r.ssta), 1)}`, fixed(locale, r.dhw, 1));
 
-function Level({ a }: { a: number }) {
+function Level({ a, locale }: { a: number; locale: Locale }) {
   const c = CORAL_ALERTS[a] ?? CORAL_ALERTS[0];
   return (
     <span className="inline-block whitespace-nowrap rounded px-2 py-0.5 text-sm font-medium" style={{ background: c.color, color: c.text }}>
-      {c.label}
+      {levelText(a, locale).label}
     </span>
   );
 }
 
-function ReefRow({ r }: { r: ReefStation }) {
+function ReefRow({ r, locale }: { r: ReefStation; locale: Locale }) {
   return (
     <li className="border-t border-border py-3">
       <p className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{r.name}</span> <Level a={r.alert} />
+        <span className="font-medium">{r.name}</span> <Level a={r.alert} locale={locale} />
       </p>
       <p className="mt-1 text-sm text-muted">
-        Water {r.sst.toFixed(1)}°C ({r.ssta >= 0 ? '+' : ''}
-        {r.ssta.toFixed(1)}° from normal), {r.dhw.toFixed(1)} degree heating weeks.{' '}
+        {waterLine(r, locale)}{' '}
         {r.page && (
           <a href={`https://coralreefwatch.noaa.gov/product/vs/gauges/${r.page}`} rel="noopener">
-            NOAA chart
+            {CORAL_MESSAGES[locale].noaaChart}
           </a>
         )}
       </p>
@@ -50,12 +62,16 @@ const REGIONS: { id: string; label: string; test: (r: ReefStation) => boolean }[
 ];
 
 export default function CoralBleachingPage() {
-  usePageTitle('Coral bleaching alerts today');
+  const { locale } = useI18n();
+  const t = CORAL_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(t.pageTitle);
   const [region, setRegion] = useState('all');
   const [query, setQuery] = useState('');
   const nowMs = useNow(24 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const q = usePolled(
     useCallback(async (s: AbortSignal) => {
       const c = await fetchCached('crw-virtual-stations', s);
@@ -77,25 +93,38 @@ export default function CoralBleachingPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Oceans', to: '/oceans' }, { label: 'Coral bleaching' }]}
-        title="Coral bleaching alerts today"
-        lede="Heat stress on the world’s coral reefs right now, from NOAA Coral Reef Watch satellites: which reef regions are hot enough for bleaching, and how bad it could get."
+        crumbs={en ? [{ label: 'Home', to: '/' }, { label: 'Oceans', to: '/oceans' }, { label: t.crumb }] : [homeCrumb(locale), { label: t.crumb }]}
+        title={t.title}
+        lede={t.lede}
       />
 
-      {q.loading && !q.data && <LoadingBlock label="Checking reef heat stress…" />}
-      {q.error && !q.data && <ErrorState title="Reef data is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={t.loading} />}
+      {q.error && !q.data &&
+        (en ? (
+          <ErrorState title={t.errorTitle} message={q.error.message} onRetry={q.refresh} />
+        ) : (
+          <ErrorState title={t.errorTitle} message={t.errorText}>
+            <RetryButton locale={locale} onRetry={q.refresh} />
+          </ErrorState>
+        ))}
 
       {q.data && reefs.length > 0 && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {atRisk} of {reefs.length} reef regions are at bleaching alert level 1 or higher
+              {t.atRisk(atRisk, reefs.length)}
             </h2>
-            <p className="mt-2">Satellite data for {date ? new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(date)) : 'the latest day'}.</p>
+            <p className="mt-2">
+              {t.satelliteFor(
+                date
+                  ? new Intl.DateTimeFormat(en ? 'en-US' : LOCALES[locale].intl, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+                  : null,
+              )}
+            </p>
             <ul className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2">
               {CORAL_ALERTS.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">
-                  <span className="w-10 text-right font-display text-xl tabular-nums">{counts[i]}</span> <Level a={i} />
+                  <span className="w-10 text-right font-display text-xl tabular-nums">{counts[i]}</span> <Level a={i} locale={locale} />
                 </li>
               ))}
             </ul>
@@ -103,7 +132,7 @@ export default function CoralBleachingPage() {
 
           <section aria-labelledby="near-heading" className="mt-10">
             <h2 id="near-heading" className="text-2xl">
-              Reefs nearest {place.name}
+              {t.nearHeading(placeName)}
             </h2>
             <div className="mt-3">
               <PlacePicker place={place} setPlace={setPlace} now={now} />
@@ -112,12 +141,11 @@ export default function CoralBleachingPage() {
               {near.map((r) => (
                 <li key={r.name + r.lat} className="border-t border-border py-3">
                   <p className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{r.name}</span> <Level a={r.alert} />
-                    <span className="text-sm text-muted">{distance(r.km)} away</span>
+                    <span className="font-medium">{r.name}</span> <Level a={r.alert} locale={locale} />
+                    <span className="text-sm text-muted">{t.away(distance(r.km, locale))}</span>
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    Water {r.sst.toFixed(1)}°C ({r.ssta >= 0 ? '+' : ''}
-                    {r.ssta.toFixed(1)}° from normal), {r.dhw.toFixed(1)} degree heating weeks. {CORAL_ALERTS[r.alert]?.meaning}
+                    {waterLine(r, locale)} {CORAL_ALERTS[r.alert] ? levelText(r.alert, locale).meaning : ''}
                   </p>
                 </li>
               ))}
@@ -126,9 +154,9 @@ export default function CoralBleachingPage() {
 
           <section aria-labelledby="list-heading" className="mt-10">
             <h2 id="list-heading" className="text-2xl">
-              Reef regions, most stressed first
+              {t.listHeading}
             </h2>
-            <div role="group" aria-label="Region" className="mt-3 flex flex-wrap gap-2">
+            <div role="group" aria-label={t.regionGroup} className="mt-3 flex flex-wrap gap-2">
               {REGIONS.map((r) => (
                 <button
                   key={r.id}
@@ -137,91 +165,88 @@ export default function CoralBleachingPage() {
                   onClick={() => setRegion(r.id)}
                   className={`rounded-lg border px-3 py-1.5 ${region === r.id ? 'border-accent bg-surface font-medium' : 'border-border'}`}
                 >
-                  {r.label}
+                  {en ? r.label : t.regions[r.id as keyof typeof t.regions]}
                 </button>
               ))}
             </div>
             <div className="mt-3 max-w-md">
               <label htmlFor="reef-search" className="block text-sm font-medium">
-                Find a reef region by name
+                {t.searchLabel}
               </label>
               <input
                 id="reef-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="e.g. Florida Keys, Maldives, Okinawa"
+                placeholder={t.searchPlaceholder}
                 className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2"
                 autoComplete="off"
               />
             </div>
             <p className="mt-2 text-sm text-muted" aria-live="polite">
-              {query.trim() ? (shown.length === 0 ? `No reef region matches “${query.trim()}”.` : `${shown.length} reef ${shown.length === 1 ? 'region matches' : 'regions match'}.`) : ''}
+              {query.trim() ? (shown.length === 0 ? t.noMatch(query.trim()) : t.matches(shown.length)) : ''}
             </p>
             <ul className="mt-3 list-none p-0">
               {shown.slice(0, 40).map((r) => (
-                <ReefRow key={r.name + r.lat} r={r} />
+                <ReefRow key={r.name + r.lat} r={r} locale={locale} />
               ))}
             </ul>
-            {shown.length > 40 && <p className="mt-2 text-sm text-muted">Showing the 40 most stressed of {shown.length}.</p>}
+            {shown.length > 40 && <p className="mt-2 text-sm text-muted">{t.showing(shown.length)}</p>}
           </section>
 
           <div className="mt-6">
-            <DataFreshness fetchedAt={q.data.fetchedAt} generatedAt={null} sourceName="NOAA Coral Reef Watch" copyStaleAfterMinutes={3 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
+            {en ? (
+              <DataFreshness fetchedAt={q.data.fetchedAt} generatedAt={null} sourceName={t.source} copyStaleAfterMinutes={3 * 24 * 60} refreshing={q.refreshing} onRefresh={q.refresh} />
+            ) : (
+              <FreshLine locale={locale} fetchedAt={q.data.fetchedAt} nowMs={nowMs} source={t.source} />
+            )}
           </div>
         </>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What the alert levels mean</h2>
+        <h2 className="text-2xl">{t.levelsHeading}</h2>
         <ul className="mt-3 list-none p-0">
           {CORAL_ALERTS.map((c, i) => (
             <li key={c.label} className="border-t border-border py-2">
-              <Level a={i} /> <span className="ml-1">{c.meaning}</span> <span className="text-sm text-muted">({c.rule})</span>
+              <Level a={i} locale={locale} /> <span className="ml-1">{levelText(i, locale).meaning}</span>{' '}
+              <span className="text-sm text-muted">({levelText(i, locale).rule})</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4">
-          Corals bleach when water stays too warm for too long: they push out the algae that feed them and turn white. A bleached coral is not dead, and can recover if
-          the water cools in time. Degree heating weeks add up how far, and for how long, the water has been above the reef’s usual warmest month over the last 12
-          weeks. Four is enough for widespread bleaching; eight or more and corals start to die.
-        </p>
-        <h2 className="mt-10 text-2xl">Global bleaching events</h2>
-        <p className="mt-3">
-          A global bleaching event is when reefs in all three ocean basins, the Atlantic, Pacific and Indian, bleach in the same stretch of time. NOAA has recorded four,
-          each reaching more of the world’s reefs than the one before:
-        </p>
+        <p className="mt-4">{t.why}</p>
+        <h2 className="mt-10 text-2xl">{t.eventsHeading}</h2>
+        <p className="mt-3">{t.eventsIntro}</p>
         <table className="mt-3 w-full max-w-md text-left">
-          <caption className="sr-only">Share of the world’s reef area under bleaching-level heat stress in each global event</caption>
+          <caption className="sr-only">{t.eventsCaption}</caption>
           <thead>
             <tr className="border-b border-border text-sm text-muted">
-              <th scope="col" className="py-1.5 pr-3 font-medium">Event</th>
-              <th scope="col" className="py-1.5 font-medium">Reef area under bleaching-level heat</th>
+              <th scope="col" className="py-1.5 pr-3 font-medium">{t.eventsCols[0]}</th>
+              <th scope="col" className="py-1.5 font-medium">{t.eventsCols[1]}</th>
             </tr>
           </thead>
           <tbody>
             {GLOBAL_EVENTS.map((e) => (
               <tr key={e.years} className="border-b border-border">
-                <th scope="row" className="py-1.5 pr-3 font-medium">{e.years}</th>
+                <th scope="row" className="py-1.5 pr-3 font-medium">{en ? e.years : (t.eventYears[e.years] ?? e.years)}</th>
                 <td className="py-1.5 tabular-nums">
-                  about {e.pct}%{'note' in e ? ` ${e.note}` : ''}
+                  {t.about(String(e.pct))}
+                  {'note' in e ? ` ${en ? e.note : (t.eventNote[e.note] ?? e.note)}` : ''}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p className="mt-3">{t.fourth}</p>
         <p className="mt-3">
-          The fourth event began in early 2023 and was confirmed by NOAA and the International Coral Reef Initiative in April 2024. Heat is the main cause, but corals
-          can also bleach in unusually cold water, very bright sun, low tides that leave them exposed, or after floods of fresh, muddy water.
+          {t.oceans[0]}
+          <Link to="/oceans">{t.oceans[1]}</Link>
+          {t.oceans[2]}
         </p>
-        <p className="mt-3">
-          See sea temperatures and ocean conditions on the <Link to="/oceans">oceans page</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Data: NOAA Coral Reef Watch 5 km regional virtual stations, copied every 6 hours. Satellite heat stress, not bleaching seen by divers; each region shows its most
-          stressed spot. Past events: NOAA Coral Reef Watch satellite heat stress; the 2023–2025 figure as reported by NOAA and the ICRI in April 2025.
-        </p>
+        <p className="mt-3 text-sm text-muted">{t.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

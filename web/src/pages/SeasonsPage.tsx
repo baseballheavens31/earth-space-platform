@@ -1,20 +1,27 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { nextSeasonEvents, seasonsOf, SEASON_EVENT_KEYS, type SeasonEventKey } from '@esi/core/calendar';
 import { sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
+import { richText } from '../components/PageFaq';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import type { Place } from '../lib/places';
 import { astronomicalSeason, dayLengthHours, meteorologicalSeason, noonAltitude } from '../lib/seasonInfo';
+import { dateFormat, listWords } from '../i18n/batches/t09Words';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { SEASONS_MESSAGES } from '../i18n/messages/seasons';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
 
 const DEC: Record<SeasonEventKey, number> = { marchEquinox: 0, juneSolstice: 23.44, septemberEquinox: 0, decemberSolstice: -23.44 };
 const doyOf = (d: Date) =>
   Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000) + 1;
 
 /** Day length through the year at a latitude, with today marked. */
-function YearChart({ lat, today, name }: { lat: number; today: number; name: string }) {
+function YearChart({ lat, today, name, locale }: { lat: number; today: number; name: string; locale: Locale }) {
+  const m = SEASONS_MESSAGES[locale];
   const pts = Array.from({ length: 365 }, (_, i) => dayLengthHours(lat, i + 1));
   const W = 730;
   const H = 160;
@@ -22,7 +29,12 @@ function YearChart({ lat, today, name }: { lat: number; today: number; name: str
   const path = pts.map((h, i) => `${i ? 'L' : 'M'}${(i * 2).toFixed(0)},${y(h).toFixed(1)}`).join('');
   const min = Math.min(...pts);
   const max = Math.max(...pts);
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months =
+    locale === 'en'
+      ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      : Array.from({ length: 12 }, (_, i) =>
+          new Intl.DateTimeFormat(LOCALES[locale].intl, { month: 'short', timeZone: 'UTC' }).format(Date.UTC(2001, i, 15)).replace(/\.$/, ''),
+        );
   return (
     <figure className="mt-6 max-w-4xl">
       <svg
@@ -30,7 +42,7 @@ function YearChart({ lat, today, name }: { lat: number; today: number; name: str
         className="h-44 w-full"
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Chart of day length through the year in ${name}: from about ${hm(min * 60)} in the shortest days to ${hm(max * 60)} in the longest.`}
+        aria-label={m.chartLabel(name, hm(min * 60), hm(max * 60))}
       >
         {[6, 12, 18].map((h) => (
           <line key={h} x1="0" x2={W} y1={y(h)} y2={y(h)} stroke="currentColor" strokeOpacity="0.15" strokeWidth="0.6" />
@@ -54,7 +66,7 @@ function YearChart({ lat, today, name }: { lat: number; today: number; name: str
           </span>
         ))}
       </figcaption>
-      <p className="mt-1 text-sm text-muted">Hours from sunrise to sunset; the dark line is today. Lines at 6, 12 and 18 hours.</p>
+      <p className="mt-1 text-sm text-muted">{m.chartNote}</p>
     </figure>
   );
 }
@@ -71,18 +83,22 @@ function equilux(place: Place, equinox: Date): Date | null {
   return best?.t ?? null;
 }
 
-const NAME: Record<SeasonEventKey, string> = {
-  marchEquinox: 'March equinox',
-  juneSolstice: 'June solstice',
-  septemberEquinox: 'September equinox',
-  decemberSolstice: 'December solstice',
-};
-const fmtDate = (d: Date, tz: string | null) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? 'UTC', weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }).format(d);
-const fmtTime = (d: Date, tz: string | null) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? 'UTC', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
-const fmtClock = (d: Date, tz: string | null) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' }).format(d);
+/** Dates and times in the page's language. */
+function formatsFor(locale: Locale) {
+  return {
+    /** "Sun, December 21, 2026" */
+    full: (d: Date, tz: string | null) => {
+      const s = dateFormat(locale, { timeZone: tz ?? 'UTC', weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })(d);
+      return locale === 'en' ? s : s.charAt(0).toUpperCase() + s.slice(1);
+    },
+    /** "December 21, 2026" */
+    dayYear: (d: Date, tz: string | null) => dateFormat(locale, { timeZone: tz ?? 'UTC', month: 'long', day: 'numeric', year: 'numeric' })(d),
+    /** "December 21" */
+    dayMonth: (d: Date, tz: string | null) => dateFormat(locale, { timeZone: tz ?? 'UTC', month: 'long', day: 'numeric' })(d),
+    time: (d: Date, tz: string | null) => dateFormat(locale, { timeZone: tz ?? 'UTC', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })(d),
+    clock: (d: Date, tz: string | null) => dateFormat(locale, { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit' })(d),
+  };
+}
 const hm = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
 /** Local solar midnight for the UTC date of `d` at this longitude: close enough to start a "day" search. */
 const dayStartAt = (d: Date, lon: number) => new Date(Date.parse(d.toISOString().slice(0, 10) + 'T00:00:00Z') - (lon / 15) * 3_600_000);
@@ -100,7 +116,8 @@ const clockMinutes = (d: Date, tz: string | null) => {
   return n('hour') * 60 + n('minute') + n('second') / 60;
 };
 
-function DarkestEvenings({ place, solstice }: { place: Place; solstice: Date }) {
+function DarkestEvenings({ place, name, solstice, locale }: { place: Place; name: string; solstice: Date; locale: Locale }) {
+  const fm = formatsFor(locale);
   // Scan five weeks either side of the solstice, day by day, for the earliest sunset and latest sunrise.
   const r = useMemo(() => {
     let early: Date | null = null;
@@ -115,27 +132,30 @@ function DarkestEvenings({ place, solstice }: { place: Place; solstice: Date }) 
   if (!r.early || !r.late) return null;
   return (
     <p className="mt-3">
-      In {place.name}, the earliest sunsets come around{' '}
-      {fmtDate(r.early, place.tz)
-        .replace(/^\w+, /, '')
-        .replace(/, \d{4}$/, '')}{' '}
-      ({fmtClock(r.early, place.tz)}) and the latest sunrises around{' '}
-      {fmtDate(r.late, place.tz)
-        .replace(/^\w+, /, '')
-        .replace(/, \d{4}$/, '')}{' '}
-      ({fmtClock(r.late, place.tz)}), not on the solstice itself.
+      {SEASONS_MESSAGES[locale].darkest(
+        name,
+        fm.dayMonth(r.early, place.tz),
+        fm.clock(r.early, place.tz),
+        fm.dayMonth(r.late, place.tz),
+        fm.clock(r.late, place.tz),
+      )}
     </p>
   );
 }
 
 export default function SeasonsPage() {
-  usePageTitle('Solstices and equinoxes');
+  const { locale, f } = useI18n();
+  const m = SEASONS_MESSAGES[locale];
+  const fm = useMemo(() => formatsFor(locale), [locale]);
+  usePageTitle(m.metaTitle);
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const tz = mounted ? place.tz : null;
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
+  const NAME = m.event;
 
   const day = now.toISOString().slice(0, 10);
   const next = useMemo(() => nextSeasonEvents(new Date(`${day}T00:00:00Z`), 1)[0]!, [day]);
@@ -169,29 +189,29 @@ export default function SeasonsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Solstices and equinoxes' }]}
-        title="Solstices and equinoxes"
-        lede="When the seasons turn, to the minute, in your time zone, which season you are in and how many days are left, how the daylight is changing, and how long the day is where you are on each one."
+        crumbs={
+          locale === 'en'
+            ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Solstices and equinoxes' }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
 
       <section aria-labelledby="next-heading" className="border-l-4 border-trace bg-surface px-5 py-5">
         <h2 id="next-heading" className="text-sm font-medium text-muted">
-          Next
+          {m.next}
         </h2>
         <p className="mt-1 font-display text-3xl">
-          {NAME[next.key]}: {fmtDate(next.time, tz)}
+          {NAME[next.key]}: {fm.full(next.time, tz)}
         </p>
         <p className="mt-2">
-          At {fmtTime(next.time, tz)}.{' '}
-          {next.key === 'decemberSolstice'
-            ? 'The shortest day of the year in the Northern Hemisphere and the longest in the Southern.'
-            : next.key === 'juneSolstice'
-              ? 'The longest day of the year in the Northern Hemisphere and the shortest in the Southern.'
-              : 'The Sun is overhead at the equator, and day and night are close to equal everywhere.'}
+          {m.at(fm.time(next.time, tz))}{' '}
+          {next.key === 'decemberSolstice' ? m.about.december : next.key === 'juneSolstice' ? m.about.june : m.about.equinox}
         </p>
         {mounted && until > 0 && (
           <p className="mt-2 font-medium" id="season-countdown">
-            In {Math.floor(until / 86_400_000)} days and {Math.floor((until % 86_400_000) / 3_600_000)} hours.
+            {m.countdown(Math.floor(until / 86_400_000), Math.floor((until % 86_400_000) / 3_600_000))}
           </p>
         )}
       </section>
@@ -201,46 +221,49 @@ export default function SeasonsPage() {
       {season && todayInfo && (
         <section aria-labelledby="now-heading" className="mt-10 max-w-3xl">
           <h2 id="now-heading" className="text-3xl">
-            The season in {place.name} now
+            {m.nowHeading(placeName)}
           </h2>
           <p className="mt-3 text-lg" id="season-now">
-            Astronomical {season.name}, from {fmtDate(season.start, tz).replace(/^\w+, /, '')} to{' '}
-            {fmtDate(season.end, tz).replace(/^\w+, /, '')}: {Math.round((nowMs - season.start.getTime()) / 86_400_000)} days in,{' '}
-            {Math.ceil((season.end.getTime() - nowMs) / 86_400_000)} to go. Weather services count meteorological{' '}
-            {meteorologicalSeason(monthHere, place.lat)} by whole months instead.
+            {m.seasonNow(
+              season.name,
+              fm.dayYear(season.start, tz),
+              fm.dayYear(season.end, tz),
+              Math.round((nowMs - season.start.getTime()) / 86_400_000),
+              Math.ceil((season.end.getTime() - nowMs) / 86_400_000),
+              meteorologicalSeason(monthHere, place.lat),
+            )}
           </p>
           <p className="mt-2" id="daylight-now">
             {todayInfo.len !== null
-              ? `Today has ${hm(todayInfo.len)} of daylight${
+              ? m.daylight(
+                  hm(todayInfo.len),
                   todayInfo.change !== null && Math.abs(todayInfo.change) >= 0.1
-                    ? `, ${Math.abs(todayInfo.change) < 1 ? `${Math.round(Math.abs(todayInfo.change) * 60)} seconds` : `${Math.abs(todayInfo.change).toFixed(1)} minutes`} ${todayInfo.change > 0 ? 'more' : 'less'} than yesterday`
-                    : ', about the same as yesterday'
-                }.`
+                    ? Math.abs(todayInfo.change) < 1
+                      ? { seconds: Math.round(Math.abs(todayInfo.change) * 60) }
+                      : { minutes: f.num(Math.abs(todayInfo.change), 1) }
+                    : null,
+                  (todayInfo.change ?? 0) > 0,
+                )
               : todayInfo.regime === 'polar-day'
-                ? 'The Sun does not set today.'
-                : 'The Sun does not rise today.'}
+                ? m.polarDay
+                : m.polarNight}
           </p>
-          <YearChart lat={place.lat} today={doyOf(now)} name={place.name} />
+          <YearChart lat={place.lat} today={doyOf(now)} name={placeName} locale={locale} />
         </section>
       )}
 
       <section aria-labelledby="dates-heading" className="mt-14">
         <h2 id="dates-heading" className="text-3xl">
-          Dates and times, {years[0].year} and {years[1].year}
+          {m.datesHeading(years[0].year, years[1].year)}
         </h2>
-        <p className="mt-2 text-muted">Times in {tz ? `${place.name}’s time zone` : 'UTC'}.</p>
-        <div
-          className="mt-6 overflow-x-auto"
-          role="region"
-          aria-label="Solstice and equinox dates, scrolls sideways on small screens"
-          tabIndex={0}
-        >
+        <p className="mt-2 text-muted">{m.timesIn(tz ? placeName : null)}</p>
+        <div className="mt-6 overflow-x-auto" role="region" aria-label={m.tableRegion} tabIndex={0}>
           <table className="w-full min-w-[34rem] text-left">
-            <caption className="sr-only">Solstice and equinox dates and times for two years</caption>
+            <caption className="sr-only">{m.caption}</caption>
             <thead className="text-sm text-muted">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">
-                  Event
+                  {m.eventCol}
                 </th>
                 <th scope="col" className="py-2 pr-4 font-medium">
                   {years[0].year}
@@ -258,7 +281,7 @@ export default function SeasonsPage() {
                   </th>
                   {years.map((y) => (
                     <td key={y.year} className="py-2 pr-4 tabular-nums">
-                      {fmtDate(y[k], tz).replace(/^\w+, /, '')}, {fmtTime(y[k], tz)}
+                      {fm.dayYear(y[k], tz)}, {fm.time(y[k], tz)}
                     </td>
                   ))}
                 </tr>
@@ -270,26 +293,21 @@ export default function SeasonsPage() {
 
       <section aria-labelledby="length-heading" className="mt-14">
         <h2 id="length-heading" className="text-3xl">
-          Day length in {mounted ? place.name : 'your place'}
+          {m.lengthHeading(mounted ? placeName : null)}
         </h2>
         {!mounted ? (
-          <p className="mt-2 text-muted">Calculating for your place…</p>
+          <p className="mt-2 text-muted">{m.calculating}</p>
         ) : (
           <ul className="mt-6 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {dayLengths.map(({ k, s }) => (
               <li key={k} className="border-t border-border pt-3">
                 <p className="text-sm text-muted">{NAME[k]}</p>
                 <p className="mt-1 font-display text-2xl">
-                  {s.dayLengthMin !== null ? hm(s.dayLengthMin) : s.regime === 'polar-day' ? '24 h of daylight' : 'No sunrise'}
+                  {s.dayLengthMin !== null ? hm(s.dayLengthMin) : s.regime === 'polar-day' ? m.allDay : m.noSunrise}
                 </p>
-                {s.sunrise && s.sunset && (
-                  <p className="text-sm text-muted">
-                    Sunrise {fmtClock(s.sunrise, place.tz)}, sunset {fmtClock(s.sunset, place.tz)}
-                  </p>
-                )}
+                {s.sunrise && s.sunset && <p className="text-sm text-muted">{m.riseSet(fm.clock(s.sunrise, place.tz), fm.clock(s.sunset, place.tz))}</p>}
                 <p className="text-sm text-muted">
-                  Sun at noon: {Math.max(0, Math.round(noonAltitude(place.lat, DEC[k])))}° up
-                  {noonAltitude(place.lat, DEC[k]) <= 0 ? ' (below the horizon)' : ''}
+                  {m.noonSun(Math.max(0, Math.round(noonAltitude(place.lat, DEC[k]))), noonAltitude(place.lat, DEC[k]) <= 0)}
                 </p>
               </li>
             ))}
@@ -299,47 +317,30 @@ export default function SeasonsPage() {
 
       <section aria-labelledby="why-heading" className="mt-16 max-w-3xl">
         <h2 id="why-heading" className="text-3xl">
-          What the solstices and equinoxes are
+          {m.whyHeading}
         </h2>
-        <p className="mt-3">
-          Earth’s axis is tilted about 23.4° to its orbit. At a solstice one pole leans as far toward the Sun as it gets, so the Sun reaches
-          its highest or lowest noon point of the year and the day is longest or shortest. At an equinox neither pole leans toward the Sun
-          and it stands overhead at the equator.
-        </p>
-        <h3 className="mt-8 font-display text-2xl">Why the darkest evenings come before the shortest day</h3>
-        <p className="mt-3">
-          Earth moves fastest in its orbit in early January, which shifts solar noon a little later each day around the December solstice.
-          So the earliest sunset comes weeks before the solstice and the latest sunrise weeks after it, even though the day is shortest on
-          the solstice.
-        </p>
-        {mounted && <DarkestEvenings place={place} solstice={decSolstice} />}
-        <h3 className="mt-8 font-display text-2xl">Equal day and night is not quite on the equinox</h3>
-        <p className="mt-3">
-          The air bends sunlight over the horizon, and sunrise is counted from the Sun’s top edge, so on the equinox the day is several
-          minutes longer than the night. The day when they are closest to equal comes a few days before the March equinox and a few days
-          after the September one.
-        </p>
+        <p className="mt-3">{m.why}</p>
+        <h3 className="mt-8 font-display text-2xl">{m.darkHeading}</h3>
+        <p className="mt-3">{m.dark}</p>
+        {mounted && <DarkestEvenings place={place} name={placeName} solstice={decSolstice} locale={locale} />}
+        <h3 className="mt-8 font-display text-2xl">{m.equalHeading}</h3>
+        <p className="mt-3">{m.equal}</p>
         {eqx && (eqx.march || eqx.september) && (
           <p className="mt-3" id="equilux">
-            In {place.name}, day and night are closest to equal around{' '}
-            {[eqx.march, eqx.september]
-              .filter((d): d is Date => !!d)
-              .map((d) =>
-                fmtDate(d, place.tz)
-                  .replace(/^\w+, /, '')
-                  .replace(/, \d{4}$/, ''),
-              )
-              .join(' and ')}
-            .
+            {m.equilux(
+              placeName,
+              listWords(
+                locale,
+                [eqx.march, eqx.september].filter((d): d is Date => !!d).map((d) => fm.dayMonth(d, place.tz)),
+                ' and ',
+              ),
+            )}
           </p>
         )}
       </section>
 
-      <p className="mt-12 max-w-3xl text-sm text-muted">
-        Calculated with astronomy-engine, matching the times published by the US Naval Observatory to the minute. See also{' '}
-        <Link to="/sky-tonight">today’s sunrise and sunset</Link>, <Link to="/golden-hour">golden hour</Link> and <Link to="/full-moons">full moons</Link>
-        .
-      </p>
+      <p className="mt-12 max-w-3xl text-sm text-muted">{richText(m.credit)}</p>
+      <LocaleNote />
     </div>
   );
 }

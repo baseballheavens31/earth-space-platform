@@ -10,20 +10,38 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { twinFor } from '../i18n/twins';
+import { useI18n } from '../i18n/useLocale';
+import { COMETS_MESSAGES, type CometGear } from '../i18n/messages/comets';
+import { conIn, fixed, FreshLine, homeCrumb, LocalFaq, pointIndex, POINTS, RetryButton } from '../i18n/batches/t02Shared';
 
-const mag = (m: number | null) => (m === null ? '—' : m.toFixed(1));
 const fmtWhen = (d: Date, tz: string | null) =>
   new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(d);
 const fmtMonth = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
 const shortName = (n: string) => n.replace(/^\s+/, '');
-const needs = (m: number | null) =>
-  m === null ? '—' : m <= 4 ? 'Naked eye' : m <= 6 ? 'Naked eye (dark sky) or binoculars' : m <= 9 ? 'Binoculars' : m <= 12 ? 'Small telescope' : 'Large telescope';
+const gearFor = (m: number): CometGear => (m <= 4 ? 'eye' : m <= 6 ? 'eyeDark' : m <= 9 ? 'binoculars' : m <= 12 ? 'small' : 'large');
 
 export default function CometsPage() {
-  usePageTitle('Comets');
+  const { locale } = useI18n();
+  const t = COMETS_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(t.pageTitle);
+  const intl = en ? 'en-US' : LOCALES[locale].intl;
+  const magT = (x: number | null) => (x === null ? '—' : fixed(locale, x, 1));
+  const needs = (x: number | null) => (x === null ? '—' : t.gear[gearFor(x)]);
+  const when = (d: Date, tz: string | null) =>
+    en ? fmtWhen(d, tz) : new Intl.DateTimeFormat(intl, { timeZone: tz ?? undefined, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+  const month = (d: Date) => (en ? fmtMonth(d) : new Intl.DateTimeFormat(intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d));
+  const dir = (az: number) => (en ? compassPoint(az) : POINTS[locale][pointIndex(az)]!);
+  const con = (c: string) => conIn(c, locale);
+  const words = (x: number | null) => (en ? cometBrightnessWords(x) : (t.brightness[cometBrightnessWords(x)] ?? cometBrightnessWords(x)));
   const nowMs = useNow(10 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -75,16 +93,22 @@ export default function CometsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: 'Comets' }]}
-        title="Comets"
-        lede="Which comets are brightest right now, whether you can see them from where you are, and which are expected to brighten over the next year."
+        crumbs={en ? [{ label: 'Home', to: '/' }, { label: 'Sky', to: '/sky-tonight' }, { label: t.crumb }] : [homeCrumb(locale), { label: t.crumb }]}
+        title={t.title}
+        lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {q.loading && !q.data && <LoadingBlock className="mt-8" label="Loading comets…" />}
+      {q.loading && !q.data && <LoadingBlock className="mt-8" label={t.loading} />}
       {!q.data && q.error && !q.loading && (
         <div className="mt-8">
-          <ErrorState title="The comet list is unavailable" message={q.error.message} onRetry={q.refresh} />
+          {en ? (
+            <ErrorState title={t.errorTitle} message={q.error.message} onRetry={q.refresh} />
+          ) : (
+            <ErrorState title={t.errorTitle} message={t.errorText}>
+              <RetryButton locale={locale} onRetry={q.refresh} />
+            </ErrorState>
+          )}
         </div>
       )}
 
@@ -92,45 +116,41 @@ export default function CometsPage() {
         <>
           <section aria-labelledby="now-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="now-heading" className="text-sm font-medium text-muted">
-              Brightest comet now
+              {t.brightestNow}
             </h2>
             <p className="mt-1 font-display text-3xl">{shortName(brightest.comet.name)}</p>
-            <p className="mt-2">
-              Predicted magnitude {mag(brightest.magnitude)}: {cometBrightnessWords(brightest.magnitude).toLowerCase()}. In{' '}
-              {brightest.constellation}, {brightest.earthAu.toFixed(2)} AU from Earth.
-            </p>
-            {brightest.magnitude! > 6 && (
-              <p className="mt-2 text-muted">
-                No comet is bright enough to see without a telescope or binoculars right now. Bright comets are rare and often found only
-                weeks ahead; this page updates daily.
-              </p>
-            )}
+            <p className="mt-2">{t.predicted(magT(brightest.magnitude), words(brightest.magnitude), con(brightest.constellation), fixed(locale, brightest.earthAu, 2))}</p>
+            {brightest.magnitude! > 6 && <p className="mt-2 text-muted">{t.noneVisible}</p>}
           </section>
           <div className="mt-4">
-            <DataFreshness
-              fetchedAt={q.data.fetchedAt}
-              generatedAt={null}
-              sourceName="NASA/JPL Small-Body Database (copied daily)"
-              copyStaleAfterMinutes={2 * 1440 + 120}
-              refreshing={q.refreshing}
-              onRefresh={q.refresh}
-            />
+            {en ? (
+              <DataFreshness
+                fetchedAt={q.data.fetchedAt}
+                generatedAt={null}
+                sourceName={t.source}
+                copyStaleAfterMinutes={2 * 1440 + 120}
+                refreshing={q.refreshing}
+                onRefresh={q.refresh}
+              />
+            ) : (
+              <FreshLine locale={locale} fetchedAt={q.data.fetchedAt} nowMs={nowMs} source={t.source} />
+            )}
           </div>
 
           <section aria-labelledby="list-heading" className="mt-12">
             <h2 id="list-heading" className="text-3xl">
-              The 10 brightest, and when to look from {mounted ? place.name : 'your place'}
+              {t.listHeading(mounted ? placeName : null)}
             </h2>
-            <div className="mt-6 overflow-x-auto" role="region" aria-label="Brightest comets, scrolls sideways on small screens" tabIndex={0}>
+            <div className="mt-6 overflow-x-auto" role="region" aria-label={t.tableRegion} tabIndex={0}>
               <table className="w-full min-w-[44rem] text-left">
-                <caption className="sr-only">Comets ranked by predicted brightness, with where they are and the best time to look tonight</caption>
+                <caption className="sr-only">{t.tableCaption}</caption>
                 <thead className="text-sm text-muted">
                   <tr>
-                    <th scope="col" className="py-2 pr-4 font-medium">Comet</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Magnitude</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Needs</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">Constellation</th>
-                    <th scope="col" className="py-2 font-medium">Best time in the next 24 h</th>
+                    {t.cols.map((h, i) => (
+                      <th key={h} scope="col" className={`py-2 font-medium ${i < 4 ? 'pr-4' : ''}`}>
+                        {h}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -141,17 +161,17 @@ export default function CometsPage() {
                         <th scope="row" className="py-2 pr-4 text-left font-medium">
                           {shortName(v.comet.name)}
                         </th>
-                        <td className="py-2 pr-4 tabular-nums">{mag(v.magnitude)}</td>
+                        <td className="py-2 pr-4 tabular-nums">{magT(v.magnitude)}</td>
                         <td className="py-2 pr-4 text-sm">{needs(v.magnitude)}</td>
-                        <td className="py-2 pr-4">{v.constellation}</td>
+                        <td className="py-2 pr-4">{con(v.constellation)}</td>
                         <td className="py-2">
                           {!mounted
                             ? '…'
                             : v.elongationDeg < 20
-                              ? 'Too close to the Sun'
+                              ? t.tooClose
                               : best
-                                ? `${fmtWhen(best.time, place.tz)}, ${Math.round(best.altitude)}° up in the ${compassPoint(best.azimuth)}`
-                                : 'Not up in darkness'}
+                                ? t.bestAt(when(best.time, place.tz), Math.round(best.altitude), dir(best.azimuth))
+                                : t.notUp}
                         </td>
                       </tr>
                     );
@@ -159,31 +179,21 @@ export default function CometsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 max-w-3xl text-sm text-muted">
-              Magnitude is brightness on the astronomers’ scale: smaller is brighter, and the faintest stars you can see from a dark place are
-              about 6. Comets are spread out, so they look fainter than a star of the same number. Predictions use JPL’s brightness formula and
-              can be off by a magnitude or more.
-            </p>
+            <p className="mt-3 max-w-3xl text-sm text-muted">{t.magNote}</p>
           </section>
 
           <section aria-labelledby="coming-heading" className="mt-12">
             <h2 id="coming-heading" className="text-3xl">
-              Expected to brighten in the next year
+              {t.comingHeading}
             </h2>
             {coming.length === 0 ? (
-              <p className="mt-3 max-w-3xl">
-                None of the known comets is predicted to get brighter than magnitude 11 in the next 12 months. A newly found comet can
-                change that at any time.
-              </p>
+              <p className="mt-3 max-w-3xl">{t.comingNone}</p>
             ) : (
               <ul className="mt-4 max-w-3xl list-none p-0">
                 {coming.map(({ v, when }) => (
                   <li key={v.comet.designation} className="flex flex-wrap justify-between gap-x-6 border-t border-border py-2">
                     <span className="font-medium">{shortName(v.comet.name)}</span>
-                    <span className="text-muted">
-                      about magnitude {mag(v.magnitude)} around {fmtMonth(when)}, in {v.constellation}
-                      {v.elongationDeg < 25 ? ' (low in twilight)' : ''}
-                    </span>
+                    <span className="text-muted">{t.comingRow(magT(v.magnitude), month(when), con(v.constellation), v.elongationDeg < 25)}</span>
                   </li>
                 ))}
               </ul>
@@ -194,28 +204,26 @@ export default function CometsPage() {
 
       <section aria-labelledby="what-heading" className="mt-16 max-w-3xl">
         <h2 id="what-heading" className="text-3xl">
-          What a comet is
+          {t.whatHeading}
         </h2>
+        <p className="mt-3">{t.what}</p>
+        <h3 className="mt-8 font-display text-2xl">{t.seeHeading}</h3>
         <p className="mt-3">
-          A comet is a lump of ice and dust a few kilometres across, left over from the birth of the planets. Most of the time it is frozen
-          and dark, far from the Sun. As it comes closer, sunlight turns the ice to gas, which carries dust off with it: the glowing cloud
-          around it is the coma, and the Sun’s light and the solar wind push out the tails, which always point away from the Sun.
-        </p>
-        <h3 className="mt-8 font-display text-2xl">How to see one</h3>
-        <p className="mt-3">
-          Use the best time and direction from the table, from somewhere dark and away from lights, with the Moon out of the way if you can
-          (see <Link to="/sky-tonight">tonight’s Moon</Link>). A comet looks like a small fuzzy smudge, not a moving streak: it moves against the stars
-          only from night to night. Binoculars help with anything fainter than about magnitude 5.
+          {t.see[0]}
+          <Link to={en ? '/sky-tonight' : twinFor('/moon-phase-today', locale)!}>{t.see[1]}</Link>
+          {t.see[2]}
         </p>
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Orbits and brightness parameters from the{' '}
+        {t.credit[0]}
         <a href="https://ssd.jpl.nasa.gov/tools/sbdb_query.html" target="_blank" rel="noreferrer">
-          NASA/JPL Small-Body Database
+          {t.credit[1]}
         </a>
-        . Positions calculated in your browser.
+        {t.credit[2]}
       </p>
+      <LocalFaq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

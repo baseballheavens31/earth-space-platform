@@ -320,7 +320,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/floods': [
     {
       q: 'Is my river flooding?',
-      a: 'Pick your place and the page lists every gauge within about 155 miles that is flooding or near flood stage, worst first. The map shows the whole US coloured by the National Weather Service flood categories. Open a gauge to see its level and forecast. For flood warnings and evacuations, follow local officials.',
+      a: 'Pick your place and the page lists every gauge within about 155 miles that is flooding or near flood stage, worst first. The map shows the whole US coloured by the National Weather Service flood categories. Where the National Weather Service issues a river forecast, each nearby gauge also says when and how high it is forecast to crest and when it should drop back below flood stage. For flood warnings and evacuations, follow local officials.',
     },
     {
       q: 'What is flood stage?',
@@ -520,7 +520,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/sea-level': [
     {
       q: 'How fast is sea level rising?',
-      a: 'Worldwide, about 3 to 4 mm a year now, faster than in the 20th century. Locally the trend differs a lot, because land can sink or rise. The page shows the long-term trend at the NOAA tide gauge nearest you and how it compares with the other US gauges.',
+      a: 'Worldwide, about 3 to 4 mm a year now, faster than in the 20th century. Locally the trend differs a lot, because land can sink or rise. The page shows the long-term trend at the NOAA tide gauge nearest you, how it compares with the other US gauges, and that gauge’s yearly average sea level for its whole record.',
     },
     {
       q: 'Why does sea level rise differ by place?',

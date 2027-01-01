@@ -2,7 +2,20 @@
  * Home page and eclipse list for languages that have no hand-written pages (Portuguese, German, French).
  * Notes are hand-checked against the site's own eclipse calculation (coverage = share of the Sun's disc covered).
  */
+// translation batches
+import { T08_HUB } from '../batches/t08Nav';
 import { MONTH_MESSAGES } from './month';
+import { T12_CARDS } from '../batches/t12';
+import { T09_HUB } from '../batches/t09';
+import { T10_HUB } from '../batches/t10';
+import { T11_HOME } from '../batches/t11';
+import { T07_HOME } from '../batches/t07';
+import { T06_HUB } from '../batches/t06';
+import { T04_HUB } from '../batches/t04';
+import { T02_HUB } from '../batches/t02';
+import { T05_HUB } from '../batches/t05';
+import { T03_HUB } from '../batches/t03';
+import { T01_HOME } from '../batches/t01';
 
 type HubLocale = 'pt' | 'de' | 'fr';
 /** This month's page; the build runs at least monthly, so the link stays inside the prerendered months. */
@@ -133,7 +146,7 @@ const pt = {
       title: 'Constelações',
       text: 'As 88 constelações: quando ver cada uma, suas estrelas mais brilhantes e um mapa de cada desenho.',
     },
-    { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 334 cidades do mundo.' },
+    { to: '/pt/cidades', title: 'Cidades', text: 'Nascer e pôr do sol, a Lua e os próximos eclipses em 989 cidades do mundo.' },
     {
       to: thisMonth('pt'),
       title: 'Este mês na Terra e no céu',
@@ -155,6 +168,19 @@ const pt = {
       text: 'Os horários do nascer e do pôr do sol e a duração do dia para cada dia do mês na sua cidade.',
     },
     { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
+    // translation batches
+    ...T12_CARDS.pt,
+    ...T09_HUB.pt,
+    ...T10_HUB.pt,
+    ...T08_HUB.pt,
+    ...T11_HOME.pt,
+    ...T07_HOME.pt,
+    ...T06_HUB.pt,
+    ...T04_HUB.pt,
+    ...T02_HUB.pt,
+    ...T05_HUB.pt,
+    ...T03_HUB.pt,
+    ...T01_HOME('pt'),
   ],
   listTitle: 'Próximos eclipses do Sol e da Lua',
   listLede:
@@ -301,7 +327,7 @@ const de: HubMessages = {
     {
       to: '/de/staedte',
       title: 'Städte',
-      text: 'Sonnenaufgang, Sonnenuntergang, Mond und die nächsten Finsternisse für 334 Städte weltweit.',
+      text: 'Sonnenaufgang, Sonnenuntergang, Mond und die nächsten Finsternisse für 989 Städte weltweit.',
     },
     {
       to: thisMonth('de'),
@@ -328,6 +354,19 @@ const de: HubMessages = {
       title: 'Polarlicht',
       text: 'Wie wahrscheinlich heute Nacht Polarlicht an Ihrem Ort ist und wie unruhig das Erdmagnetfeld ist.',
     },
+    // translation batches
+    ...T12_CARDS.de,
+    ...T09_HUB.de,
+    ...T10_HUB.de,
+    ...T08_HUB.de,
+    ...T11_HOME.de,
+    ...T07_HOME.de,
+    ...T06_HUB.de,
+    ...T04_HUB.de,
+    ...T02_HUB.de,
+    ...T05_HUB.de,
+    ...T03_HUB.de,
+    ...T01_HOME('de'),
   ],
   listTitle: 'Kommende Sonnen- und Mondfinsternisse',
   listLede:
@@ -471,7 +510,7 @@ const fr: HubMessages = {
       title: 'Constellations',
       text: 'Les 88 constellations : quand voir chacune, leurs étoiles les plus brillantes et une carte de chaque figure.',
     },
-    { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 334 villes du monde.' },
+    { to: '/fr/villes', title: 'Villes', text: 'Lever et coucher du soleil, la Lune et les prochaines éclipses pour 989 villes du monde.' },
     {
       to: thisMonth('fr'),
       title: 'Ce mois-ci sur Terre et dans le ciel',
@@ -498,6 +537,19 @@ const fr: HubMessages = {
       text: 'Les ouragans et tempêtes tropicales suivis par le NHC, avec leur catégorie, leur vent et leur déplacement.',
     },
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
+    // translation batches
+    ...T12_CARDS.fr,
+    ...T09_HUB.fr,
+    ...T10_HUB.fr,
+    ...T08_HUB.fr,
+    ...T11_HOME.fr,
+    ...T07_HOME.fr,
+    ...T06_HUB.fr,
+    ...T04_HUB.fr,
+    ...T02_HUB.fr,
+    ...T05_HUB.fr,
+    ...T03_HUB.fr,
+    ...T01_HOME('fr'),
   ],
   listTitle: 'Prochaines éclipses de Soleil et de Lune',
   listLede:

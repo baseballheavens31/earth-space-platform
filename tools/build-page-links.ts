@@ -172,42 +172,56 @@ function homeAnchors(l: Locale): string[] {
 
 // ---- Parent link words, by section. Each depends on the child page, so phrases stay unique and natural.
 const T = {
+  // The country is named so that cities with the same name (Tripoli, Barcelona, San Juan) never share a sentence.
+  // A colon or brackets keep it out of grammar that would need an article (no Brasil, in den USA, au Canada).
   cityToCountry: {
-    en: (city: string, many: boolean) =>
+    en: (city: string, many: boolean, country: string) =>
       many
-        ? [`See how ${city} compares with `, `other cities in the same country as ${city}`, '.']
-        : [`See also `, `the country page for ${city}, with today’s sunrise and sunset`, '.'],
-    es: (city: string, many: boolean) =>
+        ? [`See how ${city} compares: `, `${country}, with ${city} and the country’s other cities`, '.']
+        : [`See also `, `the country page for ${city} (${country}), with today’s sunrise and sunset`, '.'],
+    es: (city: string, many: boolean, country: string) =>
       many
-        ? [`Compara ${city} con `, `otras ciudades del mismo país que ${city}`, '.']
-        : [`Consulta también `, `la página del país de ${city}, con el sol de hoy`, '.'],
-    pt: (city: string, many: boolean) =>
+        ? [`Compara ${city}: `, `${country}, con ${city} y las demás ciudades del país`, '.']
+        : [`Consulta también `, `la página del país de ${city} (${country}), con el sol de hoy`, '.'],
+    pt: (city: string, many: boolean, country: string) =>
       many
-        ? [`Compare ${city} com `, `outras cidades do mesmo país que ${city}`, '.']
-        : [`Veja também `, `a página do país de ${city}, com o sol de hoje`, '.'],
-    de: (city: string, many: boolean) =>
+        ? [`Compare ${city}: `, `${country}, com ${city} e as outras cidades do país`, '.']
+        : [`Veja também `, `a página do país de ${city} (${country}), com o sol de hoje`, '.'],
+    de: (city: string, many: boolean, country: string) =>
       many
-        ? [`Vergleichen Sie ${city} mit `, `weiteren Städten im selben Land wie ${city}`, '.']
-        : [`Siehe auch `, `die Länderseite zu ${city} mit der Sonne von heute`, '.'],
-    fr: (city: string, many: boolean) =>
+        ? [`Vergleichen Sie ${city}: `, `${country}, mit ${city} und weiteren Städten des Landes`, '.']
+        : [`Siehe auch `, `die Länderseite zu ${city} (${country}) mit der Sonne von heute`, '.'],
+    fr: (city: string, many: boolean, country: string) =>
       many
-        ? [`Comparez ${city} avec `, `d’autres villes du même pays ${/^[AEIOUYHÂÉÈÊÎÔ]/i.test(city) ? 'qu’' : 'que '}${city}`, '.']
-        : [`Voir aussi `, `la page pays de ${city}, avec le soleil du jour`, '.'],
+        ? [`Comparez ${city} : `, `${country}, avec ${city} et les autres villes du pays`, '.']
+        : [`Voir aussi `, `la page pays de ${city} (${country}), avec le soleil du jour`, '.'],
   },
   countryToList: {
-    en: (n: number, first: string) => ['To look beyond this country, open ', `the full list of ${n} cities, ${first} included`, '.'],
-    es: (n: number, first: string) => [
-      'Para mirar más allá de este país, abre ',
+    en: (n: number, first: string, country: string) => [
+      `To look beyond this country (${country}), open `,
+      `the full list of ${n} cities, ${first} included`,
+      '.',
+    ],
+    es: (n: number, first: string, country: string) => [
+      `Para mirar más allá de este país (${country}), abre `,
       `la lista completa de ${n} ciudades, ${first} incluida`,
       '.',
     ],
-    pt: (n: number, first: string) => ['Para ir além deste país, abra ', `a lista completa de ${n} cidades, incluindo ${first}`, '.'],
-    de: (n: number, first: string) => [
-      'Über dieses Land hinaus finden Sie ',
+    pt: (n: number, first: string, country: string) => [
+      `Para ir além deste país (${country}), abra `,
+      `a lista completa de ${n} cidades, incluindo ${first}`,
+      '.',
+    ],
+    de: (n: number, first: string, country: string) => [
+      `Über dieses Land (${country}) hinaus finden Sie `,
       `die vollständige Liste der ${n} Städte, ${first} eingeschlossen`,
       '.',
     ],
-    fr: (n: number, first: string) => ['Pour voir au-delà de ce pays, ouvrez ', `la liste complète des ${n} villes, dont ${first}`, '.'],
+    fr: (n: number, first: string, country: string) => [
+      `Pour voir au-delà de ce pays (${country}), ouvrez `,
+      `la liste complète des ${n} villes, dont ${first}`,
+      '.',
+    ],
   },
   constellationToList: {
     en: (name: string) => [`${name} has neighbours across the sky: see `, `all 88 constellations, ${name} among them`, '.'],
@@ -297,14 +311,14 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
     if (rest.length === 2) {
       const c = cityBySlug(rest[1]!);
       if (!c) return undefined;
-      const [b, a, e] = T.cityToCountry[l](cityNameIn(c, l), citiesIn(c.country).length > 1);
+      const [b, a, e] = T.cityToCountry[l](cityNameIn(c, l), citiesIn(c.country).length > 1, countryIn(c.country, l));
       return [`${cityBase}/${rest[0]}`, b, a, e];
     }
     const code = countryBySlug(rest[0]!);
     if (!code) return undefined;
     const collate = new Intl.Collator(l === 'en' ? 'en' : LOCALES[l].intl);
     const first = [...citiesIn(code)].sort((x, y) => collate.compare(cityNameIn(x, l), cityNameIn(y, l)))[0]!;
-    const [b, a, e] = T.countryToList[l](CITIES.length, cityNameIn(first, l));
+    const [b, a, e] = T.countryToList[l](CITIES.length, cityNameIn(first, l), countryIn(code, l));
     return [cityBase, b, a, e];
   }
   if (path.startsWith(`${CON_BASES[l]}/`)) {

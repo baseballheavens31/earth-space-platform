@@ -6,7 +6,7 @@ import { fetchCached } from '../lib/cache';
 import { formatRelative } from '../lib/format';
 import type { Place } from '../lib/places';
 
-const MAX_KM = 100;
+export const MAX_KM = 100;
 const fmtAcres = (a: number) => (a >= 1000 ? `${(a / 1000).toFixed(a >= 10000 ? 0 : 1)}k acres` : `${Math.round(a)} acres`);
 
 /** Active US wildfires within 100 km of a place (NIFC, copied hourly). US places only. */

@@ -10,8 +10,10 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { fetchCached } from '../lib/cache';
+import { NWPS_BASE } from '../lib/config';
+import { crestOf, forecastUrl, parseForecast, type Crest, type CrestLevel, type GaugeForecast } from '../lib/crestForecast';
 import { floodsNear } from '../lib/floodsNear';
-import { formatRelative } from '../lib/format';
+import { formatLocal, formatRelative } from '../lib/format';
 
 const StormMap = lazy(() => import('../components/StormMap'));
 /** The National Water Prediction Service's own category colours. */
@@ -25,10 +27,40 @@ const LABEL: Record<FloodStatus, string> = {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const ft = (v: number, units: string) => `${Number(v.toFixed(2))} ${units}`;
 
+const CREST_WORDS: Record<CrestLevel, string> = {
+  major: 'major flooding',
+  moderate: 'moderate flooding',
+  minor: 'minor flooding',
+  action: 'near flood stage',
+  none: 'below flood stage',
+  unknown: '',
+};
+
+/** One gauge's official NWS forecast; null where the gauge has none (many gauges are observed only). */
+async function loadForecast(lid: string, signal: AbortSignal): Promise<GaugeForecast | null> {
+  const r = await fetch(forecastUrl(NWPS_BASE, lid), { signal });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return parseForecast(await r.json());
+}
+
+/** "Forecast crest 27.2 ft (moderate flooding) around Jan 2, 6:00 AM EST, back below flood stage by …". */
+function crestSentence(c: Crest, units: string): string {
+  const v = `${Number(c.peak.value.toFixed(2))} ${units}`;
+  const lvl = CREST_WORDS[c.level] ? ` (${CREST_WORDS[c.level]})` : '';
+  const back = c.belowFloodAt ? `, back below flood stage around ${formatLocal(c.belowFloodAt)}` : '';
+  if (c.shape === 'steady') return `NWS forecast: holding near ${v}${lvl}.`;
+  if (c.shape === 'falling') return `NWS forecast: falling from ${v}${lvl}${back}.`;
+  if (c.shape === 'rising')
+    return `NWS forecast: still rising at the end of the forecast, ${v}${lvl} by ${formatLocal(c.peak.time)}.`;
+  return `NWS forecast: crest of ${v}${lvl} around ${formatLocal(c.peak.time)}${back}.`;
+}
+
 const NEAR_KM = 250;
 const mi = (km: number) => Math.round(km * 0.621371);
 
-function GaugeItem({ g, nowMs, km, showStatus }: { g: FloodGauge; nowMs: number; km?: number; showStatus?: boolean }) {
+function GaugeItem({ g, nowMs, km, showStatus, forecast }: { g: FloodGauge; nowMs: number; km?: number; showStatus?: boolean; forecast?: GaugeForecast | null | 'loading' }) {
+  const crest = forecast && forecast !== 'loading' ? crestOf(forecast, g.thresholds, nowMs) : null;
   const above = aboveFloodStage(g);
   return (
     <li className="border-t border-border pt-3">
@@ -57,6 +89,14 @@ function GaugeItem({ g, nowMs, km, showStatus }: { g: FloodGauge; nowMs: number;
         {g.observed !== null && '. '}
         {g.time && <span className="text-muted">Read {formatRelative(g.time, nowMs)}.</span>}
       </p>
+      {forecast === 'loading' && <p className="text-sm text-muted">Loading the NWS forecast…</p>}
+      {crest && (
+        <p className="text-sm">
+          {crestSentence(crest, forecast && forecast !== 'loading' ? forecast.units : g.units)}
+          {forecast && forecast !== 'loading' && forecast.issued && <span className="text-muted"> Issued {formatRelative(forecast.issued, nowMs)}.</span>}
+        </p>
+      )}
+      {forecast === null && <p className="text-sm text-muted">No NWS forecast is issued for this gauge.</p>}
     </li>
   );
 }
@@ -84,6 +124,19 @@ export default function FloodsPage() {
   const nearAll = useMemo(() => floodsNear(q.data?.gauges ?? [], place.lat, place.lon, NEAR_KM, Infinity), [q.data, place.lat, place.lon]);
   const near = nearAll.slice(0, 12);
   const nearFlooding = nearAll.filter((g) => g.status !== 'action').length;
+  const nearIds = near.map((g) => g.id).join(',');
+  const fc = usePolled(
+    useCallback(async (signal: AbortSignal) => {
+      const ids = nearIds ? nearIds.split(',') : [];
+      const res = await Promise.allSettled(ids.map((id) => loadForecast(id, signal)));
+      if (ids.length > 0 && res.every((r) => r.status === 'rejected')) throw new Error('forecasts unavailable');
+      return Object.fromEntries(ids.map((id, k) => [id, res[k]!.status === 'fulfilled' ? (res[k] as PromiseFulfilledResult<GaugeForecast | null>).value : undefined]));
+    }, [nearIds]),
+    60 * 60_000,
+    'river forecasts',
+    nearIds,
+  );
+  const forecastFor = (id: string): GaugeForecast | null | 'loading' | undefined => (fc.loading && !fc.data ? 'loading' : fc.data?.[id]);
   const where = state ? ` in ${STATE_NAMES[state] ?? state}` : ' across the US';
 
   return (
@@ -130,10 +183,19 @@ export default function FloodsPage() {
             {near.length > 0 && (
               <ul className="mt-3 list-none space-y-3 p-0">
                 {near.map((g) => (
-                  <GaugeItem key={g.id} g={g} nowMs={nowMs} km={g.km} showStatus />
+                  <GaugeItem key={g.id} g={g} nowMs={nowMs} km={g.km} showStatus forecast={forecastFor(g.id)} />
                 ))}
               </ul>
             )}
+            {near.length > 0 && fc.error && !fc.data && (
+              <p className="mt-3 text-sm text-muted">
+                The NWS river forecasts could not be loaded just now; each gauge’s NOAA page has them.{' '}
+                <button type="button" onClick={fc.refresh} className="underline">
+                  Try again
+                </button>
+              </p>
+            )}
+            {near.length > 0 && <p className="mt-3 text-sm text-muted">Forecasts: NOAA National Weather Service river forecast centers, via the National Water Prediction Service.</p>}
             <p className="mt-3 text-sm text-muted">
               Only gauges NOAA tracks for flooding are counted. Flash floods on small streams and streets can happen with no gauge nearby; heed flood warnings for your area.
             </p>
@@ -229,7 +291,7 @@ export default function FloodsPage() {
           </div>
         </dl>
         <p className="mt-6 max-w-3xl text-sm text-muted">
-          Each gauge has its own thresholds, set locally. Readings are observed levels, not forecasts; the gauge page has the forecast.
+          Each gauge has its own thresholds, set locally. Readings are observed levels. Near your place, each gauge also shows the official NWS forecast crest where one is issued; the gauge page has the full forecast.
         </p>
       </section>
     </div>

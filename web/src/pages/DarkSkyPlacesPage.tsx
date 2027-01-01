@@ -8,6 +8,12 @@ import data from '../data/dark-sky-places.json';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { compass8, nearestDarkSky, parseDarkSky, type DarkSkyType } from '../lib/batch12';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import { CHANNEL_ISLANDS, DARK_SKY_COUNTRIES, DARK_SKY_MESSAGES } from '../i18n/messages/darkSky';
+import { homeCrumb, LocalFaq, pointIndex } from '../i18n/batches/t02Shared';
 
 const ShapesMap = lazy(() => import('../components/ShapesMap'));
 const ALL = parseDarkSky(data);
@@ -23,16 +29,43 @@ const colorOf = (t: DarkSkyType) => TYPES.find((x) => x.id === t)!.color;
 const forecastAt = (p: { lat: number; lon: number; name: string }) =>
   `/stargazing-forecast?lat=${p.lat.toFixed(3)}&lon=${p.lon.toFixed(3)}&name=${encodeURIComponent(p.name)}`;
 
+/** "Canada, United States" in the page's language. */
+function countryIn(list: string, locale: Locale): string {
+  if (locale === 'en') return list;
+  let names: Intl.DisplayNames | null = null;
+  try {
+    names = new Intl.DisplayNames([LOCALES[locale].intl], { type: 'region' });
+  } catch {
+    names = null;
+  }
+  return list
+    .split(', ')
+    .map((c) => (c === 'Channel Islands' ? CHANNEL_ISLANDS[locale] : DARK_SKY_COUNTRIES[c] && names ? (names.of(DARK_SKY_COUNTRIES[c]!) ?? c) : c))
+    .join(', ');
+}
+
 function dot(lat: number, lon: number): [number, number][] {
   const r = 0.12;
   return Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return [lon + (r / Math.cos((lat * Math.PI) / 180)) * Math.sin(a), lat + r * Math.cos(a)] as [number, number]; });
 }
 
 export default function DarkSkyPlacesPage() {
-  usePageTitle('Dark sky places near me: certified parks and reserves');
+  const { locale, f } = useI18n();
+  const t = DARK_SKY_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(t.pageTitle);
+  const label = (id: DarkSkyType) => (en ? TYPES.find((x) => x.id === id)!.label : t.types[id].label);
+  /** Distance and direction from the place: miles in English, km elsewhere. */
+  const away = (p: { distanceMi?: number; lat: number; lon: number }) => {
+    const b = bearing(place.lat, place.lon, p.lat, p.lon);
+    return en
+      ? `${Math.round(p.distanceMi!).toLocaleString('en-US')} miles ${compass8(b)}`
+      : t.away(`${f.int(Math.round(p.distanceMi! * 1.609344))} km`, pointIndex(b));
+  };
   const nowMs = useNow(24 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const [sp, setSp] = useSearchParams();
   const typeParam = sp.get('type') as DarkSkyType | null;
   const type = TYPES.some((t) => t.id === typeParam) ? typeParam : null;
@@ -44,19 +77,19 @@ export default function DarkSkyPlacesPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Dark sky places' }]}
-        title="Dark sky places near you"
-        lede="The nearest of the world’s certified International Dark Sky Places: parks, reserves, sanctuaries and towns recognised for protecting a starry night sky."
+        crumbs={en ? [{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: t.crumb }] : [homeCrumb(locale), { label: t.crumb }]}
+        title={t.title}
+        lede={t.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      <div role="group" aria-label="Kind of place" className="mt-6 flex flex-wrap gap-2">
+      <div role="group" aria-label={t.kindGroup} className="mt-6 flex flex-wrap gap-2">
         <button type="button" aria-pressed={!type} onClick={() => setSp((p) => { const n = new URLSearchParams(p); n.delete('type'); return n; }, { replace: true })} className={`rounded-lg border px-3 py-1.5 ${!type ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
-          All ({ALL.length})
+          {t.all(ALL.length)}
         </button>
         {TYPES.map((t) => (
           <button key={t.id} type="button" aria-pressed={type === t.id} onClick={() => setSp((p) => { const n = new URLSearchParams(p); n.set('type', t.id); return n; }, { replace: true })} className={`rounded-lg border px-3 py-1.5 ${type === t.id ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
-            {t.label} ({counts[t.id]})
+            {label(t.id)} ({counts[t.id]})
           </button>
         ))}
       </div>
@@ -64,28 +97,31 @@ export default function DarkSkyPlacesPage() {
       {darkest && (
         <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
           <h2 id="sum-heading" className="text-2xl">
-            Nearest dark sky park, reserve or sanctuary: {darkest.name}, {Math.round(darkest.distanceMi!).toLocaleString('en-US')} miles {compass8(bearing(place.lat, place.lon, darkest.lat, darkest.lon))}
+            {t.nearestHeading(darkest.name, away(darkest))}
           </h2>
           <p className="mt-2">
-            {darkest.type === 'Sanctuary' ? 'A dark sky sanctuary, among the darkest and most remote places on Earth.' : darkest.type === 'Reserve' ? 'A dark sky reserve, with a protected dark core.' : 'A dark sky park, open to visitors after dark.'}{' '}
-            Before you go, check <Link to={forecastAt(darkest)}>the stargazing forecast for {darkest.name}</Link>: cloud, Moon and the hours of full darkness
-            for the next nights there.
+            {darkest.type === 'Sanctuary' ? t.sanctuary : darkest.type === 'Reserve' ? t.reserve : t.park}{' '}
+            {t.forecast(darkest.name)[0]}
+            <Link to={forecastAt(darkest)}>{t.forecast(darkest.name)[1]}</Link>
+            {t.forecast(darkest.name)[2]}
           </p>
         </section>
       )}
 
       <section aria-labelledby="near-heading" className="mt-10">
-        <h2 id="near-heading" className="text-2xl">Closest to {place.name}{type ? `: ${TYPES.find((t) => t.id === type)!.label.toLowerCase()}` : ''}</h2>
+        <h2 id="near-heading" className="text-2xl">{t.closestTo(placeName, type ? label(type) : null)}</h2>
         <ol className="mt-3 max-w-4xl list-none space-y-3 p-0">
           {near.map((p) => (
             <li key={p.url} className="border-t border-border pt-3">
               <a href={p.url} rel="noopener" className="font-medium">{p.name}</a>{' '}
-              <span className="text-sm text-muted">({p.type === 'Urban Night Sky Place' ? 'urban night sky place' : `dark sky ${p.type.toLowerCase()}`}, {p.country})</span>
+              <span className="text-sm text-muted">
+                ({t.types[p.type].one}, {countryIn(p.country, locale)})
+              </span>
               <p className="text-sm">
-                {p.distanceMi! < 1.5
-                  ? 'Right here.'
-                  : `About ${Math.round(p.distanceMi!).toLocaleString('en-US')} miles ${compass8(bearing(place.lat, place.lon, p.lat, p.lon))}${p.approximate ? ', measured to the middle of the area' : ''}.`}{' '}
-                <Link to={forecastAt(p)} aria-label={`Stargazing forecast for ${p.name}`}>Stargazing forecast</Link>
+                {p.distanceMi! < 1.5 ? t.rightHere : t.about(away(p), !!p.approximate)}{' '}
+                <Link to={forecastAt(p)} aria-label={t.forecastLabel(p.name)}>
+                  {t.forecastLink}
+                </Link>
               </p>
             </li>
           ))}
@@ -93,34 +129,33 @@ export default function DarkSkyPlacesPage() {
       </section>
 
       <div className="mt-10">
-        <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
-          <ShapesMap key={`${place.lat},${place.lon}`} areas={areas} fillOpacity={0.85} edgeOpacity={0} center={[place.lon, place.lat]} zoom={4} ariaLabel={`Map of ${areas.length} certified dark sky places`} className="h-[28rem]" />
+        <Suspense fallback={<LoadingBlock label={t.mapLoading} />}>
+          <ShapesMap key={`${place.lat},${place.lon}`} areas={areas} fillOpacity={0.85} edgeOpacity={0} center={[place.lon, place.lat]} zoom={4} ariaLabel={t.mapLabel(areas.length)} className="h-[28rem]" />
         </Suspense>
-        <ul className="mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label="Map key">
-          {TYPES.map((t) => <li key={t.id} className="flex items-center gap-1.5"><span aria-hidden="true" className="inline-block h-3 w-3 rounded-full" style={{ background: t.color }} /> {t.label}</li>)}
+        <ul className="mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label={t.mapKey}>
+          {TYPES.map((x) => <li key={x.id} className="flex items-center gap-1.5"><span aria-hidden="true" className="inline-block h-3 w-3 rounded-full" style={{ background: x.color }} /> {label(x.id)}</li>)}
         </ul>
       </div>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What the labels mean</h2>
+        <h2 className="text-2xl">{t.labelsHeading}</h2>
         <dl className="mt-3 space-y-3">
-          {TYPES.map((t) => (
-            <div key={t.id}>
-              <dt className="font-medium">{t.label}</dt>
-              <dd>{t.what}</dd>
+          {TYPES.map((x) => (
+            <div key={x.id}>
+              <dt className="font-medium">{label(x.id)}</dt>
+              <dd>{en ? x.what : t.types[x.id].what}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-4">
-          Places earn these titles from DarkSky International after measuring their skies and adopting lighting rules. See how bright the sky is where you
-          are with the <Link to="/light-pollution">light pollution map</Link>.
+          {t.earn[0]}
+          <Link to="/light-pollution">{t.earn[1]}</Link>
+          {t.earn[2]}
         </p>
-        <p className="mt-4 text-sm text-muted">
-          List: DarkSky International’s International Dark Sky Places, checked 25 December 2026; new places are added several times a year. DarkSky-approved
-          lodgings are not included. Locations: © OpenStreetMap contributors (ODbL), checked by hand; large areas are placed at their middle. Not affiliated
-          with DarkSky International; check each place’s own page for access and opening hours.
-        </p>
+        <p className="mt-4 text-sm text-muted">{t.credit}</p>
       </section>
+      <LocalFaq locale={locale} items={t.faq} />
+      <LocaleNote />
     </div>
   );
 }

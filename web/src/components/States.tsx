@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react';
 import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
+import type { Locale } from '../i18n/locales';
+import { useLocale } from '../i18n/useLocale';
+
+const TRY_AGAIN: Record<Locale, string> = { en: 'Try again', es: 'Reintentar', pt: 'Tentar de novo', de: 'Erneut versuchen', fr: 'Réessayer' };
 
 export function LoadingBlock({ label, className = '' }: { label: string; className?: string }) {
   return (
@@ -17,13 +21,17 @@ export function ErrorState({
   title,
   message,
   onRetry,
+  retryLabel,
   children,
 }: {
   title: string;
   message: string;
   onRetry?: () => void;
+  /** The button's words on translated pages. */
+  retryLabel?: string;
   children?: ReactNode;
 }) {
+  const locale = useLocale();
   return (
     <div role="alert" className="rounded-xl border border-danger/60 bg-surface p-5">
       <div className="flex items-start gap-3">
@@ -39,7 +47,7 @@ export function ErrorState({
               className="mt-3 inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm font-medium hover:border-accent"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              Try again
+              {retryLabel ?? TRY_AGAIN[locale]}
             </button>
           )}
         </div>

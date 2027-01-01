@@ -11,7 +11,20 @@ const xy = (p: Pt) => {
   return { x: 50 - r * Math.sin(a), y: 50 - r * Math.cos(a) };
 };
 
-export function PassSkyPlot({ from, peak, until, label }: { from: Pt; peak: Pt; until: Pt; label: string }) {
+/** `letters`: north, south, east and west in the page's language (English by default). */
+export function PassSkyPlot({
+  from,
+  peak,
+  until,
+  label,
+  letters = ['N', 'S', 'E', 'W'],
+}: {
+  from: Pt;
+  peak: Pt;
+  until: Pt;
+  label: string;
+  letters?: [string, string, string, string];
+}) {
   const a = xy(from),
     p = xy(peak),
     b = xy(until);
@@ -23,16 +36,16 @@ export function PassSkyPlot({ from, peak, until, label }: { from: Pt; peak: Pt; 
       <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" strokeOpacity="0.15" />
       <g fontSize="8" textAnchor="middle" fill="currentColor" opacity="0.7">
         <text x="50" y="8">
-          N
+          {letters[0]}
         </text>
         <text x="50" y="98">
-          S
+          {letters[1]}
         </text>
         <text x="5" y="53">
-          E
+          {letters[2]}
         </text>
         <text x="95" y="53">
-          W
+          {letters[3]}
         </text>
       </g>
       <path d={`M${a.x},${a.y} Q${c.x},${c.y} ${b.x},${b.y}`} fill="none" stroke="#d0532c" strokeWidth="2.5" strokeLinecap="round" />

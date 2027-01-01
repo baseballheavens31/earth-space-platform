@@ -1,17 +1,22 @@
 import { useCallback, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { ProviderError } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { cycleSummary, CYCLE25_START, parseObservedCycle, parsePredictedCycle, type CycleMonth, type CyclePrediction } from '../lib/batch4';
 import { SWPC_BASE } from '../lib/config';
 import { compareCycles, peakStatus, type CycleCurve } from '../lib/cycleCompare';
+import { useI18n } from '../i18n/useLocale';
+import { LocaleNote } from '../i18n/LocaleNote';
+import type { Locale } from '../i18n/locales';
+import { SOLAR_CYCLE_MESSAGES, type SolarCycleMessages } from '../i18n/messages/solarCycle';
+import { monthYear, UI } from '../i18n/messages/t10Shared';
+import { LocalError, TwinLink, twinOr } from '../i18n/batches/t10Ui';
 
 const CYCLE_COLORS: Record<number, string> = { 21: '#9aa5b8', 22: '#6b8fbf', 23: '#2f6db3', 24: '#e0a63a', 25: '#c0271a' };
 
-function CompareChart({ cycles }: { cycles: CycleCurve[] }) {
+function CompareChart({ cycles, m }: { cycles: CycleCurve[]; m: SolarCycleMessages }) {
   const shown = cycles.filter((c) => c.points.length > 0);
   const W = 800;
   const H = 240;
@@ -25,7 +30,7 @@ function CompareChart({ cycles }: { cycles: CycleCurve[] }) {
         viewBox={`0 0 ${W} ${H + 24}`}
         className="w-full"
         role="img"
-        aria-label={`Smoothed sunspot number by years since each cycle began, for cycles ${shown.map((c) => c.n).join(', ')}.`}
+        aria-label={m.compareAria(shown.map((c) => c.n).join(', '))}
       >
         {shown.map((c) => (
           <path
@@ -42,14 +47,14 @@ function CompareChart({ cycles }: { cycles: CycleCurve[] }) {
         <line x1="0" x2={W} y1={H} y2={H} className="stroke-border" />
         {[0, 2, 4, 6, 8, 10, 12].map((yr) => (
           <text key={yr} x={x(yr * 12)} y={H + 18} textAnchor={yr === 0 ? 'start' : 'middle'} className="fill-muted text-[13px]">
-            {yr === 0 ? 'Start' : `${yr} yr`}
+            {yr === 0 ? m.start : m.years(yr)}
           </text>
         ))}
       </svg>
       <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
         {shown.map((c) => (
           <span key={c.n} className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-1 w-5" style={{ background: CYCLE_COLORS[c.n] }} aria-hidden="true" /> Cycle {c.n}
+            <span className="inline-block h-1 w-5" style={{ background: CYCLE_COLORS[c.n] }} aria-hidden="true" /> {m.cycle(c.n)}
           </span>
         ))}
       </figcaption>
@@ -69,10 +74,12 @@ async function getJson(path: string, signal: AbortSignal): Promise<unknown> {
   return r.json();
 }
 
-const monthName = (ym: string) =>
-  new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-15T00:00:00Z`));
+const monthNameIn = (ym: string, locale: Locale) =>
+  locale === 'en'
+    ? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-15T00:00:00Z`))
+    : monthYear(ym, locale);
 
-function Chart({ obs, pred }: { obs: CycleMonth[]; pred: CyclePrediction[] }) {
+function Chart({ obs, pred, m }: { obs: CycleMonth[]; pred: CyclePrediction[]; m: SolarCycleMessages }) {
   const from = '2008-01';
   const o = obs.filter((m) => m.month >= from);
   const months = [...o.map((m) => m.month), ...pred.map((p) => p.month).filter((m) => !o.some((x) => x.month === m))];
@@ -99,7 +106,7 @@ function Chart({ obs, pred }: { obs: CycleMonth[]; pred: CyclePrediction[] }) {
         viewBox={`0 0 ${W} ${H + 24}`}
         className="w-full"
         role="img"
-        aria-label="Monthly sunspot number since 2008 with the smoothed curve and NOAA's prediction."
+        aria-label={m.chartAria}
       >
         <path d={line(o.map((m) => [m.month, m.ssn]))} fill="none" stroke="#e0a63a" strokeOpacity="0.55" strokeWidth="1.5" />
         <path d={line(o.map((m) => [m.month, m.smoothed]))} fill="none" stroke="#c0271a" strokeWidth="3" />
@@ -118,16 +125,18 @@ function Chart({ obs, pred }: { obs: CycleMonth[]; pred: CyclePrediction[] }) {
           </text>
         ))}
       </svg>
-      <figcaption className="text-sm text-muted">
-        Monthly sunspot number (thin), the 13-month smoothed number that defines the cycle (thick) and NOAA’s forecast with its likely range
-        (dashed and shaded).
-      </figcaption>
+      <figcaption className="text-sm text-muted">{m.chartCaption}</figcaption>
     </figure>
   );
 }
 
 export default function SolarCyclePage() {
-  usePageTitle('Solar cycle 25 tracker: sunspots now and the forecast');
+  const { locale, f } = useI18n();
+  const m = SOLAR_CYCLE_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(en ? 'Solar cycle 25 tracker: sunspots now and the forecast' : m.metaTitle);
+  const monthName = (ym: string) => monthNameIn(ym, locale);
+  const one = (v: number) => (en ? v.toFixed(1) : f.num(v, 1));
   const q = usePolled(
     useCallback(async (s: AbortSignal) => {
       const [o, p] = await Promise.all([
@@ -149,85 +158,82 @@ export default function SolarCyclePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Aurora and space weather', to: '/aurora-forecast' }, { label: 'Solar cycle' }]}
-        title="Solar cycle 25 tracker"
-        lede="The Sun’s activity rises and falls over about 11 years. Here is this month’s sunspot number, whether solar maximum has passed, how Cycle 25 compares with the cycles before it, and NOAA’s forecast for the years ahead."
+        crumbs={[
+          { label: m.home, to: en ? '/' : `/${locale}` },
+          { label: m.parent, to: twinOr('/aurora-forecast', locale) },
+          { label: m.crumb },
+        ]}
+        title={m.title}
+        lede={m.lede}
       />
 
-      {q.loading && !q.data && <LoadingBlock label="Counting sunspots…" />}
-      {q.error && !q.data && <ErrorState title="Solar cycle data is unavailable" message={q.error.message} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && (
+        <LocalError locale={locale} title={m.unavailable} message={en ? q.error.message : UI[locale].tryLater} onRetry={q.refresh} />
+      )}
 
       {q.data && sum && (
         <>
           <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {sum.latest ? `Sunspot number for ${monthName(sum.latest.month)}: ${Math.round(sum.latest.ssn!)}` : 'Sunspot number'}
+              {m.sumHeading(sum.latest ? monthName(sum.latest.month) : null, sum.latest ? Math.round(sum.latest.ssn!) : 0)}
             </h2>
             {status && c25?.peak && (
               <p className="mt-2 text-lg" id="cycle-verdict">
                 {status.pastPeak
-                  ? `Solar maximum is most likely behind us: the smoothed number peaked in ${monthName(c25.peak.month)} and has fallen ${Math.round(status.dropShare * 100)}% since. Big storms and auroras stay common for a year or two after the peak.`
+                  ? m.pastPeak(monthName(c25.peak.month), en ? `${Math.round(status.dropShare * 100)}%` : f.pct(status.dropShare))
                   : status.monthsSincePeak < 6
-                    ? `The Sun is at or near solar maximum: the smoothed number is still close to its highest so far (${monthName(c25.peak.month)}).`
-                    : `The smoothed number peaked in ${monthName(c25.peak.month)} but has barely fallen, so the maximum may not be over yet.`}
+                    ? m.atPeak(monthName(c25.peak.month))
+                    : m.maybePeak(monthName(c25.peak.month))}
               </p>
             )}
             <ul className="mt-3 list-disc pl-5">
               {sum.peak && (
                 <li>
-                  Cycle 25’s highest smoothed sunspot number so far: <strong>{sum.peak.smoothed!.toFixed(1)}</strong> in{' '}
-                  {monthName(sum.peak.month)}
+                  {m.peak[0]}
+                  <strong>{one(sum.peak.smoothed!)}</strong>
+                  {m.peak[1](monthName(sum.peak.month))}
                 </li>
               )}
               {sum.latestSmoothed && (
-                <li>
-                  Latest smoothed value: {sum.latestSmoothed.smoothed!.toFixed(1)} ({monthName(sum.latestSmoothed.month)}; smoothing needs
-                  six months either side, so it lags)
-                </li>
+                <li>{m.latest(one(sum.latestSmoothed.smoothed!), monthName(sum.latestSmoothed.month))}</li>
               )}
-              <li>{(sum.monthsIn / 12).toFixed(1)} years since the cycle began in December 2019</li>
+              <li>{m.sinceStart(one(sum.monthsIn / 12))}</li>
               {flux && (
-                <li>
-                  Solar radio flux (10.7 cm) for {monthName(flux.month)}: {Math.round(flux.flux!)} sfu, a second measure of activity that
-                  tracks the sunspot number
-                </li>
+                <li>{m.flux(monthName(flux.month), Math.round(flux.flux!))}</li>
               )}
               {lastPredHigh && (
-                <li>
-                  NOAA expects about {Math.round(lastPredHigh.predicted)} by {monthName(lastPredHigh.month)} as the cycle winds down
-                </li>
+                <li>{m.forecast(Math.round(lastPredHigh.predicted), monthName(lastPredHigh.month))}</li>
               )}
             </ul>
           </section>
-          <Chart obs={q.data.obs} pred={q.data.pred} />
+          <Chart obs={q.data.obs} pred={q.data.pred} m={m} />
 
           {cycles.some((c) => c.n < 25 && c.points.length > 0) && (
             <section aria-labelledby="compare-heading" className="mt-12">
               <h2 id="compare-heading" className="text-2xl">
-                Cycle 25 against the cycles before it
+                {m.compareHeading}
               </h2>
-              <p className="mt-1 max-w-3xl text-muted">
-                Each curve starts at its cycle’s minimum, so you can see which cycle was stronger at the same age.
-              </p>
-              <CompareChart cycles={cycles} />
-              <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Past solar cycles, scrolls sideways">
+              <p className="mt-1 max-w-3xl text-muted">{m.compareNote}</p>
+              <CompareChart cycles={cycles} m={m} />
+              <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={m.tableAria}>
                 <table className="w-full min-w-[30rem] text-left text-sm" id="cycle-table">
                   <thead className="text-muted">
                     <tr className="border-b border-border">
                       <th scope="col" className="py-2 pr-3 font-normal">
-                        Cycle
+                        {m.cols.cycle}
                       </th>
                       <th scope="col" className="py-2 pr-3 font-normal">
-                        Began
+                        {m.cols.began}
                       </th>
                       <th scope="col" className="py-2 pr-3 font-normal">
-                        Peak (smoothed)
+                        {m.cols.peak}
                       </th>
                       <th scope="col" className="py-2 pr-3 font-normal">
-                        Years to peak
+                        {m.cols.toPeak}
                       </th>
                       <th scope="col" className="py-2 font-normal">
-                        Length
+                        {m.cols.length}
                       </th>
                     </tr>
                   </thead>
@@ -241,11 +247,11 @@ export default function SolarCyclePage() {
                           </th>
                           <td className="py-2 pr-3">{monthName(c.start)}</td>
                           <td className="py-2 pr-3 tabular-nums">
-                            {c.peak ? `${c.peak.v.toFixed(1)} in ${monthName(c.peak.month)}` : '—'}
-                            {c.n === 25 && status && !status.pastPeak ? ' (so far)' : ''}
+                            {c.peak ? m.peakIn(one(c.peak.v), monthName(c.peak.month)) : '—'}
+                            {c.n === 25 && status && !status.pastPeak ? m.soFar : ''}
                           </td>
-                          <td className="py-2 pr-3 tabular-nums">{c.peak ? (c.peak.k / 12).toFixed(1) : '—'}</td>
-                          <td className="py-2 tabular-nums">{c.lengthMonths ? `${(c.lengthMonths / 12).toFixed(1)} years` : 'running'}</td>
+                          <td className="py-2 pr-3 tabular-nums">{c.peak ? one(c.peak.k / 12) : '—'}</td>
+                          <td className="py-2 tabular-nums">{c.lengthMonths ? m.lengthYears(one(c.lengthMonths / 12)) : m.running}</td>
                         </tr>
                       ))}
                   </tbody>
@@ -257,25 +263,23 @@ export default function SolarCyclePage() {
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What the solar cycle is</h2>
+        <h2 className="text-2xl">{m.whatHeading}</h2>
+        <p className="mt-3">{m.what1}</p>
+        <p className="mt-3">{m.what2}</p>
         <p className="mt-3">
-          The Sun’s magnetic field gets tangled and flips about every 11 years. Near solar maximum there are many sunspots, more solar
-          flares and more eruptions that can trigger auroras and disturb radio and GPS. Near solar minimum the Sun can go weeks without a
-          spot. Cycles are counted from 1755; Cycle 25 began at the minimum of December 2019.
+          {m.what3[0]}
+          <TwinLink to="/sun-today" locale={locale}>
+            {m.what3[1]}
+          </TwinLink>
+          {m.what3[2]}
+          <TwinLink to="/aurora-forecast" locale={locale}>
+            {m.what3[3]}
+          </TwinLink>
+          {m.what3[4]}
         </p>
-        <p className="mt-3">
-          The peak of a cycle is only known for sure months later, once the smoothed number has clearly turned down. Big storms often come
-          in the years just after the peak, so auroras can stay frequent for a while.
-        </p>
-        <p className="mt-3">
-          See today’s Sun on <Link to="/sun-today">The Sun today</Link> and the aurora forecast on{' '}
-          <Link to="/aurora-forecast">aurora and space weather</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Data: NOAA SWPC observed solar cycle indices (international sunspot number from SILSO, Royal Observatory of Belgium) and the NOAA
-          prediction. Cycle 25 start from {CYCLE25_START.replace('-', ' ')} per NASA and NOAA.
-        </p>
+        <p className="mt-3 text-sm text-muted">{m.credit(en ? CYCLE25_START.replace('-', ' ') : monthName(CYCLE25_START))}</p>
       </section>
+      <LocaleNote />
     </div>
   );
 }

@@ -2,7 +2,20 @@
  * Text shared by every page: the place picker, the site header and footer, and the language switch.
  * Spanish and Portuguese must match the English keys and signatures (TypeScript enforces it).
  */
+import { T12_NAV } from '../batches/t12';
+// translation batches
+import { T08_NAV } from '../batches/t08Nav';
 import type { Locale } from '../locales';
+import { T09_NAV } from '../batches/t09';
+import { T10_NAV } from '../batches/t10';
+import { T11_NAV } from '../batches/t11';
+import { T07_NAV } from '../batches/t07';
+import { T06_NAV } from '../batches/t06';
+import { T04_NAV } from '../batches/t04';
+import { T02_NAV } from '../batches/t02';
+import { T05_NAV } from '../batches/t05';
+import { T03_NAV } from '../batches/t03';
+import { T01_NAV } from '../batches/t01';
 
 const en = {
   skip: 'Skip to main content',
@@ -108,6 +121,19 @@ const es: CommonMessages = {
       '/es/lluvias-de-estrellas': 'Lluvias de estrellas',
       '/es/auroras': 'Auroras',
       '/es/amanecer-y-atardecer': 'Sol',
+      // translation batches
+      ...T12_NAV.es,
+      ...T09_NAV.es,
+      ...T10_NAV.es,
+      ...T08_NAV.es,
+      ...T11_NAV.es,
+      ...T07_NAV.es,
+      ...T06_NAV.es,
+      ...T04_NAV.es,
+      ...T02_NAV.es,
+      ...T05_NAV.es,
+      ...T03_NAV.es,
+      ...T01_NAV('es'),
     },
   },
   languageSwitch: 'Idioma',
@@ -190,6 +216,19 @@ const pt: CommonMessages = {
       '/pt/chuvas-de-meteoros': 'Chuvas de meteoros',
       '/pt/auroras': 'Auroras',
       '/pt/nascer-e-por-do-sol': 'Sol',
+      // translation batches
+      ...T12_NAV.pt,
+      ...T09_NAV.pt,
+      ...T10_NAV.pt,
+      ...T08_NAV.pt,
+      ...T11_NAV.pt,
+      ...T07_NAV.pt,
+      ...T06_NAV.pt,
+      ...T04_NAV.pt,
+      ...T02_NAV.pt,
+      ...T05_NAV.pt,
+      ...T03_NAV.pt,
+      ...T01_NAV('pt'),
     },
   },
   languageSwitch: 'Idioma',
@@ -272,6 +311,19 @@ const de: CommonMessages = {
       '/de/sternschnuppen': 'Sternschnuppen',
       '/de/polarlicht': 'Polarlicht',
       '/de/sonnenaufgang': 'Sonne',
+      // translation batches
+      ...T12_NAV.de,
+      ...T09_NAV.de,
+      ...T10_NAV.de,
+      ...T08_NAV.de,
+      ...T11_NAV.de,
+      ...T07_NAV.de,
+      ...T06_NAV.de,
+      ...T04_NAV.de,
+      ...T02_NAV.de,
+      ...T05_NAV.de,
+      ...T03_NAV.de,
+      ...T01_NAV('de'),
     },
   },
   languageSwitch: 'Sprache',
@@ -355,6 +407,19 @@ const fr: CommonMessages = {
       '/fr/constellations': 'Constellations',
       '/fr/aurores': 'Aurores',
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
+      // translation batches
+      ...T12_NAV.fr,
+      ...T09_NAV.fr,
+      ...T10_NAV.fr,
+      ...T08_NAV.fr,
+      ...T11_NAV.fr,
+      ...T07_NAV.fr,
+      ...T06_NAV.fr,
+      ...T04_NAV.fr,
+      ...T02_NAV.fr,
+      ...T05_NAV.fr,
+      ...T03_NAV.fr,
+      ...T01_NAV('fr'),
     },
   },
   languageSwitch: 'Langue',

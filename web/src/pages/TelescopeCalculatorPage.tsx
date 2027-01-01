@@ -4,9 +4,19 @@ import { PageHeader } from '../components/PageHeader';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { scope } from '../lib/batch8';
 import { BARLOWS, eyepieceTable, fitsInView, jupiterVsMoon, lightGrasp, minUsefulPower } from '../lib/eyepieces';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { TELESCOPE_MESSAGES } from '../i18n/messages/telescope';
+import { LocalFaq } from '../i18n/batches/t11Ui';
 
 export default function TelescopeCalculatorPage() {
-  usePageTitle('Telescope calculator: magnification, field of view and limits');
+  const { locale, f } = useI18n();
+  const m = TELESCOPE_MESSAGES[locale];
+  const en = locale === 'en';
+  usePageTitle(m.metaTitle);
+  // English keeps its old number style; other languages use their decimal comma.
+  const n = (v: number, d: number) => (en ? v.toFixed(d) : f.num(v, d));
+  const c = m.cards;
   const [sp, setSp] = useSearchParams();
   const ids = { a: useId(), f: useId(), e: useId(), v: useId(), b: useId() };
   const num = (k: string, d: number) => {
@@ -37,39 +47,43 @@ export default function TelescopeCalculatorPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Telescope calculator' }]}
-        title="Telescope calculator"
-        lede="Enter your telescope and eyepiece to get the magnification, how much sky you will see, the faintest stars it can show and the most power worth using."
+        crumbs={
+          en
+            ? [{ label: 'Home', to: '/' }, { label: 'Stargazing', to: '/stargazing-forecast' }, { label: 'Telescope calculator' }]
+            : [{ label: m.home, to: `/${locale}` }, { label: m.crumb }]
+        }
+        title={m.title}
+        lede={m.lede}
       />
 
       <form className="mt-6 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
-        {field(ids.a, 'Aperture (mm)', 'a', ap)}
-        {field(ids.f, 'Telescope focal length (mm)', 'f', fl)}
-        {field(ids.e, 'Eyepiece focal length (mm)', 'e', ep)}
-        {field(ids.v, 'Eyepiece apparent field (°)', 'v', afov)}
+        {field(ids.a, m.labels.aperture, 'a', ap)}
+        {field(ids.f, m.labels.focal, 'f', fl)}
+        {field(ids.e, m.labels.eyepiece, 'e', ep)}
+        {field(ids.v, m.labels.afov, 'v', afov)}
         <div>
-          <label htmlFor={ids.b} className="block text-sm font-medium">Barlow lens</label>
+          <label htmlFor={ids.b} className="block text-sm font-medium">{m.labels.barlow}</label>
           <select id={ids.b} value={barlow} onChange={(e) => set('b', e.target.value)} className="mt-1 rounded-lg border border-border bg-transparent px-3 py-2">
             {BARLOWS.map((b) => (
-              <option key={b} value={b}>{b === 1 ? 'None' : `${b}×`}</option>
+              <option key={b} value={b}>{b === 1 ? m.labels.none : `${en ? b : f.num(b, b % 1 ? 1 : 0)}×`}</option>
             ))}
           </select>
         </div>
       </form>
-      <p className="mt-2 text-sm text-muted">Both focal lengths are printed on the tube and eyepiece. Plössl eyepieces are usually about 50°; wide-field ones 68° to 82°.</p>
+      <p className="mt-2 text-sm text-muted">{m.printedNote}</p>
 
       <section aria-labelledby="res-heading" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <h2 id="res-heading" className="sr-only">Results</h2>
+        <h2 id="res-heading" className="sr-only">{m.results}</h2>
         {(
           [
-            ['Magnification', `${Math.round(s.magnification)}×`, tooHigh ? `More than this telescope can use (about ${s.maxUseful}× at best).` : 'The power with this eyepiece.'],
-            ['True field of view', `${fov.toFixed(2)}°`, fov >= 0.5 ? `Fits ${(fov / 0.5).toFixed(1)} full Moons across.` : `About ${Math.round((fov / 0.5) * 100)}% of the full Moon’s width.`],
-            ['Exit pupil', `${s.exitPupilMm.toFixed(1)} mm`, s.exitPupilMm > 7 ? 'Wider than a dark-adapted pupil: some light is wasted.' : s.exitPupilMm < 0.5 ? 'Very small: views will look dim and blurry.' : '2 to 4 mm is ideal for most viewing.'],
-            ['Faintest stars', `magnitude ${s.limitingMag.toFixed(1)}`, 'Under a dark sky; about 6 with the naked eye.'],
-            ['Finest detail', `${s.dawesArcsec.toFixed(2)}″`, 'The Dawes limit: the closest double stars it can split in steady air.'],
-            ['Focal ratio', `f/${native.toFixed(1)}`, `${native < 6 ? 'Fast: wide views, good for galaxies and clusters.' : native > 10 ? 'Slow: narrow, high-power views of planets and the Moon.' : 'All-round.'}${barlow > 1 ? ` f/${s.focalRatio.toFixed(1)} with the Barlow.` : ''}`],
-            ['Light grasp', `${Math.round(lightGrasp(ap)).toLocaleString('en-US')}×`, 'As much light as that many dark-adapted eyes.'],
-            ['Useful power range', `${Math.ceil(minUsefulPower(ap))}× to ${s.maxUseful}×`, 'Below the lowest, light spills past your pupil; above the highest, views go soft.'],
+            [c.mag[0], `${Math.round(s.magnification)}×`, tooHigh ? c.mag[1](s.maxUseful) : c.mag[2]],
+            [c.fov[0], `${n(fov, 2)}°`, fov >= 0.5 ? c.fov[1](n(fov / 0.5, 1)) : c.fov[2](Math.round((fov / 0.5) * 100))],
+            [c.pupil[0], `${n(s.exitPupilMm, 1)} mm`, s.exitPupilMm > 7 ? c.pupil[1] : s.exitPupilMm < 0.5 ? c.pupil[2] : c.pupil[3]],
+            [c.faint[0], c.faint[1](n(s.limitingMag, 1)), c.faint[2]],
+            [c.detail[0], `${n(s.dawesArcsec, 2)}″`, c.detail[1]],
+            [c.ratio[0], `f/${n(native, 1)}`, `${native < 6 ? c.ratio[1] : native > 10 ? c.ratio[2] : c.ratio[3]}${barlow > 1 ? c.ratio[4](n(s.focalRatio, 1)) : ''}`],
+            [c.grasp[0], `${en ? Math.round(lightGrasp(ap)).toLocaleString('en-US') : f.int(Math.round(lightGrasp(ap)))}×`, c.grasp[1]],
+            [c.range[0], c.range[1](Math.ceil(minUsefulPower(ap)), s.maxUseful), c.range[2]],
           ] as [string, string, string][]
         ).map(([label, v, note]) => (
           <div key={label} className="rounded-2xl border border-border bg-surface px-5 py-4">
@@ -81,47 +95,47 @@ export default function TelescopeCalculatorPage() {
       </section>
 
       <section aria-labelledby="fit-heading" className="mt-10 max-w-prose">
-        <h2 id="fit-heading" className="text-2xl">What fits in the view</h2>
+        <h2 id="fit-heading" className="text-2xl">{m.fitHeading}</h2>
         <ul className="mt-3 space-y-1">
           {fits.map((t) => (
             <li key={t.name}>
-              <span className="font-medium">{t.name}</span> (about {t.deg >= 0.1 ? `${t.deg}°` : `${Math.round(t.deg * 60 * 10) / 10}′`} across): {t.fits ? 'fits whole' : 'too big to see whole; you will look at part of it'}
+              <span className="font-medium">{m.targets[t.name]}</span>
+              {m.fitLine(m.targets[t.name], t.deg >= 0.1 ? `${en ? t.deg : f.num(t.deg, t.deg % 1 ? String(t.deg).split('.')[1]!.length : 0)}°` : `${en ? Math.round(t.deg * 60 * 10) / 10 : f.num(Math.round(t.deg * 60 * 10) / 10, 1)}′`, t.fits)}
             </li>
           ))}
         </ul>
         <p className="mt-3">
-          At {Math.round(s.magnification)}×, Jupiter (about 45″ across at its closest) looks {jup >= 1.1 ? `${jup.toFixed(1)} times as wide as` : jup >= 0.9 ? 'about as wide as' : `${Math.round(jup * 100)}% as wide as`} the
-          full Moon does to your naked eye.
+          {m.jupiter(Math.round(s.magnification), jup >= 1.1 ? m.jupiterTimes(n(jup, 1)) : jup >= 0.9 ? m.jupiterSame : m.jupiterPct(Math.round(jup * 100)))}
         </p>
       </section>
 
       <section aria-labelledby="set-heading" className="mt-10">
-        <h2 id="set-heading" className="text-2xl">Every eyepiece on this telescope</h2>
-        <p className="mt-2 max-w-prose text-sm text-muted">Common eyepiece sizes with a {afov}° apparent field{barlow > 1 ? ` and the ${barlow}× Barlow` : ''}. Pick one to use it above.</p>
+        <h2 id="set-heading" className="text-2xl">{m.setHeading}</h2>
+        <p className="mt-2 max-w-prose text-sm text-muted">{m.setNote(afov, barlow > 1 ? `${en ? barlow : f.num(barlow, barlow % 1 ? 1 : 0)}×` : null)}</p>
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-[34rem] text-left tabular-nums">
-            <caption className="sr-only">Magnification, field and exit pupil for each eyepiece</caption>
+            <caption className="sr-only">{m.caption}</caption>
             <thead>
               <tr className="border-b border-border text-sm text-muted">
-                <th scope="col" className="py-2 pr-6 font-medium">Eyepiece</th>
-                <th scope="col" className="py-2 pr-6 font-medium">Power</th>
-                <th scope="col" className="py-2 pr-6 font-medium">True field</th>
-                <th scope="col" className="py-2 pr-6 font-medium">Exit pupil</th>
-                <th scope="col" className="py-2 font-medium">Good for</th>
+                <th scope="col" className="py-2 pr-6 font-medium">{m.cols.eyepiece}</th>
+                <th scope="col" className="py-2 pr-6 font-medium">{m.cols.power}</th>
+                <th scope="col" className="py-2 pr-6 font-medium">{m.cols.field}</th>
+                <th scope="col" className="py-2 pr-6 font-medium">{m.cols.pupil}</th>
+                <th scope="col" className="py-2 font-medium">{m.cols.use}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.eyepieceMm} className={`border-b border-border ${r.eyepieceMm === ep ? 'font-semibold' : ''}`}>
                   <th scope="row" className="py-2 pr-6 font-normal">
-                    <button type="button" onClick={() => set('e', String(r.eyepieceMm))} className="underline decoration-dotted underline-offset-4 hover:text-accent" aria-label={`Use ${r.eyepieceMm} mm eyepiece`}>
+                    <button type="button" onClick={() => set('e', String(r.eyepieceMm))} className="underline decoration-dotted underline-offset-4 hover:text-accent" aria-label={m.useButton(r.eyepieceMm)}>
                       {r.eyepieceMm} mm
                     </button>
                   </th>
                   <td className="py-2 pr-6">{Math.round(r.magnification)}×</td>
-                  <td className="py-2 pr-6">{r.trueFovDeg.toFixed(2)}°</td>
-                  <td className="py-2 pr-6">{r.exitPupilMm.toFixed(1)} mm</td>
-                  <td className="py-2">{r.use}</td>
+                  <td className="py-2 pr-6">{n(r.trueFovDeg, 2)}°</td>
+                  <td className="py-2 pr-6">{n(r.exitPupilMm, 1)} mm</td>
+                  <td className="py-2">{m.uses[r.use]}</td>
                 </tr>
               ))}
             </tbody>
@@ -130,16 +144,19 @@ export default function TelescopeCalculatorPage() {
       </section>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Aperture matters most</h2>
-        <p className="mt-3">
-          A telescope’s power to show faint things and fine detail comes from its aperture, the width of its main lens or mirror. Magnification only enlarges what
-          the aperture collects, and the air above you rarely allows more than about 250×. Start with a low-power eyepiece to find objects, then switch up.
-        </p>
-        <p className="mt-3">
-          Find targets on <Link to="/deep-sky-tonight">deep-sky objects tonight</Link> and the <Link to="/planets">planets</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">Rules of thumb: maximum useful power 2× aperture in mm, lowest useful power aperture ÷ 7; light grasp (aperture ÷ 7 mm)²; a Barlow multiplies the focal length; limiting magnitude 7.7 + 5 log₁₀(aperture in cm); Dawes limit 116 ÷ aperture in mm.</p>
+        <h2 className="text-2xl">{m.apertureHeading}</h2>
+        <p className="mt-3">{m.aperture}</p>
+        {en ? (
+          <p className="mt-3">
+            Find targets on <Link to="/deep-sky-tonight">deep-sky objects tonight</Link> and the <Link to="/planets">planets</Link>.
+          </p>
+        ) : (
+          <p className="mt-3">{m.links.map((x, i) => (x.to ? <Link key={i} to={x.to}>{x.text}</Link> : x.text))}</p>
+        )}
+        <p className="mt-3 text-sm text-muted">{m.rules}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

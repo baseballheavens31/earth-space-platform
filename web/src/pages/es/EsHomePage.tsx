@@ -4,7 +4,18 @@ import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { T12_CARDS } from '../../i18n/batches/t12';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
+import { T09_HUB } from '../../i18n/batches/t09';
+import { T10_HUB } from '../../i18n/batches/t10';
+import { T11_HOME } from '../../i18n/batches/t11';
+import { T07_HOME } from '../../i18n/batches/t07';
+import { T06_HUB } from '../../i18n/batches/t06';
+import { T04_HUB } from '../../i18n/batches/t04';
+import { T02_HUB } from '../../i18n/batches/t02';
+import { T05_HUB } from '../../i18n/batches/t05';
+import { T03_HUB } from '../../i18n/batches/t03';
+import { T01_HOME } from '../../i18n/batches/t01';
 
 const PAGES = [
   {
@@ -127,7 +138,7 @@ const PAGES = [
     title: 'Constelaciones',
     text: 'Las 88 constelaciones: cuándo ver cada una, sus estrellas más brillantes y un mapa de cada figura.',
   },
-  { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 334 ciudades del mundo.' },
+  { to: '/es/ciudades', title: 'Ciudades', text: 'Amanecer, atardecer, la Luna y los próximos eclipses en 989 ciudades del mundo.' },
   {
     to: monthPath(monthOfDate(new Date()), 'es'),
     title: 'Este mes en la Tierra y en el cielo',
@@ -154,6 +165,18 @@ const PAGES = [
     title: 'Auroras',
     text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.',
   },
+  // translation batches
+  ...T12_CARDS.es,
+  ...T09_HUB.es,
+  ...T10_HUB.es,
+  ...T11_HOME.es,
+  ...T07_HOME.es,
+  ...T06_HUB.es,
+  ...T04_HUB.es,
+  ...T02_HUB.es,
+  ...T05_HUB.es,
+  ...T03_HUB.es,
+  ...T01_HOME('es'),
 ];
 
 export default function EsHomePage() {

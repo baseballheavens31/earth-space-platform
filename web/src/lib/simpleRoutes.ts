@@ -21,7 +21,20 @@ import { SUNSET_MESSAGES } from '../i18n/messages/sunset';
 import { HAZARD_RISK_MESSAGES } from '../i18n/messages/hazardRisk';
 import { LOCAL_CLIMATE_MESSAGES } from '../i18n/messages/localClimate';
 import { SUPPORT_MESSAGES } from '../i18n/messages/support';
+import { T09_PAGES } from '../i18n/batches/t09';
+import { T11_PAGES } from '../i18n/batches/t11Routes';
+import { T07_SIMPLE } from '../i18n/batches/t07.meta';
 import type { RouteMeta } from './routeMeta';
+import { T12_PAGES } from '../i18n/batches/t12.meta';
+import { T10_SIMPLE } from '../i18n/batches/t10';
+// translation batches
+import { T08_PAGES } from '../i18n/batches/t08Meta';
+import { T06_SIMPLE } from '../i18n/batches/t06Routes';
+import { T04_SIMPLE } from '../i18n/batches/t04';
+import { T02_META } from '../i18n/batches/t02Meta';
+import { T05_PAGES } from '../i18n/batches/t05Pages';
+import { T03_PAGES } from '../i18n/batches/t03Meta';
+import { T01_PAGES } from '../i18n/batches/t01Pages';
 
 type Meta = { path: string; metaTitle: string; description: string };
 /** [messages, English page already listed in routeMeta?] */
@@ -46,8 +59,22 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   [WORLD_AIR_MESSAGES, false],
   [WORLD_TIDES_MESSAGES, false],
   [MOON_TODAY_MESSAGES, false],
+  // translation batches
+  ...T09_PAGES,
+  ...T10_SIMPLE,
+  ...T08_PAGES,
+  ...T06_SIMPLE,
+  ...T02_META,
+  ...T03_PAGES,
   // The support page exists only once there is a tip link.
   ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
+  // translation batches
+  ...T12_PAGES,
+  ...T11_PAGES,
+  ...T07_SIMPLE,
+  ...T04_SIMPLE,
+  ...T05_PAGES,
+  ...T01_PAGES,
 ];
 
 export const simpleRoutes = (): RouteMeta[] =>

@@ -6,6 +6,19 @@
  * Translated addresses are permanent once live (renaming one needs a permanent redirect).
  */
 import { LOCALE_LIST, localeOfPath, type Locale } from './locales';
+import { T12_TWINS } from './batches/t12';
+import { T09_TWINS } from './batches/t09';
+import { T10_TWINS } from './batches/t10';
+// translation batches
+import { T08_TWINS } from './batches/t08';
+import { T11_TWINS } from './batches/t11';
+import { T07_TWINS } from './batches/t07';
+import { T06_TWINS } from './batches/t06';
+import { T04_TWINS } from './batches/t04';
+import { T02_TWINS } from './batches/t02';
+import { T05_TWINS } from './batches/t05';
+import { T03_TWINS } from './batches/t03';
+import { T01_TWINS } from './batches/t01';
 
 type Twin = Partial<Record<Locale, string>> & { en: string };
 
@@ -144,6 +157,19 @@ export const TWINS: Twin[] = [
     de: '/de/sternschnuppen',
     fr: '/fr/etoiles-filantes',
   },
+  // translation batches
+  ...T12_TWINS,
+  ...T09_TWINS,
+  ...T10_TWINS,
+  ...T08_TWINS,
+  ...T11_TWINS,
+  ...T07_TWINS,
+  ...T06_TWINS,
+  ...T04_TWINS,
+  ...T02_TWINS,
+  ...T05_TWINS,
+  ...T03_TWINS,
+  ...T01_TWINS,
 ];
 
 /** Families of generated pages: the same slug after a translated base. */
