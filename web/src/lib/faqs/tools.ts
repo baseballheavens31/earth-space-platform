@@ -1,6 +1,24 @@
 import type { Faq } from './index';
 
 export const TOOLS: Record<string, Faq[]> = {
+  '/my-places': [
+    {
+      q: 'How do I save a place?',
+      a: 'Choose a place in the place picker on any page, by city, with your location or by coordinates, then press the Save button next to its name. You can save up to 8 places.',
+    },
+    {
+      q: 'Where are my saved places kept?',
+      a: 'Only in this browser, in its local storage. There is no account and the site does not store them; another browser or device will not see them, and clearing site data removes them.',
+    },
+    {
+      q: 'What does the default place do?',
+      a: 'The first saved place is the default: pages opened without a place in their address show it. Move another place to the top with the arrow buttons to make it the default.',
+    },
+    {
+      q: 'Why are there no official alerts for some places?',
+      a: 'The alerts shown come from the US National Weather Service, which covers the US and its territories. Elsewhere, check your national weather service.',
+    },
+  ],
   '/learn': [
     {
       q: 'Are these quizzes free?',

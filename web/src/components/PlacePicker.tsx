@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { LocateFixed } from 'lucide-react';
 import { PLACES, placeForTimeZone, zoneLabel, type Place } from '../lib/places';
 import { useI18n } from '../i18n/useLocale';
@@ -187,6 +187,7 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
   const m = common.picker;
   const label = (p: { name: string; id?: string }) => (p.id ? cityName(p.name, locale) : p.name);
   const [list, setList] = useState<SavedPlace[] | null>(null);
+  const onMyPlaces = useLocation().pathname === '/my-places';
   useEffect(() => {
     setList(loadSaved());
     return onSavedChange(() => setList(loadSaved()));
@@ -223,6 +224,11 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
         <button type="button" onClick={() => storeSaved([current, ...list.filter((x) => x !== current)])} className="rounded-full border border-dashed border-border px-3 py-1">
           {m.makeDefault(label(current))}
         </button>
+      )}
+      {list.length > 0 && !onMyPlaces && (
+        <Link to="/my-places" className="px-1">
+          {m.seeAll}
+        </Link>
       )}
     </div>
   );

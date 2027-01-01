@@ -199,6 +199,7 @@ const AsteroidsPage = lazyPage(() => import('./pages/AsteroidsPage'));
 const SatellitesPage = lazyPage(() => import('./pages/SatellitesPage'), 'Loading the pass calculator…');
 const EventsPage = lazyPage(() => import('./pages/EventsPage'));
 const PlacePage = lazyPage(() => import('./pages/PlacePage'));
+const MyPlacesPage = lazyPage(() => import('./pages/MyPlacesPage'));
 const ClimatePage = lazyPage(() => import('./pages/ClimatePage'));
 const VolcanoesPage = lazyPage(() => import('./pages/VolcanoesPage'));
 const CoveragePage = lazyPage(() => import('./pages/CoveragePage'));
@@ -223,6 +224,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['golden-hour', LightPage],
   ['wildlife', WildlifePage],
   ['place', PlacePage],
+  ['my-places', MyPlacesPage],
   ['asteroids', AsteroidsPage],
   ['iss-tracker', SatellitesPage],
   ['sky-tonight', SkyPage],

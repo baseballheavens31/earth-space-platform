@@ -596,3 +596,6 @@ Guard: web/src/lib/skyFamilyMeta.test.ts checks all five families in every langu
 ## Site-wide notes
 
 - German now uses "Sie" throughout (round 140 review: every "du" form in the message files and German page titles changed). Spanish uses "tú", Portuguese (Brazil) "você" and French "vous" consistently.
+
+## My places (/my-places) — new, noindex
+Personal page: every place saved in this browser side by side (local time, sunrise and sunset, Moon and darkness tonight, NOAA OVATION aurora chance, Open-Meteo weather now with today's high and low, USGS M2.5+ earthquakes within 500 km in the past 24 hours and 7 days, NWS alerts for US points), with reorder and remove buttons. It depends on what the visitor saved, so it is `noindex` and out of the sitemap; no SERP to compete in. It is in site search ("saved places").

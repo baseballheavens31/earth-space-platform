@@ -3614,6 +3614,39 @@ await step('iss transits: safety note and a computed answer', async () => {
   await waitMain(/(transits?|No transits) within 30 miles of New York in the next 7 days/);
 });
 
+await step('my places: save two places, both cards render, reorder and remove', async () => {
+  await go('/place?place=new-york');
+  await page.evaluate(() => localStorage.removeItem('esi-saved-places'));
+  const save = (name) => page.$$eval('button', (bs, n) => bs.find((b) => b.textContent?.trim() === `Save ${n}`)?.click(), name);
+  await go('/place?place=new-york');
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Save New York'));
+  await save('New York');
+  await go('/place?place=london');
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => b.textContent?.trim() === 'Save London'));
+  await save('London');
+  expect(!!(await page.$('a[href="/my-places"]')), 'picker links to my places');
+  await go('/my-places');
+  await waitMain(/2 saved places/);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(() => document.querySelectorAll('article[data-place-card]').length === 2);
+  const names = () => page.$$eval('article[data-place-card]', (as) => as.map((a) => a.getAttribute('data-place-card')));
+  expect((await names()).join() === 'New York,London', `order: ${(await names()).join()}`);
+  await waitMain(/Wind Advisory/);
+  await waitMain(/US only: this site shows National Weather Service alerts/);
+  await waitMain(/Sunrise \d{1,2}:\d\d\s[AP]M, sunset \d{1,2}:\d\d\s[AP]M[\s\S]*Sunrise \d{1,2}:\d\d\s[AP]M, sunset/);
+  await page.waitForFunction(() => (document.querySelector('main')?.textContent?.match(/in the past 24 hours, \d+ in the past 7 days/g) ?? []).length === 2);
+  await page.waitForFunction(() => (document.querySelector('main')?.textContent?.match(/Today: high -?\d+ °C/g) ?? []).length === 2);
+  expect(!!(await page.$('article[data-place-card="London"] a[href="/world-weather?place=london"]')), 'London links to its full forecast');
+  await page.click('button[aria-label="Move London up"]');
+  await page.waitForFunction(() => document.querySelector('article[data-place-card]')?.getAttribute('data-place-card') === 'London');
+  await page.click('button[aria-label="Remove New York from saved places"]');
+  await waitMain(/1 saved place\b/);
+  await page.click('button[aria-label="Remove London from saved places"]');
+  await waitMain(/No saved places yet/);
+  await page.waitForSelector('article[data-place-card]');
+  await page.evaluate(() => localStorage.removeItem('esi-saved-places'));
+});
+
 await step('theme switch toggles and persists', async () => {
   const before = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('header button[aria-label^="Use "]');

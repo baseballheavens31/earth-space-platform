@@ -1231,3 +1231,7 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - AirNow: sign-up form filled in Chrome (user name planetarynow, hello@planetarynow.com); the owner types last name and password and submits. Then set AIRNOW_API_KEY as a Supabase secret and deploy the `airnow` function (check whether it is deployed). Owner agreed to the AirNow Data Use Guidelines: label readings preliminary, credit reporting agencies and EPA AirNow, show values unchanged, notify AirNow after launch.
 - Search Console and Bing: not wanted.
 - Indexing: still off; needs the owner's explicit go-ahead.
+
+## My places (2027-01-01)
+
+`/my-places` (noindex, not in the sitemap): a compact card per saved place (up to 8, kept in localStorage only; the current place when none are saved) with local time, sunrise/sunset, Moon and dark hours tonight, OVATION aurora chance (`aurora_at`), Open-Meteo weather now and today's high/low (the worldwide forecast's query; its `timezone` gives custom places a time zone), earthquakes M2.5+ within 500 km from one shared USGS 7-day feed, and NWS alerts inside NWS coverage ("US only" elsewhere). Move up/down and remove buttons with a polite live message; cards mount as they scroll into view; each row has its own loading and error text. Logic in `web/src/lib/myPlaces.ts` (tests), `tonightWindow` moved into `lib/darkSky.ts` (AuroraTonight uses it). Linked from the place picker's saved places ("All saved places side by side", five languages), the footer and /place.

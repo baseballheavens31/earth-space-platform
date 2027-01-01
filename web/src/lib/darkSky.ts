@@ -1,5 +1,6 @@
 /** Tonight's viewing window: when it is dark, how cloudy those hours are, and how bright the Moon is. */
 import { moonState, sunDay } from '@esi/core/sky';
+import { localMidnight } from './localDate';
 
 export interface DarkWindow {
   /** 'astro' when the sky gets fully dark, 'nautical' when only nautical darkness is reached, 'none' when it stays light. */
@@ -17,6 +18,18 @@ export function darkWindow(lat: number, lon: number, todayStart: Date, tomorrowS
   // Polar night: dark all day.
   if (a.regime === 'polar-night') return { kind: 'astro', from: todayStart, to: tomorrowStart };
   return { kind: 'none', from: null, to: null };
+}
+
+/** Tonight's window at a place: before dawn, "tonight" is the night already under way. */
+export function tonightWindow(lat: number, lon: number, tz: string | null, now: Date): DarkWindow {
+  const [y, mo, d] = new Intl.DateTimeFormat('en-CA', { timeZone: tz ?? 'UTC' }).format(now).split('-').map(Number) as [
+    number,
+    number,
+    number,
+  ];
+  const today = darkWindow(lat, lon, localMidnight(y, mo, d, tz), localMidnight(y, mo, d + 1, tz));
+  const yesterday = darkWindow(lat, lon, localMidnight(y, mo, d - 1, tz), localMidnight(y, mo, d, tz));
+  return yesterday.to && yesterday.to > now ? yesterday : today;
 }
 
 export type CloudWord = 'clear' | 'partly' | 'mostly' | 'overcast';
