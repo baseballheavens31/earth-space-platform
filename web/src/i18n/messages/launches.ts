@@ -68,7 +68,7 @@ const en: LaunchesMessages = {
     'The next 50 rocket launches worldwide with countdowns, launch windows and calendar reminders, and which launches you can see from your place and where to look.',
   home: 'Home',
   crumb: 'Rocket launches',
-  title: 'Rocket launches',
+  title: 'Rocket launch schedule',
   lede: 'The next 50 launches worldwide: who is flying, what they are carrying and when, with countdowns, launch windows, calendar reminders, and which launches you can see from your place and where to look.',
   loading: 'Loading the launch list…',
   error: 'The launch list is unavailable',

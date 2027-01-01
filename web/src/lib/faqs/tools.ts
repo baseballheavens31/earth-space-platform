@@ -136,7 +136,7 @@ export const TOOLS: Record<string, Faq[]> = {
   '/cloud-types': [
     {
       q: 'What are the main types of clouds?',
-      a: 'Ten main types, by height: high clouds (cirrus, cirrocumulus, cirrostratus), middle clouds (altocumulus, altostratus, nimbostratus) and low clouds (stratocumulus, stratus, cumulus and cumulonimbus, the thunderstorm cloud that can reach the top of the troposphere).',
+      a: 'Ten main types, by height: high clouds (cirrus, cirrocumulus, cirrostratus), middle clouds (altocumulus, altostratus), low clouds (nimbostratus, stratocumulus, stratus, cumulus) and cumulonimbus, the thunderstorm cloud that towers from near the ground to the top of the troposphere. The WMO files nimbostratus with the middle clouds, but its thick rain layer usually hangs low.',
     },
     {
       q: 'Which clouds mean rain?',

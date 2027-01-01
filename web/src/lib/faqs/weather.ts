@@ -380,7 +380,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'How close is too close for lightning?',
-      a: 'If you can hear thunder, you can be struck: lightning can reach 15 km (10 miles) from a storm. Go indoors and wait 30 minutes after the last thunder.',
+      a: 'If you can hear thunder, you can be struck: lightning can strike about 16 km (10 miles) from a storm. Go indoors and wait 30 minutes after the last thunder.',
     },
   ],
   '/best-time-to-visit': [

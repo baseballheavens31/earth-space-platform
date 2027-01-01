@@ -68,6 +68,8 @@ export default function MoonCalendarPage() {
       hour: 'numeric',
       minute: '2-digit',
       ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+      // Prerendered times are in UTC: say so, as the place line above names the place's own zone.
+      ...(mounted ? {} : { timeZoneName: 'short' as const }),
     }).format(d);
   const km = (n: number) => new Intl.NumberFormat(intl).format(n);
   const fullMonthHref = `${fullMoonBase(locale)}/${MONTH_SLUGS[month - 1]}`;
@@ -82,6 +84,8 @@ export default function MoonCalendarPage() {
       hour: 'numeric',
       minute: '2-digit',
       ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
+      // Prerendered times are in UTC: say so, as the place line above names the place's own zone.
+      ...(mounted ? {} : { timeZoneName: 'short' as const }),
     }).format(d);
 
   return (
