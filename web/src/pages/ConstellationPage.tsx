@@ -17,6 +17,7 @@ import { compass8 } from '../lib/moonTimes';
 import { constellationTonight, deepSkyIn, dsoGear, hopAt, neighbours, ORIGIN, signpost, sizeRank, type Relative } from '../lib/constellationGuide';
 import { tonightMoment } from '../lib/constellationsTonight';
 import { constellationStory } from '../lib/constellationStories';
+import { alternates } from '../i18n/twins';
 import { dsoLocal, meaningSentence } from '../i18n/messages/constellationFaq';
 import { starColour, starDistance } from '../lib/starFacts';
 
@@ -107,7 +108,7 @@ export default function ConstellationPage() {
   const lat = (x: number) => `${Math.abs(Math.round(x))}° ${x >= 0 ? m.n : m.s}`;
   // Round first, so −0.01 shows as 0.0, not −0.0.
   const mag = (x: number) => (locale === 'en' ? (Math.round(x * 10) / 10 || 0).toFixed(1) : f.num(Math.round(x * 10) / 10 || 0, 1));
-  const chart = '/sky-chart';
+  const chart = alternates('/sky-chart')[locale] ?? '/sky-chart';
   const v = visibleLatitudes(c);
   const named = c.stars.filter((s) => s.name).slice(0, 8);
   const all = constellations();

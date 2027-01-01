@@ -745,7 +745,7 @@ const fr: ConstellationMessages = {
   centreNote: 'Heures données pour le centre de la constellation ; les grandes mettent une heure ou plus à se lever ou à se coucher entièrement.',
   hopOwn: (s, mag) => `Commencez par ${s}, son étoile la plus brillante (magnitude ${mag}) ; le reste de la figure est autour.`,
   hopFrom: (s, deg, fists) =>
-    `Son centre est à environ ${deg}° de ${s}, la plus proche des étoiles brillantes : environ ${fists} ${fists === '1' ? 'poing' : 'poings'} à bout de bras (un poing tendu couvre environ 10°).`,
+    `Son centre est à environ ${deg}° ${/^[aeiouyhâéèêîôAEIOUYHÂÉÈÊÎÔ]/.test(s) ? 'd’' : 'de '}${s}, la plus proche des étoiles brillantes : environ ${fists} ${fists === '1' ? 'poing' : 'poings'} à bout de bras (un poing tendu couvre environ 10°).`,
   hopTonight: (t, s, deg, dir, rel) =>
     `Ce soir à ${t}, ${s} est à ${deg}° de hauteur ${frToward(dir)} ; la constellation se trouve ${{ above: 'au-dessus', upperRight: 'en haut à droite', right: 'à droite', lowerRight: 'en bas à droite', below: 'en dessous', lowerLeft: 'en bas à gauche', left: 'à gauche', upperLeft: 'en haut à gauche' }[rel]} de l’étoile.`,
 };
