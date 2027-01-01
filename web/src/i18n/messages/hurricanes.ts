@@ -23,7 +23,7 @@ const fr = {
   noneHeading: 'Aucune tempête en cours',
   noneInSeason: 'C’est la saison des ouragans, mais le NHC ne suit aucune tempête en ce moment.',
   noneOutOfSeason:
-    'Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique est commence le 15 mai.',
+    'Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique commence le 15 mai.',
   basins: {
     Atlantic: 'Atlantique',
     'Eastern Pacific': 'Pacifique est',

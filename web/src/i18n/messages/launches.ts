@@ -417,7 +417,7 @@ const de: LaunchesMessages = {
   attempt: (p, n, y) => `${p}: ${n}. Startversuch im Jahr ${y}.`,
   aboutMission: 'Zur Mission (auf Englisch)',
   credit:
-    'Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Prüfen Sie beim Betreiber nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch).',
+    'Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Fragen Sie beim Startanbieter nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch).',
 };
 
 const fr: LaunchesMessages = {

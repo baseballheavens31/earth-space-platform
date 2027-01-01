@@ -23,7 +23,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Solo durante la totalidad, cuando el Sol está completamente tapado, se puede mirar sin protección. Vuelve a ponerte las gafas en cuanto reaparezca el primer punto brillante de Sol. | ☐ |
 | Brazilian Portuguese | Só durante a totalidade, quando o Sol está completamente coberto, é seguro olhar sem proteção. Coloque os óculos de volta assim que o primeiro ponto brilhante de Sol reaparecer. | ☐ |
-| German | Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setz die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt. | ☐ |
+| German | Nur während der Totalität, wenn die Sonne vollständig bedeckt ist, darf man ohne Schutz hinsehen. Setzen Sie die Brille wieder auf, sobald der erste helle Lichtpunkt zurückkehrt. | ☐ |
 | French | Ce n’est que pendant la totalité, quand le Soleil est entièrement caché, qu’on peut regarder sans protection. Remettez les lunettes dès que le premier point lumineux du Soleil réapparaît. | ☐ |
 
 ## Eclipse: no safe moment (annular)
@@ -113,7 +113,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | — | ☐ |
 | Brazilian Portuguese | — | ☐ |
 | German | — | ☐ |
-| French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique est commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
+| French | Hors saison, c’est normal. La saison cyclonique de l’Atlantique, Antilles comprises, va du 1er juin au 30 novembre ; celle du Pacifique commence le 15 mai. Une tempête tropicale a des vents soutenus de 63 km/h ou plus. À partir de 119 km/h, c’est un ouragan, classé de la catégorie 1 à la catégorie 5 (252 km/h ou plus) sur l’échelle de Saffir-Simpson. On parle d’ouragan majeur à partir de la catégorie 3. Le vent n’est pas le seul danger : la submersion marine et les inondations dues aux pluies font le plus de victimes. | ☐ |
 
 ## 2027 eclipse: heat and travel advice
 
@@ -123,7 +123,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | A principios de agosto, el Alto Egipto y Libia superan a menudo los 40 °C a mediodía. La totalidad es por la mañana, pero lleva agua y busca sombra. Parte de la franja cruza países a los que los gobiernos desaconsejan viajar, como Libia, Yemen y Somalia. Consulta las recomendaciones de viaje de tu gobierno antes de reservar. | ☐ |
 | Brazilian Portuguese | No início de agosto, o Alto Egito e a Líbia passam muitas vezes dos 40 °C ao meio-dia. A totalidade é de manhã, mas leve água e procure sombra. Parte da faixa cruza países para os quais os governos desaconselham viagens, como Líbia, Iêmen e Somália. Consulte as recomendações de viagem do seu governo antes de reservar. | ☐ |
-| German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber nehmen Sie Wasser und Schatten mit. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
+| German | Anfang August sind es in Oberägypten und Libyen mittags oft über 40 °C. Die Totalität ist vormittags, aber sorgen Sie für Wasser und Schatten. Teile des Pfads führen durch Länder, für die Regierungen von Reisen abraten, darunter Libyen, Jemen und Somalia. Prüfen Sie vor der Buchung die Reisehinweise Ihres Landes. | ☐ |
 | French | Début août, la Haute-Égypte et la Libye dépassent souvent 40 °C à midi. La totalité a lieu le matin, mais prévoyez de l’eau et de l’ombre. Une partie de la bande traverse des pays où les gouvernements déconseillent de se rendre, dont la Libye, le Yémen et la Somalie. Consultez les conseils aux voyageurs de votre pays avant de réserver. | ☐ |
 
 ## Eclipse: where to buy safe glasses
@@ -144,7 +144,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | El índice Kp va de 0 a 9 y mide cuánto se agita el campo magnético de la Tierra. Con Kp 5 o más hay tormenta geomagnética y las auroras bajan hacia latitudes medias; con Kp 7 o más pueden verse en lugares donde son raras. | ☐ |
 | Brazilian Portuguese | O índice Kp vai de 0 a 9 e mede o quanto o campo magnético da Terra está agitado. Com Kp 5 ou mais há tempestade geomagnética e as auroras descem para latitudes médias. No Brasil elas praticamente nunca são visíveis; quem quer ver precisa viajar para o extremo sul da América do Sul ou para o norte da Europa e da América do Norte. | ☐ |
 | German | Der Kp-Index reicht von 0 bis 9 und misst, wie stark das Erdmagnetfeld gestört ist. Ab Kp 5 herrscht ein geomagnetischer Sturm und Polarlichter reichen in mittlere Breiten; in Norddeutschland sind sie dann manchmal tief am Nordhorizont zu sehen, ab Kp 7 auch weiter südlich. | ☐ |
-| French | L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, elles restent rares et basses sur l’horizon nord, surtout à partir de Kp 7. | ☐ |
+| French | L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, on ne les voit que rarement, basses sur l’horizon nord, en général à partir de Kp 7. | ☐ |
 
 ## Site: not an official warning system
 
@@ -242,7 +242,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Datos de lanzamientos de [Launch Library 2, de The Space Devs](https://thespacedevs.com/llapi), copiados cada hora. Las horas de lanzamiento se retrasan a menudo: consulta a la empresa que lanza antes de desplazarte para verlo. Los satélites que ya están en órbita aparecen en [estaciones espaciales](/iss-tracker) (en inglés). | ☐ |
 | Brazilian Portuguese | Dados de lançamentos do [Launch Library 2, da The Space Devs](https://thespacedevs.com/llapi), copiados a cada hora. Os horários de lançamento mudam com frequência: confira com a empresa responsável antes de se deslocar para assistir. Os satélites já em órbita estão em [estações espaciais](/iss-tracker) (em inglês). | ☐ |
-| German | Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Prüfen Sie beim Betreiber nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch). | ☐ |
+| German | Startdaten von [Launch Library 2 von The Space Devs](https://thespacedevs.com/llapi), einmal pro Stunde kopiert. Startzeiten verschieben sich oft: Fragen Sie beim Startanbieter nach, bevor Sie zum Zuschauen anreisen. Satelliten, die schon im Orbit sind, finden Sie unter [Raumstationen](/iss-tracker) (auf Englisch). | ☐ |
 | French | Données de lancement de [Launch Library 2, de The Space Devs](https://thespacedevs.com/llapi), copiées toutes les heures. Les heures de lancement changent souvent : vérifiez auprès de l’opérateur avant de vous déplacer pour regarder. Les satellites déjà en orbite sont sur [stations spatiales](/iss-tracker) (en anglais). | ☐ |
 
 ## Sun today: never look at the Sun
@@ -465,7 +465,7 @@ For each language, check that the wording is natural, correct for the audience (
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro. La primera ola no suele ser la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato. | ☐ |
+| Spanish | Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro. La primera ola a menudo no es la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato. | ☐ |
 | Brazilian Portuguese | Uma série de ondas, quase sempre causada por um terremoto submarino, que pode inundar o litoral até bem longe da praia. A primeira onda muitas vezes não é a maior, e o perigo pode durar horas. Um tremor forte no litoral, ou o mar recuando muito mais que o normal, é um aviso natural: vá para um lugar alto imediatamente. | ☐ |
 | German | Eine Folge von Meereswellen, meist durch ein Seebeben ausgelöst, die Küsten weit ins Landesinnere überfluten kann. Die erste Welle ist oft nicht die größte, und die Gefahr kann Stunden andauern. Starkes Beben an der Küste oder ein ungewöhnlich weit zurückweichendes Meer sind natürliche Warnzeichen: Gehen Sie sofort auf höher gelegenes Gelände. | ☐ |
 | French | Une série de vagues, le plus souvent déclenchée par un séisme sous-marin, qui peut inonder les côtes loin à l’intérieur des terres. La première vague n’est souvent pas la plus haute, et le danger peut durer des heures. Une forte secousse sur la côte, ou une mer qui se retire anormalement loin, est une alerte naturelle : gagnez immédiatement les hauteurs. | ☐ |
@@ -490,7 +490,7 @@ For each language, check that the wording is natural, correct for the audience (
 | Spanish | Agáchate apoyándote en manos y rodillas, cúbrete bajo una mesa resistente o junto a una pared interior lejos de las ventanas, y sujétate hasta que pare el temblor. No salgas corriendo mientras tiembla. Si estás en la cama, quédate en ella y protégete la cabeza con la almohada. En la costa, si la sacudida es fuerte o larga, sube a un lugar alto después, por si llega un tsunami. | ☐ |
 | Brazilian Portuguese | Abaixe-se apoiando as mãos e os joelhos no chão, proteja-se embaixo de uma mesa resistente ou junto a uma parede interna longe das janelas e segure-se até o tremor parar. Não saia correndo durante o tremor. Se estiver na cama, fique nela e proteja a cabeça com o travesseiro. No litoral, se o tremor for forte ou longo, vá depois para um lugar alto, por causa do risco de tsunami. | ☐ |
 | German | Gehen Sie auf Hände und Knie, suchen Sie Deckung unter einem stabilen Tisch oder an einer Innenwand fern von Fenstern, und halten Sie sich fest, bis das Beben aufhört. Laufen Sie während des Bebens nicht ins Freie. Wenn Sie im Bett liegen, bleiben Sie dort und schützen Sie den Kopf mit dem Kissen. An der Küste gehen Sie nach einem starken oder langen Beben auf höher gelegenes Gelände, falls ein Tsunami kommt. | ☐ |
-| French | Mettez-vous à genoux sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami. | ☐ |
+| French | Mettez-vous à genoux en appui sur les mains, abritez-vous sous une table solide ou contre un mur intérieur loin des fenêtres, et agrippez-vous jusqu’à la fin des secousses. Ne sortez pas en courant pendant que ça tremble. Si vous êtes au lit, restez-y et protégez-vous la tête avec l’oreiller. Sur la côte, si la secousse est forte ou longue, gagnez ensuite les hauteurs en cas de tsunami. | ☐ |
 
 ## Earthquake risk FAQ: am I in an earthquake zone (translations add a pointer to the national authority or zones; check it)
 
@@ -615,9 +615,9 @@ For each language, check that the wording is natural, correct for the audience (
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish |  Atención a una caída brusca de 5 hPa en tres horas a partir del … a las 15:00, señal de una tormenta o de un frente fuerte. | ☐ |
-| Brazilian Portuguese |  Atenção a uma queda brusca de 5 hPa em três horas a partir de …, às 15:00, sinal de tempestade ou de uma frente forte. | ☐ |
-| German |  Achtung: Ab … gegen 15:00 Uhr fällt der Druck in drei Stunden um 5 hPa, ein Zeichen für einen Sturm oder eine kräftige Front. | ☐ |
+| Spanish |  Atención a una caída brusca de 5 hPa en tres horas a partir del … hacia las 15:00, señal de una tormenta o de un frente fuerte. | ☐ |
+| Brazilian Portuguese |  Atenção a uma queda brusca de 5 hPa em três horas a partir de …, por volta das 15:00, sinal de tempestade ou de uma frente forte. | ☐ |
+| German |  Achten Sie auf einen starken Druckabfall um 5 hPa in drei Stunden ab … gegen 15:00 Uhr, ein Zeichen für einen Sturm oder eine kräftige Front. | ☐ |
 | French |  Attention à une chute brutale de 5 hPa en trois heures à partir de …, vers 15:00, signe d’une tempête ou d’un front actif. | ☐ |
 
 ## Also to review (not safety)

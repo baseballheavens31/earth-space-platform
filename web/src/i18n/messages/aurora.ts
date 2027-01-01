@@ -83,7 +83,7 @@ const fr: AuroraMessages = {
   kpPeak: (kp, day) => `La prévision de la NOAA atteint Kp ${kp} le ${day}.`,
   words: { quiet: 'calme', unsettled: 'un peu agité', active: 'actif, juste sous le niveau de tempête', storm: (g) => `au niveau de tempête (G${g})` },
   kpExplain:
-    'L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, elles restent rares et basses sur l’horizon nord, surtout à partir de Kp 7.',
+    'L’indice Kp va de 0 à 9 et mesure à quel point le champ magnétique terrestre est perturbé. À partir de Kp 5, c’est une tempête géomagnétique et les aurores descendent vers les latitudes moyennes ; dans le nord de la France, on ne les voit que rarement, basses sur l’horizon nord, en général à partir de Kp 7.',
   tipsHeading: 'Comment voir une aurore',
   tips: [
     'Trouvez un endroit sombre avec une vue dégagée vers le pôle : le nord dans l’hémisphère Nord, le sud dans l’hémisphère Sud.',
