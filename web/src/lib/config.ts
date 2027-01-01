@@ -149,7 +149,9 @@ export const PUBLIC_SITE_URL: string = (
 ).replace(/\/$/, '');
 
 /** Where readers write to the site (privacy requests, corrections). Unset until the domain has a mailbox; the pages then leave the line out. */
-export const CONTACT_EMAIL: string | null = import.meta.env?.VITE_CONTACT_EMAIL || null;
+// hello@planetarynow.com forwards at IONOS; VITE_CONTACT_EMAIL still overrides it.
+export const CONTACT_EMAIL: string | null =
+  import.meta.env?.VITE_CONTACT_EMAIL || (siteConfig as { contactEmail?: string }).contactEmail || null;
 
 /** Open-Meteo historical archive (ERA5), CC BY 4.0, free for this non-commercial site. Fetched from the visitor's browser. */
 export const OPEN_METEO_ARCHIVE_BASE: string = import.meta.env?.VITE_OPEN_METEO_ARCHIVE_BASE ?? 'https://archive-api.open-meteo.com';

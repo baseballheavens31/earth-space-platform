@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
   const { data: priv } = await db.rpc('ops_vapid_private');
   const publicKey = Deno.env.get('VAPID_PUBLIC') ?? 'BOazWMBbqL_Bd5g1-a6g_THnOj1fEI-jhzcQr8I0F_X5MlIC3_RpRkSBAcVELSjFBVR2lTwqmpcf9NI8MbpVS6o';
   if (!priv) return new Response('Push key missing', { status: 500, headers: cors });
-  webpush.setVapidDetails('mailto:alerts@earth-space-platform.vercel.app', publicKey, priv as string);
+  webpush.setVapidDetails('mailto:hello@planetarynow.com', publicKey, priv as string);
 
   const send = async (s: { endpoint: string; p256dh: string; auth: string }, payload: Record<string, string>) => {
     try {

@@ -4,6 +4,7 @@
   "domainLive": true,
   "indexing": false,
   "langs": ["en"],
+  "contactEmail": "hello@planetarynow.com",
   "googleSiteVerification": "",
   "bingSiteVerification": ""
 }
