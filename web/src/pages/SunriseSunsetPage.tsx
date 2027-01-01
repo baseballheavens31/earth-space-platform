@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { sunDay } from '@esi/core/sky';
 import { MonthNav, useMonthParam } from '../components/MonthNav';
 import { PageHeader } from '../components/PageHeader';
@@ -14,6 +14,7 @@ import { SUN_MESSAGES } from '../i18n/messages/sun';
 import { cityName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
 import { TwinLink } from '../i18n/batches/t10Ui';
+import { useReady } from '../lib/prerender';
 
 const hm = (min: number) => `${Math.floor(min / 60)}h ${String(Math.round(min % 60)).padStart(2, '0')}m`;
 
@@ -24,11 +25,11 @@ export default function SunriseSunsetPage() {
   usePageTitle(m.pageTitle);
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
   const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const { year, month, go } = useMonthParam(localYearMonth(now, tz));
 
   const rows = useMemo(() => {

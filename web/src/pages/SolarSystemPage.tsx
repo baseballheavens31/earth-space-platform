@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { nextBestViewing, planetNow, PLANETS } from '@esi/core/solarsystem';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
@@ -10,6 +10,8 @@ import { constellationName } from '../i18n/constellationNames';
 import { PLANETS_NOW_MESSAGES } from '../i18n/messages/planetsNow';
 import { homePath, intlOf, longDate, SiteLink } from '../i18n/batches/t08Util';
 import { LATIN } from '../lib/constellations';
+import { useReady } from '../lib/prerender';
+import { PrerenderNote } from '../components/PlacePicker';
 
 const brightness = (mag: number) =>
   mag < -2 ? 'brilliant' : mag < 0 ? 'veryBright' : mag < 2 ? 'bright' : mag < 6 ? 'faint' : ('optics' as const);
@@ -22,8 +24,8 @@ export default function SolarSystemPage() {
   const m = PLANETS_NOW_MESSAGES[locale];
   usePageTitle(m.tab);
   const nowMs = useNow(10 * 60_000);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const day = new Date(nowMs).toISOString().slice(0, 10);
   const rows = useMemo(() => {
     if (!mounted) return [];
@@ -59,6 +61,7 @@ export default function SolarSystemPage() {
         <h2 id="now-heading" className="text-3xl">
           {m.nowHeading}
         </h2>
+        <PrerenderNote now={new Date(nowMs)} tz={null} />
         {!mounted ? (
           <p className="mt-2 text-muted">{m.calculating}</p>
         ) : (

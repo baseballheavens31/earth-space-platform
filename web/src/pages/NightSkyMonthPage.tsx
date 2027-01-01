@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { nightSkyMonth, type MonthEvent, type MonthEventKind } from '@esi/core/month';
 import { compassPoint } from '@esi/core/sky';
@@ -17,6 +17,7 @@ import { NIGHT_SKY_MESSAGES } from '../i18n/messages/nightSky';
 import { bodyName, listOf, toward } from '../i18n/batches/t07Format';
 import { constellationLabel } from '../i18n/batches/t07Sky';
 import { T07Faq } from '../i18n/batches/T07Faq';
+import { useReady } from '../lib/prerender';
 
 const KIND_COLOR: Record<MonthEventKind, string> = {
   quarter: '#8a94a6',
@@ -49,10 +50,10 @@ export default function NightSkyMonthPage() {
   usePageTitle(m.metaTitle);
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const { year, month, go } = useMonthParam(localYearMonth(now, tz));
 
   const sky = useMemo(() => {

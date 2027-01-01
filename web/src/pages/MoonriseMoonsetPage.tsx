@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { MonthNav, useMonthParam } from '../components/MonthNav';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -12,6 +12,7 @@ import { MOON_TIMES_MESSAGES } from '../i18n/messages/moonTimes';
 import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
 import { cityName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
+import { useReady } from '../lib/prerender';
 
 export default function MoonriseMoonsetPage() {
   const { locale, f } = useI18n();
@@ -21,11 +22,11 @@ export default function MoonriseMoonsetPage() {
   usePageTitle(m.metaTitle);
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
   const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const { year, month, go } = useMonthParam(localYearMonth(now, tz));
 
   const rows = useMemo(() => {

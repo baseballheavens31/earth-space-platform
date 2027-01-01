@@ -2053,6 +2053,27 @@ await step('earthquakes per year: typical-year table', async () => {
   expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
+await step('prerender: the browser drops the build-day note and keeps the place zone', async () => {
+  await go('/moon-phase-today?place=london');
+  await waitMain(/lit/);
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'no "Prepared for" note once the page runs in the browser');
+  expect(/Times are in (GMT|BST|UTC)/.test(await text('main')), 'place line names London’s zone');
+  await go('/cities/norway/oslo');
+  await page.waitForSelector('#city-clock');
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'city page shows the live clock, not the build note');
+});
+
+await step('live pages: explanations that do not wait for the data', async () => {
+  await go('/rocket-launch-schedule?place=new-york');
+  await waitMain(/Reading the schedule/);
+  expect(/instantaneous window/.test(await text('main')), 'launch window explained');
+  await go('/iss-tracker?place=london');
+  await waitMain(/How to see one/);
+  await go('/light-pollution?place=new-york');
+  await waitMain(/sky, about Bortle|Could not read the night-lights images/);
+  expect(!(await page.$$eval('main h2', (hs) => hs.some((h) => /Measuring night lights/.test(h.textContent ?? '')))), 'loading text is not a heading');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

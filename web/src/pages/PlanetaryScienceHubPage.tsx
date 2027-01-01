@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -104,10 +104,8 @@ export default function PlanetaryScienceHubPage() {
   const nowMs = useNow(30 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const lat = mounted ? place.lat : 40;
-  const lon = mounted ? place.lon : 0;
+  // The place's own sky: New York's in the prerendered HTML (lib/prerender.ts), the visitor's in the browser.
+  const { lat, lon } = place;
   const day = now.toISOString().slice(0, 10);
   const pos = useMemo(() => planetPositions(new Date(`${day}T12:00:00Z`), lat, lon, new Date(`${day}T00:00:00Z`)), [day, lat, lon]);
   const parade = useMemo(() => findParades(lat, lon, new Date(`${day}T12:00:00Z`), 400)[0] ?? null, [day, lat, lon]);
@@ -121,9 +119,9 @@ export default function PlanetaryScienceHubPage() {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
-      timeZone: mounted ? (place.tz ?? undefined) : 'UTC',
+      timeZone: place.tz ?? undefined,
     }).format(d);
-  const where = mounted ? place.name : 'mid-northern latitudes';
+  const where = place.name;
 
   return (
     <div>
