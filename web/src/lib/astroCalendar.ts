@@ -23,7 +23,7 @@ import { icsCalendar, type IcsEvent } from './ics';
 import { localMidnight } from './localDate';
 import { showerSlug } from './meteorShowerPages';
 import { retrogradeLoops } from './retrogradeLoops';
-import { moonPasses, planetPairings, sepWords } from './skyPairs';
+import { moonPasses, NAKED_EYE, planetPairings, sepWords } from './skyPairs';
 import type { Locale } from '../i18n/locales';
 import { formats } from '../i18n/format';
 import { ASTRO_CALENDAR_MESSAGES } from '../i18n/messages/astroCalendar';
@@ -37,6 +37,8 @@ import { constellationLabel } from '../i18n/batches/t07Sky';
 import { listWords as localList, planetName } from '../i18n/batches/t09Words';
 
 const DAY = 86_400_000;
+/** The Moon-pass scan's grid (moonPasses in skyPairs.ts). */
+const MOON_STEP = 3 * 3_600_000;
 
 /** The filter groups on the page, in the order the checkboxes show. */
 export const CAL_TYPES = ['moon', 'eclipse', 'meteors', 'seasons', 'planets', 'conjunctions'] as const;
@@ -96,6 +98,9 @@ export function yearBounds(year: number, tz: string): [Date, Date] {
   return [localMidnight(year, 1, 1, tz), localMidnight(year + 1, 1, 1, tz)];
 }
 
+/** Soonest first; ids break ties, so the order never depends on how the events were gathered. */
+export const byTime = (a: CalEvent, b: CalEvent) => a.time.getTime() - b.time.getTime() || a.id.localeCompare(b.id);
+
 /** The groups quick enough to work out while the page first draws (well under a tenth of a second together). */
 export const QUICK_TYPES: CalType[] = ['moon', 'eclipse', 'meteors', 'seasons', 'planets'];
 
@@ -107,10 +112,11 @@ export function astroCalendar(
   year: number,
   tz: string,
   types: readonly CalType[] = CAL_TYPES,
-  opts: { whereSeen?: boolean; locale?: Locale } = {},
+  opts: { whereSeen?: boolean; locale?: Locale; countries?: (body: 'solar' | 'lunar', peak: Date) => string[] } = {},
 ): CalEvent[] {
   const whereSeen = opts.whereSeen ?? true;
   const locale = opts.locale ?? 'en';
+  const countriesOf = opts.countries ?? eclipseCountries;
   const w = ASTRO_CALENDAR_MESSAGES[locale].words;
   const f = formats(locale);
   const en = locale === 'en';
@@ -181,7 +187,7 @@ export function astroCalendar(
 
   if (want.has('eclipse')) {
     for (const e of upcomingSolarEclipses(new Date(start.getTime() - 1), 4).filter((x) => inYear(x.peak))) {
-      const seenIn = whereSeen ? eclipseCountries('solar', e.peak) : [];
+      const seenIn = whereSeen ? countriesOf('solar', e.peak) : [];
       const seen = !whereSeen ? '' : w.solarSeen(ECLIPSE_CITIES.length, seenIn.length ? countries(seenIn) : null);
       out.push({
         id: uid(e.peak, `${e.kind}-solar-eclipse`),
@@ -194,7 +200,7 @@ export function astroCalendar(
       });
     }
     for (const e of upcomingLunarEclipses(new Date(start.getTime() - 1), 4).filter((x) => inYear(x.peak))) {
-      const seenIn = whereSeen ? eclipseCountries('lunar', e.peak) : [];
+      const seenIn = whereSeen ? countriesOf('lunar', e.peak) : [];
       const seen = !whereSeen ? w.lunarSeenQuick : w.lunarSeen(ECLIPSE_CITIES.length, seenIn.length ? countries(seenIn) : null);
       out.push({
         id: uid(e.peak, `${e.kind}-lunar-eclipse`),
@@ -281,9 +287,38 @@ export function astroCalendar(
     }
   }
 
-  if (want.has('conjunctions')) {
-    const from = new Date(start.getTime() - 2 * DAY);
-    for (const c of planetPairings(from, days + 4, PLANET_PAIR_DEG).filter((x) => inYear(x.date) && x.sunDeg >= GLARE_DEG))
+  if (want.has('conjunctions')) out.push(...conjunctionEvents(start, end, days, locale));
+
+  return out.sort(byTime);
+}
+/**
+ * Close conjunctions in [start, end): every planet pair and every Moon pass, or only one pair (`part.pair`, two
+ * NAKED_EYE ids), or only the Moon passing one planet (`part.moon`) over one stretch of the scan (`part.window`), so
+ * the scan can be split into small jobs that together give exactly the same events.
+ */
+function conjunctionEvents(
+  start: Date,
+  end: Date,
+  days: number,
+  locale: Locale,
+  part?: { pair?: string[]; moon?: string; window?: [stepFrom: number, stepTo: number] },
+): CalEvent[] {
+  const w = ASTRO_CALENDAR_MESSAGES[locale].words;
+  const f = formats(locale);
+  const en = locale === 'en';
+  const planet = (n: string) => planetName(n, locale);
+  const sepL = (d: number) => (en ? sepWords(d) : CONJUNCTIONS_MESSAGES[locale].sep(d, f.num));
+  const inYear = (t: Date) => t >= start && t < end;
+  const out: CalEvent[] = [];
+  const from = new Date(start.getTime() - 2 * DAY);
+  // A stretch [a, b] of the Moon scan's three-hour grid finds the passes whose closest grid step is a + 1 … b − 1
+  // (moonPasses needs a step on each side), so slowCalendar overlaps stretches by one step. Steps are whole eighths
+  // of a day, so the scan lands on exactly the same instants as the whole-year scan.
+  const win = part?.window;
+  const moonFrom = win ? new Date(from.getTime() + win[0] * MOON_STEP) : from;
+  const moonDays = win ? (win[1] - win[0]) / 8 : days + 4;
+  if (!part?.moon)
+    for (const c of planetPairings(from, days + 4, PLANET_PAIR_DEG, part?.pair).filter((x) => inYear(x.date) && x.sunDeg >= GLARE_DEG))
       out.push({
         id: uid(c.date, `${c.a}-${c.b}-conjunction`),
         type: 'conjunctions',
@@ -294,7 +329,10 @@ export function astroCalendar(
           : cap(CONJUNCTIONS_MESSAGES[locale].rowLine(sepL(c.sepDeg), false, c.sky, constellationLabel(c.constellation, locale)).slice(2)),
         path: '/planet-conjunctions',
       });
-    for (const c of moonPasses(from, days + 4, MOON_PASS_DEG).filter((x) => inYear(x.date) && x.sunDeg >= GLARE_DEG))
+  if (!part?.pair)
+    for (const c of moonPasses(moonFrom, moonDays, MOON_PASS_DEG, part?.moon ? [part.moon] : undefined).filter(
+      (x) => inYear(x.date) && x.sunDeg >= GLARE_DEG,
+    ))
       out.push({
         id: uid(c.date, `moon-${c.b}`),
         type: 'conjunctions',
@@ -303,10 +341,74 @@ export function astroCalendar(
         detail: w.moonPassDetail(sepL(c.sepDeg), c.sky),
         path: '/planet-conjunctions',
       });
-  }
-
-  return out.sort((a, b) => a.time.getTime() - b.time.getTime() || a.id.localeCompare(b.id));
+  return out;
 }
+
+/** One piece of slow work: calendar events, or one eclipse city that sees an eclipse (`seen` is body and peak time). */
+export type SlowPiece = CalEvent | { seen: string; country: string };
+
+/** How many stretches the Moon scan of each planet is cut into (about two months each). */
+const MOON_STRETCHES = 6;
+
+/**
+ * The slow part of astroCalendar (which of the eclipse cities see each eclipse, and the conjunction scan) as small
+ * jobs of a few milliseconds each (one eclipse city, one planet pair, the Moon and one planet over a stretch of the
+ * year), for runChunked, so a phone stays responsive while they run. `finish` turns all the jobs' pieces, in job
+ * order, and `quick` (astroCalendar(year, tz, QUICK_TYPES, { whereSeen: false, locale }), which the page already has)
+ * into exactly astroCalendar(year, tz, CAL_TYPES, { locale }).
+ */
+export function slowCalendar(
+  year: number,
+  tz: string,
+  locale: Locale = 'en',
+): { jobs: (() => SlowPiece[])[]; finish: (pieces: SlowPiece[], quick: CalEvent[]) => CalEvent[] } {
+  const [start, end] = yearBounds(year, tz);
+  const days = Math.ceil((end.getTime() - start.getTime()) / DAY);
+  const inYear = (t: Date) => t >= start && t < end;
+  const keyOf = (body: string, peak: Date) => `${body}|${peak.getTime()}`;
+  const eclipses: { body: 'solar' | 'lunar'; peak: Date }[] = [
+    ...upcomingSolarEclipses(new Date(start.getTime() - 1), 4)
+      .filter((x) => inYear(x.peak))
+      .map((e) => ({ body: 'solar' as const, peak: e.peak })),
+    ...upcomingLunarEclipses(new Date(start.getTime() - 1), 4)
+      .filter((x) => inYear(x.peak))
+      .map((e) => ({ body: 'lunar' as const, peak: e.peak })),
+  ];
+  const cityJobs = eclipses.flatMap(({ body, peak }) => {
+    let lunar: ReturnType<typeof upcomingLunarEclipses>[number] | undefined;
+    return ECLIPSE_CITIES.map((c) => (): SlowPiece[] => {
+      // The same lunar eclipse record as eclipseCountries uses, found once per eclipse.
+      if (body === 'lunar') lunar ??= upcomingLunarEclipses(new Date(peak.getTime() - DAY), 1)[0]!;
+      const sees = lunar ? lunarEclipseView(lunar, c.lat, c.lon).visibility !== 'none' : solarEclipseAt(peak, c.lat, c.lon) !== null;
+      return sees ? [{ seen: keyOf(body, peak), country: c.country }] : [];
+    });
+  });
+  const pairs = NAKED_EYE.flatMap((a, i) => NAKED_EYE.slice(i + 1).map((b) => [a, b]));
+  // The whole scan's steps 0 … n (moonPasses), cut at c1 < c2 < …; stretch i runs from one step before its cut, so
+  // together the stretches find the passes on steps 1 … n − 1 exactly once each, like the whole scan.
+  const n = (days + 4) * 8;
+  const cuts = Array.from({ length: MOON_STRETCHES + 1 }, (_, i) => Math.round((n * i) / MOON_STRETCHES));
+  const windows = cuts.slice(0, -1).map((a, i): [number, number] => [Math.max(0, a - 1), cuts[i + 1]!]);
+  const jobs: (() => SlowPiece[])[] = [
+    ...cityJobs,
+    ...pairs.map((pair) => (): SlowPiece[] => conjunctionEvents(start, end, days, locale, { pair })),
+    ...NAKED_EYE.flatMap((moon) => windows.map((window) => (): SlowPiece[] => conjunctionEvents(start, end, days, locale, { moon, window }))),
+  ];
+  const finish = (pieces: SlowPiece[], quick: CalEvent[]): CalEvent[] => {
+    const seen = new Map<string, string[]>();
+    const events: CalEvent[] = [];
+    for (const p of pieces) {
+      if ('seen' in p) seen.set(p.seen, [...(seen.get(p.seen) ?? []), p.country]);
+      else events.push(p);
+    }
+    const countries = (body: 'solar' | 'lunar', peak: Date) => [...new Set(seen.get(keyOf(body, peak)) ?? [])];
+    const eclipseEvents = astroCalendar(year, tz, ['eclipse'], { countries, locale });
+    return [...quick.filter((e) => e.type !== 'eclipse'), ...eclipseEvents, ...events].sort(byTime);
+  };
+  return { jobs, finish };
+}
+
+
 
 /**
  * Where an event links: eclipse pages are built for the next five years only, so an eclipse already past links to the

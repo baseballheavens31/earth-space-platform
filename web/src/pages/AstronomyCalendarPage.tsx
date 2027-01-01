@@ -25,9 +25,11 @@ import {
   PLANET_PAIR_DEG,
   nextUp,
   QUICK_TYPES,
+  slowCalendar,
   type CalEvent,
   type CalType,
 } from '../lib/astroCalendar';
+import { runChunked } from '../lib/chunked';
 import { downloadIcs } from '../lib/ics';
 import { localYearMonth } from '../lib/localDate';
 
@@ -97,9 +99,18 @@ export default function AstronomyCalendarPage() {
   const key = `${year}|${tz}|${locale}`;
   useEffect(() => {
     if (!mounted) return;
-    const id = setTimeout(() => setFull({ key, events: astroCalendar(year, tz, undefined, { locale }) }), 30);
-    return () => clearTimeout(id);
-  }, [mounted, key, year, tz, locale]);
+    // In slices of about 30 ms between frames (a second or more of work on a phone), so taps and scrolling are
+    // answered while it runs; the result is exactly astroCalendar(year, tz, CAL_TYPES, { locale }).
+    let cancel = () => {};
+    const id = setTimeout(() => {
+      const { jobs, finish } = slowCalendar(year, tz, locale);
+      cancel = runChunked(jobs, (pieces) => setFull({ key, events: finish(pieces, quick) }));
+    }, 30);
+    return () => {
+      clearTimeout(id);
+      cancel();
+    };
+  }, [mounted, key, year, tz, locale, quick]);
   const ready = full?.key === key;
   const events = ready ? full.events : quick;
 
