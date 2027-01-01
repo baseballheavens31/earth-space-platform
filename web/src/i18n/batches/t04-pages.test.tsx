@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '../../entry-server';
-import { T04_MESSAGES } from './t04';
+import { T04_MESSAGES } from './t04Messages';
 import { T04_WORDS } from './t04-shared';
 
 const text = async (path: string) => {

@@ -9,6 +9,7 @@ import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import {
   astroCalendar,
+  slowCalendar,
   byMonth,
   CAL_TYPE_LABEL,
   CAL_TYPES,
@@ -22,6 +23,7 @@ import {
   type CalEvent,
   type CalType,
 } from '../lib/astroCalendar';
+import { runChunked } from '../lib/chunked';
 import { downloadIcs } from '../lib/ics';
 import { localYearMonth } from '../lib/localDate';
 
@@ -87,9 +89,18 @@ export default function AstronomyCalendarPage() {
   const key = `${year}|${tz}`;
   useEffect(() => {
     if (!mounted) return;
-    const id = setTimeout(() => setFull({ key, events: astroCalendar(year, tz) }), 30);
-    return () => clearTimeout(id);
-  }, [mounted, key, year, tz]);
+    // In slices of about 30 ms between frames (a second or more of work on a phone), so taps and scrolling
+    // are answered while it runs; the result is the same as astroCalendar(year, tz).
+    let cancel = () => {};
+    const id = setTimeout(() => {
+      const { jobs, finish } = slowCalendar(year, tz);
+      cancel = runChunked(jobs, (pieces) => setFull({ key, events: finish(pieces, quick) }));
+    }, 30);
+    return () => {
+      clearTimeout(id);
+      cancel();
+    };
+  }, [mounted, key, year, tz, quick]);
   const ready = full?.key === key;
   const events = ready ? full.events : quick;
 

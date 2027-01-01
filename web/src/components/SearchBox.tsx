@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEv
 import { useNavigate } from 'react-router-dom';
 import { Clock, Search as SearchIcon } from 'lucide-react';
 import { parseMagnitudeIntent, searchDocs, type SearchDoc } from '@esi/core';
-import { STATIC_SEARCH_DOCS, KIND_LABEL } from '../lib/searchIndex';
+import { lazyValue } from '../lib/lazyValue';
 import { getEventsSnapshot, subscribeEvents } from '../lib/eventStore';
 import { formatMag, formatRelative } from '../lib/format';
 import { quakeLinkForMinMagnitude } from '../lib/feeds';
@@ -12,6 +12,15 @@ type Row =
   | { type: 'fill'; id: string; label: string; tag: string; text: string };
 
 const RECENT_KEY = 'esi.recentSearches';
+
+// The index holds every page's title and description (in five languages, through simpleRoutes), about
+// 2 MB of code: it is fetched the first time someone reaches for the search box, not on every page load.
+const searchIndex = lazyValue(
+  () => import('../lib/searchIndex'),
+  (m) => ({ docs: m.STATIC_SEARCH_DOCS, labels: m.KIND_LABEL }),
+);
+const getIndex = () => searchIndex.get();
+const loadIndex = () => void searchIndex.load().catch(() => null);
 
 function loadRecent(): string[] {
   try {
@@ -54,6 +63,7 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const events = useSyncExternalStore(subscribeEvents, getEventsSnapshot, getEventsSnapshot);
+  const index = useSyncExternalStore(searchIndex.subscribe, getIndex, getIndex);
 
   const trimmed = q.trim();
 
@@ -81,12 +91,12 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
       subtitle: formatRelative(e.occurredAt),
       href: `/earthquakes/${e.providerEventId}`,
     }));
-    const hits = searchDocs(trimmed, [...STATIC_SEARCH_DOCS, ...eventDocs], 8);
+    const hits = searchDocs(trimmed, [...(index?.docs ?? []), ...eventDocs], 8);
     for (const h of hits) {
-      out.push({ type: 'link', id: h.doc.id, label: h.doc.title, sub: h.doc.subtitle, tag: KIND_LABEL[h.doc.kind], href: h.doc.href });
+      out.push({ type: 'link', id: h.doc.id, label: h.doc.title, sub: h.doc.subtitle, tag: index?.labels[h.doc.kind] ?? 'Earthquake', href: h.doc.href });
     }
     return out;
-  }, [trimmed, events]);
+  }, [trimmed, events, index]);
 
   const activeIndex = Math.min(active, Math.max(rows.length - 1, 0));
 
@@ -124,7 +134,9 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
     }
   }
 
-  const showEmpty = open && trimmed.length > 0 && rows.length === 0;
+  // Until the index has arrived (a moment after the first tap), an empty list is not yet "no match".
+  const showEmpty = open && trimmed.length > 0 && rows.length === 0 && index !== null;
+  const showLoading = open && trimmed.length > 0 && rows.length === 0 && index === null;
 
   return (
     <div
@@ -153,12 +165,17 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
           spellCheck={false}
           value={q}
           placeholder={placeholder ?? 'Search earthquakes and concepts'}
+          onPointerDown={loadIndex}
           onChange={(e) => {
+            loadIndex();
             setQ(e.target.value);
             setActive(0);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            loadIndex();
+            setOpen(true);
+          }}
           onKeyDown={onKeyDown}
           className={`w-full rounded-xl border border-border bg-surface pl-10 pr-4 text-text placeholder:text-muted focus:border-accent ${
             large ? 'py-3.5 text-lg' : 'py-2 text-base'
@@ -166,7 +183,7 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
         />
       </div>
 
-      {open && (rows.length > 0 || showEmpty) && (
+      {open && (rows.length > 0 || showEmpty || showLoading) && (
         <div className="absolute left-0 right-0 z-50 mt-2 max-h-[70vh] overflow-auto rounded-xl border border-border bg-surface-2 shadow-2xl">
           {rows.length > 0 && (
             <ul id={`${listId}-list`} role="listbox" aria-label="Search results" className="py-1">
@@ -194,6 +211,11 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
                 </li>
               ))}
             </ul>
+          )}
+          {showLoading && (
+            <div role="status" className="p-4 text-sm text-muted">
+              Searching…
+            </div>
           )}
           {showEmpty && (
             <div role="status" className="p-4 text-sm text-muted">

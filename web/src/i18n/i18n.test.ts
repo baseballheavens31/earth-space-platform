@@ -41,7 +41,7 @@ import { constellationListRoute, constellationRoutes } from '../lib/constellatio
 import { CONSTELLATION_MESSAGES } from './messages/constellation';
 import { CONSTELLATION_NAME_COUNT } from './constellationNames';
 import { nightSkyMonth } from '@esi/core/month';
-import { T09_MESSAGES } from './batches/t09';
+import { T09_MESSAGES } from './batches/t09Messages';
 
 const from = new Date('2026-12-26T00:00:00Z');
 const ROUTES = [
