@@ -66,7 +66,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 162 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 164 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -577,7 +577,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 90 : 72), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 92 : 72), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -2034,12 +2034,16 @@ await step('growing degree days: station totals, month table and calculator', as
   await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
   await go('/growing-degree-days?place=london');
   await waitMain(/none reporting near London/, 30000);
+});
+
 await step('largest earthquakes: answer, filters and table', async () => {
   await go('/largest-earthquakes');
   await waitMain(/largest ever measured/);
   expect((await page.$$eval('h1', (h) => h.length)) === 1, 'one h1');
   expect(/magnitude 9\.5/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'direct answer names the 9.5');
   await page.waitForFunction(() => document.querySelectorAll('main [aria-pressed]').length >= 6 || /unavailable/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+});
+
 await step('earthquakes per year: typical-year table', async () => {
   await go('/earthquakes-per-year');
   await waitMain(/The short answer/);
