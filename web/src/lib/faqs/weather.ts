@@ -44,6 +44,10 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'How is wind chill calculated?',
       a: 'From air temperature and wind speed, for temperatures of 10 °C (50 °F) and below. Wind strips away the thin layer of warm air next to your skin. Wind chill does not cool objects below the air temperature.',
     },
+    {
+      q: 'How long does it take to get frostbite?',
+      a: 'It depends on the temperature and the wind. On the US National Weather Service chart, 0 °F (-18 °C) with a 15 mph (24 km/h) wind gives a wind chill of -19 °F (-28 °C), and exposed skin can freeze in about 30 minutes; at -10 °F (-23 °C) with a 30 mph (48 km/h) wind it takes about 10 minutes. Cover all skin and get medical help for skin that stays numb, hard or blistered.',
+    },
   ],
   '/dew-point': [
     {

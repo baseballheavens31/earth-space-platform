@@ -1,13 +1,10 @@
 /** Wind chill and heat index, the formulas the US National Weather Service and Environment Canada use. */
+import { frostbiteBand, windChillC } from './windChill';
 export const cToF = (c: number) => (c * 9) / 5 + 32;
 export const fToC = (f: number) => ((f - 32) * 5) / 9;
 
 /** Wind chill (°C) from air temperature (°C) and wind at 10 m (km/h). Defined at 10 °C or colder, wind above 4.8 km/h. */
-export function windChill(tC: number, windKmh: number): number | null {
-  if (tC > 10 || windKmh <= 4.8) return null;
-  const v = windKmh ** 0.16;
-  return 13.12 + 0.6215 * tC - 11.37 * v + 0.3965 * tC * v;
-}
+export const windChill = windChillC;
 
 /** Heat index (°F) from temperature (°F) and relative humidity (%), NWS Rothfusz regression with its adjustments. */
 export function heatIndexF(t: number, rh: number): number | null {
@@ -39,6 +36,13 @@ export const heatLevel = (hiF: number): HeatLevel | null =>
   hiF >= 125 ? 'extremeDanger' : hiF >= 103 ? 'danger' : hiF >= 90 ? 'extremeCaution' : hiF >= 80 ? 'caution' : null;
 
 export type ColdLevel = 'cold' | 'frost30' | 'frost10' | 'frost5';
-/** Frostbite on exposed skin: Environment Canada wind chill bands (°C). */
-export const coldLevel = (wcC: number): ColdLevel | null =>
-  wcC <= -48 ? 'frost5' : wcC <= -40 ? 'frost10' : wcC <= -28 ? 'frost30' : wcC <= -10 ? 'cold' : null;
+/**
+ * Frostbite on exposed skin: the NWS chart's 30, 10 and 5 minute bands, from the frostbite time at this temperature and
+ * wind (see windChill.ts); without a band, a wind chill of -10 °C or colder is "uncomfortably cold".
+ */
+export function coldLevel(tC: number, kmh: number): ColdLevel | null {
+  const wc = windChillC(tC, kmh);
+  if (wc == null) return null;
+  const b = frostbiteBand(tC, kmh);
+  return b === 5 ? 'frost5' : b === 10 ? 'frost10' : b === 30 ? 'frost30' : wc <= -10 ? 'cold' : null;
+}
