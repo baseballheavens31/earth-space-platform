@@ -74,7 +74,7 @@ export function MonthPlanets({ look, locale, month }: { look: Look; locale: Loca
   const t = LOOK_FOR_MESSAGES[locale];
   const planetName = (p: string) => MONTH_MESSAGES[locale].planets[p as keyof (typeof MONTH_MESSAGES)['en']['planets']] ?? p;
   return (
-    <section aria-labelledby="planets-month-heading" className="mt-10">
+    <section className="mt-10">
       <h3 id="planets-month-heading" className="font-display text-xl">
         {t.planetsHeading(month)}
       </h3>

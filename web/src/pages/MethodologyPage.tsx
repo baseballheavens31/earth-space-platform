@@ -97,12 +97,12 @@ function SourcesTable() {
                 <td className="py-2 pr-3">{LICENCE_WORDS[s.licence][locale]}</td>
                 <td className="py-2 pr-3">{FREQ_WORDS[s.freq][locale]}</td>
                 <td className="py-2">
-                  <ul className="m-0 list-none space-y-0.5 p-0">
+                  <ul className="m-0 list-none space-y-1 p-0">
                     {s.pages.map((p) => {
                       const to = (locale === 'en' ? null : twinFor(p, locale)) ?? p;
                       return (
                         <li key={p}>
-                          <Link to={to}>{to}</Link>
+                          <Link to={to} className="inline-block py-0.5">{to}</Link>
                         </li>
                       );
                     })}

@@ -34,7 +34,7 @@ function BiggestToday() {
     d ? new Intl.DateTimeFormat(intl, { timeZone: tz, hour: 'numeric', minute: '2-digit', ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }) }).format(d) : '—';
   const shown = new Intl.DateTimeFormat(intl, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${day}T12:00:00Z`));
   return (
-    <section id="cities-today" data-day={day} aria-labelledby="cities-today-heading" className="mt-8">
+    <section id="cities-today" data-day={day} className="mt-8">
       <h2 id="cities-today-heading" className="text-2xl">
         {m.hubHeading}
       </h2>
@@ -55,7 +55,7 @@ function BiggestToday() {
             {rows.map(({ c, s }) => (
               <tr key={c.slug} className="border-t border-border">
                 <th scope="row" className="py-2 pr-6 font-medium">
-                  <Link to={cityPath(c.slug, locale)}>{cityNameIn(c, locale)}</Link>
+                  <Link to={cityPath(c.slug, locale)} className="underline underline-offset-2">{cityNameIn(c, locale)}</Link>
                   <span className="text-sm font-normal text-muted">, {c.region ?? countryIn(c.country, locale)}</span>
                 </th>
                 <td className="py-2 pr-6">{clock(s.sunrise, c.tz)}</td>

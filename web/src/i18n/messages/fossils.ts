@@ -81,7 +81,7 @@ const en: FossilMessages = {
   home: 'Home',
   crumbParent: 'Rocks under me',
   crumb: 'Fossils near me',
-  title: 'Fossils found near me',
+  title: 'Fossils near me',
   lede: 'Fossils scientists have found and recorded within about 35 miles of you, from the Paleobiology Database: what kinds of life, how old, and the nearest finds.',
   loading: 'Searching fossil records…',
   unavailable: 'Fossil records are unavailable',

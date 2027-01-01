@@ -77,7 +77,7 @@ export default function FossilsNearMePage() {
   const { locale, f } = useI18n();
   const t = FOSSIL_MESSAGES[locale];
   const en = locale === 'en';
-  usePageTitle(en ? 'Fossils found near me' : t.metaTitle);
+  usePageTitle(en ? 'Fossils near me: sites to visit and what lived here' : t.metaTitle);
   const age = (ma: number | null) =>
     en
       ? ageText(ma)

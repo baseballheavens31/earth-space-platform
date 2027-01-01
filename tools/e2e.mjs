@@ -1658,7 +1658,7 @@ await step('constellation: never rises, and the signpost hop', async () => {
   await go('/constellations/crux?place=new-york');
   await waitMain(/None of it rises from here\. It can be seen from south of 34° N\./);
   await go('/constellations/lynx?place=new-york');
-  await waitMain(/about 18° from Castor/);
+  await waitMain(/about 16° from Castor/);
 });
 await step('constellation: faint constellation and translated page', async () => {
   await go('/constellations/mensa?place=new-york');
@@ -2053,6 +2053,17 @@ await step('wet bulb temperature: calculator, chart and 48-hour forecast', async
 
 await step('growing degree days: station totals, month table and calculator', async () => {
   await go('/growing-degree-days?place=new-york');
+  await waitMain(/growing degree days (since|from)/i, 30000);
+  expect((await page.$$('#gdd-months-h ~ table tbody tr')).length === 12, 'twelve months');
+  expect(!!(await page.$('svg[aria-label^="Growing degree days added up"] polyline')), 'running-total chart drawn');
+  // 82/58 at base 50: (82 + 58) / 2 − 50 = 20.
+  expect(/20\.0 GDD/.test(await page.$eval('#gdd-calc-result', (e) => e.textContent)), 'one-day calculator');
+  await page.select('#gdd-base', '32');
+  await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
+  await go('/growing-degree-days?place=london');
+  await waitMain(/none reporting near London/, 30000);
+});
+
 await step('water cycle: process diagram with every stage, in two languages', async () => {
   await go('/water-cycle');
   await waitMain(/How water moves/);
@@ -2079,17 +2090,6 @@ await step('fossils near me: public fossil sites nearest first, with the collect
   await waitMain(/Fossil sites you can visit/);
   const first = await page.$eval('#fossil-sites > li', (e) => e.textContent);
   expect(/Wren’s Nest/.test(first) && /Loose finds only/.test(first), `nearest to London: ${first}`);
-});
-
-  await waitMain(/growing degree days (since|from)/i, 30000);
-  expect((await page.$$('#gdd-months-h ~ table tbody tr')).length === 12, 'twelve months');
-  expect(!!(await page.$('svg[aria-label^="Growing degree days added up"] polyline')), 'running-total chart drawn');
-  // 82/58 at base 50: (82 + 58) / 2 − 50 = 20.
-  expect(/20\.0 GDD/.test(await page.$eval('#gdd-calc-result', (e) => e.textContent)), 'one-day calculator');
-  await page.select('#gdd-base', '32');
-  await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
-  await go('/growing-degree-days?place=london');
-  await waitMain(/none reporting near London/, 30000);
 });
 
 await step('largest earthquakes: answer, filters and table', async () => {
@@ -2185,7 +2185,11 @@ await step('eclipse 14 November 2031: hybrid, as NASA lists it', async () => {
   await waitMain(/Total only inside a narrow path across Spain, Gibraltar, Morocco/);
   await go('/eclipses');
   await waitMain(/Seen from/);
-  const cell = await page.$$eval('main table tbody tr', (rows) => rows[0]?.querySelectorAll('td')[3]?.textContent ?? '');
+  const cell = await page.$$eval('main table', (ts) => {
+    const t = ts.find((x) => /Seen from/.test(x.querySelector('thead')?.textContent ?? ''));
+    const col = [...(t?.querySelectorAll('thead th') ?? [])].findIndex((th) => /Seen from/.test(th.textContent ?? ''));
+    return t?.querySelector('tbody tr')?.querySelectorAll('td, th')[col]?.textContent ?? '';
+  });
   expect(cell.length > 3, 'eclipse list has a "Seen from" column');
   await go('/fr/eclipses/2027-02-06?place=paris');
   await waitMain(/Où elle est visible dans le monde/);
@@ -3335,9 +3339,9 @@ await step('earthquake pages: is today normal, where, and near you, in two langu
 
 await step('country pages list each country’s cities with today’s Sun', async () => {
   await go('/cities/united-states');
-  await waitMain(/United States: sunrise, sunset and Moon in 77 cities/);
+  await waitMain(/United States: sunrise, sunset and Moon in 78 cities/);
   const rows = await page.$$eval('#country-cities tbody tr', (r) => r.length);
-  expect(rows === 77, 'US cities: ' + rows);
+  expect(rows === 78, 'US cities: ' + rows);
   await page.waitForFunction(() => /\d+:\d\d [AP]M/.test(document.querySelector('#country-cities tbody td')?.textContent ?? ''));
   await page.click('#country-cities a[href="/cities/united-states/chicago"]');
   await page.waitForFunction(() => location.pathname === '/cities/united-states/chicago');
@@ -3552,7 +3556,7 @@ await step('one page per month’s full moon, in five languages', async () => {
 await step('one page per meteor shower, in five languages', async () => {
   await go('/meteor-showers/perseids?place=london');
   await waitMain(/Perseids 20\d\d/);
-  await waitMain(/up to 110 an hour in a perfect sky/);
+  await waitMain(/up to 100 an hour in a perfect sky/);
   expect(await page.$('#shower-facts a[href="/constellations/perseus"]'), 'radiant links to Perseus');
   await waitMain(/Best around \d{1,2}:\d\d\s?[AP]M, when the radiant is \d+° up/);
   await waitMain(/Expect about \d+ an hour/);

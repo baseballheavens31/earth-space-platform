@@ -139,7 +139,7 @@ export default function RadarPage() {
           The colours are reflectivity in dBZ, on the standard National Weather Service scale: each step of 5 dBZ is one shade. The rain rates are rough (they
           assume ordinary raindrops) and are rates while it lasts, not totals.
         </p>
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto" role="region" tabIndex={0} aria-label="Radar colour key">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">Radar colour key: colour, reflectivity, what it usually means and the rain rate</caption>
             <thead>
