@@ -1948,6 +1948,28 @@ await step('translations t14: people in space', async () => {
   await waitMain(/Par agence : /);
 });
 
+await step('astronomy calendar in Spanish', async () => {
+  await go('/es/calendario-astronomico?place=madrid');
+  await waitMain(/Calendario astronómico 20\d\d/);
+  await waitMain(/Se muestran \d+ de \d+ eventos/);
+  const t = await mainText();
+  expect(/Equinoccio de marzo/.test(t) && /Luna llena: /.test(t) && /Lluvia de estrellas: máximo de las /.test(t), 'translated event kinds');
+  expect(!!(await page.$('li button[aria-label^="Añadir al calendario"]')), 'translated add button label');
+});
+
+await step('my places in French (noindex)', async () => {
+  await go('/fr/mes-lieux');
+  await waitMain(/Mes lieux/);
+  expect(!!(await page.$('meta[name="robots"][content*="noindex"]')), 'noindex');
+});
+
+await step('search: index loads on first use and finds a page', async () => {
+  await go('/coverage');
+  await page.keyboard.press('/');
+  await page.keyboard.type('wind chill');
+  await page.waitForFunction(() => /Feels-like temperature/i.test(document.querySelector('[role=listbox]')?.textContent ?? ''), { timeout: 10000 });
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
