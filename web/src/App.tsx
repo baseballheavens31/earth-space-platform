@@ -8,6 +8,7 @@ import { T12_ROUTES } from './i18n/batches/t12.routes';
 import { T09_ROUTES } from './i18n/batches/t09Routes';
 import { T10_ALIASES } from './i18n/batches/t10';
 // translation batches
+import { T13_ROUTES } from './i18n/batches/t13Routes';
 import { T08_ROUTES } from './i18n/batches/t08Routes';
 import { T07_ROUTES } from './i18n/batches/t07.routes';
 import { t06Routes } from './i18n/batches/t06';
@@ -551,6 +552,7 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
   // translation batches
+  ...T13_ROUTES,
   ...T12_ROUTES,
   ...T09_ROUTES,
   ...T08_ROUTES,

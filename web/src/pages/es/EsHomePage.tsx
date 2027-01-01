@@ -4,6 +4,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { T13_CARDS } from '../../i18n/batches/t13';
 import { T12_CARDS } from '../../i18n/batches/t12';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
 import { T09_HUB } from '../../i18n/batches/t09';
@@ -166,6 +167,7 @@ const PAGES = [
     text: 'La probabilidad de ver una aurora esta noche y cómo está el campo magnético de la Tierra.',
   },
   // translation batches
+  ...T13_CARDS.es,
   ...T12_CARDS.es,
   ...T09_HUB.es,
   ...T10_HUB.es,

@@ -1,3 +1,4 @@
+import { twinFor } from '../i18n/twins';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { LocateFixed } from 'lucide-react';
@@ -95,7 +96,12 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
         {shown}
       </h2>
       <p className="mt-1 text-sm text-muted">
-        {m.coords(f.num(Math.abs(place.lat), 2), place.lat >= 0 ? m.north : m.south, f.num(Math.abs(place.lon), 2), place.lon >= 0 ? m.east : m.west)}{' '}
+        {m.coords(
+          f.num(Math.abs(place.lat), 2),
+          place.lat >= 0 ? m.north : m.south,
+          f.num(Math.abs(place.lon), 2),
+          place.lon >= 0 ? m.east : m.west,
+        )}{' '}
         {m.timesIn(zone)}
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -172,11 +178,7 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
           {geoMsg}
         </p>
       )}
-      {place.id === 'custom' && (
-        <p className="mt-2 text-sm text-muted">
-          {m.privacy}
-        </p>
-      )}
+      {place.id === 'custom' && <p className="mt-2 text-sm text-muted">{m.privacy}</p>}
     </section>
   );
 }
@@ -187,7 +189,8 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
   const m = common.picker;
   const label = (p: { name: string; id?: string }) => (p.id ? cityName(p.name, locale) : p.name);
   const [list, setList] = useState<SavedPlace[] | null>(null);
-  const onMyPlaces = useLocation().pathname === '/my-places';
+  const myPlaces = locale === 'en' ? '/my-places' : (twinFor('/my-places', locale) ?? '/my-places');
+  const onMyPlaces = useLocation().pathname === myPlaces;
   useEffect(() => {
     setList(loadSaved());
     return onSavedChange(() => setList(loadSaved()));
@@ -210,7 +213,12 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
             {label(p)}
             {i === 0 && <span className="text-muted">{m.defaultMark}</span>}
           </button>
-          <button type="button" onClick={() => storeSaved(list.filter((x) => x !== p))} aria-label={m.remove(label(p))} className="border-l border-border px-2 py-1 text-muted hover:text-text">
+          <button
+            type="button"
+            onClick={() => storeSaved(list.filter((x) => x !== p))}
+            aria-label={m.remove(label(p))}
+            className="border-l border-border px-2 py-1 text-muted hover:text-text"
+          >
             ×
           </button>
         </span>
@@ -221,12 +229,16 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
         </button>
       )}
       {current && list[0] !== current && (
-        <button type="button" onClick={() => storeSaved([current, ...list.filter((x) => x !== current)])} className="rounded-full border border-dashed border-border px-3 py-1">
+        <button
+          type="button"
+          onClick={() => storeSaved([current, ...list.filter((x) => x !== current)])}
+          className="rounded-full border border-dashed border-border px-3 py-1"
+        >
           {m.makeDefault(label(current))}
         </button>
       )}
       {list.length > 0 && !onMyPlaces && (
-        <Link to="/my-places" className="px-1">
+        <Link to={myPlaces} className="px-1">
           {m.seeAll}
         </Link>
       )}

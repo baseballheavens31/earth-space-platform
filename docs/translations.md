@@ -40,6 +40,7 @@ Plans: Spanish audit and plan, and the Brazilian Portuguese plan (Claude Docs li
 - Eclipse event pages (every eclipse in the next five years): /es/eclipses/<date>, /pt/eclipses/<date>, with Brazilian and Latin American cities and local formats.
 - /pt home and /pt/eclipses list (new); the five hand-written Spanish pages (unchanged, now driven by the same table).
 - Batch t01 (all four languages; entries in `web/src/i18n/batches/t01*.ts`): asteroid impact calculator, 500 rule/NPF calculator, barometric pressure, bright satellites, brightest stars, carbon cycle, asteroids passing Earth, climate (CO₂, temperature, sea ice). Translated pages now show their own FAQ (`t01Faqs.ts`) under a translated heading.
+- Batch t13 (entries in `web/src/i18n/batches/t13*.ts`): astronomy calendar (/es/calendario-astronomico, /pt/calendario-astronomico, /de/astronomie-kalender, /fr/calendrier-astronomique; event words and the .ics file text in `messages/astroCalendar.ts`, event IDs stay English so re-imports update the same entries) and My places (/es/mis-lugares, /pt/meus-lugares, /de/meine-orte, /fr/mes-lieux; noindex in every language through `noindex` in its message file, which `lib/simpleRoutes.ts` passes on). Not translated yet: /for-teachers (long lesson texts) and the wildfire hotspots section (/wildfires has no twins).
 - Shared: place picker, skip link, language switch.
 
 ## Needs native review before going public

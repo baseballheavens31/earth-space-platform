@@ -28,6 +28,7 @@ import type { RouteMeta } from './routeMeta';
 import { T12_PAGES } from '../i18n/batches/t12.meta';
 import { T10_SIMPLE } from '../i18n/batches/t10';
 // translation batches
+import { T13_PAGES } from '../i18n/batches/t13Pages';
 import { T08_PAGES } from '../i18n/batches/t08Meta';
 import { T06_SIMPLE } from '../i18n/batches/t06Routes';
 import { T04_SIMPLE } from '../i18n/batches/t04';
@@ -36,7 +37,7 @@ import { T05_PAGES } from '../i18n/batches/t05Pages';
 import { T03_PAGES } from '../i18n/batches/t03Meta';
 import { T01_PAGES } from '../i18n/batches/t01Pages';
 
-type Meta = { path: string; metaTitle: string; description: string };
+type Meta = { path: string; metaTitle: string; description: string; noindex?: boolean };
 /** [messages, English page already listed in routeMeta?] */
 const PAGES: [Record<Locale, Meta>, boolean][] = [
   [ECLIPSE_2027_MESSAGES, false],
@@ -69,6 +70,7 @@ const PAGES: [Record<Locale, Meta>, boolean][] = [
   // The support page exists only once there is a tip link.
   ...(import.meta.env?.VITE_TIP_URL ? ([[SUPPORT_MESSAGES, false]] as [Record<Locale, Meta>, boolean][]) : []),
   // translation batches
+  ...T13_PAGES,
   ...T12_PAGES,
   ...T11_PAGES,
   ...T07_SIMPLE,
@@ -84,5 +86,6 @@ export const simpleRoutes = (): RouteMeta[] =>
       title: msgs[l].metaTitle,
       description: msgs[l].description,
       ...(l === 'en' ? {} : { lang: l }),
+      ...(msgs[l].noindex ? { noindex: true } : {}),
     })),
   );
