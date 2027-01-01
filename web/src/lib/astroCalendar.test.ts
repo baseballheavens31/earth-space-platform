@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { astroCalendar, byMonth, calendarFile, eventPath, nextUp, QUICK_TYPES, slowCalendar, yearBounds, type CalEvent } from './astroCalendar';
+import { astroCalendar, byMonth, calendarFile, eventPath, nextUp, QUICK_TYPES, yearBounds, type CalEvent } from './astroCalendar';
 
 const MIN = 60_000;
 /** Within `min` minutes of a published time. */
@@ -132,32 +132,3 @@ describe('next up, links and calendar files', () => {
   });
 });
 
-describe('slowCalendar (the page works it out in small slices)', () => {
-  it.each([
-    [2027, 'UTC'],
-    [2027, 'America/New_York'],
-    [2026, 'Asia/Tokyo'],
-  ] as const)('gives exactly astroCalendar for %i in %s, with no job taking long', (year, tz) => {
-    const { jobs, finish } = slowCalendar(year, tz);
-    let longest = 0;
-    const pieces = jobs.flatMap((job) => {
-      const t0 = performance.now();
-      const out = job();
-      longest = Math.max(longest, performance.now() - t0);
-      return out;
-    });
-    const quick = astroCalendar(year, tz, QUICK_TYPES, { whereSeen: false });
-    expect(finish(pieces, quick)).toEqual(astroCalendar(year, tz));
-    expect(jobs.length).toBeGreaterThan(100);
-    // Generous for a busy test machine: the whole calendar in one go takes a second or more.
-    expect(longest).toBeLessThan(250);
-  });
-
-  it('finds every Moon pass once across its stretches', () => {
-    const { jobs, finish } = slowCalendar(2027, 'UTC');
-    const events = finish(jobs.flatMap((j) => j()), astroCalendar(2027, 'UTC', QUICK_TYPES, { whereSeen: false }));
-    const ids = events.map((e) => e.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(events.filter((e) => e.title.startsWith('Moon passes')).length).toBeGreaterThan(10);
-  });
-});

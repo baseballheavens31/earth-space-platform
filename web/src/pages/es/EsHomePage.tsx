@@ -4,6 +4,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useSpanish } from '../../lib/es';
 import { EsNote } from './EsShared';
+import { T13_CARDS } from '../../i18n/batches/t13';
 import { T12_CARDS } from '../../i18n/batches/t12';
 import { T14_CARDS } from '../../i18n/batches/t14';
 import { monthOfDate, monthPath } from '../../lib/monthRoundup';
@@ -168,6 +169,7 @@ const PAGES = [
   },
   // translation batches
   ...T14_CARDS.es,
+  ...T13_CARDS.es,
   ...T12_CARDS.es,
   ...T09_HUB.es,
   ...T10_HUB.es,

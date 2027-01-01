@@ -9,6 +9,7 @@ import { SPACE } from './space';
 import { WEATHER } from './weather';
 import { TOOLS } from './tools';
 import { T14_FAQS } from '../../i18n/batches/t14';
+import { T13_FAQS } from '../../i18n/batches/t13';
 import { T12_FAQS } from '../../i18n/batches/t12';
 import { T09_FAQS } from '../../i18n/batches/t09Faqs';
 import { T10_FAQS } from '../../i18n/batches/t10';
@@ -23,6 +24,7 @@ export const FAQS: Record<string, Faq[]> = {
   ...TOOLS,
   // translation batches
   ...T14_FAQS,
+  ...T13_FAQS,
   ...T12_FAQS,
   ...T09_FAQS,
   ...T10_FAQS,

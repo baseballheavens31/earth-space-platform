@@ -15,21 +15,20 @@ import { fetchAuroraAt } from '../lib/cache';
 import { NWS_BASE, OPEN_METEO_FORECAST_BASE } from '../lib/config';
 import { tonightWindow } from '../lib/darkSky';
 import { formatRelative } from '../lib/format';
-import {
-  alertsCovered,
-  cardLinks,
-  moveItem,
-  QUAKE_KM,
-  quakesNear,
-  savedAsPlace,
-  tempCF,
-  todayHighLow,
-  zoneFrom,
-} from '../lib/myPlaces';
+import { alertsCovered, cardLinks, moveItem, QUAKE_KM, quakesNear, savedAsPlace, tempCF, todayHighLow, zoneFrom } from '../lib/myPlaces';
 import { formatClock, startOfLocalDay, zoneLabel, type Place } from '../lib/places';
 import { offsetName } from '../lib/tzFromCoords';
 import { loadSaved, MAX_SAVED, onSavedChange, storeSaved, type SavedPlace } from '../lib/savedPlaces';
 import { FORECAST_QUERY, parseForecast, SKY_ICON, type Sky } from '../lib/worldWeather';
+import { richText } from '../components/PageFaq';
+import { localPath } from '../lib/astroCalendar';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locales';
+import type { Formats } from '../i18n/format';
+import { MY_PLACES_MESSAGES, type MyPlacesMessages } from '../i18n/messages/myPlaces';
+import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
+import { WORLD_WEATHER_MESSAGES } from '../i18n/messages/worldWeather';
 
 const SKY_WORDS: Record<Sky, string> = {
   clear: 'Clear',
@@ -55,6 +54,17 @@ const SKY_WORDS: Record<Sky, string> = {
 
 const keyOf = (p: { lat: number; lon: number }) => `${p.lat},${p.lon}`;
 
+/** The page's words and formats, handed to every card. */
+interface Words {
+  locale: Locale;
+  m: MyPlacesMessages;
+  f: Formats;
+  /** A place's name as the reader calls it (built-in cities translated). */
+  name: (p: Place) => string;
+  /** A site address in the page's language, and whether it stays in English. */
+  to: (enPath: string) => { to: string; english: boolean };
+}
+
 /** One line of a card: a label and what it says, with its own loading and error text. */
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -73,16 +83,34 @@ interface Controls {
   register: (id: string, el: HTMLButtonElement | null) => void;
 }
 
-function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: number; quakes: FeedState; controls?: Controls }) {
+function PlaceCard({
+  place,
+  nowMs,
+  quakes,
+  controls,
+  words,
+}: {
+  place: Place;
+  nowMs: number;
+  quakes: FeedState;
+  controls?: Controls;
+  words: Words;
+}) {
+  const { locale, m, f } = words;
+  const en = locale === 'en';
+  const name = words.name(place);
   const key = keyOf(place);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
 
   const weather = usePolled(
     useCallback(
       (signal: AbortSignal) =>
-        fetch(`${OPEN_METEO_FORECAST_BASE}/v1/forecast?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&${FORECAST_QUERY}`, {
-          signal,
-        }).then(async (r) => {
+        fetch(
+          `${OPEN_METEO_FORECAST_BASE}/v1/forecast?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}&${FORECAST_QUERY}`,
+          {
+            signal,
+          },
+        ).then(async (r) => {
           if (!r.ok) throw new Error(`The forecast service responded with an error (HTTP ${r.status}).`);
           const j = await r.json();
           const fc = parseForecast(j);
@@ -129,15 +157,43 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [quakes.data, place.lat, place.lon, Math.floor(nowMs / 600_000)],
   );
-  const links = cardLinks(place, place.tz ?? weather.data?.tz ?? null);
+  // Links carry only a known zone (not a guess), so the linked page redoes and labels its own guess.
+  const links = cardLinks(place, place.tz ?? weather.data?.tz ?? null).map((l, i) => {
+    if (en) return { ...l, english: false };
+    const [path, q] = l.to.split('?');
+    const t = words.to(path!);
+    const label = [m.links.place, m.links.sun, m.links.sky, m.links.aurora, alertsCovered(place) ? m.links.weather : m.links.forecast][i]!;
+    return { to: `${t.to}?${q}`, label, english: t.english };
+  });
+  const temp = (c: number) => (en ? tempCF(c) : `${f.int(Math.round(c))} °C`);
+  const pct = (p: number) => (en ? `${p}%` : f.pct(p / 100));
+  const failed = (e: { message: string }) => <span className="text-warn">{m.failed(e.message)}</span>;
+  const w = WIDGET_MESSAGES[locale];
+  const auroraHeadline = (a: { chance: number; polewardMax: number }) =>
+    en
+      ? describeAurora(a as Parameters<typeof describeAurora>[0]).headline
+      : a.chance >= 30
+        ? w.auroraGood
+        : a.chance >= 10
+          ? w.auroraSome
+          : a.polewardMax >= 10
+            ? w.auroraLow
+            : w.auroraUnlikely;
+  const phase = (p: string) => (en ? p : (w.phases[p as keyof typeof w.phases] ?? p));
+  const ago = (iso: string) => (en ? formatRelative(iso, nowMs) : m.relative(Math.floor((nowMs - Date.parse(iso)) / 60_000)));
+  const quakeTo = (id: string) => words.to(`/earthquakes/${id}`);
   const headingId = `card-${key.replace(/[^0-9a-z]/gi, '-')}`;
-  const clock = (d: Date | null) => formatClock(d, tz);
+  const clock = (d: Date | null) => (en || !d ? formatClock(d, tz) : f.time(d, tz));
   const g = !place.tz && !weather.data?.tz ? guessed.zoneGuess : undefined;
   const zone = !tz
-    ? `${zoneLabel(null, now)}, your device's time zone`
+    ? en
+      ? `${zoneLabel(null, now)}, your device's time zone`
+      : m.deviceZone(zoneLabel(null, now))
     : g?.how === 'longitude'
-      ? `${offsetName(tz)}, approximate`
-      : g && g.how !== 'city'
+      ? en
+        ? `${offsetName(tz)}, approximate`
+        : offsetName(tz)
+      : en && g && g.how !== 'city'
         ? `${zoneLabel(tz, now)}, a guess from ${g.city}`
         : zoneLabel(tz, now);
 
@@ -146,22 +202,22 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 id={headingId} className="font-display text-2xl">
-            {place.name}
-            {controls?.index === 0 && <span className="ml-2 align-middle text-sm font-normal text-muted">(default)</span>}
+            {name}
+            {controls?.index === 0 && <span className="ml-2 align-middle text-sm font-normal text-muted">{m.defaultMark}</span>}
           </h2>
           <p className="text-lg">
-            <span className="sr-only">Local time: </span>
+            <span className="sr-only">{m.localTime}</span>
             {clock(now)} <span className="text-sm text-muted">({zone})</span>
           </p>
         </div>
         {controls && (
-          <div className="flex gap-1" role="group" aria-label={`Arrange ${place.name}`}>
+          <div className="flex gap-1" role="group" aria-label={m.arrange(name)}>
             <button
               type="button"
               ref={(el) => controls.register(`${key}:up`, el)}
               onClick={() => controls.move(controls.index, controls.index - 1)}
               disabled={controls.index === 0}
-              aria-label={`Move ${place.name} up`}
+              aria-label={m.up(name)}
               className="rounded-md border border-border bg-surface p-2 disabled:opacity-40"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -171,7 +227,7 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
               ref={(el) => controls.register(`${key}:down`, el)}
               onClick={() => controls.move(controls.index, controls.index + 1)}
               disabled={controls.index === controls.count - 1}
-              aria-label={`Move ${place.name} down`}
+              aria-label={m.down(name)}
               className="rounded-md border border-border bg-surface p-2 disabled:opacity-40"
             >
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -179,7 +235,7 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
             <button
               type="button"
               onClick={() => controls.remove(controls.index)}
-              aria-label={`Remove ${place.name} from saved places`}
+              aria-label={m.remove(name)}
               className="rounded-md border border-border bg-surface p-2"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -189,35 +245,36 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
       </div>
 
       <dl className="mt-3">
-        <Row label="Sun today">
+        <Row label={m.sun}>
           {sky.sun.regime === 'normal'
-            ? `Sunrise ${clock(sky.sun.sunrise)}, sunset ${clock(sky.sun.sunset)}.`
+            ? m.sunLine(clock(sky.sun.sunrise), clock(sky.sun.sunset))
             : sky.sun.regime === 'polar-night'
-              ? 'Polar night: the Sun does not rise today.'
-              : 'Midnight sun: the Sun does not set today.'}
+              ? m.polarNight
+              : m.midnightSun}
         </Row>
-        <Row label="Sky tonight">
-          {sky.moon.phaseName}, {Math.round(sky.moon.illuminatedFraction * 100)}% lit.{' '}
+        <Row label={m.sky}>
+          {m.moonLine(phase(sky.moon.phaseName), pct(Math.round(sky.moon.illuminatedFraction * 100)))}{' '}
           {sky.dark.kind === 'astro'
-            ? `Fully dark ${clock(sky.dark.from)} to ${clock(sky.dark.to)}.`
+            ? m.dark(clock(sky.dark.from), clock(sky.dark.to))
             : sky.dark.kind === 'nautical'
-              ? `Never fully dark; darkest ${clock(sky.dark.from)} to ${clock(sky.dark.to)}.`
-              : 'It stays light all night.'}
+              ? m.darkest(clock(sky.dark.from), clock(sky.dark.to))
+              : m.light}
         </Row>
-        <Row label="Aurora">
-          {aurora.loading && <span className="text-muted">Loading…</span>}
-          {!aurora.data && aurora.error && !aurora.loading && <span className="text-warn">Could not be loaded ({aurora.error.message})</span>}
+        <Row label={m.aurora}>
+          {aurora.loading && <span className="text-muted">{m.loading}</span>}
+          {!aurora.data && aurora.error && !aurora.loading && failed(aurora.error)}
           {aurora.data && (
             <>
-              {describeAurora(aurora.data).headline}
-              {aurora.data.chance > 0 ? ` (${aurora.data.chance}% overhead)` : ''}, NOAA&rsquo;s next-hour forecast.
-              {sky.dark.kind === 'none' && ' It does not get dark enough tonight to see it.'}
+              {auroraHeadline(aurora.data)}
+              {aurora.data.chance > 0 ? m.auroraPct(pct(aurora.data.chance)) : ''}
+              {m.auroraSource}
+              {sky.dark.kind === 'none' && m.auroraNoDark}
             </>
           )}
         </Row>
-        <Row label="Weather">
-          {weather.loading && <span className="text-muted">Loading…</span>}
-          {!weather.data && weather.error && !weather.loading && <span className="text-warn">Could not be loaded ({weather.error.message})</span>}
+        <Row label={m.weather}>
+          {weather.loading && <span className="text-muted">{m.loading}</span>}
+          {!weather.data && weather.error && !weather.loading && failed(weather.error)}
           {weather.data &&
             (() => {
               const { fc } = weather.data;
@@ -225,50 +282,53 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
               return (
                 <>
                   <span aria-hidden="true">{SKY_ICON[fc.current.sky]} </span>
-                  {tempCF(fc.current.temp)}, {SKY_WORDS[fc.current.sky].toLowerCase()}.
-                  {hl && (
-                    <>
-                      {' '}
-                      Today: high {tempCF(hl.high)}, low {tempCF(hl.low)}.
-                    </>
-                  )}
+                  {temp(fc.current.temp)},{' '}
+                  {(en ? SKY_WORDS : WORLD_WEATHER_MESSAGES[locale].skies)[fc.current.sky][locale === 'de' ? 'toString' : 'toLowerCase']()}.
+                  {hl && <> {m.highLow(temp(hl.high), temp(hl.low))}</>}
                 </>
               );
             })()}
         </Row>
-        <Row label="Earthquakes">
-          {quakes.loading && <span className="text-muted">Loading…</span>}
-          {!quakes.data && quakes.error && !quakes.loading && <span className="text-warn">Could not be loaded ({quakes.error.message})</span>}
+        <Row label={m.quakes}>
+          {quakes.loading && <span className="text-muted">{m.loading}</span>}
+          {!quakes.data && quakes.error && !quakes.loading && failed(quakes.error)}
           {near && (
             <>
-              Magnitude 2.5 and up within {QUAKE_KM} km: {near.day} in the past 24 hours, {near.week} in the past 7 days.
+              {m.quakeLine(en ? String(QUAKE_KM) : f.int(QUAKE_KM), near.day, near.week)}
               {near.largest && (
                 <>
                   {' '}
-                  Largest: M{near.largest.event.ext.magnitude?.toFixed(1) ?? '?'},{' '}
-                  <Link to={`/earthquakes/${near.largest.event.providerEventId}`}>{near.largest.event.place ?? near.largest.event.title}</Link>,{' '}
-                  {formatRelative(near.largest.event.occurredAt, nowMs)}.
+                  {m.largest} M
+                  {en
+                    ? (near.largest.event.ext.magnitude?.toFixed(1) ?? '?')
+                    : near.largest.event.ext.magnitude != null
+                      ? f.num(near.largest.event.ext.magnitude, 1)
+                      : '?'}
+                  , <Link to={quakeTo(near.largest.event.providerEventId).to}>{near.largest.event.place ?? near.largest.event.title}</Link>
+                  {quakeTo(near.largest.event.providerEventId).english && m.inEnglish}, {ago(near.largest.event.occurredAt)}.
                 </>
               )}
             </>
           )}
         </Row>
-        <Row label="Official alerts">
+        <Row label={m.alerts}>
           {!covered ? (
-            <span className="text-muted">US only: this site shows National Weather Service alerts, which cover the US and its territories.</span>
+            <span className="text-muted">{m.usOnly}</span>
           ) : (
             <>
-              {alerts.loading && <span className="text-muted">Loading…</span>}
-              {!alerts.data && alerts.error && !alerts.loading && <span className="text-warn">Could not be loaded ({alerts.error.message})</span>}
+              {alerts.loading && <span className="text-muted">{m.loading}</span>}
+              {!alerts.data && alerts.error && !alerts.loading && failed(alerts.error)}
               {alerts.data &&
                 (alerts.data.length === 0 ? (
-                  'No active National Weather Service alerts.'
+                  m.noAlerts
                 ) : (
                   <ul className="m-0 list-none p-0">
                     {alerts.data.map((a) => (
                       <li key={a.id} className="font-medium">
                         {a.event}
-                        {(a.ends ?? a.expires) && <span className="font-normal text-muted"> until {clock(new Date((a.ends ?? a.expires)!))}</span>}
+                        {(a.ends ?? a.expires) && (
+                          <span className="font-normal text-muted">{m.until(clock(new Date((a.ends ?? a.expires)!)))}</span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -277,10 +337,11 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
           )}
         </Row>
       </dl>
-      <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label={`Full pages for ${place.name}`}>
+      <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label={m.fullPages(name)}>
         {links.map((l) => (
           <li key={l.to}>
             <Link to={l.to}>{l.label}</Link>
+            {l.english && <span className="text-muted">{m.inEnglish}</span>}
           </li>
         ))}
       </ul>
@@ -289,7 +350,17 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
 }
 
 export default function MyPlacesPage() {
-  usePageTitle('My places');
+  const { locale, f } = useI18n();
+  const m = MY_PLACES_MESSAGES[locale];
+  const en = locale === 'en';
+  const words: Words = {
+    locale,
+    m,
+    f,
+    name: (p) => (en || p.id === 'custom' ? p.name : cityName(p.name, locale)),
+    to: (path) => localPath(path, locale),
+  };
+  usePageTitle(m.title);
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -328,14 +399,14 @@ export default function MyPlacesPage() {
       const dir = to < from ? 'up' : 'down';
       pendingFocus.current = [`${keyOf(p)}:${dir}`, `${keyOf(p)}:${dir === 'up' ? 'down' : 'up'}`];
       storeSaved(next);
-      setSaid(`${p.name} moved to place ${at + 1} of ${next.length}${at === 0 ? ', now the default' : ''}.`);
+      setSaid(m.moved(words.name(savedAsPlace(p)), at + 1, next.length));
     },
     remove: (index) => {
       if (!list) return;
       const p = list[index]!;
       pendingFocus.current = [];
       storeSaved(list.filter((_, i) => i !== index));
-      setSaid(`${p.name} removed from saved places.`);
+      setSaid(m.removed(words.name(savedAsPlace(p))));
     },
   });
 
@@ -343,32 +414,28 @@ export default function MyPlacesPage() {
 
   return (
     <div>
-      <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'My places' }]}
-        title="My places"
-        lede="Every place you have saved, side by side: local time, sunrise and sunset, tonight's sky and aurora chance, the weather, earthquakes nearby and official alerts."
-      />
+      <PageHeader crumbs={[{ label: m.home, to: en ? '/' : `/${locale}` }, { label: m.title }]} title={m.title} lede={m.lede} />
       <p className="sr-only" aria-live="polite">
         {said}
       </p>
 
-      {list === null && <LoadingBlock label="Reading your saved places…" />}
+      {list === null && <LoadingBlock label={m.reading} />}
 
       {list && list.length > 0 && (
         <section aria-labelledby="saved-heading">
           <h2 id="saved-heading" ref={listHeading} tabIndex={-1} className="text-xl">
-            {list.length} saved {list.length === 1 ? 'place' : 'places'}
+            {m.savedCount(list.length)}
           </h2>
-          <p className="mt-1 max-w-3xl text-sm text-muted">
-            The first is your default: pages with no place in their address open on it. Use the arrows to change the order.
-          </p>
+          <p className="mt-1 max-w-3xl text-sm text-muted">{m.savedNote}</p>
           <ol className="mt-4 grid list-none gap-5 p-0 lg:grid-cols-2">
             {places.map((p, i) => (
               <li key={keyOf(p)}>
                 <WhenVisible
-                  placeholder={<div className="min-h-[22rem] rounded-md border border-border p-4 text-muted">{p.name}: loading when scrolled into view…</div>}
+                  placeholder={
+                    <div className="min-h-[22rem] rounded-md border border-border p-4 text-muted">{m.scrollLoad(words.name(p))}</div>
+                  }
                 >
-                  <PlaceCard place={p} nowMs={nowMs} quakes={quakes} controls={controls(i, places.length)} />
+                  <PlaceCard place={p} nowMs={nowMs} quakes={quakes} controls={controls(i, places.length)} words={words} />
                 </WhenVisible>
               </li>
             ))}
@@ -379,23 +446,18 @@ export default function MyPlacesPage() {
       {list && list.length === 0 && (
         <section aria-labelledby="empty-heading" className="rounded-md border border-dashed border-border p-5">
           <h2 id="empty-heading" tabIndex={-1} className="text-xl">
-            No saved places yet
+            {m.emptyHeading}
           </h2>
-          <p className="mt-2 max-w-3xl">
-            Choose a place below, by city, with your location or by coordinates, then press &ldquo;Save&rdquo; next to its name. You can
-            save up to {MAX_SAVED} places. Until then, this is {place.name}, the place this page chose for you.
-          </p>
+          <p className="mt-2 max-w-3xl">{m.emptyText(MAX_SAVED, words.name(place))}</p>
         </section>
       )}
 
       {list && (
         <section aria-labelledby="add-heading" className="mt-10">
           <h2 id="add-heading" className="text-xl">
-            {list.length === 0 ? 'Pick a place' : 'Add a place'}
+            {list.length === 0 ? m.pick : m.add}
           </h2>
-          {list.length >= MAX_SAVED && (
-            <p className="mt-1 text-sm text-muted">You have saved {MAX_SAVED} places, the most this site keeps. Remove one to add another.</p>
-          )}
+          {list.length >= MAX_SAVED && <p className="mt-1 text-sm text-muted">{m.full(MAX_SAVED)}</p>}
           <div className="mt-3">
             <PlacePicker place={place} setPlace={setPlace} now={now} />
           </div>
@@ -404,24 +466,23 @@ export default function MyPlacesPage() {
 
       {list && list.length === 0 && (
         <div className="mt-6 max-w-3xl">
-          <PlaceCard key={keyOf(place)} place={place} nowMs={nowMs} quakes={quakes} />
+          <PlaceCard key={keyOf(place)} place={place} nowMs={nowMs} quakes={quakes} words={words} />
         </div>
       )}
 
       <section aria-labelledby="about-heading" className="mt-14 max-w-3xl">
         <h2 id="about-heading" className="text-2xl">
-          Where this comes from
+          {m.aboutHeading}
         </h2>
+        <p className="mt-3">{m.about1}</p>
         <p className="mt-3">
-          Your saved places are kept only in this browser; this site has no account and does not store them. Each card asks for the same
-          lookups the single-place pages make, with the place&rsquo;s coordinates: the forecast from Open-Meteo, the aurora chance from NOAA&rsquo;s
-          OVATION model through our data service, and, for places in the US, alerts from the National Weather Service. Earthquakes come from one
-          U.S. Geological Survey list of the past week, shared by every card. Sunrise, sunset, darkness and the Moon are calculated in your
-          browser. Cards further down load when you scroll to them.
-        </p>
-        <p className="mt-3">
-          For one place in full, with tides, rivers, wildfires and space station passes, open <Link to="/place">your place, now</Link>. This page
-          is not a warning service: follow your local authorities.
+          {richText(
+            m.about2((p, text) => {
+              const l = localPath(p, locale);
+              return `[${text}](${l.to})${l.english ? m.inEnglish : ''}`;
+            }),
+            locale,
+          )}
         </p>
       </section>
     </div>

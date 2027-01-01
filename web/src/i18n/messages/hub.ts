@@ -4,6 +4,7 @@
  */
 // translation batches
 import { T14_CARDS } from '../batches/t14';
+import { T13_CARDS } from '../batches/t13';
 import { T08_HUB } from '../batches/t08Nav';
 import { MONTH_MESSAGES } from './month';
 import { T12_CARDS } from '../batches/t12';
@@ -171,6 +172,7 @@ const pt = {
     { to: '/pt/auroras', title: 'Auroras', text: 'A chance de ver uma aurora esta noite e como está o campo magnético da Terra.' },
     // translation batches
     ...T14_CARDS.pt,
+    ...T13_CARDS.pt,
     ...T12_CARDS.pt,
     ...T09_HUB.pt,
     ...T10_HUB.pt,
@@ -358,6 +360,7 @@ const de: HubMessages = {
     },
     // translation batches
     ...T14_CARDS.de,
+    ...T13_CARDS.de,
     ...T12_CARDS.de,
     ...T09_HUB.de,
     ...T10_HUB.de,
@@ -542,6 +545,7 @@ const fr: HubMessages = {
     { to: '/fr/aurores', title: 'Aurores', text: 'La probabilité de voir une aurore ce soir et l’état du champ magnétique terrestre.' },
     // translation batches
     ...T14_CARDS.fr,
+    ...T13_CARDS.fr,
     ...T12_CARDS.fr,
     ...T09_HUB.fr,
     ...T10_HUB.fr,

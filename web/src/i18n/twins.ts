@@ -11,6 +11,7 @@ import { T09_TWINS } from './batches/t09';
 import { T10_TWINS } from './batches/t10';
 // translation batches
 import { T14_TWINS } from './batches/t14';
+import { T13_TWINS } from './batches/t13';
 import { T08_TWINS } from './batches/t08';
 import { T11_TWINS } from './batches/t11';
 import { T07_TWINS } from './batches/t07';
@@ -160,6 +161,7 @@ export const TWINS: Twin[] = [
   },
   // translation batches
   ...T14_TWINS,
+  ...T13_TWINS,
   ...T12_TWINS,
   ...T09_TWINS,
   ...T10_TWINS,

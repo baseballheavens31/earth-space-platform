@@ -5,6 +5,7 @@
 import { T12_NAV } from '../batches/t12';
 // translation batches
 import { T14_NAV } from '../batches/t14';
+import { T13_NAV } from '../batches/t13';
 import { T08_NAV } from '../batches/t08Nav';
 import type { Locale } from '../locales';
 import { T09_NAV } from '../batches/t09';
@@ -132,6 +133,7 @@ const es: CommonMessages = {
       '/es/amanecer-y-atardecer': 'Sol',
       // translation batches
       ...T14_NAV.es,
+      ...T13_NAV.es,
       ...T12_NAV.es,
       ...T09_NAV.es,
       ...T10_NAV.es,
@@ -177,7 +179,7 @@ const es: CommonMessages = {
     remove: (name) => `Quitar ${name} de los lugares guardados`,
     save: (name) => `Guardar ${name}`,
     makeDefault: (name) => `Usar ${name} como predeterminado`,
-    seeAll: 'Todos tus lugares guardados (en inglés)',
+    seeAll: 'Todos tus lugares guardados, lado a lado',
   },
 };
 
@@ -234,6 +236,7 @@ const pt: CommonMessages = {
       '/pt/nascer-e-por-do-sol': 'Sol',
       // translation batches
       ...T14_NAV.pt,
+      ...T13_NAV.pt,
       ...T12_NAV.pt,
       ...T09_NAV.pt,
       ...T10_NAV.pt,
@@ -279,7 +282,7 @@ const pt: CommonMessages = {
     remove: (name) => `Remover ${name} dos locais salvos`,
     save: (name) => `Salvar ${name}`,
     makeDefault: (name) => `Usar ${name} como padrão`,
-    seeAll: 'Todos os seus lugares salvos (em inglês)',
+    seeAll: 'Todos os seus lugares salvos, lado a lado',
   },
 };
 
@@ -336,6 +339,7 @@ const de: CommonMessages = {
       '/de/sonnenaufgang': 'Sonne',
       // translation batches
       ...T14_NAV.de,
+      ...T13_NAV.de,
       ...T12_NAV.de,
       ...T09_NAV.de,
       ...T10_NAV.de,
@@ -381,7 +385,7 @@ const de: CommonMessages = {
     remove: (name) => `${name} aus den gespeicherten Orten entfernen`,
     save: (name) => `${name} speichern`,
     makeDefault: (name) => `${name} als Standard festlegen`,
-    seeAll: 'Alle gespeicherten Orte (auf Englisch)',
+    seeAll: 'Alle gespeicherten Orte nebeneinander',
   },
 };
 
@@ -439,6 +443,7 @@ const fr: CommonMessages = {
       '/fr/lever-et-coucher-du-soleil': 'Soleil',
       // translation batches
       ...T14_NAV.fr,
+      ...T13_NAV.fr,
       ...T12_NAV.fr,
       ...T09_NAV.fr,
       ...T10_NAV.fr,
@@ -484,7 +489,7 @@ const fr: CommonMessages = {
     remove: (name) => `Retirer ${name} des lieux enregistrés`,
     save: (name) => `Enregistrer ${name}`,
     makeDefault: (name) => `Faire de ${name} le lieu par défaut`,
-    seeAll: 'Tous vos lieux enregistrés (en anglais)',
+    seeAll: 'Tous vos lieux enregistrés côte à côte',
   },
 };
 
