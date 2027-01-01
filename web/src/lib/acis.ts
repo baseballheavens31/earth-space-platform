@@ -3,6 +3,7 @@ import { ACIS_BASE } from './config';
 import { parseDailyClimate, pickAcisStations, type AcisStation, type DailyClimate } from './batch3';
 import { pickLongRecord } from './batch6';
 import { nearbyGauges, type NearbyGauge } from './precipTotals';
+import { parseTempDays, type TempDay } from './degreeDays';
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -156,4 +157,37 @@ export async function loadMonthlyRecord(uid: number, endYear: number, signal: Ab
     },
     signal,
   );
+}
+
+/**
+ * The nearest station that has reported daily highs on most of the last 30 days, and its daily high and low from
+ * `from` to today with the 1991–2020 daily normals (°F). For growing degree days. Null outside the US or where none reports.
+ */
+export async function loadStationTemps(lat: number, lon: number, from: Date, signal: AbortSignal): Promise<{ station: AcisStation; rows: TempDay[] } | null> {
+  const today = new Date();
+  const monthAgo = new Date(today.getTime() - 30 * 86_400_000);
+  for (const pad of [0.35, 0.9]) {
+    const bbox = [lon - pad, lat - pad, lon + pad, lat + pad].map((x) => x.toFixed(3)).join(',');
+    const body = await acis('MultiStnData', { bbox, elems: [{ name: 'maxt', interval: 'dly' }], sdate: ymd(monthAgo), edate: ymd(today), meta: 'name,ll,uid' }, signal);
+    for (const station of pickAcisStations(body, lat, lon).slice(0, 3)) {
+      const data = await acis(
+        'StnData',
+        {
+          uid: station.uid,
+          sdate: ymd(from),
+          edate: ymd(today),
+          elems: [
+            { name: 'maxt', interval: 'dly' },
+            { name: 'mint', interval: 'dly' },
+            { name: 'maxt', interval: 'dly', normal: '1' },
+            { name: 'mint', interval: 'dly', normal: '1' },
+          ],
+        },
+        signal,
+      );
+      const rows = parseTempDays(data);
+      if (rows.filter((r) => r.high !== null && r.low !== null).length >= rows.length * 0.5) return { station, rows };
+    }
+  }
+  return null;
 }

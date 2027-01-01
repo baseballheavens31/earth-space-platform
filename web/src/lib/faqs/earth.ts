@@ -19,10 +19,50 @@ export const EARTH: Record<string, Faq[]> = {
       a: 'No. Scientists can say where big earthquakes are likely over decades, from fault maps and past quakes, but nobody can predict the day, place and size of a particular one. Early warning systems such as ShakeAlert detect a quake that has already started and send an alert seconds before the strongest shaking arrives. See the odds where you live on [earthquake risk](/earthquake-risk).',
     },
   ],
+  '/largest-earthquakes': [
+    {
+      q: 'What is the largest earthquake ever recorded?',
+      a: 'The magnitude 9.5 earthquake near Valdivia, Chile, on 22 May 1960. The next largest in the USGS catalogue are the 1964 Alaska earthquake (9.2), the 2004 Sumatra-Andaman earthquake (9.1), the 2011 Tohoku earthquake in Japan (9.1) and the 1952 Kamchatka earthquake (9.0).',
+    },
+    {
+      q: 'Can there be a magnitude 10 earthquake?',
+      a: 'It is very unlikely. A magnitude 10 would need a fault thousands of kilometres longer than any known one to break at once. The longest subduction zones could in theory allow slightly more than 9.5, but nothing close to 10 has ever been measured or found in the geological record.',
+    },
+    {
+      q: 'How often do magnitude 8 earthquakes happen?',
+      a: 'About once a year on average worldwide, and magnitude 9s a few times a century. They come in clusters: some years have none and some have two or three. See counts of every size on [earthquakes per year](/earthquakes-per-year).',
+    },
+    {
+      q: 'Was the largest earthquake also the deadliest?',
+      a: 'No. The deadliest known earthquake struck Shaanxi, China, in 1556, and was probably around magnitude 8. How many people die depends on how many live close by, how buildings are made and whether a tsunami follows, more than on magnitude alone.',
+    },
+    {
+      q: 'Why do different lists give different magnitudes?',
+      a: 'Magnitudes of older quakes were worked out decades later from old seismograms and tsunami records, and agencies use slightly different methods, so values can differ by 0.1 or 0.2. This page uses the USGS catalogue values as published today.',
+    },
+  ],
+  '/earthquakes-per-year': [
+    {
+      q: 'How many earthquakes happen each year?',
+      a: 'The USGS long-term averages are about 1 of magnitude 8 or more, 15 of magnitude 7 to 7.9, 134 of magnitude 6 to 6.9 and about 1,300 of magnitude 5 to 5.9. Including small ones, there are millions a year, most far too small to feel.',
+    },
+    {
+      q: 'How many earthquakes happen a day?',
+      a: 'Thousands, nearly all tiny. At the long-term averages, there are about 40 a day of magnitude 4 or more and about 4 a day of magnitude 5 or more somewhere in the world. See them on the [live earthquake map](/earthquakes).',
+    },
+    {
+      q: 'Are earthquakes increasing?',
+      a: 'No. More are reported because there are far more seismometers and faster reporting than decades ago. The count of magnitude 7 and larger quakes, which have been recorded reliably since about 1900, has stayed roughly steady, with normal ups and downs from year to year.',
+    },
+    {
+      q: 'Is a year with many big earthquakes a sign of a bigger one coming?',
+      a: 'No. Big quakes are not on a schedule, and a busy or quiet year does not predict the next one. Large quakes are followed by aftershocks near them, but worldwide counts of magnitude 7s swing from under 10 to more than 20 in a year by chance.',
+    },
+  ],
   '/earthquake-history': [
     {
       q: 'What was the biggest earthquake ever recorded?',
-      a: 'The magnitude 9.5 Valdivia earthquake in Chile on 22 May 1960. The next largest were the 1964 Alaska earthquake (9.2) and the 2004 Sumatra-Andaman earthquake (9.1), which caused the Indian Ocean tsunami. See the deadliest tsunamis on [tsunamis](/tsunamis).',
+      a: 'The magnitude 9.5 Valdivia earthquake in Chile on 22 May 1960. The next largest were the 1964 Alaska earthquake (9.2) and the 2004 Sumatra-Andaman earthquake (9.1), which caused the Indian Ocean tsunami. See every magnitude 8+ since 1900 on [largest earthquakes](/largest-earthquakes).',
     },
     {
       q: 'How far back do earthquake records go?',

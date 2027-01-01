@@ -93,6 +93,8 @@ const GROUPS: { title: string; links: { to: string; text: string; why: string }[
         why: 'How long light and radio take to reach each world.',
       },
       { to: '/planetary-mnemonic', text: 'A planetary mnemonic to remember the order', why: 'Classic sentences, a maker and a quiz.' },
+      { to: '/how-long-to-get-to-mars', text: 'How long it takes to get to Mars', why: 'The next launch windows and every mission’s flight time.' },
+      { to: '/escape-velocity-calculator', text: 'Escape velocity calculator', why: 'The speed needed to leave any planet, moon or mass.' },
     ],
   },
 ];

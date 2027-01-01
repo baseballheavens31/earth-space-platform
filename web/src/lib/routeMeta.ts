@@ -531,6 +531,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'What to see in the night sky this month from your place: planets after dark and before dawn, Moon phases and close passes, meteor showers and eclipses.',
   },
   {
+    path: '/largest-earthquakes',
+    title: 'Largest earthquakes in history: every magnitude 8+ since 1900',
+    description:
+      'The largest earthquakes ever recorded, live from the USGS catalogue: every magnitude 8+ since 1900, the newest, where they strike, and great quakes before 1900.',
+  },
+  {
+    path: '/earthquakes-per-year',
+    title: 'How many earthquakes per year? This year so far vs normal',
+    description:
+      'How many earthquakes of each size happen in a year, the USGS count so far this year and last year against normal, and magnitude 7s every year since 1900.',
+  },
+  {
     path: '/earthquake-history',
     title: 'Earthquake history near you: every big quake since 1900',
     description:
@@ -687,6 +699,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'How long light and radio take from the Moon, the Sun and every planet today or on any date, closest and farthest times, and light from stars and galaxies.',
   },
   {
+    path: '/how-long-to-get-to-mars',
+    title: 'How long does it take to get to Mars? Travel time today',
+    description:
+      'About 7 months: the next Mars launch windows from the real orbits, today\u2019s distance at everyday speeds, and the flight time of every mission that got there.',
+  },
+  {
+    path: '/escape-velocity-calculator',
+    title: 'Escape velocity calculator: Earth, Moon, planets, any mass',
+    description:
+      'Escape velocity of Earth (11.2 km/s), the Moon, the Sun and every planet, or any mass and radius, at any height, with orbit speed, orbit time and gravity.',
+  },
+  {
     path: '/cosmic-timeline',
     title: 'Cosmic timeline: the history of the universe in one year',
     description:
@@ -809,6 +833,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.',
   },
   {
+    path: '/wet-bulb-temperature',
+    title: 'Wet bulb temperature: calculator and forecast near me',
+    description:
+      'Work out the wet bulb temperature from heat and humidity, see it now and for 48 hours where you are, with a chart and what 31 °C and 35 °C mean for the body.',
+  },
+  {
+    path: '/growing-degree-days',
+    title: 'Growing degree days near me: GDD calculator and totals',
+    description:
+      'Growing degree days since any date at the nearest NOAA station, against last year and the 1991–2020 normal, for corn (86/50), wheat and other crops.',
+  },
+  {
     path: '/dew-point',
     title: 'Humidity and dew point near me: how muggy will it feel?',
     description:
@@ -863,6 +899,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
     title: 'How far away is the Moon right now? Distance and supermoons',
     description:
       'The Moon\u2019s distance from Earth this minute and on any date you pick, the next perigee and apogee, the closest of the year, and which full moons are supermoons.',
+  },
+  {
+    path: '/earth-sun-distance',
+    title: 'How far is the Sun from Earth today? Perihelion and aphelion',
+    description:
+      'The Sun\u2019s distance from Earth this minute and on any date, every perihelion and aphelion for ten years in your time zone, and why closest is not summer.',
+  },
+  {
+    path: '/zodiac-constellation-dates',
+    title: 'Zodiac constellation dates: which one is the Sun in today?',
+    description:
+      'The constellation the Sun is in today and the real dates it enters all 13 along its path, Ophiuchus included, against the sign dates, with a birthday checker.',
   },
   {
     path: '/sunrise-on-other-planets',

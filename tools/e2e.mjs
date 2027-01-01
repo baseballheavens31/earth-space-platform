@@ -66,7 +66,7 @@ await step('home shows the headline and the live timeline', async () => {
   expect(/from 1\.5 million km away\. Photo: NASA EPIC/.test(cap), 'earth photo caption: ' + cap);
   // Every topic is in the Explore grid, built from the menus.
   const topics = await page.$$eval('#explore-heading ~ div a', (as) => as.map((a) => a.getAttribute('href')));
-  expect(topics.length === 156 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
+  expect(topics.length === 164 && topics.includes('/drought') && topics.includes('/asteroids'), 'explore grid: ' + topics.length);
   // Live satellite thumbnails for the image topics.
   expect((await page.$$('#explore-heading ~ div img')).length === 3, 'satellite thumbnails');
   // Use my location goes to Your place (geolocation granted for the test).
@@ -577,7 +577,7 @@ await step('Earth and Space menus open, list four sections each and close with E
     expect(btn, `${label} button missing`);
     await btn.click();
     const n = await page.$$eval('nav[aria-label="Primary"] ul a', (a) => a.length);
-    expect(n === (label === 'Earth' ? 88 : 68), `${label} menu links: ${n}`);
+    expect(n === (label === 'Earth' ? 92 : 72), `${label} menu links: ${n}`);
     const groups = await page.$$eval('nav[aria-label="Primary"] ul[aria-label]', (u) => u.map((x) => x.getAttribute('aria-label')));
     const want = label === 'Earth' ? 5 : 4;
     expect(groups.length === want && new Set(groups).size === want, `${label} menu groups: ${groups.join(', ')}`);
@@ -1968,6 +1968,89 @@ await step('search: index loads on first use and finds a page', async () => {
   await page.keyboard.press('/');
   await page.keyboard.type('wind chill');
   await page.waitForFunction(() => /Feels-like temperature/i.test(document.querySelector('[role=listbox]')?.textContent ?? ''), { timeout: 10000 });
+});
+
+await step('how long to get to Mars: answer, launch windows and missions (computed locally)', async () => {
+  await go('/how-long-to-get-to-mars');
+  await waitMain(/About 7 months: robotic missions have taken 131 to 323 days/);
+  expect((await page.$$('#windows-heading ~ div tbody tr')).length === 3, 'three launch windows');
+  expect(/Perseverance rover[\s\S]*203 days/.test(await text('#missions-heading ~ div table')), 'Perseverance 203 days');
+  expect(/million km/.test(await text('#answer-heading ~ p:last-of-type')), 'distance today');
+});
+
+await step('escape velocity calculator: Earth answer, body picker and custom mass', async () => {
+  await go('/escape-velocity-calculator');
+  await waitMain(/Earth’s escape velocity is 11\.2 km\/s/);
+  expect((await page.$$('#table-heading ~ div tbody tr')).length === 19, 'bodies table');
+  await go('/escape-velocity-calculator?b=moon');
+  await waitMain(/Escape velocity at the surface of the Moon: 2\.38 km\/s/);
+  await go('/escape-velocity-calculator?b=custom&m=1&r=6371&h=420');
+  await waitMain(/Escape velocity 420 km above its surface: 10\.8\d km\/s/);
+  expect(/7\.66 km\/s/.test(await text('#res-heading ~ div')), 'orbit speed at ISS height');
+});
+
+await step('earth-sun distance: now, the table and another date', async () => {
+  await go('/earth-sun-distance');
+  await waitMain(/The Sun is [\d,]+ km \([\d,]+ miles\) from Earth right now/);
+  const rows = await page.$$eval('main table', (ts) => ts[0]?.querySelectorAll('tbody tr').length ?? 0);
+  expect(rows === 11, `11 years of perihelion and aphelion, got ${rows}`);
+  await go('/earth-sun-distance?d=2027-01-03');
+  await waitMain(/On Sunday, January 3, 2027 the Sun was 147,1\d\d,\d{3} km/);
+});
+
+await step('zodiac constellation dates: today, 13 constellations and a birthday', async () => {
+  await go('/zodiac-constellation-dates');
+  await waitMain(/The Sun is in [A-Z][a-z]+ today\./);
+  const names = await page.$$eval('main table tbody th', (ths) => ths.map((t) => t.textContent.replace(/\s*\(now\)$/, '')));
+  expect(new Set(names).size === 13 && names.includes('Ophiuchus'), `13 constellations with Ophiuchus, got ${names.join(', ')}`);
+  await go('/zodiac-constellation-dates?d=2000-12-05');
+  await waitMain(/On Tuesday, December 5, 2000 the Sun was in front of Ophiuchus/);
+  await waitMain(/traditionally given for December 5 is Sagittarius/);
+});
+
+await step('wet bulb temperature: calculator, chart and 48-hour forecast', async () => {
+  await go('/wet-bulb-temperature?place=new-york');
+  await waitMain(/Wet bulb temperature calculator/);
+  // 95 °F at 50% is worked out locally: 79 °F.
+  expect(/79°F \(26°C\)/.test(await page.$eval('#wb-result', (e) => e.textContent)), 'default 95 °F / 50% gives 79 °F');
+  // Wait until the page's scripts have taken over (the forecast appears) before typing, or the typing is lost.
+  await waitMain(/Wet bulb forecast, next 48 hours/, 30000);
+  await page.$eval('#wb-temp', (e) => e.select()); // a triple-click does not select in every Puppeteer version
+  await page.type('#wb-temp', '104');
+  await page.$eval('#wb-rh', (e) => e.select()); // a triple-click does not select in every Puppeteer version
+  await page.type('#wb-rh', '40');
+  await page.waitForFunction(() => /82°F \(28°C\)/.test(document.querySelector('#wb-result')?.textContent ?? ''), { timeout: 15000 });
+  expect((await page.$$('#wb-chart-h ~ div table tbody tr')).length === 11, 'chart has 70 to 120 °F rows');
+  await waitMain(/Wet bulb forecast, next 48 hours/, 30000);
+  expect((await page.$$('#wb-fc-h ~ div table tbody tr')).length >= 10, 'forecast rows every three hours');
+});
+
+await step('growing degree days: station totals, month table and calculator', async () => {
+  await go('/growing-degree-days?place=new-york');
+  await waitMain(/growing degree days (since|from)/i, 30000);
+  expect((await page.$$('#gdd-months-h ~ table tbody tr')).length === 12, 'twelve months');
+  expect(!!(await page.$('svg[aria-label^="Growing degree days added up"] polyline')), 'running-total chart drawn');
+  // 82/58 at base 50: (82 + 58) / 2 − 50 = 20.
+  expect(/20\.0 GDD/.test(await page.$eval('#gdd-calc-result', (e) => e.textContent)), 'one-day calculator');
+  await page.select('#gdd-base', '32');
+  await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
+  await go('/growing-degree-days?place=london');
+  await waitMain(/none reporting near London/, 30000);
+});
+
+await step('largest earthquakes: answer, filters and table', async () => {
+  await go('/largest-earthquakes');
+  await waitMain(/largest ever measured/);
+  expect((await page.$$eval('h1', (h) => h.length)) === 1, 'one h1');
+  expect(/magnitude 9\.5/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'direct answer names the 9.5');
+  await page.waitForFunction(() => document.querySelectorAll('main [aria-pressed]').length >= 6 || /unavailable/.test(document.querySelector('main')?.textContent ?? ''), { timeout: 15000 });
+});
+
+await step('earthquakes per year: typical-year table', async () => {
+  await go('/earthquakes-per-year');
+  await waitMain(/The short answer/);
+  await page.waitForFunction(() => [...document.querySelectorAll('main table')].some((t) => /Typical year/.test(t.textContent ?? '') && t.querySelectorAll('tbody tr').length === 5), { timeout: 15000 });
+  expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {

@@ -89,6 +89,8 @@ const SunriseSunsetPage = lazyPage(() => import('./pages/SunriseSunsetPage'));
 const NightSkyMonthPage = lazyPage(() => import('./pages/NightSkyMonthPage'));
 const MonthRoundupPage = lazyPage(() => import('./pages/MonthRoundupPage'));
 const EarthquakeHistoryPage = lazyPage(() => import('./pages/EarthquakeHistoryPage'));
+const LargestEarthquakesPage = lazyPage(() => import('./pages/LargestEarthquakesPage'));
+const EarthquakesPerYearPage = lazyPage(() => import('./pages/EarthquakesPerYearPage'));
 const WildfiresPage = lazyPage(() => import('./pages/WildfiresPage'));
 const AvalanchePage = lazyPage(() => import('./pages/AvalanchePage'));
 const RiversPage = lazyPage(() => import('./pages/RiversPage'));
@@ -133,10 +135,14 @@ const EarthquakeRiskPage = lazyPage(() => import('./pages/EarthquakeRiskPage'));
 const DisasterDeclarationsPage = lazyPage(() => import('./pages/DisasterDeclarationsPage'));
 const BarometerPage = lazyPage(() => import('./pages/BarometerPage'));
 const DewPointPage = lazyPage(() => import('./pages/DewPointPage'));
+const WetBulbPage = lazyPage(() => import('./pages/WetBulbPage'));
+const GrowingDegreeDaysPage = lazyPage(() => import('./pages/GrowingDegreeDaysPage'));
 const WindForecastPage = lazyPage(() => import('./pages/WindForecastPage'));
 const FogVisibilityPage = lazyPage(() => import('./pages/FogVisibilityPage'));
 const ConjunctionsPage = lazyPage(() => import('./pages/ConjunctionsPage'));
 const AstronomyCalendarPage = lazyPage(() => import('./pages/AstronomyCalendarPage'));
+const MarsTravelTimePage = lazyPage(() => import('./pages/MarsTravelTimePage'));
+const EscapeVelocityPage = lazyPage(() => import('./pages/EscapeVelocityPage'));
 const PlanetaryAlignmentPage = lazyPage(() => import('./pages/PlanetaryAlignmentPage'));
 const PlanetaryKIndexPage = lazyPage(() => import('./pages/PlanetaryKIndexPage'));
 const PlanetaryNebulaPage = lazyPage(() => import('./pages/PlanetaryNebulaPage'));
@@ -145,6 +151,8 @@ const PlanetaryMnemonicPage = lazyPage(() => import('./pages/PlanetaryMnemonicPa
 const RetrogradePage = lazyPage(() => import('./pages/RetrogradePage'));
 const MilkyWayCalendarPage = lazyPage(() => import('./pages/MilkyWayCalendarPage'));
 const MoonDistancePage = lazyPage(() => import('./pages/MoonDistancePage'));
+const EarthSunDistancePage = lazyPage(() => import('./pages/EarthSunDistancePage'));
+const ZodiacConstellationDatesPage = lazyPage(() => import('./pages/ZodiacConstellationDatesPage'));
 const SunriseOtherPlanetsPage = lazyPage(() => import('./pages/SunriseOtherPlanetsPage'));
 const TelescopeCalculatorPage = lazyPage(() => import('./pages/TelescopeCalculatorPage'));
 const AsteroidImpactPage = lazyPage(() => import('./pages/AsteroidImpactPage'));
@@ -277,6 +285,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['telescope-calculator', TelescopeCalculatorPage],
   ['sunrise-on-other-planets', SunriseOtherPlanetsPage],
   ['moon-distance', MoonDistancePage],
+  ['earth-sun-distance', EarthSunDistancePage],
+  ['zodiac-constellation-dates', ZodiacConstellationDatesPage],
   ['milky-way-calendar', MilkyWayCalendarPage],
   ['retrograde', RetrogradePage],
   ['planet-conjunctions', ConjunctionsPage],
@@ -289,6 +299,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['fog-visibility', FogVisibilityPage],
   ['wind-forecast', WindForecastPage],
   ['dew-point', DewPointPage],
+  ['wet-bulb-temperature', WetBulbPage],
+  ['growing-degree-days', GrowingDegreeDaysPage],
   ['barometric-pressure', BarometerPage],
   ['disaster-declarations', DisasterDeclarationsPage],
   ['earthquake-risk', EarthquakeRiskPage],
@@ -309,6 +321,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['sun-today', SunTodayPage],
   ['cosmic-timeline', CosmicTimelinePage],
   ['light-travel-time', LightTravelTimePage],
+  ['how-long-to-get-to-mars', MarsTravelTimePage],
+  ['escape-velocity-calculator', EscapeVelocityPage],
   ['planet-weight-age', PlanetWeightAgePage],
   ['planetary-positions', SolarSystemMapPage],
   ['drought-outlook', DroughtOutlookPage],
@@ -334,6 +348,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['avalanche', AvalanchePage],
   ['wildfires', WildfiresPage],
   ['earthquake-history', EarthquakeHistoryPage],
+  ['largest-earthquakes', LargestEarthquakesPage],
+  ['earthquakes-per-year', EarthquakesPerYearPage],
   ['night-sky', NightSkyMonthPage],
   ['about', AboutPage],
   ['privacy', PrivacyPage],

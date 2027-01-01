@@ -59,6 +59,42 @@ export const WEATHER: Record<string, Faq[]> = {
       a: 'Relative humidity is how close the air is to saturation at its current temperature, so it changes as the air warms and cools during the day. Dew point is the temperature the air would have to cool to for dew to form, which says how much moisture there actually is.',
     },
   ],
+  '/wet-bulb-temperature': [
+    {
+      q: 'What is wet bulb temperature?',
+      a: 'The lowest temperature that evaporating water can cool the air to. It is what a thermometer wrapped in a wet cloth reads in a breeze. It is always at or below the air temperature and above the dew point, and it equals the air temperature only at 100% humidity.',
+    },
+    {
+      q: 'What wet bulb temperature is deadly?',
+      a: 'About 35 °C (95 °F) held for six hours is the theoretical limit for a healthy person in the shade, because sweat can no longer carry heat away. Lab tests in 2022 found trouble starting nearer 31 °C (88 °F), and much lower for older people, anyone unwell or anyone working hard.',
+    },
+    {
+      q: 'How do I calculate wet bulb temperature?',
+      a: 'From the air temperature and relative humidity, by solving the psychrometer equation, which the calculator on this page does. For example, 95 °F at 50% humidity gives a wet bulb of about 79 °F (26 °C).',
+    },
+    {
+      q: 'Is wet bulb temperature the same as the heat index or WBGT?',
+      a: 'No. The heat index is how hot it feels and is above the air temperature. The wet bulb is below it. WBGT, used for sport and outdoor work, also counts sun and wind and uses its own scale.',
+    },
+  ],
+  '/growing-degree-days': [
+    {
+      q: 'How do you calculate growing degree days?',
+      a: 'Add the day’s high and low, divide by 2 and subtract the base temperature; a negative result counts as 0. A day of 80 °F and 60 °F adds 20 GDD at base 50 °F. Add up the days since planting for the total.',
+    },
+    {
+      q: 'What base temperature should I use?',
+      a: '50 °F (10 °C) for corn, soybeans, tomatoes and most insects; 32 °F (0 °C) for wheat, barley and oats; 41 °F (5 °C) for alfalfa; 45 °F for potatoes and peas; 60 °F for cotton. Use the one your crop guide or pest model names.',
+    },
+    {
+      q: 'What is the 86/50 method for corn?',
+      a: 'Highs above 86 °F count as 86 and lows below 50 °F count as 50 before averaging, because corn grows no faster in greater heat or colder nights. A day adds between 0 and 36 GDD.',
+    },
+    {
+      q: 'How many growing degree days does corn need?',
+      a: 'Roughly 100 to 120 GDD from planting to emergence, and about 2,400 to 2,800 to maturity for typical Corn Belt hybrids. The seed company lists the exact figure for each hybrid.',
+    },
+  ],
   '/uv-index': [
     {
       q: 'What UV index is high?',

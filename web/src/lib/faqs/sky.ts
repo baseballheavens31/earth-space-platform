@@ -455,6 +455,50 @@ export const SKY: Record<string, Faq[]> = {
       a: 'Usually, if the pair is far enough from the Sun and clear of your horizon. The list gives, for your place, the best time to look, how high the pair is and in which direction, or says when it is too low in the twilight.',
     },
   ],
+  '/earth-sun-distance': [
+    {
+      q: 'How far is the Sun from Earth?',
+      a: 'On average 149.6 million km (93 million miles), a distance called the astronomical unit. It varies through the year from about 147.1 million km in early January to about 152.1 million km in early July; the figure at the top of this page is the distance right now.',
+    },
+    {
+      q: 'When is Earth closest to the Sun?',
+      a: 'At perihelion, in the first days of January each year, and farthest at aphelion in early July. The table above gives the exact time for the next ten years in your time zone.',
+    },
+    {
+      q: 'If Earth is closest to the Sun in January, why is it winter?',
+      a: 'Seasons come from the tilt of Earth’s axis, not its distance from the Sun. In January the Northern Hemisphere leans away from the Sun, so days are short and the Sun is low. The Southern Hemisphere has summer then.',
+    },
+    {
+      q: 'How long does sunlight take to reach Earth?',
+      a: 'About 8 minutes 20 seconds on average: 8 minutes 11 seconds at perihelion and 8 minutes 27 seconds at aphelion. See [light travel time](/light-travel-time) for the Moon and every planet.',
+    },
+    {
+      q: 'Does the Sun look bigger when it is closer?',
+      a: 'Yes, by about 3%: roughly 32.5 arcminutes wide at perihelion and 31.5 at aphelion. It is too small a change to notice by eye, but photos taken six months apart with the same lens show it.',
+    },
+  ],
+  '/zodiac-constellation-dates': [
+    {
+      q: 'What constellation is the Sun in today?',
+      a: 'The box at the top of this page names it, with the date the Sun entered it and the date it moves into the next one. It is worked out from the Sun’s position and the official constellation borders.',
+    },
+    {
+      q: 'Why are the zodiac constellation dates different from the sign dates?',
+      a: 'The sign dates were fixed about 2,000 years ago. Since then the slow wobble of Earth’s axis has shifted the sky by nearly a month, and the real constellations are uneven in size, while the signs are all equal.',
+    },
+    {
+      q: 'What are the dates for Ophiuchus?',
+      a: 'The Sun passes through Ophiuchus from about 29 or 30 November to about 17 or 18 December, roughly 18 days, longer than it spends in Scorpius. The exact times for this year are in the table above.',
+    },
+    {
+      q: 'How many constellations are in the zodiac?',
+      a: 'The Sun’s path crosses 13 constellations: the 12 that gave the signs their names and Ophiuchus. The Moon and planets, which wander a little above and below that path, can also pass through others such as Orion, Cetus and Sextans.',
+    },
+    {
+      q: 'When can I see my zodiac constellation?',
+      a: 'Not around your birthday, when it is behind the Sun. About six months later it is opposite the Sun and up most of the night. The [constellations](/constellations) list gives the best month for each one.',
+    },
+  ],
   '/retrograde': [
     {
       q: 'What does it mean when a planet is retrograde?',

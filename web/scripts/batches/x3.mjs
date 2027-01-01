@@ -18,6 +18,8 @@ const TRAILS = [
   ['/pt/ciclo-do-carbono', '/pt/mudancas-climaticas', 'Mudanças climáticas'],
   ['/de/kohlenstoffkreislauf', '/de/klimawandel', 'Klimawandel'],
   ['/fr/cycle-du-carbone', '/fr/changement-climatique', 'Changement climatique'],
+  ['/wet-bulb-temperature', '/weather', 'Weather'],
+  ['/growing-degree-days', '/climate-normals', 'Climate normals'],
 ];
 export const X3_PARENT = Object.fromEntries(TRAILS.map(([page, parent]) => [page, parent]));
 export const X3_SHORT = Object.fromEntries(TRAILS.map(([, parent, name]) => [parent, name]));

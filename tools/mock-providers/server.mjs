@@ -1512,6 +1512,8 @@ const server = http.createServer((req, res) => {
     return send(res, 200, { properties: {
       skyCover: { uom: 'wmoUnit:percent', values }, snowfallAmount: { uom: 'wmoUnit:mm', values: snow },
       apparentTemperature: { uom: 'wmoUnit:degC', ...hourlyLayer(() => -9) },
+      // Real NWS grids always include hourly temperature; warm humid afternoons here (used by the wet bulb forecast).
+      temperature: { uom: 'wmoUnit:degC', ...hourlyLayer((i) => 24 + 8 * Math.sin(((i - 9) / 24) * 2 * Math.PI)) },
       dewpoint: { uom: 'wmoUnit:degC', ...hourlyLayer((i) => 12 + 10 * Math.sin((i / 24) * 2 * Math.PI)) },
       relativeHumidity: { uom: 'wmoUnit:percent', ...hourlyLayer((i) => 55 + 30 * Math.cos((i / 24) * 2 * Math.PI)) },
       windSpeed: { uom: 'wmoUnit:km_h-1', ...hourlyLayer((i) => (i === 10 ? 48 : 12 + (i % 5) * 3)) },
@@ -1938,6 +1940,18 @@ const server = http.createServer((req, res) => {
         const future = y === nowD.getUTCFullYear() && m > nowD.getUTCMonth() + 1;
         const n = 33 + 22 * Math.sin(((m - 4) / 12) * 2 * Math.PI) + 22;
         rows.push([`${y}-${String(m).padStart(2, '0')}`, future ? 'M' : (n + (m % 3) - 0.5).toFixed(2), n.toFixed(2), (n + 9).toFixed(1), (n - 8).toFixed(1), future ? 'M' : (3 + (m % 4) * 0.5).toFixed(2), '3.80', m < 4 || m > 11 ? '7.5' : '0.0']);
+      }
+      return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+    }
+    if (p.elems?.[0]?.name === 'maxt' && p.elems?.[0]?.interval === 'dly' && p.elems.length === 4) {
+      // Daily high, low and their normals for growing degree days (SYNTHETIC): a sine-wave year peaking in late July, 2 °F warmer than normal.
+      const rows = [];
+      for (let t = Date.parse(p.sdate); t <= Date.parse(p.edate); t += 86_400_000) {
+        const d = new Date(t);
+        const doy = (t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000;
+        const nh = 62 + 24 * Math.sin(((doy - 110) / 365) * 2 * Math.PI), nl = nh - 18;
+        const today = t > NOW - 86_400_000;
+        rows.push([d.toISOString().slice(0, 10), today ? 'M' : (nh + 2).toFixed(0), today ? 'M' : (nl + 2).toFixed(0), nh.toFixed(1), nl.toFixed(1)]);
       }
       return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
     }

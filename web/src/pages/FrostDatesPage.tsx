@@ -295,7 +295,8 @@ export default function FrostDatesPage() {
           nights, low spots in a garden can frost when the station doesn’t.
         </p>
         <p className="mt-3">
-          Pair this with your <Link to="/hardiness-zone">plant hardiness zone</Link> and the 7-day <Link to="/weather">forecast</Link>.
+          Pair this with your <Link to="/hardiness-zone">plant hardiness zone</Link> and the 7-day <Link to="/weather">forecast</Link>. Once planted, track
+          the warmth your crop has had with <Link to="/growing-degree-days">growing degree days</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">
           Source: NOAA National Centers for Environmental Information, US Climate Normals 1991–2020 (freeze probabilities).

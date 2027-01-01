@@ -1251,3 +1251,22 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
 - Share images: pages without their own card use the parent section's card (only 404.html has none).
 - Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
+
+## Round 172 (1 Jan 2027): two new sky pages (branch np-h1)
+
+- /earth-sun-distance: Sun's distance now and on any date, perihelion/aphelion for 11 years, year curve, season lengths (`lib/earthSunDistance.ts`, tested against thesuntoday.org and EarthSky). Astronomy-calendar perihelion/aphelion events now open it (English).
+- /zodiac-constellation-dates: the Sun's constellation today, this year's 13 stretches vs sign dates, birthday checker (`lib/sunZodiac.ts`, tested against Ottewell's dates via EarthSky). Linked from /constellations (English).
+- English only; share cards made for both; a11y list and two e2e steps added.
+## New pages np-h4 (1 Jan 2027): Mars travel time, escape velocity
+- /how-long-to-get-to-mars (parent /planets): direct answer from 18 missions' flight times (launch and arrival dates from NASA, ISRO, CNSA and UAE mission pages), the circular Hohmann figures (259 days, 44° lead, 454-day wait, 26-month windows), the next three launch windows solved from astronomy-engine's real Earth and Mars positions (2020 window lands on 28 July, Perseverance launched 30 July), today's distance at six speeds (`lib/marsTravel.ts`). English only.
+- /escape-velocity-calculator (parent /planets): 19 bodies from JPL/NASA GM and radii, or any mass (kg or Earth masses) and radius, at any height: escape and orbit speed, orbit time, gravity, black-hole radius; table of every body (`lib/escapeVelocity.ts`). English only. No data fetched by either page.
+- New pages (np-h3): /wet-bulb-temperature (calculator, now and 48-hour forecast, chart, survivability bands; `lib/wetBulb.ts`) and /growing-degree-days (NOAA ACIS daily highs/lows and normals, any start date, 5 bases, 86/50 corn method; `lib/degreeDays.ts`, `loadStationTemps` in `lib/acis.ts`, mock route for ACIS maxt/mint). Both in the Earth menu and explore grid (+2 each).
+- New pages (np-h2): /largest-earthquakes (every M8+ since 1900, USGS catalogue, same query as /ring-of-fire) and /earthquakes-per-year (USGS count service this year and last year, M7+ by year since 1900). Logic and tests in `lib/greatQuakes.ts`. Menu +2 (Earthquakes and volcanoes), explore grid +2.
+
+## Round 172 (1 Jan 2027): eight new pages, calendar in slices
+
+- New English pages (noindex until launch): /earth-sun-distance, /zodiac-constellation-dates, /how-long-to-get-to-mars, /escape-velocity-calculator, /wet-bulb-temperature, /growing-degree-days, /largest-earthquakes, /earthquakes-per-year. Keyword checks, rejected ideas and what ranks: docs/serp-audit.md.
+- Astronomy calendar: slow work in ~300 jobs of ~12 ms (`slowCalendar`, all languages), identical results.
+- Checks to verify live: growing degree days asks ACIS for daily maxt/mint normals (documented, not yet called live from this machine: proxy blocks ACIS). Mars mission dates checked against NASA/JPL/Wikipedia lists (UTC).
+- Mock: NWS grid now includes hourly temperature. E2E: wet bulb step selects inputs before typing.
+- Checks: 1,141 unit tests, build (7,215 pages, three checks), no broken links (7,216), all 345 e2e steps, accessibility on the new pages at two widths.
