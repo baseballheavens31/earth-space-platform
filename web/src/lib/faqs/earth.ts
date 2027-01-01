@@ -528,7 +528,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/fossils-near-me': [
     {
       q: 'Where can I find fossils near me?',
-      a: 'The list shows fossils recorded near your place in the Paleobiology Database, with the rocks they came from. Sedimentary rocks such as limestone and shale are where most fossils are found. Collecting rules differ: it is often banned in parks and needs the owner’s permission on private land.',
+      a: 'The list shows fossils recorded near your place in the Paleobiology Database, with the rocks they came from. Sedimentary rocks such as limestone and shale are where most fossils are found. Collecting rules differ: it is often banned in parks and needs the owner’s permission on private land. The page also lists the public fossil parks and sites nearest to you, with each one’s collecting rule and a link to its official page.',
     },
     {
       q: 'How old are fossils?',

@@ -26,6 +26,7 @@ import { T03_REVIEW } from '../web/src/i18n/batches/t03Review';
 import { T01_REVIEW } from '../web/src/i18n/batches/t01Review';
 import { X3_REVIEW } from '../web/src/i18n/batches/x3Review';
 import { FEELS_LIKE_MESSAGES } from '../web/src/i18n/messages/feelsLike';
+import { FOSSIL_MESSAGES } from '../web/src/i18n/messages/fossils';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -97,6 +98,12 @@ const items: Item[] = [
     get: (l: (typeof LANGS)[number][0]) => FEELS_LIKE_MESSAGES[l].safety[i] ?? null,
   })),
   // translation batches
+  {
+    what: 'Fossils: collecting rule at each public site (look only, guided, loose finds, allowed, paid dig, permit)',
+    en: Object.values(FOSSIL_MESSAGES.en.sites.short).map((x, i) => `${x}: ${Object.values(FOSSIL_MESSAGES.en.sites.rule)[i]}`).join(' '),
+    get: (l) => Object.values(FOSSIL_MESSAGES[l].sites.short).map((x, i) => `${x}: ${Object.values(FOSSIL_MESSAGES[l].sites.rule)[i]}`).join(' '),
+  },
+  { what: 'Fossils: illegal in US national parks; check the official page', en: FOSSIL_MESSAGES.en.sites.note, get: (l) => FOSSIL_MESSAGES[l].sites.note },
   ...T13_REVIEW,
   ...T12_REVIEW,
   ...T09_REVIEW,

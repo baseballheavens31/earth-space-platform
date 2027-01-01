@@ -8,12 +8,12 @@ import { WATER_CYCLE_MESSAGES, type WaterCycleMessages } from '../i18n/messages/
 
 const TOTAL_PRECIP = (FLOWS.oceanPrecipitation + FLOWS.landPrecipitation) * 1000;
 
-function Arrow({ x1, y1, x2, y2, color }: { x1: number; y1: number; x2: number; y2: number; color: string }) {
+function Arrow({ x1, y1, x2, y2, color, dash, width = 4 }: { x1: number; y1: number; x2: number; y2: number; color: string; dash?: boolean; width?: number }) {
   const a = Math.atan2(y2 - y1, x2 - x1);
   const h = (t: number) => `${(x2 - 10 * Math.cos(a + t)).toFixed(1)},${(y2 - 10 * Math.sin(a + t)).toFixed(1)}`;
   return (
     <g stroke={color} fill={color}>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth="4" />
+      <line x1={x1} y1={y1} x2={x2 - 6 * Math.cos(a)} y2={y2 - 6 * Math.sin(a)} strokeWidth={width} strokeDasharray={dash ? '7 5' : undefined} />
       <polygon points={`${x2},${y2} ${h(0.45)} ${h(-0.45)}`} strokeWidth="1" />
     </g>
   );
@@ -75,6 +75,93 @@ const STORES = [
   { pct: 0.03, color: '#5aa469' },
 ];
 
+// Land surface and water table of the process diagram (x, y in the 720 × 440 view box).
+const SURFACE: [number, number][] = [[300, 300], [380, 285], [460, 262], [540, 230], [600, 185], [640, 150], [680, 175], [720, 195]];
+const waterTable = (x: number) => 330 - ((x - 300) * 30) / 420;
+const VAPOUR = 'var(--color-trace-soft)';
+const LIQUID = 'var(--color-accent)';
+const UNDER = '#cfe3f5';
+
+/**
+ * The water cycle as a picture: every process in "How water moves", with the shares and stays from this page's tables.
+ * Vapour moves on dashed arrows, liquid water on solid ones. Labels sit on a halo of the page colour, so they read on
+ * sky, sea and ground in both themes.
+ */
+function ProcessDiagram({ m, pct }: { m: WaterCycleMessages; pct: (n: number) => string }) {
+  const d = m.process;
+  const r = (i: number) => `${m.residence[i]![0]}: ${m.residence[i]![1]}`;
+  const land = SURFACE.map(([x, y]) => `${x},${y}`).join(' ');
+  return (
+    <figure className="mt-4 max-w-3xl">
+      <svg
+        viewBox="0 0 720 440"
+        className="w-full rounded-2xl bg-surface"
+        role="img"
+        aria-label={d.label(pct(STORES[0]!.pct), pct(STORES[1]!.pct), pct(STORES[2]!.pct), r(0), r(7), r(8), r(9))}
+      >
+        <circle cx="34" cy="34" r="18" fill="var(--color-brand-pulse)" />
+        <rect x="0" y="300" width="300" height="140" fill="var(--color-brand-sea)" />
+        <polygon points={`${land} 720,440 300,440`} fill="#8b6b4a" />
+        <polygon points={`300,${waterTable(300)} 720,${waterTable(720)} 720,440 300,440`} fill="var(--color-brand-sea)" opacity="0.45" />
+        <line x1="300" y1={waterTable(300)} x2="720" y2={waterTable(720)} stroke={UNDER} strokeWidth="2" strokeDasharray="6 4" />
+        <polyline points={land} fill="none" stroke="#5aa469" strokeWidth="6" />
+        <polygon points="604,181 640,150 676,172 662,184 648,176 632,188 618,180" fill="#f4f7fb" stroke="#a8b8d4" strokeWidth="1" />
+        <path d="M606 190 C 560 235, 470 262, 380 287 S 320 298, 300 300" fill="none" stroke="#4a9be8" strokeWidth="4" />
+        <g>
+          <rect x="466" y="238" width="7" height="22" fill="#6b4f35" />
+          <circle cx="470" cy="228" r="15" fill="#2f7d46" />
+        </g>
+        <g fill="#cfd8e3" stroke="currentColor" strokeOpacity="0.25">
+          <ellipse cx="165" cy="82" rx="85" ry="22" />
+          <ellipse cx="138" cy="68" rx="40" ry="19" />
+          <ellipse cx="545" cy="92" rx="62" ry="21" />
+          <ellipse cx="572" cy="79" rx="34" ry="18" />
+        </g>
+        <Arrow x1={125} y1={292} x2={125} y2={112} color={VAPOUR} dash width={3} />
+        <Arrow x1={155} y1={292} x2={155} y2={112} color={VAPOUR} dash width={3} />
+        <Arrow x1={470} y1={210} x2={496} y2={118} color={VAPOUR} dash width={3} />
+        <Arrow x1={262} y1={74} x2={478} y2={80} color={VAPOUR} dash width={3} />
+        <Arrow x1={212} y1={108} x2={212} y2={292} color={LIQUID} width={3} />
+        <Arrow x1={238} y1={108} x2={238} y2={292} color={LIQUID} width={3} />
+        <Arrow x1={515} y1={116} x2={515} y2={236} color={LIQUID} width={3} />
+        <Arrow x1={555} y1={116} x2={555} y2={212} color={LIQUID} width={3} />
+        <Arrow x1={400} y1={272} x2={314} y2={289} color={LIQUID} width={3} />
+        <Arrow x1={560} y1={226} x2={560} y2={waterTable(560) - 2} color={UNDER} width={3} />
+        <Arrow x1={620} y1={180} x2={620} y2={waterTable(620) - 2} color={UNDER} width={3} />
+        <Arrow x1={690} y1={368} x2={318} y2={392} color={UNDER} width={3} />
+        <line x1="690" y1="62" x2="660" y2="164" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1" />
+        <g
+          fontSize="13"
+          fill="currentColor"
+          stroke="var(--color-surface)"
+          strokeWidth="4"
+          strokeLinejoin="round"
+          style={{ paintOrder: 'stroke' }}
+        >
+          <text x="165" y="22" textAnchor="middle" fontWeight="600">{d.condensation}</text>
+          <text x="165" y="38" textAnchor="middle" fontSize="12">{r(0)}</text>
+          <text x="372" y="62" textAnchor="middle" fontSize="12">{d.wind}</text>
+          <text x="12" y="205" fontWeight="600">{d.evaporation}</text>
+          <text x="462" y="178" textAnchor="end" fontWeight="600">{d.transpiration}</text>
+          <text x="574" y="128" fontWeight="600">{d.precipitation}</text>
+          <text x="360" y="268" textAnchor="middle" fontWeight="600">{d.runoff}</text>
+          <text x="552" y="294" textAnchor="end" fontWeight="600">{d.infiltration}</text>
+          <text x="712" y="320" textAnchor="end" fontSize="12">{d.waterTable}</text>
+          <text x="712" y="22" textAnchor="end" fontWeight="600">{d.ice}</text>
+          <text x="712" y="38" textAnchor="end" fontSize="12">{d.share(pct(STORES[1]!.pct))}</text>
+          <text x="712" y="54" textAnchor="end" fontSize="12">{r(9)}</text>
+          <text x="16" y="330" fontWeight="600">{d.oceans}</text>
+          <text x="16" y="347" fontSize="12">{d.share(pct(STORES[0]!.pct))}</text>
+          <text x="16" y="363" fontSize="12">{r(7)}</text>
+          <text x="510" y="405" textAnchor="middle" fontWeight="600">{d.groundwaterFlow}</text>
+          <text x="510" y="420" textAnchor="middle" fontSize="12">{d.share(pct(STORES[2]!.pct))}</text>
+          <text x="510" y="435" textAnchor="middle" fontSize="12">{r(8)}</text>
+        </g>
+      </svg>
+      <figcaption className="mt-2 text-sm text-muted">{d.caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function WaterCyclePage() {
   const { locale, f } = useI18n();
@@ -115,6 +202,7 @@ export default function WaterCyclePage() {
 
       <section aria-labelledby="how-heading" className="mt-12">
         <h2 id="how-heading" className="text-2xl">{m.howHeading}</h2>
+        <ProcessDiagram m={m} pct={pct} />
         <ol className="mt-4 max-w-3xl list-none p-0">
           {m.steps.map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-t border-border py-3">
