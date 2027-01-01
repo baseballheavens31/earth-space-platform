@@ -50,6 +50,9 @@ const en = {
     west: 'W',
     timesIn: (zone: string) => `Times are in ${zone}.`,
     deviceZone: (zone: string) => `${zone}, your device's time zone`,
+    zoneFromCity: (zone: string, tz: string, city: string, unsure: boolean) =>
+      `${zone} (${tz}), the time zone of ${city}, the nearest city we know${unsure ? '; local time here may differ' : ''}`,
+    zoneFromLongitude: (offset: string) => `${offset}, approximate (from longitude, with no city nearby)`,
     chooseCity: 'Choose a city',
     custom: 'Custom location',
     useMine: 'Use my location',
@@ -152,6 +155,9 @@ const es: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Las horas están en ${zone}.`,
     deviceZone: (zone) => `${zone}, la zona horaria de tu dispositivo`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), la zona horaria de ${city}, la ciudad más cercana que conocemos${unsure ? '; la hora local aquí puede ser otra' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, aproximada (según la longitud, sin ninguna ciudad cerca)`,
     chooseCity: 'Elige una ciudad',
     custom: 'Ubicación personalizada',
     useMine: 'Usar mi ubicación',
@@ -250,6 +256,9 @@ const pt: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Horários em ${zone}.`,
     deviceZone: (zone) => `${zone}, o fuso horário do seu aparelho`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), o fuso horário de ${city}, a cidade mais próxima que conhecemos${unsure ? '; a hora local aqui pode ser outra' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, aproximado (pela longitude, sem nenhuma cidade por perto)`,
     chooseCity: 'Escolha uma cidade',
     custom: 'Local personalizado',
     useMine: 'Usar minha localização',
@@ -348,6 +357,9 @@ const de: CommonMessages = {
     west: 'W',
     timesIn: (zone) => `Zeiten in ${zone}.`,
     deviceZone: (zone) => `${zone}, der Zeitzone Ihres Geräts`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), der Zeitzone von ${city}, der nächsten uns bekannten Stadt${unsure ? '; die Ortszeit hier kann abweichen' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, ungefähr (nach dem Längengrad, keine Stadt in der Nähe)`,
     chooseCity: 'Stadt wählen',
     custom: 'Eigener Ort',
     useMine: 'Meinen Standort verwenden',
@@ -447,6 +459,9 @@ const fr: CommonMessages = {
     west: 'O',
     timesIn: (zone) => `Heures en ${zone}.`,
     deviceZone: (zone) => `${zone}, le fuseau horaire de votre appareil`,
+    zoneFromCity: (zone, tz, city, unsure) =>
+      `${zone} (${tz}), le fuseau horaire de ${city}, la ville la plus proche que nous connaissons${unsure ? '; l’heure locale ici peut être différente' : ''}`,
+    zoneFromLongitude: (offset) => `${offset}, approximatif (d’après la longitude, sans ville à proximité)`,
     chooseCity: 'Choisir une ville',
     custom: 'Lieu personnalisé',
     useMine: 'Utiliser ma position',
