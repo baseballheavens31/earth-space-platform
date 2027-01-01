@@ -116,7 +116,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'Where does the air quality reading come from?',
-      a: 'From EPA AirNow monitors near your place, which report hourly. Readings can differ from low-cost sensors, which are less accurate in some conditions such as high humidity.',
+      a: 'Where an EPA AirNow monitor reports near your place, the page shows its hourly reading, which is preliminary until checked. The hour-by-hour outlook for the next days, and the reading where no monitor is near, come from the Copernicus (CAMS) air quality model via Open-Meteo: an estimate for the area, not a measurement. Both can differ from low-cost sensors, which are less accurate in some conditions such as high humidity.',
     },
   ],
   '/world-air-quality': [
@@ -170,7 +170,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'What visibility counts as fog?',
-      a: 'Officially, visibility under 1 km. Dense fog warnings are usually issued for visibility under about 400 m (a quarter mile).',
+      a: 'Officially, visibility under 1 km (about 0.6 mile); thinner, damp haze that still lets you see farther is called mist. US forecasters call it dense fog, and issue advisories, at a quarter mile (about 400 m) or less.',
     },
   ],
   '/snowfall-totals': [
@@ -194,7 +194,11 @@ export const WEATHER: Record<string, Faq[]> = {
   '/snow-depth': [
     {
       q: 'How much snow is on the ground near me?',
-      a: 'The depth above is from the nearest stations and the NOAA snow analysis. It can differ a lot over short distances because of wind drifting, shade and elevation.',
+      a: 'The depth above is NOAA’s daily snow analysis (SNODAS) for the 1 km square your place falls in, which blends station and volunteer reports with satellite views and a snow model. Your own yard can differ a lot because of wind drifting, shade and elevation. It covers the lower 48 states only.',
+    },
+    {
+      q: 'How much water is in the snow?',
+      a: 'It varies with the snow: fresh, fluffy snow can hold an inch of water in 15 inches or more, a typical fall about an inch in 10, and wet or old, packed snow an inch in 3 to 5. The page gives the water the snow near you holds as well as its depth, because the water is what matters for spring runoff and the weight on roofs.',
     },
   ],
   '/rainfall-totals': [
@@ -264,7 +268,7 @@ export const WEATHER: Record<string, Faq[]> = {
   '/global-temperature': [
     {
       q: 'Is this the hottest year on record?',
-      a: 'The chart shows the global temperature this year so far against every year since 1940. The ten warmest years on record have all come in the last decade or so, and 2024 was the first calendar year more than 1.5 °C above the pre-industrial average.',
+      a: 'The box above ranks this year so far against the same stretch of every year since 1850, and the chart shows every full year. The ten warmest years on record have all come in the last decade or so. In NOAA’s record 2024 was about 1.46 °C above the 1850–1900 average; Europe’s Copernicus record put it at about 1.6 °C, the first calendar year above 1.5 °C in a major record.',
     },
     {
       q: 'What is the 1.5 °C limit?',
@@ -372,6 +376,14 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What weather dries laundry best?',
       a: 'Warm, dry, breezy weather: low humidity and a light wind matter more than sunshine. A sunny but humid, still day dries slowly.',
     },
+    {
+      q: 'Will washing dry outside when it is freezing?',
+      a: 'Slowly, yes. Water can turn straight from ice to vapour, so on a dry, breezy day clothes stiffen with frost and still lose much of their water. They rarely dry fully below freezing, so bring them in to finish on a rack.',
+    },
+    {
+      q: 'Is it worth hanging washing out if it might rain later?',
+      a: 'Yes, if the dry spell is long enough: light things can be dry in a few hours on a good day. Each day above shows its best dry hours and, when rain is likely, the time to bring it in.',
+    },
   ],
   '/thunder-distance': [
     {
@@ -380,7 +392,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'How close is too close for lightning?',
-      a: 'If you can hear thunder, you can be struck: lightning can reach 15 km (10 miles) from a storm. Go indoors and wait 30 minutes after the last thunder.',
+      a: 'If you can hear thunder, you can be struck: lightning can strike about 16 km (10 miles) from a storm. Go indoors and wait 30 minutes after the last thunder.',
     },
   ],
   '/best-time-to-visit': [
@@ -426,7 +438,7 @@ export const WEATHER: Record<string, Faq[]> = {
     },
     {
       q: 'What wetsuit do I need for this water temperature?',
-      a: 'As a rule of thumb: none from 24°C (75°F), a shorty or 2 mm suit from 19 to 22°C (66 to 72°F), a 3/2 mm full suit from 16 to 19°C (61 to 66°F), a 4/3 mm suit from 13 to 16°C (55 to 61°F), and 5/4 mm or thicker with boots below that. The page matches the water temperature at the buoy nearest you to this guide.',
+      a: 'As a rule of thumb: none from 24°C (75°F), a rash vest or thin top from 22 to 24°C (72 to 75°F), a shorty or 2 mm suit from 19 to 22°C (66 to 72°F), a 3/2 mm full suit from 16 to 19°C (61 to 66°F), a 4/3 mm suit from 13 to 16°C (55 to 61°F), a 5/4 mm suit with boots and gloves from 10 to 13°C (50 to 55°F), and a 6/5 mm suit with a hood below 10°C. The page matches the water temperature at the buoy nearest you to this guide.',
     },
   ],
 };

@@ -12,6 +12,9 @@ export interface LaunchesMessages {
   title: string;
   lede: string;
   loading: string;
+  /** How to read the list: true without the live data, so it is in the prerendered HTML. */
+  readHeading: string;
+  read: string;
   error: string;
   errorText: string;
   retry: string;
@@ -68,9 +71,11 @@ const en: LaunchesMessages = {
     'The next 50 rocket launches worldwide with countdowns, launch windows and calendar reminders, and which launches you can see from your place and where to look.',
   home: 'Home',
   crumb: 'Rocket launches',
-  title: 'Rocket launches',
+  title: 'Rocket launch schedule',
   lede: 'The next 50 launches worldwide: who is flying, what they are carrying and when, with countdowns, launch windows, calendar reminders, and which launches you can see from your place and where to look.',
   loading: 'Loading the launch list…',
+  readHeading: 'Reading the schedule',
+  read: 'A date marked “no earlier than” is the earliest the launch provider is aiming for; dates slip often, for weather, the range or the rocket. The launch window is the span in which the rocket can lift off and still reach its orbit: a flight to a space station usually has an instantaneous window of about a second, while many satellite launches have an hour or more. Busy launch sites include Florida’s Space Coast, Vandenberg in California, China’s launch centres, Baikonur in Kazakhstan, Kourou in French Guiana and Rocket Lab’s site on New Zealand’s Mahia Peninsula.',
   error: 'The launch list is unavailable',
   errorText: '',
   retry: 'Try again',
@@ -133,6 +138,8 @@ const es: LaunchesMessages = {
   title: 'Lanzamientos de cohetes',
   lede: 'Los próximos 50 lanzamientos del mundo: quién vuela, qué lleva y cuándo, con cuenta atrás, ventanas de lanzamiento, recordatorios para tu calendario, y qué lanzamientos puedes ver desde tu lugar y hacia dónde mirar.',
   loading: 'Cargando la lista de lanzamientos…',
+  readHeading: 'Cómo leer el calendario',
+  read: 'Una fecha marcada «no antes del» es la más temprana a la que apunta la empresa de lanzamiento; las fechas se retrasan a menudo por el tiempo, el campo de lanzamiento o el cohete. La ventana de lanzamiento es el intervalo en el que el cohete puede despegar y aún alcanzar su órbita: un vuelo a una estación espacial suele tener una ventana instantánea, de un segundo más o menos, mientras que muchos lanzamientos de satélites tienen una hora o más. Entre los lugares con más lanzamientos están la Costa Espacial de Florida, Vandenberg en California, los centros de lanzamiento de China, Baikonur en Kazajistán, Kourou en la Guayana Francesa y la base de Rocket Lab en la península de Mahia, en Nueva Zelanda.',
   error: 'La lista de lanzamientos no está disponible',
   errorText: 'No se pudo cargar la copia de Launch Library 2. Inténtalo de nuevo en unos momentos.',
   retry: 'Reintentar',
@@ -232,6 +239,8 @@ const pt: LaunchesMessages = {
   title: 'Lançamentos de foguetes',
   lede: 'Os próximos 50 lançamentos do mundo: quem voa, o que leva e quando, com contagem regressiva, janelas de lançamento, lembretes para a sua agenda, e quais lançamentos você pode ver do seu local e para onde olhar.',
   loading: 'Carregando a lista de lançamentos…',
+  readHeading: 'Como ler o calendário',
+  read: 'Uma data marcada como “não antes de” é a mais cedo que a empresa de lançamento pretende; as datas mudam com frequência por causa do tempo, do centro de lançamento ou do foguete. A janela de lançamento é o intervalo em que o foguete pode decolar e ainda chegar à órbita: um voo para uma estação espacial costuma ter uma janela instantânea, de cerca de um segundo, enquanto muitos lançamentos de satélites têm uma hora ou mais. Entre os locais com mais lançamentos estão a Costa Espacial da Flórida, Vandenberg na Califórnia, os centros de lançamento da China, Baikonur no Cazaquistão, Kourou na Guiana Francesa e a base da Rocket Lab na península de Mahia, na Nova Zelândia.',
   error: 'A lista de lançamentos não está disponível',
   errorText: 'Não foi possível carregar a cópia do Launch Library 2. Tente de novo em instantes.',
   retry: 'Tentar de novo',
@@ -331,6 +340,8 @@ const de: LaunchesMessages = {
   title: 'Raketenstarts',
   lede: 'Die nächsten 50 Starts weltweit: wer fliegt, was an Bord ist und wann, mit Countdown, Startfenster und Kalendererinnerung, und welche Starts Sie von Ihrem Ort aus sehen können und wohin Sie schauen müssen.',
   loading: 'Die Startliste wird geladen …',
+  readHeading: 'So lesen Sie den Startplan',
+  read: '„Frühestens“ nennt den frühesten Termin, den der Anbieter anstrebt; Termine verschieben sich oft, wegen des Wetters, des Startgeländes oder der Rakete. Das Startfenster ist die Zeitspanne, in der die Rakete abheben und ihre Umlaufbahn noch erreichen kann: Flüge zu einer Raumstation haben meist ein Sofortfenster von etwa einer Sekunde, viele Satellitenstarts dagegen eine Stunde oder mehr. Zu den meistgenutzten Startplätzen gehören Floridas Space Coast, Vandenberg in Kalifornien, Chinas Startzentren, Baikonur in Kasachstan, Kourou in Französisch-Guayana und der Startplatz von Rocket Lab auf der Mahia-Halbinsel in Neuseeland.',
   error: 'Die Startliste ist nicht verfügbar',
   errorText: 'Die Kopie von Launch Library 2 konnte nicht geladen werden. Bitte versuchen Sie es gleich noch einmal.',
   retry: 'Erneut versuchen',
@@ -430,6 +441,8 @@ const fr: LaunchesMessages = {
   title: 'Lancements de fusées',
   lede: 'Les 50 prochains lancements dans le monde : qui vole, ce qu’ils emportent et quand, avec compte à rebours, fenêtres de tir, rappels pour votre agenda, et quels lancements vous pouvez voir de chez vous et où regarder.',
   loading: 'Chargement de la liste des lancements…',
+  readHeading: 'Comment lire le calendrier',
+  read: 'Une date marquée « pas avant le » est la plus proche que vise l’opérateur ; les dates glissent souvent, à cause de la météo, du pas de tir ou de la fusée. La fenêtre de tir est l’intervalle pendant lequel la fusée peut décoller et atteindre encore son orbite : un vol vers une station spatiale a le plus souvent une fenêtre instantanée, d’une seconde environ, alors que beaucoup de lancements de satellites ont une heure ou plus. Parmi les sites les plus actifs : la Space Coast en Floride, Vandenberg en Californie, les centres de lancement chinois, Baïkonour au Kazakhstan, Kourou en Guyane et la base de Rocket Lab sur la péninsule de Mahia, en Nouvelle-Zélande.',
   error: 'La liste des lancements n’est pas disponible',
   errorText: 'Impossible de charger la copie de Launch Library 2. Réessayez dans quelques instants.',
   retry: 'Réessayer',

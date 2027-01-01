@@ -88,7 +88,11 @@ export interface SunDay {
 /** Sun events in the 24 hours starting at `dayStart` (pass local midnight for "today"). */
 export function sunDay(lat: number, lon: number, dayStart: Date): SunDay {
   const sunrise = riseSet(A.Body.Sun, lat, lon, 1, dayStart);
-  const sunset = riseSet(A.Body.Sun, lat, lon, -1, dayStart);
+  let sunset = riseSet(A.Body.Sun, lat, lon, -1, dayStart);
+  // Near the polar circles in summer the Sun can set just after midnight (Reykjavík, about 00:04 in late June):
+  // the first sunset of the day is then the previous evening's. Take the one that ends this day's daylight,
+  // as almanacs do ("00:04, next day"), so the day length is not lost.
+  if (sunrise && sunset && sunset < sunrise) sunset = riseSet(A.Body.Sun, lat, lon, -1, sunrise) ?? sunset;
   const noon = A.SearchHourAngle(A.Body.Sun, observer(lat, lon), 0, dayStart, 1)?.time.date ?? null;
   let regime: SunDay['regime'] = 'normal';
   if (!sunrise && !sunset && noon) {

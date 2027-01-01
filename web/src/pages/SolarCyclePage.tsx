@@ -262,6 +262,21 @@ export default function SolarCyclePage() {
         </>
       )}
 
+      {/* True without the live data, so it is in the prerendered HTML too. */}
+      <section aria-labelledby="brief-heading" className="mt-12 max-w-prose" id="cycle-brief">
+        <h2 id="brief-heading" className="text-2xl">
+          {m.briefHeading}
+        </h2>
+        <p className="mt-3">{m.brief}</p>
+        <p className="mt-2 text-sm text-muted">
+          {m.briefSource[0]}
+          <a href="https://www.sidc.be/article/sc25-maximum-october-2024" target="_blank" rel="noreferrer">
+            {m.briefSource[1]}
+          </a>
+          .
+        </p>
+      </section>
+
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.whatHeading}</h2>
         <p className="mt-3">{m.what1}</p>

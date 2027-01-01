@@ -63,3 +63,10 @@ describe('viewing a shower from a place', () => {
     expect(showerViewing(per, 78.2, 15.6).best).toBeNull();
   });
 });
+
+describe('shower rates follow the IMO working list', () => {
+  it('Perseids 100 and Leonids 10 an hour', () => {
+    expect(METEOR_SHOWERS.find((s) => s.code === 'PER')!.zhr).toBe(100);
+    expect(METEOR_SHOWERS.find((s) => s.code === 'LEO')!.zhr).toBe(10);
+  });
+});

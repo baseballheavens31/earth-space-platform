@@ -5,6 +5,8 @@ export type UvBand = 'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme';
 
 export interface TodayHereMessages {
   heading: (place: string) => string;
+  /** Before the visitor's place is known (the prerendered page Google sees first). */
+  headingHere: string;
   lede: string;
   change: string;
   weather: string;
@@ -30,6 +32,7 @@ export interface TodayHereMessages {
 
 const en: TodayHereMessages = {
   heading: (p) => `Today in ${p}`,
+  headingHere: 'Today where you are',
   lede: 'The weather, Sun, Moon, UV and air where you are. Pick another place below.',
   change: 'Change place',
   weather: 'Weather now',
@@ -60,6 +63,7 @@ const en: TodayHereMessages = {
 
 const es: TodayHereMessages = {
   heading: (p) => `Hoy en ${p}`,
+  headingHere: 'Hoy donde estás',
   lede: 'El tiempo, el Sol, la Luna, el índice UV y el aire donde estás. Elige otro lugar abajo.',
   change: 'Cambiar de lugar',
   weather: 'El tiempo ahora',
@@ -90,6 +94,7 @@ const es: TodayHereMessages = {
 
 const pt: TodayHereMessages = {
   heading: (p) => `Hoje em ${p}`,
+  headingHere: 'Hoje onde você está',
   lede: 'O tempo, o Sol, a Lua, o índice UV e o ar onde você está. Escolha outro lugar abaixo.',
   change: 'Mudar de lugar',
   weather: 'Tempo agora',
@@ -120,6 +125,7 @@ const pt: TodayHereMessages = {
 
 const de: TodayHereMessages = {
   heading: (p) => `Heute in ${p}`,
+  headingHere: 'Heute an Ihrem Ort',
   lede: 'Wetter, Sonne, Mond, UV-Index und Luft an Ihrem Ort. Wählen Sie unten einen anderen Ort.',
   change: 'Ort ändern',
   weather: 'Wetter jetzt',
@@ -150,6 +156,7 @@ const de: TodayHereMessages = {
 
 const fr: TodayHereMessages = {
   heading: (p) => `Aujourd’hui à ${p}`,
+  headingHere: 'Aujourd’hui chez vous',
   lede: 'La météo, le Soleil, la Lune, l’indice UV et l’air là où vous êtes. Choisissez un autre lieu ci-dessous.',
   change: 'Changer de lieu',
   weather: 'Météo maintenant',

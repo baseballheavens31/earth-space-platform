@@ -72,7 +72,7 @@ export default function EarthquakesPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Earthquakes' }]}
-        title="Live earthquake monitor"
+        title="Earthquakes today: live map"
         lede="Earthquakes reported worldwide by the U.S. Geological Survey. Pick a time window and a minimum size, then select an earthquake to read what it means."
       />
       <p className="-mt-2 mb-6">

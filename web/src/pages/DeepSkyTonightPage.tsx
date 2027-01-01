@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { moonState } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -15,6 +15,7 @@ import { cityName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
 import { DEEP_SKY_MESSAGES } from '../i18n/messages/deepSky';
 import { conIn, fixed, homeCrumb, LocalFaq, pointIndex, POINTS } from '../i18n/batches/t02Shared';
+import { useReady } from '../lib/prerender';
 
 const OBJECTS = (catalog as { objects: DeepSky[] }).objects;
 const GEARS = ['All', 'Eyes in a dark sky', 'Binoculars', 'Small telescope', 'Telescope'] as const;
@@ -29,8 +30,8 @@ export default function DeepSkyTonightPage() {
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const [filter, setFilter] = useState<(typeof GEARS)[number]>('All');
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const [sp, setSp] = useSearchParams();
   // ?date=YYYY-MM-DD plans another night (the night that starts on that evening); without it, tonight.
   const night = parseNightDate(sp.get('date'));

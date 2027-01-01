@@ -152,7 +152,7 @@ export const SPACE: Record<string, Faq[]> = {
     },
     {
       q: 'Can I see a rocket launch from where I live?',
-      a: 'Launches from Florida can be seen hundreds of kilometres away, especially at night or at twilight when the exhaust plume is lit by the Sun. The best views are from the beaches near Cape Canaveral.',
+      a: 'If you live within a few hundred kilometres of a launch site, often yes. Launches from Florida and from Vandenberg in California can be seen that far away, best at night or at twilight, when the exhaust plume is lit by the Sun. Choose your place above: the page lists the upcoming launches within 500 km of you, with the direction to look.',
     },
   ],
   '/launch-history': [
@@ -168,7 +168,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/people-in-space': [
     {
       q: 'How many people are in space right now?',
-      a: 'The number and names at the top of this page come from the current crew lists of the International Space Station, China’s Tiangong station and any other crewed flight. Usually there are between about 7 and 14 people in orbit.',
+      a: 'The number and names at the top of this page come from the current crew lists of the International Space Station, China’s Tiangong station and any other crewed flight. Usually about 10, on the two stations, and more while crews hand over; the record is 19 at once, in September 2024.',
     },
     {
       q: 'How long do astronauts stay on the ISS?',
@@ -308,7 +308,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/light-travel-time': [
     {
       q: 'How long does light take to reach us from the Sun?',
-      a: 'About 8 minutes 20 seconds on average, varying by about 8 seconds through the year as Earth’s distance changes.',
+      a: 'About 8 minutes 20 seconds on average: from about 8 minutes 10 seconds in early January, when Earth is closest to the Sun, to about 8 minutes 27 seconds in early July, when it is farthest.',
     },
     {
       q: 'How far is a light year?',
@@ -326,7 +326,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/planet-weight-age': [
     {
       q: 'How much would I weigh on Mars?',
-      a: 'About 38% of your weight on Earth, because Mars’s surface gravity is 0.38 g. On the Moon you would weigh about 17%, and on Jupiter, if it had a surface, about 2.5 times as much.',
+      a: 'About 38% of your weight on Earth, because Mars’s surface gravity is 0.38 g. On the Moon you would weigh about a sixth (16.5%), and at Jupiter’s cloud tops about 2.4 times as much.',
     },
     {
       q: 'How old would I be on other planets?',

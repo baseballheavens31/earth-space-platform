@@ -19,6 +19,25 @@ export interface WaterCycleMessages {
   stores: [string, string, string, string];
   freshShare: string;
   howHeading: string;
+  /** The process diagram in "How water moves": labels, a caption and the text alternative. */
+  process: {
+    evaporation: string;
+    transpiration: string;
+    condensation: string;
+    precipitation: string;
+    runoff: string;
+    infiltration: string;
+    groundwaterFlow: string;
+    waterTable: string;
+    wind: string;
+    oceans: string;
+    ice: string;
+    /** "96.5% of Earth’s water", from a formatted percentage. */
+    share: (pct: string) => string;
+    caption: string;
+    /** Shares of oceans, ice and groundwater, then the average stays in the air, ocean, deep groundwater and Antarctic ice, each as "store: time". */
+    label: (ocean: string, ice: string, ground: string, air: string, sea: string, deep: string, antarctic: string) => string;
+  };
   steps: [string, string][];
   flowHeading: string;
   diagramLabel: (f: Flows) => string;
@@ -78,6 +97,24 @@ const en: WaterCycleMessages = {
       'Water waits in oceans, ice, lakes and aquifers before the cycle continues. A water molecule spends about nine days in the air on average.',
     ],
   ],
+  process: {
+    evaporation: 'Evaporation',
+    transpiration: 'Transpiration',
+    condensation: 'Condensation',
+    precipitation: 'Precipitation',
+    runoff: 'Runoff',
+    infiltration: 'Infiltration',
+    groundwaterFlow: 'Groundwater flow',
+    waterTable: 'Water table',
+    wind: 'Wind carries vapour inland',
+    oceans: 'Oceans',
+    ice: 'Ice and snow',
+    share: (pct) => `${pct} of Earth’s water`,
+    caption:
+      'How water moves between the ocean, the air, the land, ice and the ground. The shares of Earth’s water and the average stays come from the tables on this page.',
+    label: (o, i, g, a, sea, deep, ant) =>
+      `Diagram of the water cycle. The Sun evaporates water from the ocean, which holds ${o} of Earth’s water, and plants give off more by transpiration. The vapour rises, cools and condenses into clouds, and the wind carries some of it over land. It falls back as rain and snow (precipitation). On land, some water runs off over the surface into rivers and back to the sea; some soaks into the ground (infiltration) down to the water table and moves slowly through the rock back to the sea (groundwater flow). Ice caps, glaciers and snow hold ${i} of Earth’s water and groundwater ${g}. Average stays: ${a}; ${sea}; ${deep}; ${ant}.`,
+  },
   flowHeading: 'How much water moves each year',
   diagramLabel: (f) =>
     `Diagram of the yearly water cycle in thousand cubic kilometres: ${f.oceanEvaporation} evaporate from the ocean and ${f.oceanPrecipitation} fall back on it as rain and snow; winds carry ${f.runoff} over land, where ${f.landPrecipitation} fall and ${f.landEvapotranspiration} rise again from soil and plants; rivers and groundwater return ${f.runoff} to the sea.`,
@@ -140,6 +177,24 @@ const es: WaterCycleMessages = {
       'El agua espera en océanos, hielo, lagos y acuíferos antes de seguir el ciclo. Una molécula de agua pasa en el aire unos nueve días de media.',
     ],
   ],
+  process: {
+    evaporation: 'Evaporación',
+    transpiration: 'Transpiración',
+    condensation: 'Condensación',
+    precipitation: 'Precipitación',
+    runoff: 'Escorrentía',
+    infiltration: 'Infiltración',
+    groundwaterFlow: 'Flujo subterráneo',
+    waterTable: 'Nivel freático',
+    wind: 'El viento lleva el vapor tierra adentro',
+    oceans: 'Océanos',
+    ice: 'Hielo y nieve',
+    share: (pct) => `${pct} del agua de la Tierra`,
+    caption:
+      'Cómo se mueve el agua entre el océano, el aire, la tierra, el hielo y el subsuelo. Las proporciones del agua de la Tierra y las estancias medias salen de las tablas de esta página.',
+    label: (o, i, g, a, sea, deep, ant) =>
+      `Diagrama del ciclo del agua. El Sol evapora agua del océano, que guarda el ${o} del agua de la Tierra, y las plantas liberan más por transpiración. El vapor sube, se enfría y se condensa en nubes, y el viento lleva parte de él sobre tierra firme. Vuelve a caer como lluvia y nieve (precipitación). En tierra, parte del agua corre por la superficie hacia los ríos y vuelve al mar (escorrentía); otra parte se filtra en el suelo (infiltración) hasta el nivel freático y avanza despacio por las rocas de vuelta al mar (flujo subterráneo). Los casquetes polares, los glaciares y la nieve guardan el ${i} del agua de la Tierra, y las aguas subterráneas el ${g}. Estancias medias: ${a}; ${sea}; ${deep}; ${ant}.`,
+  },
   flowHeading: 'Cuánta agua se mueve cada año',
   diagramLabel: (f) =>
     `Diagrama del ciclo anual del agua en miles de kilómetros cúbicos: ${f.oceanEvaporation} se evaporan del océano y ${f.oceanPrecipitation} vuelven a caer en él como lluvia y nieve; el viento lleva ${f.runoff} sobre tierra firme, donde caen ${f.landPrecipitation} y ${f.landEvapotranspiration} vuelven a subir desde el suelo y las plantas; los ríos y las aguas subterráneas devuelven ${f.runoff} al mar.`,
@@ -214,6 +269,24 @@ const pt: WaterCycleMessages = {
       'A água espera em oceanos, gelo, lagos e aquíferos antes de o ciclo continuar. Uma molécula de água passa em média uns nove dias no ar.',
     ],
   ],
+  process: {
+    evaporation: 'Evaporação',
+    transpiration: 'Transpiração',
+    condensation: 'Condensação',
+    precipitation: 'Precipitação',
+    runoff: 'Escoamento',
+    infiltration: 'Infiltração',
+    groundwaterFlow: 'Fluxo subterrâneo',
+    waterTable: 'Lençol freático',
+    wind: 'O vento leva o vapor para o continente',
+    oceans: 'Oceanos',
+    ice: 'Gelo e neve',
+    share: (pct) => `${pct} da água da Terra`,
+    caption:
+      'Como a água circula entre o oceano, o ar, a terra, o gelo e o subsolo. As parcelas da água da Terra e os tempos médios de permanência vêm das tabelas desta página.',
+    label: (o, i, g, a, sea, deep, ant) =>
+      `Diagrama do ciclo da água. O Sol evapora a água do oceano, que guarda ${o} da água da Terra, e as plantas liberam mais por transpiração. O vapor sobe, esfria e se condensa em nuvens, e o vento leva parte dele para o continente. Ele volta a cair como chuva e neve (precipitação). Em terra, parte da água escorre pela superfície até os rios e volta ao mar (escoamento); outra parte se infiltra no solo (infiltração) até o lençol freático e avança devagar pelas rochas de volta ao mar (fluxo subterrâneo). Calotas polares, geleiras e neve guardam ${i} da água da Terra, e a água subterrânea ${g}. Permanência média: ${a}; ${sea}; ${deep}; ${ant}.`,
+  },
   flowHeading: 'Quanta água circula por ano',
   diagramLabel: (f) =>
     `Diagrama do ciclo anual da água em milhares de quilômetros cúbicos: ${f.oceanEvaporation} evaporam do oceano e ${f.oceanPrecipitation} voltam a cair nele como chuva e neve; o vento leva ${f.runoff} para os continentes, onde caem ${f.landPrecipitation} e ${f.landEvapotranspiration} voltam a subir do solo e das plantas; rios e água subterrânea devolvem ${f.runoff} ao mar.`,
@@ -288,6 +361,24 @@ const de: WaterCycleMessages = {
       'Das Wasser verweilt in Ozeanen, Eis, Seen und Grundwasserleitern, bevor der Kreislauf weitergeht. Ein Wassermolekül bleibt im Mittel etwa neun Tage in der Luft.',
     ],
   ],
+  process: {
+    evaporation: 'Verdunstung',
+    transpiration: 'Transpiration',
+    condensation: 'Kondensation',
+    precipitation: 'Niederschlag',
+    runoff: 'Oberflächenabfluss',
+    infiltration: 'Versickerung',
+    groundwaterFlow: 'Grundwasserstrom',
+    waterTable: 'Grundwasserspiegel',
+    wind: 'Wind trägt Dampf landeinwärts',
+    oceans: 'Ozeane',
+    ice: 'Eis und Schnee',
+    share: (pct) => `${pct} des Wassers der Erde`,
+    caption:
+      'Wie sich Wasser zwischen Ozean, Luft, Land, Eis und Untergrund bewegt. Die Anteile am Wasser der Erde und die mittleren Verweilzeiten stammen aus den Tabellen auf dieser Seite.',
+    label: (o, i, g, a, sea, deep, ant) =>
+      `Diagramm des Wasserkreislaufs. Die Sonne lässt Wasser aus dem Ozean verdunsten, der ${o} des Wassers der Erde enthält, und Pflanzen geben durch Transpiration weiteres ab. Der Dampf steigt auf, kühlt ab und kondensiert zu Wolken, und der Wind trägt einen Teil davon über das Land. Er fällt als Regen und Schnee zurück (Niederschlag). An Land fließt ein Teil des Wassers oberirdisch in Flüsse und zurück ins Meer (Oberflächenabfluss); ein Teil versickert im Boden (Versickerung) bis zum Grundwasserspiegel und fließt langsam durch das Gestein zurück ins Meer (Grundwasserstrom). Eiskappen, Gletscher und Schnee enthalten ${i} des Wassers der Erde, das Grundwasser ${g}. Mittlere Verweilzeiten: ${a}; ${sea}; ${deep}; ${ant}.`,
+  },
   flowHeading: 'Wie viel Wasser jedes Jahr bewegt wird',
   diagramLabel: (f) =>
     `Schema des jährlichen Wasserkreislaufs in tausend Kubikkilometern: ${f.oceanEvaporation} verdunsten über dem Ozean und ${f.oceanPrecipitation} fallen als Regen und Schnee wieder hinein; der Wind trägt ${f.runoff} über das Land, wo ${f.landPrecipitation} fallen und ${f.landEvapotranspiration} aus Boden und Pflanzen wieder aufsteigen; Flüsse und Grundwasser bringen ${f.runoff} zurück ins Meer.`,
@@ -362,6 +453,24 @@ const fr: WaterCycleMessages = {
       'L’eau patiente dans les océans, la glace, les lacs et les nappes avant de reprendre le cycle. Une molécule d’eau passe en moyenne environ neuf jours dans l’air.',
     ],
   ],
+  process: {
+    evaporation: 'Évaporation',
+    transpiration: 'Transpiration',
+    condensation: 'Condensation',
+    precipitation: 'Précipitations',
+    runoff: 'Ruissellement',
+    infiltration: 'Infiltration',
+    groundwaterFlow: 'Écoulement souterrain',
+    waterTable: 'Nappe phréatique',
+    wind: 'Le vent pousse la vapeur vers les terres',
+    oceans: 'Océans',
+    ice: 'Glace et neige',
+    share: (pct) => `${pct} de l’eau de la Terre`,
+    caption:
+      'Comment l’eau circule entre l’océan, l’air, les terres, la glace et le sous-sol. Les parts de l’eau de la Terre et les durées moyennes de séjour viennent des tableaux de cette page.',
+    label: (o, i, g, a, sea, deep, ant) =>
+      `Schéma du cycle de l’eau. Le Soleil fait évaporer l’eau de l’océan, qui contient ${o} de l’eau de la Terre, et les plantes en rejettent davantage par transpiration. La vapeur monte, se refroidit et se condense en nuages, et le vent en pousse une partie au-dessus des terres. Elle retombe en pluie et en neige (précipitations). Sur les terres, une partie de l’eau ruisselle en surface jusqu’aux rivières puis à la mer (ruissellement) ; une autre s’infiltre dans le sol (infiltration) jusqu’à la nappe phréatique et rejoint lentement la mer à travers les roches (écoulement souterrain). Les calottes glaciaires, les glaciers et la neige contiennent ${i} de l’eau de la Terre, et les eaux souterraines ${g}. Durées moyennes de séjour : ${a} ; ${sea} ; ${deep} ; ${ant}.`,
+  },
   flowHeading: 'Combien d’eau circule chaque année',
   diagramLabel: (f) =>
     `Schéma du cycle annuel de l’eau en milliers de kilomètres cubes : ${f.oceanEvaporation} s’évaporent de l’océan et ${f.oceanPrecipitation} y retombent en pluie et en neige ; le vent en porte ${f.runoff} vers les terres, où ${f.landPrecipitation} tombent et ${f.landEvapotranspiration} remontent depuis les sols et les plantes ; les rivières et les eaux souterraines en rendent ${f.runoff} à la mer.`,

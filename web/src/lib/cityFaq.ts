@@ -15,7 +15,10 @@ interface CityLike {
 
 const hm = (min: number) => {
   const r = Math.round(min);
-  return `${Math.floor(r / 60)} hours ${r % 60} minutes`;
+  const h = Math.floor(r / 60),
+    m = r % 60;
+  const hours = `${h} hour${h === 1 ? '' : 's'}`;
+  return m === 0 ? hours : `${hours} ${m} minute${m === 1 ? '' : 's'}`;
 };
 
 // Building an Intl formatter is slow; keep one per zone.
@@ -64,6 +67,21 @@ export function cityFaq(c: CityLike, year: number, locale: Locale = 'en'): Faq[]
   return out;
 }
 
+/**
+ * The run of days around a solstice when the Sun never sets (polar-day) or never rises (polar-night), by each
+ * local day's own rise and set; null when that day is a normal one. The run may cross New Year (polar night).
+ */
+export function polarRun(c: CityLike, around: Date, regime: 'polar-day' | 'polar-night'): { from: Date; to: Date } | null {
+  const day = (k: number) => startOfLocalDay(new Date(around.getTime() + k * 86_400_000), c.tz);
+  const is = (k: number) => sunDay(c.lat, c.lon, day(k)).regime === regime;
+  if (!is(0)) return null;
+  let a = 0,
+    b = 0;
+  while (a > -183 && is(a - 1)) a--;
+  while (b < 183 && is(b + 1)) b++;
+  return { from: day(a), to: day(b) };
+}
+
 function cityFaqUncached(c: CityLike, year: number): Faq[] {
   const date = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: c.tz, month: 'long', day: 'numeric' }).format(d);
   const clock = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: c.tz, hour: 'numeric', minute: '2-digit' }).format(d);
@@ -77,9 +95,9 @@ function cityFaqUncached(c: CityLike, year: number): Faq[] {
 
   const dayWords = (s: typeof long) =>
     s.regime === 'polar-day'
-      ? 'the Sun does not set at all'
+      ? '24 hours of daylight: the Sun does not set at all'
       : s.regime === 'polar-night'
-        ? 'the Sun does not rise at all'
+        ? 'no daylight at all: the Sun does not rise'
         : `${hm(s.dayLengthMin ?? 0)} of daylight, from sunrise at ${clock(s.sunrise!)} to sunset at ${clock(s.sunset!)}`;
   faqs.push({
     q: `When is the longest day of the year in ${c.name}?`,
@@ -97,9 +115,11 @@ function cityFaqUncached(c: CityLike, year: number): Faq[] {
   }
 
   if (long.regime === 'polar-day' || short.regime === 'polar-night') {
+    const day = polarRun(c, longD, 'polar-day'),
+      night = polarRun(c, shortD, 'polar-night');
     faqs.push({
       q: `Does ${c.name} have the midnight sun?`,
-      a: `${long.regime === 'polar-day' ? `Yes. Around the ${north ? 'June' : 'December'} solstice the Sun stays above the horizon all night.` : 'Not quite, but summer nights stay light.'} ${short.regime === 'polar-night' ? `Around the ${north ? 'December' : 'June'} solstice it does not rise at all (polar night), though there is twilight at midday.` : ''}`.trim(),
+      a: `${day ? `Yes. The Sun stays above the horizon all night from ${date(day.from)} to ${date(day.to)}.` : 'Not quite, but summer nights stay light.'} ${night ? `From ${date(night.from)} to ${date(night.to)} it does not rise at all (polar night), though there is twilight at midday.` : ''}`.trim(),
     });
   } else if (Math.abs(c.lat) >= 49 && long.regime === 'normal') {
     // At midnight on the solstice the Sun is 90° − latitude − 23.44° below the horizon; full darkness needs 18°.
@@ -194,8 +214,17 @@ function cityFaqIn(c: CityLike, year: number, l: FaqLocale): Faq[] {
   }
 
   if (long.regime === 'polar-day' || short.regime === 'polar-night') {
-    const yes = long.regime === 'polar-day';
-    const night = short.regime === 'polar-night';
+    const run = polarRun(c, longD, 'polar-day'),
+      dark = polarRun(c, shortD, 'polar-night');
+    const yes = !!run;
+    const night = !!dark;
+    const span = (r: { from: Date; to: Date }) =>
+      ({
+        es: `del ${date(r.from)} al ${date(r.to)}`,
+        pt: `de ${date(r.from)} a ${date(r.to)}`,
+        de: `vom ${date(r.from)} bis zum ${date(r.to)}`,
+        fr: `du ${date(r.from)} au ${date(r.to)}`,
+      })[l];
     faqs.push({
       q: {
         es: `¿Hay sol de medianoche ${at}?`,
@@ -204,10 +233,10 @@ function cityFaqIn(c: CityLike, year: number, l: FaqLocale): Faq[] {
         fr: `Y a-t-il un soleil de minuit ${at}\u00a0?`,
       }[l],
       a: {
-        es: `${yes ? `Sí. En torno al ${summer} el Sol se mantiene sobre el horizonte toda la noche.` : 'No del todo, pero las noches de verano siguen claras.'} ${night ? `En torno al ${winter} el Sol no llega a salir (noche polar), aunque a mediodía hay luz de crepúsculo.` : ''}`,
-        pt: `${yes ? `Sim. Perto do ${summer} o Sol fica acima do horizonte a noite toda.` : 'Não exatamente, mas as noites de verão continuam claras.'} ${night ? `Perto do ${winter} o Sol não chega a nascer (noite polar), embora haja crepúsculo ao meio-dia.` : ''}`,
-        de: `${yes ? `Ja. Um die ${summer} bleibt die Sonne die ganze Nacht über dem Horizont.` : 'Nicht ganz, aber die Sommernächte bleiben hell.'} ${night ? `Um die ${winter} geht die Sonne gar nicht auf (Polarnacht), mittags herrscht aber Dämmerung.` : ''}`,
-        fr: `${yes ? `Oui. Autour du ${summer}, le Soleil reste au-dessus de l’horizon toute la nuit.` : 'Pas tout à fait, mais les nuits d’été restent claires.'} ${night ? `Autour du ${winter}, le Soleil ne se lève pas du tout (nuit polaire), même si le crépuscule éclaire le milieu de la journée.` : ''}`,
+        es: `${yes ? `Sí. El Sol se mantiene sobre el horizonte toda la noche ${span(run!)}.` : 'No del todo, pero las noches de verano siguen claras.'} ${night ? `${cap(span(dark!))} el Sol no llega a salir (noche polar), aunque a mediodía hay luz de crepúsculo.` : ''}`,
+        pt: `${yes ? `Sim. O Sol fica acima do horizonte a noite toda ${span(run!)}.` : 'Não exatamente, mas as noites de verão continuam claras.'} ${night ? `${cap(span(dark!))} o Sol não chega a nascer (noite polar), embora haja crepúsculo ao meio-dia.` : ''}`,
+        de: `${yes ? `Ja. ${cap(span(run!))} bleibt die Sonne die ganze Nacht über dem Horizont.` : 'Nicht ganz, aber die Sommernächte bleiben hell.'} ${night ? `${cap(span(dark!))} geht die Sonne gar nicht auf (Polarnacht), mittags herrscht aber Dämmerung.` : ''}`,
+        fr: `${yes ? `Oui. ${cap(span(run!))}, le Soleil reste au-dessus de l’horizon toute la nuit.` : 'Pas tout à fait, mais les nuits d’été restent claires.'} ${night ? `${cap(span(dark!))}, le Soleil ne se lève pas du tout (nuit polaire), même si le crépuscule éclaire le milieu de la journée.` : ''}`,
       }[l].trim(),
     });
   } else if (Math.abs(c.lat) >= 49 && long.regime === 'normal') {

@@ -288,6 +288,13 @@ export default function LaunchesPage() {
         </>
       )}
 
+      <section aria-labelledby="read-heading" className="mt-12 max-w-3xl">
+        <h2 id="read-heading" className="text-2xl">
+          {m.readHeading}
+        </h2>
+        <p className="mt-3 leading-relaxed">{m.read}</p>
+      </section>
+
       <p className="mt-12 max-w-3xl text-sm text-muted">{richText(m.credit, locale)}</p>
       <LocaleNote />
     </div>

@@ -64,7 +64,7 @@ const en: SkyTonightMessages = {
     "Which planets you can see tonight from your place and when, the Moon's phase and moonrise, sunset and twilight, and space station passes.",
   home: 'Home',
   crumb: 'Sun, Moon and planets',
-  title: 'Sun, Moon and planets',
+  title: 'What’s in the sky tonight: Sun, Moon and planets',
   lede: "Today's Moon phase, sunrise, sunset and twilight, and which planets you can see tonight. Calculated from the positions of the Sun, Moon and planets, not fetched from a service.",
   moreGuides: 'More sky guides',
   guides: { nightSky: 'Night sky this month', moonCalendar: 'Moon calendar', sunTable: 'Sunrise and sunset table', starChart: 'Star chart' },

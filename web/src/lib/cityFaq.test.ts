@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cityFaq } from './cityFaq';
+import { cityBySlug } from './cities';
 
 describe('city questions', () => {
   it('London: longest day, earliest sunset before the solstice, no full darkness in June', () => {
@@ -28,5 +29,16 @@ describe('city questions', () => {
   it('Tromsø: midnight sun and polar night', () => {
     const f = cityFaq({ name: 'Tromsø', lat: 69.65, lon: 18.96, tz: 'Europe/Oslo' }, 2027);
     expect(f.some((x) => /midnight sun/.test(x.q) && /stays above the horizon all night/.test(x.a) && /polar night/.test(x.a))).toBe(true);
+  });
+  it('gives the midnight sun and polar night dates for cities north of the Arctic Circle', () => {
+    // Wikipedia (Tromsø): midnight sun 19 May to 27 July, polar night 28 November to 14 January.
+    const t = cityFaq(cityBySlug('tromso')!, 2027);
+    const a = t.find((f) => f.q === 'Does Tromsø have the midnight sun?')!.a;
+    expect(a).toMatch(/from May 19 to July 2[67]\./);
+    expect(a).toMatch(/From November 2[78] to January 1[45] it does not rise at all \(polar night\)/);
+    expect(t[0]!.a).toMatch(/24 hours of daylight: the Sun does not set at all/);
+    expect(cityFaq(cityBySlug('longyearbyen')!, 2027, 'de').find((f) => f.q.includes('Mitternachtssonne'))!.a).toMatch(/^Ja\. Vom 1\d\. April bis zum 2\d\. August/);
+    expect(cityFaq(cityBySlug('murmansk')!, 2027, 'fr').find((f) => f.q.includes('soleil de minuit'))!.a).toMatch(/Du \d+ décembre au \d+ janvier, le Soleil ne se lève pas/);
+    expect(cityFaq(cityBySlug('rovaniemi')!, 2027, 'es').find((f) => f.q.includes('sol de medianoche'))!.a).toMatch(/^Sí\. El Sol se mantiene sobre el horizonte toda la noche del \d+ de junio al \d+ de julio\.$/);
   });
 });

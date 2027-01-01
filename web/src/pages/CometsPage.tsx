@@ -179,7 +179,6 @@ export default function CometsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 max-w-3xl text-sm text-muted">{t.magNote}</p>
           </section>
 
           <section aria-labelledby="coming-heading" className="mt-12">
@@ -202,7 +201,16 @@ export default function CometsPage() {
         </>
       )}
 
-      <section aria-labelledby="what-heading" className="mt-16 max-w-3xl">
+      {/* True without the live list, so it is in the prerendered HTML too. */}
+      <section aria-labelledby="read-heading" className="mt-16 max-w-3xl" id="comets-read">
+        <h2 id="read-heading" className="text-3xl">
+          {t.readHeading}
+        </h2>
+        <p className="mt-3">{t.read}</p>
+        <p className="mt-3 text-muted">{t.magNote}</p>
+      </section>
+
+      <section aria-labelledby="what-heading" className="mt-12 max-w-3xl">
         <h2 id="what-heading" className="text-3xl">
           {t.whatHeading}
         </h2>

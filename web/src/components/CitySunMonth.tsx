@@ -2,7 +2,8 @@
  * A city's sunrise and sunset for every day of a month, with first and last light, solar noon, where on the
  * horizon the Sun rises and sets, and how the day length changes. Worked out in the browser (astronomy-engine).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useReady } from '../lib/prerender';
 import { Link } from 'react-router-dom';
 import { sunDay } from '@esi/core/sky';
 import { MonthNav, useMonthParam } from './MonthNav';
@@ -34,8 +35,8 @@ export function CitySunMonth({
   const m = CITY_MESSAGES[locale];
   const s = SUN_MESSAGES[locale];
   const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too (lib/prerender.ts): the city's month is the same for every visitor.
+  const mounted = useReady();
   const { year, month, go } = useMonthParam(localYearMonth(now, tz));
 
   const rows = useMemo(() => {

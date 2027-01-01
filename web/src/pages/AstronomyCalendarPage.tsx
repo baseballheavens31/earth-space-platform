@@ -32,6 +32,7 @@ import {
 import { runChunked } from '../lib/chunked';
 import { downloadIcs } from '../lib/ics';
 import { localYearMonth } from '../lib/localDate';
+import { useReady } from '../lib/prerender';
 
 const KIND_COLOR: Record<CalType, string> = {
   moon: '#8a94a6',
@@ -74,10 +75,10 @@ export default function AstronomyCalendarPage() {
   const pctOf = (p: number) => (en ? `${p}%` : f.pct(p / 100));
   const nowMs = useNow(10 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
-  // Before the page runs in the browser (and in the prerendered HTML) everything is in UTC.
+  // The place's zone (New York's in the prerendered HTML); UTC only for the browser's first, empty render.
   const tz = mounted ? (place.tz ?? viewerZone()) : 'UTC';
   const thisYear = localYearMonth(now, tz).year;
   const [params, setParams] = useSearchParams();

@@ -1270,3 +1270,9 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Checks to verify live: growing degree days asks ACIS for daily maxt/mint normals (documented, not yet called live from this machine: proxy blocks ACIS). Mars mission dates checked against NASA/JPL/Wikipedia lists (UTC).
 - Mock: NWS grid now includes hourly temperature. E2E: wet bulb step selects inputs before typing.
 - Checks: 1,141 unit tests, build (7,215 pages, three checks), no broken links (7,216), all 345 e2e steps, accessibility on the new pages at two widths.
+
+## Round 173 — final audit and fix round (1 January 2027)
+- In-depth SEO, content, helpfulness and best-in-SERP audit of every page shown to search engines; about 90 fixes across 14 branches (facts corrected, prerendered answers for New York, reading blocks on live pages, eclipse visibility regions, 2031 hybrid eclipse, 20 constellation finders, 9 new high-latitude cities, quizzes, FAQs on sky-event pages).
+- Held back (noindex): /coverage, /world-weather, past /month/2026-* pages.
+- Checks: 1,253 web + 284 core tests; build 7,265 pages with translated-page, structured-data and internal-link checks OK; no broken links; 361 e2e steps; 0 accessibility issues.
+- Still noindex everywhere (indexing: false) until the owner approves.

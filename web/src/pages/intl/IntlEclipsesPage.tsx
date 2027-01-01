@@ -12,6 +12,7 @@ import { LOCALES } from '../../i18n/locales';
 import { eclipseBase } from '../../i18n/twins';
 import { useI18n } from '../../i18n/useLocale';
 import NotFound from '../NotFound';
+import { eclipseRegion, regionText } from '../../lib/eclipseRegions';
 
 /** Eclipse list for a language with only some pages translated (Portuguese, German, French). */
 export default function IntlEclipsesPage() {
@@ -49,6 +50,7 @@ export default function IntlEclipsesPage() {
                 {e.label}
               </Link>
               <p className="text-muted">{m.peakAt(f.utcDate(e.peak), f.utcTime(e.peak))}</p>
+              {eclipseRegion(slug) && <p className="mt-1 max-w-prose text-sm">{regionText(eclipseRegion(slug)!, locale).seenLabel} {regionText(eclipseRegion(slug)!, locale).seen}.</p>}
               {m.notes[slug] && <p className="mt-2 max-w-prose">{m.notes[slug]}</p>}
             </li>
           );

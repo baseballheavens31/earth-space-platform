@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -10,13 +10,13 @@ import { findParades } from '../lib/planetParade';
 /** NASA Planetary Fact Sheet values (rounded). Rotation is the sidereal day; negative means it spins backwards. */
 const FACTS = [
   { name: 'Mercury', km: 4879, sunMkm: 57.9, day: '58.6 days', year: '88 days', g: 0.38, temp: 167 },
-  { name: 'Venus', km: 12104, sunMkm: 108.2, day: '243 days, backwards', year: '225 days', g: 0.9, temp: 464 },
+  { name: 'Venus', km: 12104, sunMkm: 108.2, day: '243 days, backwards', year: '225 days', g: 0.91, temp: 464 },
   { name: 'Earth', km: 12756, sunMkm: 149.6, day: '23.9 hours', year: '365.2 days', g: 1, temp: 15 },
   { name: 'Mars', km: 6792, sunMkm: 228.0, day: '24.6 hours', year: '687 days', g: 0.38, temp: -65 },
-  { name: 'Jupiter', km: 142984, sunMkm: 778.5, day: '9.9 hours', year: '11.9 years', g: 2.53, temp: -110 },
-  { name: 'Saturn', km: 120536, sunMkm: 1432.0, day: '10.7 hours', year: '29.4 years', g: 1.07, temp: -140 },
+  { name: 'Jupiter', km: 142984, sunMkm: 778.5, day: '9.9 hours', year: '11.9 years', g: 2.36, temp: -110 },
+  { name: 'Saturn', km: 120536, sunMkm: 1432.0, day: '10.7 hours', year: '29.4 years', g: 0.92, temp: -140 },
   { name: 'Uranus', km: 51118, sunMkm: 2867.0, day: '17.2 hours, backwards', year: '84 years', g: 0.89, temp: -195 },
-  { name: 'Neptune', km: 49528, sunMkm: 4515.0, day: '16.1 hours', year: '165 years', g: 1.14, temp: -200 },
+  { name: 'Neptune', km: 49528, sunMkm: 4515.0, day: '16.1 hours', year: '165 years', g: 1.12, temp: -200 },
 ];
 
 const GROUPS: { title: string; links: { to: string; text: string; why: string }[] }[] = [
@@ -104,10 +104,8 @@ export default function PlanetaryScienceHubPage() {
   const nowMs = useNow(30 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const lat = mounted ? place.lat : 40;
-  const lon = mounted ? place.lon : 0;
+  // The place's own sky: New York's in the prerendered HTML (lib/prerender.ts), the visitor's in the browser.
+  const { lat, lon } = place;
   const day = now.toISOString().slice(0, 10);
   const pos = useMemo(() => planetPositions(new Date(`${day}T12:00:00Z`), lat, lon, new Date(`${day}T00:00:00Z`)), [day, lat, lon]);
   const parade = useMemo(() => findParades(lat, lon, new Date(`${day}T12:00:00Z`), 400)[0] ?? null, [day, lat, lon]);
@@ -121,9 +119,9 @@ export default function PlanetaryScienceHubPage() {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
-      timeZone: mounted ? (place.tz ?? undefined) : 'UTC',
+      timeZone: place.tz ?? undefined,
     }).format(d);
-  const where = mounted ? place.name : 'mid-northern latitudes';
+  const where = place.name;
 
   return (
     <div>

@@ -187,7 +187,7 @@ export function TodayHereBlock() {
     return (
       <section aria-labelledby="today-here-heading" className="mt-2" id="today-here">
         <h2 id="today-here-heading" className="text-2xl sm:text-3xl">
-          {m.heading('…')}
+          {m.headingHere}
         </h2>
         <p className="mt-1 text-muted">{m.lede}</p>
       </section>

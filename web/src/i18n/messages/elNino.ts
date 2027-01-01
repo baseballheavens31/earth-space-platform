@@ -67,7 +67,7 @@ const en: ElNinoMessages = {
   metaTitle: 'El Niño now: strength, forecast and what it means',
   description:
     "Is it El Niño or La Niña now? This week's Pacific temperature, NOAA's official status and forecast, every episode since 1950, and the usual effects on weather.",
-  title: 'El Niño and La Niña',
+  title: 'El Niño and La Niña now',
   lede: 'How warm or cool the tropical Pacific is right now, NOAA’s official status and forecast, how this event compares with past ones, and what it usually means for weather.',
   loading: 'Loading NOAA’s El Niño data…',
   errorTitle: 'The El Niño data is unavailable',

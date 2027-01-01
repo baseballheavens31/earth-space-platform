@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchKp, fetchKpForecast, gScale, type KpPoint } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
@@ -17,6 +17,7 @@ import { twinFor } from '../i18n/twins';
 import type { Locale } from '../i18n/locales';
 import { K_INDEX_MESSAGES, type KIndexMessages } from '../i18n/messages/kIndex';
 import { clockTime, homePath, intlOf, placeLabel, SiteLink } from '../i18n/batches/t08Util';
+import { useReady } from '../lib/prerender';
 
 /** Storm label ("G1 minor storm") at storm level, else null. */
 const stormLabel = (m: KIndexMessages, kp: number) => {
@@ -84,8 +85,8 @@ export default function PlanetaryKIndexPage() {
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const { search } = useLocation();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const kp = usePolled(
     useCallback((signal: AbortSignal) => fetchKp({ baseUrl: SWPC_BASE, signal }), []),
     SWPC_REFRESH_MS,
@@ -107,7 +108,7 @@ export default function PlanetaryKIndexPage() {
   const mlat = mounted ? geomagLat(place.lat, place.lon) : null;
   const need = mlat === null ? null : kpNeeded(mlat);
   const where = mounted ? placeLabel(place, locale) : null;
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const local = (iso: string) =>
     en
       ? new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(

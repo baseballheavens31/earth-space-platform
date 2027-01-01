@@ -20,6 +20,7 @@ import { constellationStory } from '../lib/constellationStories';
 import { alternates } from '../i18n/twins';
 import { dsoLocal, meaningSentence } from '../i18n/messages/constellationFaq';
 import { starColour, starDistance } from '../lib/starFacts';
+import { findingSteps } from '../lib/constellationFinding';
 
 function Chart({ c, label }: { c: Constellation; label: string }) {
   // Fit the figure: scale so the farthest star of the stick figure lands near the edge.
@@ -128,6 +129,8 @@ export default function ConstellationPage() {
   const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const where = (alt: number, az: number) => (alt >= 75 ? m.overhead : m.height(Math.round(alt), m.dirs[compass8(az)]));
   const { t, sp, hop } = here;
+  // The famous ones start from the patterns people learn first (the Belt, the Dipper, the W); the rest from the nearest bright star.
+  const steps = findingSteps(c.slug, locale);
   // Rise and set in the order they happen tonight.
   const events = [
     ...(t.rise ? [{ label: m.risesLabel, at: t.rise, text: time(t.rise) }] : []),
@@ -243,7 +246,9 @@ export default function ConstellationPage() {
         <h2 id="finding-heading" className="text-2xl">
           {locale === 'en' ? `How to find ${c.latin}` : m.findingHeading}
         </h2>
-        {sp && (
+        {steps ? (
+          <p className="mt-3">{steps}</p>
+        ) : sp && (
           <p className="mt-3">
             {sp.own ? m.hopOwn(sp.name, mag(sp.mag)) : m.hopFrom(sp.name, f.int(Math.round(sp.sep)), f.num(fists, fists % 1 ? 1 : 0))}
             {hop && ` ${m.hopTonight(time(hop.at), sp.name, Math.round(hop.star.alt), m.dirs[compass8(hop.star.az)], hop.rel)}`}

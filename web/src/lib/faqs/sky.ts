@@ -198,7 +198,7 @@ export const SKY: Record<string, Faq[]> = {
   '/eclipses': [
     {
       q: 'When is the next solar eclipse?',
-      a: 'The list above gives every coming solar and lunar eclipse with its type and where it can be seen, and opens into a page for each with times for your place. The next total solar eclipse is on 2 August 2027, across southern Spain, North Africa and the Middle East: see [the 2027 eclipse](/eclipse-2027).',
+      a: 'The list above gives every coming solar and lunar eclipse with its date, its type and the parts of the world it can be seen from; each opens into its own page with a map of where it can be seen and the times for your place. The next total solar eclipse is on 2 August 2027, across southern Spain, North Africa and the Middle East: see [the 2027 eclipse](/eclipse-2027).',
     },
     {
       q: 'What is the difference between a solar and a lunar eclipse?',
@@ -316,7 +316,7 @@ export const SKY: Record<string, Faq[]> = {
   '/brightest-stars': [
     {
       q: 'What is the brightest star in the night sky?',
-      a: 'Sirius, in Canis Major, magnitude about −1.46. It is bright because it is close, 8.6 light years away, and about 25 times as luminous as the Sun. The next brightest are Canopus, Alpha Centauri and Arcturus.',
+      a: 'Sirius, in Canis Major, magnitude −1.44 to −1.46 depending on the catalogue. It is bright because it is close, 8.6 light years away, and about 25 times as luminous as the Sun. The next brightest are Canopus, Alpha Centauri and Arcturus.',
     },
     {
       q: 'Is the North Star the brightest star?',
@@ -362,7 +362,7 @@ export const SKY: Record<string, Faq[]> = {
   '/milky-way-calendar': [
     {
       q: 'When is the best time to see the Milky Way?',
-      a: 'The bright core of the Milky Way, towards Sagittarius, is best from about March to October in the Northern Hemisphere, on moonless nights away from city lights. The calendar shows which nights it is up during full darkness with the Moon down.',
+      a: 'The bright core of the Milky Way, towards Sagittarius, is best from about April to September in the Northern Hemisphere (March to October in the Southern), on moonless nights away from city lights. The calendar shows which nights it is up during full darkness with the Moon down.',
     },
     {
       q: 'Why can’t I see the Milky Way?',

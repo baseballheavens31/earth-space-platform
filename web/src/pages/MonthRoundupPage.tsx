@@ -30,6 +30,8 @@ import {
   type MonthRef,
 } from '../lib/monthRoundup';
 import NotFound from './NotFound';
+import { FaqSection } from '../components/PageFaq';
+import { monthFaq } from '../lib/skyEventFaq';
 import { LOCALES } from '../i18n/locales';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
@@ -274,6 +276,8 @@ export default function MonthRoundupPage() {
         {inRange(prev) ? <Link to={monthPath(prev, locale)}>← {cap(monthLabelIn(prev, locale))}</Link> : <span />}
         {inRange(next) ? <Link to={monthPath(next, locale)}>{cap(monthLabelIn(next, locale))} →</Link> : <span />}
       </nav>
+
+      <FaqSection items={monthFaq(ymOf(ref), locale, now, sky)} locale={locale} />
 
       <p className="mt-10 max-w-3xl text-sm text-muted">{m.sources}</p>
       <LocaleNote />

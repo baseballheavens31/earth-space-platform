@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { nextSeasonEvents, seasonsOf, SEASON_EVENT_KEYS, type SeasonEventKey } from '@esi/core/calendar';
 import { sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -14,6 +14,7 @@ import { LocaleNote } from '../i18n/LocaleNote';
 import { SEASONS_MESSAGES } from '../i18n/messages/seasons';
 import { cityName } from '../i18n/places';
 import { useI18n } from '../i18n/useLocale';
+import { isPrerender, useReady } from '../lib/prerender';
 
 const DEC: Record<SeasonEventKey, number> = { marchEquinox: 0, juneSolstice: 23.44, septemberEquinox: 0, decemberSolstice: -23.44 };
 const doyOf = (d: Date) =>
@@ -151,8 +152,8 @@ export default function SeasonsPage() {
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const tz = mounted ? place.tz : null;
   const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const NAME = m.event;
@@ -209,7 +210,8 @@ export default function SeasonsPage() {
           {m.at(fm.time(next.time, tz))}{' '}
           {next.key === 'decemberSolstice' ? m.about.december : next.key === 'juneSolstice' ? m.about.june : m.about.equinox}
         </p>
-        {mounted && until > 0 && (
+        {/* A countdown from the build's moment would be wrong by the time anyone reads it: browser only. */}
+        {mounted && !isPrerender() && until > 0 && (
           <p className="mt-2 font-medium" id="season-countdown">
             {m.countdown(Math.floor(until / 86_400_000), Math.floor((until % 86_400_000) / 3_600_000))}
           </p>

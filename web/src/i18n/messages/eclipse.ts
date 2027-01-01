@@ -31,6 +31,8 @@ const en = {
     partial: 'Part of the Moon passes into Earth’s dark shadow and looks bitten. Anyone with the Moon above the horizon can see it.',
     penumbral: 'The Moon passes only through Earth’s faint outer shadow. The dimming is subtle and easy to miss.',
   } as Record<LunarKind, string>,
+  penumbralShallow: (min: number) =>
+    `This one is very shallow: the Moon only grazes the outer shadow, for about ${min} minutes in all, and the dimming is too slight to see by eye. Photos taken before and during it, with the same settings, may show a faint difference.`,
   past: 'This eclipse has happened. The times below are kept for reference.',
   dateOfGreatest: 'Date of greatest eclipse',
   timeOfGreatest: 'Time of greatest eclipse',
@@ -48,6 +50,10 @@ const en = {
   mapPartial: 'Cities are shaded by how much of the Sun is covered: pale for a small bite, red for most of it.',
   mapCentral: (annular: boolean) =>
     `Inside the ${annular ? 'amber' : 'violet'} band the eclipse is ${annular ? 'annular' : 'total'}; the dashed line is the centre, where it lasts longest. Outside the band it is partial. Cities are shaded by how much of the Sun is covered, and your place is the blue dot.`,
+  /** Hybrid eclipses: total along most of the path, annular near its ends. */
+  mapHybridHeading: 'Path of the central eclipse',
+  mapHybrid:
+    'Inside the violet band the Moon covers the Sun’s centre: totally along most of the path, and as a thin ring of sunlight near its ends, where the ground lies farther from the Moon. The dashed line is the centre, where it lasts longest. Outside the band it is partial. Cities are shaded by how much of the Sun is covered, and your place is the blue dot.',
   mapLabel: (kind: EclipseKind, date: string) => `Map of the ${kind} solar eclipse of ${date}. The table of city times below has the same information.`,
   loadingMap: 'Loading the map…',
   shadowTouches: (a: string, b: string) =>
@@ -130,6 +136,8 @@ const es: EclipseMessages = {
     partial: 'Una parte de la Luna entra en la sombra oscura de la Tierra y parece mordida. Se ve desde cualquier lugar donde la Luna esté sobre el horizonte.',
     penumbral: 'La Luna pasa solo por la sombra exterior y tenue de la Tierra. El oscurecimiento es leve y fácil de pasar por alto.',
   },
+  penumbralShallow: (min) =>
+    `Este es muy poco profundo: la Luna solo roza la sombra exterior, unos ${min} minutos en total, y el oscurecimiento es demasiado leve para verlo a simple vista. Fotos tomadas antes y durante el eclipse, con los mismos ajustes, pueden mostrar una diferencia tenue.`,
   past: 'Este eclipse ya ocurrió. Las horas se conservan como referencia.',
   dateOfGreatest: 'Fecha del máximo',
   timeOfGreatest: 'Hora del máximo',
@@ -147,6 +155,10 @@ const es: EclipseMessages = {
   mapPartial: 'Las ciudades están coloreadas según cuánto Sol se cubre: claro para un mordisco pequeño, rojo para casi todo.',
   mapCentral: (annular) =>
     `Dentro de la franja ${annular ? 'ámbar' : 'violeta'} el eclipse es ${annular ? 'anular' : 'total'}; la línea discontinua es el centro, donde dura más. Fuera de la franja es parcial. Las ciudades están coloreadas según cuánto Sol se cubre, y tu ubicación es el punto azul.`,
+  /** Hybrid eclipses: total along most of the path, annular near its ends. */
+  mapHybridHeading: 'Franja del eclipse central',
+  mapHybrid:
+    'Dentro de la franja violeta la Luna tapa el centro del Sol: por completo en la mayor parte de la franja, y dejando un fino anillo de luz cerca de sus extremos, donde el suelo queda más lejos de la Luna. La línea discontinua es el centro, donde dura más. Fuera de la franja es parcial. Las ciudades están coloreadas según cuánto Sol se cubre, y tu ubicación es el punto azul.',
   mapLabel: (kind, date) => `Mapa del eclipse solar ${KIND_ES[kind]} del ${date}. La tabla de horas por ciudad de abajo tiene la misma información.`,
   loadingMap: 'Cargando el mapa…',
   shadowTouches: (a, b) =>
@@ -227,6 +239,8 @@ const pt: EclipseMessages = {
     partial: 'Uma parte da Lua entra na sombra escura da Terra e parece mordida. Dá para ver de qualquer lugar onde a Lua esteja acima do horizonte.',
     penumbral: 'A Lua passa apenas pela sombra externa e fraca da Terra. O escurecimento é sutil e fácil de não perceber.',
   },
+  penumbralShallow: (min) =>
+    `Este é muito raso: a Lua só toca de leve a sombra externa, por cerca de ${min} minutos no total, e o escurecimento é fraco demais para ver a olho nu. Fotos tiradas antes e durante o eclipse, com as mesmas configurações, podem mostrar uma diferença sutil.`,
   past: 'Este eclipse já aconteceu. Os horários ficam aqui como referência.',
   dateOfGreatest: 'Data do máximo',
   timeOfGreatest: 'Horário do máximo',
@@ -244,6 +258,10 @@ const pt: EclipseMessages = {
   mapPartial: 'As cidades são coloridas conforme quanto do Sol fica coberto: claro para uma mordida pequena, vermelho para quase tudo.',
   mapCentral: (annular) =>
     `Dentro da faixa ${annular ? 'âmbar' : 'violeta'} o eclipse é ${annular ? 'anular' : 'total'}; a linha tracejada é o centro, onde dura mais. Fora da faixa é parcial. As cidades são coloridas conforme quanto do Sol fica coberto, e a sua localização é o ponto azul.`,
+  /** Hybrid eclipses: total along most of the path, annular near its ends. */
+  mapHybridHeading: 'Faixa do eclipse central',
+  mapHybrid:
+    'Dentro da faixa violeta a Lua cobre o centro do Sol: por completo na maior parte da faixa, e deixando um anel fino de luz perto das pontas, onde o solo fica mais longe da Lua. A linha tracejada é o centro, onde dura mais. Fora da faixa é parcial. As cidades são coloridas conforme quanto do Sol fica coberto, e a sua localização é o ponto azul.',
   mapLabel: (kind, date) => `Mapa do eclipse solar ${KIND_PT[kind]} de ${date}. A tabela de horários por cidade abaixo tem as mesmas informações.`,
   loadingMap: 'Carregando o mapa…',
   shadowTouches: (a, b) =>
@@ -329,6 +347,8 @@ const de: EclipseMessages = {
     partial: 'Ein Teil des Mondes tritt in den dunklen Erdschatten und sieht angebissen aus. Zu sehen überall, wo der Mond über dem Horizont steht.',
     penumbral: 'Der Mond durchquert nur den schwachen äußeren Erdschatten. Die Verdunkelung ist gering und leicht zu übersehen.',
   },
+  penumbralShallow: (min) =>
+    `Diese Finsternis ist sehr flach: Der Mond streift den äußeren Schatten nur, insgesamt etwa ${min} Minuten lang, und die Verdunkelung ist mit bloßem Auge nicht zu erkennen. Fotos vorher und währenddessen mit denselben Einstellungen können einen schwachen Unterschied zeigen.`,
   past: 'Diese Finsternis hat bereits stattgefunden. Die Zeiten bleiben zum Nachschlagen stehen.',
   dateOfGreatest: 'Datum des Maximums',
   timeOfGreatest: 'Zeitpunkt des Maximums',
@@ -346,6 +366,10 @@ const de: EclipseMessages = {
   mapPartial: 'Die Städte sind danach eingefärbt, wie viel von der Sonne bedeckt ist: hell für ein kleines Stück, rot für fast alles.',
   mapCentral: (annular) =>
     `Im ${annular ? 'bernsteinfarbenen' : 'violetten'} Streifen ist die Finsternis ${annular ? 'ringförmig' : 'total'}; die gestrichelte Linie ist die Mitte, wo sie am längsten dauert. Außerhalb ist sie partiell. Die Städte sind nach der Bedeckung eingefärbt, Ihr Ort ist der blaue Punkt.`,
+  /** Hybrid eclipses: total along most of the path, annular near its ends. */
+  mapHybridHeading: 'Streifen der zentralen Finsternis',
+  mapHybrid:
+    'Im violetten Streifen bedeckt der Mond die Mitte der Sonne: auf dem größten Teil des Streifens vollständig, nahe seinen Enden, wo der Boden weiter vom Mond entfernt ist, bleibt ein dünner Lichtring. Die gestrichelte Linie ist die Mitte, wo sie am längsten dauert. Außerhalb ist sie partiell. Die Städte sind nach der Bedeckung eingefärbt, Ihr Ort ist der blaue Punkt.',
   mapLabel: (kind, date) => `Karte der ${KIND_DE_GEN[kind]} Sonnenfinsternis am ${date}. Die Tabelle mit den Zeiten der Städte unten enthält dieselben Angaben.`,
   loadingMap: 'Karte wird geladen …',
   shadowTouches: (a, b) =>
@@ -427,6 +451,8 @@ const fr: EclipseMessages = {
     partial: 'Une partie de la Lune entre dans l’ombre sombre de la Terre et semble entamée. Visible partout où la Lune est au-dessus de l’horizon.',
     penumbral: 'La Lune ne traverse que la pénombre de la Terre. L’assombrissement est faible et passe facilement inaperçu.',
   },
+  penumbralShallow: (min) =>
+    `Celle-ci est très rasante : la Lune ne fait qu’effleurer la pénombre, pendant environ ${min} minutes en tout, et l’assombrissement est trop faible pour être vu à l’œil nu. Des photos prises avant et pendant, avec les mêmes réglages, peuvent montrer une légère différence.`,
   past: 'Cette éclipse a déjà eu lieu. Les horaires sont conservés pour mémoire.',
   dateOfGreatest: 'Date du maximum',
   timeOfGreatest: 'Heure du maximum',
@@ -444,6 +470,10 @@ const fr: EclipseMessages = {
   mapPartial: 'Les villes sont colorées selon la part du Soleil cachée : clair pour une petite échancrure, rouge pour presque tout.',
   mapCentral: (annular) =>
     `Dans la bande ${annular ? 'ambre' : 'violette'}, l’éclipse est ${annular ? 'annulaire' : 'totale'} ; la ligne en tirets est le centre, où elle dure le plus longtemps. En dehors de la bande, elle est partielle. Les villes sont colorées selon la part du Soleil cachée, et votre lieu est le point bleu.`,
+  /** Hybrid eclipses: total along most of the path, annular near its ends. */
+  mapHybridHeading: 'Bande de l’éclipse centrale',
+  mapHybrid:
+    'Dans la bande violette, la Lune cache le centre du Soleil : entièrement sur la plus grande partie de la bande, et en laissant un mince anneau de lumière près de ses extrémités, où le sol est plus loin de la Lune. La ligne en tirets est le centre, où elle dure le plus longtemps. En dehors de la bande, elle est partielle. Les villes sont colorées selon la part du Soleil cachée, et votre lieu est le point bleu.',
   mapLabel: (kind, date) => `Carte de l’éclipse solaire ${KIND_FR[kind]} du ${date}. Le tableau des horaires par ville ci-dessous donne les mêmes informations.`,
   loadingMap: 'Chargement de la carte…',
   shadowTouches: (a, b) =>

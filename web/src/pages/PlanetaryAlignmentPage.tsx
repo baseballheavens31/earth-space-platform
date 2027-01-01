@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
@@ -7,7 +7,7 @@ import { FAINT, findParades, type Parade, type ParadeNight } from '../lib/planet
 import { useI18n } from '../i18n/useLocale';
 import { twinFor } from '../i18n/twins';
 import { ALIGNMENT_MESSAGES, type AlignmentMessages } from '../i18n/messages/alignment';
-import { clockTime, homePath, longDate, placeLabel, shortDate, SiteLink } from '../i18n/batches/t08Util';
+import { clockTime, homePath, intlOf, longDate, placeLabel, shortDate, SiteLink } from '../i18n/batches/t08Util';
 
 const point = (az: number) => Math.round(az / 45) % 8;
 
@@ -69,23 +69,23 @@ export default function PlanetaryAlignmentPage() {
   const nowMs = useNow(6 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  // Prerendered pages use a mid-northern reference point; in the browser, the visitor's place.
-  const lat = mounted ? place.lat : 40;
-  const lon = mounted ? place.lon : 0;
+  // The place's own sky and zone: New York's in the prerendered HTML (lib/prerender.ts), the visitor's in the browser.
+  const { lat, lon } = place;
   const day = now.toISOString().slice(0, 10);
   const parades = useMemo(() => findParades(lat, lon, new Date(`${day}T12:00:00Z`), DAYS), [lat, lon, day]);
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const date = (d: Date) => longDate(locale, d, tz);
   const short = (d: Date) => shortDate(locale, d, tz);
   const clock = (d: Date) => clockTime(locale, d, tz);
+  // "Feb 4 – 11, 2027", "Nov 4, 2027 – Jan 26, 2028": the year shows, and a range across New Year reads right.
+  const range = (a: Date, b: Date) =>
+    new Intl.DateTimeFormat(intlOf(locale), { month: 'short', day: 'numeric', year: 'numeric', ...(tz ? { timeZone: tz } : {}) }).formatRange(a, b);
   const current = parades.find((p) => p.to.getTime() >= nowMs - 86_400_000) ?? null;
   const biggest = parades.reduce<Parade | null>(
     (a, p) => (!a || p.most > a.most || (p.most === a.most && p.bright > a.bright) ? p : a),
     null,
   );
-  const where = mounted ? placeLabel(place, locale) : m.defaultWhere;
+  const where = placeLabel(place, locale);
   const describe = (p: Parade) => {
     const bright = p.peak.planets.filter((x) => !FAINT.has(x.name));
     const faint = p.peak.planets.filter((x) => FAINT.has(x.name));
@@ -147,7 +147,7 @@ export default function PlanetaryAlignmentPage() {
               >
                 <div>
                   <p className="font-medium">
-                    {short(p.from)} – {date(p.to)}
+                    {range(p.from, p.to)}
                   </p>
                   <p className="text-sm text-muted">
                     {m.sessionLabel[p.session]} · {m.upTo(p.most)}

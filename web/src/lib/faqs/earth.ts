@@ -8,7 +8,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'How many earthquakes happen every day?',
-      a: 'Seismometers record thousands of earthquakes a day worldwide, but almost all are too small to feel. On a typical day there are a few dozen of magnitude 4.5 or more, and about one of magnitude 6 or more every three days on average. A magnitude 8 happens about once a year. The "Is today normal?" panel compares today with the past 30 days.',
+      a: 'Seismometers record thousands of earthquakes a day worldwide, but almost all are too small to feel. On a typical day the USGS lists about 15 to 20 of magnitude 4.5 or more, and about one of magnitude 6 or more every three days on average. A magnitude 8 happens about once a year. The "Is today normal?" panel compares today with the past 30 days.',
     },
     {
       q: 'What does earthquake magnitude mean?',
@@ -109,6 +109,20 @@ export const EARTH: Record<string, Faq[]> = {
       a: 'A magnitude 6 releases roughly the energy of the Hiroshima bomb, about 15,000 tons of TNT. Each step up multiplies that by about 32: a magnitude 7 is about 32 bombs, an 8 about 1,000 and a 9 about 32,000. Most of a quake’s energy goes into breaking and heating rock, not into shaking.',
     },
   ],
+  '/learn/magnitude': [
+    {
+      q: 'Is magnitude the same as the Richter scale?',
+      a: 'Not quite. Charles Richter’s 1935 scale was the first magnitude scale, built for small and moderate quakes in California, and it stops growing (saturates) above about magnitude 7. Agencies now give moment magnitude (Mw) for medium and large quakes; it was set up to match Richter’s numbers where both work, so news reports that say “Richter” are usually quoting a moment magnitude.',
+    },
+    {
+      q: 'What is the difference between magnitude and intensity?',
+      a: 'Magnitude is one number for the earthquake at its source. Intensity, written in Roman numerals on the Modified Mercalli scale, is how strongly the ground shook at one place, so a single quake has many intensities. See what people felt near you on [did you feel it](/did-you-feel-it).',
+    },
+    {
+      q: 'Why did an earthquake’s magnitude change after it was first reported?',
+      a: 'The first number is an automatic estimate made within minutes from the nearest stations. As recordings from farther away arrive and seismologists review them, the magnitude is recalculated, often by a few tenths and sometimes more for the largest quakes.',
+    },
+  ],
   '/did-you-feel-it': [
     {
       q: 'Why should I report an earthquake I felt?',
@@ -134,7 +148,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Can I see an earthquake on the other side of the world?',
-      a: 'Yes. Waves from a magnitude 6.5 or larger quake cross the whole planet. They reach the far side about 20 minutes later and show as long, slow swings.',
+      a: 'Yes. Waves from a magnitude 6.5 or larger quake cross the whole planet. The first waves reach the far side, through the core, about 20 minutes later; the long, slow swings of the surface waves arrive about an hour and a half after the quake.',
     },
     {
       q: 'What is a helicorder?',
@@ -388,7 +402,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/drought': [
     {
       q: 'Is my area in a drought?',
-      a: 'The map shows the US Drought Monitor, updated every Thursday, from D0 (abnormally dry) to D4 (exceptional drought). It combines rain, soil moisture, streams and reports from farmers and experts.',
+      a: 'The state map above colours each state by its worst level this week, from D0 (abnormally dry) to D4 (exceptional drought), and the table gives how much of it is in drought. The U.S. Drought Monitor, updated every Thursday, draws the same levels down to county detail on its own map at droughtmonitor.unl.edu.',
     },
     {
       q: 'What do the drought levels mean?',
@@ -396,7 +410,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Will the drought get better?',
-      a: 'See the official outlook for the next month and season on [drought outlook](/drought-outlook).',
+      a: 'NOAA’s Climate Prediction Center publishes a monthly and a three-month outlook of where drought is likely to develop, persist, improve or end; see it for your place on [drought outlook](/drought-outlook). Ending a drought usually takes weeks to months of above-normal rain or snow, not a single storm.',
     },
   ],
   '/drought-outlook': [
@@ -452,7 +466,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Which natural disaster is most likely where I live?',
-      a: 'The list above ranks hazards for your place by expected yearly loss. A high rating for one hazard does not mean the others can be ignored.',
+      a: 'The list above ranks the hazards for your neighborhood by FEMA’s risk score, which weighs the losses each one is expected to cause in a year, and how vulnerable and resilient the community is, against every other US neighborhood. That is not quite the same as how often each happens: frequent small events can rank below rare, costly ones. A high rating for one hazard does not mean the others can be ignored.',
     },
   ],
   '/disaster-declarations': [
@@ -514,7 +528,7 @@ export const EARTH: Record<string, Faq[]> = {
   '/fossils-near-me': [
     {
       q: 'Where can I find fossils near me?',
-      a: 'The list shows fossils recorded near your place in the Paleobiology Database, with the rocks they came from. Sedimentary rocks such as limestone and shale are where most fossils are found. Collecting rules differ: it is often banned in parks and needs the owner’s permission on private land.',
+      a: 'The list shows fossils recorded near your place in the Paleobiology Database, with the rocks they came from. Sedimentary rocks such as limestone and shale are where most fossils are found. Collecting rules differ: it is often banned in parks and needs the owner’s permission on private land. The page also lists the public fossil parks and sites nearest to you, with each one’s collecting rule and a link to its official page.',
     },
     {
       q: 'How old are fossils?',
@@ -616,7 +630,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'How much rain falls on Earth in a year?',
-      a: 'About 486,000 cubic kilometres, enough to cover the whole planet roughly 95 cm (37 inches) deep. The same amount evaporates each year.',
+      a: 'About 486,000 cubic kilometres, enough to cover the whole planet roughly 95 cm (about 38 inches) deep. The same amount evaporates each year.',
     },
   ],
   '/carbon-cycle': [

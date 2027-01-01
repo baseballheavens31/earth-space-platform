@@ -12,7 +12,9 @@ import { BRIGHTEST_STARS_MESSAGES } from '../i18n/messages/brightestStars';
 import { SKY_CHART_MESSAGES } from '../i18n/messages/skyChart';
 import { conWith, dsoLocal, FAQ_REGIONS, frDe, meaningSentence, type FaqLocale } from '../i18n/messages/constellationFaq';
 import { LOCALES } from '../i18n/locales';
+import { storyLead } from './constellationStories';
 import { constellationName } from '../i18n/constellationNames';
+import { findingSteps } from './constellationFinding';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -316,7 +318,11 @@ export function localFaq(c: Constellation, locale: FaqLocale): Faq[] {
     a: `${w.covers(m.areaValue(new Intl.NumberFormat(intl, { maximumFractionDigits: 0 }).format(Math.round(size.area)), size.rank))}${next.length ? w.borders(list(next)) : ''}`.trim(),
   });
   const sp = signpost(c, constellations());
-  if (sp) {
+  const steps = findingSteps(c.slug, locale);
+  if (steps) {
+    // The steps already say when it is up, so only the pointer to the live section and the chart follows.
+    faqs.push({ q: w.findQ(the), a: `${steps} ${w.findEnd(month(best), chart).replace(/^[^.]+\. /, '')}` });
+  } else if (sp) {
     const fists = Math.max(1, Math.round(sp.sep / 5) / 2);
     faqs.push({
       q: w.findQ(the),
@@ -338,7 +344,7 @@ export function localFaq(c: Constellation, locale: FaqLocale): Faq[] {
   }
   const origin = ORIGIN[c.abbr];
   if (origin) {
-    faqs.push({ q: w.nameQ(constellationName(c.abbr, locale) ?? c.latin), a: `${meaningSentence(c, locale)}${m.origins[origin]}` });
+    faqs.push({ q: w.nameQ(constellationName(c.abbr, locale) ?? c.latin), a: `${meaningSentence(c, locale) || (c.english === c.latin ? storyLead(c.slug, locale) : '')}${m.origins[origin]}` });
   }
   if (top) {
     faqs.push({

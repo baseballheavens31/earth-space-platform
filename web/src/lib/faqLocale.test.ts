@@ -76,7 +76,7 @@ describe('city and country questions in every language', () => {
     expect(country('BR', 'pt')[0]!.q).toBe('Brasil: qual cidade tem os dias mais longos?');
     expect(country('US', 'es')[1]!.a).toMatch(/^Las ciudades de esta página usan \d horarios distintos\. Nueva York, .* y \d+ más: hora estándar oriental, UTC−5; los relojes se adelantan una hora el 14 de marzo y se atrasan el 7 de noviembre de 2027\./);
     expect(country('US', 'pt')[1]!.a).toMatch(/Honolulu: Horário Padrão do Havaí e Ilhas Aleutas, UTC−10 o ano todo, sem horário de verão\./);
-    expect(country('US', 'de')[0]!.a).toMatch(/^Von den \d+ Städten auf dieser Seite hat Anchorage 2027 den längsten Tag/);
+    expect(country('US', 'de')[0]!.a).toMatch(/^Von den \d+ Städten auf dieser Seite hat Fairbanks 2027 den längsten Tag/);
     for (const l of LANGS) for (const code of ['US', 'BR', 'JP']) expect(text(country(code, l)), `${code} ${l}`).not.toMatch(ENGLISH);
   });
 
@@ -107,5 +107,5 @@ describe('city and country questions in every language', () => {
         }
       expect(bad, l).toEqual([]);
     }
-  }, 120_000);
+  }, 300_000); // about 4,000 FAQs: well under a minute on a quiet machine, slower when tests run in parallel
 });

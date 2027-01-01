@@ -6,6 +6,7 @@ import { PLACES, placeForTimeZone, zoneLabel, type Place } from '../lib/places';
 import { useI18n } from '../i18n/useLocale';
 import { cityName } from '../i18n/places';
 import { cachedZone, offsetName, tzFromCoords } from '../lib/tzFromCoords';
+import { isPrerender, longDateIn, PRERENDER_PLACE } from '../lib/prerender';
 import { loadSaved, MAX_SAVED, onSavedChange, samePlace, savedToParams, storeSaved, type SavedPlace } from '../lib/savedPlaces';
 
 export const viewerTz = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : undefined;
@@ -51,11 +52,15 @@ export function useGuessedZone(place: Place): Place {
   return hit ? { ...place, tz: hit.tz, zoneGuess: hit } : place;
 }
 
-/** The place in the URL (?place= or ?lat=&lon=), else a preset matching the device's time zone, else New York. */
+/**
+ * The place in the URL (?place= or ?lat=&lon=), else a preset matching the device's time zone, else New York.
+ * The prerendered HTML is always for the address's place or New York (lib/prerender.ts), whatever zone the build
+ * machine runs in.
+ */
 export function usePlace(): { place: Place; setPlace: (next: Record<string, string>) => void } {
   const [sp, setSp] = useSearchParams();
   const fromUrl = readPlace(sp);
-  const place = useGuessedZone(fromUrl ?? placeForTimeZone(viewerTz) ?? PLACES[0]!);
+  const place = useGuessedZone(fromUrl ?? (isPrerender() ? PRERENDER_PLACE : (placeForTimeZone(viewerTz) ?? PLACES[0]!)));
   useEffect(() => {
     if (fromUrl) return;
     const home = loadSaved()[0];
@@ -131,6 +136,7 @@ export function PlacePicker({ place, setPlace, now }: { place: Place; setPlace: 
         )}{' '}
         {m.timesIn(zone)}
       </p>
+      <PrerenderNote place={shown} now={now} tz={tz} />
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="text-sm">
           <span className="mb-1 block text-muted">{m.chooseCity}</span>
@@ -270,5 +276,21 @@ function SavedPlaces({ place, choose }: { place: Place; choose: (next: Record<st
         </Link>
       )}
     </div>
+  );
+}
+
+/**
+ * Only in the prerendered HTML: which place and day the page was worked out for, so a reader (or a search
+ * engine) never takes a build-day answer for the current one. The browser's own render leaves it out.
+ * Without a place (a city page, which stays on its city; a page with no place), it names the day only.
+ */
+export function PrerenderNote({ place, now, tz, className = 'mt-1 text-sm text-muted' }: { place?: string; now: Date; tz: string | null; className?: string }) {
+  const { locale, common } = useI18n();
+  if (!isPrerender()) return null;
+  const date = longDateIn(locale, now, tz);
+  return (
+    <p className={className} data-prerender-note="">
+      {place ? common.picker.prepared(place, date) : common.picker.preparedOn(date)}
+    </p>
   );
 }

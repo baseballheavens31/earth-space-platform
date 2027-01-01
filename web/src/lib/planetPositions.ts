@@ -8,6 +8,8 @@ export interface PlanetPosition {
   /** Right ascension in hours and declination in degrees (of date, as seen from Earth's centre). */
   raHours: number;
   decDeg: number;
+  /** Geocentric ecliptic longitude of date, 0–360°, counted from the March equinox point along the Sun's path. */
+  eclLonDeg: number;
   constellation: string;
   /** Angle from the Sun in the sky, and whether the planet is east (evening sky) or west (morning sky) of it. */
   elongationDeg: number;
@@ -30,6 +32,7 @@ export function planetPositions(date: Date, lat: number, lon: number, dayStart: 
       name,
       raHours: geo.ra,
       decDeg: geo.dec,
+      eclLonDeg: A.Ecliptic(A.GeoVector(body, date, true)).elon,
       constellation: A.Constellation(geo.ra, geo.dec).name,
       elongationDeg: el.elongation,
       side: el.visibility === 'evening' ? 'evening' : 'morning',
@@ -40,6 +43,12 @@ export function planetPositions(date: Date, lat: number, lon: number, dayStart: 
     };
   });
 }
+
+/** "128° 14′" for an ecliptic longitude. */
+export const fmtLon = (d: number) => {
+  const a = Math.round((((d % 360) + 360) % 360) * 60) % (360 * 60);
+  return `${Math.floor(a / 60)}° ${String(a % 60).padStart(2, '0')}′`;
+};
 
 /** "5h 34m" for right ascension, "+22° 01′" for declination. */
 export const fmtRa = (h: number) => {

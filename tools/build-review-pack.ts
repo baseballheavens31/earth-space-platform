@@ -26,6 +26,8 @@ import { T03_REVIEW } from '../web/src/i18n/batches/t03Review';
 import { T01_REVIEW } from '../web/src/i18n/batches/t01Review';
 import { X3_REVIEW } from '../web/src/i18n/batches/x3Review';
 import { FEELS_LIKE_MESSAGES } from '../web/src/i18n/messages/feelsLike';
+import { SKY_FAQ_WORDS } from '../web/src/i18n/messages/skyEventFaq';
+import { FOSSIL_MESSAGES } from '../web/src/i18n/messages/fossils';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -45,6 +47,12 @@ const items: Item[] = [
   },
   { what: 'Eclipse: filters for optics', en: ECLIPSE_MESSAGES.en.safetyOptics, get: (l) => ECLIPSE_MESSAGES[l].safetyOptics },
   { what: 'Lunar eclipse: safe to watch', en: ECLIPSE_MESSAGES.en.lunarSafety, get: (l) => ECLIPSE_MESSAGES[l].lunarSafety },
+  ...(['total', 'annular', 'partial', 'lunar'] as const).map((k) => ({
+    what: `Eclipse page question “Is it safe to look?” (${k === 'lunar' ? 'lunar eclipse' : `${k} solar eclipse`})`,
+    en: SKY_FAQ_WORDS.en.eSafeA(k),
+    get: (l: (typeof LANGS)[number][0]) => SKY_FAQ_WORDS[l].eSafeA(k),
+  })),
+  { what: 'Shallow lunar eclipse: nothing to see by eye', en: SKY_FAQ_WORDS.en.eNoticeA(25), get: (l) => SKY_FAQ_WORDS[l].eNoticeA(25) },
   {
     what: 'Eclipse list pages: safety paragraph',
     en: null,
@@ -97,6 +105,12 @@ const items: Item[] = [
     get: (l: (typeof LANGS)[number][0]) => FEELS_LIKE_MESSAGES[l].safety[i] ?? null,
   })),
   // translation batches
+  {
+    what: 'Fossils: collecting rule at each public site (look only, guided, loose finds, allowed, paid dig, permit)',
+    en: Object.values(FOSSIL_MESSAGES.en.sites.short).map((x, i) => `${x}: ${Object.values(FOSSIL_MESSAGES.en.sites.rule)[i]}`).join(' '),
+    get: (l) => Object.values(FOSSIL_MESSAGES[l].sites.short).map((x, i) => `${x}: ${Object.values(FOSSIL_MESSAGES[l].sites.rule)[i]}`).join(' '),
+  },
+  { what: 'Fossils: illegal in US national parks; check the official page', en: FOSSIL_MESSAGES.en.sites.note, get: (l) => FOSSIL_MESSAGES[l].sites.note },
   ...T13_REVIEW,
   ...T12_REVIEW,
   ...T09_REVIEW,

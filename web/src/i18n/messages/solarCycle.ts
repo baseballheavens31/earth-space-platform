@@ -35,6 +35,10 @@ export interface SolarCycleMessages {
   soFar: string;
   lengthYears: (years: string) => string;
   running: string;
+  /** Shown without the live data too (so in the prerendered page): the cycle's key facts, with SIDC as the source. */
+  briefHeading: string;
+  brief: string;
+  briefSource: [before: string, link: string];
   whatHeading: string;
   what1: string;
   what2: string;
@@ -79,6 +83,10 @@ const en: SolarCycleMessages = {
   soFar: ' (so far)',
   lengthYears: (y) => `${y} years`,
   running: 'running',
+  briefHeading: 'Cycle 25 in brief',
+  brief:
+    'Cycle 25 began at the solar minimum of December 2019. The Royal Observatory of Belgium, which keeps the international sunspot number, puts its maximum in October 2024, at a smoothed sunspot number of 161: stronger than Cycle 24 (116, April 2014) and well above the panel forecast NOAA published in 2019 (about 115). Cycles last about 11 years on average but range from roughly 9 to 14, so the next minimum is expected around the early 2030s. The numbers at the top of this page come from NOAA’s monthly file; the smoothed value always trails the latest month by six months.',
+  briefSource: ['Maximum date and value: ', 'SIDC, Royal Observatory of Belgium'],
   whatHeading: 'What the solar cycle is',
   what1:
     'The Sun’s magnetic field gets tangled and flips about every 11 years. Near solar maximum there are many sunspots, more solar flares and more eruptions that can trigger auroras and disturb radio and GPS. Near solar minimum the Sun can go weeks without a spot. Cycles are counted from 1755; Cycle 25 began at the minimum of December 2019.',
@@ -127,6 +135,10 @@ const es: SolarCycleMessages = {
   soFar: ' (por ahora)',
   lengthYears: (y) => `${y} años`,
   running: 'en curso',
+  briefHeading: 'El ciclo 25 en breve',
+  brief:
+    'El ciclo 25 empezó en el mínimo solar de diciembre de 2019. El Real Observatorio de Bélgica, que mantiene el número internacional de manchas solares, sitúa su máximo en octubre de 2024, con un número suavizado de 161: más fuerte que el ciclo 24 (116, abril de 2014) y muy por encima de la previsión que el panel de la NOAA publicó en 2019 (unos 115). Los ciclos duran unos 11 años de media, pero van de unos 9 a 14, así que el próximo mínimo se espera hacia principios de la década de 2030. Las cifras de arriba vienen del archivo mensual de la NOAA; el valor suavizado siempre va seis meses por detrás del último mes.',
+  briefSource: ['Fecha y valor del máximo: ', 'SIDC, Real Observatorio de Bélgica'],
   whatHeading: 'Qué es el ciclo solar',
   what1:
     'El campo magnético del Sol se enreda y se invierte aproximadamente cada 11 años. Cerca del máximo solar hay muchas manchas, más fulguraciones y más erupciones que pueden provocar auroras y perturbar la radio y el GPS. Cerca del mínimo, el Sol puede pasar semanas sin una sola mancha. Los ciclos se cuentan desde 1755; el ciclo 25 empezó en el mínimo de diciembre de 2019.',
@@ -175,6 +187,10 @@ const pt: SolarCycleMessages = {
   soFar: ' (até agora)',
   lengthYears: (y) => `${y} anos`,
   running: 'em andamento',
+  briefHeading: 'O ciclo 25 em resumo',
+  brief:
+    'O ciclo 25 começou no mínimo solar de dezembro de 2019. O Observatório Real da Bélgica, que mantém o número internacional de manchas solares, situa o máximo em outubro de 2024, com número suavizado de 161: mais forte que o ciclo 24 (116, abril de 2014) e bem acima da previsão que o painel da NOAA publicou em 2019 (cerca de 115). Os ciclos duram cerca de 11 anos em média, mas variam de uns 9 a 14, então o próximo mínimo é esperado para o início da década de 2030. Os números no alto desta página vêm do arquivo mensal da NOAA; o valor suavizado sempre fica seis meses atrás do último mês.',
+  briefSource: ['Data e valor do máximo: ', 'SIDC, Observatório Real da Bélgica'],
   whatHeading: 'O que é o ciclo solar',
   what1:
     'O campo magnético do Sol se embaraça e se inverte mais ou menos a cada 11 anos. Perto do máximo solar há muitas manchas, mais explosões solares e mais erupções que podem provocar auroras e atrapalhar o rádio e o GPS. Perto do mínimo, o Sol pode passar semanas sem nenhuma mancha. Os ciclos são contados desde 1755; o ciclo 25 começou no mínimo de dezembro de 2019.',
@@ -223,6 +239,10 @@ const de: SolarCycleMessages = {
   soFar: ' (bisher)',
   lengthYears: (y) => `${y} Jahre`,
   running: 'läuft noch',
+  briefHeading: 'Zyklus 25 in Kürze',
+  brief:
+    'Zyklus 25 begann mit dem Sonnenminimum im Dezember 2019. Die Königliche Sternwarte von Belgien, die die internationale Sonnenfleckenzahl führt, legt sein Maximum auf Oktober 2024, mit einer geglätteten Sonnenfleckenzahl von 161: stärker als Zyklus 24 (116, April 2014) und deutlich über der Prognose, die das Expertengremium der NOAA 2019 veröffentlichte (etwa 115). Zyklen dauern im Mittel etwa 11 Jahre, aber zwischen rund 9 und 14, daher wird das nächste Minimum Anfang der 2030er-Jahre erwartet. Die Zahlen oben auf dieser Seite stammen aus der Monatsdatei der NOAA; der geglättete Wert liegt immer sechs Monate hinter dem letzten Monat.',
+  briefSource: ['Datum und Wert des Maximums: ', 'SIDC, Königliche Sternwarte von Belgien'],
   whatHeading: 'Was der Sonnenzyklus ist',
   what1:
     'Das Magnetfeld der Sonne verdreht sich und polt sich etwa alle 11 Jahre um. Nahe dem Sonnenmaximum gibt es viele Sonnenflecken, mehr Flares und mehr Ausbrüche, die Polarlichter auslösen und Funk und GPS stören können. Nahe dem Minimum kann die Sonne wochenlang fleckenlos sein. Die Zyklen werden seit 1755 gezählt; Zyklus 25 begann mit dem Minimum im Dezember 2019.',
@@ -271,6 +291,10 @@ const fr: SolarCycleMessages = {
   soFar: ' (pour l’instant)',
   lengthYears: (y) => `${y} ans`,
   running: 'en cours',
+  briefHeading: 'Le cycle 25 en bref',
+  brief:
+    'Le cycle 25 a commencé au minimum solaire de décembre 2019. L’Observatoire royal de Belgique, qui tient le nombre international de taches solaires, place son maximum en octobre 2024, avec un nombre lissé de 161 : plus fort que le cycle 24 (116, avril 2014) et bien au-dessus de la prévision publiée en 2019 par le panel de la NOAA (environ 115). Les cycles durent environ 11 ans en moyenne, mais de 9 à 14 ans à peu près, si bien que le prochain minimum est attendu vers le début des années 2030. Les chiffres en haut de cette page viennent du fichier mensuel de la NOAA ; la valeur lissée a toujours six mois de retard sur le dernier mois.',
+  briefSource: ['Date et valeur du maximum : ', 'SIDC, Observatoire royal de Belgique'],
   whatHeading: 'Qu’est-ce que le cycle solaire ?',
   what1:
     'Le champ magnétique du Soleil s’emmêle et s’inverse environ tous les 11 ans. Près du maximum solaire, il y a beaucoup de taches, davantage d’éruptions et d’éjections qui peuvent déclencher des aurores et perturber la radio et le GPS. Près du minimum, le Soleil peut rester des semaines sans une seule tache. Les cycles sont comptés depuis 1755 ; le cycle 25 a commencé au minimum de décembre 2019.',

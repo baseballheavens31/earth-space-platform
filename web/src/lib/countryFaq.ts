@@ -14,7 +14,10 @@ interface CityLike {
 
 const hm = (min: number) => {
   const r = Math.round(min);
-  return `${Math.floor(r / 60)} hours ${r % 60} minutes`;
+  const h = Math.floor(r / 60),
+    m = r % 60;
+  const hours = `${h} hour${h === 1 ? '' : 's'}`;
+  return m === 0 ? hours : `${hours} ${m} minute${m === 1 ? '' : 's'}`;
 };
 const list = (xs: string[]) => new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(xs);
 /** "Tokyo, Yokohama and Osaka" or "Tokyo, Yokohama, Osaka and 3 more". */
@@ -45,10 +48,10 @@ export function countryFaq(country: string, cities: CityLike[], year: number, lo
     out.push({
       q: `Which city in ${country} has the longest days?`,
       a:
-        `Of the ${cities.length} cities on this page, ${longest.c.name} has the longest day of ${year}: ${hm(longest.long)} of daylight around the ${season(longest.c.lat, true)} solstice. ` +
+        `${cities.length === 2 ? 'Of the two cities on this page' : `Of the ${cities.length} cities on this page`}, ${longest.c.name} has the longest day of ${year}: ${longest.long >= 1440 ? 'the Sun does not set at all' : `${hm(longest.long)} of daylight`} around the ${season(longest.c.lat, true)} solstice. ` +
         (shortest.c === longest.c
-          ? `It also has the shortest, ${hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice, because it is the farthest from the equator.`
-          : `${shortest.c.name} has the shortest, ${hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice.`) +
+          ? `It also has the shortest, ${shortest.short <= 0 ? 'with no sunrise at all' : hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice, because it is the farthest from the equator.`
+          : `${shortest.c.name} has the shortest, ${shortest.short <= 0 ? 'with no sunrise at all' : hm(shortest.short)} around the ${season(shortest.c.lat, false)} solstice.`) +
         (even.c !== longest.c && even.c !== shortest.c
           ? ` Days change least in ${even.c.name}, nearest the equator: from ${hm(even.short)} to ${hm(even.long)} through the year.`
           : ''),
@@ -67,7 +70,7 @@ export function countryFaq(country: string, cities: CityLike[], year: number, lo
     q: `What time zone is ${country} in?`,
     a:
       clocks.size === 1
-        ? `${cities.length === 1 ? 'The city' : `All ${cities.length} cities`} on this page ${cities.length === 1 ? 'is' : 'are'} on ${only}.`
+        ? `${cities.length === 1 ? 'The city' : cities.length === 2 ? 'Both cities' : `All ${cities.length} cities`} on this page ${cities.length === 1 ? 'is' : 'are'} on ${only}.`
         : `The cities on this page keep ${clocks.size} different clocks. ${parts.join(' ')}`,
   });
   DONE.set(key, out);
@@ -95,28 +98,28 @@ function countryFaqIn(country: string, cities: CityLike[], year: number, l: FaqL
     const showEven = even.c !== longest.c && even.c !== shortest.c;
     const a = {
       es:
-        `De las ${n} ciudades de esta página, ${L} tiene el día más largo de ${year}: ${hm(longest.long)} de luz ${sol(longest.c.lat, true)}. ` +
+        `De las ${n} ciudades de esta página, ${L} tiene el día más largo de ${year}: ${longest.long >= 1440 ? 'sol las 24 horas' : `${hm(longest.long)} de luz`} ${sol(longest.c.lat, true)}. ` +
         (same
-          ? `También tiene el más corto, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}, porque es la más alejada del ecuador.`
-          : `${S} tiene el más corto, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
+          ? `También tiene el más corto, ${shortest.short <= 0 ? 'sin ninguna salida del sol' : hm(shortest.short)} ${sol(shortest.c.lat, false)}, porque es la más alejada del ecuador.`
+          : `${S} tiene el más corto, ${shortest.short <= 0 ? 'sin ninguna salida del sol' : hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
         (showEven ? ` Donde menos cambian los días es ${inCity(l, E)}, la más cercana al ecuador: de ${hm(even.short)} a ${hm(even.long)} a lo largo del año.` : ''),
       pt:
-        `Das ${n} cidades desta página, ${L} tem o dia mais longo de ${year}: ${hm(longest.long)} de luz ${sol(longest.c.lat, true)}. ` +
+        `Das ${n} cidades desta página, ${L} tem o dia mais longo de ${year}: ${longest.long >= 1440 ? 'sol 24 horas por dia' : `${hm(longest.long)} de luz`} ${sol(longest.c.lat, true)}. ` +
         (same
-          ? `Também tem o mais curto, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}, porque é a mais distante do equador.`
-          : `${S} tem o mais curto, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
+          ? `Também tem o mais curto, ${shortest.short <= 0 ? 'sem nenhum nascer do sol' : hm(shortest.short)} ${sol(shortest.c.lat, false)}, porque é a mais distante do equador.`
+          : `${S} tem o mais curto, ${shortest.short <= 0 ? 'sem nenhum nascer do sol' : hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
         (showEven ? ` Os dias mudam menos ${inCity(l, E)}, a mais próxima do equador: de ${hm(even.short)} a ${hm(even.long)} ao longo do ano.` : ''),
       de:
-        `Von den ${n} Städten auf dieser Seite hat ${L} ${year} den längsten Tag: ${hm(longest.long)} Tageslicht ${sol(longest.c.lat, true)}. ` +
+        `Von den ${n} Städten auf dieser Seite hat ${L} ${year} den längsten Tag: ${longest.long >= 1440 ? 'Sonne rund um die Uhr' : `${hm(longest.long)} Tageslicht`} ${sol(longest.c.lat, true)}. ` +
         (same
-          ? `Dort ist auch der kürzeste, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}, weil die Stadt am weitesten vom Äquator entfernt liegt.`
-          : `${S} hat den kürzesten, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
+          ? `Dort ist auch der kürzeste, ${shortest.short <= 0 ? 'ganz ohne Sonnenaufgang' : hm(shortest.short)} ${sol(shortest.c.lat, false)}, weil die Stadt am weitesten vom Äquator entfernt liegt.`
+          : `${S} hat den kürzesten, ${shortest.short <= 0 ? 'ganz ohne Sonnenaufgang' : hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
         (showEven ? ` Am wenigsten ändern sich die Tage ${inCity(l, E)}, am nächsten am Äquator: von ${hm(even.short)} bis ${hm(even.long)} im Lauf des Jahres.` : ''),
       fr:
-        `Des ${n} villes de cette page, ${L} a le jour le plus long de ${year}\u00a0: ${hm(longest.long)} de jour ${sol(longest.c.lat, true)}. ` +
+        `Des ${n} villes de cette page, ${L} a le jour le plus long de ${year}\u00a0: ${longest.long >= 1440 ? 'du soleil 24 heures sur 24' : `${hm(longest.long)} de jour`} ${sol(longest.c.lat, true)}. ` +
         (same
-          ? `Elle a aussi le plus court, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}, car c’est la plus éloignée de l’équateur.`
-          : `${S} a le plus court, ${hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
+          ? `Elle a aussi le plus court, ${shortest.short <= 0 ? 'sans aucun lever de soleil' : hm(shortest.short)} ${sol(shortest.c.lat, false)}, car c’est la plus éloignée de l’équateur.`
+          : `${S} a le plus court, ${shortest.short <= 0 ? 'sans aucun lever de soleil' : hm(shortest.short)} ${sol(shortest.c.lat, false)}.`) +
         (showEven ? ` C’est ${inCity(l, E)}, la plus proche de l’équateur, que les jours changent le moins\u00a0: de ${hm(even.short)} à ${hm(even.long)} au fil de l’année.` : ''),
     }[l];
     out.push({

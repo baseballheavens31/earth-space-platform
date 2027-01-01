@@ -1,5 +1,5 @@
 import { FullMoonMonthsNav } from '../components/FullMoonMonthsNav';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { fullMoonNames, fullMoonRiseSet, fullMoons, MICROMOON_KM, SUPERMOON_KM } from '@esi/core/calendar';
 import { eclipseSlug, upcomingLunarEclipses } from '@esi/core/eclipses';
@@ -7,6 +7,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useReady } from '../lib/prerender';
 
 const parts = (d: Date, tz: string) => {
   const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric' }).formatToParts(d);
@@ -22,11 +23,11 @@ export default function FullMoonsPage() {
   usePageTitle('Full moon calendar');
   const nowMs = useNow(60_000);
   const day = new Date(nowMs).toISOString().slice(0, 10);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  // Before the page runs in the browser (and in the prerendered HTML) everything is in UTC.
+  // The place's zone (New York's in the prerendered HTML); UTC for a place with no known zone.
   const tz = mounted && place.tz ? place.tz : 'UTC';
 
   const rows = useMemo(() => {

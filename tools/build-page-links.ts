@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STATIC_ROUTES } from '../web/src/lib/allRoutes';
-import { CITIES, cityBySlug, citiesIn, countryBySlug } from '../web/src/lib/cities';
+import { CITIES, cityBySlug, citiesIn, COUNTRY_CODES, countryBySlug, type City } from '../web/src/lib/cities';
 import { constellations } from '../web/src/lib/constellations';
 import { cityNameIn, countryIn } from '../web/src/i18n/cityLocale';
 import { conName } from '../web/src/i18n/constellationLocale';
@@ -152,12 +152,39 @@ const HOME_SHAPES: Record<Locale, ((a: string, b: string, c: string) => string)[
     (a, b, c) => `des pages sur ${a}, ${b}, ${c} et bien plus`,
   ],
 };
-const HOME_SENTENCE: Record<Locale, (title: string) => [string, string]> = {
-  en: (t) => [`“${t}” is one of the pages on a site with `, '.'],
-  es: (t) => [`«${t}» es una de las páginas de un sitio con `, '.'],
-  pt: (t) => [`“${t}” é uma das páginas de um site com `, '.'],
-  de: (t) => [`„${t}“ ist eine von vielen Seiten mit `, '.'],
-  fr: (t) => [`« ${t} » fait partie d’un site qui rassemble `, '.'],
+/** Sentences around the homepage link, in turn, so that pages next to each other read differently. The page's own
+ * title is in each one, which keeps every sentence unique even where an anchor is used twice. */
+const HOME_SENTENCES: Record<Locale, ((title: string) => [string, string])[]> = {
+  en: [
+    (t) => [`“${t}” is one of the pages on a site with `, '.'],
+    (t) => [`Beyond “${t}”, Planetary Now has `, '.'],
+    (t) => [`After “${t}”, explore the rest of the site: `, '.'],
+    (t) => [`Alongside “${t}”, you will find `, ' here.'],
+  ],
+  es: [
+    (t) => [`«${t}» es una de las páginas de un sitio con `, '.'],
+    (t) => [`Además de «${t}», Planetary Now ofrece `, '.'],
+    (t) => [`Después de «${t}», explora el resto del sitio: `, '.'],
+    (t) => [`Junto a «${t}», aquí encontrarás `, '.'],
+  ],
+  pt: [
+    (t) => [`“${t}” é uma das páginas de um site com `, '.'],
+    (t) => [`Além de “${t}”, o Planetary Now tem `, '.'],
+    (t) => [`Depois de “${t}”, explore o resto do site: `, '.'],
+    (t) => [`Junto com “${t}”, aqui você encontra `, '.'],
+  ],
+  de: [
+    (t) => [`„${t}“ ist eine von vielen Seiten mit `, '.'],
+    (t) => [`Neben „${t}“ bietet Planetary Now `, '.'],
+    (t) => [`Nach „${t}“ geht es weiter mit `, '.'],
+    (t) => [`Außer „${t}“ finden Sie hier `, '.'],
+  ],
+  fr: [
+    (t) => [`« ${t} » fait partie d’un site qui rassemble `, '.'],
+    (t) => [`Au-delà de « ${t} », Planetary Now propose `, '.'],
+    (t) => [`Après « ${t} », explorez le reste du site : `, '.'],
+    (t) => [`En plus de « ${t} », vous trouverez ici `, '.'],
+  ],
 };
 /** Every combination of three subjects in each shape, in a fixed order, handed out in turn. */
 function homeAnchors(l: Locale): string[] {
@@ -196,32 +223,39 @@ const T = {
         ? [`Comparez ${city} : `, `${country}, avec ${city} et les autres villes du pays`, '.']
         : [`Voir aussi `, `la page pays de ${city} (${country}), avec le soleil du jour`, '.'],
   },
+  // The two nearest cities in other countries, so each country's sentence is its own and says something true.
+  // Other languages keep the country in brackets, out of grammar that would need an article (en el Reino Unido).
   countryToList: {
-    en: (n: number, first: string, country: string) => [
-      `To look beyond this country (${country}), open `,
-      `the full list of ${n} cities, ${first} included`,
-      '.',
-    ],
-    es: (n: number, first: string, country: string) => [
-      `Para mirar más allá de este país (${country}), abre `,
-      `la lista completa de ${n} ciudades, ${first} incluida`,
-      '.',
-    ],
-    pt: (n: number, first: string, country: string) => [
-      `Para ir além deste país (${country}), abra `,
-      `a lista completa de ${n} cidades, incluindo ${first}`,
-      '.',
-    ],
-    de: (n: number, first: string, country: string) => [
-      `Über dieses Land (${country}) hinaus finden Sie `,
-      `die vollständige Liste der ${n} Städte, ${first} eingeschlossen`,
-      '.',
-    ],
-    fr: (n: number, first: string, country: string) => [
-      `Pour voir au-delà de ce pays (${country}), ouvrez `,
-      `la liste complète des ${n} villes, dont ${first}`,
-      '.',
-    ],
+    en: (n: number, x: string, y: string, country: string, k: number) =>
+      [
+        [`Outside ${country}, the nearest cities on our list are `, `${x} and ${y}, two of the ${n} cities we cover`, '.'],
+        [`To compare ${country} with nearby places, see `, `the full list of ${n} cities, with ${x} and ${y}`, '.'],
+        [`Beyond ${country}, the same times are worked out for `, `${x}, ${y} and every other city in our list of ${n}`, '.'],
+      ][k % 3]!,
+    es: (n: number, x: string, y: string, country: string, k: number) =>
+      [
+        [`Las ciudades más cercanas fuera de este país (${country}) son `, `${x} y ${y}, dos de las ${n} de nuestra lista`, '.'],
+        [`Para comparar este país (${country}) con sus vecinos, consulta `, `la lista completa de ${n} ciudades, con ${x} y ${y}`, '.'],
+        [`Más allá de este país (${country}), las mismas horas se calculan para `, `${x}, ${y} y el resto de nuestras ${n} ciudades`, '.'],
+      ][k % 3]!,
+    pt: (n: number, x: string, y: string, country: string, k: number) =>
+      [
+        [`As cidades mais próximas fora deste país (${country}) são `, `${x} e ${y}, duas das ${n} da nossa lista`, '.'],
+        [`Para comparar este país (${country}) com os vizinhos, veja `, `a lista completa de ${n} cidades, com ${x} e ${y}`, '.'],
+        [`Além deste país (${country}), os mesmos horários são calculados para `, `${x}, ${y} e as demais cidades da nossa lista de ${n}`, '.'],
+      ][k % 3]!,
+    de: (n: number, x: string, y: string, country: string, k: number) =>
+      [
+        [`Die nächsten Städte außerhalb dieses Landes (${country}) sind `, `${x} und ${y}, zwei unserer ${n} Städte`, '.'],
+        [`Um dieses Land (${country}) mit seinen Nachbarn zu vergleichen, öffnen Sie `, `die ganze Liste mit ${n} Städten, darunter ${x} und ${y}`, '.'],
+        [`Über dieses Land (${country}) hinaus berechnen wir dieselben Zeiten für `, `${x}, ${y} und alle anderen unserer ${n} Städte`, '.'],
+      ][k % 3]!,
+    fr: (n: number, x: string, y: string, country: string, k: number) =>
+      [
+        [`Hors de ce pays (${country}), les villes les plus proches sont `, `${x} et ${y}, deux des ${n} villes de notre liste`, '.'],
+        [`Pour comparer ce pays (${country}) à ses voisins, ouvrez `, `la liste complète des ${n} villes, avec ${x} et ${y}`, '.'],
+        [`Au-delà de ce pays (${country}), les mêmes horaires sont calculés pour `, `${x}, ${y} et toutes les autres villes de notre liste de ${n}`, '.'],
+      ][k % 3]!,
   },
   constellationToList: {
     en: (name: string) => [`${name} has neighbours across the sky: see `, `all 88 constellations, ${name} among them`, '.'],
@@ -288,6 +322,21 @@ const T = {
   },
 } as const;
 
+/** English country names that read with "the" (as on the country pages). */
+const WITH_THE = new Set(['AE', 'BS', 'CF', 'DO', 'GB', 'NL', 'PH', 'US']);
+const km = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
+  const r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+/** The nearest city in another country to a country's biggest city, and the nearest after it in a third country. */
+function nearestAbroad(code: string): [City, City] {
+  const home = [...citiesIn(code)].sort((a, b) => b.pop - a.pop)[0]!;
+  const abroad = CITIES.filter((c) => c.country !== code).sort((a, b) => km(home, a) - km(home, b));
+  const x = abroad[0]!;
+  return [x, abroad.find((c) => c.country !== x.country) ?? abroad[1]!];
+}
+
 const CON_BY_SLUG = new Map(constellations().map((c) => [c.slug, c]));
 const CON_BASES: Record<Locale, string> = {
   en: '/constellations',
@@ -316,9 +365,9 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
     }
     const code = countryBySlug(rest[0]!);
     if (!code) return undefined;
-    const collate = new Intl.Collator(l === 'en' ? 'en' : LOCALES[l].intl);
-    const first = [...citiesIn(code)].sort((x, y) => collate.compare(cityNameIn(x, l), cityNameIn(y, l)))[0]!;
-    const [b, a, e] = T.countryToList[l](CITIES.length, cityNameIn(first, l), countryIn(code, l));
+    const [x, y] = nearestAbroad(code);
+    const name = l === 'en' && WITH_THE.has(code) ? `the ${countryIn(code, l)}` : countryIn(code, l);
+    const [b, a, e] = T.countryToList[l](CITIES.length, cityNameIn(x, l), cityNameIn(y, l), name, COUNTRY_CODES.indexOf(code));
     return [cityBase, b, a, e];
   }
   if (path.startsWith(`${CON_BASES[l]}/`)) {
@@ -383,7 +432,8 @@ export function buildPageLinks(): Record<Locale, Record<string, PageLinks>> {
     const p = parentLink(r.path, l, title, routes);
     // One anchor per page in turn: with hundreds of combinations each is used once or twice, far under the cap.
     const anchor = pool[l][used[l]++ % pool[l].length]!;
-    const [before, after] = HOME_SENTENCE[l](title);
+    const shapes = HOME_SENTENCES[l];
+    const [before, after] = shapes[(used[l] - 1) % shapes.length]!(title);
     out[l][r.path] = { ...(p ? { p } : {}), h: [homeOf(l), before, anchor, after] };
   }
   return out;

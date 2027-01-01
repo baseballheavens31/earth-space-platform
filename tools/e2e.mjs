@@ -727,15 +727,41 @@ await step('learn: a quiz runs to a score', async () => {
   await page.click('main ul li button');
   await page.waitForFunction(() => location.search.includes('quiz='));
   await page.waitForSelector('xpath/.//main//button[not(ancestor::*[@id="faq"])]');
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
     const opts = await page.$$('main ul li button');
     if (!opts.length) break;
     await opts[0].click();
     const next = await page.waitForSelector('xpath/.//button[contains(., "Next question") or contains(., "See your score")]');
     await next.click();
   }
-  await waitMain(/You got \d of \d/);
+  await waitMain(/You got \d+ of \d+/);
   expect(page.url().includes('quiz=earthquakes'), 'quiz not in URL');
+});
+
+await step('learn: twelve quizzes of ten or more questions', async () => {
+  await go('/learn');
+  await waitMain(/Earth and space quizzes/);
+  const counts = await page.$$eval('#quiz-heading + ul > li', (li) => li.map((l) => Number((l.textContent.match(/(\d+) questions/) || [])[1] || 0)));
+  expect(counts.length >= 12, `only ${counts.length} quizzes`);
+  expect(counts.every((n) => n >= 10), `a quiz has under 10 questions: ${counts}`);
+});
+
+await step('radar: colour key table with dBZ and rain rates', async () => {
+  await go('/radar?place=new-york');
+  await waitMain(/Radar colours: what they mean/);
+  const rows = await page.$$eval('#radar-key ~ div table tbody tr', (r) => r.map((x) => x.textContent));
+  expect(rows.length === 6, `${rows.length} key rows`);
+  expect(/Orange/.test(rows[3]) && /45 dBZ/.test(rows[3]) && /24 mm/.test(rows[3]), 'orange row: 45 dBZ, about 24 mm an hour');
+});
+
+await step('methodology: every data source in one table', async () => {
+  await go('/methodology');
+  await waitMain(/Every data source/);
+  const n = (await page.$$('#all-sources ~ div table tbody tr')).length;
+  expect(n >= 40, `only ${n} sources`);
+  expect(!!(await page.$('#all-sources ~ div table a[href="/radar"]')), 'links the radar page');
+  await go('/es/fuentes-y-metodologia');
+  await waitMain(/Todas las fuentes de datos/);
 });
 
 await step('for teachers: lessons, grade filter and lesson anchors', async () => {
@@ -1632,7 +1658,7 @@ await step('constellation: never rises, and the signpost hop', async () => {
   await go('/constellations/crux?place=new-york');
   await waitMain(/None of it rises from here\. It can be seen from south of 34° N\./);
   await go('/constellations/lynx?place=new-york');
-  await waitMain(/about 18° from Castor/);
+  await waitMain(/about 16° from Castor/);
 });
 await step('constellation: faint constellation and translated page', async () => {
   await go('/constellations/mensa?place=new-york');
@@ -1667,7 +1693,7 @@ await step('cities: old slug still works and list shows the count', async () => 
   await go('/cities/kazakhstan/nur-sultan');
   await waitMain(/Astana/);
   await go('/cities');
-  await waitMain(/989 cities/);
+  await waitMain(/998 cities/);
 });
 
 await step('constellation: story behind the name', async () => {
@@ -2038,6 +2064,34 @@ await step('growing degree days: station totals, month table and calculator', as
   await waitMain(/none reporting near London/, 30000);
 });
 
+await step('water cycle: process diagram with every stage, in two languages', async () => {
+  await go('/water-cycle');
+  await waitMain(/How water moves/);
+  const label = await page.$eval('main figure svg[role="img"]', (e) => e.getAttribute('aria-label'));
+  expect(/^Diagram of the water cycle\./.test(label) && /96\.5%/.test(label) && /20,000 years/.test(label), `text alternative with the page's numbers: ${label}`);
+  const t = await page.$eval('main figure', (e) => e.textContent);
+  for (const w of ['Evaporation', 'Transpiration', 'Condensation', 'Precipitation', 'Runoff', 'Infiltration', 'Groundwater flow', 'Ice and snow', 'Oceans']) expect(t.includes(w), `label ${w}`);
+  expect(/tables on this page/.test(t), 'caption');
+  await go('/de/wasserkreislauf');
+  await waitMain(/Wie sich Wasser/);
+  const de = await page.$eval('main figure', (e) => e.textContent);
+  expect(/Versickerung/.test(de) && /Grundwasserstrom/.test(de) && /96,5/.test(de), 'German labels');
+});
+
+await step('fossils near me: public fossil sites nearest first, with the collecting rule', async () => {
+  await go('/fossils-near-me?place=new-york');
+  await waitMain(/Fossil sites you can visit/);
+  const items = await page.$$eval('#fossil-sites > li', (l) => l.map((e) => e.textContent));
+  expect(items.length === 5 && /Big Brook Park/.test(items[0]) && /Collecting allowed/.test(items[0]), `nearest first: ${items[0]}`);
+  const links = await page.$$eval('#fossil-sites a', (l) => l.map((a) => a.href));
+  expect(links.length === 5 && links.every((h) => h.startsWith('https://')), 'official links');
+  expect(/illegal in every US national park and monument/.test(await mainText()), 'national parks rule');
+  await go('/fossils-near-me?place=london');
+  await waitMain(/Fossil sites you can visit/);
+  const first = await page.$eval('#fossil-sites > li', (e) => e.textContent);
+  expect(/Wren’s Nest/.test(first) && /Loose finds only/.test(first), `nearest to London: ${first}`);
+});
+
 await step('largest earthquakes: answer, filters and table', async () => {
   await go('/largest-earthquakes');
   await waitMain(/largest ever measured/);
@@ -2053,6 +2107,133 @@ await step('earthquakes per year: typical-year table', async () => {
   expect(/about 13,000/.test(await page.$eval('main', (m) => m.textContent ?? '')), 'USGS average for magnitude 4 shown');
 });
 
+await step('prerender: the browser drops the build-day note and keeps the place zone', async () => {
+  await go('/moon-phase-today?place=london');
+  await waitMain(/lit/);
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'no "Prepared for" note once the page runs in the browser');
+  expect(/Times are in (GMT|BST|UTC)/.test(await text('main')), 'place line names London’s zone');
+  await go('/cities/norway/oslo');
+  await page.waitForSelector('#city-clock');
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'city page shows the live clock, not the build note');
+});
+
+await step('live pages: explanations that do not wait for the data', async () => {
+  await go('/rocket-launch-schedule?place=new-york');
+  await waitMain(/Reading the schedule/);
+  expect(/instantaneous window/.test(await text('main')), 'launch window explained');
+  await go('/iss-tracker?place=london');
+  await waitMain(/How to see one/);
+  await go('/light-pollution?place=new-york');
+  await waitMain(/sky, about Bortle|Could not read the night-lights images/);
+  expect(!(await page.$$eval('main h2', (hs) => hs.some((h) => /Measuring night lights/.test(h.textContent ?? '')))), 'loading text is not a heading');
+});
+
+await step('eclipse pages: where in the world it is seen, shallow note first, FAQ', async () => {
+  await go('/eclipses/2029-12-05?place=new-york');
+  await waitMain(/Where in the world it can be seen/);
+  const world = await page.$eval('#eclipse-regions', (el) => el.textContent ?? '');
+await step('planets: which bright planets are up tonight from the place', async () => {
+  await go('/planets?place=london');
+  await waitMain(/Up tonight from London/);
+  const up = await page.$eval('#planets-up', (el) => el.textContent ?? '');
+  expect(/(Mercury|Venus|Mars|Jupiter|Saturn): from \d/.test(up) || /None of the five bright planets/.test(up), 'a time range for each planet up after dusk, or a plain "none"');
+  expect(/Sun 6° below the horizon/.test(up), 'says what "up tonight" means');
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'no build note in the browser');
+  await go('/es/planetas?place=madrid');
+  await waitMain(/Sobre el horizonte esta noche desde Madrid/);
+});
+
+await step('computed pages: stargazing, seasons, fishing and moon map in the browser, with no build note', async () => {
+  await go('/stargazing-forecast?place=new-york');
+  await waitMain(/The next 7 nights/);
+  expect(!/Darkness and the Moon for each night/.test(await text('main')), 'the prerender-only darkness list gives way to the scored week');
+  await go('/seasons?place=new-york');
+  await page.waitForSelector('#season-countdown');
+  await go('/fishing-times?place=new-york');
+  await page.waitForSelector('#fish-weather');
+  await go('/moon-map-tonight');
+  await waitMain(/The week ahead on the terminator/);
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'moon map: no build note in the browser');
+});
+
+await step('live pages: reading blocks on comets, fireballs, best time to visit and the solar cycle', async () => {
+  await go('/comets?place=new-york');
+  await waitMain(/Reading the list/);
+  await go('/fireballs?place=new-york');
+  await waitMain(/Reading the reports/);
+  await go('/best-time-to-visit?place=new-york');
+  await waitMain(/Reading the table/);
+  await go('/solar-cycle');
+  await waitMain(/Cycle 25 in brief/);
+  expect(!!(await page.$('#cycle-brief a[href*="sidc.be"]')), 'solar cycle maximum credited to SIDC');
+});
+
+await step('eclipse 14 November 2031: hybrid, as NASA lists it', async () => {
+  await go('/eclipses/2031-11-14?place=new-york');
+  await waitMain(/Hybrid solar eclipse of 14 November 2031/);
+  await waitMain(/Path of the central eclipse/);
+});
+
+  expect(/far south of Chile and Argentina/.test(world) && /Antarctica/.test(world), 'region sentence for an eclipse no covered city sees');
+  expect(/None of the \d+ cities/.test(world), 'says none of our cities sees it');
+  expect(!!(await page.$('#faq h3')), 'eclipse page has questions');
+  await go('/eclipses/2027-07-18?place=new-york');
+  await waitMain(/too slight to see by eye/);
+  const first = await page.$eval('main article > p, main article > section', (el) => el.id);
+  expect(first === 'eclipse-shallow', 'the shallow-eclipse note is the first thing after the header');
+  await go('/eclipses/2027-08-02?place=cairo');
+  await waitMain(/Total only inside a narrow path across Spain, Gibraltar, Morocco/);
+  await go('/eclipses');
+  await waitMain(/Seen from/);
+  const cell = await page.$$eval('main table', (ts) => {
+    const t = ts.find((x) => /Seen from/.test(x.querySelector('thead')?.textContent ?? ''));
+    const col = [...(t?.querySelectorAll('thead th') ?? [])].findIndex((th) => /Seen from/.test(th.textContent ?? ''));
+    return t?.querySelector('tbody tr')?.querySelectorAll('td, th')[col]?.textContent ?? '';
+  });
+  expect(cell.length > 3, 'eclipse list has a "Seen from" column');
+  await go('/fr/eclipses/2027-02-06?place=paris');
+  await waitMain(/Où elle est visible dans le monde/);
+});
+
+await step('meteor shower, month and full moon pages have questions', async () => {
+  await go('/meteor-showers/perseids?place=new-york');
+  await waitMain(/How many Perseids can I see per hour\?/);
+  await go('/full-moons/january?place=new-york');
+  await waitMain(/What is the January full moon called\?/);
+  await go('/month/2027-02');
+  await waitMain(/When is the full moon in February 2027\?/);
+  await go('/de/sternschnuppen/geminids?place=berlin');
+  await waitMain(/Woher kommen die Geminiden\?/);
+});
+
+await step('cities hub: today in the biggest cities', async () => {
+  await go('/cities');
+  await waitMain(/Sunrise and sunset today in the biggest cities/);
+  const rows = await page.$$eval('#cities-today tbody tr', (trs) => trs.map((tr) => tr.textContent));
+  expect(rows.length === 20, '20 cities in the table');
+  expect(rows.every((r) => /\d{1,2}:\d\d/.test(r)), 'every row has sunrise and sunset times');
+  const day = await page.$eval('#cities-today', (e) => e.getAttribute('data-day'));
+  expect(/^\d{4}-\d\d-\d\d$/.test(day), 'the table says which day it is for');
+});
+await step('cities: midnight sun and polar night in Tromsø and Longyearbyen', async () => {
+  await go('/cities/norway/tromso');
+  await waitMain(/Does Tromsø have the midnight sun\?/);
+  const t = await page.$eval('main', (e) => e.textContent);
+  expect(/from May 1\d to July 2\d/.test(t) && /polar night/.test(t), 'midnight sun and polar night dates');
+  await go('/de/staedte/norway/longyearbyen');
+  await waitMain(/Mitternachtssonne/);
+  await go('/cities/canada/st-johns');
+  await waitMain(/St\. John's/);
+});
+await step('constellations: famous ones start from the patterns people know', async () => {
+  await go('/constellations/orion');
+  await waitMain(/Look for Orion’s Belt/);
+  await go('/constellations/cassiopeia');
+  await waitMain(/five bright stars in a W/);
+  await waitMain(/Best evening month\s*November/);
+  await go('/fr/constellations/ursa-minor');
+  await waitMain(/Prolongez la ligne de Merak à Dubhe/);
+});
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);
@@ -3158,9 +3339,9 @@ await step('earthquake pages: is today normal, where, and near you, in two langu
 
 await step('country pages list each country’s cities with today’s Sun', async () => {
   await go('/cities/united-states');
-  await waitMain(/United States: sunrise, sunset and Moon in 77 cities/);
+  await waitMain(/United States: sunrise, sunset and Moon in 78 cities/);
   const rows = await page.$$eval('#country-cities tbody tr', (r) => r.length);
-  expect(rows === 77, 'US cities: ' + rows);
+  expect(rows === 78, 'US cities: ' + rows);
   await page.waitForFunction(() => /\d+:\d\d [AP]M/.test(document.querySelector('#country-cities tbody td')?.textContent ?? ''));
   await page.click('#country-cities a[href="/cities/united-states/chicago"]');
   await page.waitForFunction(() => location.pathname === '/cities/united-states/chicago');
@@ -3375,7 +3556,7 @@ await step('one page per month’s full moon, in five languages', async () => {
 await step('one page per meteor shower, in five languages', async () => {
   await go('/meteor-showers/perseids?place=london');
   await waitMain(/Perseids 20\d\d/);
-  await waitMain(/up to 110 an hour in a perfect sky/);
+  await waitMain(/up to 100 an hour in a perfect sky/);
   expect(await page.$('#shower-facts a[href="/constellations/perseus"]'), 'radiant links to Perseus');
   await waitMain(/Best around \d{1,2}:\d\d\s?[AP]M, when the radiant is \d+° up/);
   await waitMain(/Expect about \d+ an hour/);

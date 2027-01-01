@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { nextBestViewing, planetNow, PLANETS } from '@esi/core/solarsystem';
 import { PageHeader } from '../components/PageHeader';
 import { useNow } from '../hooks/useNow';
@@ -10,6 +10,11 @@ import { constellationName } from '../i18n/constellationNames';
 import { PLANETS_NOW_MESSAGES } from '../i18n/messages/planetsNow';
 import { homePath, intlOf, longDate, SiteLink } from '../i18n/batches/t08Util';
 import { LATIN } from '../lib/constellations';
+import { useReady } from '../lib/prerender';
+import { PrerenderNote, usePlace } from '../components/PlacePicker';
+import { planetsTonight } from '../lib/planetNight';
+import { startOfLocalDay } from '../lib/places';
+import { cityName } from '../i18n/places';
 
 const brightness = (mag: number) =>
   mag < -2 ? 'brilliant' : mag < 0 ? 'veryBright' : mag < 2 ? 'bright' : mag < 6 ? 'faint' : ('optics' as const);
@@ -22,8 +27,8 @@ export default function SolarSystemPage() {
   const m = PLANETS_NOW_MESSAGES[locale];
   usePageTitle(m.tab);
   const nowMs = useNow(10 * 60_000);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const day = new Date(nowMs).toISOString().slice(0, 10);
   const rows = useMemo(() => {
     if (!mounted) return [];
@@ -31,6 +36,18 @@ export default function SolarSystemPage() {
     const from = new Date(`${day}T00:00:00Z`);
     return PLANETS.map((n) => ({ now: planetNow(n, t), best: nextBestViewing(n, from) }));
   }, [mounted, nowMs, day]);
+  // Which of the five bright planets are up after dusk tonight from the visitor's place: the same night /sky-tonight
+  // works out (lib/planetNight), for the place in the address, the device's zone, or New York when prerendered.
+  const { place } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
+  const night = useMemo(() => {
+    if (!mounted) return null;
+    const dayStart = startOfLocalDay(new Date(nowMs), place.tz);
+    return planetsTonight(place.lat, place.lon, new Date(dayStart.getTime() + 12 * 3_600_000));
+  }, [mounted, place.lat, place.lon, place.tz, day]); // eslint-disable-line react-hooks/exhaustive-deps
+  const up = night?.planets.filter((p) => p.from && p.until) ?? [];
+  const notUp = night?.planets.filter((p) => !p.from) ?? [];
+  const list = (xs: string[]) => new Intl.ListFormat(intlOf(locale), { type: 'conjunction' }).format(xs);
   const soonest = [...rows].sort((a, b) => a.best.time.getTime() - b.best.time.getTime())[0];
   const fmtDate = (d: Date) => longDate(locale, d);
 
@@ -55,10 +72,33 @@ export default function SolarSystemPage() {
         </p>
       )}
 
+      {night && (
+        <section aria-labelledby="up-heading" className="mt-12" id="planets-up" aria-live="polite">
+          <h2 id="up-heading" className="text-3xl">
+            {m.upHeading(placeName)}
+          </h2>
+          <PrerenderNote place={placeName} now={new Date(nowMs)} tz={place.tz} />
+          {!night.dark ? (
+            <p className="mt-3 max-w-3xl">{m.upNoDark(placeName)}</p>
+          ) : up.length === 0 ? (
+            <p className="mt-3 max-w-3xl">{m.upNone(placeName)}</p>
+          ) : (
+            <ul className="mt-4 list-none space-y-1 p-0 text-lg">
+              {up.map((p) => (
+                <li key={p.name}>{m.upRow(m.names[p.name], f.time(p.from!, place.tz), f.time(p.until!, place.tz))}</li>
+              ))}
+            </ul>
+          )}
+          {night.dark && up.length > 0 && notUp.length > 0 && <p className="mt-2">{m.upNot(list(notUp.map((p) => m.names[p.name])))}</p>}
+          <p className="mt-2 max-w-3xl text-sm text-muted">{m.upNote}</p>
+        </section>
+      )}
+
       <section aria-labelledby="now-heading" className="mt-12">
         <h2 id="now-heading" className="text-3xl">
           {m.nowHeading}
         </h2>
+        <PrerenderNote now={new Date(nowMs)} tz={null} />
         {!mounted ? (
           <p className="mt-2 text-muted">{m.calculating}</p>
         ) : (

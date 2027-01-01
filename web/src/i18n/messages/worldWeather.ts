@@ -6,6 +6,8 @@ type Point = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 export interface WorldWeatherMessages {
   path: string;
+  /** Kept out of search (final audit): see the note on the English entry. */
+  noindex?: true;
   home: string;
   crumb: string;
   metaTitle: string;
@@ -46,6 +48,10 @@ export interface WorldWeatherMessages {
 
 const en: WorldWeatherMessages = {
   path: '/world-weather',
+  // Out of search at launch (final audit, score 2): a generic 14-day forecast that meteoblue, timeanddate and the
+  // national services do at least as well, with no forecast in the prerendered HTML. US weather intent goes to
+  // /weather (NWS) and place searches to the city pages. The page stays for visitors and for My places' links.
+  noindex: true,
   home: 'Home',
   crumb: 'Weather forecast',
   metaTitle: 'Weather forecast for anywhere in the world: 14 days',

@@ -1,6 +1,7 @@
 /** Fossils near me (/fossils-near-me and twins). Distances outside English are in kilometres. */
 import type { Faq } from '../../lib/faqs';
 import type { Locale } from '../locales';
+import type { CollectRule } from '../../lib/fossilSites';
 
 /** lib/deepTime PERIODS names, youngest first. */
 export const PERIOD_NAMES = [
@@ -53,6 +54,19 @@ export interface FossilMessages {
   rulesHeading: string;
   rules: { where: string; text: string }[];
   rulesNote: string;
+  /** Public fossil sites you can visit (lib/fossilSites). */
+  sites: {
+    heading: string;
+    intro: string;
+    /** Short label, then the full sentence, for each collecting rule. */
+    short: Record<CollectRule, string>;
+    rule: Record<CollectRule, string>;
+    note: string;
+    link: string;
+    all: (n: string) => string;
+    /** Distance already formatted: miles in English, km elsewhere. */
+    away: (d: string) => string;
+  };
   aboutHeading: string;
   about: string[];
   credit: string;
@@ -61,13 +75,13 @@ export interface FossilMessages {
 
 const en: FossilMessages = {
   path: '/fossils-near-me',
-  metaTitle: 'Fossils found near me: what lived here and when',
+  metaTitle: 'Fossils near me: sites to visit and what lived here',
   description:
-    'Fossils recorded within about 35 miles of you in the Paleobiology Database: the kinds of life, their ages and the nearest finds.',
+    'Public fossil sites near you with their collecting rules, and the fossils recorded within about 35 miles: the kinds of life, their ages, the nearest finds.',
   home: 'Home',
   crumbParent: 'Rocks under me',
   crumb: 'Fossils near me',
-  title: 'Fossils found near me',
+  title: 'Fossils near me',
   lede: 'Fossils scientists have found and recorded within about 35 miles of you, from the Paleobiology Database: what kinds of life, how old, and the nearest finds.',
   loading: 'Searching fossil records…',
   unavailable: 'Fossil records are unavailable',
@@ -137,6 +151,25 @@ const en: FossilMessages = {
     { where: 'Private land:', text: 'only with the owner’s permission; fossils belong to the landowner.' },
   ],
   rulesNote: 'Federal rules come from the Paleontological Resources Preservation Act of 2009. Outside the US, ask the local geological survey or landowner.',
+  sites: {
+    heading: 'Fossil sites you can visit',
+    intro:
+      'The public parks and fossil sites nearest to you, from a short list we checked against each site’s own page. Most let you look but not take; a few let you collect and keep what you find, under their rules.',
+    short: { none: 'Look only', guided: 'Guided visits only', loose: 'Loose finds only', allowed: 'Collecting allowed', fee: 'Paid dig', permit: 'Permit needed' },
+    rule: {
+      none: 'No collecting: look and take photos, and leave every fossil where it is.',
+      guided: 'The fossil beds are open only on guided visits; fossils stay where they are.',
+      loose: 'You may pick up a few loose fossils from the beach or ground; do not dig or hammer into cliffs or rock faces, and keep away from cliff bases and rising tides. Some areas are closed.',
+      allowed: 'Visitors may collect and keep fossils for themselves under the site’s own rules on tools and amounts; read them before you go.',
+      fee: 'Paid entry; visitors may dig and keep some finds under the site’s rules.',
+      permit: 'Collecting only with a permit from the site; get it before you go.',
+    },
+    note:
+      'Collecting fossils is illegal in every US national park and monument. Rules change and can differ within a site, so check the official page before you go. Even where collecting is allowed, bones, teeth and rare finds may have to be left in place or reported.',
+    link: 'Official page',
+    all: (n) => `All ${n} sites on our list, nearest first`,
+    away: (d) => `${d} miles away`,
+  },
   aboutHeading: 'About these records',
   about: [
     'Each record is a fossil reported in a scientific paper and entered by researchers. Many come from road cuts, quarries and stream banks rather than places you can visit, and collecting is restricted on most public land, so check the rules before you dig. Exact sites are often rounded to protect them.',
@@ -148,7 +181,7 @@ const en: FossilMessages = {
 
 const es: FossilMessages = {
   path: '/es/fosiles-cerca-de-mi',
-  metaTitle: 'Fósiles cerca de mí: qué vivió aquí y cuándo',
+  metaTitle: 'Fósiles cerca de mí: lugares que visitar y qué vivió aquí',
   description:
     'Los fósiles registrados a unos 55 km de ti en la Paleobiology Database: qué formas de vida había, de qué época son y los hallazgos más cercanos.',
   home: 'Inicio',
@@ -226,6 +259,25 @@ const es: FossilMessages = {
   ],
   rulesNote:
     'Las normas federales vienen de la Paleontological Resources Preservation Act de 2009. Fuera de EE. UU., consulta al servicio geológico local o al propietario del terreno.',
+  sites: {
+    heading: 'Yacimientos de fósiles que puedes visitar',
+    intro:
+      'Los parques y yacimientos públicos más cercanos a ti, de una lista breve que hemos comprobado en la página oficial de cada lugar. En la mayoría se puede mirar pero no llevarse nada; en unos pocos se pueden recoger fósiles y quedárselos, según sus normas.',
+    short: { none: 'Solo mirar', guided: 'Solo con guía', loose: 'Solo fósiles sueltos', allowed: 'Recogida permitida', fee: 'Excavación de pago', permit: 'Con permiso' },
+    rule: {
+      none: 'Prohibido recoger: mira, haz fotos y deja cada fósil donde está.',
+      guided: 'Los yacimientos solo se visitan con guía; los fósiles se quedan donde están.',
+      loose: 'Puedes recoger unos pocos fósiles sueltos de la playa o del suelo; no caves ni golpees acantilados ni paredes de roca, y mantente lejos del pie de los acantilados y de la marea que sube. Algunas zonas están cerradas.',
+      allowed: 'Los visitantes pueden recoger fósiles y quedárselos para uso personal, según las normas del lugar sobre herramientas y cantidades; léelas antes de ir.',
+      fee: 'Entrada de pago; los visitantes pueden excavar y quedarse algunos hallazgos según las normas del lugar.',
+      permit: 'Solo se puede recoger con un permiso del lugar; consíguelo antes de ir.',
+    },
+    note:
+      'Recoger fósiles es ilegal en todos los parques y monumentos nacionales de EE. UU. Las normas cambian y pueden variar dentro de un mismo lugar, así que consulta la página oficial antes de ir. Aunque se permita recoger, puede que los huesos, los dientes y los hallazgos raros deban dejarse en su sitio o comunicarse.',
+    link: 'Página oficial',
+    all: (n) => `Los ${n} lugares de nuestra lista, del más cercano al más lejano`,
+    away: (d) => `a ${d} km`,
+  },
   aboutHeading: 'Sobre estos registros',
   about: [
     'Cada registro es un fósil descrito en un artículo científico e introducido por investigadores. Muchos proceden de taludes de carreteras, canteras y orillas de arroyos, no de lugares que se puedan visitar, y la recogida está restringida en la mayoría de los terrenos públicos, así que consulta las normas antes de excavar. La ubicación exacta suele redondearse para proteger los yacimientos.',
@@ -235,7 +287,7 @@ const es: FossilMessages = {
   faq: [
     {
       q: '¿Dónde puedo encontrar fósiles cerca de mí?',
-      a: 'La lista muestra los fósiles registrados cerca de tu ubicación en la Paleobiology Database, con las rocas de las que proceden. Las rocas sedimentarias, como la caliza y la lutita, son donde se encuentra la mayoría de los fósiles. Las normas de recogida varían: a menudo está prohibida en parques y en terrenos privados hace falta permiso del propietario.',
+      a: 'La lista muestra los fósiles registrados cerca de tu ubicación en la Paleobiology Database, con las rocas de las que proceden. Las rocas sedimentarias, como la caliza y la lutita, son donde se encuentra la mayoría de los fósiles. Las normas de recogida varían: a menudo está prohibida en parques y en terrenos privados hace falta permiso del propietario. La página también muestra los parques y yacimientos públicos más cercanos, con la norma de recogida de cada uno y un enlace a su página oficial.',
     },
     {
       q: '¿Qué antigüedad tienen los fósiles?',
@@ -250,7 +302,7 @@ const es: FossilMessages = {
 
 const pt: FossilMessages = {
   path: '/pt/fosseis-perto-de-mim',
-  metaTitle: 'Fósseis perto de mim: o que viveu aqui e quando',
+  metaTitle: 'Fósseis perto de mim: lugares para visitar e o que viveu aqui',
   description:
     'Os fósseis registrados a cerca de 55 km de você na Paleobiology Database: que formas de vida havia, de que idade são e os achados mais próximos.',
   home: 'Início',
@@ -328,6 +380,25 @@ const pt: FossilMessages = {
   ],
   rulesNote:
     'As regras federais vêm da Paleontological Resources Preservation Act, de 2009. Fora dos EUA, consulte o serviço geológico local ou o dono do terreno.',
+  sites: {
+    heading: 'Sítios de fósseis que você pode visitar',
+    intro:
+      'Os parques e sítios públicos mais próximos de você, de uma lista curta que conferimos na página oficial de cada lugar. Na maioria só dá para olhar, sem levar nada; em poucos você pode coletar e ficar com o que encontrar, seguindo as regras do lugar.',
+    short: { none: 'Só olhar', guided: 'Só com guia', loose: 'Só fósseis soltos', allowed: 'Coleta permitida', fee: 'Escavação paga', permit: 'Com licença' },
+    rule: {
+      none: 'Coleta proibida: olhe, tire fotos e deixe cada fóssil onde está.',
+      guided: 'Os sítios só podem ser visitados com guia; os fósseis ficam onde estão.',
+      loose: 'Você pode pegar alguns fósseis soltos na praia ou no chão; não cave nem martele falésias ou paredões de rocha, e fique longe da base das falésias e da maré subindo. Algumas áreas estão fechadas.',
+      allowed: 'Os visitantes podem coletar fósseis e ficar com eles para uso pessoal, seguindo as regras do lugar sobre ferramentas e quantidades; leia-as antes de ir.',
+      fee: 'Entrada paga; os visitantes podem escavar e ficar com alguns achados, seguindo as regras do lugar.',
+      permit: 'Coleta só com licença do lugar; consiga-a antes de ir.',
+    },
+    note:
+      'Coletar fósseis é ilegal em todos os parques e monumentos nacionais dos EUA. As regras mudam e podem variar dentro de um mesmo lugar, então confira a página oficial antes de ir. Mesmo onde a coleta é permitida, ossos, dentes e achados raros podem ter de ficar no lugar ou ser comunicados.',
+    link: 'Página oficial',
+    all: (n) => `Os ${n} lugares da nossa lista, do mais próximo ao mais distante`,
+    away: (d) => `a ${d} km`,
+  },
   aboutHeading: 'Sobre estes registros',
   about: [
     'Cada registro é um fóssil descrito num artigo científico e cadastrado por pesquisadores. Muitos vêm de cortes de estrada, pedreiras e barrancos de rios, e não de lugares que dá para visitar, e a coleta é restrita na maior parte das terras públicas, então confira as regras antes de cavar. Os locais exatos costumam ser arredondados para protegê-los.',
@@ -337,7 +408,7 @@ const pt: FossilMessages = {
   faq: [
     {
       q: 'Onde posso encontrar fósseis perto de mim?',
-      a: 'A lista mostra os fósseis registrados perto do seu local na Paleobiology Database, com as rochas de onde vieram. Rochas sedimentares, como calcário e folhelho, são onde fica a maioria dos fósseis. As regras de coleta variam: muitas vezes ela é proibida em parques, e em terras particulares é preciso permissão do dono.',
+      a: 'A lista mostra os fósseis registrados perto do seu local na Paleobiology Database, com as rochas de onde vieram. Rochas sedimentares, como calcário e folhelho, são onde fica a maioria dos fósseis. As regras de coleta variam: muitas vezes ela é proibida em parques, e em terras particulares é preciso permissão do dono. A página também mostra os parques e sítios públicos mais próximos, com a regra de coleta de cada um e um link para a página oficial.',
     },
     {
       q: 'Qual é a idade dos fósseis?',
@@ -352,7 +423,7 @@ const pt: FossilMessages = {
 
 const de: FossilMessages = {
   path: '/de/fossilien-in-der-naehe',
-  metaTitle: 'Fossilien in meiner Nähe: was hier lebte und wann',
+  metaTitle: 'Fossilien in meiner Nähe: Fundorte und was hier lebte',
   description:
     'Fossilien, die im Umkreis von etwa 55 km in der Paleobiology Database verzeichnet sind: welche Lebewesen, wie alt und die nächstgelegenen Funde.',
   home: 'Startseite',
@@ -430,6 +501,25 @@ const de: FossilMessages = {
   ],
   rulesNote:
     'Die Bundesregeln stammen aus dem Paleontological Resources Preservation Act von 2009. Außerhalb der USA fragen Sie den örtlichen geologischen Dienst oder den Grundbesitzer.',
+  sites: {
+    heading: 'Fossilienfundstellen zum Besuchen',
+    intro:
+      'Die öffentlichen Parks und Fundstellen, die Ihnen am nächsten liegen, aus einer kurzen Liste, die wir auf der offiziellen Seite jedes Ortes geprüft haben. Meist darf man nur schauen und nichts mitnehmen; an wenigen Orten dürfen Sie nach deren Regeln sammeln und Funde behalten.',
+    short: { none: 'Nur ansehen', guided: 'Nur mit Führung', loose: 'Nur lose Funde', allowed: 'Sammeln erlaubt', fee: 'Graben gegen Gebühr', permit: 'Mit Genehmigung' },
+    rule: {
+      none: 'Sammeln verboten: ansehen, fotografieren und jedes Fossil an seinem Platz lassen.',
+      guided: 'Die Fundstellen sind nur mit Führung zugänglich; die Fossilien bleiben, wo sie sind.',
+      loose: 'Sie dürfen einige lose Fossilien am Strand oder vom Boden aufheben; graben oder hämmern Sie nicht an Klippen oder Felswänden, und halten Sie Abstand vom Klippenfuß und von der steigenden Flut. Manche Bereiche sind gesperrt.',
+      allowed: 'Besucher dürfen Fossilien für sich sammeln und behalten, nach den Regeln des Ortes zu Werkzeug und Menge; lesen Sie diese vor dem Besuch.',
+      fee: 'Eintritt kostenpflichtig; Besucher dürfen nach den Regeln des Ortes graben und einige Funde behalten.',
+      permit: 'Sammeln nur mit Genehmigung des Ortes; besorgen Sie sie vor dem Besuch.',
+    },
+    note:
+      'In allen Nationalparks und National Monuments der USA ist das Sammeln von Fossilien verboten. Regeln ändern sich und können innerhalb eines Ortes verschieden sein; prüfen Sie daher vor dem Besuch die offizielle Seite. Auch wo Sammeln erlaubt ist, müssen Knochen, Zähne und seltene Funde unter Umständen liegen bleiben oder gemeldet werden.',
+    link: 'Offizielle Seite',
+    all: (n) => `Alle ${n} Orte unserer Liste, die nächsten zuerst`,
+    away: (d) => `${d} km entfernt`,
+  },
   aboutHeading: 'Über diese Funde',
   about: [
     'Jeder Eintrag ist ein Fossil, das in einer wissenschaftlichen Arbeit beschrieben und von Forschenden erfasst wurde. Viele stammen aus Straßenanschnitten, Steinbrüchen und Bachufern statt von Orten, die man besuchen kann, und auf den meisten öffentlichen Flächen ist das Sammeln eingeschränkt; prüfen Sie also die Regeln, bevor Sie graben. Genaue Fundorte werden oft gerundet, um sie zu schützen.',
@@ -439,7 +529,7 @@ const de: FossilMessages = {
   faq: [
     {
       q: 'Wo finde ich Fossilien in meiner Nähe?',
-      a: 'Die Liste zeigt die Fossilien, die in der Paleobiology Database in der Nähe Ihres Ortes verzeichnet sind, mit den Gesteinen, aus denen sie stammen. Die meisten Fossilien findet man in Sedimentgesteinen wie Kalkstein und Schiefer. Die Sammelregeln sind verschieden: In Parks ist es oft verboten, auf Privatgrund braucht es die Erlaubnis des Eigentümers.',
+      a: 'Die Liste zeigt die Fossilien, die in der Paleobiology Database in der Nähe Ihres Ortes verzeichnet sind, mit den Gesteinen, aus denen sie stammen. Die meisten Fossilien findet man in Sedimentgesteinen wie Kalkstein und Schiefer. Die Sammelregeln sind verschieden: In Parks ist es oft verboten, auf Privatgrund braucht es die Erlaubnis des Eigentümers. Die Seite zeigt außerdem die nächstgelegenen öffentlichen Fossilienparks und Fundstellen, jeweils mit der Sammelregel und einem Link zur offiziellen Seite.',
     },
     {
       q: 'Wie alt sind Fossilien?',
@@ -454,7 +544,7 @@ const de: FossilMessages = {
 
 const fr: FossilMessages = {
   path: '/fr/fossiles-pres-de-chez-moi',
-  metaTitle: 'Fossiles près de chez moi : ce qui vivait ici et quand',
+  metaTitle: 'Fossiles près de chez moi : sites à visiter et ce qui vivait ici',
   description:
     'Les fossiles recensés à environ 55 km de chez vous dans la Paleobiology Database : quelles formes de vie, de quel âge et les découvertes les plus proches.',
   home: 'Accueil',
@@ -532,6 +622,25 @@ const fr: FossilMessages = {
   ],
   rulesNote:
     'Les règles fédérales viennent du Paleontological Resources Preservation Act de 2009. Hors des États-Unis, renseignez-vous auprès du service géologique local ou du propriétaire.',
+  sites: {
+    heading: 'Sites fossilifères à visiter',
+    intro:
+      'Les parcs et sites publics les plus proches de chez vous, tirés d’une courte liste vérifiée sur la page officielle de chaque lieu. La plupart se visitent sans rien emporter ; quelques-uns vous laissent ramasser et garder vos trouvailles, selon leurs règles.',
+    short: { none: 'Regarder seulement', guided: 'Avec guide seulement', loose: 'Fossiles détachés seulement', allowed: 'Collecte autorisée', fee: 'Fouille payante', permit: 'Avec permis' },
+    rule: {
+      none: 'Collecte interdite : regardez, photographiez et laissez chaque fossile à sa place.',
+      guided: 'Les gisements ne se visitent qu’avec un guide ; les fossiles restent en place.',
+      loose: 'Vous pouvez ramasser quelques fossiles détachés sur la plage ou au sol ; ne creusez pas et ne frappez pas les falaises ni les parois rocheuses, et restez loin du pied des falaises et de la marée montante. Certaines zones sont fermées.',
+      allowed: 'Les visiteurs peuvent ramasser des fossiles et les garder pour eux, selon les règles du site sur les outils et les quantités ; lisez-les avant d’y aller.',
+      fee: 'Entrée payante ; les visiteurs peuvent fouiller et garder certaines trouvailles selon les règles du site.',
+      permit: 'Collecte uniquement avec un permis du site ; obtenez-le avant d’y aller.',
+    },
+    note:
+      'Ramasser des fossiles est illégal dans tous les parcs et monuments nationaux des États-Unis. Les règles changent et peuvent varier au sein d’un même site : consultez la page officielle avant d’y aller. Même là où la collecte est autorisée, les os, les dents et les trouvailles rares doivent parfois rester en place ou être signalés.',
+    link: 'Page officielle',
+    all: (n) => `Les ${n} lieux de notre liste, du plus proche au plus éloigné`,
+    away: (d) => `à ${d} km`,
+  },
   aboutHeading: 'À propos de ces fossiles',
   about: [
     'Chaque entrée est un fossile décrit dans un article scientifique et saisi par des chercheurs. Beaucoup proviennent de talus routiers, de carrières et de berges plutôt que de lieux que l’on peut visiter, et le ramassage est restreint sur la plupart des terrains publics : vérifiez les règles avant de creuser. Les emplacements exacts sont souvent arrondis pour protéger les gisements.',
@@ -541,7 +650,7 @@ const fr: FossilMessages = {
   faq: [
     {
       q: 'Où trouver des fossiles près de chez moi ?',
-      a: 'La liste montre les fossiles recensés près de chez vous dans la Paleobiology Database, avec les roches d’où ils viennent. La plupart des fossiles se trouvent dans des roches sédimentaires comme le calcaire et le schiste argileux. Les règles de ramassage varient : c’est souvent interdit dans les parcs, et il faut l’accord du propriétaire sur un terrain privé.',
+      a: 'La liste montre les fossiles recensés près de chez vous dans la Paleobiology Database, avec les roches d’où ils viennent. La plupart des fossiles se trouvent dans des roches sédimentaires comme le calcaire et le schiste argileux. Les règles de ramassage varient : c’est souvent interdit dans les parcs, et il faut l’accord du propriétaire sur un terrain privé. La page indique aussi les parcs et sites fossilifères publics les plus proches, avec la règle de collecte de chacun et un lien vers sa page officielle.',
     },
     {
       q: 'Quel âge ont les fossiles ?',

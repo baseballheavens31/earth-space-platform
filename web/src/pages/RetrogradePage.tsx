@@ -9,6 +9,9 @@ import { constellationName } from '../i18n/constellationNames';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { RETROGRADE_MESSAGES } from '../i18n/messages/retrograde';
 import { useI18n } from '../i18n/useLocale';
+import { cityName } from '../i18n/places';
+import { PrerenderNote } from '../components/PlacePicker';
+import { isPrerender, PRERENDER_PLACE } from '../lib/prerender';
 
 const DAY = 86_400_000;
 
@@ -16,17 +19,20 @@ export default function RetrogradePage() {
   const { locale, f } = useI18n();
   const m = RETROGRADE_MESSAGES[locale];
   usePageTitle(m.metaTitle);
-  const [list, setList] = useState<Loop[] | null>(null);
   const [nowMs] = useState(() => Date.now());
+  // Worked out in the prerendered HTML too (for the build day, in New York's zone: lib/prerender.ts); in the
+  // browser a moment after the first paint, in the visitor's own zone.
+  const [list, setList] = useState<Loop[] | null>(() => (isPrerender() ? retrogradeLoops(new Date(nowMs), 730) : null));
+  const zone = isPrerender() ? (PRERENDER_PLACE.tz ?? undefined) : undefined;
   const [sp, setSp] = useSearchParams();
   const dateId = useId();
   useEffect(() => {
-    const id = setTimeout(() => setList(retrogradeLoops(new Date(nowMs), 730)), 30);
+    const id = setTimeout(() => setList((had) => had ?? retrogradeLoops(new Date(nowMs), 730)), 30);
     return () => clearTimeout(id);
   }, [nowMs]);
   const month = locale === 'en' ? ('short' as const) : ('long' as const);
-  const fmt = useMemo(() => dateFormat(locale, { month, day: 'numeric', year: 'numeric' }), [locale, month]);
-  const fmtT = useMemo(() => dateFormat(locale, { month, day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }), [locale, month]);
+  const fmt = useMemo(() => dateFormat(locale, { month, day: 'numeric', year: 'numeric', timeZone: zone }), [locale, month, zone]);
+  const fmtT = useMemo(() => dateFormat(locale, { month, day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: zone }), [locale, month, zone]);
   const pn = (r: Loop) => planetName(r.planet, locale);
   const planets = (rs: Loop[]) => listWords(locale, rs.map(pn));
   const current = (list ?? []).filter((r) => r.start.getTime() <= nowMs && r.end.getTime() > nowMs);
@@ -55,7 +61,7 @@ export default function RetrogradePage() {
     const s = dateFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })(new Date(y, mo - 1, d, 12));
     return locale === 'en' ? s : s.charAt(0).toUpperCase() + s.slice(1);
   }, [picked, locale]);
-  const tzName = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '';
+  const tzName = zone ?? (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '');
 
   const detail = (r: Loop) =>
     m.detail(r.days, f.num(r.backDeg, 1), constellationName(r.conAbbr, locale) ?? r.constellation, r.middleKind, fmt(r.middle));
@@ -72,6 +78,7 @@ export default function RetrogradePage() {
         lede={m.lede}
       />
 
+      <PrerenderNote place={cityName(PRERENDER_PLACE.name, locale)} now={new Date(nowMs)} tz={zone ?? null} className="mt-6 text-sm text-muted" />
       {!list && <p className="mt-6">{m.working}</p>}
       {list && (
         <>

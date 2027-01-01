@@ -1,6 +1,38 @@
 import type { Faq } from './index';
 
 export const TOOLS: Record<string, Faq[]> = {
+  '/widgets': [
+    {
+      q: 'How do I add a widget to my website?',
+      a: 'Copy the code under the widget you want and paste it into your page’s HTML where it should appear. In WordPress use a Custom HTML block; most site builders have an “embed” or “code” block that takes the same code.',
+    },
+    {
+      q: 'Are the widgets really free?',
+      a: 'Yes, with no sign-up and no key. The only request is that you keep the small link to Planetary Now at the bottom of each widget.',
+    },
+    {
+      q: 'Can I show a different place?',
+      a: 'Yes. The aurora, sunrise and eclipse widgets take the place from the code’s address (latitude, longitude and name). Choose another place on any page with a place picker before copying, or change those three values in the code yourself.',
+    },
+    {
+      q: 'Do the widgets track my visitors?',
+      a: 'No. They set no cookies and load no advertising or tracking code, so adding one does not change what your own privacy notice needs to say about tracking.',
+    },
+  ],
+  '/place': [
+    {
+      q: 'What can I see for my place on this page?',
+      a: 'Tonight’s aurora chance, the Moon, sunset and darkness, the next visible space station pass, earthquakes within 500 km in the past 30 days and natural events within 1,000 km. In the US it adds weather warnings, tides, river gauges and wildfires where they apply.',
+    },
+    {
+      q: 'Can I save or share a place?',
+      a: 'Yes. The address keeps the place you choose, so a bookmark or a shared link opens the same place. Save several and compare them side by side on My places.',
+    },
+    {
+      q: 'Is this page a warning service?',
+      a: 'No. It gathers public data from NOAA, USGS, NASA and others, which can arrive minutes late. For warnings and evacuation orders, follow your national weather service and local authorities.',
+    },
+  ],
   '/my-places': [
     {
       q: 'How do I save a place?',
@@ -44,7 +76,15 @@ export const TOOLS: Record<string, Faq[]> = {
   '/learn': [
     {
       q: 'Are these quizzes free?',
-      a: 'Yes. Every quiz and explainer is free, with no sign-up. Scores are kept only in your browser.',
+      a: 'Yes. Every quiz and explainer is free, with no sign-up. Your answers and score stay on the page: they are not saved or sent anywhere.',
+    },
+    {
+      q: 'Where do the answers come from?',
+      a: 'Each question is written for this site and checked against agency and research sources such as the USGS, NOAA, NASA and the Smithsonian. Every answer says why, and most link to the page here that goes deeper, often with live data for your place.',
+    },
+    {
+      q: 'Can I use the quizzes in class?',
+      a: 'Yes. Each quiz has its own link (the address changes when you pick one), so you can share it with a class. The [lesson plans for teachers](/for-teachers) build activities around the same pages.',
     },
   ],
   '/planetary-science': [
@@ -136,7 +176,7 @@ export const TOOLS: Record<string, Faq[]> = {
   '/cloud-types': [
     {
       q: 'What are the main types of clouds?',
-      a: 'Ten main types, by height: high clouds (cirrus, cirrocumulus, cirrostratus), middle clouds (altocumulus, altostratus, nimbostratus) and low clouds (stratocumulus, stratus, cumulus and cumulonimbus, the thunderstorm cloud that can reach the top of the troposphere).',
+      a: 'Ten main types, by height: high clouds (cirrus, cirrocumulus, cirrostratus), middle clouds (altocumulus, altostratus), low clouds (nimbostratus, stratocumulus, stratus, cumulus) and cumulonimbus, the thunderstorm cloud that towers from near the ground to the top of the troposphere. The WMO files nimbostratus with the middle clouds, but its thick rain layer usually hangs low.',
     },
     {
       q: 'Which clouds mean rain?',

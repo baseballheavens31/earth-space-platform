@@ -148,7 +148,7 @@ const es: CloudTypesMessages = {
   faq: [
     {
       q: '¿Cuáles son los principales tipos de nubes?',
-      a: 'Diez, según su altura: nubes altas (cirros, cirrocúmulos y cirroestratos), nubes medias (altocúmulos, altoestratos y nimboestratos) y nubes bajas (estratocúmulos, estratos, cúmulos y cumulonimbos, la nube de tormenta, que puede llegar hasta el techo de la troposfera).',
+      a: 'Diez, según su altura: nubes altas (cirros, cirrocúmulos y cirroestratos), nubes medias (altocúmulos y altoestratos), nubes bajas (nimboestratos, estratocúmulos, estratos y cúmulos) y el cumulonimbo, la nube de tormenta, que se eleva desde cerca del suelo hasta el techo de la troposfera. La OMM clasifica el nimboestrato entre las nubes medias, pero su gruesa capa de lluvia suele estar baja.',
     },
     {
       q: '¿Qué nubes anuncian lluvia?',
@@ -245,7 +245,7 @@ const pt: CloudTypesMessages = {
   faq: [
     {
       q: 'Quais são os principais tipos de nuvens?',
-      a: 'São dez, pela altura: nuvens altas (cirros, cirrocúmulos e cirrostratos), nuvens médias (altocúmulos, altostratos e nimbostratos) e nuvens baixas (estratocúmulos, estratos, cúmulos e cumulonimbos, a nuvem de tempestade, que pode chegar ao topo da troposfera).',
+      a: 'São dez, pela altura: nuvens altas (cirros, cirrocúmulos e cirrostratos), nuvens médias (altocúmulos e altostratos), nuvens baixas (nimbostratos, estratocúmulos, estratos e cúmulos) e o cumulonimbo, a nuvem de tempestade, que se ergue de perto do chão até o topo da troposfera. A OMM classifica o nimbostrato entre as nuvens médias, mas sua espessa camada de chuva costuma ficar baixa.',
     },
     {
       q: 'Quais nuvens indicam chuva?',
@@ -342,7 +342,7 @@ const de: CloudTypesMessages = {
   faq: [
     {
       q: 'Welche Wolkenarten gibt es?',
-      a: 'Zehn Hauptgattungen, nach ihrer Höhe: hohe Wolken (Cirrus, Cirrocumulus, Cirrostratus), mittelhohe Wolken (Altocumulus, Altostratus, Nimbostratus) und tiefe Wolken (Stratocumulus, Stratus, Cumulus und Cumulonimbus, die Gewitterwolke, die bis an die Obergrenze der Troposphäre reichen kann).',
+      a: 'Zehn Hauptgattungen, nach ihrer Höhe: hohe Wolken (Cirrus, Cirrocumulus, Cirrostratus), mittelhohe Wolken (Altocumulus, Altostratus), tiefe Wolken (Nimbostratus, Stratocumulus, Stratus, Cumulus) und Cumulonimbus, die Gewitterwolke, die von nahe am Boden bis an die Obergrenze der Troposphäre reicht. Die WMO zählt Nimbostratus zu den mittelhohen Wolken, doch seine dicke Regenschicht hängt meist tief.',
     },
     {
       q: 'Welche Wolken bringen Regen?',
@@ -439,7 +439,7 @@ const fr: CloudTypesMessages = {
   faq: [
     {
       q: 'Quels sont les principaux types de nuages ?',
-      a: 'Dix genres, selon leur altitude : les nuages de l’étage supérieur (cirrus, cirrocumulus, cirrostratus), de l’étage moyen (altocumulus, altostratus, nimbostratus) et de l’étage inférieur (stratocumulus, stratus, cumulus et cumulonimbus, le nuage d’orage, qui peut atteindre le sommet de la troposphère).',
+      a: 'Dix genres, selon leur altitude : les nuages de l’étage supérieur (cirrus, cirrocumulus, cirrostratus), de l’étage moyen (altocumulus, altostratus), de l’étage inférieur (nimbostratus, stratocumulus, stratus, cumulus) et le cumulonimbus, le nuage d’orage, qui s’élève de près du sol jusqu’au sommet de la troposphère. L’OMM range le nimbostratus dans l’étage moyen, mais son épaisse couche de pluie reste le plus souvent basse.',
     },
     {
       q: 'Quels nuages annoncent la pluie ?',

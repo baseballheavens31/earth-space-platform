@@ -137,7 +137,7 @@ export default function HurricanesPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Hurricanes' }]}
-        title="Hurricanes and tropical storms"
+        title="Hurricane tracker: active storms now"
         lede="Every storm the US National Hurricane Center is tracking in the Atlantic and the eastern and central Pacific, with strength, movement and the official advisory."
       />
       <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">

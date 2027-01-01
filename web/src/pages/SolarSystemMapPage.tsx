@@ -6,7 +6,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { helio, WORLDS } from '../lib/batch4';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { startOfLocalDay } from '../lib/places';
-import { fmtDec, fmtRa, planetPositions } from '../lib/planetPositions';
+import { fmtDec, fmtLon, fmtRa, planetPositions } from '../lib/planetPositions';
 
 const DAY = 86_400_000;
 const SHOWN = WORLDS.filter((w) => w.id !== 'moon' && w.id !== 'pluto');
@@ -59,8 +59,8 @@ export default function SolarSystemMapPage() {
             In the sky {offset === 0 ? 'today' : `on ${fmt.format(date)}`}
           </h2>
           <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Planet positions in the sky, scrolls sideways">
-            <table className="w-full min-w-[46rem] text-left text-sm" id="positions-table">
-              <caption className="sr-only">Each planet’s constellation, coordinates, rise and set times and brightness</caption>
+            <table className="w-full min-w-[52rem] text-left text-sm" id="positions-table">
+              <caption className="sr-only">Each planet’s constellation, coordinates, ecliptic longitude, rise and set times and brightness</caption>
               <thead className="text-muted">
                 <tr className="border-b border-border">
                   <th scope="col" className="py-2 pr-3 font-normal">
@@ -74,6 +74,9 @@ export default function SolarSystemMapPage() {
                   </th>
                   <th scope="col" className="py-2 pr-3 font-normal">
                     Declination
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-normal">
+                    Ecliptic longitude
                   </th>
                   <th scope="col" className="py-2 pr-3 font-normal">
                     From the Sun
@@ -98,6 +101,7 @@ export default function SolarSystemMapPage() {
                     <td className="py-2 pr-3">{p.constellation}</td>
                     <td className="py-2 pr-3 tabular-nums">{fmtRa(p.raHours)}</td>
                     <td className="py-2 pr-3 tabular-nums">{fmtDec(p.decDeg)}</td>
+                    <td className="py-2 pr-3 tabular-nums">{fmtLon(p.eclLonDeg)}</td>
                     <td className="py-2 pr-3">
                       {Math.round(p.elongationDeg)}°{' '}
                       {p.elongationDeg < 12 ? '(lost in the glare)' : p.side === 'evening' ? '(evening sky)' : '(morning sky)'}
@@ -112,7 +116,8 @@ export default function SolarSystemMapPage() {
           </div>
           <p className="mt-2 max-w-3xl text-sm text-muted">
             Rise and set times are for {place.name}, in its time zone. Right ascension and declination are the sky’s longitude and latitude,
-            used to point a telescope. Lower magnitude is brighter: Venus reaches about −4.5, the faintest stars you can see in a dark sky
+            used to point a telescope. Ecliptic longitude is the position along the Sun’s yearly path, counted from the March equinox
+            point, as seen from Earth; ephemeris tables list the same number, and astrology splits it into twelve 30° signs. Lower magnitude is brighter: Venus reaches about −4.5, the faintest stars you can see in a dark sky
             about +6. For what is up tonight with directions, see <Link to="/sky-tonight">tonight’s sky</Link>.
           </p>
         </section>

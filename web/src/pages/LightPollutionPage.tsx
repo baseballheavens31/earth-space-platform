@@ -144,10 +144,17 @@ export default function LightPollutionPage() {
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      <section aria-labelledby="sum-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5" id="sky-summary">
-        <h2 id="sum-heading" className="text-2xl">
-          {cls ? t.summary(cls.label, cls.bortle) : r === 'error' ? t.readError : t.measuring}
-        </h2>
+      <section aria-labelledby={cls ? 'sum-heading' : undefined} className="mt-8 border-l-4 border-trace bg-surface px-5 py-5" id="sky-summary">
+        {/* The answer is a heading; while it loads (and in the prerendered HTML) the status line is not. */}
+        {cls ? (
+          <h2 id="sum-heading" className="text-2xl">
+            {t.summary(cls.label, cls.bortle)}
+          </h2>
+        ) : (
+          <p className="text-2xl" role="status">
+            {r === 'error' ? t.readError : t.measuring}
+          </p>
+        )}
         {cls && <p className="mt-2">{cls.advice}</p>}
         <p className="mt-2 text-sm text-muted">{t.roughNote(placeName)}</p>
       </section>

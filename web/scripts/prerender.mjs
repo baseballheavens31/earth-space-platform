@@ -1,7 +1,9 @@
 /**
  * Prerender static routes after `vite build` so search engines and link previews get real HTML:
  * page text, a title, a description and a canonical link per route. Live data is NOT baked in:
- * data sections render their loading state and fill in in the browser.
+ * data sections render their loading state and fill in in the browser. Answers worked out locally (Moon, Sun,
+ * sky, city times) ARE baked in, for New York or the address's place on the build day, in that place's zone and
+ * with a dated "Prepared for" note (src/lib/prerender.ts); the daily rebuild keeps them within a day.
  *
  * Writes dist/<route>.html (served at /<route> with clean URLs on Vercel and Netlify), dist/app-shell.html
  * (the SPA fallback for all other routes),

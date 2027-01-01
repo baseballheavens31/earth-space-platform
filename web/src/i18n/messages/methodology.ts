@@ -31,9 +31,9 @@ const en: MethodologyMessages = {
   lede: 'Trust is part of usability. This page says exactly where the information on this site comes from, how fresh it is, and what it cannot tell you.',
   sections: [
     {
-      title: 'What is live today',
+      title: 'Where the data comes from',
       paras: [
-        "Earthquakes, and space weather (the Kp index, NOAA's 3-day Kp forecast and the solar wind). Everything else on the [coverage page](/coverage) is planned and shows no data until it is built on a real source.",
+        "Almost every page shows live or freshly computed data, and each one names its source beside the numbers, with a link. The main sources are the USGS (earthquakes, rivers), NOAA and the National Weather Service (space weather, alerts, tides, buoys, climate records), NASA and JPL (asteroids, spacecraft), Open-Meteo (weather and air-quality forecasts), CelesTrak (satellite orbits) and astronomy-engine, which works out the Sun, Moon and planets in your browser. The two oldest data sets, earthquakes and space weather, are described in detail below; the table at the end lists every source, its licence, how often it updates and the pages that use it.",
       ],
     },
     {
@@ -77,7 +77,7 @@ const en: MethodologyMessages = {
         {
           t: 'The USGS tsunami flag only means an ocean-region earthquake large enough that tsunami warning centres should be consulted. It does not mean a tsunami happened.',
         },
-        { t: 'This site does not store history yet. Event pages show what USGS provides now. A long-term archive with revision history is planned.' },
+        { t: 'Earthquake event pages show what USGS provides now. Earlier versions of a solution are not kept here.' },
         { t: 'The 30-day “all magnitudes” and “M1.0 and above” views are not offered because the data sets are very large.' },
       ],
     },
@@ -95,7 +95,7 @@ const en: MethodologyMessages = {
     },
     {
       title: 'Corrections',
-      paras: ['A public corrections channel has not been set up yet. When it is, it will be linked here along with a log of material corrections.'],
+      paras: ['If something looks wrong, it may be the data or it may be us: please tell us. The address is on the [about page](/about).'],
     },
   ],
   faq: [],
@@ -110,9 +110,9 @@ const es: MethodologyMessages = {
   lede: 'La confianza forma parte de la facilidad de uso. Esta página explica exactamente de dónde sale la información de este sitio, lo reciente que es y lo que no puede decirte.',
   sections: [
     {
-      title: 'Qué datos hay en directo hoy',
+      title: 'De dónde salen los datos',
       paras: [
-        'Los terremotos y la meteorología espacial (el índice Kp, la previsión de Kp a 3 días de la NOAA y el viento solar). Todo lo demás de la [página de cobertura (en inglés)](/coverage) está previsto y no muestra datos hasta que se construya sobre una fuente real.',
+        "Casi todas las páginas muestran datos en directo o calculados al momento, y cada una cita su fuente junto a las cifras, con un enlace. Las fuentes principales son el USGS (terremotos, ríos), la NOAA y el Servicio Meteorológico Nacional de EE. UU. (meteorología espacial, alertas, mareas, boyas, registros climáticos), la NASA y el JPL (asteroides, naves espaciales), Open-Meteo (previsiones del tiempo y de la calidad del aire), CelesTrak (órbitas de satélites) y astronomy-engine, que calcula el Sol, la Luna y los planetas en tu navegador. Los dos conjuntos de datos más antiguos del sitio, terremotos y meteorología espacial, se describen en detalle abajo; la tabla del final recoge cada fuente, su licencia, cada cuánto se actualiza y las páginas que la usan.",
       ],
     },
     {
@@ -156,7 +156,7 @@ const es: MethodologyMessages = {
         {
           t: 'La marca de tsunami del USGS solo significa que un terremoto en una zona oceánica es lo bastante grande como para consultar a los centros de alerta de tsunamis. No significa que haya habido un tsunami.',
         },
-        { t: 'Este sitio todavía no guarda el historial. Las páginas de cada evento muestran lo que el USGS ofrece ahora. Está previsto un archivo a largo plazo con el historial de revisiones.' },
+        { t: 'Las páginas de cada terremoto muestran lo que el USGS ofrece ahora. Aquí no se guardan las versiones anteriores de una solución.' },
         { t: 'No se ofrecen las vistas de 30 días de «todas las magnitudes» y «M1,0 o más» porque los conjuntos de datos son muy grandes.' },
       ],
     },
@@ -174,7 +174,7 @@ const es: MethodologyMessages = {
     },
     {
       title: 'Correcciones',
-      paras: ['Todavía no hay un canal público de correcciones. Cuando lo haya, se enlazará aquí junto con un registro de las correcciones importantes.'],
+      paras: ['Si algo parece incorrecto, puede ser el dato o puede ser error nuestro: avísanos. La dirección está en la página [acerca de](/es/acerca-de).'],
     },
   ],
   faq: [
@@ -198,9 +198,9 @@ const pt: MethodologyMessages = {
   lede: 'Confiança faz parte da facilidade de uso. Esta página diz exatamente de onde vêm as informações deste site, quão recentes elas são e o que elas não podem dizer.',
   sections: [
     {
-      title: 'O que está ao vivo hoje',
+      title: 'De onde vêm os dados',
       paras: [
-        'Terremotos e clima espacial (o índice Kp, a previsão de Kp de 3 dias da NOAA e o vento solar). Todo o resto da [página de cobertura (em inglês)](/coverage) está planejado e não mostra dados até ser construído sobre uma fonte real.',
+        "Quase todas as páginas mostram dados ao vivo ou calculados na hora, e cada uma cita a fonte ao lado dos números, com um link. As principais fontes são o USGS (terremotos, rios), a NOAA e o Serviço Nacional de Meteorologia dos EUA (clima espacial, alertas, marés, boias, registros climáticos), a NASA e o JPL (asteroides, naves espaciais), o Open-Meteo (previsões do tempo e da qualidade do ar), o CelesTrak (órbitas de satélites) e o astronomy-engine, que calcula o Sol, a Lua e os planetas no seu navegador. Os dois conjuntos de dados mais antigos do site, terremotos e clima espacial, são descritos em detalhe abaixo; a tabela no fim lista cada fonte, a licença, a frequência de atualização e as páginas que a usam.",
       ],
     },
     {
@@ -244,7 +244,7 @@ const pt: MethodologyMessages = {
         {
           t: 'A marcação de tsunami do USGS só significa que um terremoto numa região oceânica é grande o bastante para que os centros de alerta de tsunami sejam consultados. Não significa que houve um tsunami.',
         },
-        { t: 'Este site ainda não guarda histórico. As páginas de cada evento mostram o que o USGS oferece agora. Um arquivo de longo prazo com histórico de revisões está planejado.' },
+        { t: 'As páginas de cada terremoto mostram o que o USGS oferece agora. As versões anteriores de uma solução não ficam guardadas aqui.' },
         { t: 'As visões de 30 dias de “todas as magnitudes” e “M1,0 ou mais” não são oferecidas porque os conjuntos de dados são muito grandes.' },
       ],
     },
@@ -262,7 +262,7 @@ const pt: MethodologyMessages = {
     },
     {
       title: 'Correções',
-      paras: ['Ainda não existe um canal público de correções. Quando existir, ele terá o link aqui, junto com um registro das correções importantes.'],
+      paras: ['Se algo parecer errado, pode ser o dado ou pode ser erro nosso: avise-nos. O endereço está na página [sobre](/pt/sobre).'],
     },
   ],
   faq: [
@@ -286,9 +286,9 @@ const de: MethodologyMessages = {
   lede: 'Vertrauen gehört zur Benutzerfreundlichkeit. Diese Seite sagt genau, woher die Informationen auf dieser Website stammen, wie aktuell sie sind und was sie nicht aussagen können.',
   sections: [
     {
-      title: 'Was heute live ist',
+      title: 'Woher die Daten kommen',
       paras: [
-        'Erdbeben und Weltraumwetter (der Kp-Index, die 3-Tage-Kp-Vorhersage der NOAA und der Sonnenwind). Alles andere auf der [Übersichtsseite (auf Englisch)](/coverage) ist geplant und zeigt keine Daten, bis es auf einer echten Quelle aufgebaut ist.',
+        "Fast jede Seite zeigt Live-Daten oder frisch berechnete Werte, und jede nennt ihre Quelle neben den Zahlen, mit einem Link. Die wichtigsten Quellen sind der USGS (Erdbeben, Flüsse), die NOAA und der US-Wetterdienst (Weltraumwetter, Warnungen, Gezeiten, Bojen, Klimadaten), NASA und JPL (Asteroiden, Raumsonden), Open-Meteo (Wetter- und Luftqualitätsvorhersagen), CelesTrak (Satellitenbahnen) und astronomy-engine, das Sonne, Mond und Planeten in Ihrem Browser berechnet. Die beiden ältesten Datensätze der Website, Erdbeben und Weltraumwetter, sind unten genau beschrieben; die Tabelle am Ende nennt jede Quelle, ihre Lizenz, wie oft sie aktualisiert wird und welche Seiten sie nutzen.",
       ],
     },
     {
@@ -332,7 +332,7 @@ const de: MethodologyMessages = {
         {
           t: 'Der Tsunami-Hinweis des USGS bedeutet nur, dass ein Erdbeben in einer Meeresregion stark genug ist, dass Tsunami-Warnzentren befragt werden sollten. Er bedeutet nicht, dass es einen Tsunami gab.',
         },
-        { t: 'Diese Website speichert noch keinen Verlauf. Ereignisseiten zeigen, was der USGS jetzt liefert. Ein Langzeitarchiv mit Änderungsverlauf ist geplant.' },
+        { t: 'Erdbebenseiten zeigen, was der USGS jetzt liefert. Frühere Fassungen einer Lösung werden hier nicht gespeichert.' },
         { t: 'Die 30-Tage-Ansichten „alle Magnituden“ und „ab M1,0“ werden nicht angeboten, weil die Datensätze sehr groß sind.' },
       ],
     },
@@ -350,7 +350,7 @@ const de: MethodologyMessages = {
     },
     {
       title: 'Korrekturen',
-      paras: ['Einen öffentlichen Kanal für Korrekturen gibt es noch nicht. Sobald es ihn gibt, wird er hier verlinkt, zusammen mit einem Verzeichnis wesentlicher Korrekturen.'],
+      paras: ['Wenn etwas falsch aussieht, kann es an den Daten oder an uns liegen: Bitte sagen Sie es uns. Die Adresse steht auf der Seite [Über uns](/de/ueber-uns).'],
     },
   ],
   faq: [
@@ -374,9 +374,9 @@ const fr: MethodologyMessages = {
   lede: 'La confiance fait partie de la facilité d’utilisation. Cette page dit exactement d’où viennent les informations de ce site, à quel point elles sont récentes et ce qu’elles ne peuvent pas vous dire.',
   sections: [
     {
-      title: 'Ce qui est en direct aujourd’hui',
+      title: 'D’où viennent les données',
       paras: [
-        'Les séismes et la météo spatiale (l’indice Kp, la prévision Kp à 3 jours de la NOAA et le vent solaire). Tout le reste de la [page de couverture (en anglais)](/coverage) est prévu et n’affiche aucune donnée tant qu’il n’est pas construit sur une vraie source.',
+        "Presque chaque page montre des données en direct ou calculées à l’instant, et chacune cite sa source à côté des chiffres, avec un lien. Les sources principales sont l’USGS (séismes, rivières), la NOAA et le service météorologique national des États-Unis (météo spatiale, alertes, marées, bouées, relevés climatiques), la NASA et le JPL (astéroïdes, sondes), Open-Meteo (prévisions météo et qualité de l’air), CelesTrak (orbites des satellites) et astronomy-engine, qui calcule le Soleil, la Lune et les planètes dans votre navigateur. Les deux jeux de données les plus anciens du site, séismes et météo spatiale, sont décrits en détail ci-dessous ; le tableau à la fin liste chaque source, sa licence, sa fréquence de mise à jour et les pages qui l’utilisent.",
       ],
     },
     {
@@ -420,7 +420,7 @@ const fr: MethodologyMessages = {
         {
           t: 'L’indicateur tsunami de l’USGS signifie seulement qu’un séisme en zone océanique est assez fort pour qu’il faille consulter les centres d’alerte aux tsunamis. Il ne signifie pas qu’un tsunami a eu lieu.',
         },
-        { t: 'Ce site ne conserve pas encore d’historique. Les pages d’événement montrent ce que l’USGS fournit maintenant. Une archive à long terme avec l’historique des révisions est prévue.' },
+        { t: 'Les pages de séisme montrent ce que l’USGS fournit maintenant. Les versions antérieures d’une solution ne sont pas conservées ici.' },
         { t: 'Les vues sur 30 jours « toutes magnitudes » et « M1,0 et plus » ne sont pas proposées, car les jeux de données sont très volumineux.' },
       ],
     },
@@ -438,7 +438,7 @@ const fr: MethodologyMessages = {
     },
     {
       title: 'Corrections',
-      paras: ['Aucun canal public de corrections n’existe encore. Quand il existera, il sera indiqué ici avec un journal des corrections importantes.'],
+      paras: ['Si quelque chose semble faux, cela peut venir des données ou de nous : dites-le-nous. L’adresse figure sur la page [à propos](/fr/a-propos).'],
     },
   ],
   faq: [
@@ -454,3 +454,37 @@ const fr: MethodologyMessages = {
 };
 
 export const METHODOLOGY_MESSAGES: Record<Locale, MethodologyMessages> = { en, es, pt, de, fr };
+
+/** Words around the data sources table (rows: lib/dataSources.ts). */
+export const SOURCE_TABLE_WORDS: Record<Locale, { title: string; intro: string; caption: string; cols: [string, string, string, string, string] }> = {
+  en: {
+    title: 'Every data source',
+    intro: 'Each outside source the site reads, with its licence as we understand it from the provider’s own terms, how often it updates and the main pages that use it. Pages computed in your browser say so.',
+    caption: 'Data sources: what each gives, provider, licence, how often it updates and pages that use it',
+    cols: ['What', 'Provider', 'Licence', 'Updates', 'Pages'],
+  },
+  es: {
+    title: 'Todas las fuentes de datos',
+    intro: 'Cada fuente externa que usa el sitio, con su licencia tal como la entendemos según las condiciones del propio proveedor, cada cuánto se actualiza y las páginas principales que la usan. Lo que se calcula en tu navegador también se indica.',
+    caption: 'Fuentes de datos: qué da cada una, proveedor, licencia, frecuencia de actualización y páginas que la usan',
+    cols: ['Qué', 'Proveedor', 'Licencia', 'Actualización', 'Páginas'],
+  },
+  pt: {
+    title: 'Todas as fontes de dados',
+    intro: 'Cada fonte externa que o site usa, com a licença como a entendemos pelos termos do próprio provedor, a frequência de atualização e as principais páginas que a usam. O que é calculado no seu navegador também aparece.',
+    caption: 'Fontes de dados: o que cada uma fornece, provedor, licença, frequência de atualização e páginas que a usam',
+    cols: ['O quê', 'Provedor', 'Licença', 'Atualização', 'Páginas'],
+  },
+  de: {
+    title: 'Alle Datenquellen',
+    intro: 'Jede externe Quelle, die die Website liest, mit ihrer Lizenz, wie wir sie aus den Bedingungen des Anbieters verstehen, wie oft sie aktualisiert wird und welche Hauptseiten sie nutzen. Was in Ihrem Browser berechnet wird, ist ebenfalls aufgeführt.',
+    caption: 'Datenquellen: was jede liefert, Anbieter, Lizenz, Aktualisierung und Seiten, die sie nutzen',
+    cols: ['Was', 'Anbieter', 'Lizenz', 'Aktualisierung', 'Seiten'],
+  },
+  fr: {
+    title: 'Toutes les sources de données',
+    intro: 'Chaque source extérieure que lit le site, avec sa licence telle que nous la comprenons d’après les conditions du fournisseur, sa fréquence de mise à jour et les principales pages qui l’utilisent. Ce qui est calculé dans votre navigateur est aussi indiqué.',
+    caption: 'Sources de données : ce que chacune fournit, fournisseur, licence, fréquence de mise à jour et pages qui l’utilisent',
+    cols: ['Quoi', 'Fournisseur', 'Licence', 'Mise à jour', 'Pages'],
+  },
+};

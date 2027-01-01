@@ -29,6 +29,11 @@ import { eclipseBase } from '../i18n/twins';
 import NotFound from './NotFound';
 
 import { EclipseLocalExtras } from '../components/EclipseLocalExtras';
+import { FaqSection } from '../components/PageFaq';
+import { eclipseRegion, regionText } from '../lib/eclipseRegions';
+import { REGION_WORDS } from '../i18n/messages/eclipseRegions';
+import { eclipseFaq } from '../lib/skyEventFaq';
+import { useReady } from '../lib/prerender';
 const EclipsePathMap = lazy(() => import('../components/EclipsePathMap'));
 
 type Ctx = { m: EclipseMessages; f: Formats; locale: Locale };
@@ -98,8 +103,11 @@ export default function EclipseEventPage() {
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
+  // The map and its path stay in the browser; what the eclipse looks like from the place is prerendered too, for
+  // New York (or the address's place), with the date it was prepared (lib/prerender.ts).
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const ready = useReady();
 
   // City tables are fixed astronomy, so they are safe in the prerendered page.
   const cities = useMemo(() => {
@@ -151,9 +159,12 @@ export default function EclipseEventPage() {
 
   if (!found || !title || !cities) return <NotFound />;
   const e = found.eclipse;
+  const rw = REGION_WORDS[locale];
+  const regionData = eclipseRegion(date);
+  const region = regionData ? regionText(regionData, locale) : null;
   const past = e.peak.getTime() < now.getTime();
-  const local = mounted && found.body === 'solar' ? solarEclipseAt(e.peak, place.lat, place.lon) : null;
-  const localLunar = mounted && found.body === 'lunar' ? lunarEclipseView(e as LunarEclipse, place.lat, place.lon) : null;
+  const local = ready && found.body === 'solar' ? solarEclipseAt(e.peak, place.lat, place.lon) : null;
+  const localLunar = ready && found.body === 'lunar' ? lunarEclipseView(e as LunarEclipse, place.lat, place.lon) : null;
   const lunar = e as LunarEclipse;
   const crumbs =
     locale === 'en'
@@ -172,7 +183,32 @@ export default function EclipseEventPage() {
         title={title}
         lede={found.body === 'solar' ? m.solarLede[e.kind as keyof typeof m.solarLede] : m.lunarLede[e.kind as keyof typeof m.lunarLede]}
       />
+      {found.body === 'lunar' && e.kind === 'penumbral' && lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime() < 2 * 3_600_000 && (
+        // Under about two hours in the outer shadow the Moon is less than a fifth of the way in (penumbral magnitude
+        // below about 0.15): no one sees that by eye, so it is the first thing the page says.
+        <p className="mb-6 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3 font-medium" id="eclipse-shallow">
+          {m.penumbralShallow(Math.round((lunar.penumbral.end.getTime() - lunar.penumbral.start.getTime()) / 60_000))}
+        </p>
+      )}
       {past && <p className="mb-6 border-l-4 border-trace bg-surface px-4 py-3">{m.past}</p>}
+      {region && (
+        <section aria-labelledby="world-heading" className="mb-10 max-w-3xl" id="eclipse-regions">
+          <h2 id="world-heading" className="text-2xl">
+            {rw.heading}
+          </h2>
+          <p className="mt-2">
+            {region.seenLabel} {region.seen}.
+          </p>
+          {region.path && (
+            <p className="mt-2">
+              {region.pathLabel ? `${region.pathLabel} ` : ''}
+              {region.path}.
+            </p>
+          )}
+          {cities.seen.length === 0 && <p className="mt-2">{rw.noCity(ECLIPSE_CITIES.length)}</p>}
+          <p className="mt-2 text-sm text-muted">{rw.source}</p>
+        </section>
+      )}
 
       <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="border-t border-border pt-3">
@@ -227,9 +263,9 @@ export default function EclipseEventPage() {
       {found.body === 'solar' && (
         <section aria-labelledby="map-heading" className="mt-14">
           <h2 id="map-heading" className="text-3xl">
-            {e.kind === 'partial' ? m.mapHeading.partial : e.kind === 'annular' ? m.mapHeading.annular : m.mapHeading.other}
+            {e.kind === 'partial' ? m.mapHeading.partial : e.kind === 'annular' ? m.mapHeading.annular : e.kind === 'hybrid' ? m.mapHybridHeading : m.mapHeading.other}
           </h2>
-          <p className="mt-2 max-w-3xl text-muted">{e.kind === 'partial' ? m.mapPartial : m.mapCentral(e.kind === 'annular')}</p>
+          <p className="mt-2 max-w-3xl text-muted">{e.kind === 'partial' ? m.mapPartial : e.kind === 'hybrid' ? m.mapHybrid : m.mapCentral(e.kind === 'annular')}</p>
           <div className="mt-5">
             {mounted ? (
               <Suspense fallback={<LoadingBlock label={m.loadingMap} />}>
@@ -266,10 +302,10 @@ export default function EclipseEventPage() {
 
       <section aria-labelledby="yours-heading" className="mt-14">
         <h2 id="yours-heading" className="text-3xl">
-          {m.fromPlace(mounted ? placeName : m.yourPlace)}
+          {m.fromPlace(ready ? placeName : m.yourPlace)}
         </h2>
         <PlacePicker place={place} setPlace={setPlace} now={now} />
-        {!mounted ? (
+        {!ready ? (
           <p className="mt-2 text-muted">{m.calculating}</p>
         ) : found.body === 'solar' ? (
           local ? (
@@ -408,6 +444,8 @@ export default function EclipseEventPage() {
         <Link to={eclipsesHome}>{m.allEclipses}</Link>
         {neighbours?.next ? <Link to={`${eclipsesHome}/${eclipseSlug(neighbours.next.peak)}`}>{neighbours.next.label} →</Link> : <span />}
       </nav>
+
+      <FaqSection items={eclipseFaq(date, locale, now)} locale={locale} />
 
       <p className="mt-10 max-w-3xl text-sm text-muted">
         {m.creditCalc}{' '}

@@ -31,6 +31,7 @@ const es: Record<string, string> = {
   Milan: 'Milán', Naples: 'Nápoles', Nice: 'Niza', 'Nizhny Novgorod': 'Nizhni Nóvgorod', Porto: 'Oporto', 'Port Said': 'Puerto Saíd',
   'Quebec City': 'Quebec', Reykjavík: 'Reikiavik', Rotterdam: 'Róterdam', Samarkand: 'Samarcanda', 'The Hague': 'La Haya',
   Thessaloniki: 'Salónica', Turin: 'Turín',
+  Murmansk: 'Múrmansk',
 };
 
 const pt: Record<string, string> = {
@@ -99,6 +100,7 @@ const fr: Record<string, string> = {
   Mecca: 'La Mecque', Medina: 'Médine', Fez: 'Fès', 'Nizhny Novgorod': 'Nijni Novgorod', Odesa: 'Odessa', Palermo: 'Palerme',
   'Port Said': 'Port-Saïd', 'Quebec City': 'Québec', Samarkand: 'Samarcande', 'The Hague': 'La Haye', Thessaloniki: 'Thessalonique',
   Yekaterinburg: 'Iekaterinbourg',
+  Murmansk: 'Mourmansk',
 };
 
 export const CITY_EXONYMS: Partial<Record<Locale, Record<string, string>>> = { es, pt, de, fr };

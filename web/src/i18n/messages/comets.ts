@@ -31,6 +31,9 @@ export interface CometsMessages {
   bestAt: (when: string, alt: number, dir: string) => string;
   notUp: string;
   magNote: string;
+  /** Shown without the live list too (so in the prerendered page): how to read the table. */
+  readHeading: string;
+  read: string;
   comingHeading: string;
   comingNone: string;
   comingRow: (mag: string, month: string, constellation: string, lowInTwilight: boolean) => string;
@@ -50,7 +53,7 @@ const en: CometsMessages = {
     'The brightest comets right now with predicted brightness, the best time and direction to look from your location, and comets expected to brighten this year.',
   pageTitle: 'Comets',
   crumb: 'Comets',
-  title: 'Comets',
+  title: 'Comets visible now',
   lede: 'Which comets are brightest right now, whether you can see them from where you are, and which are expected to brighten over the next year.',
   loading: 'Loading comets…',
   errorTitle: 'The comet list is unavailable',
@@ -77,6 +80,9 @@ const en: CometsMessages = {
   notUp: 'Not up in darkness',
   magNote:
     'Magnitude is brightness on the astronomers’ scale: smaller is brighter, and the faintest stars you can see from a dark place are about 6. Comets are spread out, so they look fainter than a star of the same number. Predictions use JPL’s brightness formula and can be off by a magnitude or more.',
+  readHeading: 'Reading the list',
+  read:
+    'The table ranks the known comets by the brightness JPL’s formula predicts for today. “Needs” says what it takes to see each one: the naked eye down to about magnitude 4, a dark sky or binoculars to 6, binoculars to 9, a small telescope to 12 and a large telescope beyond. “Best time” is the moment in the next 24 hours when the comet stands highest, at least 8° up, while the Sun is more than 12° below your horizon. A comet less than 20° from the Sun is lost in its glare, and the table says so. The list of comets expected to brighten checks every known comet every five days for the next 12 months.',
   comingHeading: 'Expected to brighten in the next year',
   comingNone:
     'None of the known comets is predicted to get brighter than magnitude 11 in the next 12 months. A newly found comet can change that at any time.',
@@ -100,7 +106,7 @@ const es: CometsMessages = {
     'Los cometas más brillantes ahora, con su brillo previsto, la mejor hora y dirección para verlos desde tu ciudad y los que se espera que brillen más este año.',
   pageTitle: 'Cometas visibles hoy: brillo y hacia dónde mirar',
   crumb: 'Cometas',
-  title: 'Cometas',
+  title: 'Cometas visibles hoy',
   lede: 'Qué cometas brillan más ahora, si puedes verlos desde donde estás y cuáles se espera que ganen brillo durante el próximo año.',
   loading: 'Cargando los cometas…',
   errorTitle: 'La lista de cometas no está disponible',
@@ -134,6 +140,9 @@ const es: CometsMessages = {
   notUp: 'No está alto de noche',
   magNote:
     'La magnitud es el brillo en la escala de los astrónomos: cuanto menor, más brillante, y las estrellas más débiles que se ven desde un lugar oscuro son de magnitud 6, más o menos. Los cometas son objetos extensos, así que parecen más débiles que una estrella de la misma magnitud. Las previsiones usan la fórmula de brillo del JPL y pueden fallar en una magnitud o más.',
+  readHeading: 'Cómo leer la lista',
+  read:
+    'La tabla ordena los cometas conocidos por el brillo que la fórmula del JPL prevé para hoy. «Qué hace falta» indica lo necesario para ver cada uno: a simple vista hasta la magnitud 4, más o menos; cielo oscuro o prismáticos hasta la 6; prismáticos hasta la 9; un telescopio pequeño hasta la 12, y uno grande más allá. «Mejor momento» es el instante de las próximas 24 horas en que el cometa está más alto, a 8° como mínimo, con el Sol a más de 12° bajo tu horizonte. Un cometa a menos de 20° del Sol se pierde en su resplandor, y la tabla lo dice. La lista de cometas que ganarán brillo revisa cada cometa conocido cada cinco días durante los próximos 12 meses.',
   comingHeading: 'Los que ganarán brillo en el próximo año',
   comingNone:
     'No se prevé que ningún cometa conocido brille más que la magnitud 11 en los próximos 12 meses. Un cometa recién descubierto puede cambiarlo en cualquier momento.',
@@ -166,7 +175,7 @@ const pt: CometsMessages = {
     'Os cometas mais brilhantes agora, com o brilho previsto, o melhor horário e direção para vê-los da sua cidade e os que devem ficar mais brilhantes este ano.',
   pageTitle: 'Cometas visíveis hoje: brilho e para onde olhar',
   crumb: 'Cometas',
-  title: 'Cometas',
+  title: 'Cometas visíveis hoje',
   lede: 'Quais cometas estão mais brilhantes agora, se dá para vê-los de onde você está e quais devem ganhar brilho ao longo do próximo ano.',
   loading: 'Carregando os cometas…',
   errorTitle: 'A lista de cometas não está disponível',
@@ -200,6 +209,9 @@ const pt: CometsMessages = {
   notUp: 'Não está alto à noite',
   magNote:
     'A magnitude é o brilho na escala dos astrônomos: quanto menor, mais brilhante, e as estrelas mais fracas que se veem de um lugar escuro têm magnitude 6, mais ou menos. Os cometas são espalhados, por isso parecem mais fracos que uma estrela de mesma magnitude. As previsões usam a fórmula de brilho do JPL e podem errar por uma magnitude ou mais.',
+  readHeading: 'Como ler a lista',
+  read:
+    'A tabela ordena os cometas conhecidos pelo brilho que a fórmula do JPL prevê para hoje. “O que é preciso” diz o que é necessário para ver cada um: a olho nu até a magnitude 4, mais ou menos; céu escuro ou binóculos até 6; binóculos até 9; um telescópio pequeno até 12 e um grande além disso. “Melhor horário” é o momento das próximas 24 horas em que o cometa fica mais alto, a pelo menos 8°, com o Sol mais de 12° abaixo do seu horizonte. Um cometa a menos de 20° do Sol se perde no brilho dele, e a tabela avisa. A lista de cometas que devem ganhar brilho verifica cada cometa conhecido a cada cinco dias nos próximos 12 meses.',
   comingHeading: 'Os que devem ganhar brilho no próximo ano',
   comingNone:
     'Nenhum cometa conhecido deve ficar mais brilhante que a magnitude 11 nos próximos 12 meses. Um cometa recém-descoberto pode mudar isso a qualquer momento.',
@@ -232,7 +244,7 @@ const de: CometsMessages = {
     'Die hellsten Kometen jetzt mit vorhergesagter Helligkeit, der besten Zeit und Richtung für Ihren Ort und den Kometen, die in diesem Jahr heller werden sollen.',
   pageTitle: 'Kometen heute sichtbar: Helligkeit und wohin Sie schauen',
   crumb: 'Kometen',
-  title: 'Kometen',
+  title: 'Sichtbare Kometen',
   lede: 'Welche Kometen gerade am hellsten sind, ob Sie sie von Ihrem Ort aus sehen können und welche im nächsten Jahr heller werden sollen.',
   loading: 'Kometen werden geladen…',
   errorTitle: 'Die Kometenliste ist nicht verfügbar',
@@ -266,6 +278,9 @@ const de: CometsMessages = {
   notUp: 'Nachts nicht über dem Horizont',
   magNote:
     'Die Magnitude (mag) ist die Helligkeit auf der Skala der Astronomen: Kleinere Zahlen sind heller, und die schwächsten Sterne, die Sie an einem dunklen Ort sehen, haben etwa 6 mag. Kometen sind flächig, daher wirken sie schwächer als ein Stern gleicher Helligkeit. Die Vorhersagen beruhen auf der Helligkeitsformel des JPL und können um eine Größenklasse oder mehr danebenliegen.',
+  readHeading: 'So lesen Sie die Liste',
+  read:
+    'Die Tabelle ordnet die bekannten Kometen nach der Helligkeit, die die Formel des JPL für heute vorhersagt. „Benötigt“ sagt, was Sie brauchen, um jeden zu sehen: das bloße Auge bis etwa 4 mag, einen dunklen Himmel oder ein Fernglas bis 6, ein Fernglas bis 9, ein kleines Teleskop bis 12 und darüber hinaus ein großes. „Beste Zeit“ ist der Moment in den nächsten 24 Stunden, in dem der Komet am höchsten steht, mindestens 8° hoch, während die Sonne mehr als 12° unter Ihrem Horizont ist. Ein Komet, der weniger als 20° von der Sonne entfernt ist, geht in ihrem Glanz unter; die Tabelle sagt das. Die Liste der Kometen, die heller werden sollen, prüft jeden bekannten Kometen alle fünf Tage für die nächsten 12 Monate.',
   comingHeading: 'Werden im nächsten Jahr heller',
   comingNone:
     'Für keinen bekannten Kometen wird in den nächsten 12 Monaten eine Helligkeit über 11 mag vorhergesagt. Ein neu entdeckter Komet kann das jederzeit ändern.',
@@ -298,7 +313,7 @@ const fr: CometsMessages = {
     'Les comètes les plus brillantes en ce moment, leur éclat prévu, quand et où regarder depuis chez vous, et celles qui devraient briller davantage cette année.',
   pageTitle: 'Comètes visibles en ce moment : éclat et où regarder',
   crumb: 'Comètes',
-  title: 'Comètes',
+  title: 'Comètes visibles en ce moment',
   lede: 'Quelles comètes sont les plus brillantes en ce moment, si vous pouvez les voir depuis chez vous et lesquelles devraient gagner en éclat au cours de l’année à venir.',
   loading: 'Chargement des comètes…',
   errorTitle: 'La liste des comètes n’est pas disponible',
@@ -332,6 +347,9 @@ const fr: CometsMessages = {
   notUp: 'Pas levée de nuit',
   magNote:
     'La magnitude mesure l’éclat sur l’échelle des astronomes : plus elle est petite, plus l’astre est brillant, et les étoiles les plus faibles visibles depuis un lieu sombre sont de magnitude 6 environ. Les comètes sont diffuses : elles paraissent plus faibles qu’une étoile de même magnitude. Les prévisions utilisent la formule d’éclat du JPL et peuvent se tromper d’une magnitude ou plus.',
+  readHeading: 'Lire la liste',
+  read:
+    'Le tableau classe les comètes connues selon l’éclat que la formule du JPL prévoit pour aujourd’hui. « Matériel » indique ce qu’il vous faut pour voir chacune : l’œil nu jusqu’à la magnitude 4 environ, un ciel noir ou des jumelles jusqu’à 6, des jumelles jusqu’à 9, un petit télescope jusqu’à 12 et un grand au-delà. « Meilleur moment » est l’instant des prochaines 24 heures où la comète est la plus haute, à 8° au moins, pendant que le Soleil est à plus de 12° sous votre horizon. Une comète à moins de 20° du Soleil se perd dans son éclat, et le tableau le signale. La liste des comètes qui devraient gagner en éclat vérifie chaque comète connue tous les cinq jours sur les 12 prochains mois.',
   comingHeading: 'Celles qui devraient s’éclaircir dans l’année',
   comingNone:
     'Aucune comète connue ne devrait devenir plus brillante que la magnitude 11 dans les 12 prochains mois. Une comète tout juste découverte peut changer la donne à tout moment.',

@@ -22,6 +22,11 @@ describe('month roundup', () => {
     expect(r[0]!.path).toBe('/month/2025-12');
     expect(r[13]!.path).toBe('/month/2027-01');
     expect(r[14]).toMatchObject({ path: '/month', canonical: '/month/2026-12' });
+    // Past months are kept out of search (and so out of the sitemap); this month and the next are open.
+    expect(r.filter((x) => x.noindex).map((x) => x.path)).toEqual(Array.from({ length: 12 }, (_, i) => `/month/${ymOf(shiftMonth({ year: 2026, month: 12 }, i - 12))}`));
+    expect(r.find((x) => x.path === '/month/2026-12')!.noindex).toBeUndefined();
+    expect(r.find((x) => x.path === '/month/2027-01')!.noindex).toBeUndefined();
+    expect(monthRoutes(new Date('2027-01-01T12:00:00Z'), 'de').find((x) => x.path === '/de/monat/2026-12')!.noindex).toBe(true);
     for (const x of r) {
       expect(x.title.length).toBeLessThanOrEqual(65);
       expect(x.description.length).toBeGreaterThanOrEqual(70);

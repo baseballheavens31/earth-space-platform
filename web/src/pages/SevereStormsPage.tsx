@@ -87,7 +87,7 @@ export default function SevereStormsPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Severe storms' }]}
-        title="Tornadoes and severe storms"
+        title="Tornado warnings and severe storms"
         lede="Whether a tornado warning is in force where you are, every tornado and severe thunderstorm watch and warning across the US right now, and every tornado, damaging wind and large hail report from today and yesterday."
       />
       <p className="max-w-3xl border-l-4 border-trace-soft pl-5 text-muted">

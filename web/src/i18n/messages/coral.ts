@@ -38,7 +38,7 @@ export interface CoralMessages {
   eventsIntro: string;
   eventsCaption: string;
   eventsCols: [string, string];
-  /** "2023 on" and "by April 2025" in lib/coralNear.ts GLOBAL_EVENTS. */
+  /** "2023–2025" and "by mid-2025" in lib/coralNear.ts GLOBAL_EVENTS. */
   eventYears: Record<string, string>;
   eventNote: Record<string, string>;
   about: (pct: string) => string;
@@ -88,10 +88,10 @@ const en: CoralMessages = {
   eventNote: {},
   about: (p) => `about ${p}%`,
   fourth:
-    'The fourth event began in early 2023 and was confirmed by NOAA and the International Coral Reef Initiative in April 2024. Heat is the main cause, but corals can also bleach in unusually cold water, very bright sun, low tides that leave them exposed, or after floods of fresh, muddy water.',
+    'The fourth event began in early 2023 and was confirmed by NOAA and the International Coral Reef Initiative in April 2024; in June 2026 NOAA said it had likely ended in mid-2025. Heat is the main cause, but corals can also bleach in unusually cold water, very bright sun, low tides that leave them exposed, or after floods of fresh, muddy water.',
   oceans: ['See sea temperatures and ocean conditions on the ', 'oceans page', '.'],
   credit:
-    'Data: NOAA Coral Reef Watch 5 km regional virtual stations, copied every 6 hours. Satellite heat stress, not bleaching seen by divers; each region shows its most stressed spot. Past events: NOAA Coral Reef Watch satellite heat stress; the 2023–2025 figure as reported by NOAA and the ICRI in April 2025.',
+    'Data: NOAA Coral Reef Watch 5 km regional virtual stations, copied every 6 hours. Satellite heat stress, not bleaching seen by divers; each region shows its most stressed spot. Past events: NOAA Coral Reef Watch satellite heat stress; the 2023–2025 figure as reported by NOAA in June 2026.',
   faq: [],
 };
 
@@ -139,14 +139,14 @@ const es: CoralMessages = {
     'Hay un episodio mundial de blanqueamiento cuando los arrecifes de las tres grandes cuencas oceánicas, el Atlántico, el Pacífico y el Índico, se blanquean en el mismo periodo. La NOAA ha registrado cuatro, y cada uno ha alcanzado más arrecifes del mundo que el anterior:',
   eventsCaption: 'Proporción de la superficie mundial de arrecifes con estrés térmico de nivel de blanqueamiento en cada episodio',
   eventsCols: ['Episodio', 'Superficie de arrecifes con calor de nivel de blanqueamiento'],
-  eventYears: { '2023 on': 'Desde 2023' },
-  eventNote: { 'by April 2025': 'hasta abril de 2025' },
+  eventYears: { '2023–2025': '2023–2025' },
+  eventNote: { 'by mid-2025': 'hasta mediados de 2025' },
   about: (p) => `alrededor del ${p} %`,
   fourth:
-    'El cuarto episodio empezó a principios de 2023 y lo confirmaron la NOAA y la Iniciativa Internacional sobre los Arrecifes de Coral (ICRI) en abril de 2024. El calor es la causa principal, pero los corales también pueden blanquearse con agua anormalmente fría, sol muy intenso, mareas bajas que los dejan al aire o tras crecidas de agua dulce y turbia.',
+    'El cuarto episodio empezó a principios de 2023 y lo confirmaron la NOAA y la Iniciativa Internacional sobre los Arrecifes de Coral (ICRI) en abril de 2024; en junio de 2026 la NOAA indicó que probablemente terminó a mediados de 2025. El calor es la causa principal, pero los corales también pueden blanquearse con agua anormalmente fría, sol muy intenso, mareas bajas que los dejan al aire o tras crecidas de agua dulce y turbia.',
   oceans: ['Consulta la temperatura del mar y el estado del océano en la ', 'página de los océanos (en inglés)', '.'],
   credit:
-    'Datos: estaciones virtuales regionales de 5 km de NOAA Coral Reef Watch, copiadas cada 6 horas. Es estrés térmico medido por satélite, no blanqueamiento observado por buceadores; cada región muestra su punto más afectado. Episodios anteriores: estrés térmico por satélite de NOAA Coral Reef Watch; la cifra de 2023–2025 es la que comunicaron la NOAA y la ICRI en abril de 2025.',
+    'Datos: estaciones virtuales regionales de 5 km de NOAA Coral Reef Watch, copiadas cada 6 horas. Es estrés térmico medido por satélite, no blanqueamiento observado por buceadores; cada región muestra su punto más afectado. Episodios anteriores: estrés térmico por satélite de NOAA Coral Reef Watch; la cifra de 2023–2025 es la que comunicó la NOAA en junio de 2026.',
   faq: [
     {
       q: '¿Qué causa el blanqueamiento de los corales?',
@@ -207,14 +207,14 @@ const pt: CoralMessages = {
     'Um evento global de branqueamento acontece quando recifes das três grandes bacias oceânicas, Atlântico, Pacífico e Índico, branqueiam no mesmo período. A NOAA registrou quatro, cada um atingindo mais recifes do mundo que o anterior:',
   eventsCaption: 'Parcela da área mundial de recifes sob estresse térmico em nível de branqueamento em cada evento global',
   eventsCols: ['Evento', 'Área de recifes com calor em nível de branqueamento'],
-  eventYears: { '2023 on': 'Desde 2023' },
-  eventNote: { 'by April 2025': 'até abril de 2025' },
+  eventYears: { '2023–2025': '2023–2025' },
+  eventNote: { 'by mid-2025': 'até meados de 2025' },
   about: (p) => `cerca de ${p}%`,
   fourth:
-    'O quarto evento começou no início de 2023 e foi confirmado pela NOAA e pela Iniciativa Internacional de Recifes de Coral (ICRI) em abril de 2024. O calor é a causa principal, mas os corais também podem branquear com água anormalmente fria, sol muito forte, marés baixas que os deixam expostos ou depois de enxurradas de água doce e barrenta.',
+    'O quarto evento começou no início de 2023 e foi confirmado pela NOAA e pela Iniciativa Internacional de Recifes de Coral (ICRI) em abril de 2024; em junho de 2026, a NOAA disse que ele provavelmente terminou em meados de 2025. O calor é a causa principal, mas os corais também podem branquear com água anormalmente fria, sol muito forte, marés baixas que os deixam expostos ou depois de enxurradas de água doce e barrenta.',
   oceans: ['Veja a temperatura do mar e as condições do oceano na ', 'página dos oceanos (em inglês)', '.'],
   credit:
-    'Dados: estações virtuais regionais de 5 km do NOAA Coral Reef Watch, copiadas a cada 6 horas. É estresse térmico medido por satélite, não branqueamento visto por mergulhadores; cada região mostra o seu ponto mais afetado. Eventos anteriores: estresse térmico por satélite do NOAA Coral Reef Watch; o número de 2023–2025 é o divulgado pela NOAA e pela ICRI em abril de 2025.',
+    'Dados: estações virtuais regionais de 5 km do NOAA Coral Reef Watch, copiadas a cada 6 horas. É estresse térmico medido por satélite, não branqueamento visto por mergulhadores; cada região mostra o seu ponto mais afetado. Eventos anteriores: estresse térmico por satélite do NOAA Coral Reef Watch; o número de 2023–2025 é o divulgado pela NOAA em junho de 2026.',
   faq: [
     {
       q: 'O que causa o branqueamento dos corais?',
@@ -275,14 +275,14 @@ const de: CoralMessages = {
     'Eine globale Bleiche liegt vor, wenn Riffe in allen drei Ozeanbecken, Atlantik, Pazifik und Indischem Ozean, im selben Zeitraum ausbleichen. Die NOAA hat vier verzeichnet, jede erfasste mehr Riffe der Welt als die vorige:',
   eventsCaption: 'Anteil der weltweiten Rifffläche unter Hitzestress auf Bleiche-Niveau bei jedem globalen Ereignis',
   eventsCols: ['Ereignis', 'Rifffläche mit Hitze auf Bleiche-Niveau'],
-  eventYears: { '2023 on': 'Seit 2023' },
-  eventNote: { 'by April 2025': 'bis April 2025' },
+  eventYears: { '2023–2025': '2023–2025' },
+  eventNote: { 'by mid-2025': 'bis Mitte 2025' },
   about: (p) => `etwa ${p} %`,
   fourth:
-    'Das vierte Ereignis begann Anfang 2023 und wurde im April 2024 von der NOAA und der International Coral Reef Initiative (ICRI) bestätigt. Hitze ist die Hauptursache, doch Korallen können auch bei ungewöhnlich kaltem Wasser, sehr starker Sonne, Niedrigwasser, das sie freilegt, oder nach Fluten von trübem Süßwasser ausbleichen.',
+    'Das vierte Ereignis begann Anfang 2023 und wurde im April 2024 von der NOAA und der International Coral Reef Initiative (ICRI) bestätigt; im Juni 2026 teilte die NOAA mit, dass es wahrscheinlich Mitte 2025 endete. Hitze ist die Hauptursache, doch Korallen können auch bei ungewöhnlich kaltem Wasser, sehr starker Sonne, Niedrigwasser, das sie freilegt, oder nach Fluten von trübem Süßwasser ausbleichen.',
   oceans: ['Meerestemperaturen und Zustand der Ozeane finden Sie auf der ', 'Ozeanseite (auf Englisch)', '.'],
   credit:
-    'Daten: regionale virtuelle 5-km-Stationen von NOAA Coral Reef Watch, alle 6 Stunden kopiert. Satellitengemessener Hitzestress, keine von Tauchern beobachtete Bleiche; jede Region zeigt ihren am stärksten belasteten Punkt. Frühere Ereignisse: Hitzestress nach Satellitendaten von NOAA Coral Reef Watch; der Wert für 2023–2025 wie von NOAA und ICRI im April 2025 veröffentlicht.',
+    'Daten: regionale virtuelle 5-km-Stationen von NOAA Coral Reef Watch, alle 6 Stunden kopiert. Satellitengemessener Hitzestress, keine von Tauchern beobachtete Bleiche; jede Region zeigt ihren am stärksten belasteten Punkt. Frühere Ereignisse: Hitzestress nach Satellitendaten von NOAA Coral Reef Watch; der Wert für 2023–2025 wie von der NOAA im Juni 2026 veröffentlicht.',
   faq: [
     {
       q: 'Wodurch entsteht Korallenbleiche?',
@@ -343,14 +343,14 @@ const fr: CoralMessages = {
     'On parle d’épisode mondial de blanchissement quand des récifs des trois grands bassins océaniques, Atlantique, Pacifique et Indien, blanchissent au cours de la même période. La NOAA en a recensé quatre, chacun touchant une plus grande part des récifs du monde que le précédent :',
   eventsCaption: 'Part de la surface mondiale des récifs soumise à un stress thermique de niveau blanchissement lors de chaque épisode mondial',
   eventsCols: ['Épisode', 'Surface de récifs exposée à une chaleur de niveau blanchissement'],
-  eventYears: { '2023 on': 'Depuis 2023' },
-  eventNote: { 'by April 2025': 'en avril 2025' },
+  eventYears: { '2023–2025': '2023–2025' },
+  eventNote: { 'by mid-2025': 'à la mi-2025' },
   about: (p) => `environ ${p} %`,
   fourth:
-    'Le quatrième épisode a commencé début 2023 et a été confirmé par la NOAA et l’Initiative internationale pour les récifs coralliens (ICRI) en avril 2024. La chaleur en est la cause principale, mais les coraux peuvent aussi blanchir dans une eau anormalement froide, sous un soleil très intense, lors de marées basses qui les laissent à découvert ou après des crues d’eau douce et boueuse.',
+    'Le quatrième épisode a commencé début 2023 et a été confirmé par la NOAA et l’Initiative internationale pour les récifs coralliens (ICRI) en avril 2024 ; en juin 2026, la NOAA a indiqué qu’il s’était probablement achevé mi-2025. La chaleur en est la cause principale, mais les coraux peuvent aussi blanchir dans une eau anormalement froide, sous un soleil très intense, lors de marées basses qui les laissent à découvert ou après des crues d’eau douce et boueuse.',
   oceans: ['Voyez la température de la mer et l’état des océans sur la ', 'page des océans (en anglais)', '.'],
   credit:
-    'Données : stations virtuelles régionales de 5 km de NOAA Coral Reef Watch, copiées toutes les 6 heures. Il s’agit du stress thermique mesuré par satellite, pas du blanchissement observé par des plongeurs ; chaque région montre son point le plus touché. Épisodes passés : stress thermique satellitaire de NOAA Coral Reef Watch ; le chiffre de 2023–2025 est celui publié par la NOAA et l’ICRI en avril 2025.',
+    'Données : stations virtuelles régionales de 5 km de NOAA Coral Reef Watch, copiées toutes les 6 heures. Il s’agit du stress thermique mesuré par satellite, pas du blanchissement observé par des plongeurs ; chaque région montre son point le plus touché. Épisodes passés : stress thermique satellitaire de NOAA Coral Reef Watch ; le chiffre de 2023–2025 est celui publié par la NOAA en juin 2026.',
   faq: [
     {
       q: 'Qu’est-ce qui provoque le blanchissement des coraux ?',

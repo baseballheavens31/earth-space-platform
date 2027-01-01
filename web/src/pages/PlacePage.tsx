@@ -21,6 +21,7 @@ import { USGS_BASE } from '../lib/config';
 import { formatClock, formatDayTime, placeQuery, startOfLocalDay } from '../lib/places';
 import { formatRelative } from '../lib/format';
 import { CATEGORY_STYLE } from '../lib/naturalEvents';
+import { isPrerender } from '../lib/prerender';
 
 const QUAKE_RADIUS_KM = 500;
 const EVENT_RADIUS_KM = 1000;
@@ -88,8 +89,10 @@ export default function PlacePage() {
     'natural events',
   );
 
+  // Tonight's sky is astronomy, so it is in the prerendered HTML too (New York, build day: lib/prerender.ts).
+  const skyReady = mounted || isPrerender();
   const sky = useMemo(() => {
-    if (!mounted) return null;
+    if (!skyReady) return null;
     const dayStart = startOfLocalDay(now, tz);
     const lunar =
       upcomingLunarEclipses(now, 8).find(
@@ -99,7 +102,7 @@ export default function PlacePage() {
     return { moon: moonState(now), sun: sunDay(place.lat, place.lon, dayStart), lunar, solar };
     // Recompute each hour, not every minute.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, place.lat, place.lon, tz, Math.floor(nowMs / 3_600_000)]);
+  }, [skyReady, place.lat, place.lon, tz, Math.floor(nowMs / 3_600_000)]);
 
   const nextPass = useMemo(() => {
     if (!mounted || !gp.data) return null;

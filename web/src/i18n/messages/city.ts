@@ -89,6 +89,9 @@ export interface CityMessages {
   countryLede: (country: string, n: number) => string;
   countryCols: { city: string; sunrise: string; sunset: string; length: string };
   countryToday: string;
+  /** The /cities hub's table of the biggest cities, and the line giving its day ("January 1, 2027"). */
+  hubHeading: string;
+  hubDate: (date: string) => string;
   countryMoon: (phase: string, pct: string) => string;
   countryOther: string;
   /** Local time and clocks (city page). */
@@ -184,10 +187,10 @@ const en: CityMessages = {
   allCities: (n) => `All ${n} cities`,
   credit: (a, b) => `Calculated with astronomy-engine for ${a}°, ${b}°. City location and time zone from`,
   hm: hmLatin,
-  listTitle: 'Sunrise, sunset and moon phase in 989 cities',
+  listTitle: 'Sunrise, sunset and moon phase in 998 cities',
   listDescription: () =>
     'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
-  listHeading: 'Sun, Moon and sky by city',
+  listHeading: 'Sunrise, sunset and the Moon by city',
   listLede: (n) =>
     `Sunrise, sunset, day length through the year, the Moon and the next eclipses for ${n} cities. Not on the list? Every tool on this site also works for any place you choose.`,
   find: 'Find a city or country',
@@ -197,12 +200,14 @@ const en: CityMessages = {
   ownLocation: 'use your own location',
   countryTitle: (c, n) => `${c}: sunrise, sunset and Moon in ${n === 1 ? 'one city' : `${n} cities`}`,
   countryDescription: (c, n, top) =>
-    `${c}: today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `all ${n} cities`} we cover${top ? ` (${top})` : ''}, with local time and a Sun, Moon and sky page for each.`,
+    `${c}: today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : n === 2 ? 'both cities' : `all ${n} cities`} we cover${top ? ` (${top})` : ''}, with local time and a Sun, Moon and sky page for each.`,
   countryTitleShort: (c) => `${c}: sunrise, sunset and Moon by city`,
   countryLede: (c, n) =>
-    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
+    `Today’s sunrise, sunset and day length in ${n === 1 ? 'the city' : n === 2 ? 'both cities' : `the ${n} cities`} with their own sky page in ${c}. Pick a city for its month of times, Moon phase and night sky.`,
   countryCols: { city: 'City', sunrise: 'Sunrise', sunset: 'Sunset', length: 'Day length' },
   countryToday: 'Times are for today, in each city’s own time zone.',
+  hubHeading: 'Sunrise and sunset today in the biggest cities',
+  hubDate: (d) => `Times for ${d}, in each city’s own time zone.`,
   countryMoon: (p, pct) => `Tonight’s Moon, the same everywhere: ${p}, ${pct} lit.`,
   countryOther: 'Other countries',
   localTime: 'Local time',
@@ -288,7 +293,7 @@ const es: CityMessages = {
   allCities: (n) => `Las ${n} ciudades`,
   credit: (a, b) => `Calculado con astronomy-engine para ${a}°, ${b}°. Ubicación y zona horaria de la ciudad:`,
   hm: hmLatin,
-  listTitle: 'Amanecer, atardecer y fase lunar en 989 ciudades',
+  listTitle: 'Amanecer, atardecer y fase lunar en 998 ciudades',
   listDescription: (n) =>
     `Amanecer y atardecer, duración del día, la Luna de hoy y los próximos eclipses en ${n} ciudades: las más grandes del mundo y de EE. UU.`,
   listHeading: 'El Sol, la Luna y el cielo por ciudad',
@@ -307,6 +312,8 @@ const es: CityMessages = {
     `La salida y la puesta del sol de hoy y la duración del día en ${n === 1 ? 'la ciudad' : `las ${n} ciudades`} de ${c} con página propia. Elige una para ver su mes de horarios, la fase lunar y el cielo nocturno.`,
   countryCols: { city: 'Ciudad', sunrise: 'Salida', sunset: 'Puesta', length: 'Duración del día' },
   countryToday: 'Horas de hoy, en la zona horaria de cada ciudad.',
+  hubHeading: 'Salida y puesta del sol hoy en las mayores ciudades',
+  hubDate: (d) => `Horas del ${d}, en la zona horaria de cada ciudad.`,
   countryMoon: (p, pct) => `La Luna de esta noche, igual en todas partes: ${p}, iluminada al ${pct}.`,
   countryOther: 'Otros países',
   localTime: 'Hora local',
@@ -392,7 +399,7 @@ const pt: CityMessages = {
   allCities: (n) => `Todas as ${n} cidades`,
   credit: (a, b) => `Calculado com astronomy-engine para ${a}°, ${b}°. Localização e fuso horário da cidade:`,
   hm: hmLatin,
-  listTitle: 'Nascer e pôr do sol e fase da Lua em 989 cidades',
+  listTitle: 'Nascer e pôr do sol e fase da Lua em 998 cidades',
   listDescription: (n) =>
     `Nascer e pôr do sol, duração do dia, a Lua de hoje e os próximos eclipses em ${n} cidades: as maiores do mundo e as grandes cidades dos EUA.`,
   listHeading: 'O Sol, a Lua e o céu por cidade',
@@ -411,6 +418,8 @@ const pt: CityMessages = {
     `O nascer e o pôr do sol de hoje e a duração do dia ${n === 1 ? 'na cidade' : `nas ${n} cidades`} de ${c} com página própria. Escolha uma para ver o mês de horários, a fase da Lua e o céu noturno.`,
   countryCols: { city: 'Cidade', sunrise: 'Nascer do sol', sunset: 'Pôr do sol', length: 'Duração do dia' },
   countryToday: 'Horários de hoje, no fuso horário de cada cidade.',
+  hubHeading: 'Nascer e pôr do sol hoje nas maiores cidades',
+  hubDate: (d) => `Horários do dia ${d}, no fuso horário de cada cidade.`,
   countryMoon: (p, pct) => `A Lua desta noite, igual em todo lugar: ${p}, ${pct} iluminada.`,
   countryOther: 'Outros países',
   localTime: 'Hora local',
@@ -499,7 +508,7 @@ const de: CityMessages = {
     const r = Math.round(min);
     return `${Math.floor(r / 60)} Std. ${r % 60} Min.`;
   },
-  listTitle: 'Sonnenaufgang, Sonnenuntergang und Mond in 989 Städten',
+  listTitle: 'Sonnenaufgang, Sonnenuntergang und Mond in 998 Städten',
   listDescription: (n) =>
     `Sonnenaufgang und -untergang, Tageslänge im Jahr, der Mond heute und die nächsten Finsternisse für ${n} Städte: die größten der Welt und der USA.`,
   listHeading: 'Sonne, Mond und Himmel nach Stadt',
@@ -518,6 +527,8 @@ const de: CityMessages = {
     `Sonnenaufgang, Sonnenuntergang und Tageslänge heute in ${n === 1 ? 'der Stadt' : `den ${n} Städten`} mit eigener Himmelsseite in ${c}. Wählen Sie eine Stadt für den ganzen Monat, die Mondphase und den Nachthimmel.`,
   countryCols: { city: 'Stadt', sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', length: 'Tageslänge' },
   countryToday: 'Zeiten für heute, in der Zeitzone der jeweiligen Stadt.',
+  hubHeading: 'Sonnenaufgang und -untergang heute in den größten Städten',
+  hubDate: (d) => `Zeiten für den ${d}, in der Zeitzone der jeweiligen Stadt.`,
   countryMoon: (p, pct) => `Der Mond heute Nacht, überall gleich: ${p}, zu ${pct} beleuchtet.`,
   countryOther: 'Andere Länder',
   localTime: 'Ortszeit',
@@ -603,7 +614,7 @@ const fr: CityMessages = {
   allCities: (n) => `Les ${n} villes`,
   credit: (a, b) => `Calculé avec astronomy-engine pour ${a}°, ${b}°. Position et fuseau horaire de la ville :`,
   hm: hmLatin,
-  listTitle: 'Lever et coucher du soleil et phase de la Lune : 989 villes',
+  listTitle: 'Lever et coucher du soleil et phase de la Lune : 998 villes',
   listDescription: (n) =>
     `Lever et coucher du soleil, durée du jour, la Lune du jour et les prochaines éclipses pour ${n} villes : les plus grandes du monde et des États-Unis.`,
   listHeading: 'Le Soleil, la Lune et le ciel par ville',
@@ -622,6 +633,8 @@ const fr: CityMessages = {
     `${c} : le lever et le coucher du soleil d’aujourd’hui et la durée du jour ${n === 1 ? 'dans la ville' : `dans les ${n} villes`} qui ont leur page. Choisissez-en une pour son mois d’horaires, la phase de la Lune et le ciel nocturne.`,
   countryCols: { city: 'Ville', sunrise: 'Lever', sunset: 'Coucher', length: 'Durée du jour' },
   countryToday: 'Horaires d’aujourd’hui, à l’heure locale de chaque ville.',
+  hubHeading: 'Lever et coucher du soleil aujourd’hui dans les plus grandes villes',
+  hubDate: (d) => `Horaires du ${d.replace(/^1 /, '1er ')}, à l’heure locale de chaque ville.`,
   countryMoon: (p, pct) => `La Lune ce soir, la même partout : ${p}, éclairée à ${pct}.`,
   countryOther: 'Autres pays',
   localTime: 'Heure locale',

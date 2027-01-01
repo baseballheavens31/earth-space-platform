@@ -11,6 +11,12 @@ const EXPLAINERS = [
   { to: '/ring-of-fire', title: 'The Ring of Fire', text: 'Why most earthquakes and volcanoes circle the Pacific.' },
   { to: '/el-nino', title: 'El Niño and La Niña', text: 'How the Pacific shifts weather around the world.' },
   { to: '/sky-chart', title: 'Find your way around the night sky', text: 'Constellations and planets for any time.' },
+  { to: '/cloud-types', title: 'Cloud types', text: 'The ten main clouds, how high each floats and what weather it brings.' },
+  { to: '/volcano-vei', title: 'How big was that eruption?', text: 'The Volcanic Explosivity Index, with famous eruptions on it.' },
+  { to: '/water-cycle', title: 'The water cycle', text: 'Where Earth’s water is stored and how it moves.' },
+  { to: '/carbon-cycle', title: 'The carbon cycle', text: 'Where our CO₂ goes: air, ocean, plants and rock.' },
+  { to: '/earth-layers', title: 'Inside the Earth', text: 'Crust, mantle and core, how deep and how hot.' },
+  { to: '/tectonic-plates', title: 'Tectonic plates', text: 'The plates, their boundaries and how fast they move.' },
 ];
 
 function QuizRunner({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) {
@@ -116,7 +122,8 @@ function QuizRunner({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) {
 }
 
 export default function LearnPage() {
-  usePageTitle('Quizzes and explainers');
+  usePageTitle('Earth and space quizzes');
+  const total = QUIZZES.reduce((n, q) => n + q.questions.length, 0);
   const [params, setParams] = useSearchParams();
   const quiz = QUIZZES.find((q) => q.id === params.get('quiz')) ?? null;
   const top = useRef<HTMLDivElement>(null);
@@ -129,8 +136,8 @@ export default function LearnPage() {
     <div>
       <PageHeader
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Learn' }]}
-        title="Quizzes and explainers"
-        lede="Short quizzes on earthquakes, seasons, eclipses, space weather and storms, each answer explained, plus plain-language guides to how the Earth and sky work."
+        title="Earth and space quizzes"
+        lede={`${QUIZZES.length} quizzes, ${total} questions: earthquakes, volcanoes, weather, climate, oceans, the Moon, planets, stars and spaceflight. Each answer says why and links to the page that explains it, often with live data for your place. Free, no sign-up.`}
       />
 
       <section aria-labelledby="quiz-heading" ref={top} className="scroll-mt-24">

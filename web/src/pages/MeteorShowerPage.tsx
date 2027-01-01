@@ -19,6 +19,9 @@ import { cityName } from '../i18n/places';
 import { CONSTELLATION_PAGES } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 import NotFound from './NotFound';
+import { FaqSection } from '../components/PageFaq';
+import { meteorShowerFaq } from '../lib/skyEventFaq';
+import { useReady } from '../lib/prerender';
 
 const CONS = new Map(constellations().map((c) => [c.slug, c]));
 
@@ -31,8 +34,8 @@ export default function MeteorShowerPage() {
   const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
   const nowMs = useNow(60_000);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const today = new Date(new Date(nowMs).toISOString().slice(0, 10) + 'T00:00:00Z');
   const peak = s ? nextPeak(s, today) : null;
   const name = s ? showerName(s.name, locale) : '';
@@ -159,6 +162,19 @@ export default function MeteorShowerPage() {
         )}
       </section>
 
+      {/* What is special about this shower this year, and where on Earth it is worth looking: in the prerendered page. */}
+      <div className="mt-8 max-w-prose space-y-3" id="shower-outlook">
+        <p>
+          {(() => {
+            const next = years.slice(1);
+            const darkest = next.reduce((a, b) => (b.moon < a.moon ? b : a), next[0]!);
+            const better = darkest.moon < years[0]!.moon - 0.2 && years[0]!.moon >= 0.3;
+            return m.outlook(year, f.pct(years[0]!.moon), years[0]!.moon, better ? darkest.t.getUTCFullYear() : null, f.pct(darkest.moon));
+          })()}
+        </p>
+        <p>{m.hemisphere(s.decDeg, Math.round(90 - Math.abs(s.decDeg)))}</p>
+      </div>
+
       <section aria-labelledby="years" className="mt-10 max-w-prose">
         <h2 id="years" className="text-2xl">
           {m.yearsHeading}
@@ -207,6 +223,7 @@ export default function MeteorShowerPage() {
           </a>
         </p>
       </section>
+      <FaqSection items={meteorShowerFaq(slug, today, locale)} locale={locale} />
       <LocaleNote />
     </article>
   );
