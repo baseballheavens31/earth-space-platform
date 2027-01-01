@@ -12,7 +12,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Nunca mires al Sol sin protección adecuada para los ojos, aunque esté casi todo cubierto: la parte descubierta puede quemar la retina sin causar dolor. Usa gafas de eclipse o un visor que cumpla la norma ISO 12312-2, o mira la imagen del Sol proyectada a través de un agujero pequeño. Las gafas de sol normales no protegen. | ☐ |
 | Brazilian Portuguese | Nunca olhe para o Sol sem proteção adequada para os olhos, mesmo com quase todo ele coberto: a parte descoberta pode queimar a retina sem causar dor. Use óculos de eclipse ou um visor que atenda à norma ISO 12312-2, ou veja a imagem do Sol projetada por um furinho. Óculos de sol comuns não protegem. | ☐ |
-| German | Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
+| German | Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
 | French | Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas. | ☐ |
 
 ## Eclipse: only during totality
@@ -56,7 +56,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Un eclipse de Luna se puede mirar a simple vista, con prismáticos o con telescopio, sin ningún peligro. Busca un lugar con buena vista de la Luna; un cielo oscuro ayuda poco, porque la Luna brilla hasta la fase más oscura. | ☐ |
 | Brazilian Portuguese | Um eclipse lunar pode ser visto a olho nu, com binóculos ou com telescópio, sem nenhum perigo. Procure um lugar com boa vista da Lua; céu escuro ajuda pouco, porque a Lua brilha até a fase mais escura. | ☐ |
-| German | Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
+| German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
 ## Eclipse list pages: safety paragraph
@@ -65,7 +65,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsEclipsesPage.tsx) | ☐ |
 | Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com óculos de sol comuns, binóculos ou o celular: até uma borda fina de Sol pode danificar a visão. Use óculos de eclipse que atendam à norma ISO 12312-2 ou projete a imagem por um furinho. Só durante os minutos de totalidade de um eclipse total é seguro olhar sem proteção, e é preciso colocá-la de volta assim que o Sol reaparece. Eclipses da Lua podem ser vistos sem nenhuma proteção, de toda a metade da Terra onde é noite. | ☐ |
-| German | Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
 | French | Ne regardez jamais directement le Soleil, ni avec des lunettes de soleil ordinaires, ni aux jumelles, ni avec un téléphone : même un mince croissant de Soleil peut abîmer la vue. Utilisez des lunettes d’éclipse conformes à la norme ISO 12312-2 ou projetez l’image à travers un petit trou. Ce n’est que pendant les minutes de totalité d’une éclipse totale qu’on peut regarder sans protection, et il faut la remettre dès que le Soleil réapparaît. Les éclipses de Lune s’observent sans aucune protection, depuis toute la moitié de la Terre où il fait nuit. | ☐ |
 
 ## Widget: eclipse glasses line
@@ -85,7 +85,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsTerremotosPage.tsx) | ☐ |
 | Brazilian Portuguese | No mundo acontecem em média cerca de 15 terremotos de magnitude 7 ou mais por ano. Ninguém consegue prever o dia e o lugar de um terremoto. Se sentir um tremor forte, siga as orientações da Defesa Civil. | ☐ |
-| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes. | ☐ |
+| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes. | ☐ |
 | French | Il se produit en moyenne une quinzaine de séismes de magnitude 7 ou plus par an dans le monde. Personne ne peut prédire le jour et le lieu d’un séisme. Si vous ressentez une forte secousse, suivez les consignes de la protection civile. | ☐ |
 
 ## Earthquakes: tsunami note
@@ -148,14 +148,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Site: not an official warning system
 
-**English:** Working title. Not an official warning system. In an emergency, follow your local authorities.
+**English:** Not an official warning system. In an emergency, follow your local authorities.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Nombre provisional. No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
-| Brazilian Portuguese | Nome provisório. Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
-| German | Arbeitstitel. Kein offizielles Warnsystem. Folge im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
-| French | Nom provisoire. Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
+| Spanish | No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
+| German | Kein offizielles Warnsystem. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
+| French | Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
 
 ## Place picker: privacy
 
@@ -165,8 +165,52 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Tu ubicación se usa para calcular y consultar lo que muestra esta página. Este sitio no la guarda. | ☐ |
 | Brazilian Portuguese | A sua localização é usada para calcular e consultar o que esta página mostra. Este site não a armazena. | ☐ |
-| German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
+| German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
+
+## ISS transits: never look at the Sun
+
+**English:** Never look at the Sun, or point binoculars, a telescope or a camera at it, without a certified solar filter over the front. Unfiltered sunlight through optics blinds in an instant. The Moon is safe to watch.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | No mires nunca al Sol, ni apuntes hacia él con prismáticos, telescopio o cámara, sin un filtro solar certificado colocado delante. La luz del Sol sin filtrar a través de un instrumento óptico ciega en un instante. La Luna se puede mirar sin peligro. | ☐ |
+| Brazilian Portuguese | Nunca olhe para o Sol, nem aponte binóculos, telescópio ou câmera para ele, sem um filtro solar certificado na frente. A luz do Sol sem filtro através de instrumentos ópticos cega num instante. A Lua pode ser observada sem perigo. | ☐ |
+| German | Schauen Sie nie ohne zertifizierten Sonnenfilter vor der Öffnung in die Sonne, und richten Sie auch kein Fernglas, Teleskop und keine Kamera ohne einen solchen Filter auf sie. Ungefiltertes Sonnenlicht durch eine Optik macht augenblicklich blind. Den Mond können Sie gefahrlos beobachten. | ☐ |
+| French | Ne regardez jamais le Soleil, et ne pointez jamais de jumelles, de télescope ou d’appareil photo vers lui, sans filtre solaire certifié placé à l’avant. La lumière du Soleil non filtrée à travers un instrument rend aveugle en un instant. La Lune s’observe sans danger. | ☐ |
+
+## ISS transits FAQ: photographing a solar transit
+
+**English:** With a camera and a proper solar filter, a fast shutter and burst mode started a few seconds before the predicted time. Never look at the Sun without a certified filter.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Con una cámara y un filtro solar adecuado, una velocidad de obturación rápida y el modo ráfaga puesto en marcha unos segundos antes de la hora prevista. No mires nunca al Sol sin un filtro certificado. | ☐ |
+| Brazilian Portuguese | Com uma câmera e um filtro solar adequado, velocidade de obturador alta e o modo contínuo ligado alguns segundos antes do horário previsto. Nunca olhe para o Sol sem um filtro certificado. | ☐ |
+| German | Mit einer Kamera und einem geeigneten Sonnenfilter, kurzer Belichtungszeit und Serienbildmodus, den Sie ein paar Sekunden vor der vorhergesagten Zeit starten. Schauen Sie nie ohne zertifizierten Filter in die Sonne. | ☐ |
+| French | Avec un appareil photo muni d’un filtre solaire adapté, une vitesse d’obturation rapide et le mode rafale lancé quelques secondes avant l’heure prévue. Ne regardez jamais le Soleil sans filtre certifié. | ☐ |
+
+## Earthquake magnitude: tsunami flag
+
+**English:** A flag meaning the earthquake was in an ocean region and large enough that tsunami warning centres should be consulted. It does not mean a tsunami happened or will happen. The flag in the USGS data is only a pointer to official tsunami guidance. For tsunami information, follow the official warning centres (for example the NOAA Tsunami Warning Centers) and local emergency management.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Una marca que indica que el terremoto fue en una zona oceánica y lo bastante fuerte como para consultar a los centros de alerta de tsunamis. No significa que haya habido ni que vaya a haber un tsunami. La marca de los datos del USGS solo remite a la información oficial sobre tsunamis. Para saber si hay peligro de tsunami, sigue a los centros oficiales de alerta y a la protección civil de tu zona. | ☐ |
+| Brazilian Portuguese | Uma marca que indica que o terremoto foi numa região oceânica e forte o bastante para que os centros de alerta de tsunami sejam consultados. Não significa que houve ou que vai haver um tsunami. A marca nos dados do USGS só remete às informações oficiais sobre tsunamis. Para saber se há risco de tsunami, siga os centros oficiais de alerta e a Defesa Civil da sua região. | ☐ |
+| German | Ein Hinweis, dass das Beben in einem Meeresgebiet lag und stark genug war, um die Tsunami-Warnzentren zu Rate zu ziehen. Er bedeutet nicht, dass es einen Tsunami gab oder geben wird. Der Hinweis in den USGS-Daten verweist nur auf die offiziellen Tsunami-Informationen. Ob Tsunamigefahr besteht, sagen die offiziellen Warnzentren und der Katastrophenschutz vor Ort. | ☐ |
+| French | Une marque signalant que le séisme a eu lieu en zone océanique et qu’il était assez fort pour consulter les centres d’alerte aux tsunamis. Elle ne veut pas dire qu’un tsunami a eu lieu ou aura lieu. La marque des données de l’USGS renvoie seulement aux informations officielles sur les tsunamis. Pour savoir s’il y a un danger de tsunami, suivez les centres d’alerte officiels et les consignes de la sécurité civile. | ☐ |
+
+## Earthquake magnitude: tsunami
+
+**English:** A series of ocean waves, usually set off by an undersea earthquake, that can flood coasts far inland. The first wave is often not the largest, and danger can last for hours. Strong shaking at the coast, or the sea pulling back unusually far, is a natural warning to move to high ground at once.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Una serie de olas, casi siempre provocada por un terremoto submarino, que puede inundar la costa hasta muy tierra adentro. La primera ola no suele ser la mayor, y el peligro puede durar horas. Un temblor fuerte en la costa, o que el mar se retire más de lo normal, es un aviso natural: sube a un lugar alto de inmediato. | ☐ |
+| Brazilian Portuguese | Uma série de ondas, quase sempre causada por um terremoto submarino, que pode inundar o litoral até bem longe da praia. A primeira onda muitas vezes não é a maior, e o perigo pode durar horas. Um tremor forte no litoral, ou o mar recuando muito mais que o normal, é um aviso natural: vá para um lugar alto imediatamente. | ☐ |
+| German | Eine Folge von Meereswellen, meist durch ein Seebeben ausgelöst, die Küsten weit ins Landesinnere überfluten kann. Die erste Welle ist oft nicht die größte, und die Gefahr kann Stunden andauern. Starkes Beben an der Küste oder ein ungewöhnlich weit zurückweichendes Meer sind natürliche Warnzeichen: Gehen Sie sofort auf höher gelegenes Gelände. | ☐ |
+| French | Une série de vagues, le plus souvent déclenchée par un séisme sous-marin, qui peut inonder les côtes loin à l’intérieur des terres. La première vague n’est souvent pas la plus haute, et le danger peut durer des heures. Une forte secousse sur la côte, ou une mer qui se retire anormalement loin, est une alerte naturelle : gagnez immédiatement les hauteurs. | ☐ |
 
 ## Also to review (not safety)
 
