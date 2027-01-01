@@ -37,7 +37,7 @@ export const T05_PATHS = {
 
 export type T05Key = keyof typeof T05_PATHS;
 /** Pages whose translations are complete: only these are routed and listed. */
-export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits', 'launchHistory', 'magnitude'];
+export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker', 'issTransits', 'launchHistory', 'magnitude', 'hardiness'];
 
 /** Twins for `twins.ts`. */
 export const T05_TWINS: Twin[] = T05_DONE.map((k) => T05_PATHS[k]);
@@ -87,6 +87,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Qué es la magnitud de un terremoto',
       text: 'Por qué cada punto de magnitud supone unas 32 veces más energía, con una calculadora para comparar dos sismos.',
     },
+    {
+      to: T05_PATHS.hardiness.es,
+      title: 'Zona de rusticidad',
+      text: 'Tu zona de rusticidad USDA, también estimada fuera de EE. UU., con la noche más fría del año y las plantas que la resisten.',
+    },
   ],
   pt: [
     {
@@ -113,6 +118,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.magnitude.pt,
       title: 'O que é a magnitude de um terremoto',
       text: 'Por que cada ponto de magnitude significa cerca de 32 vezes mais energia, com uma calculadora para comparar dois tremores.',
+    },
+    {
+      to: T05_PATHS.hardiness.pt,
+      title: 'Zona de rusticidade',
+      text: 'Sua zona de rusticidade USDA, estimada também fora dos EUA, com a noite mais fria do ano e as plantas que aguentam.',
     },
   ],
   de: [
@@ -141,6 +151,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Was die Erdbeben-Magnitude bedeutet',
       text: 'Warum jede Magnitudenstufe etwa 32-mal mehr Energie bedeutet, mit einem Rechner zum Vergleich zweier Beben.',
     },
+    {
+      to: T05_PATHS.hardiness.de,
+      title: 'Winterhärtezone',
+      text: 'Ihre USDA-Winterhärtezone, auch außerhalb der USA geschätzt, mit der kältesten Nacht des Jahres und den Pflanzen, die sie überstehen.',
+    },
   ],
   fr: [
     {
@@ -167,6 +182,11 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       to: T05_PATHS.magnitude.fr,
       title: 'Ce que mesure la magnitude d’un séisme',
       text: 'Pourquoi chaque degré de magnitude représente environ 32 fois plus d’énergie, avec un calculateur pour comparer deux séismes.',
+    },
+    {
+      to: T05_PATHS.hardiness.fr,
+      title: 'Zone de rusticité',
+      text: 'Votre zone de rusticité USDA, estimée aussi hors des États-Unis, avec la nuit la plus froide de l’année et les plantes qui y résistent.',
     },
   ],
 };

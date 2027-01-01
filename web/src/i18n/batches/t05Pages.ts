@@ -5,6 +5,7 @@ import { ISS_TRACKER_MESSAGES } from '../messages/issTracker';
 import { ISS_TRANSITS_MESSAGES } from '../messages/issTransits';
 import { LAUNCH_HISTORY_MESSAGES } from '../messages/launchHistory';
 import { MAGNITUDE_MESSAGES } from '../messages/magnitude';
+import { HARDINESS_MESSAGES } from '../messages/hardiness';
 
 type Meta = { path: string; metaTitle: string; description: string };
 
@@ -15,6 +16,7 @@ export const T05_PAGES: [Record<Locale, Meta>, boolean][] = [
   [ISS_TRANSITS_MESSAGES, true],
   [LAUNCH_HISTORY_MESSAGES, true],
   [MAGNITUDE_MESSAGES, true],
+  [HARDINESS_MESSAGES, true],
 ];
 
 /** Every message object of the batch, for the leftover-English test. */
@@ -24,6 +26,7 @@ export const T05_MESSAGES: Record<string, Partial<Record<Locale, unknown>> & { e
   issTransits: ISS_TRANSITS_MESSAGES,
   launchHistory: LAUNCH_HISTORY_MESSAGES,
   magnitude: MAGNITUDE_MESSAGES,
+  hardiness: HARDINESS_MESSAGES,
 };
 
 /** Sentences that messages build from values, called with sample values in each language (tests only). */
@@ -108,6 +111,27 @@ export const T05_SAMPLES: Record<string, (l: Locale) => string[]> = {
   magnitude: (l) => {
     const c = MAGNITUDE_MESSAGES[l].calc;
     return [c.same('6,0'), c.compare('7,0', '6,0', '31,6', '10,0'), c.about(c.tnt.kt('4,5')), c.tnt.kg('12'), c.tnt.gt('1,2')];
+  },
+  hardiness: (l) => {
+    const m = HARDINESS_MESSAGES[l];
+    return [
+      m.scaleLabel('7a'),
+      m.scaleItem('7a', '-18', '-15 °C', true),
+      m.range('-18', '-15', '°C'),
+      m.plantsHeading(7),
+      m.goodLine(m.kinds.Tree, 3, 8),
+      m.coldLine(8),
+      m.warmLine(6),
+      m.outsideUs('Lima'),
+      m.estHeading('Lima', 30),
+      m.estColdest('-18 °C (0 °F)'),
+      m.noZip('10001'),
+      m.placeZipHeading('Lima', '10001'),
+      m.coldest('X'),
+      m.survive('7', 'a'),
+      m.survive('7', 'b'),
+      m.survive('7', null),
+    ];
   },
 };
 

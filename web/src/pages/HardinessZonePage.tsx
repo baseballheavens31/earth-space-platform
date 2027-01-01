@@ -1,91 +1,96 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { inNwsCoverage } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { callRpc } from '../lib/cache';
 import { cToF, meanAnnualExtremeMin, plantsFor, ZONE_TABLE, zoneFromF, zoneNumber } from '../lib/hardinessZones';
 import { loadSeries } from './FrostDatesGlobalPage';
+import type { Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { HARDINESS_MESSAGES, type HardinessMessages } from '../i18n/messages/hardiness';
+import { HOME, LocalError, LocalFaq, SiteLink, useSiteLink } from '../i18n/batches/t05Ui';
 
-function ZoneScale({ zone }: { zone: string }) {
+const toC = (f: number) => Math.round(((f - 32) * 5) / 9);
+/** A °F value as the page shows it: °F in English, °C elsewhere. */
+const tempIn = (l: Locale, f: number) => (l === 'en' ? `${f}°F` : `${new Intl.NumberFormat(l).format(toC(f))} °C`);
+
+function ZoneScale({ zone, m, locale }: { zone: string; m: HardinessMessages; locale: Locale }) {
+  const en = locale === 'en';
+  const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
   return (
     <div className="mt-5">
-      <ol className="flex list-none gap-px p-0" aria-label={`Hardiness zone scale from 1a to 13b, with zone ${zone} marked`}>
+      <ol className="flex list-none gap-px p-0" aria-label={m.scaleLabel(zone)}>
         {ZONE_TABLE.map((z) => (
           <li
             key={z.zone}
             className={`h-6 flex-1 ${z.zone === zone ? 'ring-2 ring-[#0a1020] ring-offset-1' : ''}`}
             style={{ background: ZONE_COLORS[String(zoneNumber(z.zone))] ?? '#888' }}
-            title={`Zone ${z.zone}: ${z.loF} to ${z.hiF}°F`}
+            title={en ? m.scaleItem(z.zone, String(z.loF), String(z.hiF), false) : m.scaleItem(z.zone, nf.format(toC(z.loF)), `${nf.format(toC(z.hiF))} °C`, false)}
           >
             <span className="sr-only">
-              Zone {z.zone}: {z.loF} to {z.hiF}°F{z.zone === zone ? ' (yours)' : ''}
+              {en ? m.scaleItem(z.zone, String(z.loF), String(z.hiF), z.zone === zone) : m.scaleItem(z.zone, nf.format(toC(z.loF)), `${nf.format(toC(z.hiF))} °C`, z.zone === zone)}
             </span>
           </li>
         ))}
       </ol>
       <div className="mt-1 flex justify-between text-xs text-muted" aria-hidden="true">
-        <span>1a · −60°F</span>
-        <span>7a · 0°F</span>
-        <span>13b · 70°F</span>
+        <span>1a · {en ? '−60°F' : tempIn(locale, -60).replace('-', '−')}</span>
+        <span>7a · {en ? '0°F' : tempIn(locale, 0).replace('-', '−')}</span>
+        <span>13b · {tempIn(locale, 70)}</span>
       </div>
     </div>
   );
 }
 
-function PlantList({ zone }: { zone: string }) {
+function PlantList({ zone, m }: { zone: string; m: HardinessMessages }) {
   const p = plantsFor(zone);
+  const name = (x: { name: string }) => m.plants[x.name] ?? x.name;
   return (
     <section aria-labelledby="plants-heading" className="mt-10 max-w-4xl">
       <h2 id="plants-heading" className="text-2xl">
-        What grows in zone {zoneNumber(zone)}
+        {m.plantsHeading(zoneNumber(zone))}
       </h2>
-      <p className="mt-1 text-sm text-muted">General nursery ranges for common plants; varieties differ, so check the label.</p>
+      <p className="mt-1 text-sm text-muted">{m.plantsNote}</p>
       <div className="mt-4 grid gap-6 sm:grid-cols-3">
         <div>
-          <h3 className="font-medium">Usually thrives</h3>
+          <h3 className="font-medium">{m.thrives}</h3>
           <ul className="mt-2 list-none space-y-1 p-0 text-sm" id="plants-good">
             {p.good.map((x) => (
               <li key={x.name}>
-                {x.name}{' '}
-                <span className="text-muted">
-                  · {x.kind.toLowerCase()}, zones {x.min}–{x.max}
-                </span>
+                {name(x)} <span className="text-muted">{m.goodLine(m.kinds[x.kind], x.min, x.max)}</span>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h3 className="font-medium">Too cold here (needs shelter or a pot)</h3>
+          <h3 className="font-medium">{m.tooCold}</h3>
           <ul className="mt-2 list-none space-y-1 p-0 text-sm" id="plants-cold">
-            {p.tooCold.length === 0 && <li className="text-muted">None on this list.</li>}
+            {p.tooCold.length === 0 && <li className="text-muted">{m.none}</li>}
             {p.tooCold.map((x) => (
               <li key={x.name}>
-                {x.name} <span className="text-muted">· from zone {x.min}</span>
+                {name(x)} <span className="text-muted">{m.coldLine(x.min)}</span>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h3 className="font-medium">Winters too mild</h3>
+          <h3 className="font-medium">{m.tooWarm}</h3>
           <ul className="mt-2 list-none space-y-1 p-0 text-sm" id="plants-warm">
-            {p.tooWarm.length === 0 && <li className="text-muted">None on this list.</li>}
+            {p.tooWarm.length === 0 && <li className="text-muted">{m.none}</li>}
             {p.tooWarm.map((x) => (
               <li key={x.name}>
-                {x.name} <span className="text-muted">· up to zone {x.max}</span>
+                {name(x)} <span className="text-muted">{m.warmLine(x.max)}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <p className="mt-3 text-sm text-muted">
-        “Winters too mild” mostly means not enough winter chill for flowers or fruit, or summers too hot; such plants can still grow, but
-        often poorly.
-      </p>
+      <p className="mt-3 text-sm text-muted">{m.mildNote}</p>
     </section>
   );
 }
@@ -114,7 +119,18 @@ const celsius = (r: string) =>
     .join(' to ');
 
 export default function HardinessZonePage() {
-  usePageTitle('Plant hardiness zone');
+  const { locale } = useI18n();
+  const m = HARDINESS_MESSAGES[locale];
+  const en = locale === 'en';
+  const link = useSiteLink();
+  usePageTitle(m.metaTitle);
+  const nf = new Intl.NumberFormat(en ? 'en-US' : locale);
+  /** The RPC's "0 to 5" (°F) range in the page's words and units. */
+  const rangeText = (r: string) => {
+    if (en) return `${r}°F (${celsius(r)}°C)`;
+    const [lo, hi] = r.split(' to ').map(Number) as [number, number];
+    return `${m.range(nf.format(toC(lo)), nf.format(toC(hi)), '°C')} (${m.range(nf.format(lo), nf.format(hi), '°F')})`;
+  };
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -157,9 +173,9 @@ export default function HardinessZonePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Climate', to: '/climate' }, { label: 'Hardiness zone' }]}
-        title="What is my plant hardiness zone?"
-        lede="Your USDA plant hardiness zone from the official 2023 map, by place or ZIP code, or estimated for anywhere in the world: the coldest winter night to expect, and which common plants will survive it."
+        crumbs={[HOME[locale], ...(link('/climate').note ? [] : [{ label: m.crumbClimate, to: link('/climate').to }]), { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker
         place={place}
@@ -178,7 +194,7 @@ export default function HardinessZonePage() {
         }}
       >
         <label className="flex flex-col text-sm">
-          <span className="text-muted">Or enter a US ZIP code</span>
+          <span className="text-muted">{m.zipLabel}</span>
           <input
             value={zipInput}
             onChange={(e) => setZipInput(e.target.value)}
@@ -189,18 +205,15 @@ export default function HardinessZonePage() {
           />
         </label>
         <button type="submit" className="rounded-lg border border-border px-4 py-2 hover:border-accent">
-          Look up
+          {m.lookUp}
         </button>
       </form>
 
       {!zip && !covered && (
         <>
-          <p className="mt-8 max-w-3xl text-muted">
-            The USDA map covers the US and Puerto Rico. For {place.name}, the zone is estimated the same way from 30 years of reanalysis
-            data (ERA5 via Open-Meteo).
-          </p>
-          {est === 'loading' && <LoadingBlock label="Working out the zone from 30 years of winters…" />}
-          {est === 'error' && <p className="mt-4 text-muted">The climate record for this place could not be loaded. Try again later.</p>}
+          <p className="mt-8 max-w-3xl text-muted">{m.outsideUs(place.name)}</p>
+          {est === 'loading' && <LoadingBlock label={m.estLoading} />}
+          {est === 'error' && <p className="mt-4 text-muted">{m.estError}</p>}
           {est && typeof est === 'object' && (
             <>
               <section
@@ -209,28 +222,27 @@ export default function HardinessZonePage() {
                 style={{ borderColor: ZONE_COLORS[String(zoneNumber(est.zone))] ?? '#888888' }}
               >
                 <h2 id="est-heading" className="text-sm font-medium text-muted">
-                  {place.name}, estimated from {est.years} winters
+                  {m.estHeading(place.name, est.years)}
                 </h2>
-                <p className="mt-1 font-display text-5xl">Zone {est.zone}</p>
+                <p className="mt-1 font-display text-5xl">{m.zone(est.zone)}</p>
                 <p className="mt-2 text-lg">
-                  Coldest night of the year, on average: about {Math.round(est.f)}°F ({Math.round(((est.f - 32) * 5) / 9)}°C)
+                  {m.estColdest(
+                    en
+                      ? `${Math.round(est.f)}°F (${Math.round(((est.f - 32) * 5) / 9)}°C)`
+                      : `${nf.format(Math.round(((est.f - 32) * 5) / 9))} °C (${nf.format(Math.round(est.f))} °F)`,
+                  )}
                 </p>
-                <p className="mt-2 max-w-prose text-sm">
-                  Reanalysis averages over a few kilometres, so it can miss the coldest hollows and the mildest town centres: treat this as
-                  half a zone either way. Plant labels in Europe and Australia often use the same USDA zones.
-                </p>
-                <ZoneScale zone={est.zone} />
+                <p className="mt-2 max-w-prose text-sm">{m.estNote}</p>
+                <ZoneScale zone={est.zone} m={m} locale={locale} />
               </section>
-              <PlantList zone={est.zone} />
+              <PlantList zone={est.zone} m={m} />
             </>
           )}
         </>
       )}
-      {q.loading && !q.data && (zip || covered) && <LoadingBlock label="Looking up your zone…" />}
-      {q.error && !q.data && <ErrorState title="Hardiness zones are unavailable" message={q.error.message} onRetry={q.refresh} />}
-      {!q.loading && !q.error && q.data === null && (zip || covered) && (
-        <p className="mt-8 text-muted">{zip ? `No zone found for ZIP code ${zip}.` : 'No ZIP code area found near this place.'}</p>
-      )}
+      {q.loading && !q.data && (zip || covered) && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && <LocalError locale={locale} title={m.unavailable} message={q.error.message} onRetry={q.refresh} />}
+      {!q.loading && !q.error && q.data === null && (zip || covered) && <p className="mt-8 text-muted">{zip ? m.noZip(zip) : m.noArea}</p>}
 
       {z && (
         <section
@@ -239,37 +251,28 @@ export default function HardinessZonePage() {
           style={{ borderColor: ZONE_COLORS[zoneNum(z.zone)] ?? '#888888' }}
         >
           <h2 id="zone-heading" className="text-sm font-medium text-muted">
-            {zip ? `ZIP code ${z.zip}` : `${place.name} (ZIP code ${z.zip})`}
+            {zip ? m.zipHeading(z.zip) : m.placeZipHeading(place.name, z.zip)}
           </h2>
-          <p className="mt-1 font-display text-5xl">Zone {z.zone}</p>
-          <p className="mt-2 text-lg">
-            Coldest winter night, on average: {z.trange}°F ({celsius(z.trange)}°C)
-          </p>
-          <p className="mt-2 max-w-prose">
-            Plants labelled hardy to zone {zoneNum(z.zone)} or lower (colder) should survive a typical winter here. Zone {zoneNum(z.zone)}
-            {z.zone.endsWith('a') ? 'a is the colder half' : z.zone.endsWith('b') ? 'b is the warmer half' : ''} of the zone.
-          </p>
-          <ZoneScale zone={z.zone} />
+          <p className="mt-1 font-display text-5xl">{m.zone(z.zone)}</p>
+          <p className="mt-2 text-lg">{m.coldest(rangeText(z.trange))}</p>
+          <p className="mt-2 max-w-prose">{m.survive(zoneNum(z.zone), z.zone.endsWith('a') ? 'a' : z.zone.endsWith('b') ? 'b' : null)}</p>
+          <ZoneScale zone={z.zone} m={m} locale={locale} />
         </section>
       )}
-      {z && <PlantList zone={z.zone} />}
+      {z && <PlantList zone={z.zone} m={m} />}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">What the zone means</h2>
+        <h2 className="text-2xl">{m.meansHeading}</h2>
+        <p className="mt-3">{m.means[0]}</p>
         <p className="mt-3">
-          Each zone is a 10°F band of the average coldest night of the year, measured over 1991 to 2020, split into a colder “a” and warmer
-          “b” half of 5°F each. Zone 1 (below −50°F) is interior Alaska; zone 13 (above 60°F) is parts of Puerto Rico and Hawaii. The 2023
-          map moved about half the country half a zone warmer than the 2012 map.
+          {m.means[1][0]}
+          <SiteLink en="/frost-dates">{m.means[1][1]}</SiteLink>
+          {m.means[1][2]}
         </p>
-        <p className="mt-3">
-          The zone says what survives winter, not when to plant: for that see your <Link to="/frost-dates">frost dates</Link>. Heat, rain
-          and soil matter too.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Source: 2023 USDA Plant Hardiness Zone Map, USDA Agricultural Research Service and the PRISM Climate Group, Oregon State
-          University. A place uses the zone of its nearest ZIP code; zones can vary within a ZIP code in hilly areas.
-        </p>
+        <p className="mt-3 text-sm text-muted">{m.means[2]}</p>
       </section>
+      <LocalFaq locale={locale} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

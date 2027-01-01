@@ -62,4 +62,14 @@ describe('t05 pages render in each language', () => {
     expect(await text('/pt/magnitude-de-terremoto')).toMatch(/Termos que você vai encontrar/);
     for (const t of [es, de, fr]) expect(t).not.toMatch(/undefined|NaN|Moment magnitude|tons of TNT/);
   }, 60000);
+  it('hardiness zone', async () => {
+    expect(await text('/hardiness-zone')).toMatch(/What the zone means/);
+    const es = await text('/es/zona-de-rusticidad');
+    expect(es).toMatch(/Qué significa la zona/);
+    expect(es).toMatch(/fechas de heladas/);
+    expect(await text('/pt/zona-de-rusticidade')).toMatch(/O que a zona quer dizer/);
+    expect(await text('/de/winterhaertezone')).toMatch(/Was die Zone bedeutet/);
+    expect(await text('/fr/zone-de-rusticite')).toMatch(/Ce que signifie la zone/);
+    expect(es).not.toMatch(/undefined|NaN|What the zone/);
+  }, 60000);
 });
