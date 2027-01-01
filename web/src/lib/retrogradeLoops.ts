@@ -3,6 +3,10 @@ import { PLANETS, retrogrades } from './batch8';
 import { constellationOf } from './skyPairs';
 
 const DAY = 86_400_000;
+const conAbbrOf = (b: A.Body, t: Date) => {
+  const eq = A.EquatorFromVector(A.GeoVector(b, t, true));
+  return A.Constellation(eq.ra, eq.dec).symbol;
+};
 const HOUR = 3_600_000;
 const wrap180 = (x: number) => ((((x + 180) % 360) + 360) % 360) - 180;
 const lonOf = (b: A.Body, t: number) => A.Ecliptic(A.GeoVector(b, new Date(t), true)).elon;
@@ -21,6 +25,8 @@ export interface Loop {
   middle: Date;
   middleKind: 'opposition' | 'inferior conjunction';
   constellation: string;
+  /** IAU abbreviation of the constellation, for its name in other languages. */
+  conAbbr: string;
 }
 
 /** The moment the rate changes sign between two times, by bisection to about a minute. */
@@ -61,6 +67,7 @@ export function retrogradeLoops(from: Date, days: number): Loop[] {
       middle,
       middleKind: b === A.Body.Mercury || b === A.Body.Venus ? 'inferior conjunction' : 'opposition',
       constellation: constellationOf(b, middle),
+      conAbbr: conAbbrOf(b, middle),
     });
   }
   return out.sort((x, y) => x.start.getTime() - y.start.getTime());
