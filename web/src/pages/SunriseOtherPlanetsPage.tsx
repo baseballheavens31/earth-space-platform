@@ -24,6 +24,12 @@ const SKIES: Record<string, { au: number; solidSurface: boolean; rises: 'east' |
   pluto: { au: 39.5, solidSurface: true, rises: 'west' },
 };
 
+/** The full-Moon comparison is a rough one (the Moon's brightness varies), so show two significant figures. */
+const twoFigures = (x: number) => {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1);
+  return Math.round(x / step) * step;
+};
+
 export default function SunriseOtherPlanetsPage() {
   const { locale, f } = useI18n();
   const m = PLANET_SUNRISE_MESSAGES[locale];
@@ -111,7 +117,7 @@ export default function SunriseOtherPlanetsPage() {
                 hours(w.dayHours),
                 !solidSurface,
                 span(riseSec),
-                w.id === 'earth' || w.id === 'moon' ? null : en ? Math.round(sunVsFullMoon(SKIES[w.id]!.au)).toLocaleString('en-US') : f.int(Math.round(sunVsFullMoon(SKIES[w.id]!.au))),
+                w.id === 'earth' || w.id === 'moon' ? null : en ? twoFigures(sunVsFullMoon(SKIES[w.id]!.au)).toLocaleString('en-US') : f.int(twoFigures(sunVsFullMoon(SKIES[w.id]!.au))),
               )}
             </p>
           </section>

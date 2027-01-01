@@ -345,8 +345,8 @@ export default function SeismographPage() {
         <h2 className="text-2xl">How to read it</h2>
         <p className="mt-3">
           A seismometer measures how fast the ground moves up and down. A quiet trace is a fuzzy line. A big earthquake far away shows up as a burst that starts sharp and
-          grows: first the fast P waves, then the stronger S waves, then long rolling surface waves that can last half an hour. Waves from the far side of the world take
-          about 13 minutes to arrive.
+          grows: first the fast P waves, then the stronger S waves, then long rolling surface waves that can last half an hour. The first waves from a quake a quarter of the
+          way around the world arrive about 13 minutes later; from the far side, through the core, about 20 minutes, with the surface waves an hour or more behind.
         </p>
         <p className="mt-3">
           The scale changes each hour to fit the biggest motion, so a calm hour and a stormy hour can look alike. Storms at sea, nearby trucks and even the wind make

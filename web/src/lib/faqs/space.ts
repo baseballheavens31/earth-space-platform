@@ -152,7 +152,7 @@ export const SPACE: Record<string, Faq[]> = {
     },
     {
       q: 'Can I see a rocket launch from where I live?',
-      a: 'Launches from Florida can be seen hundreds of kilometres away, especially at night or at twilight when the exhaust plume is lit by the Sun. The best views are from the beaches near Cape Canaveral.',
+      a: 'If you live within a few hundred kilometres of a launch site, often yes. Launches from Florida and from Vandenberg in California can be seen that far away, best at night or at twilight, when the exhaust plume is lit by the Sun. Choose your place above: the page lists the upcoming launches within 500 km of you, with the direction to look.',
     },
   ],
   '/launch-history': [

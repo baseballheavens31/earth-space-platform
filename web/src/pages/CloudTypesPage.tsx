@@ -9,11 +9,8 @@ import { useI18n } from '../i18n/useLocale';
 import { CLOUD_TYPES_MESSAGES } from '../i18n/messages/cloudTypes';
 import { homeCrumb, LocalFaq } from '../i18n/batches/t02Shared';
 
-const LEVEL_Y: Record<CloudType['level'], number> = { High: 40, Middle: 110, Low: 175, Towering: 110 };
-
 function CloudSketch({ c, name }: { c: CloudType; name?: string }) {
   // Simple shapes to show each type's form and height; not to scale.
-  const y = LEVEL_Y[c.level];
   const shapes: Record<string, JSX.Element> = {
     cirrus: <path d="M20,30 q40,-20 90,0 M40,42 q40,-18 85,-2" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />,
     cirrocumulus: <g fill="#fff">{Array.from({ length: 18 }, (_, i) => <circle key={i} cx={20 + (i % 9) * 12} cy={28 + Math.floor(i / 9) * 10} r="4" />)}</g>,
@@ -28,8 +25,8 @@ function CloudSketch({ c, name }: { c: CloudType; name?: string }) {
   };
   return (
     <svg viewBox="0 0 150 210" className="h-36 w-28 shrink-0 rounded-lg bg-gradient-to-b from-[#3d7cc9] to-[#a9cdf0]" aria-hidden="true">
-      <g transform={`translate(0,${c.id === 'cumulonimbus' ? 0 : 0})`}>{shapes[c.id]}</g>
-      <title>{name ?? `${c.name} at about ${y}`}</title>
+      <g>{shapes[c.id]}</g>
+      <title>{name ?? c.name}</title>
     </svg>
   );
 }

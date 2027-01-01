@@ -8,7 +8,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'How many earthquakes happen every day?',
-      a: 'Seismometers record thousands of earthquakes a day worldwide, but almost all are too small to feel. On a typical day there are a few dozen of magnitude 4.5 or more, and about one of magnitude 6 or more every three days on average. A magnitude 8 happens about once a year. The "Is today normal?" panel compares today with the past 30 days.',
+      a: 'Seismometers record thousands of earthquakes a day worldwide, but almost all are too small to feel. On a typical day the USGS lists about 15 to 20 of magnitude 4.5 or more, and about one of magnitude 6 or more every three days on average. A magnitude 8 happens about once a year. The "Is today normal?" panel compares today with the past 30 days.',
     },
     {
       q: 'What does earthquake magnitude mean?',
@@ -148,7 +148,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Can I see an earthquake on the other side of the world?',
-      a: 'Yes. Waves from a magnitude 6.5 or larger quake cross the whole planet. They reach the far side about 20 minutes later and show as long, slow swings.',
+      a: 'Yes. Waves from a magnitude 6.5 or larger quake cross the whole planet. The first waves reach the far side, through the core, about 20 minutes later; the long, slow swings of the surface waves arrive about an hour and a half after the quake.',
     },
     {
       q: 'What is a helicorder?',
@@ -466,7 +466,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'Which natural disaster is most likely where I live?',
-      a: 'The list above ranks hazards for your place by expected yearly loss. A high rating for one hazard does not mean the others can be ignored.',
+      a: 'The list above ranks the hazards for your neighborhood by FEMA’s risk score, which weighs the losses each one is expected to cause in a year, and how vulnerable and resilient the community is, against every other US neighborhood. That is not quite the same as how often each happens: frequent small events can rank below rare, costly ones. A high rating for one hazard does not mean the others can be ignored.',
     },
   ],
   '/disaster-declarations': [
