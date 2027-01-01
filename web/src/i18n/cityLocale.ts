@@ -1,5 +1,5 @@
 /** City names, labels, titles and addresses in each language. */
-import { countryName as countryNameEn, cityBySlug, cityLabel, countrySlug, type City } from '../lib/cities';
+import { countryName as countryNameEn, CITIES, cityBySlug, cityLabel, countrySlug, nameRepeats, type City } from '../lib/cities';
 import { LOCALES, type Locale } from './locales';
 import { CITY_MESSAGES } from './messages/city';
 import { cityName } from './places';
@@ -31,10 +31,22 @@ export const cityPath = (slug: string, locale: Locale) => {
   return c ? `${CITY_MESSAGES[locale].base}/${countrySlug(c.country)}/${slug}` : `${CITY_MESSAGES[locale].base}/${slug}`;
 };
 export const countryPath = (code: string, locale: Locale) => `${CITY_MESSAGES[locale].base}/${countrySlug(code)}`;
+const localCounts = new Map<Locale, Map<string, number>>();
+/** Two or more cities with this name in this language (Saint-Louis, Senegal and Saint-Louis, MO in French). */
+function nameRepeatsIn(c: City, locale: Locale): boolean {
+  if (locale === 'en') return nameRepeats(c);
+  let m = localCounts.get(locale);
+  if (!m) {
+    localCounts.set(locale, (m = new Map()));
+    for (const o of CITIES) m.set(cityNameIn(o, locale), (m.get(cityNameIn(o, locale)) ?? 0) + 1);
+  }
+  return (m.get(cityNameIn(c, locale)) ?? 0) > 1;
+}
 export function cityTitleIn(c: City, locale: Locale): string {
   const m = CITY_MESSAGES[locale];
-  const t = m.title(cityNameIn(c, locale), Math.abs(c.lat) >= 45);
-  return t.length <= 65 ? t : m.titleShort(cityNameIn(c, locale));
+  const name = nameRepeatsIn(c, locale) ? cityLabelIn(c, locale) : cityNameIn(c, locale);
+  const t = m.title(name, Math.abs(c.lat) >= 45);
+  return t.length <= 65 ? t : m.titleShort(name);
 }
 /** Lower-case, accents removed: "Bogotá" and "bogota" match. */
 export const fold = (s: string) =>
