@@ -38,6 +38,9 @@ export interface Constellation {
 
 export const slugOf = (latin: string) => latin.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-');
 
+/** The catalogue names two bears after their asterisms and gives two constellations the same name; use the usual English meanings. */
+const ENGLISH_FIX: Record<string, string> = { UMa: 'Great Bear', UMi: 'Little Bear', Cir: 'Drawing Compass', Pyx: 'Mariner’s Compass' };
+
 const inCon = (ra: number, dec: number) => A.Constellation(ra / 15, dec).symbol;
 
 let cache: Constellation[] | null = null;
@@ -48,7 +51,7 @@ export function constellations(): Constellation[] {
   const byAbbr = new Map<string, Constellation>();
   for (const [abbr, c] of Object.entries(CONS)) {
     const latin = LATIN[abbr] ?? c.name;
-    byAbbr.set(abbr, { abbr, latin, english: c.name.replace(/\u2005/g, ' '), slug: slugOf(latin), ra: c.ra, dec: c.dec, stars: [], lines: [], decMin: c.dec, decMax: c.dec });
+    byAbbr.set(abbr, { abbr, latin, english: ENGLISH_FIX[abbr] ?? c.name.replace(/\u2005/g, ' '), slug: slugOf(latin), ra: c.ra, dec: c.dec, stars: [], lines: [], decMin: c.dec, decMax: c.dec });
   }
   for (const s of STARS) {
     const con = byAbbr.get(inCon(s[0], s[1]));

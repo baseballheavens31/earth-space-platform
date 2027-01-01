@@ -76,7 +76,7 @@ const en: SunsetMessages = {
   points: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'],
   today: 'Today',
   howHeading: 'How the forecast works',
-  how: 'The best sunsets need two things: sunlight that can reach you under the clouds, and clouds high enough to catch it after the sun has set. So the forecast looks at the hour of sunset. Thick low cloud or rain makes it poor. Clouds 2 to 12 km up covering a fifth to four fifths of the sky, with little low cloud, make it great. A cloudless sky is fair: a clean orange glow, but nothing to light up.',
+  how: 'The best sunsets need two things: sunlight that can reach you under the clouds, and clouds high enough to catch it after the sun has set. So the forecast looks at the hour of sunset. Thick low cloud or rain makes it poor. Clouds above about 3 km covering a fifth to four fifths of the sky, with little low cloud, make it great. A cloudless sky is fair: a clean orange glow, but nothing to light up.',
   limits:
     'This is a rule of thumb, not a guarantee. The forecast is for the sky overhead; it cannot see a cloud bank on the western horizon, and dust or smoke can add color it does not count.',
   credit: 'Cloud forecast: Open-Meteo (national weather service models), CC BY 4.0.',
@@ -124,7 +124,7 @@ const es: SunsetMessages = {
   points: ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'],
   today: 'Hoy',
   howHeading: 'Cómo funciona la previsión',
-  how: 'Los mejores atardeceres necesitan dos cosas: que la luz del sol pueda llegar por debajo de las nubes y que haya nubes lo bastante altas para recogerla cuando el sol ya se ha puesto. Por eso la previsión mira la hora de la puesta. Las nubes bajas espesas o la lluvia lo hacen malo. Las nubes entre 2 y 12 km de altura que cubren entre un quinto y cuatro quintos del cielo, con pocas nubes bajas, lo hacen excelente. Un cielo sin nubes es regular: un brillo anaranjado limpio, pero nada que se ilumine.',
+  how: 'Los mejores atardeceres necesitan dos cosas: que la luz del sol pueda llegar por debajo de las nubes y que haya nubes lo bastante altas para recogerla cuando el sol ya se ha puesto. Por eso la previsión mira la hora de la puesta. Las nubes bajas espesas o la lluvia lo hacen malo. Las nubes por encima de unos 3 km de altura que cubren entre un quinto y cuatro quintos del cielo, con pocas nubes bajas, lo hacen excelente. Un cielo sin nubes es regular: un brillo anaranjado limpio, pero nada que se ilumine.',
   limits:
     'Es una regla práctica, no una garantía. La previsión es para el cielo sobre tu cabeza; no ve un banco de nubes en el horizonte oeste, y el polvo o el humo pueden añadir un color que no tiene en cuenta.',
   credit: 'Previsión de nubes: Open-Meteo (modelos de los servicios meteorológicos nacionales), CC BY 4.0.',
@@ -172,7 +172,7 @@ const pt: SunsetMessages = {
   points: ['norte', 'nordeste', 'leste', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'],
   today: 'Hoje',
   howHeading: 'Como a previsão funciona',
-  how: 'Os melhores pores do sol precisam de duas coisas: luz do sol que consiga passar por baixo das nuvens e nuvens altas o bastante para recebê-la depois que o sol se pôs. Por isso a previsão olha a hora do pôr do sol. Nuvens baixas espessas ou chuva o tornam ruim. Nuvens entre 2 e 12 km de altura cobrindo de um quinto a quatro quintos do céu, com poucas nuvens baixas, o tornam ótimo. Céu sem nuvens é regular: um brilho alaranjado limpo, mas nada para se acender.',
+  how: 'Os melhores pores do sol precisam de duas coisas: luz do sol que consiga passar por baixo das nuvens e nuvens altas o bastante para recebê-la depois que o sol se pôs. Por isso a previsão olha a hora do pôr do sol. Nuvens baixas espessas ou chuva o tornam ruim. Nuvens acima de uns 3 km de altura cobrindo de um quinto a quatro quintos do céu, com poucas nuvens baixas, o tornam ótimo. Céu sem nuvens é regular: um brilho alaranjado limpo, mas nada para se acender.',
   limits:
     'É uma regra prática, não uma garantia. A previsão é para o céu acima de você; ela não enxerga uma barreira de nuvens no horizonte a oeste, e poeira ou fumaça podem dar uma cor que ela não leva em conta.',
   credit: 'Previsão de nuvens: Open-Meteo (modelos dos serviços meteorológicos nacionais), CC BY 4.0.',
@@ -220,7 +220,7 @@ const de: SunsetMessages = {
   points: ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'],
   today: 'Heute',
   howHeading: 'So funktioniert die Vorhersage',
-  how: 'Die schönsten Sonnenuntergänge brauchen zweierlei: Sonnenlicht, das unter den Wolken hindurch bis zu Ihnen kommt, und Wolken, die hoch genug sind, um es nach Sonnenuntergang noch aufzufangen. Deshalb betrachtet die Vorhersage die Stunde des Sonnenuntergangs. Dichte tiefe Wolken oder Regen machen ihn schlecht. Wolken in 2 bis 12 km Höhe, die ein Fünftel bis vier Fünftel des Himmels bedecken, bei wenig tiefen Wolken, machen ihn sehr gut. Ein wolkenloser Himmel ist mäßig: ein klares orangefarbenes Leuchten, aber nichts, das aufleuchtet.',
+  how: 'Die schönsten Sonnenuntergänge brauchen zweierlei: Sonnenlicht, das unter den Wolken hindurch bis zu Ihnen kommt, und Wolken, die hoch genug sind, um es nach Sonnenuntergang noch aufzufangen. Deshalb betrachtet die Vorhersage die Stunde des Sonnenuntergangs. Dichte tiefe Wolken oder Regen machen ihn schlecht. Wolken oberhalb von etwa 3 km Höhe, die ein Fünftel bis vier Fünftel des Himmels bedecken, bei wenig tiefen Wolken, machen ihn sehr gut. Ein wolkenloser Himmel ist mäßig: ein klares orangefarbenes Leuchten, aber nichts, das aufleuchtet.',
   limits:
     'Das ist eine Faustregel, keine Garantie. Die Vorhersage gilt für den Himmel über Ihnen; eine Wolkenbank am westlichen Horizont sieht sie nicht, und Staub oder Rauch können Farben bringen, die sie nicht berücksichtigt.',
   credit: 'Wolkenvorhersage: Open-Meteo (Modelle nationaler Wetterdienste), CC BY 4.0.',
@@ -268,7 +268,7 @@ const fr: SunsetMessages = {
   points: ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'],
   today: 'Aujourd’hui',
   howHeading: 'Comment fonctionne la prévision',
-  how: 'Les plus beaux couchers de soleil demandent deux choses : une lumière du soleil qui passe sous les nuages jusqu’à vous, et des nuages assez hauts pour la recevoir une fois le soleil couché. La prévision regarde donc l’heure du coucher. Des nuages bas épais ou la pluie le rendent médiocre. Des nuages entre 2 et 12 km d’altitude couvrant d’un cinquième à quatre cinquièmes du ciel, avec peu de nuages bas, le rendent superbe. Un ciel sans nuages est moyen : une lueur orangée nette, mais rien à embraser.',
+  how: 'Les plus beaux couchers de soleil demandent deux choses : une lumière du soleil qui passe sous les nuages jusqu’à vous, et des nuages assez hauts pour la recevoir une fois le soleil couché. La prévision regarde donc l’heure du coucher. Des nuages bas épais ou la pluie le rendent médiocre. Des nuages au-dessus d’environ 3 km d’altitude couvrant d’un cinquième à quatre cinquièmes du ciel, avec peu de nuages bas, le rendent superbe. Un ciel sans nuages est moyen : une lueur orangée nette, mais rien à embraser.',
   limits:
     'C’est une règle empirique, pas une garantie. La prévision vaut pour le ciel au-dessus de vous ; elle ne voit pas un banc de nuages sur l’horizon ouest, et la poussière ou la fumée peuvent ajouter des couleurs qu’elle ne compte pas.',
   credit: 'Prévision des nuages : Open-Meteo (modèles des services météorologiques nationaux), CC BY 4.0.',

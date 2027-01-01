@@ -90,6 +90,78 @@ export const T12_CARDS: Record<Intl4, Card[]> = {
 
 /** The pages' questions in each language (English ones are in lib/faqs). */
 export const T12_FAQS: Record<string, Faq[]> = {
+  '/es/widgets-gratis': [
+    {
+      q: '¿Cómo añado un widget a mi web?',
+      a: 'Copia el código bajo el widget que quieras y pégalo en el HTML de tu página donde deba aparecer. En WordPress usa un bloque HTML personalizado; la mayoría de los creadores de webs tienen un bloque de «insertar» o de «código» que acepta el mismo código.',
+    },
+    {
+      q: '¿De verdad son gratis?',
+      a: 'Sí, sin registro y sin clave. Solo pedimos que mantengas el pequeño enlace a Planetary Now al pie de cada widget.',
+    },
+    {
+      q: '¿Puedo mostrar otro lugar?',
+      a: 'Sí. Los widgets de auroras, salida del sol y eclipses toman el lugar de la dirección del código (latitud, longitud y nombre). Elige otro lugar en cualquier página con selector de lugar antes de copiar, o cambia tú esos tres valores en el código.',
+    },
+    {
+      q: '¿Los widgets rastrean a mis visitantes?',
+      a: 'No. No ponen cookies ni cargan publicidad ni código de seguimiento, así que añadir uno no cambia lo que tu aviso de privacidad debe decir sobre el seguimiento.',
+    },
+  ],
+  '/pt/widgets-gratis': [
+    {
+      q: 'Como adiciono um widget ao meu site?',
+      a: 'Copie o código abaixo do widget que você quer e cole no HTML da sua página onde ele deve aparecer. No WordPress, use um bloco HTML personalizado; a maioria dos criadores de sites tem um bloco de “incorporar” ou de “código” que aceita o mesmo código.',
+    },
+    {
+      q: 'São mesmo gratuitos?',
+      a: 'Sim, sem cadastro e sem chave. Só pedimos que você mantenha o pequeno link para o Planetary Now no rodapé de cada widget.',
+    },
+    {
+      q: 'Posso mostrar outro lugar?',
+      a: 'Sim. Os widgets de aurora, nascer do sol e eclipse pegam o lugar do endereço no código (latitude, longitude e nome). Escolha outro lugar em qualquer página com seletor de lugar antes de copiar, ou mude você mesmo esses três valores no código.',
+    },
+    {
+      q: 'Os widgets rastreiam meus visitantes?',
+      a: 'Não. Eles não usam cookies nem carregam publicidade ou código de rastreamento, então adicionar um não muda o que seu aviso de privacidade precisa dizer sobre rastreamento.',
+    },
+  ],
+  '/de/kostenlose-widgets': [
+    {
+      q: 'Wie baue ich ein Widget in meine Website ein?',
+      a: 'Kopieren Sie den Code unter dem gewünschten Widget und fügen Sie ihn an der gewünschten Stelle in das HTML Ihrer Seite ein. In WordPress nutzen Sie dafür einen Block „Individuelles HTML“; die meisten Baukästen haben einen Einbettungs- oder Code-Block, der denselben Code annimmt.',
+    },
+    {
+      q: 'Sind die Widgets wirklich kostenlos?',
+      a: 'Ja, ohne Anmeldung und ohne Schlüssel. Wir bitten nur darum, den kleinen Link zu Planetary Now unten in jedem Widget stehen zu lassen.',
+    },
+    {
+      q: 'Kann ich einen anderen Ort anzeigen?',
+      a: 'Ja. Die Widgets für Polarlichter, Sonnenaufgang und Finsternisse nehmen den Ort aus der Adresse im Code (Breite, Länge und Name). Wählen Sie vor dem Kopieren auf einer beliebigen Seite mit Ortsauswahl einen anderen Ort, oder ändern Sie diese drei Werte selbst im Code.',
+    },
+    {
+      q: 'Verfolgen die Widgets meine Besucher?',
+      a: 'Nein. Sie setzen keine Cookies und laden weder Werbung noch Tracking-Code; ein Widget ändert also nichts an dem, was Ihre Datenschutzerklärung über Tracking sagen muss.',
+    },
+  ],
+  '/fr/widgets-gratuits': [
+    {
+      q: 'Comment ajouter un widget à mon site ?',
+      a: 'Copiez le code sous le widget voulu et collez-le dans le HTML de votre page, là où il doit apparaître. Dans WordPress, utilisez un bloc HTML personnalisé ; la plupart des créateurs de sites ont un bloc « intégrer » ou « code » qui accepte le même code.',
+    },
+    {
+      q: 'Sont-ils vraiment gratuits ?',
+      a: 'Oui, sans inscription et sans clé. Nous vous demandons seulement de garder le petit lien vers Planetary Now en bas de chaque widget.',
+    },
+    {
+      q: 'Puis-je afficher un autre lieu ?',
+      a: 'Oui. Les widgets d’aurores, de lever du soleil et d’éclipse prennent le lieu dans l’adresse du code (latitude, longitude et nom). Choisissez un autre lieu sur n’importe quelle page avec un sélecteur de lieu avant de copier, ou modifiez vous-même ces trois valeurs dans le code.',
+    },
+    {
+      q: 'Les widgets pistent-ils mes visiteurs ?',
+      a: 'Non. Ils ne déposent pas de cookies et ne chargent ni publicité ni code de pistage ; en ajouter un ne change donc rien à ce que votre politique de confidentialité doit dire du pistage.',
+    },
+  ],
   '/es/ciclo-del-agua': [
     {
       q: '¿Cuáles son las etapas del ciclo del agua?',

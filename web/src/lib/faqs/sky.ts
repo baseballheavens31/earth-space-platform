@@ -316,7 +316,7 @@ export const SKY: Record<string, Faq[]> = {
   '/brightest-stars': [
     {
       q: 'What is the brightest star in the night sky?',
-      a: 'Sirius, in Canis Major, magnitude about −1.46. It is bright because it is close, 8.6 light years away, and about 25 times as luminous as the Sun. The next brightest are Canopus, Alpha Centauri and Arcturus.',
+      a: 'Sirius, in Canis Major, magnitude −1.44 to −1.46 depending on the catalogue. It is bright because it is close, 8.6 light years away, and about 25 times as luminous as the Sun. The next brightest are Canopus, Alpha Centauri and Arcturus.',
     },
     {
       q: 'Is the North Star the brightest star?',

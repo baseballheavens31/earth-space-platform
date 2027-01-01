@@ -129,7 +129,7 @@ export default function FeelsLikePage() {
   const wK = w == null ? null : units === 'imperial' ? w * 1.609344 : w;
   const wc = tC != null && wK != null ? windChill(tC, wK) : null;
   const hi = tC != null && h != null && h >= 0 && h <= 100 ? heatIndexC(tC, h) : null;
-  const shown = (c: number) => (units === 'imperial' ? `${f.int(Math.round(cToF(c)))} °F` : `${f.int(Math.round(c))} °C`);
+  const shown = (c: number) => (units === 'imperial' ? `${f.int(Math.round(cToF(c)) || 0)} °F` : `${f.int(Math.round(c) || 0)} °C`);
   const field = 'mt-1 w-32 rounded-lg border border-border bg-surface px-3 py-2 text-lg tabular-nums';
 
   let result: { value: number; why: string; note: string | null } | null = null;
@@ -289,7 +289,7 @@ export default function FeelsLikePage() {
                         className={`px-2 py-1 ${lv ? HEAT_CELL[lv] : ''} ${here ? 'outline outline-2 outline-current' : ''}`}
                         title={lv ? m.heatShort[lv] : undefined}
                       >
-                        {v == null ? '—' : units === 'imperial' ? f.int(Math.round(cToF(v))) : f.int(Math.round(v))}
+                        {v == null ? '—' : units === 'imperial' ? f.int(Math.round(cToF(v)) || 0) : f.int(Math.round(v) || 0)}
                       </td>
                     );
                   })}
@@ -349,7 +349,7 @@ export default function FeelsLikePage() {
                         style={lv ? COLD_PATTERN[lv] : undefined}
                         title={lv ? m.coldShort[lv] : undefined}
                       >
-                        {v == null ? '—' : units === 'imperial' ? f.int(Math.round(cToF(v))) : f.int(Math.round(v))}
+                        {v == null ? '—' : units === 'imperial' ? f.int(Math.round(cToF(v)) || 0) : f.int(Math.round(v) || 0)}
                         {lv && lv !== 'cold' && <span className="sr-only">, {m.coldShort[lv]}</span>}
                       </td>
                     );
