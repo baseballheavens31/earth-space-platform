@@ -770,7 +770,7 @@ await step('Spanish pages: lang="es", live content and a link to English', async
   await go('/es/huracanes');
   await waitMain(/Huracanes|tormentas/);
   await go('/es');
-  expect((await page.$$('main ul li a')).length === 113, 'Spanish hub links (31 before the 31 Dec batches)');
+  expect((await page.$$('main ul li a')).length === 116, 'Spanish hub links (31 before the 31 Dec batches, 116 after t13 and t14)');
   await page.click('a[hreflang="en"]');
   await page.waitForFunction(() => location.pathname === '/');
   await page.waitForFunction(() => document.documentElement.lang === 'en', { timeout: 8000 }).catch(() => {});

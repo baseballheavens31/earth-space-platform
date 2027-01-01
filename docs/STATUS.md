@@ -1243,3 +1243,11 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - /for-teachers: 17 lessons on live pages, grade filter, NGSS codes verified on nextgenscience.org, print layout.
 - /feels-like-temperature: wind chill and frostbite risk now, NWS-style chart with frostbite bands (pattern and label, not colour alone), cold safety text (5 languages, in the review pack: 67 texts × 4). Bands come from the published frostbite-time equation (Shitzer & Tikuisis 2012); not checked cell by cell against the shaded NWS chart, errs cautious at low wind.
 - Checks: 1,030 unit tests, build (7,195 pages, three checks), no broken links, accessibility on the new pages, all e2e steps.
+
+## Round 171 (1 Jan 2027): time zones, speed, translations, two full sweeps
+
+- Custom points get a time zone from coordinates (`lib/tzFromCoords.ts`: nearest of the 989 cities within 300 km, flagged near borders, nautical UTC offset at sea). Upgrade path: `@photostructure/tz-lookup`.
+- First download about 750 KB gzip lighter: search index loads on first use; batch route tables hold addresses only (`batchPaths.ts`). The astronomy calendar's sliced scan (ft-g3) was not merged because the calendar was translated at the same time; redo it on top of the translated `astroCalendar.ts`.
+- Translated: astronomy calendar and my places (t13), people in space (t14). English-only pages reviewed in docs/translations.md. Review pack: 70 texts × 4.
+- Share images: pages without their own card use the parent section's card (only 404.html has none).
+- Two full quality sweeps: build (7,207 pages, three checks), no broken links (7,208 pages), all e2e steps (337), accessibility on 63–67 pages in five languages at two widths, live checks.
