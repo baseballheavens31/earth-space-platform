@@ -198,6 +198,13 @@ export default function FireballsPage() {
           )}
         </>
       )}
+      {/* True without the live reports, so it is in the prerendered HTML too. */}
+      <section aria-labelledby="read-heading" className="mt-12 max-w-prose" id="fireballs-read">
+        <h2 id="read-heading" className="text-2xl">
+          {m.readHeading}
+        </h2>
+        <p className="mt-3">{m.read}</p>
+      </section>
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">{m.aboutHeading}</h2>
         <p className="mt-3">

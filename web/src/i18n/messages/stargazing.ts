@@ -13,6 +13,8 @@ export interface StargazingMessages {
   title: string;
   lede: string;
   working: string;
+  /** Prerendered page only: above the nights, which show darkness and the Moon but no cloud or score yet. */
+  darkOnly: string;
   bestHeading: string;
   bestLine: (day: string, label: string, score: number) => string;
   darkLine: (from: string, to: string, cloud: string | null, lit: string, upShare: string | null) => string;
@@ -63,6 +65,7 @@ const en: StargazingMessages = {
   title: 'Stargazing forecast',
   lede: 'The best night this week to see the stars from your place, anywhere in the world, and the best hours in it, from the cloud forecast, the Moon and how long it is truly dark.',
   working: 'Working out the nights…',
+  darkOnly: 'Darkness and the Moon for each night. The cloud forecast, and the score that depends on it, load in your browser.',
   bestHeading: 'Best night this week',
   bestLine: (d, l, s) => `${d}: ${l} (${s}/100)`,
   darkLine: (a, b, c, lit, up) =>
@@ -145,6 +148,7 @@ const es: StargazingMessages = {
   title: 'Previsión para observar las estrellas',
   lede: 'La mejor noche de la semana para ver las estrellas desde tu lugar, en cualquier parte del mundo, y sus mejores horas, según la previsión de nubes, la Luna y cuánto tiempo hay oscuridad total.',
   working: 'Calculando las noches…',
+  darkOnly: 'Oscuridad y Luna de cada noche. La previsión de nubes, y la puntuación que depende de ella, se cargan en su navegador.',
   bestHeading: 'La mejor noche de la semana',
   bestLine: (d, l, s) => `${d}: ${l} (${s}/100)`,
   darkLine: (a, b, c, lit, up) =>
@@ -228,6 +232,7 @@ const pt: StargazingMessages = {
   title: 'Previsão para observar as estrelas',
   lede: 'A melhor noite da semana para ver as estrelas de onde você está, em qualquer lugar do mundo, e os melhores horários dela, pela previsão de nuvens, pela Lua e por quanto tempo o céu fica realmente escuro.',
   working: 'Calculando as noites…',
+  darkOnly: 'Escuridão e Lua de cada noite. A previsão de nuvens, e a nota que depende dela, carregam no seu navegador.',
   bestHeading: 'A melhor noite da semana',
   bestLine: (d, l, s) => `${d}: ${l} (${s}/100)`,
   darkLine: (a, b, c, lit, up) =>
@@ -311,6 +316,7 @@ const de: StargazingMessages = {
   title: 'Astrowetter: Sterne beobachten',
   lede: 'Die beste Nacht dieser Woche, um von Ihrem Ort aus die Sterne zu sehen, überall auf der Welt, und ihre besten Stunden, nach Wolkenvorhersage, Mond und der Dauer der echten Dunkelheit.',
   working: 'Die Nächte werden berechnet…',
+  darkOnly: 'Dunkelheit und Mond für jede Nacht. Die Wolkenvorhersage und die davon abhängige Bewertung lädt Ihr Browser.',
   bestHeading: 'Die beste Nacht dieser Woche',
   bestLine: (d, l, s) => `${d}: ${l} (${s}/100)`,
   darkLine: (a, b, c, lit, up) =>
@@ -394,6 +400,7 @@ const fr: StargazingMessages = {
   title: 'Météo pour observer les étoiles',
   lede: 'La meilleure nuit de la semaine pour voir les étoiles depuis chez vous, partout dans le monde, et ses meilleures heures, d’après la prévision des nuages, la Lune et la durée de la vraie nuit noire.',
   working: 'Calcul des nuits…',
+  darkOnly: 'Obscurité et Lune pour chaque nuit. La prévision des nuages, et la note qui en dépend, se chargent dans votre navigateur.',
   bestHeading: 'La meilleure nuit de la semaine',
   bestLine: (d, l, s) => `${d} : ${l} (${s}/100)`,
   darkLine: (a, b, c, lit, up) =>

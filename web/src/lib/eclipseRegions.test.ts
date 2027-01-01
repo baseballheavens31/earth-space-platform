@@ -23,8 +23,8 @@ describe('where in the world each eclipse can be seen', () => {
   it('matches the site’s own eclipse list date for date, 2027 to 2033, with the same body', () => {
     const ours = listed(new Date('2027-01-01T00:00:00Z'), 7).filter((e) => e.date < '2034');
     expect(ECLIPSE_REGIONS.map((r) => `${r.date} ${r.body}`)).toEqual(ours.sort((a, b) => a.at.getTime() - b.at.getTime()).map((e) => `${e.date} ${e.body}`));
-    // Type agrees with the calculator, except 14 Nov 2031, which NASA lists as hybrid (the calculator says total).
-    for (const r of ECLIPSE_REGIONS.filter((x) => x.date !== '2031-11-14')) {
+    // Type agrees with the calculator for every eclipse, the hybrid of 14 November 2031 included.
+    for (const r of ECLIPSE_REGIONS) {
       const kind = (r.body === 'solar' ? upcomingSolarEclipses : upcomingLunarEclipses)(new Date(`${r.date}T00:00:00Z`), 1)[0]!.kind;
       expect(kind, r.date).toBe(r.kind);
     }

@@ -9,6 +9,7 @@ import { ECLIPSE_LOCAL_MESSAGES } from '../i18n/messages/eclipseLocal';
 import { WORLD_WEATHER_MESSAGES } from '../i18n/messages/worldWeather';
 import { OPEN_METEO_ARCHIVE_BASE } from '../lib/config';
 import { atHour, cloudOdds, daysUntil, skyView, windowDates, type CloudOdds } from '../lib/eclipseLocal';
+import { isPrerender } from '../lib/prerender';
 
 const YEARS = 10;
 const HALF_WINDOW = 3;
@@ -98,7 +99,8 @@ export function EclipseLocalExtras({ peak, lat, lon, tz, obscuration, now }: Pro
           </figcaption>
         </figure>
       )}
-      {upcoming && (
+      {/* Thirty years of cloud load only in the browser: the prerendered HTML leaves the section out rather than say "loading". */}
+      {upcoming && !isPrerender() && (
         <div className="mt-8" id="eclipse-clouds">
           <h3 className="text-xl font-medium">{m.cloudHeading}</h3>
           {odds === 'loading' ? (

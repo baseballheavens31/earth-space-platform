@@ -2132,6 +2132,48 @@ await step('meteor shower, month and full moon pages have questions', async () =
   await waitMain(/Woher kommen die Geminiden\?/);
 });
 
+await step('planets: which bright planets are up tonight from the place', async () => {
+  await go('/planets?place=london');
+  await waitMain(/Up tonight from London/);
+  const up = await page.$eval('#planets-up', (el) => el.textContent ?? '');
+  expect(/(Mercury|Venus|Mars|Jupiter|Saturn): from \d/.test(up) || /None of the five bright planets/.test(up), 'a time range for each planet up after dusk, or a plain "none"');
+  expect(/Sun 6° below the horizon/.test(up), 'says what "up tonight" means');
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'no build note in the browser');
+  await go('/es/planetas?place=madrid');
+  await waitMain(/Sobre el horizonte esta noche desde Madrid/);
+});
+
+await step('computed pages: stargazing, seasons, fishing and moon map in the browser, with no build note', async () => {
+  await go('/stargazing-forecast?place=new-york');
+  await waitMain(/The next 7 nights/);
+  expect(!/Darkness and the Moon for each night/.test(await text('main')), 'the prerender-only darkness list gives way to the scored week');
+  await go('/seasons?place=new-york');
+  await page.waitForSelector('#season-countdown');
+  await go('/fishing-times?place=new-york');
+  await page.waitForSelector('#fish-weather');
+  await go('/moon-map-tonight');
+  await waitMain(/The week ahead on the terminator/);
+  expect((await page.$$('[data-prerender-note]')).length === 0, 'moon map: no build note in the browser');
+});
+
+await step('live pages: reading blocks on comets, fireballs, best time to visit and the solar cycle', async () => {
+  await go('/comets?place=new-york');
+  await waitMain(/Reading the list/);
+  await go('/fireballs?place=new-york');
+  await waitMain(/Reading the reports/);
+  await go('/best-time-to-visit?place=new-york');
+  await waitMain(/Reading the table/);
+  await go('/solar-cycle');
+  await waitMain(/Cycle 25 in brief/);
+  expect(!!(await page.$('#cycle-brief a[href*="sidc.be"]')), 'solar cycle maximum credited to SIDC');
+});
+
+await step('eclipse 14 November 2031: hybrid, as NASA lists it', async () => {
+  await go('/eclipses/2031-11-14?place=new-york');
+  await waitMain(/Hybrid solar eclipse of 14 November 2031/);
+  await waitMain(/Path of the central eclipse/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

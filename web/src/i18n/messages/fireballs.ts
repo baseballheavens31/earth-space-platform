@@ -51,6 +51,9 @@ export interface FireballMessages {
   cols: { date: string; where: string; height: string; speed: string; energy: string };
   tableNote: string;
   perYearHeading: string;
+  /** Shown without the live reports too (so in the prerendered page): what each column means. */
+  readHeading: string;
+  read: string;
   aboutHeading: string;
   about: string;
   credit: string;
@@ -112,6 +115,9 @@ const en: FireballMessages = {
   cols: { date: 'Date (UTC)', where: 'Location', height: 'Height', speed: 'Speed', energy: 'Energy' },
   tableNote: 'A dash means the sensors did not report that value. Energy is the estimated total impact energy, from the light seen.',
   perYearHeading: 'Per year',
+  readHeading: 'Reading the reports',
+  read:
+    'Each report is one bright fireball caught by US government sensors and published by NASA/JPL’s Center for Near Earth Object Studies (CNEOS). The list holds only the brightest events, not every fireball: many smaller ones are seen only by people and cameras on the ground. Height is where the fireball shone brightest, usually between about 20 and 60 km up. Speed is how fast the rock was moving when it met the air; anything from the Solar System arrives at 11 to 72 km/s. Energy is the estimated total impact energy in tons of TNT, worked out from the light the sensors measured with an empirical formula (Brown and colleagues, Nature, 2002), so treat it as approximate. Dates and times are in UTC.',
   aboutHeading: 'About fireballs',
   about:
     'Several times a month somewhere on Earth, a rock from space a metre or so across hits the atmosphere and explodes in a flash brighter than the full Moon. Most burst high over the ocean and harm nothing. The biggest in this record, over Chelyabinsk, Russia, in February 2013, was a roughly 20 metre asteroid; its shock wave broke windows across the city. See how impacts scale in the [asteroid impact calculator](/asteroid-impact-calculator).',
@@ -177,6 +183,9 @@ const es: FireballMessages = {
   cols: { date: 'Fecha (UTC)', where: 'Lugar', height: 'Altura', speed: 'Velocidad', energy: 'Energía' },
   tableNote: 'Un guion significa que los sensores no dieron ese valor. La energía es la energía total de impacto estimada a partir de la luz observada.',
   perYearHeading: 'Por año',
+  readHeading: 'Cómo leer los avisos',
+  read:
+    'Cada aviso es un bólido brillante captado por sensores del Gobierno de EE. UU. y publicado por el Centro de Estudios de Objetos Cercanos a la Tierra (CNEOS) de la NASA y el JPL. La lista solo recoge los más brillantes, no todos los bólidos: muchos más pequeños solo los ven personas y cámaras en tierra. La altura es donde el bólido brilló más, casi siempre entre unos 20 y 60 km. La velocidad es la que llevaba la roca al entrar en el aire; todo lo que llega del sistema solar lo hace a entre 11 y 72 km/s. La energía es la energía total de impacto estimada, en toneladas de TNT, calculada a partir de la luz medida por los sensores con una fórmula empírica (Brown y colaboradores, Nature, 2002), así que es aproximada. Las fechas y horas están en UTC.',
   aboutHeading: 'Sobre los bólidos',
   about:
     'Varias veces al mes, en algún lugar de la Tierra, una roca espacial de un metro o así entra en la atmósfera y estalla con un destello más brillante que la luna llena. La mayoría revienta a gran altura sobre el océano sin causar daños. El mayor de este registro, sobre Cheliábinsk (Rusia) en febrero de 2013, fue un asteroide de unos 20 metros; su onda expansiva rompió ventanas en toda la ciudad. Mira cómo crecen los impactos en la [calculadora de impactos de asteroides](/asteroid-impact-calculator).',
@@ -255,6 +264,9 @@ const pt: FireballMessages = {
   cols: { date: 'Data (UTC)', where: 'Local', height: 'Altura', speed: 'Velocidade', energy: 'Energia' },
   tableNote: 'Um traço significa que os sensores não informaram esse valor. A energia é a energia total de impacto estimada pela luz observada.',
   perYearHeading: 'Por ano',
+  readHeading: 'Como ler os registros',
+  read:
+    'Cada registro é um bólido brilhante captado por sensores do governo dos EUA e publicado pelo Centro de Estudos de Objetos Próximos da Terra (CNEOS) da NASA e do JPL. A lista traz só os mais brilhantes, não todos os bólidos: muitos menores só são vistos por pessoas e câmeras em solo. A altura é onde o bólido brilhou mais, em geral entre uns 20 e 60 km. A velocidade é a da rocha ao encontrar o ar; tudo o que vem do Sistema Solar chega a entre 11 e 72 km/s. A energia é a energia total de impacto estimada, em toneladas de TNT, calculada a partir da luz medida pelos sensores com uma fórmula empírica (Brown e colegas, Nature, 2002), então é aproximada. Datas e horários estão em UTC.',
   aboutHeading: 'Sobre os bólidos',
   about:
     'Várias vezes por mês, em algum lugar da Terra, uma rocha do espaço de mais ou menos um metro entra na atmosfera e explode num clarão mais brilhante que a lua cheia. A maioria explode bem alto sobre o oceano e não causa dano. O maior deste registro, sobre Tcheliabinsk, na Rússia, em fevereiro de 2013, foi um asteroide de uns 20 metros; a onda de choque quebrou janelas na cidade inteira. Veja como os impactos crescem na [calculadora de impacto de asteroides](/asteroid-impact-calculator).',
@@ -333,6 +345,9 @@ const de: FireballMessages = {
   cols: { date: 'Datum (UTC)', where: 'Ort', height: 'Höhe', speed: 'Geschwindigkeit', energy: 'Energie' },
   tableNote: 'Ein Strich bedeutet, dass die Sensoren diesen Wert nicht gemeldet haben. Die Energie ist die aus dem Licht geschätzte gesamte Aufprallenergie.',
   perYearHeading: 'Pro Jahr',
+  readHeading: 'So lesen Sie die Meldungen',
+  read:
+    'Jede Meldung ist eine helle Feuerkugel, die Sensoren der US-Regierung erfasst haben und die das Center for Near Earth Object Studies (CNEOS) von NASA und JPL veröffentlicht. Die Liste enthält nur die hellsten Ereignisse, nicht jede Feuerkugel: Viele kleinere sehen nur Menschen und Kameras am Boden. Die Höhe ist die Stelle, an der die Feuerkugel am hellsten leuchtete, meist zwischen etwa 20 und 60 km. Die Geschwindigkeit ist die des Gesteins beim Eintritt in die Luft; alles aus dem Sonnensystem kommt mit 11 bis 72 km/s an. Die Energie ist die geschätzte gesamte Einschlagsenergie in Tonnen TNT, berechnet aus dem von den Sensoren gemessenen Licht mit einer empirischen Formel (Brown und Kollegen, Nature, 2002), also nur ein Näherungswert. Datum und Uhrzeit sind in UTC.',
   aboutHeading: 'Über Feuerkugeln',
   about:
     'Mehrmals im Monat trifft irgendwo auf der Erde ein etwa metergroßer Brocken aus dem All auf die Atmosphäre und explodiert in einem Blitz, heller als der Vollmond. Die meisten zerplatzen hoch über dem Ozean und richten keinen Schaden an. Die größte in diesem Verzeichnis, im Februar 2013 über Tscheljabinsk in Russland, war ein etwa 20 Meter großer Asteroid; seine Druckwelle ließ in der ganzen Stadt Fenster zerbersten. Wie Einschläge mit der Größe wachsen, zeigt der [Asteroiden-Einschlagrechner](/asteroid-impact-calculator).',
@@ -411,6 +426,9 @@ const fr: FireballMessages = {
   cols: { date: 'Date (UTC)', where: 'Lieu', height: 'Altitude', speed: 'Vitesse', energy: 'Énergie' },
   tableNote: 'Un tiret signifie que les capteurs n’ont pas donné cette valeur. L’énergie est l’énergie d’impact totale estimée d’après la lumière observée.',
   perYearHeading: 'Par année',
+  readHeading: 'Lire les signalements',
+  read:
+    'Chaque signalement est un bolide brillant capté par des capteurs du gouvernement américain et publié par le Center for Near Earth Object Studies (CNEOS) de la NASA et du JPL. La liste ne retient que les plus brillants, pas tous les bolides : beaucoup de plus petits ne sont vus que par des gens et des caméras au sol. L’altitude est celle où le bolide a le plus brillé, en général entre 20 et 60 km environ. La vitesse est celle du caillou à son entrée dans l’air ; tout ce qui vient du Système solaire arrive entre 11 et 72 km/s. L’énergie est l’énergie totale d’impact estimée, en tonnes de TNT, tirée de la lumière mesurée par les capteurs avec une formule empirique (Brown et ses collègues, Nature, 2002) : c’est donc une approximation. Dates et heures sont en UTC.',
   aboutHeading: 'À propos des bolides',
   about:
     'Plusieurs fois par mois, quelque part sur Terre, un caillou venu de l’espace d’environ un mètre frappe l’atmosphère et explose dans un éclair plus brillant que la pleine Lune. La plupart éclatent très haut au-dessus de l’océan sans faire de dégâts. Le plus gros de ce relevé, au-dessus de Tcheliabinsk, en Russie, en février 2013, était un astéroïde d’une vingtaine de mètres ; son onde de choc a brisé des vitres dans toute la ville. Voyez comment les impacts changent d’échelle avec le [calculateur d’impact d’astéroïde](/asteroid-impact-calculator).',

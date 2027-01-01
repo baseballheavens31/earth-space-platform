@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localSolarEclipses, lunarEclipseView, upcomingLunarEclipses, upcomingSolarEclipses } from '../src/astronomy/eclipses';
+import { HYBRID_SOLAR_ECLIPSES, localSolarEclipses, lunarEclipseView, upcomingLunarEclipses, upcomingSolarEclipses } from '../src/astronomy/eclipses';
 
 // NASA eclipse catalogue (eclipse.gsfc.nasa.gov, SEdecade2021 / LEdecade2021), greatest eclipse in TD.
 // UT = TD - Delta T; Delta T is about 69-70 s in this decade, so we compare after subtracting 70 s.
@@ -26,6 +26,47 @@ const NASA_LUNAR: [string, string][] = [
   ['2028-07-06T18:20:57Z', 'partial'],
   ['2028-12-31T16:53:15Z', 'total'],
 ];
+
+// Every eclipse the site can list from 2027 to 2033, with NASA's type (SEdecade2021, SEdecade2031, LEdecade2021,
+// LEdecade2031 on eclipse.gsfc.nasa.gov, checked 1 January 2027).
+const NASA_SOLAR_TYPES_2027_2033 = [
+  '2027-02-06 annular', '2027-08-02 total', '2028-01-26 annular', '2028-07-22 total', '2029-01-14 partial', '2029-06-12 partial',
+  '2029-07-11 partial', '2029-12-05 partial', '2030-06-01 annular', '2030-11-25 total', '2031-05-21 annular', '2031-11-14 hybrid',
+  '2032-05-09 annular', '2032-11-03 partial', '2033-03-30 total', '2033-09-23 partial',
+];
+const NASA_LUNAR_TYPES_2027_2033 = [
+  '2027-02-20 penumbral', '2027-07-18 penumbral', '2027-08-17 penumbral', '2028-01-12 partial', '2028-07-06 partial', '2028-12-31 total',
+  '2029-06-26 total', '2029-12-20 total', '2030-06-15 partial', '2030-12-09 penumbral', '2031-05-07 penumbral', '2031-06-05 penumbral',
+  '2031-10-30 penumbral', '2032-04-25 total', '2032-10-18 total', '2033-04-14 total', '2033-10-08 total',
+];
+const dayKind = (e: { peak: Date; kind: string }) => `${e.peak.toISOString().slice(0, 10)} ${e.kind}`;
+
+describe('eclipse types 2027 to 2033 against NASA', () => {
+  it('gives every solar eclipse NASA’s type, including the hybrid of 14 November 2031', () => {
+    expect(upcomingSolarEclipses(new Date('2027-01-01T00:00:00Z'), 16).map(dayKind)).toEqual(NASA_SOLAR_TYPES_2027_2033);
+  });
+  it('gives every lunar eclipse NASA’s type', () => {
+    expect(upcomingLunarEclipses(new Date('2027-01-01T00:00:00Z'), 17).map(dayKind)).toEqual(NASA_LUNAR_TYPES_2027_2033);
+  });
+  it('times the 2031 hybrid and the 2033 total where NASA does (greatest eclipse 21:07:30 and 18:02:35 TD)', () => {
+    const [, nov2031, , , mar2033] = upcomingSolarEclipses(new Date('2031-05-01T00:00:00Z'), 5);
+    near(nov2031!.peak, td('2031-11-14T21:07:30Z'));
+    near(mar2033!.peak, td('2033-03-30T18:02:35Z'));
+    // A hybrid is central: it keeps its point of greatest eclipse (NASA SEpath: 00°38.0'S 137°37.8'W, in the Pacific).
+    expect(nov2031!.latitude!).toBeCloseTo(-0.63, 0);
+    expect(nov2031!.longitude!).toBeCloseTo(-137.63, 0);
+  });
+  it('finds a central eclipse on every date of the hybrid table, and calls it hybrid', () => {
+    for (const d of HYBRID_SOLAR_ECLIPSES) {
+      const e = upcomingSolarEclipses(new Date(`${d}T00:00:00Z`), 1)[0]!;
+      expect(dayKind(e), d).toBe(`${d} hybrid`);
+      expect(e.latitude, d).not.toBeNull();
+    }
+  });
+  it('leaves the eclipses next to a hybrid alone (2031-05-21 annular, 2023-10-14 annular)', () => {
+    expect(upcomingSolarEclipses(new Date('2023-04-01T00:00:00Z'), 2).map(dayKind)).toEqual(['2023-04-20 hybrid', '2023-10-14 annular']);
+  });
+});
 
 describe('eclipses against the NASA catalogue', () => {
   it('finds the same solar eclipses, kinds and times', () => {

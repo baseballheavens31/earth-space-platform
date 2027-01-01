@@ -15,6 +15,7 @@ import { FISHING_MESSAGES, type SolunarWhy } from '../i18n/messages/fishingTimes
 import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
 import { WORLD_WEATHER_MESSAGES } from '../i18n/messages/worldWeather';
 import { LocalFaq, Rich, pathIn } from '../i18n/batches/t04-shared';
+import { isPrerender, useReady } from '../lib/prerender';
 
 interface DayWeather { date: string; sky: Sky; high: number; low: number; rain: number | null; wind: number }
 const SKY_WORDS: Record<Sky, string> = {
@@ -54,8 +55,8 @@ export default function FishingTimesPage() {
   const nowMs = useNow(15 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const days = useMemo(() => {
     if (!mounted) return [];
     // Local midnight for the place, from its time zone.
@@ -128,9 +129,12 @@ export default function FishingTimesPage() {
               </li>
             ))}
           </ul>
-          <p id="fish-weather" className="mt-3">
-            {weatherFor(today.start) ? t.weather(weatherLine(weatherFor(today.start)!)) : failed ? t.weatherFailed : t.weatherLoading}
-          </p>
+          {/* The weather loads only in the browser: the prerendered HTML leaves the line out rather than say "loading". */}
+          {!isPrerender() && (
+            <p id="fish-weather" className="mt-3">
+              {weatherFor(today.start) ? t.weather(weatherLine(weatherFor(today.start)!)) : failed ? t.weatherFailed : t.weatherLoading}
+            </p>
+          )}
         </section>
       )}
 

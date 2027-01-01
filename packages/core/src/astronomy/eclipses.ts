@@ -35,13 +35,43 @@ export interface LunarEclipse {
 const around = (peak: A.AstroTime, halfMinutes: number) =>
   halfMinutes > 0 ? { start: peak.AddDays(-halfMinutes / 1440).date, end: peak.AddDays(halfMinutes / 1440).date } : null;
 
+/**
+ * Hybrid solar eclipses from 1901 to 2100, by the UT date of greatest eclipse, from NASA's Five Millennium Catalog of
+ * Solar Eclipses (Espenak and Meeus; eclipse.gsfc.nasa.gov/SEcat5/SE1901-2000.html and SE2001-2100.html, types H, H2
+ * and H3). A hybrid is total along part of its path and annular along the rest, because the curve of the Earth brings
+ * some places close enough to the Moon to fall inside its dark shadow. astronomy-engine classifies a central eclipse
+ * only at the point of greatest eclipse, so it reports every hybrid as total (or annular); these dates override that.
+ * None of them falls within an hour of midnight UT, so the date is unambiguous.
+ */
+export const HYBRID_SOLAR_ECLIPSES: readonly string[] = [
+  '1908-12-23',
+  '1909-06-17',
+  '1912-04-17',
+  '1930-04-28',
+  '1986-10-03',
+  '1987-03-29',
+  '2005-04-08',
+  '2013-11-03',
+  '2023-04-20',
+  '2031-11-14',
+  '2049-11-25',
+  '2050-05-20',
+  '2067-12-06',
+];
+const HYBRID = new Set(HYBRID_SOLAR_ECLIPSES);
+
+/** The type NASA gives a global solar eclipse: astronomy-engine's, except for the hybrids above. */
+export function solarKindOf(kind: A.EclipseKind, peak: Date): SolarKind {
+  return kind !== A.EclipseKind.Partial && HYBRID.has(peak.toISOString().slice(0, 10)) ? 'hybrid' : kindOf(kind);
+}
+
 export function upcomingSolarEclipses(from: Date, count = 6): SolarEclipse[] {
   const out: SolarEclipse[] = [];
   let e = A.SearchGlobalSolarEclipse(from);
   while (out.length < count) {
     const central = e.kind !== A.EclipseKind.Partial;
     out.push({
-      kind: kindOf(e.kind),
+      kind: solarKindOf(e.kind, e.peak.date),
       peak: e.peak.date,
       latitude: central ? (e.latitude ?? null) : null,
       longitude: central ? (e.longitude ?? null) : null,
