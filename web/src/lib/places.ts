@@ -1,11 +1,18 @@
+import { offsetName, type ZoneGuess } from './tzFromCoords';
+
 /** A short list of places with their time zones, so times can be shown in the place's own local time. */
 export interface Place {
   id: string;
   name: string;
   lat: number;
   lon: number;
-  /** IANA time zone; null when unknown (custom coordinates), then the viewer's own zone is used. */
+  /**
+   * IANA time zone (or Etc/GMT±N at sea). For custom coordinates it is guessed from the coordinates
+   * (`zoneGuess` says how, see tzFromCoords.ts); null only until that guess has loaded, when the viewer's zone is used.
+   */
   tz: string | null;
+  /** Set when `tz` was guessed from coordinates rather than known. */
+  zoneGuess?: ZoneGuess;
 }
 
 export const PLACES: Place[] = [
@@ -82,6 +89,8 @@ export function formatDayTime(d: Date, tz: string | null): string {
 }
 
 export function zoneLabel(tz: string | null, at: Date): string {
+  // A longitude zone guessed at sea (tzFromCoords.ts): "UTC−2", not the reversed Etc/GMT+2 or "GMT-2".
+  if (tz?.startsWith('Etc/GMT')) return offsetName(tz);
   const name = new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, timeZoneName: 'short' })
     .formatToParts(at)
     .find((p) => p.type === 'timeZoneName')?.value;

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { describeAurora, fetchNwsAlerts, parseAuroraAt, type EarthquakeEvent } from '@esi/core';
 import { moonState, sunDay } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
-import { PlacePicker, usePlace } from '../components/PlacePicker';
+import { PlacePicker, useGuessedZone, usePlace } from '../components/PlacePicker';
 import { LoadingBlock } from '../components/States';
 import { WhenVisible } from '../components/WhenVisible';
 import { useEarthquakeFeed, type FeedState } from '../hooks/useEarthquakeFeed';
@@ -27,6 +27,7 @@ import {
   zoneFrom,
 } from '../lib/myPlaces';
 import { formatClock, startOfLocalDay, zoneLabel, type Place } from '../lib/places';
+import { offsetName } from '../lib/tzFromCoords';
 import { loadSaved, MAX_SAVED, onSavedChange, storeSaved, type SavedPlace } from '../lib/savedPlaces';
 import { FORECAST_QUERY, parseForecast, SKY_ICON, type Sky } from '../lib/worldWeather';
 
@@ -111,8 +112,10 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
     key,
   );
 
-  // A built-in city knows its time zone; for other places the forecast's answer is used once it arrives.
-  const tz = place.tz ?? weather.data?.tz ?? null;
+  // A built-in city knows its time zone; for other places the forecast's answer is used once it arrives,
+  // and until then (or if the forecast fails) a zone guessed from the coordinates.
+  const guessed = useGuessedZone(place);
+  const tz = place.tz ?? weather.data?.tz ?? guessed.tz ?? null;
   const sky = useMemo(() => {
     const sun = sunDay(place.lat, place.lon, startOfLocalDay(now, tz));
     const dark = tonightWindow(place.lat, place.lon, tz, now);
@@ -126,10 +129,17 @@ function PlaceCard({ place, nowMs, quakes, controls }: { place: Place; nowMs: nu
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [quakes.data, place.lat, place.lon, Math.floor(nowMs / 600_000)],
   );
-  const links = cardLinks(place, tz);
+  const links = cardLinks(place, place.tz ?? weather.data?.tz ?? null);
   const headingId = `card-${key.replace(/[^0-9a-z]/gi, '-')}`;
   const clock = (d: Date | null) => formatClock(d, tz);
-  const zone = tz ? zoneLabel(tz, now) : `${zoneLabel(null, now)}, your device's time zone`;
+  const g = !place.tz && !weather.data?.tz ? guessed.zoneGuess : undefined;
+  const zone = !tz
+    ? `${zoneLabel(null, now)}, your device's time zone`
+    : g?.how === 'longitude'
+      ? `${offsetName(tz)}, approximate`
+      : g && g.how !== 'city'
+        ? `${zoneLabel(tz, now)}, a guess from ${g.city}`
+        : zoneLabel(tz, now);
 
   return (
     <article aria-labelledby={headingId} className="rounded-md border border-border p-4" data-place-card={place.name}>
