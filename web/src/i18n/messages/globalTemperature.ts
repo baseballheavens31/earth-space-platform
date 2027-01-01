@@ -127,7 +127,7 @@ const es: GlobalTempMessages = {
   faq: [
     {
       q: '¿Es este el año más caluroso registrado?',
-      a: 'El gráfico muestra la temperatura global de este año hasta ahora frente a cada año desde 1940. Los diez años más cálidos registrados han sido todos en la última década aproximadamente, y 2024 fue el primer año natural con más de 1,5 °C por encima de la media preindustrial.',
+      a: 'El recuadro de arriba compara lo que va de año con el mismo periodo de cada año desde 1850, y el gráfico muestra cada año completo. Los diez años más cálidos registrados han sido todos en la última década aproximadamente. En el registro de la NOAA, 2024 quedó unos 1,46 °C por encima de la media de 1850–1900; el registro europeo Copernicus lo situó en unos 1,6 °C, el primer año natural por encima de 1,5 °C en un registro importante.',
     },
     {
       q: '¿Qué es el límite de 1,5 °C?',
@@ -182,7 +182,7 @@ const pt: GlobalTempMessages = {
   faq: [
     {
       q: 'Este é o ano mais quente já registrado?',
-      a: 'O gráfico mostra a temperatura global deste ano até agora comparada com cada ano desde 1940. Os dez anos mais quentes já registrados aconteceram todos mais ou menos na última década, e 2024 foi o primeiro ano civil mais de 1,5 °C acima da média pré-industrial.',
+      a: 'O quadro acima compara o ano até agora com o mesmo período de cada ano desde 1850, e o gráfico mostra cada ano completo. Os dez anos mais quentes já registrados aconteceram todos mais ou menos na última década. No registro da NOAA, 2024 ficou cerca de 1,46 °C acima da média de 1850–1900; o registro europeu Copernicus o colocou em cerca de 1,6 °C, o primeiro ano civil acima de 1,5 °C em um registro importante.',
     },
     {
       q: 'O que é o limite de 1,5 °C?',
@@ -237,7 +237,7 @@ const de: GlobalTempMessages = {
   faq: [
     {
       q: 'Ist dieses Jahr das wärmste seit Messbeginn?',
-      a: 'Die Grafik zeigt die globale Temperatur dieses Jahres bisher im Vergleich zu jedem Jahr seit 1940. Die zehn wärmsten Jahre seit Messbeginn liegen alle etwa im letzten Jahrzehnt, und 2024 war das erste Kalenderjahr mehr als 1,5 °C über dem vorindustriellen Mittel.',
+      a: 'Der Kasten oben vergleicht das bisherige Jahr mit demselben Zeitraum jedes Jahres seit 1850, die Grafik zeigt jedes volle Jahr. Die zehn wärmsten Jahre seit Messbeginn liegen alle etwa im letzten Jahrzehnt. Im Datensatz der NOAA lag 2024 etwa 1,46 °C über dem Mittel von 1850–1900; der europäische Copernicus-Datensatz kam auf etwa 1,6 °C, das erste Kalenderjahr über 1,5 °C in einem großen Datensatz.',
     },
     {
       q: 'Was bedeutet die 1,5-Grad-Grenze?',
@@ -292,7 +292,7 @@ const fr: GlobalTempMessages = {
   faq: [
     {
       q: 'Cette année est-elle la plus chaude jamais mesurée ?',
-      a: 'Le graphique montre la température mondiale de cette année jusqu’ici par rapport à chaque année depuis 1940. Les dix années les plus chaudes jamais mesurées se situent toutes à peu près dans la dernière décennie, et 2024 a été la première année civile à plus de 1,5 °C au-dessus de la moyenne préindustrielle.',
+      a: 'L’encadré ci-dessus compare l’année en cours avec la même période de chaque année depuis 1850, et le graphique montre chaque année complète. Les dix années les plus chaudes jamais mesurées se situent toutes à peu près dans la dernière décennie. Dans la série de la NOAA, 2024 était environ 1,46 °C au-dessus de la moyenne de 1850–1900 ; la série européenne Copernicus l’a placée à environ 1,6 °C, la première année civile au-dessus de 1,5 °C dans une grande série.',
     },
     {
       q: 'Qu’est-ce que la limite de 1,5 °C ?',

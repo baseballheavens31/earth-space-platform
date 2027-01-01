@@ -187,7 +187,7 @@ const en: CityMessages = {
   listTitle: 'Sunrise, sunset and moon phase in 989 cities',
   listDescription: () =>
     'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
-  listHeading: 'Sun, Moon and sky by city',
+  listHeading: 'Sunrise, sunset and the Moon by city',
   listLede: (n) =>
     `Sunrise, sunset, day length through the year, the Moon and the next eclipses for ${n} cities. Not on the list? Every tool on this site also works for any place you choose.`,
   find: 'Find a city or country',

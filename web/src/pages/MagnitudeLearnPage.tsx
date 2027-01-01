@@ -8,6 +8,8 @@ import { useI18n } from '../i18n/useLocale';
 import { MAGNITUDE_MESSAGES } from '../i18n/messages/magnitude';
 import { HOME, LocalFaq, SiteLink } from '../i18n/batches/t05Ui';
 
+const QUAKE_TERMS = new Set(MAGNITUDE_MESSAGES.es.terms.map((t) => t.slug));
+
 export default function MagnitudeLearnPage() {
   const { locale } = useI18n();
   const m = MAGNITUDE_MESSAGES[locale];
@@ -19,7 +21,8 @@ export default function MagnitudeLearnPage() {
     range: en ? c.rangeLabel : m.classRows[c.id as keyof typeof m.classRows][0],
     effects: en ? c.typicalEffects : m.classRows[c.id as keyof typeof m.classRows][1],
   }));
-  const terms = en ? GLOSSARY.filter((g) => !g.topic) : m.terms;
+  // Earthquake terms only, the same entries the translated pages list (weather and sky terms have their own pages).
+  const terms = en ? GLOSSARY.filter((g) => QUAKE_TERMS.has(g.slug)) : m.terms;
   return (
     <div className="max-w-5xl">
       <PageHeader

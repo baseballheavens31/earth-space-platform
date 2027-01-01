@@ -109,6 +109,20 @@ export const EARTH: Record<string, Faq[]> = {
       a: 'A magnitude 6 releases roughly the energy of the Hiroshima bomb, about 15,000 tons of TNT. Each step up multiplies that by about 32: a magnitude 7 is about 32 bombs, an 8 about 1,000 and a 9 about 32,000. Most of a quake’s energy goes into breaking and heating rock, not into shaking.',
     },
   ],
+  '/learn/magnitude': [
+    {
+      q: 'Is magnitude the same as the Richter scale?',
+      a: 'Not quite. Charles Richter’s 1935 scale was the first magnitude scale, built for small and moderate quakes in California, and it stops growing (saturates) above about magnitude 7. Agencies now give moment magnitude (Mw) for medium and large quakes; it was set up to match Richter’s numbers where both work, so news reports that say “Richter” are usually quoting a moment magnitude.',
+    },
+    {
+      q: 'What is the difference between magnitude and intensity?',
+      a: 'Magnitude is one number for the earthquake at its source. Intensity, written in Roman numerals on the Modified Mercalli scale, is how strongly the ground shook at one place, so a single quake has many intensities. See what people felt near you on [did you feel it](/did-you-feel-it).',
+    },
+    {
+      q: 'Why did an earthquake’s magnitude change after it was first reported?',
+      a: 'The first number is an automatic estimate made within minutes from the nearest stations. As recordings from farther away arrive and seismologists review them, the magnitude is recalculated, often by a few tenths and sometimes more for the largest quakes.',
+    },
+  ],
   '/did-you-feel-it': [
     {
       q: 'Why should I report an earthquake I felt?',

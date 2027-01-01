@@ -264,7 +264,7 @@ export const WEATHER: Record<string, Faq[]> = {
   '/global-temperature': [
     {
       q: 'Is this the hottest year on record?',
-      a: 'The chart shows the global temperature this year so far against every year since 1940. The ten warmest years on record have all come in the last decade or so, and 2024 was the first calendar year more than 1.5 °C above the pre-industrial average.',
+      a: 'The box above ranks this year so far against the same stretch of every year since 1850, and the chart shows every full year. The ten warmest years on record have all come in the last decade or so. In NOAA’s record 2024 was about 1.46 °C above the 1850–1900 average; Europe’s Copernicus record put it at about 1.6 °C, the first calendar year above 1.5 °C in a major record.',
     },
     {
       q: 'What is the 1.5 °C limit?',

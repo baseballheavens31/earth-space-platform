@@ -326,7 +326,7 @@ export const SPACE: Record<string, Faq[]> = {
   '/planet-weight-age': [
     {
       q: 'How much would I weigh on Mars?',
-      a: 'About 38% of your weight on Earth, because Mars’s surface gravity is 0.38 g. On the Moon you would weigh about 17%, and on Jupiter, if it had a surface, about 2.5 times as much.',
+      a: 'About 38% of your weight on Earth, because Mars’s surface gravity is 0.38 g. On the Moon you would weigh about a sixth (16.5%), and at Jupiter’s cloud tops about 2.4 times as much.',
     },
     {
       q: 'How old would I be on other planets?',

@@ -176,7 +176,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/iss-tracker',
     title: 'ISS tracker: live map and when to see it',
     description:
-      "When the International Space Station and China's Tiangong pass over your location in the next ten days, which passes you can see, and calendar reminders.",
+      "Where the ISS and China's Tiangong are now on a live map, when they pass over your location in the next ten days, which passes you can see, and reminders.",
   },
   {
     path: '/learn/magnitude',
