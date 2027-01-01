@@ -157,7 +157,7 @@ export default function OceanBuoysPage() {
           temperature is measured near the surface.
         </p>
         <p className="mt-3">
-          For tides at the shore see <Link to="/tide-times">tide times</Link>, and for the bigger picture the{' '}
+          For tides at the shore see your local official tide tables, and for the bigger picture the{' '}
           <Link to="/oceans">ocean conditions page</Link>.
         </p>
         <p className="mt-3 text-sm text-muted">
