@@ -76,7 +76,15 @@ export const TOOLS: Record<string, Faq[]> = {
   '/learn': [
     {
       q: 'Are these quizzes free?',
-      a: 'Yes. Every quiz and explainer is free, with no sign-up. Scores are kept only in your browser.',
+      a: 'Yes. Every quiz and explainer is free, with no sign-up. Your answers and score stay on the page: they are not saved or sent anywhere.',
+    },
+    {
+      q: 'Where do the answers come from?',
+      a: 'Each question is written for this site and checked against agency and research sources such as the USGS, NOAA, NASA and the Smithsonian. Every answer says why, and most link to the page here that goes deeper, often with live data for your place.',
+    },
+    {
+      q: 'Can I use the quizzes in class?',
+      a: 'Yes. Each quiz has its own link (the address changes when you pick one), so you can share it with a class. The [lesson plans for teachers](/for-teachers) build activities around the same pages.',
     },
   ],
   '/planetary-science': [

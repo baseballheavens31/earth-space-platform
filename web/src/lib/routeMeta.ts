@@ -126,7 +126,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/air-quality',
-    title: 'US air quality today: AirNow AQI, alerts and smoke map',
+    // No "AirNow" in the title: monitor readings show only once the AIRNOW_API_KEY Supabase secret is set, a
+    // server secret the build cannot see. Until then the AQI is the CAMS model. Put AirNow back once it is live.
+    title: 'US air quality today: AQI forecast, alerts and smoke map',
     description:
       'Air quality at your place now and for the next days, the best hours to be outside, US air alerts, a smoke and haze map, and what each AQI level means.',
   },
@@ -264,9 +266,10 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/learn',
-    title: 'Earth and space quizzes and explainers',
+    // The counts are checked against data/quizzes.ts by quizzes.test.ts.
+    title: 'Earth and space quizzes: 120+ questions, every answer explained',
     description:
-      'Quick quizzes on earthquakes, seasons, the Moon and eclipses, space weather and storms, with every answer explained, plus plain-language guides.',
+      '12 free quizzes on earthquakes, volcanoes, weather, climate, oceans, the Moon, planets, stars and spaceflight, each answer explained and linked to learn more.',
   },
   {
     path: '/for-teachers',
@@ -1165,6 +1168,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: '/coverage',
     title: 'What is covered today',
     description: 'The honest status of all 20 planned science divisions: what is live, what is partly live and what is planned.',
+    // An internal status list (final audit, score 2): useful from /about, but nothing anyone searches for.
+    noindex: true,
   },
   {
     path: '/about',

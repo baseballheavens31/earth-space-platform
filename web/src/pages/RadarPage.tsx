@@ -10,19 +10,11 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { parseRadarTimes, pickFrames } from '../lib/batch1';
 import { RADAR_BASE } from '../lib/config';
+import { bandRate, RADAR_BANDS } from '../lib/radarScale';
 
 const loadRasterMap = () => import('../components/RasterMap');
 const RasterMap = lazy(loadRasterMap);
 const LAYER = 'conus/conus_bref_qcd';
-// NWS reflectivity colour scale, light to heavy.
-const SCALE = [
-  ['#04e9e7', 'Very light'],
-  ['#01c501', 'Light'],
-  ['#fdf802', 'Moderate'],
-  ['#fd9500', 'Heavy'],
-  ['#fd0000', 'Very heavy'],
-  ['#f800fd', 'Hail likely'],
-] as const;
 
 const wmsUrl = (time: string) =>
   `${RADAR_BASE}/${LAYER.split('/')[0]}/${LAYER.split('/')[1]}/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=${LAYER.split('/')[1]}&CRS=EPSG:3857&STYLES=&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}&TIME=${encodeURIComponent(time)}`;
@@ -121,21 +113,82 @@ export default function RadarPage() {
               </Suspense>
             </WhenVisible>
           </div>
-          <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label="Radar colours">
-            {SCALE.map(([c, label]) => (
-              <li key={c} className="flex items-center gap-1.5">
-                <span className="inline-block h-3 w-5 rounded-sm" style={{ background: c }} aria-hidden="true" />
-                {label}
+          <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm" aria-label="Radar colours, light to heavy">
+            {RADAR_BANDS.map((b) => (
+              <li key={b.colour} className="flex items-center gap-1.5">
+                <span className="inline-flex overflow-hidden rounded-sm" aria-hidden="true">
+                  {b.swatches.map((c) => (
+                    <span key={c} className="inline-block h-3 w-2.5" style={{ background: c }} />
+                  ))}
+                </span>
+                {b.colour}: {b.to === null ? `${b.from}+` : b.to === b.from ? b.from : `${b.from}–${b.to}`} dBZ
               </li>
             ))}
           </ul>
+          <p className="mt-1 text-sm">
+            <a href="#radar-key">What the colours mean</a>
+          </p>
         </section>
       )}
+
+      <section aria-labelledby="radar-key" className="mt-12">
+        <h2 id="radar-key" className="text-2xl">
+          Radar colours: what they mean
+        </h2>
+        <p className="mt-3 max-w-prose">
+          The colours are reflectivity in dBZ, on the standard National Weather Service scale: each step of 5 dBZ is one shade. The rain rates are rough (they
+          assume ordinary raindrops) and are rates while it lasts, not totals.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[36rem] text-left text-sm">
+            <caption className="sr-only">Radar colour key: colour, reflectivity, what it usually means and the rain rate</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-3">
+                  Colour
+                </th>
+                <th scope="col" className="py-2 pr-3">
+                  Reflectivity
+                </th>
+                <th scope="col" className="py-2 pr-3">
+                  What it usually is
+                </th>
+                <th scope="col" className="py-2">
+                  Rain rate
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {RADAR_BANDS.map((b) => (
+                <tr key={b.colour} className="border-b border-border align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">
+                    <span className="flex items-center gap-2">
+                      <span className="inline-flex shrink-0 overflow-hidden rounded-sm border border-border" aria-hidden="true">
+                        {b.swatches.map((c) => (
+                          <span key={c} className="inline-block h-4 w-3" style={{ background: c }} />
+                        ))}
+                      </span>
+                      {b.colour}
+                    </span>
+                  </th>
+                  <td className="py-2 pr-3 tabular-nums">{b.to === null ? `${b.from} dBZ and over` : b.to === b.from ? `${b.from} dBZ` : `${b.from} to ${b.to} dBZ`}</td>
+                  <td className="py-2 pr-3">{b.meaning}</td>
+                  <td className="py-2">{bandRate(b)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-prose text-sm text-muted">
+          Rates from the Marshall–Palmer relation that NOAA’s JetStream guide uses for its reflectivity table. Big drops, hail and wet snow make the radar read
+          high; dry snow and drizzle make it read low.
+        </p>
+      </section>
 
       <section className="mt-12 max-w-prose">
         <h2 className="text-2xl">Reading the radar</h2>
         <p className="mt-3">
-          Radar shows how strongly rain, snow or hail reflects the beam (reflectivity). Greens are light rain or snow, yellows and oranges heavier rain, reds very
+          Radar shows how strongly rain, snow or hail reflects the beam (reflectivity). The key above gives each colour. Greens are light rain or snow, yellows and oranges heavier rain, reds very
           heavy rain and storms, and pinks often hail. Light drizzle and snow far from a radar can be missed, and the beam can pick up birds, bugs or dust as faint
           speckles on clear days.
         </p>
