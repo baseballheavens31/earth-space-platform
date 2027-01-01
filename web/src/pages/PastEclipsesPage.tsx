@@ -4,12 +4,19 @@ import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { FIRST_YEAR, pastEclipses, spoken, type PastEclipse, type PastLunar, type PastSolar } from '../lib/pastEclipses';
-
-const KIND = { total: 'Total', annular: 'Annular', partial: 'Partial', penumbral: 'Penumbral' } as const;
+import { FIRST_YEAR, pastEclipses, type PastEclipse, type PastLunar, type PastSolar } from '../lib/pastEclipses';
+import { alternates } from '../i18n/twins';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { cityName } from '../i18n/places';
+import { PAST_ECLIPSES_MESSAGES } from '../i18n/messages/pastEclipses';
+import { clockTime, listOf, longDate } from '../i18n/batches/t07Format';
+import { T07Faq } from '../i18n/batches/T07Faq';
 
 export default function PastEclipsesPage() {
-  usePageTitle('Past eclipses seen from my city since 1950');
+  const { locale, f } = useI18n();
+  const m = PAST_ECLIPSES_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
   const nowMs = useNow(24 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
@@ -22,8 +29,10 @@ export default function PastEclipsesPage() {
     return () => clearTimeout(id);
   }, [place.lat, place.lon, day]);
   const tz = place.tz ?? undefined;
-  const fmt = (d: Date) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: tz }).format(d);
-  const clock = (d: Date) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d);
+  const fmt = (d: Date) => longDate(d, locale, tz);
+  const clock = (d: Date) => clockTime(d, locale, tz);
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
+  const link = (en: string) => alternates(en)[locale] ?? en;
   const all = rows ?? [];
   const solar = all.filter((r): r is PastSolar => r.body === 'solar');
   const lunar = all.filter((r): r is PastLunar => r.body === 'lunar');
@@ -33,60 +42,61 @@ export default function PastEclipsesPage() {
 
   const solarDetail = (r: PastSolar) => {
     const parts: string[] = [];
-    if (r.centralSeconds !== null) parts.push(`${r.kind === 'total' ? 'Totality' : 'The ring of fire'} lasted ${spoken(r.centralSeconds)} here.`);
+    if (r.centralSeconds !== null) parts.push(m.centralLasted(r.kind, m.spoken(r.centralSeconds)));
     parts.push(
-      `${r.start.up ? `Began ${clock(r.start.time)}` : 'The Sun rose already eclipsed'}, ${r.peak.up ? `greatest at ${clock(r.peak.time)} with the Sun ${Math.round(r.peak.altitude)}° up` : 'greatest while the Sun was still below the horizon'}, ${r.end.up ? `ended ${clock(r.end.time)}` : 'and the Sun set before it ended'}.`,
+      m.solarTimes(
+        r.start.up ? clock(r.start.time) : null,
+        r.peak.up ? { time: clock(r.peak.time), alt: Math.round(r.peak.altitude) } : null,
+        r.end.up ? clock(r.end.time) : null,
+      ),
     );
     return parts.join(' ');
   };
   const lunarDetail = (r: PastLunar) => {
     const parts: string[] = [];
-    if (r.totalSeconds !== null) parts.push(`Totality lasted ${spoken(r.totalSeconds)}.`);
-    parts.push(r.altitude > 0 ? `Greatest at ${clock(r.date)}, Moon ${Math.round(r.altitude)}° up.` : `Greatest at ${clock(r.date)}, with the Moon below the horizon.`);
-    if (r.visibility === 'part') parts.push('The Moon rose or set during it, so only part could be seen.');
+    if (r.totalSeconds !== null) parts.push(m.lunarTotal(m.spoken(r.totalSeconds)));
+    parts.push(m.lunarPeak(clock(r.date), r.altitude > 0 ? Math.round(r.altitude) : null));
+    if (r.visibility === 'part') parts.push(m.lunarPart);
     return parts.join(' ');
   };
 
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Eclipses', to: '/eclipses' }, { label: 'Past eclipses' }]}
-        title="Past eclipses seen from my city"
-        lede="Every solar eclipse that touched your location and every lunar eclipse visible from it since 1950, with the local times, how much of the Sun was covered and how high it stood, from the one you might remember last year back to your grandparents’ day."
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.eclipsesCrumb, to: link('/eclipses') }, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
-      {!rows && <p className="mt-6" role="status">Working out {now.getUTCFullYear() - FIRST_YEAR} years of eclipses…</p>}
+      {!rows && <p className="mt-6" role="status">{m.working(now.getUTCFullYear() - FIRST_YEAR)}</p>}
       {rows && (
         <>
           <section aria-labelledby="sum-heading" aria-live="polite" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
             <h2 id="sum-heading" className="text-2xl">
-              {solar.length} solar and {lunar.length} lunar eclipses seen from {place.name} since {FIRST_YEAR}
+              {m.heading(solar.length, lunar.length, placeName, FIRST_YEAR)}
             </h2>
             {solar[0] && (
-              <p className="mt-2">
-                Last solar eclipse: {fmt(solar[0].date)}, {KIND[solar[0].kind].toLowerCase()}, {Math.round(solar[0].obscuration * 100)}% of the Sun covered
-                {solar[0].peak.up ? '' : ' (at its greatest, below the horizon)'}.
-              </p>
+              <p className="mt-2">{m.lastSolar(fmt(solar[0].date), solar[0].kind, f.pct(solar[0].obscuration), solar[0].peak.up)}</p>
             )}
             {lunar[0] && (
-              <p className="mt-2">
-                Last lunar eclipse: {fmt(lunar[0].date)}, {KIND[lunar[0].kind].toLowerCase()}
-                {lastTotalLunar && lastTotalLunar !== lunar[0] ? `; last total lunar eclipse: ${fmt(lastTotalLunar.date)}` : ''}.
-              </p>
+              <p className="mt-2">{m.lastLunar(fmt(lunar[0].date), lunar[0].kind, lastTotalLunar && lastTotalLunar !== lunar[0] ? fmt(lastTotalLunar.date) : null)}</p>
             )}
             <p className="mt-2">
               {central.length
-                ? `Total or annular solar eclipses here: ${central.map((t) => `${fmt(t.date)} (${t.kind})`).join(', ')}.`
-                : `No total or annular solar eclipse has passed over ${place.name} since ${FIRST_YEAR}.`}{' '}
-              <Link to="/eclipses">See the next eclipses</Link>.
+                ? m.central(
+                    central.map((t) => ({ date: fmt(t.date), kind: t.kind })),
+                    (items) => listOf(items, locale),
+                  )
+                : m.noCentral(placeName, FIRST_YEAR)}{' '}
+              <Link to={link('/eclipses')}>{m.nextLink}</Link>.
             </p>
           </section>
 
-          <div role="group" aria-label="Show" className="mt-8 flex flex-wrap gap-2">
+          <div role="group" aria-label={m.show} className="mt-8 flex flex-wrap gap-2">
             {(['all', 'solar', 'lunar'] as const).map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={`rounded-lg border px-3 py-1.5 ${kind === k ? 'border-accent bg-surface font-medium' : 'border-border'}`}>
-                {k === 'all' ? 'All' : k === 'solar' ? 'Solar' : 'Lunar'}
+                {m.filters[k]}
               </button>
             ))}
           </div>
@@ -96,32 +106,29 @@ export default function PastEclipsesPage() {
                 <span className="tabular-nums">{fmt(r.date)}</span>
                 <span>
                   <span className="font-medium">
-                    {KIND[r.kind]} {r.body} eclipse{r.body === 'solar' ? `, ${Math.round(r.obscuration * 100)}% of the Sun covered` : ''}
+                    {m.row(r.kind, r.body, r.body === 'solar' ? f.pct(r.obscuration) : '')}
                   </span>
                   <span className="block text-sm text-muted">{r.body === 'solar' ? solarDetail(r) : lunarDetail(r)}</span>
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted">Times are local time in {place.name}{place.tz ? '' : ' (shown in your device’s time zone)'}.</p>
+          <p className="mt-3 text-sm text-muted">{m.timesNote(placeName, !place.tz)}</p>
         </>
       )}
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">How rare are they?</h2>
+        <h2 className="text-2xl">{m.rareHeading}</h2>
+        <p className="mt-3">{m.rare}</p>
         <p className="mt-3">
-          Any one spot sees a partial solar eclipse every few years, but a total solar eclipse only about once every 375 years on average. Lunar eclipses are far
-          easier to catch: anyone on the night side of Earth can see one, so most places see one every year or two.
+          {m.seeBefore}
+          <Link to={link('/eclipses')}>{m.seeLink}</Link>
+          {m.seeAfter}
         </p>
-        <p className="mt-3">
-          See what is coming on <Link to="/eclipses">upcoming eclipses</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Computed in your browser with astronomy-engine, which matches NASA’s eclipse catalogue to within a couple of minutes. Solar eclipses count if any part of
-          the Sun was covered while it was up; the share covered is at the moment of greatest eclipse. Lunar eclipses count if the Moon was up during the partial
-          or total phase (for penumbral eclipses, the faint penumbral phase).
-        </p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      {locale !== 'en' && <T07Faq heading={m.faqHeading} items={m.faq} />}
+      <LocaleNote />
     </div>
   );
 }
