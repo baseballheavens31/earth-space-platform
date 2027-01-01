@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { lazyPage, type LazyPage } from './lib/lazyPage';
 import Home from './pages/Home';
+import { batchRoutes, T11_TWINS } from './i18n/batches/t11';
 import NotFound from './pages/NotFound';
 
 // Every page but the home page is its own download, so a visitor only pays for what they open.
@@ -532,6 +533,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['coverage', CoveragePage],
   ['methodology', MethodologyPage],
 ];
+// translation batches
+ROUTES.push(...batchRoutes(T11_TWINS, ROUTES));
 
 /** Preload the code for the page at this address (no-op for the home page and unknown addresses). */
 export function preloadRoute(pathname: string): Promise<void> {

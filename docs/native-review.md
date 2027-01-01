@@ -12,7 +12,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Nunca mires al Sol sin protección adecuada para los ojos, aunque esté casi todo cubierto: la parte descubierta puede quemar la retina sin causar dolor. Usa gafas de eclipse o un visor que cumpla la norma ISO 12312-2, o mira la imagen del Sol proyectada a través de un agujero pequeño. Las gafas de sol normales no protegen. | ☐ |
 | Brazilian Portuguese | Nunca olhe para o Sol sem proteção adequada para os olhos, mesmo com quase todo ele coberto: a parte descoberta pode queimar a retina sem causar dor. Use óculos de eclipse ou um visor que atenda à norma ISO 12312-2, ou veja a imagem do Sol projetada por um furinho. Óculos de sol comuns não protegem. | ☐ |
-| German | Schau nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutze eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachte das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
+| German | Schauen Sie nie ohne geeigneten Augenschutz in die Sonne, auch wenn sie fast ganz bedeckt ist: Der unbedeckte Teil kann die Netzhaut verbrennen, ohne dass es schmerzt. Nutzen Sie eine Finsternisbrille oder einen Handbetrachter nach der Norm ISO 12312-2, oder betrachten Sie das Sonnenbild, das durch ein kleines Loch projiziert wird. Normale Sonnenbrillen schützen nicht. | ☐ |
 | French | Ne regardez jamais le Soleil sans protection adaptée, même presque entièrement caché : la partie visible peut brûler la rétine sans aucune douleur. Utilisez des lunettes d’éclipse ou une visionneuse conformes à la norme ISO 12312-2, ou regardez l’image du Soleil projetée à travers un petit trou. Les lunettes de soleil ordinaires ne protègent pas. | ☐ |
 
 ## Eclipse: only during totality
@@ -56,7 +56,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Un eclipse de Luna se puede mirar a simple vista, con prismáticos o con telescopio, sin ningún peligro. Busca un lugar con buena vista de la Luna; un cielo oscuro ayuda poco, porque la Luna brilla hasta la fase más oscura. | ☐ |
 | Brazilian Portuguese | Um eclipse lunar pode ser visto a olho nu, com binóculos ou com telescópio, sem nenhum perigo. Procure um lugar com boa vista da Lua; céu escuro ajuda pouco, porque a Lua brilha até a fase mais escura. | ☐ |
-| German | Eine Mondfinsternis kannst du gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Such dir einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
+| German | Eine Mondfinsternis können Sie gefahrlos mit bloßem Auge, mit dem Fernglas oder dem Teleskop beobachten. Suchen Sie sich einen Platz mit freiem Blick auf den Mond; ein dunkler Himmel hilft nur wenig, weil der Mond bis zur dunkelsten Phase hell bleibt. | ☐ |
 | French | Une éclipse de Lune s’observe sans aucun danger à l’œil nu, aux jumelles ou au télescope. Trouvez un endroit d’où la Lune est bien visible ; un ciel noir aide peu, car la Lune reste brillante jusqu’à la phase la plus sombre. | ☐ |
 
 ## Eclipse list pages: safety paragraph
@@ -65,7 +65,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsEclipsesPage.tsx) | ☐ |
 | Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com óculos de sol comuns, binóculos ou o celular: até uma borda fina de Sol pode danificar a visão. Use óculos de eclipse que atendam à norma ISO 12312-2 ou projete a imagem por um furinho. Só durante os minutos de totalidade de um eclipse total é seguro olhar sem proteção, e é preciso colocá-la de volta assim que o Sol reaparece. Eclipses da Lua podem ser vistos sem nenhuma proteção, de toda a metade da Terra onde é noite. | ☐ |
-| German | Schau nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutze eine Finsternisbrille nach der Norm ISO 12312-2 oder projiziere das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit normaler Sonnenbrille, Fernglas oder Handy: Schon ein schmaler Rand der Sonne kann die Augen schädigen. Nutzen Sie eine Finsternisbrille nach der Norm ISO 12312-2 oder projizieren Sie das Bild durch ein kleines Loch. Nur während der Minuten der Totalität einer totalen Finsternis darf man ohne Schutz hinsehen, und sobald die Sonne zurückkehrt, muss der Schutz wieder aufgesetzt werden. Mondfinsternisse kann man ohne jeden Schutz beobachten, von der ganzen Erdhälfte aus, auf der es Nacht ist. | ☐ |
 | French | Ne regardez jamais directement le Soleil, ni avec des lunettes de soleil ordinaires, ni aux jumelles, ni avec un téléphone : même un mince croissant de Soleil peut abîmer la vue. Utilisez des lunettes d’éclipse conformes à la norme ISO 12312-2 ou projetez l’image à travers un petit trou. Ce n’est que pendant les minutes de totalité d’une éclipse totale qu’on peut regarder sans protection, et il faut la remettre dès que le Soleil réapparaît. Les éclipses de Lune s’observent sans aucune protection, depuis toute la moitié de la Terre où il fait nuit. | ☐ |
 
 ## Widget: eclipse glasses line
@@ -85,7 +85,7 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | (hand-written in web/src/pages/es/EsTerremotosPage.tsx) | ☐ |
 | Brazilian Portuguese | No mundo acontecem em média cerca de 15 terremotos de magnitude 7 ou mais por ano. Ninguém consegue prever o dia e o lugar de um terremoto. Se sentir um tremor forte, siga as orientações da Defesa Civil. | ☐ |
-| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn du ein starkes Beben spürst, folge den Anweisungen des Katastrophenschutzes. | ☐ |
+| German | Weltweit gibt es im Schnitt etwa 15 Beben der Stärke 7 oder mehr pro Jahr. Tag und Ort eines bestimmten Bebens kann niemand vorhersagen. Wenn Sie ein starkes Beben spüren, folgen Sie den Anweisungen des Katastrophenschutzes. | ☐ |
 | French | Il se produit en moyenne une quinzaine de séismes de magnitude 7 ou plus par an dans le monde. Personne ne peut prédire le jour et le lieu d’un séisme. Si vous ressentez une forte secousse, suivez les consignes de la protection civile. | ☐ |
 
 ## Earthquakes: tsunami note
@@ -148,14 +148,14 @@ For each language, check that the wording is natural, correct for the audience (
 
 ## Site: not an official warning system
 
-**English:** Working title. Not an official warning system. In an emergency, follow your local authorities.
+**English:** Not an official warning system. In an emergency, follow your local authorities.
 
 | Language | Text | Reviewed |
 | --- | --- | --- |
-| Spanish | Nombre provisional. No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
-| Brazilian Portuguese | Nome provisório. Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
-| German | Arbeitstitel. Kein offizielles Warnsystem. Folge im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
-| French | Nom provisoire. Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
+| Spanish | No es un sistema oficial de alertas. En una emergencia, sigue las indicaciones de las autoridades locales. | ☐ |
+| Brazilian Portuguese | Não é um sistema oficial de alertas. Em uma emergência, siga as orientações das autoridades locais. | ☐ |
+| German | Kein offizielles Warnsystem. Folgen Sie im Notfall den Anweisungen der örtlichen Behörden. | ☐ |
+| French | Ce n’est pas un système d’alerte officiel. En cas d’urgence, suivez les consignes des autorités locales. | ☐ |
 
 ## Place picker: privacy
 
@@ -165,8 +165,123 @@ For each language, check that the wording is natural, correct for the audience (
 | --- | --- | --- |
 | Spanish | Tu ubicación se usa para calcular y consultar lo que muestra esta página. Este sitio no la guarda. | ☐ |
 | Brazilian Portuguese | A sua localização é usada para calcular e consultar o que esta página mostra. Este site não a armazena. | ☐ |
-| German | Dein Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
+| German | Ihr Standort wird nur verwendet, um zu berechnen und abzufragen, was diese Seite zeigt. Diese Website speichert ihn nicht. | ☐ |
 | French | Votre position sert uniquement à calculer et à rechercher ce que cette page affiche. Ce site ne la conserve pas. | ☐ |
+
+## Sun today: never look at the Sun
+
+**English:** Never look at the Sun directly or through binoculars or a telescope without a proper solar filter: it can blind you in seconds.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Nunca mires el Sol directamente, ni con prismáticos o telescopio sin un filtro solar adecuado: puede dejarte ciego en segundos. | ☐ |
+| Brazilian Portuguese | Nunca olhe diretamente para o Sol, nem com binóculos ou telescópio sem um filtro solar adequado: isso pode cegar em segundos. | ☐ |
+| German | Schauen Sie nie direkt in die Sonne, auch nicht mit Fernglas oder Teleskop ohne geeigneten Sonnenfilter: Das kann in Sekunden zur Erblindung führen. | ☐ |
+| French | Ne regardez jamais le Soleil directement, ni avec des jumelles ou un télescope sans filtre solaire adapté : vous pourriez perdre la vue en quelques secondes. | ☐ |
+
+## Sun today: FAQ, is it safe to look at the Sun
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | ¿Es seguro mirar al Sol? No. Mirar el Sol, aunque sea un momento o con gafas de sol, puede dañar la vista de forma permanente. Usa visores solares certificados o un telescopio con un filtro solar adecuado. | ☐ |
+| Brazilian Portuguese | É seguro olhar para o Sol? Não. Olhar para o Sol, mesmo por um instante ou com óculos escuros, pode causar danos permanentes aos olhos. Use visores solares certificados ou um telescópio com filtro solar adequado. | ☐ |
+| German | Ist es gefährlich, in die Sonne zu schauen? Ja. Schon ein kurzer Blick in die Sonne, auch mit Sonnenbrille, kann die Augen dauerhaft schädigen. Verwenden Sie zertifizierte Sonnenbeobachtungsbrillen oder ein Teleskop mit geeignetem Sonnenfilter. | ☐ |
+| French | Peut-on regarder le Soleil sans danger ? Non. Regarder le Soleil, même brièvement ou avec des lunettes de soleil, peut abîmer les yeux de façon définitive. Utilisez des lunettes d’observation solaire certifiées ou un télescope muni d’un filtre solaire adapté. | ☐ |
+
+## UV index: what each level means (WHO scale)
+
+**English:** Low: No protection needed for most people. Moderate: Seek shade around midday; wear a hat and sunscreen. High: Protection needed: shade, hat, sunglasses and sunscreen, and less time in the midday sun. Very high: Extra protection: avoid the midday sun and cover up. Extreme: Avoid being outside around midday; unprotected skin burns very quickly.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Bajo: La mayoría de las personas no necesita protección. Moderado: Busca la sombra en las horas centrales del día; usa sombrero y protector solar. Alto: Hace falta protección: sombra, sombrero, gafas de sol y protector solar, y menos tiempo al sol de mediodía. Muy alto: Protección extra: evita el sol de mediodía y cúbrete la piel. Extremo: Evita estar al aire libre en las horas centrales del día; la piel sin proteger se quema muy rápido. | ☐ |
+| Brazilian Portuguese | Baixo: A maioria das pessoas não precisa de proteção. Moderado: Procure a sombra perto do meio-dia; use chapéu e protetor solar. Alto: É preciso se proteger: sombra, chapéu, óculos escuros e protetor solar, e menos tempo ao sol do meio-dia. Muito alto: Proteção extra: evite o sol do meio-dia e cubra a pele. Extremo: Evite ficar ao ar livre perto do meio-dia; a pele desprotegida queima muito rápido. | ☐ |
+| German | Niedrig: Für die meisten Menschen ist kein Schutz nötig. Mäßig: Suchen Sie mittags Schatten; tragen Sie Hut und Sonnenschutzmittel. Hoch: Schutz erforderlich: Schatten, Hut, Sonnenbrille und Sonnenschutzmittel, und weniger Zeit in der Mittagssonne. Sehr hoch: Besonderer Schutz: Meiden Sie die Mittagssonne und bedecken Sie die Haut. Extrem: Bleiben Sie mittags möglichst drinnen; ungeschützte Haut verbrennt sehr schnell. | ☐ |
+| French | Faible: Aucune protection nécessaire pour la plupart des gens. Modéré: Cherchez l’ombre autour de midi ; portez un chapeau et de la crème solaire. Élevé: Protection nécessaire : ombre, chapeau, lunettes de soleil et crème solaire, et moins de temps au soleil de midi. Très élevé: Protection renforcée : évitez le soleil de midi et couvrez-vous. Extrême: Évitez de sortir autour de midi ; une peau non protégée brûle très vite. | ☐ |
+
+## UV index: time to burn, sunscreen and medicines
+
+**English:** A rough guide from the UV dose that reddens each skin type. Sunscreen used properly stretches it (SPF 30 by up to about 30 times in tests, far less in real use), and sand, water and snow shorten it. Children and anyone on light-sensitising medicines burn sooner.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Es una guía aproximada, basada en la dosis de UV que enrojece cada tipo de piel. El protector solar bien aplicado alarga ese tiempo (un FPS 30, hasta unas 30 veces en pruebas de laboratorio, mucho menos en la vida real), y la arena, el agua y la nieve lo acortan. Los niños y quienes toman medicamentos fotosensibilizantes se queman antes. | ☐ |
+| Brazilian Portuguese | É um guia aproximado, baseado na dose de UV que avermelha cada tipo de pele. O protetor solar bem aplicado aumenta esse tempo (um FPS 30, até cerca de 30 vezes em testes de laboratório, bem menos no uso real), e areia, água e neve o reduzem. Crianças e quem usa medicamentos fotossensibilizantes se queimam mais cedo. | ☐ |
+| German | Eine grobe Richtschnur aus der UV-Dosis, die jeden Hauttyp rötet. Richtig aufgetragenes Sonnenschutzmittel verlängert die Zeit (LSF 30 im Test um bis zu etwa das 30-Fache, im Alltag deutlich weniger), Sand, Wasser und Schnee verkürzen sie. Kinder und Menschen, die lichtempfindlich machende Medikamente nehmen, verbrennen schneller. | ☐ |
+| French | Un repère approximatif, tiré de la dose d’UV qui fait rougir chaque type de peau. Une crème solaire bien appliquée allonge ce temps (un indice 30 jusqu’à environ 30 fois en laboratoire, beaucoup moins en conditions réelles), et le sable, l’eau et la neige le raccourcissent. Les enfants et les personnes sous médicaments photosensibilisants brûlent plus vite. | ☐ |
+
+## UV index: burning in under 15 minutes, hazy days
+
+**English:** The UV index follows the World Health Organization scale. Fair skin can burn in under 15 minutes at a UV index of 10 or more. UV passes through light cloud, so a hazy day can still burn.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | El índice UV sigue la escala de la Organización Mundial de la Salud. Una piel clara puede quemarse en menos de 15 minutos con un índice de 10 o más. La radiación UV atraviesa las nubes finas, así que en un día con bruma también te puedes quemar. | ☐ |
+| Brazilian Portuguese | O índice UV segue a escala da Organização Mundial da Saúde. Uma pele clara pode queimar em menos de 15 minutos com índice 10 ou mais. A radiação UV atravessa nuvens finas, então mesmo num dia nublado ou com névoa dá para se queimar. | ☐ |
+| German | Der UV-Index folgt der Skala der Weltgesundheitsorganisation. Helle Haut kann bei einem UV-Index von 10 oder mehr in weniger als 15 Minuten verbrennen. UV-Strahlung dringt durch dünne Wolken, daher ist auch an einem diesigen Tag ein Sonnenbrand möglich. | ☐ |
+| French | L’indice UV suit l’échelle de l’Organisation mondiale de la santé. Une peau claire peut brûler en moins de 15 minutes à partir d’un indice de 10. Les UV traversent les nuages légers : même par temps voilé, on peut attraper un coup de soleil. | ☐ |
+
+## UV index: FAQ, sunburn on a cloudy day
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | ¿Te puedes quemar en un día nublado? Sí. Las nubes finas o dispersas dejan pasar la mayor parte de la radiación UV, y algunas incluso la aumentan al reflejarla. La previsión del índice UV tiene en cuenta las nubes. | ☐ |
+| Brazilian Portuguese | Dá para se queimar num dia nublado? Sim. Nuvens finas ou esparsas deixam passar a maior parte da radiação UV, e algumas até a aumentam ao refleti-la. A previsão do índice UV leva as nuvens em conta. | ☐ |
+| German | Kann man bei bewölktem Himmel einen Sonnenbrand bekommen? Ja. Dünne oder lückenhafte Wolken lassen den größten Teil der UV-Strahlung durch, manche verstärken sie sogar durch Reflexion. Die UV-Vorhersage berücksichtigt die Bewölkung. | ☐ |
+| French | Peut-on attraper un coup de soleil par temps nuageux ? Oui. Les nuages fins ou épars laissent passer l’essentiel des UV, et certains les renforcent même par réflexion. La prévision de l’indice UV tient compte des nuages. | ☐ |
+
+## Tsunamis: natural warnings, move to high ground
+
+**English:** Natural warnings come first. Don't wait for an official one. At the coast, if you feel strong or long shaking, see the sea pull back unusually far, or hear a loud roar from the ocean, move to high ground or inland right away, on foot if you can. Stay away until officials say it is safe: a tsunami is a series of waves, and the first is often not the largest. This page can lag official alerts; emergency alerts, sirens, radio and local officials come first.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Las señales naturales van primero. No esperes a una alerta oficial. Si estás en la costa y sientes un temblor fuerte o largo, ves que el mar se retira mucho más de lo normal u oyes un rugido fuerte que viene del océano, vete de inmediato a un lugar alto o tierra adentro, a pie si puedes. No vuelvas hasta que las autoridades digan que es seguro: un tsunami es una serie de olas, y la primera a menudo no es la mayor. Esta página puede ir por detrás de las alertas oficiales; los avisos de emergencia, las sirenas, la radio y las autoridades locales van primero. | ☐ |
+| Brazilian Portuguese | Os sinais da natureza vêm primeiro. Não espere um alerta oficial. No litoral, se você sentir um tremor forte ou demorado, vir o mar recuar muito além do normal ou ouvir um estrondo forte vindo do oceano, vá imediatamente para um lugar alto ou para o interior, a pé se puder. Só volte quando as autoridades disserem que é seguro: um tsunami é uma série de ondas, e a primeira muitas vezes não é a maior. Esta página pode ficar atrás dos alertas oficiais; alertas de emergência, sirenes, rádio e a Defesa Civil vêm primeiro. | ☐ |
+| German | Natürliche Warnzeichen zuerst. Warten Sie nicht auf eine offizielle Warnung. Wenn Sie an der Küste starke oder lange Erschütterungen spüren, sehen, dass sich das Meer ungewöhnlich weit zurückzieht, oder ein lautes Tosen vom Meer hören, gehen Sie sofort auf höher gelegenes Gelände oder landeinwärts, wenn möglich zu Fuß. Bleiben Sie fern, bis die Behörden Entwarnung geben: Ein Tsunami besteht aus mehreren Wellen, und die erste ist oft nicht die größte. Diese Seite kann hinter offiziellen Warnungen zurückliegen; Warn-Apps, Sirenen, Radio und die Behörden vor Ort gehen vor. | ☐ |
+| French | Les signes naturels passent avant tout. N’attendez pas une alerte officielle. Au bord de la mer, si vous ressentez une secousse forte ou longue, si la mer se retire anormalement loin ou si vous entendez un grondement fort venant de l’océan, gagnez immédiatement un point haut ou l’intérieur des terres, à pied si possible. Ne revenez pas avant que les autorités l’autorisent : un tsunami est une série de vagues, et la première n’est souvent pas la plus grosse. Cette page peut avoir du retard sur les alertes officielles ; les alertes d’urgence, les sirènes, la radio et les autorités locales passent en premier. | ☐ |
+
+## Tsunamis: what the alerts mean (warning, advisory, watch, information statement)
+
+**English:** Warning: A dangerous tsunami with widespread flooding is expected or possible. Move to high ground or inland now. Advisory: Strong currents and waves are expected, dangerous to anyone in or near the water. Get out of the water and away from beaches and harbours. Watch: A distant earthquake may have caused a tsunami that could reach the area. Stay alert and be ready to act. Information statement: An earthquake happened, but there is no tsunami threat, or the threat is for another part of the ocean.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Alerta (warning): Se espera o es posible un tsunami peligroso con inundaciones extensas. Vete ahora a un lugar alto o tierra adentro. Aviso (advisory): Se esperan corrientes y olas fuertes, peligrosas para quien esté en el agua o cerca de ella. Sal del agua y aléjate de las playas y los puertos. Vigilancia (watch): Un terremoto lejano puede haber causado un tsunami que podría llegar a la zona. Mantente atento y preparado para actuar. Boletín informativo (information statement): Hubo un terremoto, pero no hay amenaza de tsunami, o la amenaza es para otra parte del océano. | ☐ |
+| Brazilian Portuguese | Alerta (warning): Um tsunami perigoso, com inundação extensa, é esperado ou possível. Vá agora para um lugar alto ou para o interior. Aviso (advisory): São esperadas correntes e ondas fortes, perigosas para quem está na água ou perto dela. Saia da água e afaste-se das praias e dos portos. Vigilância (watch): Um terremoto distante pode ter causado um tsunami que pode chegar à região. Fique atento e pronto para agir. Boletim informativo (information statement): Houve um terremoto, mas não há ameaça de tsunami, ou a ameaça é para outra parte do oceano. | ☐ |
+| German | Warnung (warning): Ein gefährlicher Tsunami mit großflächigen Überflutungen wird erwartet oder ist möglich. Gehen Sie jetzt auf höheres Gelände oder landeinwärts. Hinweis (advisory): Starke Strömungen und Wellen werden erwartet, gefährlich für alle im oder am Wasser. Verlassen Sie das Wasser und halten Sie sich von Stränden und Häfen fern. Vorwarnung (watch): Ein entferntes Erdbeben könnte einen Tsunami ausgelöst haben, der das Gebiet erreichen könnte. Bleiben Sie aufmerksam und handlungsbereit. Informationsmeldung (information statement): Es gab ein Erdbeben, aber keine Tsunami-Gefahr, oder die Gefahr betrifft einen anderen Teil des Ozeans. | ☐ |
+| French | Alerte (warning): Un tsunami dangereux avec des inondations étendues est attendu ou possible. Gagnez maintenant un point haut ou l’intérieur des terres. Avis (advisory): De forts courants et des vagues sont attendus, dangereux pour toute personne dans l’eau ou à proximité. Sortez de l’eau et éloignez-vous des plages et des ports. Veille (watch): Un séisme lointain a peut-être provoqué un tsunami qui pourrait atteindre la zone. Restez attentif et prêt à agir. Bulletin d’information (information statement): Un séisme a eu lieu, mais il n’y a pas de menace de tsunami, ou la menace concerne une autre partie de l’océan. | ☐ |
+
+## Tsunamis: alert level names
+
+**English:** Tsunami warning; Tsunami advisory; Tsunami watch; Tsunami threat message; Information statement; Cancellation; Bulletin
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | Alerta de tsunami; Aviso de tsunami; Vigilancia de tsunami; Mensaje de amenaza de tsunami; Boletín informativo; Cancelación; Boletín | ☐ |
+| Brazilian Portuguese | Alerta de tsunami; Aviso de tsunami; Vigilância de tsunami; Mensagem de ameaça de tsunami; Boletim informativo; Cancelamento; Boletim | ☐ |
+| German | Tsunami-Warnung; Tsunami-Hinweis; Tsunami-Vorwarnung; Tsunami-Gefahrenmeldung; Informationsmeldung; Aufhebung; Meldung | ☐ |
+| French | Alerte au tsunami; Avis de tsunami; Veille tsunami; Message de menace de tsunami; Bulletin d’information; Levée; Bulletin | ☐ |
+
+## Tsunamis: FAQ, warning signs
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | ¿Cuáles son las señales de alerta de un tsunami? Un temblor fuerte o largo en la costa, que el mar se retire de repente mucho más de lo normal o un rugido fuerte que viene del océano. Cualquiera de ellas significa que debes ir de inmediato a un lugar alto o tierra adentro, sin esperar una alerta oficial. | ☐ |
+| Brazilian Portuguese | Quais são os sinais de alerta de um tsunami? Um tremor forte ou demorado no litoral, o mar recuando de repente muito além do normal ou um estrondo forte vindo do oceano. Qualquer um deles significa ir imediatamente para um lugar alto ou para o interior, sem esperar um alerta oficial. | ☐ |
+| German | Was sind die Warnzeichen eines Tsunamis? Starke oder lange Erschütterungen an der Küste, ein plötzlich weit zurückweichendes Meer oder ein lautes Tosen vom Ozean. Jedes dieser Zeichen heißt: sofort auf höheres Gelände oder landeinwärts, ohne auf eine offizielle Warnung zu warten. | ☐ |
+| French | Quels sont les signes annonciateurs d’un tsunami ? Une secousse forte ou longue sur la côte, la mer qui se retire soudain très loin ou un grondement fort venant de l’océan. Chacun de ces signes veut dire : gagner immédiatement un point haut ou l’intérieur des terres, sans attendre d’alerte officielle. | ☐ |
+
+## Tsunamis: the “under the sea” flag does not mean a tsunami
+
+**English:** “Under the sea” is the USGS tsunami flag: the quake was in an ocean region and big enough for warning centres to assess. It does not mean a tsunami happened. NOAA adds confirmed tsunamis after review, often days later.
+
+| Language | Text | Reviewed |
+| --- | --- | --- |
+| Spanish | «Bajo el mar» es el indicador de tsunami del USGS: el terremoto se produjo en una zona oceánica y fue lo bastante grande para que los centros de alerta lo evaluaran. No significa que hubiera un tsunami. La NOAA añade los tsunamis confirmados tras revisarlos, a menudo días después. | ☐ |
+| Brazilian Portuguese | “Sob o mar” é o indicador de tsunami do USGS: o terremoto aconteceu numa região oceânica e foi forte o bastante para os centros de alerta avaliarem. Não quer dizer que houve tsunami. A NOAA acrescenta os tsunamis confirmados depois de revisá-los, muitas vezes dias depois. | ☐ |
+| German | „Unter dem Meer“ ist die Tsunami-Markierung des USGS: Das Beben lag in einem Meeresgebiet und war stark genug, dass die Warnzentren es prüfen. Es heißt nicht, dass es einen Tsunami gab. Die NOAA trägt bestätigte Tsunamis nach Prüfung nach, oft Tage später. | ☐ |
+| French | « Sous la mer » correspond à l’indicateur tsunami de l’USGS : le séisme a eu lieu dans une zone océanique et était assez fort pour que les centres d’alerte l’évaluent. Cela ne veut pas dire qu’un tsunami a eu lieu. La NOAA ajoute les tsunamis confirmés après vérification, souvent plusieurs jours plus tard. | ☐ |
 
 ## Also to review (not safety)
 

@@ -15,6 +15,7 @@ import { CITY_EXONYMS } from '../web/src/i18n/cityNames';
 import { ECLIPSE_2027_MESSAGES } from '../web/src/i18n/messages/eclipse2027';
 import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { constellationName } from '../web/src/i18n/constellationNames';
+import { T11_REVIEW } from '../web/src/i18n/batches/t11Review';
 
 const LANGS = [
   ['es', 'Spanish'],
@@ -74,6 +75,8 @@ const items: Item[] = [
     get: (l) => COMMON_MESSAGES[l].chrome.disclaimer,
   },
   { what: 'Place picker: privacy', en: COMMON_MESSAGES.en.picker.privacy, get: (l) => COMMON_MESSAGES[l].picker.privacy },
+  // translation batches
+  ...T11_REVIEW,
 ];
 
 const esc = (s: string) => s.replace(/\|/g, '\\|');
