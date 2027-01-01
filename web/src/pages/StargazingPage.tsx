@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { scoreNight, type SeriesValue } from '@esi/core';
 import { nightSky, type NightSky } from '@esi/core/nights';

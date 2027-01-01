@@ -11,6 +11,7 @@ import { TOOLS } from './tools';
 import { T12_FAQS } from '../../i18n/batches/t12';
 import { T09_FAQS } from '../../i18n/batches/t09Faqs';
 import { T10_FAQS } from '../../i18n/batches/t10';
+import { T08_FAQS } from '../../i18n/batches/t08Faqs';
 
 export const FAQS: Record<string, Faq[]> = {
   ...EARTH,
@@ -22,9 +23,6 @@ export const FAQS: Record<string, Faq[]> = {
   ...T12_FAQS,
   ...T09_FAQS,
   ...T10_FAQS,
-// translation batches
-import { T08_FAQS } from '../../i18n/batches/t08Faqs';
-export const FAQS: Record<string, Faq[]> = { ...EARTH, ...SKY, ...SPACE, ...WEATHER, ...TOOLS,
   ...T08_FAQS,
 };
 
