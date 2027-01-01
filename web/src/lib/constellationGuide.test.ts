@@ -130,7 +130,8 @@ describe('tonight from a place', () => {
     expect(diffH).toBeLessThan(0.1);
     expect(hi.alt).toBeCloseTo(90 - (nyc[0] - ori.dec), 0);
     expect(hi.az).toBeCloseTo(180, -1);
-    expect(t.bestDark!.alt).toBeGreaterThan(55);
+    // The middle of Orion's IAU area is at Dec +5°, so it peaks about 54° up from New York.
+    expect(t.bestDark!.alt).toBeGreaterThan(50);
     expect(t.rise!.getTime()).toBeLessThan(hi.time.getTime());
     expect(t.set!.getTime()).toBeGreaterThan(hi.time.getTime());
   });

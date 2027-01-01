@@ -59,7 +59,11 @@ describe('constellation FAQ', () => {
     expect(text(con('hercules'), 'es')).toContain('Empieza por Vega');
     expect(text(con('hercules'), 'de')).toContain('Beginnen Sie bei Wega');
     expect(text(con('hercules'), 'fr')).toContain('Partez de Véga');
-    expect(text(con('crux'), 'fr')).toContain('Partez d’Acrux');
+    expect(text(con('carina'), 'fr')).toContain('Partez de Canopus');
+    // The famous ones start from the patterns people learn first, written by hand.
+    expect(text(con('crux'), 'fr')).toContain('Alpha et Bêta du Centaure, sont les Pointeurs');
+    expect(text(con('orion'), 'es')).toContain('Busca el cinturón de Orión, las Tres Marías');
+    expect(text(con('ursa-minor'), 'de')).toContain('Merak über Dubhe');
   });
 
   it('names the hemisphere and the places, never the reader’s season', () => {
@@ -70,7 +74,9 @@ describe('constellation FAQ', () => {
     expect(text(con('crux'), 'es')).toContain('Se ve entera desde Colombia, Chile y Argentina.');
     expect(text(con('cassiopeia'), 'fr')).toContain('Au nord de 43° N, elle ne se couche jamais');
     expect(text(con('ursa-major'), 'pt')).toContain('No Brasil, só parte dela nasce, ou ela só aparece no norte do país');
-    for (const l of LANGS) for (const c of constellations()) expect(text(c, l)).not.toMatch(/invierno|verano|inverno|verão|Winter|Sommer|hiver|été\b/);
+    // The Summer Triangle is a name, not a season.
+    const names = /Sommerdreieck\w*|Triangle d’été|Triángulo de Verano|Triângulo de Verão/g;
+    for (const l of LANGS) for (const c of constellations()) expect(text(c, l).replace(names, '')).not.toMatch(/invierno|verano|inverno|verão|Winter|Sommer|hiver|été\b|primavera|otoño|outono|Frühling|Herbstabend|printemps|automne/);
   });
 
   it('says what the Latin name means where that adds something', () => {

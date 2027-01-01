@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { cityRoutes, countryRoutes } from './cityRoutes';
 import { LOCALE_LIST } from '../i18n/locales';
@@ -24,6 +25,12 @@ describe('city and country search snippets', () => {
   });
   it('the city count written in the list titles is the real one', () => {
     for (const l of LOCALE_LIST) expect(CITY_MESSAGES[l].listTitle, l).toContain(String(CITIES.length));
+    // The home pages and the English route title type the number too.
+    for (const f of ['../i18n/messages/hub.ts', '../pages/es/EsHomePage.tsx', './routeMeta.ts']) {
+      const counts = [...readFileSync(new URL(f, import.meta.url), 'utf8').matchAll(/(\d[\d,.]*) (?:cities|ciudades|cidades|Städte|Städten|villes)\b/g)].map((m) => m[1]);
+      expect(counts.length, f).toBeGreaterThan(0);
+      for (const n of counts) expect(n, f).toBe(String(CITIES.length));
+    }
   });
   it('the UK, Canada, Germany, Russia and Mexico pages list at least 8 cities each', () => {
     for (const c of ['GB', 'CA', 'DE', 'RU', 'MX']) expect(citiesIn(c).length, c).toBeGreaterThanOrEqual(8);

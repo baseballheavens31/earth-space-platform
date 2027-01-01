@@ -46,7 +46,7 @@ const RENAMED = {
 // GeoNames places left out: districts of a bigger city on the list, and towns filed with their whole district's population.
 const DROP = new Set([
   // Its clocks run on a time the tz database does not record; left out like Sevastopol and Simferopol.
-  709717, // Donetsk
+  709717, 702658, // Donetsk, Luhansk
   1262111, 1261809, 1275248, // Najafgarh, Narela (Delhi), Borivli (Mumbai)
   1802875, 1802204, 1809412, 1817720, 1793424, // Guankou (Changsha), Luancheng (Shijiazhuang), Guli, Shangyu (Shaoxing), Tanggu (Tianjin)
   738377, 1707174, 100077, 3517270, 949880, 1020098, 6948711, 288967, 3439214, 3875024, // Ümraniye, Las Piñas, Abu Ghraib, Chimalhuacán, Tembisa, Benoni, Scarborough, Seeb, Capiatá, Puente Alto
@@ -65,7 +65,18 @@ const DROP = new Set([
 // Old pages that move to the right GeoNames place, keeping their slug: slug -> geonameId.
 const MOVED = { puyang: 1798422 };
 // Capitals GeoNames counts too small (the city proper only), and well-known cities GeoNames ranks below smaller ones.
-const ALWAYS = new Set([285787, 2643123, 2653822, 2655984]); // Kuwait City; Manchester, Cardiff, Belfast
+const ALWAYS = new Set([
+  285787, 2643123, 2653822, 2655984, // Kuwait City; Manchester, Cardiff, Belfast
+  // Small, but much searched for their sunrise and sunset: the midnight sun and polar night (Tromsø, Longyearbyen,
+  // Murmansk, Rovaniemi on the Arctic Circle, Fairbanks, Nuuk), the southernmost city (Ushuaia) and Newfoundland's
+  // half-hour clock (St. John's).
+  3133895, 2729907, 524305, 638936, 5861897, 3421319, 3833367, 6324733,
+]);
+// GeoNames files Svalbard under its own ISO code (SJ, "Svalbard & Jan Mayen"); it is part of Norway, and its one
+// town is listed on Norway's page. Its clock is Norway's (Arctic/Longyearbyen is Europe/Berlin's rules).
+const COUNTRY_FIX = { 2729907: 'NO' };
+// New slugs that would read badly from the name alone ("st-john-s").
+const SLUG_FIX = { 6324733: 'st-johns' };
 
 const km = (a, b) => {
   const r = Math.PI / 180,
@@ -81,6 +92,7 @@ const TZ_FIX = {
   3556969: 'America/Havana', // Holguín (not Nassau)
   7284820: 'Asia/Kolkata', // Jaigaon (not Thimphu)
   370737: 'Africa/Juba', // Malakal (not Khartoum)
+  3833367: 'America/Argentina/Ushuaia', // Ushuaia (not Punta Arenas, Chile)
 };
 const SKIP = new Set(['PPLX', 'PPLQ', 'PPLH', 'PPLW']);
 const movedIds = new Map(Object.entries(MOVED).map(([slug, id]) => [id, slug]));
@@ -125,14 +137,14 @@ const chosen = taken.filter(({ c, old, tz }) => {
 
 const out = chosen.map(({ c, old, lat, lon, tz }) => ({
   name: old ? (RENAMED[old.name] ?? old.name) : (RENAMED[c.name] ?? c.name),
-  country: c.country,
+  country: COUNTRY_FIX[c.cityId] ?? c.country,
   region: c.country === 'US' ? c.adminCode : null,
   lat: +lat.toFixed(4),
   lon: +lon.toFixed(4),
   tz,
   pop: c.population,
   geonameId: c.cityId,
-  ...(old ? { slug: old.slug } : {}),
+  ...(old ? { slug: old.slug } : SLUG_FIX[c.cityId] ? { slug: SLUG_FIX[c.cityId] } : {}),
 }));
 // New slugs: the name, or name-region (US) / name-country when the name repeats or is taken.
 const used = new Set(out.filter((c) => c.slug).map((c) => c.slug));

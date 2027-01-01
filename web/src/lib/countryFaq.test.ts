@@ -36,8 +36,14 @@ describe('country questions', () => {
 
 describe('countryFaq with two cities', () => {
   it('says "both" and writes "1 minute" in the singular', () => {
-    const f = countryFaq('Norway', citiesIn('NO'), 2027);
-    expect(f[0]!.a).toMatch(/^Of the two cities on this page, Bergen has the longest day of 2027: 19 hours 1 minute of daylight/);
+    const f = countryFaq('Denmark', citiesIn('DK'), 2027);
+    expect(f[0]!.a).toMatch(/^Of the two cities on this page, Aarhus has the longest day of 2027: 17 hours 40 minutes of daylight/);
     expect(f[1]!.a).toMatch(/^Both cities on this page are on Central European/);
+  });
+  it('says plainly when the Sun does not set or rise (Norway, with Tromsø and Longyearbyen)', () => {
+    const f = countryFaq('Norway', citiesIn('NO'), 2027);
+    expect(f[0]!.a).toMatch(/^Of the 4 cities on this page, Longyearbyen has the longest day of 2027: the Sun does not set at all around the June solstice\. It also has the shortest, with no sunrise at all around the December solstice/);
+    expect(f[0]!.a).not.toMatch(/\b0 hours|24 hours/);
+    expect(f[1]!.a).toMatch(/^All 4 cities on this page are on Central European/);
   });
 });

@@ -218,7 +218,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/cities',
-    title: 'Sunrise, sunset and moon phase in 989 cities',
+    title: 'Sunrise, sunset and moon phase in 998 cities',
     description:
       'Sunrise and sunset, day length through the year, the Moon today and the next eclipses for the world’s biggest cities and every large US city.',
   },
