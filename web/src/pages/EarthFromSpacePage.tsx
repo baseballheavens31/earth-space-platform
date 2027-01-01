@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { GIBS_SATELLITES, gibsTileTemplate, recentImageryDays, type GibsSatellite } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
@@ -7,20 +7,28 @@ import { LoadingBlock } from '../components/States';
 import { useNow } from '../hooks/useNow';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { GIBS_BASE } from '../lib/config';
+import { LOCALES } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { cityName } from '../i18n/places';
+import { useI18n } from '../i18n/useLocale';
+import { EARTH_FROM_SPACE_MESSAGES } from '../i18n/messages/earthFromSpace';
+import { LocalFaq, Rich } from '../i18n/batches/t03Ui';
 
 const ImageryMap = lazy(() => import('../components/ImageryMap'));
 /** Earliest day offered for each satellite: kept well inside each layer's archive on NASA GIBS. */
 const FIRST_DAY: Record<GibsSatellite, string> = { 'noaa-20': '2020-01-01', 'noaa-21': '2025-01-01' };
-const dayLabel = (iso: string) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(
-    new Date(`${iso}T12:00:00Z`),
-  );
-
 export default function EarthFromSpacePage() {
-  usePageTitle('Earth from space: yesterday’s satellite view of your place');
+  const { locale } = useI18n();
+  const m = EARTH_FROM_SPACE_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const dayLabel = (iso: string) =>
+    new Intl.DateTimeFormat(LOCALES[locale].intl, { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(
+      new Date(`${iso}T12:00:00Z`),
+    );
   const nowMs = useNow(30 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
+  const placeName = place.id === 'custom' ? place.name : cityName(place.name, locale);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const days = useMemo(() => recentImageryDays(now, 7), [now]);
@@ -40,19 +48,19 @@ export default function EarthFromSpacePage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Earth from space' }]}
-        title="Earth from space"
-        lede="A true-colour picture of your part of the world, taken by weather satellites yesterday, in the last week or on any day back to 2020. Clouds, snow, smoke, dust, flooding and blooms all show up."
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
       <PlacePicker place={place} setPlace={setPlace} now={now} />
 
       <section aria-labelledby="view-heading" className="mt-10">
         <h2 id="view-heading" className="text-3xl">
-          {mounted ? `${place.name} on ${dayLabel(chosen)}${days.includes(chosen) ? '' : `, ${chosen.slice(0, 4)}`}` : 'Your place from space'}
+          {mounted ? m.viewHeading(placeName, `${dayLabel(chosen)}${days.includes(chosen) ? '' : `, ${chosen.slice(0, 4)}`}`) : m.yourPlace}
         </h2>
         <div className="mt-4 flex flex-wrap items-end gap-6">
           <fieldset>
-            <legend className="text-sm text-muted">Day (UTC)</legend>
+            <legend className="text-sm text-muted">{m.dayLegend}</legend>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {days.map((d) => (
                 <button
@@ -68,7 +76,7 @@ export default function EarthFromSpacePage() {
             </div>
           </fieldset>
           <label htmlFor={dateId} className="text-sm">
-            <span className="block text-muted">Or any date (UTC)</span>
+            <span className="block text-muted">{m.anyDate}</span>
             <input
               id={dateId}
               type="date"
@@ -80,7 +88,7 @@ export default function EarthFromSpacePage() {
             />
           </label>
           <label className="text-sm">
-            <span className="block text-muted">Satellite</span>
+            <span className="block text-muted">{m.satellite}</span>
             <select
               value={sat}
               onChange={(e) => setSat(e.target.value as GibsSatellite)}
@@ -96,12 +104,12 @@ export default function EarthFromSpacePage() {
         </div>
         <div className="mt-4">
           {mounted ? (
-            <Suspense fallback={<LoadingBlock label="Loading the map…" />}>
+            <Suspense fallback={<LoadingBlock label={m.loadingMap} />}>
               <ImageryMap
                 tiles={gibsTileTemplate(sat, chosen, GIBS_BASE)}
                 lat={place.lat}
                 lon={place.lon}
-                ariaLabel={`Satellite image around ${place.name} on ${dayLabel(chosen)}, with ${place.name} circled in red. Zoom and pan with the controls.`}
+                ariaLabel={m.mapLabel(placeName, dayLabel(chosen))}
               />
             </Suspense>
           ) : (
@@ -109,53 +117,35 @@ export default function EarthFromSpacePage() {
           )}
         </div>
         <p className="mt-3 max-w-3xl text-sm text-muted">
-          Each picture is stitched from passes of the VIIRS instrument on {GIBS_SATELLITES[sat].label}, which crosses most places once a day
-          around {GIBS_SATELLITES[sat].passLocal} local time. Black wedges near the equator are gaps between orbits; try the other satellite
-          or another day. Sharpest at about 375 metres per pixel, enough for weather systems, coastlines and large fire scars, not
-          buildings.
+          {m.passNote(GIBS_SATELLITES[sat].label, m.passLocal[sat])}
         </p>
       </section>
 
       <section aria-labelledby="read-heading" className="mt-16">
         <h2 id="read-heading" className="text-3xl">
-          What you are looking at
+          {m.readHeading}
         </h2>
         <dl className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Clouds or snow?</dt>
-            <dd className="mt-1 text-muted">
-              Both are white. Snow stays put from day to day and follows valleys and mountains; clouds move and cast shadows.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Smoke and dust</dt>
-            <dd className="mt-1 text-muted">
-              Wildfire smoke shows as grey-brown haze streaming downwind of a fire; desert dust is tan. Compare with{' '}
-              <Link to="/events">natural events</Link>.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Water colour</dt>
-            <dd className="mt-1 text-muted">
-              Brown plumes off river mouths are sediment after heavy rain; green swirls in lakes and seas can be algae blooms.
-            </dd>
-          </div>
-          <div className="border-t border-border pt-4">
-            <dt className="font-display text-xl">Why not today?</dt>
-            <dd className="mt-1 text-muted">
-              Satellites cover the planet strip by strip through the day, so the newest complete picture is usually yesterday's.
-            </dd>
-          </div>
+          {m.read.map((r) => (
+            <div key={r.term} className="border-t border-border pt-4">
+              <dt className="font-display text-xl">{r.term}</dt>
+              <dd className="mt-1 text-muted">
+                <Rich text={r.text} />
+              </dd>
+            </div>
+          ))}
         </dl>
       </section>
 
       <p className="mt-12 max-w-3xl text-sm text-muted">
-        Imagery from{' '}
+        {m.credit.before}
         <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noreferrer">
-          NASA's Global Imagery Browse Services (GIBS)
+          {m.credit.link}
         </a>
-        , part of NASA's Earth Science Data and Information System, loaded directly from NASA in your browser.
+        {m.credit.after}
       </p>
+      <LocalFaq locale={locale} heading={m.faqHeading} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }

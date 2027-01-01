@@ -2,10 +2,25 @@
 import { lazyPage, type LazyPage } from '../../lib/lazyPage';
 
 const EarthLayersPage = lazyPage(() => import('../../pages/EarthLayersPage'));
+const QuakeSizeComparerPage = lazyPage(() => import('../../pages/QuakeSizeComparerPage'));
+const EarthFromSpacePage = lazyPage(() => import('../../pages/EarthFromSpacePage'));
+const ElevationPage = lazyPage(() => import('../../pages/ElevationPage'));
 
 export const T03_ROUTES: [path: string, page: LazyPage][] = [
   ['es/capas-de-la-tierra', EarthLayersPage],
   ['pt/camadas-da-terra', EarthLayersPage],
   ['de/aufbau-der-erde', EarthLayersPage],
   ['fr/couches-de-la-terre', EarthLayersPage],
+  ['es/comparador-de-terremotos', QuakeSizeComparerPage],
+  ['pt/comparador-de-terremotos', QuakeSizeComparerPage],
+  ['de/erdbeben-vergleichen', QuakeSizeComparerPage],
+  ['fr/comparateur-de-seismes', QuakeSizeComparerPage],
+  ['es/tierra-desde-el-espacio', EarthFromSpacePage],
+  ['pt/terra-vista-do-espaco', EarthFromSpacePage],
+  ['de/erde-aus-dem-all', EarthFromSpacePage],
+  ['fr/terre-vue-de-l-espace', EarthFromSpacePage],
+  ['es/altitud', ElevationPage],
+  ['pt/altitude', ElevationPage],
+  ['de/hoehe-ueber-meeresspiegel', ElevationPage],
+  ['fr/altitude', ElevationPage],
 ];

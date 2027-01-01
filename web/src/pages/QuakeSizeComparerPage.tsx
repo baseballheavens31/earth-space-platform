@@ -1,24 +1,36 @@
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { compareMagnitudes, formatRatio, formatTntTons, energyTonsTnt, magnitudeClass, parseUsgsFeed, ProviderError, fetchUsgsFeed, type EarthquakeEvent } from '@esi/core';
+import { compareMagnitudes, formatRatio, energyTonsTnt, magnitudeClass, parseUsgsFeed, ProviderError, fetchUsgsFeed, type EarthquakeEvent } from '@esi/core';
 import { PageHeader } from '../components/PageHeader';
-import { ErrorState, LoadingBlock } from '../components/States';
+import { LoadingBlock } from '../components/States';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { rupture } from '../lib/batch2';
 import { USGS_BASE } from '../lib/config';
-import { frequencyWords, hiroshimaWords, magKey, parseMagKey, perYearAtLeast } from '../lib/quakeCompare';
+import { hiroshimas, magKey, parseMagKey, perYearAtLeast } from '../lib/quakeCompare';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { LocaleNote } from '../i18n/LocaleNote';
+import { useI18n } from '../i18n/useLocale';
+import { QUAKE_SIZE_MESSAGES, type QuakeSizeMessages } from '../i18n/messages/quakeSize';
+import { LocalError, LocalFaq, Rich } from '../i18n/batches/t03Ui';
 
 interface Option {
   key: string;
   label: string;
+  /** The label as the subject of a sentence ("A magnitude 7"). */
+  short?: string;
   mag: number;
   id?: string;
 }
 
-const BENCHMARKS: Option[] = [3, 4, 5, 6, 7, 8, 9].map((m) => ({ key: `m${m}`, label: `A typical magnitude ${m}`, mag: m }));
+const benchmarks = (m: QuakeSizeMessages): Option[] =>
+  [3, 4, 5, 6, 7, 8, 9].map((x) => ({ key: `m${x}`, label: m.benchmark(String(x)), short: m.benchmarkShort(String(x)), mag: x }));
 
-async function loadOptions(signal: AbortSignal): Promise<{ biggest: Option[]; recent: Option[] }> {
+/** One decimal in the page's language. */
+const dec1 = (locale: Locale, n: number) => n.toLocaleString(LOCALES[locale].intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+async function loadOptions(signal: AbortSignal, locale: Locale): Promise<{ biggest: Option[]; recent: Option[] }> {
+  const m = QUAKE_SIZE_MESSAGES[locale];
   const toOpt = (e: EarthquakeEvent, withYear: boolean): Option | null =>
     e.ext.magnitude === null
       ? null
@@ -26,7 +38,7 @@ async function loadOptions(signal: AbortSignal): Promise<{ biggest: Option[]; re
           key: e.providerEventId,
           id: e.providerEventId,
           mag: e.ext.magnitude,
-          label: `M ${e.ext.magnitude.toFixed(1)} ${e.place ?? 'earthquake'}${withYear ? `, ${new Date(e.occurredAt).getUTCFullYear()}` : ''}`,
+          label: `M ${dec1(locale, e.ext.magnitude)} ${e.place ? m.place(e.place) : m.unnamed}${withYear ? `, ${new Date(e.occurredAt).getUTCFullYear()}` : ''}`,
         };
   const url = `${USGS_BASE}/fdsnws/event/1/query?format=geojson&starttime=1900-01-01&minmagnitude=8.5&orderby=magnitude&limit=25`;
   let big: EarthquakeEvent[] = [];
@@ -48,12 +60,16 @@ async function loadOptions(signal: AbortSignal): Promise<{ biggest: Option[]; re
 }
 
 function Picker({
+  m,
+  rounds,
   label,
   value,
   typed,
   options,
   onChange,
 }: {
+  m: QuakeSizeMessages;
+  rounds: Option[];
   label: string;
   value: string;
   typed: Option | null;
@@ -74,7 +90,7 @@ function Picker({
       </label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="mt-1 w-full rounded-lg border border-border bg-transparent px-3 py-2">
         {options.recent.length > 0 && (
-          <optgroup label="Biggest in the last 30 days">
+          <optgroup label={m.recentGroup}>
             {options.recent.map((o) => (
               <option key={o.key} value={o.key}>
                 {o.label}
@@ -83,7 +99,7 @@ function Picker({
           </optgroup>
         )}
         {options.biggest.length > 0 && (
-          <optgroup label="Biggest since 1900">
+          <optgroup label={m.biggestGroup}>
             {options.biggest.map((o) => (
               <option key={o.key} value={o.key}>
                 {o.label}
@@ -92,12 +108,12 @@ function Picker({
           </optgroup>
         )}
         {typed && (
-          <optgroup label="Typed in">
+          <optgroup label={m.typedGroup}>
             <option value={typed.key}>{typed.label}</option>
           </optgroup>
         )}
-        <optgroup label="Round numbers">
-          {BENCHMARKS.map((o) => (
+        <optgroup label={m.roundGroup}>
+          {rounds.map((o) => (
             <option key={o.key} value={o.key}>
               {o.label}
             </option>
@@ -105,7 +121,7 @@ function Picker({
         </optgroup>
       </select>
       <label htmlFor={numId} className="mt-3 block text-sm text-muted">
-        Or type any magnitude (1 to 10)
+        {m.typeAny}
       </label>
       <input
         id={numId}
@@ -126,7 +142,7 @@ function Picker({
       />
       {bad && (
         <p id={`${numId}-err`} className="mt-1 text-sm text-danger">
-          Enter a number from 1 to 10.
+          {m.badNumber}
         </p>
       )}
     </div>
@@ -134,13 +150,27 @@ function Picker({
 }
 
 export default function QuakeSizeComparerPage() {
-  usePageTitle('Earthquake size comparer');
+  const { locale } = useI18n();
+  const m = QUAKE_SIZE_MESSAGES[locale];
+  usePageTitle(m.metaTitle);
+  const intl = LOCALES[locale].intl;
+  const num = (n: number, d: number) => n.toLocaleString(intl, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const int = (n: number) => n.toLocaleString(locale === 'en' ? undefined : intl);
+  const ratio = (r: number) => {
+    const s = formatRatio(r);
+    if (locale === 'en') return s;
+    // formatRatio writes English numbers: redo them in the page's language.
+    const sci = /^(\d+\.\d) × 10\^(-?\d+)$/.exec(s);
+    if (sci) return `${num(Number(sci[1]), 1)} × 10^${sci[2]}`;
+    return r >= 100 ? int(Math.round(r)) : num(r, r >= 10 ? 1 : 2);
+  };
+  const BENCHMARKS = useMemo(() => benchmarks(m), [m]);
   const [sp, setSp] = useSearchParams();
-  const q = usePolled(useCallback((s: AbortSignal) => loadOptions(s), []), 6 * 3_600_000, 'earthquake catalogue');
-  const all = useMemo(() => (q.data ? [...q.data.recent, ...q.data.biggest, ...BENCHMARKS] : BENCHMARKS), [q.data]);
+  const q = usePolled(useCallback((s: AbortSignal) => loadOptions(s, locale), [locale]), 6 * 3_600_000, 'earthquake catalogue', locale);
+  const all = useMemo(() => (q.data ? [...q.data.recent, ...q.data.biggest, ...BENCHMARKS] : BENCHMARKS), [q.data, BENCHMARKS]);
   const typedOpt = (k: string | null): Option | null => {
-    const m = parseMagKey(k);
-    return m === null || all.some((o) => o.key === k) ? null : { key: magKey(m), label: `Magnitude ${m.toFixed(1)}`, mag: m };
+    const v = parseMagKey(k);
+    return v === null || all.some((o) => o.key === k) ? null : { key: magKey(v), label: m.typed(num(v, 1)), mag: v };
   };
   const find = (k: string | null, fallback: Option) => all.find((o) => o.key === k) ?? typedOpt(k) ?? fallback;
   const a = find(sp.get('a'), q.data?.recent[0] ?? BENCHMARKS[3]!);
@@ -160,57 +190,61 @@ export default function QuakeSizeComparerPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Earthquakes', to: '/earthquakes' }, { label: 'Size comparer' }]}
-        title="Earthquake size comparer"
-        lede="Put any two earthquakes side by side, from this month’s biggest to the largest ever recorded, and see how much more shaking, energy and broken fault one has than the other."
+        crumbs={[{ label: m.home, to: locale === 'en' ? '/' : `/${locale}` }, m.parent, { label: m.crumb }]}
+        title={m.title}
+        lede={m.lede}
       />
 
-      {q.loading && !q.data && <LoadingBlock label="Loading the earthquake catalogue…" />}
-      {q.error && !q.data && <ErrorState title="The catalogue is unavailable" message={`${q.error.message} The round-number comparisons below still work.`} onRetry={q.refresh} />}
+      {q.loading && !q.data && <LoadingBlock label={m.loading} />}
+      {q.error && !q.data && <LocalError locale={locale} title={m.errorTitle} message={m.errorMessage(q.error.message)} onRetry={q.refresh} />}
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Picker label="First earthquake" value={a.key} typed={typedOpt(a.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('a', v)} />
-        <Picker label="Second earthquake" value={b.key} typed={typedOpt(b.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('b', v)} />
+        <Picker m={m} rounds={BENCHMARKS} label={m.first} value={a.key} typed={typedOpt(a.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('a', v)} />
+        <Picker m={m} rounds={BENCHMARKS} label={m.second} value={b.key} typed={typedOpt(b.key)} options={q.data ?? { biggest: [], recent: [] }} onChange={(v) => set('b', v)} />
       </div>
 
       <section aria-labelledby="result-heading" className="mt-8 border-l-4 border-trace bg-surface px-5 py-5">
         <h2 id="result-heading" className="text-2xl">
-          {c.deltaMagnitude < 0.05 ? 'About the same size' : `${big.label.replace(/^A typical/, 'A')} is the bigger one`}
+          {c.deltaMagnitude < 0.05 ? m.sameSize : m.bigger(big.short ?? big.label)}
         </h2>
         {c.deltaMagnitude >= 0.05 && (
           <ul className="mt-3 list-disc pl-5">
-            <li>
-              <strong>{formatRatio(c.energyRatio)} times</strong> the energy released
-            </li>
-            <li>
-              <strong>{formatRatio(c.amplitudeRatio)} times</strong> the size of the wiggles on a seismograph at the same distance
-            </li>
-            <li>
-              A fault break about <strong>{Math.round(rupture(big.mag).lengthKm * 0.621371).toLocaleString()} miles</strong> long against about{' '}
-              {Math.max(1, Math.round(rupture(small.mag).lengthKm * 0.621371)).toLocaleString()}
-            </li>
+            {[
+              m.energy(ratio(c.energyRatio)),
+              m.amplitude(ratio(c.amplitudeRatio)),
+              m.fault(
+                int(Math.round(rupture(big.mag).lengthKm * (m.miles ? 0.621371 : 1))),
+                int(Math.max(1, Math.round(rupture(small.mag).lengthKm * (m.miles ? 0.621371 : 1)))),
+              ),
+            ].map((parts, i) => (
+              <li key={i}>
+                {parts.map((p, j) => (
+                  <Fragment key={j}>{p.bold ? <strong>{p.text}</strong> : p.text}</Fragment>
+                ))}
+              </li>
+            ))}
           </ul>
         )}
       </section>
 
       <section aria-labelledby="fault-heading" className="mt-10">
         <h2 id="fault-heading" className="text-2xl">
-          How much fault slipped, to scale
+          {m.faultHeading}
         </h2>
-        <svg viewBox="0 0 660 320" className="mt-4 w-full max-w-2xl" role="img" aria-label={`Typical rupture areas: ${Math.round(ra.areaKm2).toLocaleString()} and ${Math.round(rb.areaKm2).toLocaleString()} square kilometres.`}>
+        <svg viewBox="0 0 660 320" className="mt-4 w-full max-w-2xl" role="img" aria-label={m.faultLabel(int(Math.round(ra.areaKm2)), int(Math.round(rb.areaKm2)))}>
           {[{ o: a, r: ra, x: 10 }, { o: b, r: rb, x: 340 }].map(({ o, r, x }) => {
             const s = side(r.areaKm2);
             return (
               <g key={x}>
                 <rect x={x} y={310 - s} width={s} height={s} fill="#d7301f" fillOpacity="0.75" />
                 <text x={x} y={20} className="fill-current text-[15px]">
-                  M {o.mag.toFixed(1)}: {Math.round(r.areaKm2 * 0.386102).toLocaleString()} sq mi
+                  {m.faultBox(num(o.mag, 1), int(Math.round(r.areaKm2 * (m.miles ? 0.386102 : 1))))}
                 </text>
               </g>
             );
           })}
         </svg>
-        <p className="mt-2 max-w-prose text-sm text-muted">Typical fault area for each magnitude, from Wells and Coppersmith’s worldwide study. Real earthquakes vary by a factor of two or more.</p>
+        <p className="mt-2 max-w-prose text-sm text-muted">{m.faultNote}</p>
       </section>
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
@@ -218,12 +252,17 @@ export default function QuakeSizeComparerPage() {
           <div key={i} className="border-t border-border pt-4">
             <h3 className="text-xl">{o.label}</h3>
             <p className="mt-1">
-              {magnitudeClass(o.mag).label}. Energy about {formatTntTons(energyTonsTnt(o.mag))}, {hiroshimaWords(o.mag)}. {magnitudeClass(o.mag).typicalEffects}
+              {m.card(
+                m.classes[magnitudeClass(o.mag).id].label,
+                m.tnt(energyTonsTnt(o.mag), num),
+                m.hiroshima(o.mag, hiroshimas(o.mag), num),
+                m.classes[magnitudeClass(o.mag).id].effects,
+              )}
             </p>
-            <p className="mt-1 text-sm text-muted">Worldwide, earthquakes this size or bigger happen {frequencyWords(perYearAtLeast(o.mag))}.</p>
+            <p className="mt-1 text-sm text-muted">{m.howOften(m.frequency(perYearAtLeast(o.mag), num))}</p>
             {o.id && (
               <p className="mt-1 text-sm">
-                <Link to={`/earthquakes/${o.id}`}>Details for this earthquake</Link>
+                <Link to={`/earthquakes/${o.id}`}>{m.details}</Link>
               </p>
             )}
           </div>
@@ -231,21 +270,15 @@ export default function QuakeSizeComparerPage() {
       </section>
 
       <section className="mt-12 max-w-prose">
-        <h2 className="text-2xl">Why one step in magnitude is so big</h2>
+        <h2 className="text-2xl">{m.whyHeading}</h2>
+        <p className="mt-3">{m.why}</p>
         <p className="mt-3">
-          Each whole step up the magnitude scale means seismograph wiggles 10 times taller and about 32 times more energy. Two steps is about 1,000 times the energy.
-          That is why a magnitude 9 is not a little worse than a 7: it releases as much energy as roughly a thousand magnitude 7s.
+          <Rich text={m.notShaking} />
         </p>
-        <p className="mt-3">
-          Magnitude is not shaking. How hard the ground shakes where you are depends on distance, depth and the ground under you. For that, see{' '}
-          <Link to="/did-you-feel-it">what people felt</Link>, or read <Link to="/learn/magnitude">earthquake magnitude explained</Link>.
-        </p>
-        <p className="mt-3 text-sm text-muted">
-          Earthquakes and magnitudes from the USGS catalogue. Energy from the standard moment-magnitude relation; the Hiroshima bomb is taken as 15,000 tons of TNT.
-          How often each size happens is from the USGS yearly averages (1 of magnitude 8 or more, about 15 from 7 to 7.9, about 134 from 6 to 6.9, about 1,300 from 5 to
-          5.9) and the five of magnitude 9 or more since 1900.
-        </p>
+        <p className="mt-3 text-sm text-muted">{m.credit}</p>
       </section>
+      <LocalFaq locale={locale} heading={m.faqHeading} items={m.faq} />
+      <LocaleNote />
     </div>
   );
 }
