@@ -1,3 +1,4 @@
+import { Y as META_YEAR } from '../lib/routeMeta';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { SUPERMOON_KM } from '@esi/core/calendar';
@@ -69,10 +70,12 @@ export default function AstronomyCalendarPage() {
   const thisYear = localYearMonth(now, tz).year;
   const [params, setParams] = useSearchParams();
   const asked = Number(params.get('year'));
-  const year = Number.isInteger(asked) && Math.abs(asked - thisYear) <= 1 ? asked : thisYear;
+  // Opens on the same year as the search title (routeMeta's Y): from mid-December that is next year.
+  const defaultYear = META_YEAR;
+  const year = Number.isInteger(asked) && Math.abs(asked - thisYear) <= 1 ? asked : defaultYear;
   const goYear = (y: number) => {
     const p = new URLSearchParams(params);
-    if (y === thisYear) p.delete('year');
+    if (y === defaultYear) p.delete('year');
     else p.set('year', String(y));
     setParams(p, { replace: true });
   };
