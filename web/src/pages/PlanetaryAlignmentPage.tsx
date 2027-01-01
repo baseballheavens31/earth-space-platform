@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { PlacePicker, usePlace } from '../components/PlacePicker';
 import { useNow } from '../hooks/useNow';
@@ -69,14 +69,11 @@ export default function PlanetaryAlignmentPage() {
   const nowMs = useNow(6 * 3_600_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  // Prerendered pages use a mid-northern reference point; in the browser, the visitor's place.
-  const lat = mounted ? place.lat : 40;
-  const lon = mounted ? place.lon : 0;
+  // The place's own sky and zone: New York's in the prerendered HTML (lib/prerender.ts), the visitor's in the browser.
+  const { lat, lon } = place;
   const day = now.toISOString().slice(0, 10);
   const parades = useMemo(() => findParades(lat, lon, new Date(`${day}T12:00:00Z`), DAYS), [lat, lon, day]);
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const date = (d: Date) => longDate(locale, d, tz);
   const short = (d: Date) => shortDate(locale, d, tz);
   const clock = (d: Date) => clockTime(locale, d, tz);
@@ -88,7 +85,7 @@ export default function PlanetaryAlignmentPage() {
     (a, p) => (!a || p.most > a.most || (p.most === a.most && p.bright > a.bright) ? p : a),
     null,
   );
-  const where = mounted ? placeLabel(place, locale) : m.defaultWhere;
+  const where = placeLabel(place, locale);
   const describe = (p: Parade) => {
     const bright = p.peak.planets.filter((x) => !FAINT.has(x.name));
     const faint = p.peak.planets.filter((x) => FAINT.has(x.name));

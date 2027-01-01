@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { moonState, nextQuarters } from '@esi/core/sky';
 import { MonthNav, useMonthParam } from '../components/MonthNav';
@@ -19,6 +19,7 @@ import { TwinLink } from '../i18n/batches/t10Ui';
 import { moonMonth } from '../lib/moonTimes';
 import { apsidesBetween, supermoons } from '../lib/moonApsis';
 import { fullMoonBase, MONTH_SLUGS } from '../lib/fullMoonPages';
+import { useReady } from '../lib/prerender';
 
 export default function MoonCalendarPage() {
   const { locale, f } = useI18n();
@@ -32,11 +33,11 @@ export default function MoonCalendarPage() {
   usePageTitle(m.pageTitle);
   const nowMs = useNow(60 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
-  // Prerendered HTML uses UTC; in the browser, the chosen place's time zone.
-  const tz = mounted ? place.tz : 'UTC';
+  // The place's own zone, the one the place line names (New York's in the prerendered HTML).
+  const tz = place.tz;
   const { year, month, go } = useMonthParam(localYearMonth(now, tz));
   const southern = mounted && place.lat < 0;
 
@@ -57,7 +58,7 @@ export default function MoonCalendarPage() {
     );
     return { days, quarters, firstWeekday, starts, apsides, supers };
   }, [year, month, tz, m.weekStart]);
-  // Moonrise and moonset need the visitor's place, so they are worked out in the browser only.
+  // Moonrise and moonset need the place: New York's in the prerendered HTML, the visitor's in the browser.
   const riseSet = useMemo(
     () => (mounted ? moonMonth(place.lat, place.lon, cal.starts) : null),
     [mounted, place.lat, place.lon, cal.starts],
@@ -68,8 +69,6 @@ export default function MoonCalendarPage() {
       hour: 'numeric',
       minute: '2-digit',
       ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
-      // Prerendered times are in UTC: say so, as the place line above names the place's own zone.
-      ...(mounted ? {} : { timeZoneName: 'short' as const }),
     }).format(d);
   const km = (n: number) => new Intl.NumberFormat(intl).format(n);
   const fullMonthHref = `${fullMoonBase(locale)}/${MONTH_SLUGS[month - 1]}`;
@@ -84,8 +83,6 @@ export default function MoonCalendarPage() {
       hour: 'numeric',
       minute: '2-digit',
       ...(locale === 'en' ? {} : { hourCycle: 'h23' as const }),
-      // Prerendered times are in UTC: say so, as the place line above names the place's own zone.
-      ...(mounted ? {} : { timeZoneName: 'short' as const }),
     }).format(d);
 
   return (

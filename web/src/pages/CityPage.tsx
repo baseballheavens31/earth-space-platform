@@ -1,7 +1,7 @@
 import { Y } from '../lib/routeMeta';
 import { FaqSection } from '../components/PageFaq';
 import { cityFaq } from '../lib/cityFaq';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { eclipseSlug, lunarEclipseView, solarEclipseAt, upcomingLunarEclipses, upcomingSolarEclipses } from '@esi/core/eclipses';
 import { seasonsOf } from '@esi/core/calendar';
@@ -27,6 +27,8 @@ import { CITY_MESSAGES } from '../i18n/messages/city';
 import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
 import { cityLabelIn, cityNameIn, cityPath, cityTitleIn, countryIn, countryPath } from '../i18n/cityLocale';
 import { eclipseBase, twinFor } from '../i18n/twins';
+import { isPrerender, useReady } from '../lib/prerender';
+import { PrerenderNote } from '../components/PlacePicker';
 
 /** The page in this language where it has been translated, otherwise the English one. */
 const local = (path: string, locale: Locale) => (locale === 'en' ? path : (twinFor(path, locale) ?? path));
@@ -43,8 +45,8 @@ export default function CityPage() {
   usePageTitle(city ? (locale === 'en' ? cityTitle(city) : cityTitleIn(city, locale)) : 'Page not found');
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
 
   const tz = city?.tz ?? null;
   const clock = (d: Date | null) =>
@@ -52,7 +54,7 @@ export default function CityPage() {
   const day = (d: Date) =>
     new Intl.DateTimeFormat(intl, { timeZone: tz ?? undefined, month: 'long', day: 'numeric', year: 'numeric' }).format(d);
 
-  // Today's Sun and Moon depend on the visitor's moment, so they are worked out after the page loads.
+  // Today's Sun and Moon: for the build day in the prerendered HTML (the site is rebuilt daily), then for now.
   const today = useMemo(() => {
     if (!city || !mounted) return null;
     const start = startOfLocalDay(now, city.tz);
@@ -147,10 +149,15 @@ export default function CityPage() {
           <p className="mt-3 text-muted">{m.working}</p>
         ) : (
           <>
-            <p className="mt-3 text-lg" id="city-clock">
-              {m.localTime}: <strong className="font-display text-2xl">{clock(now)}</strong>, {nowLine} ({utcOffsetLabel(today.offset)}
-              {youDiff !== null && `, ${m.vsYou(diffText(Math.abs(youDiff)), youDiff === 0 ? null : youDiff > 0)}`})
-            </p>
+{isPrerender() ? (
+              // The build's clock is not the visitor's: say which day these times are for instead.
+              <PrerenderNote now={now} tz={city.tz} className="mt-3 text-sm text-muted" />
+            ) : (
+                          <p className="mt-3 text-lg" id="city-clock">
+                {m.localTime}: <strong className="font-display text-2xl">{clock(now)}</strong>, {nowLine} ({utcOffsetLabel(today.offset)}
+                {youDiff !== null && `, ${m.vsYou(diffText(Math.abs(youDiff)), youDiff === 0 ? null : youDiff > 0)}`})
+              </p>
+            )}
             <p className="mt-1 text-sm text-muted" id="city-clock-change">
               {today.clockChange
                 ? (today.clockChange.direction === 'forward' ? dm.forward : dm.back)(

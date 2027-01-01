@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useId, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { lightDay, rainbowNow, shadowRatio, sunAltitude, type Window } from '@esi/core/light';
 import { compassPoint } from '@esi/core/sky';
@@ -12,6 +12,7 @@ import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { GOLDEN_HOUR_MESSAGES, type GoldenHourMessages, type Point8, type WindowKey } from '../i18n/messages/goldenHour';
 import { LocalFaq, Rich } from '../i18n/batches/t04-shared';
+import { isPrerender, useReady } from '../lib/prerender';
 
 /** The geometry of a rainbow: Sun behind, the point opposite the Sun, and the bow 42° around it. */
 function RainbowDiagram({ d }: { d: GoldenHourMessages['diagram'] }) {
@@ -51,8 +52,8 @@ export default function LightPage() {
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
   const tz = place.tz;
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const [sp, setSp] = useSearchParams();
   const dateId = useId();
   const picked = /^\d{4}-\d{2}-\d{2}$/.test(sp.get('d') ?? '') ? sp.get('d')! : null;
@@ -75,9 +76,11 @@ export default function LightPage() {
     setSp(next, { replace: true });
   };
   const day = useMemo(() => (mounted ? lightDay(place.lat, place.lon, dayStart) : null), [mounted, place.lat, place.lon, dayStart]);
-  const alt = mounted ? sunAltitude(place.lat, place.lon, now) : null;
+  // "Right now" readings need the visitor's clock: never the build's moment in the prerendered HTML.
+  const live = mounted && !isPrerender();
+  const alt = live ? sunAltitude(place.lat, place.lon, now) : null;
   const shadow = alt !== null ? shadowRatio(alt) : null;
-  const bow = mounted ? rainbowNow(place.lat, place.lon, now) : null;
+  const bow = live ? rainbowNow(place.lat, place.lon, now) : null;
   const t = (d: Date) => f.time(d, tz);
   const span = (w: Window | null) => (w ? m.span(t(w.start), t(w.end)) : m.noWindow(!!chosen));
 
@@ -98,13 +101,15 @@ export default function LightPage() {
         <p className="mt-10 text-muted">{m.calculating(place.name)}</p>
       ) : (
         <>
-          <section aria-labelledby="now-heading" className="mt-12">
-            <h2 id="now-heading" className="text-3xl sm:text-4xl">
-              {alt! > 0
-                ? m.sunUp(f.int(Math.round(alt!)), place.name, f.num(1.8 * shadow!, 1))
-                : m.sunDown(f.int(Math.round(Math.abs(alt!))), place.name)}
-            </h2>
-          </section>
+          {alt !== null && (
+            <section aria-labelledby="now-heading" className="mt-12">
+              <h2 id="now-heading" className="text-3xl sm:text-4xl">
+                {alt > 0
+                  ? m.sunUp(f.int(Math.round(alt)), place.name, f.num(1.8 * shadow!, 1))
+                  : m.sunDown(f.int(Math.round(Math.abs(alt))), place.name)}
+              </h2>
+            </section>
+          )}
 
           <section aria-labelledby="windows-heading" className="mt-12">
             <h2 id="windows-heading" className="text-3xl">
@@ -144,20 +149,22 @@ export default function LightPage() {
                   ? m.rainbowAllDay(!!chosen, t(day.rainbow[0]!.start), t(day.rainbow[0]!.end))
                   : m.rainbowWindows(day.rainbow.map((w) => m.span(t(w.start), t(w.end))))}
             </p>
-            <p className="mt-4 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3">
-              <strong className="font-medium">{m.rightNow}</strong>
-              {bow
-                ? m.bowLook(
-                    place.name,
-                    compassPoint(bow.lookAzimuth) as Point8,
-                    Math.round(bow.primaryTopDeg),
-                    Math.max(1, Math.round(bow.primaryTopDeg / 10)),
-                    Math.round(bow.secondaryTopDeg),
-                  )
-                : alt !== null && alt >= 42
-                  ? m.bowTooHigh(place.name, Math.round(alt))
-                  : m.bowNight(place.name)}
-            </p>
+            {live && (
+              <p className="mt-4 max-w-3xl border-l-4 border-trace bg-surface px-4 py-3">
+                <strong className="font-medium">{m.rightNow}</strong>
+                {bow
+                  ? m.bowLook(
+                      place.name,
+                      compassPoint(bow.lookAzimuth) as Point8,
+                      Math.round(bow.primaryTopDeg),
+                      Math.max(1, Math.round(bow.primaryTopDeg / 10)),
+                      Math.round(bow.secondaryTopDeg),
+                    )
+                  : alt !== null && alt >= 42
+                    ? m.bowTooHigh(place.name, Math.round(alt))
+                    : m.bowNight(place.name)}
+              </p>
+            )}
             <RainbowDiagram d={m.diagram} />
             <p className="mt-2 max-w-3xl text-muted">{m.rainbowNeed}</p>
           </section>

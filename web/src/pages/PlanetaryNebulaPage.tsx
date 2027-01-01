@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { moonState } from '@esi/core/sky';
 import { PageHeader } from '../components/PageHeader';
@@ -77,10 +77,8 @@ export default function PlanetaryNebulaPage() {
   const nowMs = useNow(30 * 60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
   const { place, setPlace } = usePlace();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const lat = mounted ? place.lat : 40;
-  const lon = mounted ? place.lon : 0;
+  // The place's own sky: New York's in the prerendered HTML (lib/prerender.ts), the visitor's in the browser.
+  const { lat, lon } = place;
   const dayKey = Math.floor(nowMs / 3_600_000);
   const tonight = useMemo(() => {
     const w = darkWindow(lat, lon, new Date(dayKey * 3_600_000 - 12 * 3_600_000));
@@ -88,8 +86,8 @@ export default function PlanetaryNebulaPage() {
     return { w, placed: placeObjects(NEBULAE, lat, lon, w) };
   }, [lat, lon, dayKey]);
   const fmt = (d: Date) =>
-    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: mounted ? (place.tz ?? undefined) : 'UTC' }).format(d);
-  const where = mounted ? place.name : 'mid-northern latitudes (40°N)';
+    new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: place.tz ?? undefined }).format(d);
+  const where = place.name;
   const up = (tonight?.placed ?? []).filter((p) => p.bestAlt >= 20).sort((a, b) => (a.obj.mag ?? 99) - (b.obj.mag ?? 99));
   const moon = tonight ? moonState(new Date((tonight.w.start.getTime() + tonight.w.end.getTime()) / 2)) : null;
 
@@ -170,7 +168,7 @@ export default function PlanetaryNebulaPage() {
                   Best month
                 </th>
                 <th scope="col" className="py-2 font-normal">
-                  From {mounted ? place.name : '40°N'}
+                  From {place.name}
                 </th>
               </tr>
             </thead>

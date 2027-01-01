@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { moonState, nextQuarters } from '@esi/core/sky';
 import { MoonDisc } from '../components/MoonDisc';
@@ -14,6 +14,7 @@ import { LocaleNote } from '../i18n/LocaleNote';
 import { useI18n } from '../i18n/useLocale';
 import { MOON_TODAY_MESSAGES } from '../i18n/messages/moonToday';
 import { WIDGET_MESSAGES } from '../i18n/messages/widgets';
+import { useReady } from '../lib/prerender';
 
 /** Mean Earth-Moon distance, km. */
 const MEAN_KM = 384_400;
@@ -25,10 +26,10 @@ export default function MoonTodayPage() {
   usePageTitle(m.metaTitle);
   const nowMs = useNow(60_000);
   const now = useMemo(() => new Date(nowMs), [nowMs]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // In the prerendered HTML too: for New York (or the address's place) on the build day (lib/prerender.ts).
+  const mounted = useReady();
   const { place, setPlace } = usePlace();
-  const tz = mounted ? place.tz : 'UTC';
+  const tz = place.tz;
   const intl = locale === 'en' ? 'en-US' : LOCALES[locale].intl;
 
   const state = useMemo(() => (mounted ? moonState(now) : null), [mounted, now]);

@@ -219,18 +219,20 @@ export default function SatellitesPage() {
               </section>
             );
           })}
-
-          <section aria-labelledby="how-heading" className="mt-14">
-            <h2 id="how-heading" className="text-3xl">
-              {m.howHeading}
-            </h2>
-            <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-muted">{m.how}</p>
-            <p className="mt-4 max-w-3xl text-sm text-muted">
-              {m.method(locale === 'en' ? formatRelative(gp.data.fetchedAt, nowMs) : agoWords(locale, gp.data.fetchedAt, nowMs))}
-            </p>
-          </section>
         </>
       )}
+      {/* True without the live elements, so it is in the prerendered HTML too. */}
+      <section aria-labelledby="how-heading" className="mt-14">
+        <h2 id="how-heading" className="text-3xl">
+          {m.howHeading}
+        </h2>
+        <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-muted">{m.how}</p>
+        {gp.data && mounted && (
+          <p className="mt-4 max-w-3xl text-sm text-muted">
+            {m.method(locale === 'en' ? formatRelative(gp.data.fetchedAt, nowMs) : agoWords(locale, gp.data.fetchedAt, nowMs))}
+          </p>
+        )}
+      </section>
       <LocalFaq locale={locale} items={m.faq} />
       <LocaleNote />
     </div>

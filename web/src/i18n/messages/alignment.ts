@@ -23,7 +23,6 @@ export interface AlignmentMessages {
   points: Eight;
   /** "in the west", "al oeste": where to look. */
   toward: Eight;
-  defaultWhere: string;
   heading: (happening: boolean, where: string) => string;
   /** Planet count, session, first and last day. */
   headline: (n: number, session: Session, from: string, to: string) => string;
@@ -69,7 +68,6 @@ const en: AlignmentMessages = {
   names: { Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptune' },
   points: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'],
   toward: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'],
-  defaultWhere: 'mid-northern latitudes (40°N)',
   heading: (h, w) => `${h ? 'Happening now' : 'Next planet parade'} from ${w}`,
   headline: (n, s, a, b) => `${n} planets in the ${s} sky, ${a} to ${b}`,
   best: (d, s, t, p) => `Best around ${d}: look ${s === 'evening' ? 'after sunset' : 'before sunrise'}, about ${t}, for ${p}.`,
@@ -125,7 +123,6 @@ const es: AlignmentMessages = {
   names: { Mercury: 'Mercurio', Venus: 'Venus', Mars: 'Marte', Jupiter: 'Júpiter', Saturn: 'Saturno', Uranus: 'Urano', Neptune: 'Neptuno' },
   points: ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'],
   toward: ['al norte', 'al noreste', 'al este', 'al sureste', 'al sur', 'al suroeste', 'al oeste', 'al noroeste'],
-  defaultWhere: 'latitudes medias del norte (40° N)',
   heading: (h, w) => `${h ? 'Ahora mismo' : 'Próximo desfile de planetas'}: ${w}`,
   headline: (n, s, a, b) => `${n} planetas en el cielo ${s === 'evening' ? 'del anochecer' : 'del amanecer'}, del ${a} al ${b}`,
   best: (d, s, t, p) =>
@@ -184,7 +181,6 @@ const pt: AlignmentMessages = {
   names: { Mercury: 'Mercúrio', Venus: 'Vênus', Mars: 'Marte', Jupiter: 'Júpiter', Saturn: 'Saturno', Uranus: 'Urano', Neptune: 'Netuno' },
   points: ['norte', 'nordeste', 'leste', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'],
   toward: ['ao norte', 'a nordeste', 'a leste', 'a sudeste', 'ao sul', 'a sudoeste', 'a oeste', 'a noroeste'],
-  defaultWhere: 'latitudes médias do norte (40° N)',
   heading: (h, w) => `${h ? 'Acontecendo agora' : 'Próximo desfile de planetas'}: ${w}`,
   headline: (n, s, a, b) => `${n} planetas no céu ${s === 'evening' ? 'do anoitecer' : 'do amanhecer'}, de ${a} a ${b}`,
   best: (d, s, t, p) =>
@@ -243,7 +239,6 @@ const de: AlignmentMessages = {
   names: { Mercury: 'Merkur', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptun' },
   points: ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'],
   toward: ['im Norden', 'im Nordosten', 'im Osten', 'im Südosten', 'im Süden', 'im Südwesten', 'im Westen', 'im Nordwesten'],
-  defaultWhere: 'mittlere nördliche Breiten (40° N)',
   heading: (h, w) => `${h ? 'Gerade zu sehen' : 'Nächste Planetenparade'}: ${w}`,
   headline: (n, s, a, b) => `${n} Planeten am ${s === 'evening' ? 'Abendhimmel' : 'Morgenhimmel'}, ${a} bis ${b}`,
   best: (d, s, t, p) => `Am besten um den ${d}, ${s === 'evening' ? 'nach Sonnenuntergang' : 'vor Sonnenaufgang'} gegen ${t} Uhr: ${p}.`,
@@ -300,7 +295,6 @@ const fr: AlignmentMessages = {
   names: { Mercury: 'Mercure', Venus: 'Vénus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturne', Uranus: 'Uranus', Neptune: 'Neptune' },
   points: ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'],
   toward: ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'],
-  defaultWhere: 'les latitudes moyennes nord (40° N)',
   heading: (h, w) => `${h ? 'En ce moment' : 'Prochain alignement de planètes'} : ${w}`,
   headline: (n, s, a, b) => `${n} planètes dans le ciel ${s === 'evening' ? 'du soir' : 'du matin'}, du ${a} au ${b}`,
   best: (d, s, t, p) =>
