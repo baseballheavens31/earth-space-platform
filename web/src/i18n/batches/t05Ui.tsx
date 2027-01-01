@@ -17,6 +17,7 @@ const WORDS: Record<
     faq: string;
     inEnglish: string;
     retry: string;
+    tryLater: string;
     updated: (ago: string) => string;
     source: (name: string) => string;
     justNow: string;
@@ -28,6 +29,7 @@ const WORDS: Record<
     faq: 'Preguntas frecuentes',
     inEnglish: ' (en inglés)',
     retry: 'Reintentar',
+    tryLater: 'No se pudieron cargar los datos. Vuelve a intentarlo en unos minutos.',
     updated: (ago) => `Actualizado ${ago}`,
     source: (n) => `Fuente: ${n}`,
     justNow: 'hace un momento',
@@ -38,6 +40,7 @@ const WORDS: Record<
     faq: 'Perguntas frequentes',
     inEnglish: ' (em inglês)',
     retry: 'Tentar de novo',
+    tryLater: 'Não foi possível carregar os dados. Tente de novo em alguns minutos.',
     updated: (ago) => `Atualizado ${ago}`,
     source: (n) => `Fonte: ${n}`,
     justNow: 'agora mesmo',
@@ -48,6 +51,7 @@ const WORDS: Record<
     faq: 'Häufige Fragen',
     inEnglish: ' (auf Englisch)',
     retry: 'Erneut versuchen',
+    tryLater: 'Die Daten konnten nicht geladen werden. Versuchen Sie es in ein paar Minuten erneut.',
     updated: (ago) => `Aktualisiert ${ago}`,
     source: (n) => `Quelle: ${n}`,
     justNow: 'gerade eben',
@@ -58,6 +62,7 @@ const WORDS: Record<
     faq: 'Questions fréquentes',
     inEnglish: ' (en anglais)',
     retry: 'Réessayer',
+    tryLater: 'Les données n’ont pas pu être chargées. Réessayez dans quelques minutes.',
     updated: (ago) => `Mis à jour ${ago}`,
     source: (n) => `Source : ${n}`,
     justNow: 'à l’instant',
@@ -139,11 +144,14 @@ export function Freshness({
   );
 }
 
-/** ErrorState with its retry button in the page's language (the shared one says "Try again"). */
+/**
+ * ErrorState with its retry button in the page's language (the shared one says "Try again"). Error messages come
+ * from the data code in English, so translated pages show a plain "try again later" instead.
+ */
 export function LocalError({ locale, title, message, onRetry }: { locale: Locale; title: string; message: string; onRetry?: () => void }) {
   if (locale === 'en') return <ErrorState title={title} message={message} onRetry={onRetry} />;
   return (
-    <ErrorState title={title} message={message}>
+    <ErrorState title={title} message={WORDS[locale].tryLater}>
       {onRetry && (
         <button
           type="button"

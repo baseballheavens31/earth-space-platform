@@ -14,7 +14,44 @@ const fc = (features: unknown[]) => ({ type: 'FeatureCollection' as const, featu
  * Where a space station is right now, moving once a second, with its path for the last 45 and next 90 minutes.
  * The line of figures under the map is the text alternative.
  */
-export default function IssLiveMap({ omm, name, place }: { omm: OmmRecord; name: string; place: { lat: number; lon: number; name: string } }) {
+/** Words under and on the map; English unless the page passes its own. */
+export interface IssMapWords {
+  mapLabel: (name: string) => string;
+  canvasLabel: (name: string) => string;
+  noWebgl: string;
+  now: (lat: string, ns: string, lon: string, ew: string, altKm: string, kmh: string, mph: string, day: boolean) => string;
+  unavailable: string;
+  follow: string;
+  legend: (place: string) => string;
+}
+const EN_WORDS: IssMapWords = {
+  mapLabel: (name) => `Live map of the ${name}`,
+  canvasLabel: (name) => `Interactive map: drag to pan, use the buttons or keys to zoom. Where the ${name} is now.`,
+  noWebgl: 'This browser cannot show the map (WebGL is unavailable).',
+  now: (lat, ns, lon, ew, alt, kmh, mph, day) =>
+    `Now over ${lat}° ${ns}, ${lon}° ${ew}, ${alt} km up, moving at ${kmh} km/h (${mph} mph), over the ${day ? 'daylit' : 'night'} side.`,
+  unavailable: 'Position unavailable.',
+  follow: 'Follow the station',
+  legend: (place) => `Dashed line: where it was 45 minutes ago to where it will be in 90 minutes. Blue dot: ${place}.`,
+};
+
+export default function IssLiveMap({
+  omm,
+  name,
+  place,
+  words = EN_WORDS,
+  intl = 'en-US',
+  letters = ['N', 'S', 'E', 'W'],
+}: {
+  omm: OmmRecord;
+  name: string;
+  place: { lat: number; lon: number; name: string };
+  words?: IssMapWords;
+  /** Number format for the figures under the map. */
+  intl?: string;
+  /** N, S, E, W in the page's language. */
+  letters?: [string, string, string, string];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [pos, setPos] = useState<GroundPoint | null>(() => groundPoint(omm, new Date()));
@@ -43,7 +80,7 @@ export default function IssLiveMap({ omm, name, place }: { omm: OmmRecord; name:
       return;
     }
     mapRef.current = map;
-    map.getCanvas().setAttribute('aria-label', `Interactive map: drag to pan, use the buttons or keys to zoom. Where the ${name} is now.`);
+    map.getCanvas().setAttribute('aria-label', words.canvasLabel(name));
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.on('dragstart', () => setFollow(false));
     map.on('style.load', () => {
@@ -77,26 +114,35 @@ export default function IssLiveMap({ omm, name, place }: { omm: OmmRecord; name:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [omm]);
 
-  if (unsupported) return <p className="text-muted">This browser cannot show the map (WebGL is unavailable).</p>;
+  if (unsupported) return <p className="text-muted">{words.noWebgl}</p>;
   const sun = subsolarPoint(new Date());
   const r = Math.PI / 180;
   const day = pos ? Math.sin(pos.lat * r) * Math.sin(sun.lat * r) + Math.cos(pos.lat * r) * Math.cos(sun.lat * r) * Math.cos((pos.lon - sun.lon) * r) > 0 : null;
   return (
     <div>
-      <div ref={ref} role="region" aria-label={`Live map of the ${name}`} className="h-[24rem] w-full overflow-hidden rounded-md border border-border" />
+      <div ref={ref} role="region" aria-label={words.mapLabel(name)} className="h-[24rem] w-full overflow-hidden rounded-md border border-border" />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p aria-live="off" className="tabular-nums">
           {pos
-            ? `Now over ${Math.abs(pos.lat).toFixed(1)}° ${pos.lat >= 0 ? 'N' : 'S'}, ${Math.abs(pos.lon).toFixed(1)}° ${pos.lon >= 0 ? 'E' : 'W'}, ${Math.round(pos.altKm)} km up, moving at ${Math.round(pos.speedKms * 3600).toLocaleString('en-US')} km/h (${Math.round(pos.speedKms * 2237).toLocaleString('en-US')} mph), over the ${day ? 'daylit' : 'night'} side.`
-            : 'Position unavailable.'}
+            ? words.now(
+                Math.abs(pos.lat).toLocaleString(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                pos.lat >= 0 ? letters[0] : letters[1],
+                Math.abs(pos.lon).toLocaleString(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                pos.lon >= 0 ? letters[2] : letters[3],
+                Math.round(pos.altKm).toLocaleString(intl),
+                Math.round(pos.speedKms * 3600).toLocaleString(intl),
+                Math.round(pos.speedKms * 2237).toLocaleString(intl),
+                !!day,
+              )
+            : words.unavailable}
         </p>
         {!follow && (
           <button type="button" onClick={() => setFollow(true)} className="rounded-full border border-border px-3 py-1">
-            Follow the station
+            {words.follow}
           </button>
         )}
       </div>
-      <p className="mt-1 text-sm text-muted">Dashed line: where it was 45 minutes ago to where it will be in 90 minutes. Blue dot: {place.name}.</p>
+      <p className="mt-1 text-sm text-muted">{words.legend(place.name)}</p>
     </div>
   );
 }

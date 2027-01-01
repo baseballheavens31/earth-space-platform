@@ -37,7 +37,7 @@ export const T05_PATHS = {
 
 export type T05Key = keyof typeof T05_PATHS;
 /** Pages whose translations are complete: only these are routed and listed. */
-export const T05_DONE: T05Key[] = ['leapSeconds'];
+export const T05_DONE: T05Key[] = ['leapSeconds', 'issTracker'];
 
 /** Twins for `twins.ts`. */
 export const T05_TWINS: Twin[] = T05_DONE.map((k) => T05_PATHS[k]);
@@ -67,12 +67,22 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'El segundo intercalar',
       text: 'Los 27 segundos añadidos a los relojes desde 1972, relojes atómico y GPS en directo, y por qué se dejarán de añadir.',
     },
+    {
+      to: T05_PATHS.issTracker.es,
+      title: 'Cuándo pasa la Estación Espacial',
+      text: 'Los pasos visibles de la ISS y de la estación china Tiangong sobre tu ciudad en los próximos diez días, con el mapa en directo.',
+    },
   ],
   pt: [
     {
       to: T05_PATHS.leapSeconds.pt,
       title: 'O segundo bissexto',
       text: 'Os 27 segundos adicionados aos relógios desde 1972, relógios atômico e GPS ao vivo, e por que eles vão acabar.',
+    },
+    {
+      to: T05_PATHS.issTracker.pt,
+      title: 'Passagem da Estação Espacial',
+      text: 'As passagens visíveis da ISS e da estação chinesa Tiangong sobre a sua cidade nos próximos dez dias, com mapa ao vivo.',
     },
   ],
   de: [
@@ -81,12 +91,22 @@ const HUB: Record<Other, { to: string; title: string; text: string }[]> = {
       title: 'Die Schaltsekunde',
       text: 'Die 27 seit 1972 eingefügten Sekunden, Atom- und GPS-Uhr live und warum keine mehr dazukommen.',
     },
+    {
+      to: T05_PATHS.issTracker.de,
+      title: 'Wann die ISS zu sehen ist',
+      text: 'Die sichtbaren Überflüge der ISS und der chinesischen Station Tiangong in den nächsten zehn Tagen, mit Live-Karte.',
+    },
   ],
   fr: [
     {
       to: T05_PATHS.leapSeconds.fr,
       title: 'La seconde intercalaire',
       text: 'Les 27 secondes ajoutées aux horloges depuis 1972, horloges atomique et GPS en direct, et pourquoi on arrête.',
+    },
+    {
+      to: T05_PATHS.issTracker.fr,
+      title: 'Passages de l’ISS',
+      text: 'Les passages visibles de l’ISS et de la station chinoise Tiangong au-dessus de chez vous ces dix prochains jours, avec la carte en direct.',
     },
   ],
 };

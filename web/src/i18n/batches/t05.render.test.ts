@@ -18,4 +18,14 @@ describe('t05 pages render in each language', () => {
     expect(fr).toMatch(/31 déc\. 2016/);
     for (const t of [es, fr]) expect(t).not.toMatch(/undefined|NaN|Leap second/);
   }, 60000);
+  it('space station passes', async () => {
+    expect(await text('/iss-tracker')).toMatch(/with a reminder you can add to your calendar/);
+    const es = await text('/es/paso-de-la-iss');
+    expect(es).toMatch(/Cuándo ver pasar la Estación Espacial/);
+    expect(es).toMatch(/Preguntas frecuentes/);
+    expect(await text('/pt/passagem-da-iss')).toMatch(/Perguntas frequentes/);
+    expect(await text('/de/iss-sichtbar')).toMatch(/Wie schnell fliegt die ISS/);
+    expect(await text('/fr/passage-iss')).toMatch(/Quand voir passer la Station spatiale/);
+    expect(es).not.toMatch(/undefined|NaN|Space station/);
+  }, 60000);
 });
