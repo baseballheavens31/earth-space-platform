@@ -1941,6 +1941,18 @@ const server = http.createServer((req, res) => {
       }
       return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
     }
+    if (p.elems?.[0]?.name === 'maxt' && p.elems?.[0]?.interval === 'dly' && p.elems.length === 4) {
+      // Daily high, low and their normals for growing degree days (SYNTHETIC): a sine-wave year peaking in late July, 2 °F warmer than normal.
+      const rows = [];
+      for (let t = Date.parse(p.sdate); t <= Date.parse(p.edate); t += 86_400_000) {
+        const d = new Date(t);
+        const doy = (t - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86_400_000;
+        const nh = 62 + 24 * Math.sin(((doy - 110) / 365) * 2 * Math.PI), nl = nh - 18;
+        const today = t > NOW - 86_400_000;
+        rows.push([d.toISOString().slice(0, 10), today ? 'M' : (nh + 2).toFixed(0), today ? 'M' : (nl + 2).toFixed(0), nh.toFixed(1), nl.toFixed(1)]);
+      }
+      return send(res, 200, { meta: { uid: p.uid, name: 'TESTVILLE INTL AP' }, data: rows });
+    }
     const rows = [];
     for (let t = Date.parse(p.sdate); t <= Date.parse(p.edate); t += 86_400_000) {
       const d = new Date(t); const k = d.getUTCDate();

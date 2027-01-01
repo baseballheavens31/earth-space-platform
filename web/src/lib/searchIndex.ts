@@ -64,6 +64,8 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/rainfall-totals': ["rainfall", "rain totals", "how much rain", "precipitation", "rain gauge", "year to date rain", "inches of rain"],
   '/snowfall-totals': ["snowfall", "snow totals", "snow depth", "how much snow", "snow on the ground", "season snowfall", "inches of snow"],
   '/heat-risk': ["heatrisk", "heat risk", "heat wave", "extreme heat", "heat danger", "heat safety", "hot weather"],
+  '/wet-bulb-temperature': ["wet bulb", "wet-bulb", "wet bulb temperature", "wet bulb calculator", "survivability", "35 c", "humid heat", "psychrometer"],
+  '/growing-degree-days': ["growing degree days", "gdd", "degree days", "heat units", "corn gdd", "crop heat units", "gdd calculator", "accumulated gdd"],
   '/drought-outlook': ["drought outlook", "drought forecast", "will the drought end", "seasonal drought", "dry", "cpc"],
   '/planetary-positions': ["planetary positions", "planet positions today", "solar system map", "where are the planets", "planet positions", "orrery", "planets today", "solar system now"],
   '/planet-weight-age': ["weight on other planets", "weight on mars", "weight on the moon", "age on other planets", "planet birthday", "gravity calculator"],

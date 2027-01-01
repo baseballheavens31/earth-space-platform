@@ -178,6 +178,8 @@ const ICONS: Record<string, ReactNode> = {
   '/fog-visibility': <CloudFog />,
   '/wind-forecast': <Wind />,
   '/dew-point': <Droplet />,
+  '/wet-bulb-temperature': <Thermometer />,
+  '/growing-degree-days': <Sprout />,
   '/barometric-pressure': <Gauge />,
   '/disaster-declarations': <Landmark />,
   '/earthquake-risk': <ShieldAlert />,

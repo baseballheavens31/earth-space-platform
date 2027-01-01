@@ -821,6 +821,18 @@ export const STATIC_ROUTES: RouteMeta[] = [
       'Air pressure now at the nearest National Weather Service station, whether it is rising or falling, the last two days on a chart and what it means.',
   },
   {
+    path: '/wet-bulb-temperature',
+    title: 'Wet bulb temperature: calculator and forecast near me',
+    description:
+      'Work out the wet bulb temperature from heat and humidity, see it now and for 48 hours where you are, with a chart and what 31 °C and 35 °C mean for the body.',
+  },
+  {
+    path: '/growing-degree-days',
+    title: 'Growing degree days near me: GDD calculator and totals',
+    description:
+      'Growing degree days since any date at the nearest NOAA station, against last year and the 1991–2020 normal, for corn (86/50), wheat and other crops.',
+  },
+  {
     path: '/dew-point',
     title: 'Humidity and dew point near me: how muggy will it feel?',
     description:

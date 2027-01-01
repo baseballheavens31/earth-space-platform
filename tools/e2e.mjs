@@ -2006,6 +2006,30 @@ await step('zodiac constellation dates: today, 13 constellations and a birthday'
   await go('/zodiac-constellation-dates?d=2000-12-05');
   await waitMain(/On Tuesday, December 5, 2000 the Sun was in front of Ophiuchus/);
   await waitMain(/traditionally given for December 5 is Sagittarius/);
+await step('wet bulb temperature: calculator, chart and 48-hour forecast', async () => {
+  await go('/wet-bulb-temperature?place=new-york');
+  await waitMain(/Wet bulb temperature calculator/);
+  // 95 °F at 50% is worked out locally: 79 °F.
+  expect(/79°F \(26°C\)/.test(await page.$eval('#wb-result', (e) => e.textContent)), 'default 95 °F / 50% gives 79 °F');
+  await page.click('#wb-temp', { clickCount: 3 });
+  await page.type('#wb-temp', '104');
+  await page.click('#wb-rh', { clickCount: 3 });
+  await page.type('#wb-rh', '40');
+  await page.waitForFunction(() => /82°F \(28°C\)/.test(document.querySelector('#wb-result')?.textContent ?? ''), { timeout: 5000 });
+  expect((await page.$$('#wb-chart-h ~ div table tbody tr')).length === 11, 'chart has 70 to 120 °F rows');
+  await waitMain(/Wet bulb forecast, next 48 hours/, 30000);
+  expect((await page.$$('#wb-fc-h ~ div table tbody tr')).length >= 10, 'forecast rows every three hours');
+await step('growing degree days: station totals, month table and calculator', async () => {
+  await go('/growing-degree-days?place=new-york');
+  await waitMain(/growing degree days (since|from)/i, 30000);
+  expect((await page.$$('#gdd-months-h ~ table tbody tr')).length === 12, 'twelve months');
+  expect(!!(await page.$('svg[aria-label^="Growing degree days added up"] polyline')), 'running-total chart drawn');
+  // 82/58 at base 50: (82 + 58) / 2 − 50 = 20.
+  expect(/20\.0 GDD/.test(await page.$eval('#gdd-calc-result', (e) => e.textContent)), 'one-day calculator');
+  await page.select('#gdd-base', '32');
+  await page.waitForFunction(() => /38\.0 GDD/.test(document.querySelector('#gdd-calc-result')?.textContent ?? ''), { timeout: 5000 });
+  await go('/growing-degree-days?place=london');
+  await waitMain(/none reporting near London/, 30000);
 });
 
 await step('hardiness zone: by place and by ZIP', async () => {
