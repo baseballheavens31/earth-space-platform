@@ -12,6 +12,7 @@ import { T11_HOME } from '../../i18n/batches/t11';
 import { T07_HOME } from '../../i18n/batches/t07';
 import { T06_HUB } from '../../i18n/batches/t06';
 import { T04_HUB } from '../../i18n/batches/t04';
+import { T02_HUB } from '../../i18n/batches/t02';
 
 const PAGES = [
   {
@@ -169,6 +170,7 @@ const PAGES = [
   ...T07_HOME.es,
   ...T06_HUB.es,
   ...T04_HUB.es,
+  ...T02_HUB.es,
 ];
 
 export default function EsHomePage() {
