@@ -42,7 +42,7 @@ const en: GreenlandMessages = {
   crumbParent: 'Climate',
   crumb: 'Greenland melt',
   title: 'Greenland ice sheet melt',
-  lede: 'How much of Greenland’s ice sheet has melting at its surface each day of the melt season, April to October, compared with 2012’s record and the 1981 to 2010 median.',
+  lede: 'How much of Greenland’s ice sheet is melting at its surface each day of the melt season, April to October, compared with 2012’s record and the 1981 to 2010 median.',
   loading: 'Loading melt data…',
   unavailable: 'Melt data is unavailable',
   share: (y, p, c) => `${y}: ${p}% of ${c ? 'a normal season’s' : 'the usual'} melt${c ? '' : ' so far'}`,

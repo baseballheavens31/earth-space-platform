@@ -372,6 +372,14 @@ export const WEATHER: Record<string, Faq[]> = {
       q: 'What weather dries laundry best?',
       a: 'Warm, dry, breezy weather: low humidity and a light wind matter more than sunshine. A sunny but humid, still day dries slowly.',
     },
+    {
+      q: 'Will washing dry outside when it is freezing?',
+      a: 'Slowly, yes. Water can turn straight from ice to vapour, so on a dry, breezy day clothes stiffen with frost and still lose much of their water. They rarely dry fully below freezing, so bring them in to finish on a rack.',
+    },
+    {
+      q: 'Is it worth hanging washing out if it might rain later?',
+      a: 'Yes, if the dry spell is long enough: light things can be dry in a few hours on a good day. Each day above shows its best dry hours and, when rain is likely, the time to bring it in.',
+    },
   ],
   '/thunder-distance': [
     {

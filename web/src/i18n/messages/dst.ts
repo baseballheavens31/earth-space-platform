@@ -21,6 +21,8 @@ export interface DstMessages {
   year: (y: number) => string;
   zone: string;
   sameRules: (n: number) => string;
+  /** Zones of a country whose clocks stay the same all year, when other zones change. */
+  noChangeZones: (zones: string) => string;
   hour: (h: number) => string;
   noteHeading: string;
   notes: string[];
@@ -48,6 +50,7 @@ const en: DstMessages = {
   year: (y) => `${y}`,
   zone: 'Time zone',
   sameRules: (n) => `${n} time zones with the same changes`,
+  noChangeZones: (z) => `No clock changes, the time stays the same all year: ${z}.`,
   hour: (h) => `${h} hour${h === 1 ? '' : 's'}`,
   noteHeading: 'Good to know',
   notes: [
@@ -79,6 +82,7 @@ const es: DstMessages = {
   year: (y) => `${y}`,
   zone: 'Zona horaria',
   sameRules: (n) => `${n} zonas horarias con los mismos cambios`,
+  noChangeZones: (z) => `Sin cambio de hora, la misma todo el año: ${z}.`,
   hour: (h) => `${h} hora${h === 1 ? '' : 's'}`,
   noteHeading: 'Conviene saber',
   notes: [
@@ -110,6 +114,7 @@ const pt: DstMessages = {
   year: (y) => `${y}`,
   zone: 'Fuso horário',
   sameRules: (n) => `${n} fusos horários com as mesmas mudanças`,
+  noChangeZones: (z) => `Sem mudança de horário, o mesmo o ano todo: ${z}.`,
   hour: (h) => `${h} hora${h === 1 ? '' : 's'}`,
   noteHeading: 'Bom saber',
   notes: [
@@ -141,6 +146,7 @@ const de: DstMessages = {
   year: (y) => `${y}`,
   zone: 'Zeitzone',
   sameRules: (n) => `${n} Zeitzonen mit denselben Umstellungen`,
+  noChangeZones: (z) => `Keine Zeitumstellung, die Uhrzeit bleibt das ganze Jahr gleich: ${z}.`,
   hour: (h) => `${h} Stunde${h === 1 ? '' : 'n'}`,
   noteHeading: 'Gut zu wissen',
   notes: [
@@ -172,6 +178,7 @@ const fr: DstMessages = {
   year: (y) => `${y}`,
   zone: 'Fuseau horaire',
   sameRules: (n) => `${n} fuseaux horaires aux mêmes changements`,
+  noChangeZones: (z) => `Pas de changement d’heure, la même toute l’année : ${z}.`,
   hour: (h) => `${h} heure${h === 1 ? '' : 's'}`,
   noteHeading: 'Bon à savoir',
   notes: [

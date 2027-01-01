@@ -66,7 +66,7 @@ export const T14_FAQS: Record<string, Faq[]> = {
   '/es/cuantas-personas-hay-en-el-espacio': [
     {
       q: '¿Cuántas personas hay en el espacio ahora mismo?',
-      a: 'El número y los nombres al principio de esta página salen de las listas de tripulación actuales de la Estación Espacial Internacional, de la estación china Tiangong y de cualquier otro vuelo tripulado. Normalmente hay entre unas 7 y 14 personas en órbita.',
+      a: 'El número y los nombres al principio de esta página salen de las listas de tripulación actuales de la Estación Espacial Internacional, de la estación china Tiangong y de cualquier otro vuelo tripulado. Normalmente hay unas 10, en las dos estaciones, y más durante los relevos de tripulación; el récord es de 19 a la vez, en septiembre de 2024.',
     },
     {
       q: '¿Cuánto tiempo pasan los astronautas en la ISS?',
@@ -76,7 +76,7 @@ export const T14_FAQS: Record<string, Faq[]> = {
   '/pt/quantas-pessoas-estao-no-espaco': [
     {
       q: 'Quantas pessoas estão no espaço agora?',
-      a: 'O número e os nomes no topo desta página vêm das listas de tripulação atuais da Estação Espacial Internacional, da estação chinesa Tiangong e de qualquer outro voo tripulado. Normalmente há entre cerca de 7 e 14 pessoas em órbita.',
+      a: 'O número e os nomes no topo desta página vêm das listas de tripulação atuais da Estação Espacial Internacional, da estação chinesa Tiangong e de qualquer outro voo tripulado. Normalmente há cerca de 10, nas duas estações, e mais durante as trocas de tripulação; o recorde é de 19 ao mesmo tempo, em setembro de 2024.',
     },
     {
       q: 'Quanto tempo os astronautas ficam na ISS?',
@@ -86,7 +86,7 @@ export const T14_FAQS: Record<string, Faq[]> = {
   '/de/wie-viele-menschen-sind-im-weltall': [
     {
       q: 'Wie viele Menschen sind gerade im Weltall?',
-      a: 'Zahl und Namen oben auf dieser Seite stammen aus den aktuellen Crewlisten der Internationalen Raumstation, der chinesischen Station Tiangong und jedes anderen bemannten Flugs. Meist sind etwa 7 bis 14 Menschen im Orbit.',
+      a: 'Zahl und Namen oben auf dieser Seite stammen aus den aktuellen Crewlisten der Internationalen Raumstation, der chinesischen Station Tiangong und jedes anderen bemannten Flugs. Meist sind es etwa 10 auf den beiden Stationen, beim Crewwechsel mehr; der Rekord liegt bei 19 gleichzeitig, im September 2024.',
     },
     {
       q: 'Wie lange bleiben Astronauten auf der ISS?',
@@ -96,7 +96,7 @@ export const T14_FAQS: Record<string, Faq[]> = {
   '/fr/combien-de-personnes-dans-l-espace': [
     {
       q: 'Combien de personnes sont dans l’espace en ce moment ?',
-      a: 'Le nombre et les noms en haut de cette page viennent des listes d’équipage actuelles de la Station spatiale internationale, de la station chinoise Tiangong et de tout autre vol habité. Il y a en général entre 7 et 14 personnes environ en orbite.',
+      a: 'Le nombre et les noms en haut de cette page viennent des listes d’équipage actuelles de la Station spatiale internationale, de la station chinoise Tiangong et de tout autre vol habité. Il y en a en général une dizaine sur les deux stations, davantage lors des relèves d’équipage ; le record est de 19 en même temps, en septembre 2024.',
     },
     {
       q: 'Combien de temps les astronautes restent-ils sur l’ISS ?',

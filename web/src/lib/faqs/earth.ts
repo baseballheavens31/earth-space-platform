@@ -616,7 +616,7 @@ export const EARTH: Record<string, Faq[]> = {
     },
     {
       q: 'How much rain falls on Earth in a year?',
-      a: 'About 486,000 cubic kilometres, enough to cover the whole planet roughly 95 cm (37 inches) deep. The same amount evaporates each year.',
+      a: 'About 486,000 cubic kilometres, enough to cover the whole planet roughly 95 cm (about 38 inches) deep. The same amount evaporates each year.',
     },
   ],
   '/carbon-cycle': [
