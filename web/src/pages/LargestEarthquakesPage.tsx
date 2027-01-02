@@ -8,6 +8,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePolled } from '../hooks/usePolled';
 import { USGS_BASE } from '../lib/config';
 import { byMagnitude, decadeCounts, energyRatio, energyShares, regionOf, topRegions, yearsSinceLast } from '../lib/greatQuakes';
+import { quakeHref } from '../lib/quakeSlug';
 
 /** Every magnitude 8+ in the USGS catalogue since 1900 (about 100). Same query as /ring-of-fire, so the browser can share it. */
 const URL_GREAT = `${USGS_BASE}/fdsnws/event/1/query?format=geojson&starttime=1900-01-01&minmagnitude=8&orderby=magnitude&limit=400`;
@@ -84,7 +85,7 @@ export default function LargestEarthquakesPage() {
             <p className="mt-2">
               The USGS catalogue lists <strong>{all.length}</strong> earthquakes of magnitude 8 or more since 1900, about one a year, and <strong>{nines.length}</strong>{' '}
               of magnitude 9 or more. The most recent magnitude 8+ was{' '}
-              <Link to={`/earthquakes/${latest.e.providerEventId}`}>
+              <Link to={quakeHref(latest.e)}>
                 magnitude {latest.mag.toFixed(1)}, {latest.place ?? 'unnamed area'}
               </Link>
               , on {dateOf(latest.time)}
@@ -165,7 +166,7 @@ export default function LargestEarthquakesPage() {
                       <td className="py-2 pr-3 font-display text-base">{r.mag.toFixed(1)}</td>
                       <td className="py-2 pr-3 whitespace-nowrap">{dateOf(r.time)}</td>
                       <td className="py-2 pr-3">
-                        <Link to={`/earthquakes/${r.e.providerEventId}`}>{r.place ?? r.e.title}</Link>
+                        <Link to={quakeHref(r.e)}>{r.place ?? r.e.title}</Link>
                       </td>
                       <td className="py-2 pr-3 whitespace-nowrap">{r.e.location.depthKm != null ? `${Math.round(r.e.location.depthKm)} km` : 'n/a'}</td>
                       <td className="py-2 whitespace-nowrap">{times(energyRatio(r.mag, 8))}×</td>

@@ -40,6 +40,7 @@ import { MONTH_MESSAGES } from '../i18n/messages/month';
 import { QUAKE_MESSAGES, quakePlace } from '../i18n/messages/quakes';
 import { placeEs } from '../lib/es';
 import type { Locale } from '../i18n/locales';
+import { quakeHref } from '../lib/quakeSlug';
 
 const dayFmts = new Map<string, Intl.DateTimeFormat>();
 const dayFmt = (intl: string) => {
@@ -236,7 +237,7 @@ export default function MonthRoundupPage() {
                       <span className="font-display text-lg tabular-nums">
                         M{locale === 'en' ? formatMag(e.ext.magnitude) : f.num(e.ext.magnitude ?? 0, 1)}
                       </span>
-                      <Link to={`/earthquakes/${e.providerEventId}`}>{place(e.place, e.title)}</Link>
+                      <Link to={quakeHref(e)}>{place(e.place, e.title)}</Link>
                       <span className="tabular-nums text-muted">{days.format(new Date(e.occurredAt))}</span>
                     </li>
                   ))}

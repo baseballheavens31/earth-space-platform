@@ -6,6 +6,7 @@ import { lazyValue } from '../lib/lazyValue';
 import { getEventsSnapshot, subscribeEvents } from '../lib/eventStore';
 import { formatMag, formatRelative } from '../lib/format';
 import { quakeLinkForMinMagnitude } from '../lib/feeds';
+import { quakeHref } from '../lib/quakeSlug';
 
 type Row =
   | { type: 'link'; id: string; label: string; sub?: string; tag: string; href: string }
@@ -89,7 +90,7 @@ export function SearchBox({ large = false, placeholder }: { large?: boolean; pla
       kind: 'event',
       title: e.place ? `M${formatMag(e.ext.magnitude)} ${e.place}` : e.title,
       subtitle: formatRelative(e.occurredAt),
-      href: `/earthquakes/${e.providerEventId}`,
+      href: quakeHref(e),
     }));
     const hits = searchDocs(trimmed, [...(index?.docs ?? []), ...eventDocs], 8);
     for (const h of hits) {

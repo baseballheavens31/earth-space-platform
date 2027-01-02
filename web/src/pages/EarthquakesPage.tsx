@@ -29,6 +29,7 @@ import {
 import { formatRelative } from '../lib/format';
 import { strongest } from '../lib/stats';
 import { QuakeContext } from '../components/QuakeContext';
+import { quakeHref } from '../lib/quakeSlug';
 
 const EarthquakeMap = lazy(() => import('../components/EarthquakeMap'));
 const MagnitudeChart = lazy(() => import('../components/MagnitudeChart'));
@@ -199,7 +200,7 @@ export default function EarthquakesPage() {
             {top && top.ext.magnitude !== null && (
               <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                 Strongest: <MagnitudeBadge magnitude={top.ext.magnitude} />
-                <Link to={`/earthquakes/${top.providerEventId}`}>{top.place ?? top.title}</Link>
+                <Link to={quakeHref(top)}>{top.place ?? top.title}</Link>
               </p>
             )}
             {feed.data.rejected.length > 0 && (

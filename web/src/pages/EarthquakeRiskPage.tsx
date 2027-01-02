@@ -18,6 +18,7 @@ import { useI18n } from '../i18n/useLocale';
 import { QUAKE_RISK_MESSAGES } from '../i18n/messages/quakeRisk';
 import { QUAKE_SIZE_MESSAGES } from '../i18n/messages/quakeSize';
 import { LocalError, LocalFaq, pctFmt, Rich } from '../i18n/batches/t03Ui';
+import { quakeHref } from '../lib/quakeSlug';
 
 async function getJson(url: string, signal: AbortSignal): Promise<unknown> {
   let r: Response;
@@ -165,7 +166,7 @@ export default function EarthquakeRiskPage() {
                 <ul className="mt-2 list-none p-0" id="recent-quakes">
                   {d.recent.slice(0, 5).map((e) => (
                     <li key={e.id} className="border-t border-border py-2">
-                      <Link to={`/earthquakes/${e.providerEventId}`}>
+                      <Link to={quakeHref(e)}>
                         M {formatMag(e.ext.magnitude)} {e.place ? usgsPlace(e.place) : m.unnamed}
                       </Link>
                       <span className="text-sm text-muted">, {m.ago(e.occurredAt, nowMs)}</span>
@@ -196,7 +197,7 @@ export default function EarthquakeRiskPage() {
                 <ul className="mt-3 max-w-3xl list-none p-0">
                   {d.events.slice(0, 8).map((e) => (
                     <li key={e.id} className="border-t border-border py-2">
-                      <Link to={`/earthquakes/${e.providerEventId}`}>
+                      <Link to={quakeHref(e)}>
                         M {formatMag(e.ext.magnitude)} {e.place ? usgsPlace(e.place) : m.unnamed}
                       </Link>
                       <span className="text-sm text-muted">, {new Date(e.occurredAt).getUTCFullYear()}</span>

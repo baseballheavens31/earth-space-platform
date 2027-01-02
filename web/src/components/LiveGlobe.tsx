@@ -11,6 +11,7 @@ import { SWPC_BASE } from '../lib/config';
 import { parseGlobalStorms } from '../lib/globalStorms';
 import { kpThirds, latestKp } from '../lib/spaceWeather';
 import { formatRelative } from '../lib/format';
+import { quakeHref } from '../lib/quakeSlug';
 
 const SIZE = 400;
 const R = SIZE / 2 - 8;
@@ -253,7 +254,7 @@ export default function LiveGlobe({ events, nowMs, viewerLon }: { events: Earthq
               const recent = nowMs - Date.parse(e.occurredAt) < 3 * 3_600_000;
               const name = `Magnitude ${e.ext.magnitude?.toFixed(1) ?? 'unknown'} earthquake${e.place ? ` ${e.place}` : ''}, ${formatRelative(e.occurredAt, nowMs)}`;
               return (
-                <Link key={e.id} to={`/earthquakes/${e.providerEventId}`} aria-label={name}>
+                <Link key={e.id} to={quakeHref(e)} aria-label={name}>
                   <title>{name}</title>
                   {recent && !reduced && (
                     <circle

@@ -22,6 +22,7 @@ import { formatClock, formatDayTime, placeQuery, startOfLocalDay } from '../lib/
 import { formatRelative } from '../lib/format';
 import { CATEGORY_STYLE } from '../lib/naturalEvents';
 import { isPrerender } from '../lib/prerender';
+import { quakeHref } from '../lib/quakeSlug';
 
 const QUAKE_RADIUS_KM = 500;
 const EVENT_RADIUS_KM = 1000;
@@ -226,7 +227,7 @@ export default function PlacePage() {
                     <li key={e.id} className="flex items-center gap-3 py-1.5">
                       <MagnitudeBadge magnitude={e.ext.magnitude} />
                       <span>
-                        <Link to={`/earthquakes/${e.providerEventId}`}>{e.place ?? e.title}</Link>{' '}
+                        <Link to={quakeHref(e)}>{e.place ?? e.title}</Link>{' '}
                         <span className="text-sm text-muted">{formatRelative(e.occurredAt, nowMs)}</span>
                       </span>
                     </li>
