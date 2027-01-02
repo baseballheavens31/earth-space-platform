@@ -6,7 +6,14 @@ import { CONSTELLATION_MESSAGES } from '../i18n/messages/constellation';
 import { conMonth, conName, conPath, conTitle } from '../i18n/constellationLocale';
 
 /** English search title, keyword first and at most 60 characters. */
+const EN_TITLES: Record<string, string> = {
+  'ursa-major': 'Big Dipper and Ursa Major: how to find them',
+  'ursa-minor': 'Little Dipper and Ursa Minor: find the North Star',
+  crux: 'Southern Cross (Crux): how to find it and its stars',
+};
+
 export function conTitleEn(c: Constellation): string {
+  if (EN_TITLES[c.slug]) return EN_TITLES[c.slug]!;
   const options = [`${c.latin} constellation: how to find it and its brightest stars`, `${c.latin} constellation: how to find it and its stars`];
   return options.find((t) => t.length <= 60) ?? `${c.latin} constellation: how to find it`;
 }

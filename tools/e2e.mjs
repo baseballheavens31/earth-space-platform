@@ -2248,6 +2248,27 @@ await step('cloud types: a credited photo for each of the ten types', async () =
   expect(figs.every((f) => f.alt.length > 20 && /^Photo: /.test(f.credit) && f.lic), 'each photo has a description, a credit and a licence link');
 });
 
+await step('blog: index lists every post; a post has its answer, sources, live links and FAQ', async () => {
+  await go('/blog');
+  await waitMain(/Sky and weather, explained/);
+  const n = await page.$$eval('main li a[href^="/blog/"]', (a) => a.length);
+  expect(n >= 14, `14 posts listed, got ${n}`);
+  await go('/blog/what-is-sleet');
+  await waitMain(/Quick answer/);
+  await waitMain(/Sleet is small pellets of ice/);
+  const got = await page.evaluate(() => ({
+    h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent),
+    sources: document.querySelectorAll('#post-sources ~ ul a[href^="https://"]').length,
+    live: [...document.querySelectorAll('[aria-labelledby="try-live"] a')].map((a) => a.getAttribute('href')),
+    ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join(''),
+  }));
+  expect(got.h2.includes('See it live') && got.h2.includes('Sources') && got.h2.includes('Questions people ask'), `sections: ${got.h2.join(' | ')}`);
+  expect(got.sources >= 2, 'sources listed');
+  expect(got.live.includes('/alerts'), 'links to live alerts');
+  await go('/moon-phase-today');
+  await waitMain(/Explained on the blog/);
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

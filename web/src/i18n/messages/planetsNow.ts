@@ -59,7 +59,7 @@ export interface PlanetsNowMessages {
 
 const en: PlanetsNowMessages = {
   path: '/planets',
-  metaTitle: 'Planets now: distances and best viewing dates',
+  metaTitle: 'Planets now: how far each one is from Earth today',
   description:
     'How far each planet is from Earth right now, how long its light takes to reach us, how bright it is, and its next best viewing date.',
   tab: 'The planets now: distances and best viewing dates',
