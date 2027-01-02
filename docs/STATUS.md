@@ -1280,3 +1280,4 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 ## Round 174 — earthquake addresses with place names (1 January 2027)
 - Single-earthquake pages now live at /earthquakes/m5-2-near-tokyo-japan-us7000u9tn (web/src/lib/quakeSlug.ts). The USGS ID at the end is what loads; old ID-only links still work and the page replaces the address with the current words. Pages stay noindex.
 - Eclipse pages show NASA's central durations (NASA_CENTRAL_SECONDS in packages/core eclipses.ts).
+- /cloud-types: a licensed Wikimedia Commons photo for each of the ten cloud types (web/src/lib/cloudPhotos.ts), each credited with author, licence link and file page; descriptions in five languages; test checks licences allow commercial use.

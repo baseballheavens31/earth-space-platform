@@ -2240,6 +2240,14 @@ await step('constellations: famous ones start from the patterns people know', as
   await go('/fr/constellations/ursa-minor');
   await waitMain(/Prolongez la ligne de Merak à Dubhe/);
 });
+await step('cloud types: a credited photo for each of the ten types', async () => {
+  await go('/cloud-types');
+  await waitMain(/The ten cloud types/);
+  const figs = await page.$$eval('#guide-heading ~ ul figure', (f) => f.map((x) => ({ alt: x.querySelector('img')?.getAttribute('alt') ?? '', credit: x.querySelector('figcaption')?.textContent ?? '', lic: !!x.querySelector('a[rel~="license"]') })));
+  expect(figs.length === 10, `ten photos, got ${figs.length}`);
+  expect(figs.every((f) => f.alt.length > 20 && /^Photo: /.test(f.credit) && f.lic), 'each photo has a description, a credit and a licence link');
+});
+
 await step('hardiness zone: by place and by ZIP', async () => {
   await go('/hardiness-zone?place=new-york');
   await waitMain(/Zone 7a/);

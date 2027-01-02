@@ -8,6 +8,7 @@ import { twinFor } from '../i18n/twins';
 import { useI18n } from '../i18n/useLocale';
 import { CLOUD_TYPES_MESSAGES } from '../i18n/messages/cloudTypes';
 import { homeCrumb, LocalFaq } from '../i18n/batches/t02Shared';
+import { CLOUD_PHOTOS, LICENSE_URLS, PHOTO_WORD } from '../lib/cloudPhotos';
 
 function CloudSketch({ c, name }: { c: CloudType; name?: string }) {
   // Simple shapes to show each type's form and height; not to scale.
@@ -75,8 +76,21 @@ export default function CloudTypesPage() {
         <h2 id="guide-heading" className="text-2xl">{m.guideHeading}</h2>
         <ul className="mt-4 grid list-none gap-4 p-0 md:grid-cols-2">
           {CLOUDS.map(t).map((c) => (
-            <li key={c.id} className="flex gap-4 rounded-2xl border border-border bg-surface p-4">
-              <CloudSketch c={c} name={en ? undefined : c.name} />
+            <li key={c.id} className={`flex gap-4 rounded-2xl border border-border bg-surface p-4 ${CLOUD_PHOTOS[c.id] ? 'flex-col' : ''}`}>
+              {(() => {
+                const ph = CLOUD_PHOTOS[c.id];
+                if (!ph) return <CloudSketch c={c} name={en ? undefined : c.name} />;
+                const lic = LICENSE_URLS[ph.license];
+                return (
+                  <figure className="m-0">
+                    <img src={ph.src} width={ph.width} height={ph.height} alt={ph.alt[locale]} loading="lazy" decoding="async" className="h-48 w-full rounded-lg object-cover" />
+                    <figcaption className="mt-1 text-xs text-muted">
+                      {PHOTO_WORD[locale]}: <a href={ph.file} rel="noopener">{ph.author}</a>,{' '}
+                      {lic ? <a href={lic} rel="license noopener">{ph.license}</a> : ph.license}
+                    </figcaption>
+                  </figure>
+                );
+              })()}
               <div>
                 <h3 className="text-xl">{c.name}</h3>
                 <p className="text-sm text-muted">{m.levelLine(c.level, c.height)}</p>
