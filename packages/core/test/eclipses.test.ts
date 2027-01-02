@@ -134,3 +134,16 @@ describe('eclipses from a place', () => {
     }
   });
 });
+
+describe('NASA central durations', () => {
+  it('match NASA within astronomy-engine’s few seconds, for every listed eclipse', async () => {
+    const { NASA_CENTRAL_SECONDS, upcomingSolarEclipses, solarEclipseAt, eclipseSlug } = await import('../src/astronomy/eclipses');
+    const found = upcomingSolarEclipses(new Date('2027-01-01T00:00:00Z'), 24).filter((e) => NASA_CENTRAL_SECONDS[eclipseSlug(e.peak)]);
+    expect(found.length).toBe(Object.keys(NASA_CENTRAL_SECONDS).length);
+    for (const e of found) {
+      const v = solarEclipseAt(e.peak, e.latitude!, e.longitude!);
+      const ours = (v!.central!.end.getTime() - v!.central!.start.getTime()) / 1000;
+      expect(Math.abs(ours - NASA_CENTRAL_SECONDS[eclipseSlug(e.peak)]!)).toBeLessThan(12);
+    }
+  });
+});
