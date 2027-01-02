@@ -5,6 +5,7 @@ import {
   eclipseOnDate,
   eclipseSlug,
   lunarEclipseView,
+  NASA_CENTRAL_SECONDS,
   solarEclipseAt,
   upcomingLunarEclipses,
   upcomingSolarEclipses,
@@ -153,9 +154,11 @@ export default function EclipseEventPage() {
   const path = useMemo(() => (mounted && found?.body === 'solar' ? solarEclipsePath(found.eclipse.peak) : null), [mounted, found]);
   const longest = useMemo(() => {
     if (!found || found.body !== 'solar' || found.eclipse.latitude === null || found.eclipse.longitude === null) return null;
+    const nasa = NASA_CENTRAL_SECONDS[date];
+    if (nasa) return dur(m, new Date(0), new Date(nasa * 1000));
     const v = solarEclipseAt(found.eclipse.peak, found.eclipse.latitude, found.eclipse.longitude);
     return v?.central ? dur(m, v.central.start, v.central.end) : null;
-  }, [found, m]);
+  }, [found, m, date]);
 
   if (!found || !title || !cities) return <NotFound />;
   const e = found.eclipse;
