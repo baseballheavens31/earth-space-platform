@@ -54,6 +54,21 @@ export const CLOUD_PHOTOS: Partial<Record<string, CloudPhoto>> = {
       fr: 'Un voile fin et laiteux de cirrostratus couvre le ciel ; le Soleil brille au travers, avec une partie d’un halo pâle à côté.',
     },
   },
+  cumulus: {
+    src: '/images/clouds/cumulus.webp',
+    width: 480,
+    height: 360,
+    author: 'Rasbak',
+    license: 'CC BY-SA 3.0',
+    file: 'https://commons.wikimedia.org/wiki/File:Cumulus_humilis.jpg',
+    alt: {
+      en: 'Small, puffy white cumulus clouds with flat bases scattered across a blue sky above a line of trees.',
+      es: 'Pequeños cúmulos blancos y esponjosos, de base plana, repartidos por un cielo azul sobre una hilera de árboles.',
+      pt: 'Pequenos cúmulos brancos e fofos, de base plana, espalhados por um céu azul acima de uma fileira de árvores.',
+      de: 'Kleine, bauschige weiße Cumuluswolken mit flacher Unterseite, verstreut über einen blauen Himmel oberhalb einer Baumreihe.',
+      fr: 'Petits cumulus blancs et cotonneux à la base plate, éparpillés dans un ciel bleu au-dessus d’une rangée d’arbres.',
+    },
+  },
 };
 
 export const PHOTO_WORD: Record<Locale, string> = { en: 'Photo', es: 'Foto', pt: 'Foto', de: 'Foto', fr: 'Photo' };
