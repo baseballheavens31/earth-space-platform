@@ -70,7 +70,7 @@ A meteor brighter than Venus is called a fireball. Astronomers collect reports o
     ],
     related: ['what-color-is-the-sun', 'planets-in-order', 'orange-moon'],
     also: ['what is a shooting star', 'meteor', 'falling star', 'meteoroid', 'meteorite'],
-    topic: 'Sky',
+    topic: 'Space',
     published: '2027-01-02',
     checked: '2027-01-02',
   },
