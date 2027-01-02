@@ -39,6 +39,21 @@ export const CLOUD_PHOTOS: Partial<Record<string, CloudPhoto>> = {
       fr: 'Fines traînées blanches de cirrus étirées dans un ciel bleu, avec des arbres sur les côtés.',
     },
   },
+  cirrostratus: {
+    src: '/images/clouds/cirrostratus.webp',
+    width: 480,
+    height: 360,
+    author: 'Simon Eugster',
+    license: 'CC BY-SA 2.5',
+    file: 'https://commons.wikimedia.org/wiki/File:Clouds_CH7.jpg',
+    alt: {
+      en: 'A thin, milky veil of cirrostratus across the sky, with the Sun shining through and part of a faint halo beside it.',
+      es: 'Un velo fino y lechoso de cirrostratos cubre el cielo; el Sol brilla a través y a su lado se ve parte de un halo tenue.',
+      pt: 'Um véu fino e leitoso de cirrostratos cobre o céu; o Sol brilha através dele e ao lado aparece parte de um halo suave.',
+      de: 'Ein dünner, milchiger Schleier aus Cirrostratus am Himmel; die Sonne scheint hindurch, daneben ein Teil eines schwachen Halos.',
+      fr: 'Un voile fin et laiteux de cirrostratus couvre le ciel ; le Soleil brille au travers, avec une partie d’un halo pâle à côté.',
+    },
+  },
 };
 
 export const PHOTO_WORD: Record<Locale, string> = { en: 'Photo', es: 'Foto', pt: 'Foto', de: 'Foto', fr: 'Photo' };
