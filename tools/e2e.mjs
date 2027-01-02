@@ -100,6 +100,11 @@ await step('selecting an earthquake opens its page', async () => {
   await page.waitForFunction((h) => location.pathname === h, { timeout: 5000 }, href);
   await page.waitForSelector('.mag-numeral', { timeout: 10000 });
   expect((await text('h1')).length > 3, 'event title missing');
+  expect(/^\/earthquakes\/(m\d+-\d-|earthquake-)[a-z0-9-]+-[A-Za-z0-9_]+$/.test(href), `address has magnitude and place: ${href}`);
+  const id = href.split('-').pop();
+  await go(`/earthquakes/${id}`);
+  await page.waitForFunction((h) => location.pathname === h, { timeout: 10000 }, href);
+  expect(true, 'old ID-only address moves to the new one');
 });
 
 await step('"/" focuses search; a magnitude query jumps to filtered results', async () => {

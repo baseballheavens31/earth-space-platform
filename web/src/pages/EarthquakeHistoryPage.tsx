@@ -16,6 +16,7 @@ import { useI18n } from '../i18n/useLocale';
 import { QUAKE_HISTORY_MESSAGES } from '../i18n/messages/quakeHistory';
 import { QUAKE_SIZE_MESSAGES } from '../i18n/messages/quakeSize';
 import { LocalError, LocalFaq, Rich } from '../i18n/batches/t03Ui';
+import { quakeHref } from '../lib/quakeSlug';
 
 const RADII = [100, 250, 500];
 const MAGS = [5, 6, 7];
@@ -224,7 +225,7 @@ export default function EarthquakeHistoryPage() {
                     {num(mag, 1)}
                   </span>
                   <span className="min-w-0">
-                    <Link to={`/earthquakes/${e.providerEventId}`} className="block truncate underline-offset-4 hover:underline">
+                    <Link to={quakeHref(e)} className="block truncate underline-offset-4 hover:underline">
                       {e.place ? usgsPlace(e.place) : e.title}
                     </Link>
                     <span className="block text-sm text-muted">

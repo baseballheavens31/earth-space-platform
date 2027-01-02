@@ -14,6 +14,7 @@ import { tallyBySegment } from '../lib/ringSegments';
 import { LocaleNote } from '../i18n/LocaleNote';
 import { RING_OF_FIRE_MESSAGES } from '../i18n/messages/ringOfFire';
 import { useI18n } from '../i18n/useLocale';
+import { quakeHref } from '../lib/quakeSlug';
 
 async function loadGreat(signal: AbortSignal): Promise<EarthquakeEvent[]> {
   const url = `${USGS_BASE}/fdsnws/event/1/query?format=geojson&starttime=1900-01-01&minmagnitude=8&orderby=magnitude&limit=400`;
@@ -168,7 +169,7 @@ export default function RingOfFirePage() {
                       great.error ? m.unavailable : '…'
                     ) : a.great.largest ? (
                       <>
-                        <Link to={`/earthquakes/${a.great.largest.e.providerEventId}`} hrefLang={en ? undefined : 'en'}>
+                        <Link to={quakeHref(a.great.largest.e)} hrefLang={en ? undefined : 'en'}>
                           M {en ? a.great.largest.mag.toFixed(1) : f.num(a.great.largest.mag, 1)}, {year(a.great.largest.e.occurredAt)}
                           {en && a.great.largest.e.place ? ` (${a.great.largest.e.place})` : ''}
                         </Link>

@@ -19,6 +19,7 @@ import { formatRelative } from '../lib/format';
 import { placeForTimeZone } from '../lib/places';
 import { viewerTz } from '../components/PlacePicker';
 import type { EarthEvent, EarthquakeExt } from '@esi/core';
+import { quakeHref } from '../lib/quakeSlug';
 
 const OnThisDay = lazy(() => import('../components/OnThisDay'));
 
@@ -69,7 +70,7 @@ function LivePulse({
         {biggest && biggest.ext.magnitude !== null && (
           <>
             , the largest{' '}
-            <Link to={`/earthquakes/${biggest.providerEventId}`}>
+            <Link to={quakeHref(biggest)}>
               M{biggest.ext.magnitude.toFixed(1)}
               {biggest.place ? ` ${biggest.place}` : ''}
             </Link>{' '}

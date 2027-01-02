@@ -19,6 +19,7 @@ import { useI18n } from '../i18n/useLocale';
 import { FELT_IT_MESSAGES, quakePlaceEs, type FeltItMessages } from '../i18n/messages/feltIt';
 import { QUAKE_MESSAGES, quakePlace } from '../i18n/messages/quakes';
 import { agoIn, fixed, homeCrumb, LocalFaq, RetryButton } from '../i18n/batches/t02Shared';
+import { quakeHref } from '../lib/quakeSlug';
 
 /** Words, numbers and places in the page's language. */
 function tools(locale: Locale) {
@@ -76,7 +77,7 @@ function Row({ e, nowMs, km, locale }: { e: EarthquakeEvent; nowMs: number; km?:
     <li className="flex gap-4 border-t border-border py-3">
       <Badge cdi={e.ext.cdi} words={x.words} />
       <div>
-        <Link to={`/earthquakes/${e.providerEventId}`}>
+        <Link to={quakeHref(e)}>
           M {x.mag(e.ext.magnitude)} {x.place(e.place) ?? (x.en ? 'earthquake' : x.m.unnamed.toLowerCase())}
         </Link>
         <p className="text-sm text-muted">
@@ -182,7 +183,7 @@ export default function DidYouFeelItPage() {
                 {m.freshHeading(x.mag(fresh.ext.magnitude), x.ago(fresh.occurredAt, nowMs))}
               </h2>
               <p className="mt-2">
-                <Link to={`/earthquakes/${fresh.providerEventId}`}>{x.place(fresh.place) ?? m.unnamed}</Link>
+                <Link to={quakeHref(fresh)}>{x.place(fresh.place) ?? m.unnamed}</Link>
                 {m.freshWhere(
                   x.dist(haversineKm(place.lat, place.lon, fresh.location.lat, fresh.location.lon)),
                   placeName,

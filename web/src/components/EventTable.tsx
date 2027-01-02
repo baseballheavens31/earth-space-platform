@@ -5,6 +5,7 @@ import type { EarthquakeEvent } from '@esi/core';
 import { MagnitudeBadge } from './MagnitudeBadge';
 import { formatDepth, formatLocal, formatRelative } from '../lib/format';
 import { useNow } from '../hooks/useNow';
+import { quakeHref } from '../lib/quakeSlug';
 
 interface Props {
   events: EarthquakeEvent[];
@@ -56,7 +57,7 @@ export function EventTable({ events, selectedId, onSelect, pageSize = 50, captio
                     <MagnitudeBadge magnitude={e.ext.magnitude} />
                   </td>
                   <td className="px-3 py-2.5">
-                    <Link to={`/earthquakes/${e.providerEventId}`} className="font-medium">
+                    <Link to={quakeHref(e)} className="font-medium">
                       {e.place ?? e.title}
                     </Link>
                     <div className="text-muted" title={formatLocal(e.occurredAt)}>
