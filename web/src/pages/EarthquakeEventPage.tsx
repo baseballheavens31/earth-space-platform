@@ -1,5 +1,6 @@
-import { lazy, Suspense, useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { quakeIdFromSlug, quakeSlug } from '../lib/quakeSlug';
 import { ExternalLink } from 'lucide-react';
 import { depthClass, formatLatLon, haversineKm, isValidEventId, magnitudeClass } from '@esi/core';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -23,10 +24,19 @@ const TAG_STYLE: Record<string, string> = {
 };
 
 export default function EarthquakeEventPage() {
-  const { id = '' } = useParams();
+  const { id: slug = '' } = useParams();
+  const id = quakeIdFromSlug(slug);
   const valid = isValidEventId(id);
   const state = useEarthquakeEvent(valid ? id : '');
   const event = state.status === 'ready' ? state.event : null;
+  const navigate = useNavigate();
+  const { search, hash } = useLocation();
+  // Show the current words in the address (old ID-only links, or USGS revised the place or magnitude).
+  useEffect(() => {
+    if (!event) return;
+    const want = quakeSlug(event.providerEventId || id, event.ext.magnitude, event.place);
+    if (want !== slug) navigate(`/earthquakes/${want}${search}${hash}`, { replace: true });
+  }, [event, id, slug, search, hash, navigate]);
   const nearby = useNearbyEarthquakes(event);
 
   usePageTitle(event ? event.title : 'Earthquake');

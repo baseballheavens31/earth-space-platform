@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { EarthquakeEvent } from '@esi/core';
 import { formatMag, formatRelative } from '../lib/format';
+import { quakeHref } from '../lib/quakeSlug';
 
 interface Props {
   events: EarthquakeEvent[];
@@ -77,7 +78,7 @@ export function Seismogram({ events, nowMs, windowHours = 24, floorMag = 4.5, cl
           const label = mag >= labelFloor ? `M${formatMag(mag)}` : '';
           if (!focusable) {
             return (
-              <span key={e.id} {...common} aria-hidden="true" onClick={() => navigate(`/earthquakes/${e.providerEventId}`)}>
+              <span key={e.id} {...common} aria-hidden="true" onClick={() => navigate(quakeHref(e))}>
                 <span className="burst-label">{label}</span>
               </span>
             );
@@ -86,10 +87,10 @@ export function Seismogram({ events, nowMs, windowHours = 24, floorMag = 4.5, cl
             <a
               key={e.id}
               {...common}
-              href={`/earthquakes/${e.providerEventId}`}
+              href={quakeHref(e)}
               onClick={(ev) => {
                 ev.preventDefault();
-                navigate(`/earthquakes/${e.providerEventId}`);
+                navigate(quakeHref(e));
               }}
               onFocus={() => setActive(e)}
               onBlur={() => setActive(null)}

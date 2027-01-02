@@ -1276,3 +1276,7 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Held back (noindex): /coverage, /world-weather, past /month/2026-* pages.
 - Checks: 1,253 web + 284 core tests; build 7,265 pages with translated-page, structured-data and internal-link checks OK; no broken links; 361 e2e steps; 0 accessibility issues.
 - Still noindex everywhere (indexing: false) until the owner approves.
+
+## Round 174 — earthquake addresses with place names (1 January 2027)
+- Single-earthquake pages now live at /earthquakes/m5-2-near-tokyo-japan-us7000u9tn (web/src/lib/quakeSlug.ts). The USGS ID at the end is what loads; old ID-only links still work and the page replaces the address with the current words. Pages stay noindex.
+- Eclipse pages show NASA's central durations (NASA_CENTRAL_SECONDS in packages/core eclipses.ts).

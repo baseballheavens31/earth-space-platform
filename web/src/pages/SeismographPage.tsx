@@ -12,6 +12,7 @@ import { parseStationText, pArrivalMinutes, type SeismicStation } from '../lib/b
 import { IRIS_BASE, USGS_BASE } from '../lib/config';
 import { formatMag } from '../lib/format';
 import { helicorderRows } from '../lib/helicorder';
+import { quakeHref } from '../lib/quakeSlug';
 
 const HOUR = 3_600_000;
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 19);
@@ -303,7 +304,7 @@ export default function SeismographPage() {
                     <ul className="mt-2 list-none p-0">
                       {day.data.quakes.map((e) => (
                         <li key={e.id} className="border-t border-border py-3">
-                          <Link to={`/earthquakes/${e.providerEventId}`}>
+                          <Link to={quakeHref(e)}>
                             M {formatMag(e.ext.magnitude)} {e.place ?? ''}
                           </Link>
                           <span className="block text-sm text-muted">
@@ -328,7 +329,7 @@ export default function SeismographPage() {
             <ul className="mt-2 list-none p-0">
               {r.quakes.map((e) => (
                 <li key={e.id} className="border-t border-border py-3">
-                  <Link to={`/earthquakes/${e.providerEventId}`}>
+                  <Link to={quakeHref(e)}>
                     M {formatMag(e.ext.magnitude)} {e.place ?? ''}
                   </Link>
                   <span className="block text-sm text-muted">
