@@ -174,6 +174,17 @@ export function localSolarEclipses(from: Date, lat: number, lon: number, count =
 export const eclipseSlug = (peak: Date): string => peak.toISOString().slice(0, 10);
 
 /**
+ * NASA's central duration at greatest eclipse, in seconds (Five Millennium Canon, decade tables
+ * eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html and 2031.html). astronomy-engine uses a slightly different
+ * lunar radius, so its durations run 3 to 8 seconds off NASA's; pages show these figures where they exist.
+ */
+export const NASA_CENTRAL_SECONDS: Record<string, number> = {
+  '2027-02-06': 471, '2027-08-02': 383, '2028-01-26': 627, '2028-07-22': 310, '2030-06-01': 321,
+  '2030-11-25': 224, '2031-05-21': 326, '2031-11-14': 68, '2032-05-09': 22, '2033-03-30': 157,
+  '2034-03-20': 249, '2034-09-12': 178,
+};
+
+/**
  * What one particular solar eclipse (given by its time of greatest eclipse) looks like from a place, or
  * null if it cannot be seen there (outside the shadow, or the Sun is down throughout).
  */

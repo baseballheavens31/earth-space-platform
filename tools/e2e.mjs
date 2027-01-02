@@ -2172,6 +2172,7 @@ await step('eclipse 14 November 2031: hybrid, as NASA lists it', async () => {
   await go('/eclipses/2031-11-14?place=new-york');
   await waitMain(/Hybrid solar eclipse of 14 November 2031/);
   await waitMain(/Path of the central eclipse/);
+  await waitMain(/1 min 8 s/);
 });
 
   expect(/far south of Chile and Argentina/.test(world) && /Antarctica/.test(world), 'region sentence for an eclipse no covered city sees');
