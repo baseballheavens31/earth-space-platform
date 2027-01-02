@@ -18,7 +18,7 @@ export const postPath = (p: BlogPost): string => `${BLOG_PATH}/${p.slug}`;
 
 export const BLOG_INDEX_META: RouteMeta = {
   path: BLOG_PATH,
-  title: 'Sky and weather explained: the Planetary Now blog',
+  title: 'Blog: the sky, space and weather explained',
   description:
     'Plain-language answers to the questions people ask about the Moon, planets, meteors and winter weather, each checked against NASA, NOAA and the IAU.',
 };
