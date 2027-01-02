@@ -6,6 +6,9 @@ import { CLOUD_PHOTOS, LICENSE_URLS } from './cloudPhotos';
 
 describe('cloud photos', () => {
   const ids = new Set(CLOUDS.map((c) => c.id));
+  it('every one of the ten cloud types has a photo', () => {
+    expect(CLOUDS.filter((c) => !CLOUD_PHOTOS[c.id]).map((c) => c.id)).toEqual([]);
+  });
   for (const [id, p] of Object.entries(CLOUD_PHOTOS)) {
     it(`${id}: real cloud type, file present, licence allows commercial use, credit and alt text`, () => {
       expect(ids.has(id)).toBe(true);
