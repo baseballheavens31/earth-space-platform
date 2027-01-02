@@ -17,6 +17,7 @@ const EXPLAINERS = [
   { to: '/carbon-cycle', title: 'The carbon cycle', text: 'Where our CO₂ goes: air, ocean, plants and rock.' },
   { to: '/earth-layers', title: 'Inside the Earth', text: 'Crust, mantle and core, how deep and how hot.' },
   { to: '/tectonic-plates', title: 'Tectonic plates', text: 'The plates, their boundaries and how fast they move.' },
+  { to: '/blog', title: 'The blog: questions answered', text: 'Sleet, moon phases, Pluto, shooting stars and more, in plain language.' },
 ];
 
 function QuizRunner({ quiz, onDone }: { quiz: Quiz; onDone: () => void }) {
