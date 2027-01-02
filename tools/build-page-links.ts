@@ -398,9 +398,9 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
     const q = post.h1.replace(/[?.]$/, '');
     const forms: [string, string, string][] = [
       [`After "${q}", find more plain answers on the `, 'Planetary Now blog', '.'],
-      [`This explainer on ${post.topic.toLowerCase()} is one of many: browse `, 'all our sky and weather explainers', '.'],
+      [`"${q}" is one of many explainers: browse `, 'all our sky and weather explainers', '.'],
       [`Questions like "${q}" are answered one at a time; see `, 'the full list of blog posts', ' for the rest.'],
-      [`For more ${post.topic.toLowerCase()} questions answered in plain language, visit `, 'the blog', '.'],
+      [`Liked this answer to "${q}"? More ${post.topic.toLowerCase()} questions are answered on `, 'the blog', '.'],
     ];
     const [b, a, e] = forms[i]!;
     return ['/blog', b, a, e];
