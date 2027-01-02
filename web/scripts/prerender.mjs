@@ -240,7 +240,7 @@ const PARENT = {
   ...Object.fromEntries(['/es/el-sol-hoy', '/pt/o-sol-hoje', '/de/sonne-heute', '/fr/le-soleil-aujourdhui', '/es/amanecer-en-otros-planetas', '/pt/nascer-do-sol-em-outros-planetas', '/de/sonnenaufgang-auf-anderen-planeten', '/fr/lever-de-soleil-sur-d-autres-planetes', '/es/calculadora-telescopio', '/pt/calculadora-de-telescopio', '/de/teleskop-rechner', '/fr/calculateur-telescope', '/es/indice-de-explosividad-volcanica', '/pt/indice-de-explosividade-vulcanica', '/de/vulkanexplosivitaetsindex', '/fr/indice-d-explosivite-volcanique', '/es/placas-tectonicas', '/pt/placas-tectonicas', '/de/tektonische-platten', '/fr/plaques-tectoniques', '/es/indice-uv', '/pt/indice-uv', '/de/uv-index', '/fr/indice-uv', '/es/tsunamis', '/pt/tsunamis', '/de/tsunami', '/fr/tsunamis'].map((p) => [p, p.slice(0, 3)])), // t11
   ...(await import('./batches/x3.mjs')).X3_PARENT,
 };
-const parentOf = (path) => PARENT[path] ?? (/^\/(full-moons|es\/luna|pt\/fases-da-lua|de\/mondphasen|fr\/phases-de-la-lune)\/(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/((es\/lluvias-de-estrellas|pt\/chuvas-de-meteoros|de\/sternschnuppen|fr\/etoiles-filantes)|meteor-showers)\/[a-z-]+$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)$/.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? (path.split('/').length > 3 ? path.slice(0, path.lastIndexOf('/')) : '/cities') : path.startsWith('/constellations/') ? '/constellations' : undefined);
+const parentOf = (path) => PARENT[path] ?? (/^\/(full-moons|es\/luna|pt\/fases-da-lua|de\/mondphasen|fr\/phases-de-la-lune)\/(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/((es\/lluvias-de-estrellas|pt\/chuvas-de-meteoros|de\/sternschnuppen|fr\/etoiles-filantes)|meteor-showers)\/[a-z-]+$/.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)$/.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es\/ciudades|pt\/cidades|de\/staedte|fr\/villes|es\/constelaciones|pt\/constelacoes|de\/sternbilder|fr\/constellations)\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : undefined) ?? (/^\/(es|pt)\/mes\/|^\/de\/monat\/|^\/fr\/mois\//.test(path) ? path.slice(0, 3) : undefined) ?? (/^\/(es|pt|fr)\/eclipses\/|^\/de\/finsternisse\//.test(path) ? path.slice(0, path.lastIndexOf('/')) : path.startsWith('/eclipses/') ? '/eclipses' : path.startsWith('/cities/') ? (path.split('/').length > 3 ? path.slice(0, path.lastIndexOf('/')) : '/cities') : path.startsWith('/constellations/') ? '/constellations' : path.startsWith('/blog/') ? '/blog' : undefined);
 // Breadcrumb names are short, like the on-page trail; the long search title is for the <title> only.
 const SHORT = { '/es': 'Inicio', '/pt': 'Início', '/de': 'Startseite', '/fr': 'Accueil', '/es/eclipses': 'Eclipses', '/pt/eclipses': 'Eclipses', '/de/finsternisse': 'Finsternisse', '/fr/eclipses': 'Éclipses', '/hurricane-tracker': 'Hurricanes', '/planets': 'Planets', '/sky-tonight': 'Sky', '/eclipses': 'Eclipses', '/earthquakes': 'Earthquakes', '/cities': 'Cities', ...(await import('./batches/x3.mjs')).X3_SHORT };
 const titleOf = (path) => SHORT[path] ?? STATIC_ROUTES.find((x) => x.path === path)?.title.split(':')[0];
@@ -322,6 +322,22 @@ const jsonLd = (r) => {
         ? { about: { '@type': 'Thing', name: r.title.split(/\s?:/)[0] } }
         : {}),
   });
+  // Blog posts: the article itself, published by the site's organization.
+  if (r.article) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: r.title,
+      description: r.description,
+      inLanguage: lang,
+      datePublished: r.article.published,
+      dateModified: r.article.modified,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      author: { '@type': 'Organization', name: SITE_NAME, url: `${site}/` },
+      publisher: { '@type': 'Organization', '@id': orgId, name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${site}/icon-512.png` } },
+      ...(image ? { image } : {}),
+    });
+  }
   if (crumbs) graph.push(crumbs);
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 };

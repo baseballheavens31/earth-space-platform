@@ -11,6 +11,8 @@ export interface RouteMeta {
   place?: { name: string; lat: number; lon: number };
   /** Kept out of search and the sitemap even when indexing is on: the page only repeats another (e.g. a country with one city). */
   noindex?: boolean;
+  /** Blog posts: dates for the BlogPosting structured data. */
+  article?: { published: string; modified: string };
 }
 
 export const SITE_NAME = 'Planetary Now';
@@ -79,7 +81,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/planets',
-    title: 'Planets now: distances and best viewing dates',
+    title: 'Planets now: how far each one is from Earth today',
     description:
       'How far each planet is from Earth right now, how long its light takes to reach us, how bright it is, and its next best viewing date.',
   },
@@ -523,9 +525,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/sunrise-sunset',
-    title: 'Sunrise and sunset times for any place, by month',
+    title: 'What time is sunset? Sunrise, sunset and dusk times',
     description:
-      'Sunrise and sunset times for every day of the month at your place, with the direction the Sun rises and sets, all twilights, day length and the year’s daylight.',
+      'What time the sun sets and rises at your place, every day of the month, with dawn and dusk (civil, nautical and astronomical), day length and sunset direction.',
   },
   {
     path: '/night-sky',
@@ -876,8 +878,8 @@ export const STATIC_ROUTES: RouteMeta[] = [
     description: 'Every planet parade in the next three years for your place: which planets line up, what time and where to look, and which need binoculars.',
   },  {
     path: '/planetary-k-index',
-    title: 'Planetary K-index (Kp) now: today, 3-day forecast',
-    description: 'The latest Kp from NOAA, every 3-hour value for the past week, the 3-day forecast, the Kp you need to see aurora where you are, and a Kp to ap converter.',
+    title: 'Kp index now: geomagnetic storm levels and 3-day forecast',
+    description: 'The latest Kp from NOAA with its geomagnetic storm level (G1 to G5), every 3-hour value for the past week, the 3-day forecast and the Kp you need to see aurora.',
   },  {
     path: '/planetary-mnemonic',
     title: 'Planetary mnemonic: remember the planets in order',
@@ -887,7 +889,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
 
   {
     path: '/retrograde',
-    title: 'Planet retrograde dates and why planets seem to go backwards',
+    title: 'Retrograde meaning: planet retrograde dates and why',
     description:
       'Every planet\u2019s retrograde dates for the next two years to the minute, how far each slides back, a checker for any date, and why it happens. Astronomy, not astrology.',
   },
@@ -959,9 +961,9 @@ export const STATIC_ROUTES: RouteMeta[] = [
   },
   {
     path: '/cloud-types',
-    title: 'Cloud types guide and quiz: name the clouds in your sky',
+    title: 'Cloud types with photos: cirrus, cumulus and 8 more',
     description:
-      'The ten main cloud types, how high each floats, how to recognize them and what weather they bring, with a quick quiz to test yourself.',
+      'Photos of the ten main cloud types, from cirrus to cumulonimbus: how high each floats, how to recognize it and what weather it brings, with a quick quiz.',
   },
   {
     path: '/water-cycle',

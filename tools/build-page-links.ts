@@ -21,6 +21,7 @@ import { SUPPORT_MESSAGES } from '../web/src/i18n/messages/support';
 import { meteorBase, showerBySlug } from '../web/src/lib/meteorShowerPages';
 import { fullMoonBase, monthOfSlug } from '../web/src/lib/fullMoonPages';
 import { showerName } from '../web/src/i18n/messages/meteors';
+import { POSTS, postBySlug } from '../web/src/lib/blog';
 
 /** Pages kept out of search for now (see docs/serp-audit.md), so they get no links (rule 6). */
 export const HELD = new Set(['/tide-times', '/es/mareas', '/pt/tabua-de-mares', '/de/gezeiten', '/fr/horaires-des-marees']);
@@ -388,6 +389,21 @@ function parentLink(path: string, l: Locale, title: string, routes: Set<string>)
     }).format(new Date(`${iso}T12:00:00Z`));
     const [b, a, e] = T.eclipseToList[l](d);
     return [ECL_BASES[l], b, a, e];
+  }
+  if (l === 'en' && path.startsWith('/blog/') && routes.has('/blog')) {
+    const post = postBySlug(path.slice('/blog/'.length));
+    if (!post) return undefined;
+    // Four wordings in turn, each sentence naming its own post, so no phrase passes the cap.
+    const i = POSTS.indexOf(post) % 4;
+    const q = post.h1.replace(/[?.]$/, '');
+    const forms: [string, string, string][] = [
+      [`After "${q}", find more plain answers on the `, 'Planetary Now blog', '.'],
+      [`"${q}" is one of many explainers: browse `, 'all our sky and weather explainers', '.'],
+      [`Questions like "${q}" are answered one at a time; see `, 'the full list of blog posts', ' for the rest.'],
+      [`Liked this answer to "${q}"? More ${post.topic.toLowerCase()} questions are answered on `, 'the blog', '.'],
+    ];
+    const [b, a, e] = forms[i]!;
+    return ['/blog', b, a, e];
   }
   const mBase = meteorBase(l);
   if (path.startsWith(`${mBase}/`) && routes.has(mBase)) {

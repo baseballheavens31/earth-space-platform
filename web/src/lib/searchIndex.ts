@@ -1,3 +1,4 @@
+import { BLOG_ALSO, blogRoutes } from './blog';
 import { DIVISIONS, GLOSSARY, type SearchDoc } from '@esi/core';
 import { STATIC_ROUTES } from './routeMeta';
 import { simpleRoutes } from './simpleRoutes';
@@ -8,7 +9,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/place': ['my location', 'near me', 'local', 'weather', 'rivers', 'flood', 'wildfire', 'aurora', 'dashboard'],
   '/aurora-forecast': ['aurora', 'northern lights', 'geomagnetic storm', 'kp', 'solar wind', 'solar flare', 'sun'],
   '/sky-tonight': ['moon phase', 'sunrise', 'sunset', 'twilight', 'planets tonight', 'stargazing'],
-  '/meteor-showers': ['shooting stars', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
+  '/meteor-showers': ['shooting stars', 'shooting stars tonight', 'when to see shooting stars', 'meteor shower', 'perseids', 'geminids', 'quadrantids', 'leonids', 'meteor'],
   '/eclipses': ['solar eclipse', 'lunar eclipse', 'blood moon', 'totality', 'annular'],
   '/seasons': ['solstice', 'equinox', 'shortest day', 'longest day', 'first day of winter', 'first day of spring', 'day length'],
   '/full-moons': ['full moon', 'supermoon', 'blue moon', 'harvest moon', 'moon names', 'wolf moon', 'next full moon'],
@@ -169,6 +170,10 @@ export const STATIC_SEARCH_DOCS: SearchDoc[] = [
       keywords: PAGE_KEYWORDS[r.path] ?? [],
       href: r.path,
     }),
+  ),
+  // Blog posts: explainers, with the other words people use for each question.
+  ...blogRoutes().map(
+    (r): SearchDoc => ({ id: `page:${r.path}`, kind: 'page', title: r.title, subtitle: r.description, keywords: BLOG_ALSO[r.path] ?? [], href: r.path }),
   ),
   {
     id: 'page:earthquakes',

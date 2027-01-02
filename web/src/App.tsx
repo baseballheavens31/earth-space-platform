@@ -159,6 +159,8 @@ const AsteroidImpactPage = lazyPage(() => import('./pages/AsteroidImpactPage'));
 const DayNightMapPage = lazyPage(() => import('./pages/DayNightMapPage'));
 const FishingTimesPage = lazyPage(() => import('./pages/FishingTimesPage'));
 const EarthLayersPage = lazyPage(() => import('./pages/EarthLayersPage'));
+const BlogIndexPage = lazyPage(() => import('./pages/BlogIndexPage'));
+const BlogPostPage = lazyPage(() => import('./pages/BlogPostPage'));
 const VolcanoVeiPage = lazyPage(() => import('./pages/VolcanoVeiPage'));
 const CloudTypesPage = lazyPage(() => import('./pages/CloudTypesPage'));
 const WaterCyclePage = lazyPage(() => import('./pages/WaterCyclePage'));
@@ -279,6 +281,8 @@ const ROUTES: [path: string, page: LazyPage][] = [
   ['cloud-types', CloudTypesPage],
   ['volcano-vei', VolcanoVeiPage],
   ['earth-layers', EarthLayersPage],
+  ['blog', BlogIndexPage],
+  ['blog/:slug', BlogPostPage],
   ['fishing-times', FishingTimesPage],
   ['day-night-map', DayNightMapPage],
   ['asteroid-impact-calculator', AsteroidImpactPage],

@@ -35,7 +35,7 @@ export interface CloudTypesMessages {
 
 const en: CloudTypesMessages = {
   path: '/cloud-types',
-  metaTitle: 'Cloud types guide and quiz: name the clouds in your sky',
+  metaTitle: 'Cloud types with photos: cirrus, cumulus and 8 more',
   description:
     'The ten main cloud types, how high each floats, how to recognize them and what weather they bring, with a quick quiz to test yourself.',
   pageTitle: 'Cloud types guide and quiz: name the clouds in your sky',

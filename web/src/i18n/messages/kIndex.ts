@@ -101,7 +101,7 @@ export interface KIndexMessages {
 
 const en: KIndexMessages = {
   path: '/planetary-k-index',
-  metaTitle: 'Planetary K-index (Kp) now: today, 3-day forecast',
+  metaTitle: 'Kp index now: geomagnetic storm levels and 3-day forecast',
   description:
     'The latest Kp from NOAA, every 3-hour value for the past week, the 3-day forecast, the Kp you need to see aurora where you are, and a Kp to ap converter.',
   tab: 'Planetary K-index now: Kp today and 3-day forecast',
@@ -223,6 +223,10 @@ const en: KIndexMessages = {
   whatEnd: '.',
   faqHeading: 'Questions about Kp',
   faq: [
+    {
+      q: 'What is a geomagnetic storm?',
+      a: 'A disturbance of Earth’s magnetic field caused by a burst of solar wind or a coronal mass ejection from the Sun. NOAA rates storms from G1 (minor, Kp 5) to G5 (extreme, Kp 9). Strong storms bring the aurora much farther from the poles and can disrupt radio, GPS and power grids.',
+    },
     {
       q: 'Is a higher Kp always better for aurora?',
       a: 'It brings the aurora further from the poles, but the sky also has to be dark and clear, and the Moon and city lights wash out faint displays. At high latitudes, Kp 2 or 3 is often enough.',
@@ -377,6 +381,10 @@ const es: KIndexMessages = {
   whatEnd: '.',
   faqHeading: 'Preguntas sobre el Kp',
   faq: [
+    {
+      q: '¿Qué es una tormenta geomagnética?',
+      a: 'Una perturbación del campo magnético de la Tierra causada por una ráfaga de viento solar o una eyección de masa coronal del Sol. La NOAA clasifica las tormentas de G1 (menor, Kp 5) a G5 (extrema, Kp 9). Las tormentas fuertes llevan la aurora mucho más lejos de los polos y pueden afectar a la radio, el GPS y las redes eléctricas.',
+    },
     {
       q: '¿Un Kp más alto siempre es mejor para ver auroras?',
       a: 'Aleja la aurora de los polos, pero además el cielo tiene que estar oscuro y despejado, y la Luna y las luces de las ciudades apagan las auroras débiles. En latitudes altas, un Kp de 2 o 3 suele bastar.',
@@ -533,6 +541,10 @@ const pt: KIndexMessages = {
   faqHeading: 'Perguntas sobre o Kp',
   faq: [
     {
+      q: 'O que é uma tempestade geomagnética?',
+      a: 'Uma perturbação do campo magnético da Terra causada por uma rajada de vento solar ou uma ejeção de massa coronal do Sol. A NOAA classifica as tempestades de G1 (fraca, Kp 5) a G5 (extrema, Kp 9). Tempestades fortes levam a aurora para muito mais longe dos polos e podem afetar rádio, GPS e redes elétricas.',
+    },
+    {
       q: 'Um Kp mais alto é sempre melhor para ver auroras?',
       a: 'Ele leva a aurora para mais longe dos polos, mas o céu também precisa estar escuro e limpo, e a Lua e as luzes da cidade apagam as auroras fracas. Em latitudes altas, Kp 2 ou 3 muitas vezes basta.',
     },
@@ -673,6 +685,10 @@ const de: KIndexMessages = {
   whatEnd: '.',
   faqHeading: 'Fragen zum Kp-Index',
   faq: [
+    {
+      q: 'Was ist ein geomagnetischer Sturm?',
+      a: 'Eine Störung des Erdmagnetfelds durch einen Schwall Sonnenwind oder einen koronalen Massenauswurf der Sonne. Die NOAA stuft Stürme von G1 (schwach, Kp 5) bis G5 (extrem, Kp 9) ein. Starke Stürme bringen Polarlichter viel weiter von den Polen weg und können Funk, GPS und Stromnetze stören.',
+    },
     {
       q: 'Ist ein höherer Kp-Wert immer besser für Polarlichter?',
       a: 'Er rückt das Polarlicht weiter von den Polen weg, aber der Himmel muss auch dunkel und klar sein, und Mond und Stadtlicht überstrahlen schwache Polarlichter. In hohen Breiten reicht oft schon Kp 2 oder 3.',
@@ -828,6 +844,10 @@ const fr: KIndexMessages = {
   whatEnd: '.',
   faqHeading: 'Questions sur le Kp',
   faq: [
+    {
+      q: 'Qu’est-ce qu’un orage géomagnétique ?',
+      a: 'Une perturbation du champ magnétique terrestre causée par une bouffée de vent solaire ou une éjection de masse coronale du Soleil. La NOAA classe les orages de G1 (mineur, Kp 5) à G5 (extrême, Kp 9). Les orages forts amènent les aurores bien plus loin des pôles et peuvent perturber la radio, le GPS et les réseaux électriques.',
+    },
     {
       q: 'Un Kp plus élevé est-il toujours meilleur pour les aurores ?',
       a: 'Il éloigne l’aurore des pôles, mais il faut aussi un ciel noir et dégagé, et la Lune et les lumières des villes effacent les aurores faibles. Aux hautes latitudes, un Kp de 2 ou 3 suffit souvent.',
