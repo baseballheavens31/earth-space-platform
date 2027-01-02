@@ -192,4 +192,161 @@ The National Weather Service sets a flood stage for many gauges, the level at wh
 ## Frost can come above freezing
 On clear, calm nights the ground and plants cool faster than the air measured at head height. Frost can form when the forecast low is 36°F to 38°F (2°C to 3°C). Cover tender plants with a sheet or fleece in the evening, and remove it in the morning.`,
   },
+  '/moon-phase-on-my-birthday': {
+    heading: 'Why the Moon on your birthday repeats every 19 years',
+    body: `The Moon runs through its phases every 29.5 days, so it does not line up with the calendar: most birthdays fall on a different phase each year. But 19 years is almost exactly 235 lunar months, a pattern known since ancient Greece as the Metonic cycle. So on your 19th, 38th and 57th birthdays, the Moon looks almost exactly as it did the day you were born, give or take a day.
+- **Full moon birthdays**: with about 12 or 13 full moons a year, the chance of a full moon on any given date is about 1 in 30.
+- **Before 1700 and after 2200** the calculations are still possible but less certain, because Earth's rotation gradually slows in ways that cannot be predicted exactly.
+- The phase is the same everywhere on Earth at the same instant, but because of time zones the calendar date can differ by one day.
+See what else was in the sky that night on [the night sky on your birthday](/night-sky-on-my-birthday).`,
+  },
+  '/tectonic-plates': {
+    heading: 'How plates move and what they build',
+    body: `Earth's outer shell is broken into plates that slide over the hotter, softer rock beneath. Seven are very large, including the Pacific, North American, Eurasian and African plates, with dozens of smaller ones between them. They move about 2 to 10 centimeters (1 to 4 inches) a year, about as fast as fingernails grow.
+- **Pulling apart (divergent)**: new crust forms as magma rises, as along the Mid-Atlantic Ridge and in Iceland.
+- **Pushing together (convergent)**: one plate dives beneath another, building volcanoes and deep trenches, as around the Pacific's [Ring of Fire](/ring-of-fire). Where two continents collide, mountains rise: India pushing into Asia built the Himalayas.
+- **Sliding past (transform)**: plates grind sideways, as along California's San Andreas Fault, releasing strain in earthquakes.
+Most earthquakes and volcanoes happen near plate boundaries. Check [earthquake risk where you live](/earthquake-risk).`,
+  },
+  '/hardiness-zone': {
+    heading: 'What your hardiness zone does and does not tell you',
+    body: `The USDA hardiness zone is based on one number: the average coldest night of the year, measured over 1991–2020 for the 2023 map. Each zone covers 10°F, split into a and b halves of 5°F. A plant labeled "hardy to zone 6" should survive the winters where the coldest night averages -10°F to 0°F.
+- **It ignores summer**: heat, humidity and the length of the growing season matter too. A plant that survives winter in zone 8 in Oregon may struggle in zone 8 in Texas.
+- **Microclimates matter**: south-facing walls, cities and slopes stay warmer; valley bottoms and frost pockets colder. Your garden can differ from the map by half a zone or more.
+- **The map has shifted**: the 2023 map moved about half of the country into a warmer half-zone compared with the 2012 map, partly from warming and partly from better data.
+Pair it with your [frost dates](/frost-dates) to know when to plant.`,
+  },
+  '/past-eclipses': {
+    heading: 'How often eclipses reach one place',
+    body: `Somewhere on Earth there are two to five solar eclipses every year, but the Moon's shadow covers only a narrow strip. On average, any one spot sees a total solar eclipse only about once every 375 years, though some places get two within a few years and others wait a thousand.
+- **Partial solar eclipses** are far more common, because the Moon's outer shadow covers a huge area.
+- **Lunar eclipses** are seen by everyone on the night side of Earth, so you are likely to see one every year or two if the sky is clear.
+- Solar eclipses happen only at new moon and lunar eclipses only at full moon, and only when the Moon crosses the plane of Earth's orbit at that moment.
+The times shown are local and the magnitude tells you how much of the Sun's width the Moon covered. See what is coming on the [upcoming eclipses](/eclipses) page.`,
+  },
+  '/how-has-my-climate-changed': {
+    heading: 'Reading your local warming record',
+    body: `Each stripe is one year, colored by how warm it was compared with the long-term average at your place: blue for cooler, red for warmer. The design is the climate scientist Ed Hawkins' warming stripes, first published in 2018.
+- **Local is bumpier than global**: one place swings more from year to year than the world as a whole, so look at the pattern over decades rather than single years.
+- **Land warms faster than the ocean**, and the Arctic fastest of all, so many inland and northern places have warmed more than the global average.
+- **Cities add their own heat**: pavement and buildings store warmth, so urban stations can warm faster than nearby countryside.
+Hot days and frost days often tell the story more clearly than averages: fewer frosts mean longer growing seasons and more pests surviving winter. Compare with the [global temperature record](/global-temperature).`,
+  },
+  '/natural-hazard-risk': {
+    heading: 'How the National Risk Index is worked out',
+    body: `FEMA's National Risk Index rates each US county and census tract for 18 natural hazards. It combines three things:
+- **Expected annual loss**: how much damage to buildings, crops and people each hazard is likely to cause in an average year, from historical records.
+- **Social vulnerability**: how hard it is for people there to prepare and recover, based on factors such as income, age and housing.
+- **Community resilience**: how well the community can bounce back.
+The rating compares an area with the rest of the country. It is a planning tool for communities, not a forecast or an assessment of one house. For your own home, check FEMA's flood maps and your state's earthquake or wildfire maps, and make a plan for the hazards that rank highest. See the [disaster declarations](/disaster-declarations) that have covered your county.`,
+  },
+  '/rainbow-forecast': {
+    heading: 'How to find a rainbow',
+    body: `A rainbow needs three things at once: the Sun behind you, rain or spray in front of you, and the Sun low in the sky, less than 42 degrees above the horizon.
+- **Look opposite the Sun**: the rainbow is a circle centered on the point directly opposite the Sun, with a radius of about 42 degrees. The lower the Sun, the higher the arch.
+- **Best times**: early morning and late afternoon, especially as a shower clears away and the Sun comes out behind it.
+- **Double rainbows**: a fainter second bow sits about 51 degrees out, with its colors reversed. The sky between the two looks darker.
+- **No midday rainbows in summer**: when the Sun is higher than 42 degrees, the bow is below the horizon. You can still make one with a garden hose, with your back to the Sun.
+The [golden hour](/golden-hour) page shows when the Sun is low enough where you are.`,
+  },
+  '/sunset-forecast': {
+    heading: 'What makes a colorful sunset',
+    body: `The most vivid sunsets need some cloud, but the right kind in the right place.
+- **Mid- and high-level clouds** (altocumulus, cirrus) catch the last red and orange light from below after the Sun has set at ground level.
+- **A clear western horizon** lets that light reach under the clouds. Low, thick cloud on the horizon blocks it and the sunset fizzles.
+- **Too much cloud or none at all** makes for dull sunsets: total overcast blocks the light, and a cloudless sky gives only a gentle glow.
+- **Keep watching**: the brightest colors often come 10 to 20 minutes after sunset, as the clouds overhead light up.
+Dust and thin smoke can deepen reds; thick smoke dims everything. The same rules work in reverse for sunrise, looking east. See [cloud types](/cloud-types) to recognize the clouds that light up best.`,
+  },
+  '/tornado-history': {
+    heading: 'How to read tornado records',
+    body: `Tornadoes are rated after they happen, by surveying the damage. Since 2007 the US has used the Enhanced Fujita (EF) scale; earlier records use the original Fujita (F) scale.
+- **EF0 to EF1** (65 to 110 mph): most tornadoes. Roof and tree damage, mobile homes overturned.
+- **EF2 to EF3** (111 to 165 mph): roofs torn off well-built houses, trains overturned.
+- **EF4 to EF5** (166 mph and up): well-built houses leveled or swept away. Rare, but they cause most tornado deaths.
+Records from before the 1990s miss many weak tornadoes, because there was no Doppler radar and fewer people reporting, so an apparent rise in counts partly reflects better detection.
+## When a tornado warning is issued
+Go to a basement or an interior room on the lowest floor, away from windows, and cover your head. Mobile homes and cars are not safe. Check [tornado warnings now](/tornado-warnings).`,
+  },
+  '/climate-normals': {
+    heading: 'What a climate normal is',
+    body: `A climate normal is a 30-year average, recalculated every 10 years. The current US normals cover 1991–2020; the next set, for 2001–2030, is due after 2030.
+- **Normal is not typical**: the normal high for a date is an average. Real days often land 10°F or more above or below it, and that is normal too.
+- **Normals shift**: each new set is warmer than the last in most places, so a day that is "normal" now would have counted as warm a few decades ago.
+- **Station matters**: normals come from one weather station. Hills, coasts and cities nearby can differ by several degrees.
+Use normals to plan, for example the best month to visit or when to expect frost, and the forecast for the days ahead. See how this year compares on [this year vs normal](/this-year-vs-normal).`,
+  },
+  '/disaster-declarations': {
+    heading: 'What a disaster declaration means for you',
+    body: `When a disaster is beyond what a state can handle, the governor can ask the President for a federal declaration under the Stafford Act.
+- **Emergency declarations** provide short-term help, such as debris removal and protecting lives and property.
+- **Major disaster declarations** can unlock longer-term aid: Public Assistance to rebuild roads and public buildings, and Individual Assistance for households.
+- **Individual Assistance** can help with temporary housing, home repairs and other needs not covered by insurance. Apply at DisasterAssistance.gov or by phone, and keep photos and receipts of damage.
+Application windows are limited, usually 60 days from the declaration, so check the dates. Low-interest disaster loans from the Small Business Administration are open to homeowners and renters as well as businesses. See which hazards rank highest for your area on [natural hazard risk](/natural-hazard-risk).`,
+  },
+  '/iss-tracker': {
+    heading: 'How to see the space station',
+    body: `The ISS is the third brightest object in the night sky after the Moon and Venus, and you need nothing but your eyes to see it.
+- **When**: only around dawn and dusk. You must be in darkness while the station, 250 miles up, is still in sunlight.
+- **What it looks like**: a bright, steady point of light moving smoothly across the sky. It does not blink or have colored lights, unlike a plane.
+- **How long**: a pass lasts up to about six minutes. It may fade out partway across the sky as it enters Earth's shadow.
+## Tips
+1. Check the start time, direction and highest point of the next visible pass above.
+2. Be outside a few minutes early and let your eyes adjust.
+3. Look toward where it appears; it rises slowly, then seems to speed up overhead.
+See who is aboard on [people in space](/people-in-space).`,
+  },
+  '/wind-forecast': {
+    heading: 'What the wind numbers mean',
+    body: `Forecasts give two numbers: the sustained wind, an average over a minute or more, and gusts, the short bursts on top of it. Gusts cause most damage and make driving and cycling hard.
+- **Under 12 mph**: light. Leaves rustle, flags stir.
+- **13 to 24 mph**: moderate to fresh. Small branches move, dust blows, umbrellas struggle.
+- **25 to 38 mph**: strong. Large branches sway, walking into the wind is hard.
+- **39 mph and up**: gale force. Twigs break off trees; at 55 mph and above, trees can come down and roofs can be damaged.
+Wind direction is where the wind comes from: a north wind blows from the north. Strong wind makes cold air feel much colder; see the [barometric pressure](/barometric-pressure) chart for storms on the way.`,
+  },
+  '/laundry-drying-forecast': {
+    heading: 'What makes a good drying day',
+    body: `Washing dries when the air can take up the water in it. Four things decide how fast:
+- **Humidity**: the most important. Dry air (low dew point) pulls water out quickly; on damp, muggy days clothes stay wet for hours.
+- **Wind**: even a light breeze carries the moist air away from the fabric. A cool, breezy day often dries better than a hot, still one.
+- **Sunshine**: heats the fabric and speeds drying, but fades dark colors; turn dark clothes inside out.
+- **Temperature**: warmer air holds more water, so drying is slow in winter, though clothes still dry below freezing in dry, windy weather.
+## Tips
+1. Hang clothes in the morning to use the driest hours.
+2. Bring them in before dusk, when dew forms and the air turns damp.
+3. Space items out so air flows between them; shake them first to cut creases.`,
+  },
+  '/starlink': {
+    heading: 'Why Starlink satellites look like a train',
+    body: `SpaceX launches Starlink satellites in batches of a couple of dozen at a time. For the first days after launch they fly close together in a low orbit, so they cross the sky in a striking line of lights, the "Starlink train".
+- **The train fades**: over the following weeks each satellite raises its orbit with its own thruster, the line spreads out and they dim to the edge of naked-eye visibility.
+- **When to look**: like the space station, they are seen around dawn and dusk, when you are in darkness and they are still in sunlight.
+- **Why astronomers worry**: thousands of satellites leave streaks in telescope images and add faint light to the sky. SpaceX has added darker coatings and other changes to reduce their brightness.
+See the brightest satellites overhead tonight on [bright satellites](/bright-satellites).`,
+  },
+  '/bright-satellites': {
+    heading: 'How to spot satellites',
+    body: `On a dark night you can usually see a satellite every few minutes in the hours after dusk or before dawn: a steady point of light gliding across the sky.
+- **Brightness** is given as a magnitude, where lower numbers are brighter. Venus is about -4; the faintest stars you can see from a dark site are about +6. Satellites brighter than about +3 are easy from towns.
+- **Sunlight makes them shine**: a satellite reflects sunlight, so it can vanish suddenly mid-sky as it enters Earth's shadow.
+- **Flashes**: some tumbling rocket stages and satellites glint as they turn, flickering on and off.
+Hubble orbits a little over 300 miles (about 500 km) up and, because its orbit stays near the equator, is not visible from far north or far south. Old rocket stages are often among the brightest objects passing over. For the space station, use the [ISS tracker](/iss-tracker).`,
+  },
+  '/white-christmas-odds': {
+    heading: 'What counts as a white Christmas',
+    body: `NOAA counts a white Christmas as at least 1 inch of snow on the ground on the morning of 25 December. It does not have to snow that day; snow that fell earlier and has not melted counts.
+- **The odds come from records**: the chance shown is how often there was at least an inch on the ground on that date over 30 years at the nearest station.
+- **Cold is not enough**: many cold places have dry winters and little snow cover in late December, while some milder mountain towns almost always have snow.
+- **Year to year**: a location with a 50% chance can have white Christmases several years running, then none for a few years.
+For what is on the ground now, see [snow depth](/snow-depth).`,
+  },
+  '/this-year-vs-normal': {
+    heading: 'How to read the comparison',
+    body: `Each month is compared with the 1991–2020 normal at the nearest weather station: the 30-year average for that month.
+- **Temperature departures** of 1 to 2°F above or below normal for a month are common; 5°F or more is unusual and often shows up in the record rankings.
+- **Rain and snow** vary much more than temperature. A month with twice or half the normal rain is not rare, especially in dry climates where one storm can change the total.
+- **Rankings** compare this year with every year in the station's record, so a station with a short record ranks records more easily.
+One station tells you about one place. Patterns such as El Niño or La Niña can make a whole region warmer, colder, wetter or drier for a season. See the longer picture on [how has my climate changed](/how-has-my-climate-changed).`,
+  },
 };

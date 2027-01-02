@@ -1281,3 +1281,8 @@ Checks: 989 unit tests, type check, build (three checks), 7,193 pages with no br
 - Single-earthquake pages now live at /earthquakes/m5-2-near-tokyo-japan-us7000u9tn (web/src/lib/quakeSlug.ts). The USGS ID at the end is what loads; old ID-only links still work and the page replaces the address with the current words. Pages stay noindex.
 - Eclipse pages show NASA's central durations (NASA_CENTRAL_SECONDS in packages/core eclipses.ts).
 - /cloud-types: a licensed Wikimedia Commons photo for each of the ten cloud types (web/src/lib/cloudPhotos.ts), each credited with author, licence link and file page; descriptions in five languages; test checks licences allow commercial use.
+
+## Round 175 — blog and two SEO/content rounds (2 January 2027)
+- /blog with 14 sourced explainers (web/src/lib/blog), BlogPosting structured data, site search, tool pages link back ("Explained on the blog"), blog linked from the footer and /learn.
+- Retargeted titles: sunrise-sunset (what time is sunset, dusk), Big Dipper / Little Dipper / Southern Cross constellation pages, Kp index (geomagnetic storm levels, new FAQ in 5 languages), planets, retrograde, cloud types.
+- Reading guides (web/src/lib/pageGuides.ts) on the 37 thinnest live-data pages: how to read the numbers, what is normal, what to do. English pages only.
